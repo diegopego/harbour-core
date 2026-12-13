@@ -486,7 +486,7 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
    pToken->type   = type;
    pToken->index  = 0;
 #ifdef HB_PP_ORIGIN_TEST
-   pToken->origin = 0;
+   pToken->origin = pToken->stringifiedFrom = 0;
 #endif
    pToken->pNext  = NULL;
    pToken->pMTokens = NULL;
@@ -513,7 +513,7 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
    }
    pToken->len = nLen;
 #ifdef HB_PP_ORIGIN_TEST
-   pToken->origin = 0;
+   pToken->origin = pToken->stringifiedFrom = 0;
 #endif
 }
 
@@ -4356,6 +4356,17 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
       /* TODO? internal error? */
    }
 
+#ifdef HB_PP_ORIGIN_TEST
+   /* Only a single identifier converted to one string has a unique source. */
+   if( HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_RMARKER_STRSTD &&
+       pMarkerResult && pMarkerResult->pFirstToken &&
+       pMarkerResult->pFirstToken != pMarkerResult->pNextExpr &&
+       pMarkerResult->pFirstToken->pNext == pMarkerResult->pNextExpr &&
+       HB_PP_TOKEN_TYPE( pMarkerResult->pFirstToken->type ) == HB_PP_TOKEN_KEYWORD &&
+       pStart != pResultPtr && *pStart && !( *pStart )->pNext &&
+       HB_PP_TOKEN_TYPE( ( *pStart )->type ) == HB_PP_TOKEN_STRING )
+      ( *pStart )->stringifiedFrom = pMarkerResult->pFirstToken->origin;
+#endif
    if( pState->pMarkerFunc && pMarkerResult && pStart != pResultPtr )
       pState->pMarkerFunc( pState->cargo, pMatch, usMatch, pMarkerResult, *pStart );
 

@@ -1,0 +1,52 @@
+"""Instrument only the temporary parser compiled by build-probe.sh."""
+from pathlib import Path
+import sys
+
+parser = Path("src/compiler/harbour.yyc").read_text()
+hooks = {
+    "#if HB_COMP_YYDEBUG || YYERROR_VERBOSE || 0": "#if 1 /* AST symbol names */",
+    "  /* Shift the lookahead token.  */": r'''
+  /* Copy the value before a grammar action can consume or free it. */
+  {
+     const char * text = NULL;
+     HB_SIZE length = 0, origin = 0, i;
+     switch( yychar )
+     {
+        case IDENTIFIER:
+        case MACROVAR:
+        case MACROTEXT:
+           text = yylval.string;
+           length = text ? strlen( text ) : 0;
+           origin = yylval.origin;
+           break;
+        case LITERAL:
+           origin = pComp->pLex->literalOrigin;
+           text = yylval.valChar.string;
+           length = yylval.valChar.length;
+           break;
+     }
+     fprintf( stderr, "shift\t%s\t%lu\t", yytname[ yytoken ], ( unsigned long ) origin );
+     if( text )
+        for( i = 0; i < length; ++i )
+           fprintf( stderr, "%02x", ( unsigned char ) text[ i ] );
+     else if( yychar == FUNCTION || yychar == PROCEDURE )
+        fprintf( stderr, "%d", yylval.iNumber );
+     else if( yychar == NUM_LONG || yychar == NUM_DATE )
+        fprintf( stderr, "%lld", ( long long ) yylval.valLong.lNumber );
+     else if( yychar == NUM_DOUBLE )
+        fprintf( stderr, "%.17g", yylval.valDouble.dNumber );
+     else if( yychar == TIMESTAMP )
+        fprintf( stderr, "%ld:%ld", yylval.valTimeStamp.date, yylval.valTimeStamp.time );
+     fputc( '\n', stderr );
+  }
+''',
+    "  yylen = yyr2[yyn];": r'''  yylen = yyr2[yyn];
+  fprintf( stderr, "reduce\t%s\t%d\n", yytname[ yyr1[ yyn ] ], yylen );''',
+    "yyacceptlab:": r'''yyacceptlab:
+  fputs( "accepted\n", stderr );''',
+}
+for anchor, replacement in hooks.items():
+    if parser.count(anchor) != 1:
+        raise SystemExit("unrecognized parser skeleton at " + anchor)
+    parser = parser.replace(anchor, replacement)
+Path(sys.argv[1]).write_text(parser)

@@ -393,6 +393,7 @@ typedef struct _HB_PP_TOKEN
    HB_USHORT index;                 /* index to match marker or 0 */
 #ifdef HB_PP_ORIGIN_TEST
    HB_SIZE origin; /* standalone probe only, zero means unknown */
+   HB_SIZE stringifiedFrom; /* indirect dependency, never an editable string span */
 #endif
 }
 HB_PP_TOKEN, * PHB_PP_TOKEN;

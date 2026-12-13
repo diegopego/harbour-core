@@ -280,6 +280,9 @@ static const char * hb_comp_tokenIdentifer( HB_COMP_DECL, PHB_PP_TOKEN pToken )
 
 static const char * hb_comp_tokenString( YYSTYPE * yylval_ptr, HB_COMP_DECL, PHB_PP_TOKEN pToken )
 {
+#ifdef HB_COMP_BINDING_TEST
+   HB_COMP_PARAM->pLex->literalOrigin = pToken->stringifiedFrom;
+#endif
    yylval_ptr->valChar.length = pToken->len;
    yylval_ptr->valChar.string = ( char * ) HB_UNCONST( pToken->value );
    yylval_ptr->valChar.dealloc = HB_FALSE;

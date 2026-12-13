@@ -3,7 +3,7 @@
 set -eu
 tmp=$1
 target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
-cp src/compiler/harbour.yyc "$tmp/harboury.c"
+python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
 cp src/compiler/harbour.yyh "$tmp/harboury.h"
 # The compiler library and the PP tables must share the test layouts.
 # hbcmplib is a VM wrapper and is not part of the command line compiler.

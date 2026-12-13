@@ -25,7 +25,7 @@ class Access:
         return None
 
 
-def resolve(work, project, module, flags, include, compiler=None, extra=()):
+def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None):
     obj = work / "trace.hrb"
     args = [module, "-n", "-q0", "-w0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
@@ -41,30 +41,38 @@ def resolve(work, project, module, flags, include, compiler=None, extra=()):
         if first != obj.read_bytes():
             raise RuntimeError(("instrumentation changed HRB", module, flags))
     accesses, sources, files = [], {}, {}
+
+    def locate(key, name):
+        span = None
+        if key != b"0":
+            file, physical, column, length = sources[key]
+            path = (project / file.decode()).resolve()
+            if path not in files:
+                raw = path.read_bytes()
+                offsets = [0]
+                for part in raw.splitlines(keepends=True):
+                    offsets.append(offsets[-1] + len(part))
+                files[path] = raw, offsets
+            raw, offsets = files[path]
+            if 1 <= physical < len(offsets):
+                start = offsets[physical - 1] + column
+                end = start + length
+                if end <= offsets[physical] and raw[start:end].upper() == name:
+                    span = path, start, end
+        return span
+
     for row in result.stderr.splitlines():
         if row.startswith(b"src\t"):
             _, key, file, line, column, length = row.split(b"\t")
             sources[key] = file, int(line), int(column), int(length)
         elif row.startswith((b"bind\t", b"decl\t", b"fold\t")):
             kind, owner, line, name, *numbers, key = row.split(b"\t")
-            span = None
-            if key != b"0":
-                file, physical, column, length = sources[key]
-                path = (project / file.decode()).resolve()
-                if path not in files:
-                    raw = path.read_bytes()
-                    offsets = [0]
-                    for part in raw.splitlines(keepends=True):
-                        offsets.append(offsets[-1] + len(part))
-                    files[path] = raw, offsets
-                raw, offsets = files[path]
-                if 1 <= physical < len(offsets):
-                    start = offsets[physical - 1] + column
-                    end = start + length
-                    if end <= offsets[physical] and raw[start:end].upper() == name:
-                        span = path, start, end
+            span = locate(key, name)
             accesses.append(Access(module, owner, int(line), name, *map(int, numbers),
                                    kind, span))
+    if tree is not None:
+        from syntax_tree import parse
+        tree.update(parse(result.stderr, project, locate))
     return accesses
 
 

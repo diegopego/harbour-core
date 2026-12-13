@@ -23,8 +23,9 @@ def main():
         work = Path(tmp)
         subprocess.run(["sh", "tests/ast/build-probe.sh", tmp], cwd=root,
                        env=dict(os.environ, TMPDIR=tmp), check=True)
+        tree = {}
         events = resolve(work, module.parent, module.name, args.defines,
-                         root / "include", extra=folders)
+                         root / "include", extra=folders, tree=tree)
     records = []
     for e in events:
         location = None
@@ -36,7 +37,7 @@ def main():
                             slot=e.slot, declarationLine=e.declaration or None,
                             ownerSlot=e.owner_slot or None, source=location))
     print(json.dumps(dict(module=module.name, defines=args.defines,
-                          incomplete=True, events=records), indent=2))
+                          incomplete=True, ast=tree, events=records), indent=2))
 
 
 if __name__ == "__main__":

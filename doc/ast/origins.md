@@ -1,6 +1,6 @@
 # Índice experimental de variáveis em PRG e CH
 
-O índice registra declarações e consultas do compilador com os intervalos dos identificadores originais. A unidade de análise é um PRG com seus cabeçalhos e suas opções de compilação. Um cabeçalho compartilhado pode ter significados diferentes em cada unidade. O JSON reúne eventos de compilação e ainda não contém uma árvore sintática persistente.
+O índice registra declarações e consultas do compilador com os intervalos dos identificadores originais. A unidade de análise é um PRG com seus cabeçalhos e suas opções de compilação. Um cabeçalho compartilhado pode ter significados diferentes em cada unidade. O JSON reúne os eventos de compilação e uma [AST experimental](tree.md) do código expandido.
 
 ## Reprodução
 
