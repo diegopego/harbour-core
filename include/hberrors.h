@@ -132,6 +132,8 @@ HB_EXTERN_BEGIN
 #define HB_COMP_ERR_HISTORICAL_2                76
 #define HB_COMP_ERR_HISTORICAL_3                77
 #define HB_COMP_ERR_HISTORICAL_4                78
+#define HB_COMP_ERR_DYNAMIC_DISABLED            79
+#define HB_COMP_ERR_PRIVATE_DISABLED            80
 
 #define HB_COMP_WARN_AMBIGUOUS_VAR              1
 #define HB_COMP_WARN_MEMVAR_ASSUMED             2

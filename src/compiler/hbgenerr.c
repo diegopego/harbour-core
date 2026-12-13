@@ -104,7 +104,9 @@ const char * const hb_comp_szErrors[] =
    "END wreaks terrible vengeance on control stack",
    "Control level closure leaves gaping wound in control stack",
    "Ford Maverick error number",
-   "Something terrible has happened"
+   "Something terrible has happened",
+   "Dynamic construct '%s' disabled by -kn",
+   "PRIVATE disabled by -kp"
 };
 
 /* Table with parse warnings */

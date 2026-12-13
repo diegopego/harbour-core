@@ -134,6 +134,19 @@ PHB_EXPR hb_compExprNewFunCall( PHB_EXPR pName, PHB_EXPR pParms, HB_COMP_DECL )
        * e.g. &MyVar()
        */
 
+#if ! defined( HB_MACRO_SUPPORT )
+      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic )
+      {
+         const char * szName = pName->value.asSymbol.name;
+         PHB_EXPR pFirst = pParms ? pParms->value.asList.pExprList : NULL;
+         if( strcmp( szName, "HB_MACROBLOCK" ) == 0 ||
+             strcmp( szName, "__DYNSN2SYM" ) == 0 ||
+             strcmp( szName, "__OBJSENDMSG" ) == 0 ||
+             ( ( strcmp( szName, "DO" ) == 0 || strcmp( szName, "HB_EXECFROMARRAY" ) == 0 ) &&
+               ( ! pFirst || ( pFirst->ExprType != HB_ET_CODEBLOCK && pFirst->ExprType != HB_ET_FUNREF ) ) ) )
+            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, szName, NULL );
+      }
+#endif
       HB_TRACE( HB_TR_DEBUG, ( "hb_compExprNewFunCall(%s)", pName->value.asSymbol.name ) );
 
 #if ! defined( HB_MACRO_SUPPORT ) && defined( HB_USE_ENUM_FUNCTIONS )

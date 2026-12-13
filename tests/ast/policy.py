@@ -1,0 +1,98 @@
+"""Opt-in compiler diagnostics after preprocessing. Run in a disposable folder."""
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+compiler = Path(sys.argv[2]) / "harbour"
+
+
+def compile_source(text, flags=("-knp",), errors=(), extra=()):
+    (work / "sample.prg").write_text(text)
+    target = work / "sample.hrb"
+    if target.exists():
+        target.unlink()
+    result = subprocess.run([compiler, "sample.prg", *extra, "-n", "-gh", "-q0", *flags],
+                            cwd=work, capture_output=True, text=True, timeout=15)
+    output = result.stdout + result.stderr
+    if errors:
+        if not result.returncode or target.exists() or not all(e in output for e in errors):
+            raise RuntimeError((text, flags, errors, result.returncode, output))
+    elif result.returncode or not target.exists():
+        raise RuntimeError((text, flags, output))
+    else:
+        return target.read_bytes()
+
+
+def module(statement):
+    return "PROCEDURE Sample( c, b, o )\n   " + statement + "\n   RETURN\n"
+
+
+with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
+    work = Path(folder)
+    allow = "#pragma ALLOWDYNAMIC(ON)\n"
+    private = "#pragma ALLOWPRIVATE(ON)\n"
+    dynamic = module("Do( c )")
+    decl = module("PRIVATE x\n   ? m->x").replace(" c, b, o ", "")
+    for stmt in ('Do( c )', 'hb_ExecFromArray( { c, 7 } )', 'hb_macroBlock( c )',
+                 'Eval( __dynsN2Sym( c ), 7 )', '__objSendMsg( o, c )',
+                 '? &( c )', '? &c.( 7 )', '? Eval( {|| &c } )',
+                 '? o:&c.( 7 )', '? "&unknown."', 'Do( "Foo" )'):
+        source = module(stmt)
+        compile_source(source, errors=("E0079",))
+        assert compile_source(allow + source) == compile_source(allow + source, ())
+        compile_source(source, ("-kp",))
+    for stmt in ('Eval( b )', 'Eval( {|| 42 } )', 'Do( {|| 42 } )',
+                 'Do( @Foo() )', 'hb_ExecFromArray( {|| 1 }, {} )',
+                 'o:Do( c )', '? "Do( c )"', '? m->x'):
+        source = module(stmt)
+        assert compile_source(source) == compile_source(source, ())
+    compile_source(module('? "&unknown."'), ("-kn", "-km"))
+    compile_source(decl, ("-w3", "-es2"))
+    compile_source(decl.replace("PRIVATE x", "PRIVATE x := 1"), ("-w3", "-es2"), ("W0002",))
+    compile_source(module("? x").replace(" c, b, o ", ""), ("-w3", "-es2"), ("W0001",))
+    compile_source(decl, errors=("E0080",))
+    compile_source(module("PRIVATE y := 1"), errors=("E0080",))
+    compile_source(private + decl)
+    compile_source(allow + decl, errors=("E0080",))
+    compile_source(private + dynamic, errors=("E0079",))
+    compile_source(allow + private + module("PRIVATE x\n   Do( c )"))
+    compile_source(dynamic, ("-kn", "-kn-"))
+    compile_source(decl, ("-kp", "-kp-"))
+    compile_source(allow + "#pragma ALLOWDYNAMIC(OFF)\n" + dynamic, errors=("E0079",))
+    compile_source("#ifdef NO_OPT_IN\n" + allow + "#endif\n" + dynamic, errors=("E0079",))
+    compile_source(module(allow + "   Do( c )"), errors=("E0024",))
+    (work / "nested.ch").write_text('#xcommand INVOKE <fn> => Do( <"fn"> )\n')
+    (work / "outer.ch").write_text('#include "nested.ch"\n')
+    header = '#include "outer.ch"\n'
+    use = header + module("INVOKE Foo")
+    compile_source(header + module("Eval( b )"))
+    compile_source(use, errors=("E0079", "sample.prg(3)"))
+    compile_source(allow + use)
+    (work / "nested.ch").write_text(allow)
+    compile_source(header + dynamic, errors=("E0024", "E0079"))
+    (work / "nested.ch").write_text(private)
+    compile_source(header + decl, errors=("E0024", "E0080"))
+    (work / "other.prg").write_text("PROCEDURE Other()\n   PRIVATE v\n   Do( m->v )\n   RETURN\n")
+    compile_source(allow + private + module("DO other"), errors=("other.prg", "E0079", "E0080"))
+
+    # hbmk2 uses the embedded compiler. Verify the same policy across two PRGs.
+    (work / "main.prg").write_text("""PROCEDURE Main()
+   OutStd( Invoke( "DoubleIt", 7 ), hb_eol() )
+   RETURN
+FUNCTION DoubleIt( n )
+   RETURN n * 2
+""")
+    bridge = "FUNCTION Invoke( cName, n )\n   RETURN Do( cName, n )\n"
+    for opt_in, name in ((True, "allowed"), (False, "denied")):
+        (work / "bridge.prg").write_text((allow if opt_in else "") + bridge)
+        proc = subprocess.run([compiler.with_name("hbmk2"), "main.prg", "bridge.prg",
+                               "-knp", "-gtstd", "-quiet", "-q0", "-o" + name],
+                              cwd=work, capture_output=True, timeout=30)
+        if opt_in:
+            proc.check_returncode()
+            assert subprocess.check_output([work / name], cwd=work, timeout=10).strip() == b"14"
+        else:
+            assert proc.returncode and b"E0079" in proc.stdout + proc.stderr
+            assert not (work / name).exists()
+print("OK compiler policy: dynamic calls, PRIVATE, header expansion and module isolation")

@@ -568,6 +568,14 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
       return 0;
    }
 
+   if( ! HB_PP_TOKEN_ISEOC( pToken ) )
+      HB_COMP_PARAM->fModuleStarted = HB_TRUE;
+   if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic &&
+       ( HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_MACROVAR ||
+         HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_MACROTEXT ||
+         HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_AMPERSAND ) )
+      hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, "&", NULL );
+
    pLex->lasttok = pToken->value;
 
    switch( HB_PP_TOKEN_TYPE( pToken->type ) )

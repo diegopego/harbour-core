@@ -83,42 +83,81 @@ de entrada compatível.
   aliases, macros recursivas, classes escalares ou todas as opções da VM.
   Valores externos e parâmetros sem valor conhecido ficam pendentes.
 
-## Decisão para a fase inicial
+## Regras opcionais do compilador por módulo
 
-A renomeação automática fica bloqueada enquanto faltar prova de segurança.
-Isso vale para todo o lote, inclusive quando a origem está num .ch.
-O índice sempre devolve `automaticRename: "blocked"`, mesmo se a varredura
-opcional estiver desligada. Para obter os motivos por módulo, execute
+Esta branch acrescenta duas opções independentes. Ambas começam desligadas.
+O índice experimental continua sendo uma ferramenta de leitura. A ausência
+de uma prova global de segurança deixou de gerar uma recusa automática de
+renomeação. A edição automática de funções públicas continua fora do escopo.
 
-```sh
-python3 -B tests/ast/rename_guard.py DynPrice NewPrice \
-  tests/ast/dynamic/dispatch.prg tests/ast/dynamic/objects.prg
+| Opção | Diagnóstico | Exceção no início do .prg |
+|---|---|---|
+| `-kn` | E0079 para macros e primitivas de despacho dinâmico selecionadas | `#pragma ALLOWDYNAMIC(ON)` |
+| `-kp` | E0080 para criação de PRIVATE via __mvPrivate | `#pragma ALLOWPRIVATE(ON)` |
+
+Combine as duas opções com `-knp`. Use `-kn-` ou `-kp-` para desligar
+a opção correspondente na linha de comando. Consulte `harbour -k?`.
+Os pragmas aceitam ON e OFF e devem preceder o primeiro token de código.
+Coloque-os antes dos includes. A permissão vale para a unidade compilada e
+é reiniciada ao entrar no próximo módulo, inclusive via DO outroModulo.
+
+Um .ch pode definir um #xcommand que produz Do(). A definição sozinha
+compila. Ao expandir o comando, o compilador aplica a política do .prg
+consumidor. O próprio .ch não pode conceder permissão. Um pragma ativo
+dessas duas famílias em um include ou após o início do código gera E0024.
+
+### Exemplo com hbmk2
+
+Em main.prg use
+
+```harbour
+PROCEDURE Main()
+   OutStd( Invoke( "DoubleIt", 7 ), hb_eol() )
+   RETURN
+
+FUNCTION DoubleIt( n )
+   RETURN n * 2
 ```
 
-O comando é um diagnóstico somente de leitura. Passe os consumidores .prg
-do cabeçalho e repita para cada configuração de -D e -I relevante.
-Ele inclui a análise dinâmica automaticamente. Não existe opção para forçar
-a gravação. Os testes que simulam edições continuam limitados a cópias
-descartáveis.
+Em bridge.prg concentre a chamada por nome.
 
-| Resultado | Interpretação |
-|---|---|
-| Saída 3 | Verificação concluída com recusa. O JSON contém os impedimentos por módulo. |
-| Saída 1 | Falha na análise ou entrada inválida. Descartar a operação inteira. |
-| Outros erros, interrupção ou JSON ausente | Descartar a operação inteira. |
+```harbour
+#pragma ALLOWDYNAMIC(ON)
+FUNCTION Invoke( cName, n )
+   RETURN Do( cName, n )
+```
 
-O JSON de recusa contém `decision: "blocked"` e `edits: []`.
-O nome antigo pode continuar sendo usado por texto (possible-old-name).
-O novo pode capturar uma chamada anteriormente destinada a outro símbolo
-(possible-new-name-capture). Uma macro que não pôde ser analisada recebe
-macro-analysis-failed. Os demais casos dinâmicos ficam como unproven-dispatch,
-inclusive candidatos aparentemente alheios ao alvo. A comparação de nomes
-é apenas uma pista e não estabelece identidade entre métodos e funções.
+Com o hbmk2 recompilado nesta branch, execute
 
-A AST atual é parcial (incomplete-analysis). Mesmo um módulo sem chamadas
-dinâmicas detectadas é recusado. Também falta verificar a cobertura de todo
-o projeto e dos seus consumidores externos (project-coverage-unverified).
-Nesta fase nenhuma renomeação automática é autorizada por este comando.
-Uma futura liberação precisa comprovar identidade, cobertura de referências
-e configurações, ausência de captura e segurança das origens compartilhadas
-antes de produzir qualquer edição.
+```sh
+hbmk2 main.prg bridge.prg -knp -gtstd -oexample
+./example
+```
+
+O resultado é 14. Remover o pragma de bridge.prg gera E0079.
+O texto "DoubleIt" ainda é um contrato entre módulos e precisa de revisão
+quando o nome público mudar. Para restringir também os nomes aceitos, o
+adaptador pode traduzir chaves externas para chamadas diretas conhecidas.
+
+### Alcance e limites
+
+- A flag -kn detecta a sintaxe de macro com &, substituição de macrotext
+  quando o compilador a emite e chamadas diretas a hb_macroBlock,
+  __dynsN2Sym, __objSendMsg, Do e hb_ExecFromArray. Nos dois últimos casos
+  admite um bloco literal ou referência de função direta no primeiro
+  argumento. Uma variável contendo um bloco continua sujeita à regra em
+  Do e hb_ExecFromArray. A sintaxe Eval(b) continua permitida.
+- O critério é sintático. Um método o:Do(c) não aciona a regra de Do(c).
+  Símbolos recebidos de fora, chamadas indiretas, APIs adicionais, código
+  nativo e serviços encapsulados podem escapar da lista. O pragma é uma
+  convenção explícita de projeto, disponível a qualquer módulo raiz.
+- A flag -kp atua na emissão de __mvPrivate. PUBLIC, PARAMETERS, leitura
+  de MEMVAR e referências m->x não são alvo geral dessa opção.
+- No compilador original, -w3 -es2 faz avisos impedirem a geração de código.
+  No teste, uma leitura ambígua gerou W0001. PRIVATE x := 1 seguido de
+  leitura m->x gerou W0002 na inicialização. PRIVATE x seguido de leitura
+  m->x compilou. As opções -a e -v alteram o tratamento de memvars.
+  A autorização de PRIVATE não silencia avisos existentes.
+
+Execute `sh tests/ast/complex.sh` após compilar no Linux/GCC. A suíte
+inclui o compilador de linha de comando e o embutido em hbmk2.

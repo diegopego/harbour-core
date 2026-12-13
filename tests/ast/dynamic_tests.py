@@ -1,5 +1,4 @@
 """Execute only controlled fixtures. The macro probe itself never evaluates source."""
-import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -7,7 +6,6 @@ import sys
 
 from bindings import resolve
 from dispatch_analysis import inspect_dispatch
-from rename_guard import blockers
 
 work, tools = (Path(p).resolve() for p in sys.argv[1:])
 project = work / "dynamic"
@@ -35,7 +33,7 @@ def scan(module):
     tree = {}
     resolve(work, project, module + ".prg", (), Path.cwd() / "include", tools / "harbour", tree=tree)
     result = inspect_dispatch(tree, work)
-    assert not result["complete"] and result["automaticRename"] == "blocked"
+    assert not result["complete"] and "automaticRename" not in result
     return result["sites"]
 
 
@@ -101,43 +99,3 @@ assert {tuple(s.values()) for s in mixed["symbols"]} == {("message", "RUN"), ("f
 assert quoted["symbols"] == [] and invalid["status"] == "invalid-expression"
 assert write["symbols"] and not (work / "executed.txt").exists()
 print("Dynamic calls: VM, macro compiler, .ch, visibility and incomplete rename passed")
-
-# A known name, a potential capture, and unknown input must all veto the batch.
-
-def codes(items):
-    return {code for item in items for code in item["codes"]}
-
-
-assert "possible-new-name-capture" in codes(blockers(
-    dict(sites=sites, complete=False), "unrelated", "dynPrice"))
-assert "macro-analysis-failed" in codes(blockers(
-    dict(sites=[invalid], complete=False), "old", "new"))
-assert codes(blockers(dict(sites=[], complete=False), "old", "new")) == {"incomplete-analysis"}
-
-(project / "plain.prg").write_text("PROCEDURE Plain()\n   RETURN\n")
-guard = Path(__file__).resolve().with_name("rename_guard.py")
-
-
-def snapshot():
-    return {p.name: p.read_bytes() for p in project.iterdir() if p.suffix in (".prg", ".ch")}
-
-
-before = snapshot()
-def preflight(expected_status, *args):
-    proc = subprocess.run([sys.executable, "-B", guard, *args], cwd=project,
-                          capture_output=True, timeout=240)
-    assert proc.returncode == expected_status, proc.stderr
-    result = json.loads(proc.stdout)
-    assert result["decision"] == "blocked" and result["edits"] == []
-    assert snapshot() == before
-    return result
-
-
-report = preflight(3, "dynPRICE", "Price", "plain.prg", "dispatch.prg", "objects.prg")
-plain, dispatch, objects = [m["blockers"] for m in report["modules"]]
-assert codes(plain) == {"incomplete-analysis"}
-assert {"possible-old-name", "unproven-dispatch"} <= codes(dispatch)
-assert any(b.get("site", {}).get("stringifiedFrom") for b in dispatch)
-assert "possible-new-name-capture" in codes(objects)
-assert preflight(1, "old", "bad name", "dispatch.prg")["reason"] == "analysis-failed"
-print("OK automatic rename refused: dynamic and incomplete modules, unchanged PRG and CH")

@@ -1046,7 +1046,11 @@ void hb_compPushMacroText( HB_COMP_DECL, const char * szText, HB_SIZE nLen, HB_B
    }
 
    if( fFound )
+   {
+      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic )
+         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, "macrotext", NULL );
       hb_compGenPCode1( HB_P_MACROTEXT, HB_COMP_PARAM );
+   }
 
    HB_COMP_PARAM->functions.pLast->iEarlyEvalPass = iEarlyEvalPass;
 }
@@ -3086,6 +3090,10 @@ void hb_compGenPushFunCall( const char * szFunName, int iFlags, HB_COMP_DECL )
    PHB_HSYMBOL pSym;
    HB_USHORT wSym;
 
+   if( HB_COMP_PARAM->fNoPrivate && ! HB_COMP_PARAM->fAllowPrivate &&
+       strcmp( szFunName, "__MVPRIVATE" ) == 0 )
+      hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_PRIVATE_DISABLED, NULL, NULL );
+
    HB_SYMBOL_UNUSED( iFlags );
 
    pSym = hb_compSymbolFind( HB_COMP_PARAM, szFunName, &wSym, HB_SYM_FUNCNAME );
@@ -4272,6 +4280,10 @@ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuff
    {
       char szFileName[ HB_PATH_MAX ];     /* filename to parse */
       HB_BOOL fSkip = HB_FALSE;
+
+      HB_COMP_PARAM->fAllowDynamic = HB_FALSE;
+      HB_COMP_PARAM->fAllowPrivate = HB_FALSE;
+      HB_COMP_PARAM->fModuleStarted = HB_FALSE;
 
       /* Clear and reinitialize preprocessor state */
       hb_pp_reset( HB_COMP_PARAM->pLex->pPP );

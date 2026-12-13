@@ -857,6 +857,11 @@ typedef struct _HB_COMP
    HB_BOOL           fNoArchDefs;         /* do not define architecture dependent macros: __PLATFORM__*, __ARCH??BIT__, __*_ENDIAN__ */
    HB_BOOL           fMeaningful;         /* do not generate warnings about meaningless expression usage */
    HB_BOOL           fINCLUDE;            /* use INCLUDE envvar as header path (default) */
+   HB_BOOL           fNoDynamic;          /* -kn */
+   HB_BOOL           fNoPrivate;          /* -kp */
+   HB_BOOL           fAllowDynamic;       /* root module exceptions */
+   HB_BOOL           fAllowPrivate;
+   HB_BOOL           fModuleStarted;
 } HB_COMP, * PHB_COMP;
 
 typedef struct

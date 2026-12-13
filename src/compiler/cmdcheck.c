@@ -540,6 +540,16 @@ static const char * hb_compChkParseSwitch( HB_COMP_DECL, const char * szSwitch,
                         HB_COMP_PARAM->supported &= ~HB_COMPFLAG_MACROTEXT;
                      break;
 
+                  case 'N':
+                  case 'P':
+                     if( ch == 'N' )
+                        HB_COMP_PARAM->fNoDynamic = *szSwPtr != '-';
+                     else
+                        HB_COMP_PARAM->fNoPrivate = *szSwPtr != '-';
+                     if( *szSwPtr == '-' )
+                        ++szSwPtr;
+                     break;
+
                   case 'D':
                      if( *szSwPtr == '-' )
                      {

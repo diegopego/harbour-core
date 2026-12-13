@@ -358,6 +358,10 @@ static HB_BOOL hb_pp_CompilerSwitch( void * cargo, const char * szSwitch,
       else
          fError = HB_TRUE;
    }
+   else if( fSet && ! HB_COMP_PARAM->fModuleStarted && strcmp( szSwitch, "@dynamic" ) == 0 )
+      HB_COMP_PARAM->fAllowDynamic = iValue != 0;
+   else if( fSet && ! HB_COMP_PARAM->fModuleStarted && strcmp( szSwitch, "@private" ) == 0 )
+      HB_COMP_PARAM->fAllowPrivate = iValue != 0;
    /* xHarbour extension */
    else if( i >= 4 && hb_strnicmp( szSwitch, "TEXTHIDDEN", i ) == 0 )
    {
