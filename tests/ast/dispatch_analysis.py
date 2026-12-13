@@ -153,7 +153,7 @@ def inspect_dispatch(tree, work):
             elif fn == "__DBGSENDMSG" and len(args) >= 3:
                 by_name("debug-message", callee, args[2], env)
             elif fn in ("HB_HRBLOAD", "HB_HRBRUN", "HB_HRBDO", "HB_LIBLOAD", "HB_DYNCALL",
-                        "HB_COMPILEFROMBUF", "__CLSASSOCTYPE", "HB_EXECMSG", "HB_INETPERIODCALLBACK"):
+                        "HB_COMPILE", "HB_COMPILEBUF", "HB_COMPILEFROMBUF", "__CLSASSOCTYPE", "HB_EXECMSG", "HB_INETPERIODCALLBACK"):
                 record(fn.lower(), callee, {"status": "runtime-dependent"})
             elif fn == "HB_EXECFROMARRAY":
                 if len(args) == 1 and arg.get("kind") == "Array":

@@ -1,6 +1,8 @@
 """Compiler binding probe for isolated test projects, never a source editor."""
 from collections import defaultdict
 from dataclasses import dataclass
+import os
+import re
 import subprocess
 from typing import Optional
 
@@ -25,13 +27,41 @@ class Access:
         return None
 
 
-def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None):
+def read_policy(result, project, module, private):
+    rows = result.stderr.splitlines()
+    policies = [row.split(b"\t", 5) for row in rows if row.startswith(b"policy\t")]
+    includes = {str((project / os.fsdecode(row.split(b"\t", 1)[1])).resolve())
+                for row in rows if row.startswith(b"included\t")}
+    includes.discard(str((project / module).resolve()))
+    data = dict(mode="invalid", includes=sorted(includes))
+    if result.returncode:
+        data["diagnostics"] = [os.fsdecode(row) for row in rows + result.stdout.splitlines()
+                               if re.search(rb"\b[EF][0-9]{4}\b", row)] or ["compiler failed"]
+        return data
+    if len(policies) != 1 or len(policies[0]) != 6:
+        raise RuntimeError("missing or ambiguous policy for " + module)
+    _, kn, dynamic, kp, allow_private, source = policies[0]
+    if kn != b"1" or (private and kp != b"1") or (project / os.fsdecode(source)).resolve() != project / module:
+        raise RuntimeError("unexpected compiler settings or root for " + module)
+    data.update(allowDynamic=dynamic == b"1", allowPrivate=allow_private == b"1")
+    data["mode"] = "manual" if data["allowDynamic"] or data["allowPrivate"] else "ordinary"
+    return data
+
+
+def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
+            policy=None, private=False):
     obj = work / "trace.hrb"
     args = [module, "-n", "-q0", "-w0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
             *("-d" + flag for flag in flags)]
+    if policy is not None:
+        args.extend(["-m", "-knp" if private else "-kn"])
     result = subprocess.run([work / "bindings", *args], cwd=project,
                             capture_output=True, timeout=30)
+    if policy is not None:
+        policy.update(read_policy(result, project, module, private))
+        if policy["mode"] != "ordinary":
+            return []
     if result.returncode:
         raise RuntimeError((module, flags, result.stdout, result.stderr))
     if compiler:

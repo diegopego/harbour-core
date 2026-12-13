@@ -106,6 +106,7 @@ static HB_BOOL hb_compDynamicCall( const char * szName, PHB_EXPR pArg )
    static const char * const s_names[] =
    {
       "HB_MACROBLOCK", "__DYNSN2SYM", "__OBJSENDMSG", "__DBGSENDMSG",
+      "HB_COMPILE", "HB_COMPILEBUF", "HB_COMPILEFROMBUF",
       "HB_HRBGETFUNSYM", "HB_HRBLOAD", "HB_HRBRUN", "HB_HRBDO",
       "HB_LIBGETFUNSYM", "HB_LIBLOAD", "HB_DYNCALL"
    };

@@ -387,6 +387,9 @@ static void hb_pp_fileIncluded( void * cargo, const char * szFileName )
    PHB_INCLST pIncFile, * pIncFilePtr;
    int iLen;
 
+#ifdef HB_COMP_BINDING_TEST
+   fprintf( stderr, "included\t%s\n", szFileName );
+#endif
    pIncFilePtr = &HB_COMP_PARAM->incfiles;
    while( *pIncFilePtr )
    {
@@ -423,8 +426,9 @@ void hb_compInitPP( HB_COMP_DECL, PHB_PP_OPEN_FUNC pOpenFunc )
 
 #ifdef HB_COMP_BINDING_TEST
       HB_COMP_PARAM->pLex->pPP->pOriginFunc = hb_compSourceOrigin;
-#endif
+#else
       if( HB_COMP_PARAM->iTraceInclude )
+#endif
          hb_pp_setIncFunc( HB_COMP_PARAM->pLex->pPP, hb_pp_fileIncluded );
 
       if( ! HB_COMP_PARAM->szStdCh )

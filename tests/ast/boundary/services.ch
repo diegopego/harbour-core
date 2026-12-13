@@ -1,0 +1,2 @@
+#define PRICE_KEY "PRICE"
+#define FORMULA_KEY "FORMULA"

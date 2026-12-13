@@ -10,13 +10,19 @@ from bindings import resolve
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("module", type=Path)
+    parser.add_argument("modules", nargs="+", type=Path)
+    parser.add_argument("--refactor", action="store_true", help="enforce -kn and separate manual PRG roots")
+    parser.add_argument("--no-private", action="store_true", help="also enforce -kp with --refactor")
     parser.add_argument("-D", dest="defines", action="append", default=[])
     parser.add_argument("-I", dest="includes", type=Path, action="append", default=[])
     parser.add_argument("--dynamic", action="store_true",
                         help="scan dynamic calls and compile known macro text without evaluating it")
     args = parser.parse_args()
-    module = args.module.resolve(strict=True)
+    if args.refactor and args.dynamic:
+        parser.error("use --dynamic separately to inspect one module")
+    if not args.refactor and (len(args.modules) != 1 or args.no_private):
+        parser.error("multiple modules and --no-private require --refactor")
+    module = args.modules[0].resolve(strict=True)
     if module.suffix.lower() != ".prg" or module.name.startswith("-"):
         parser.error("expected a .prg module")
     root = Path(__file__).resolve().parents[2]
@@ -25,6 +31,11 @@ def main():
         work = Path(tmp)
         subprocess.run(["sh", "tests/ast/build-probe.sh", tmp], cwd=root,
                        env=dict(os.environ, TMPDIR=tmp), check=True)
+        if args.refactor:
+            from module_policy import inventory
+            report = inventory(work, args.modules, args.defines, root / "include", folders, args.no_private)
+            print(json.dumps(report, indent=2))
+            return int(any(m["mode"] == "invalid" for m in report["modules"]))
         tree = {}
         events = resolve(work, module.parent, module.name, args.defines,
                          root / "include", extra=folders, tree=tree)
@@ -49,4 +60,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
