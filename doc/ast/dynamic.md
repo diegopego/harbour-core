@@ -161,3 +161,88 @@ adaptador pode traduzir chaves externas para chamadas diretas conhecidas.
 
 Execute `sh tests/ast/complex.sh` após compilar no Linux/GCC. A suíte
 inclui o compilador de linha de comando e o embutido em hbmk2.
+
+## Investigação complementar de Eval e caminhos indiretos
+
+### A origem do receptor
+
+Em tests/ast/dynamic/consumer.prg a mesma linha `Eval( x, 7 )` recebe
+quatro tipos de entrada. O módulo origin.prg concentra as operações com
+texto e declara ALLOWDYNAMIC. O consumidor é compilado com -knp sem exceção.
+
+| Entrada | Observação reproduzida |
+|---|---|
+| Bloco literal com captura de n | 14 e depois 21 quando n muda de 2 para 3 |
+| Bloco criado por hb_macroBlock em outro módulo | 14 |
+| Símbolo criado por __dynsN2Sym em outro módulo | 14 |
+| "DoubleIt" após associar uma classe ao tipo CHARACTER | 14 |
+
+Uma captura mutável pode alterar o resultado sem alterar a identidade da
+variável capturada. O segundo bloco tem origem textual, embora ambos tenham
+ValType igual a B. Só a inspeção de quem construiu o bloco distingue os casos.
+
+O programa instala um método Eval na classe de CHARACTER que chama
+`Do( Self, n )`. A classe define o significado da string. Na configuração
+padrão, tanto o nome quanto a expressão textual passaram por erro 1004.
+A implementação de EVAL em src/vm/evalhb.c exige bloco. A transformação
+em include/hbexpra.c permite o envio de mensagem em src/vm/classes.c.
+Com a classe instalada, `Eval( "DoubleIt", 7 )` retornou 14 e
+`Eval( @Eval(), "DoubleIt", 7 )` chamou a função por referência e deu 1004.
+
+### Regras adicionais de -kn
+
+| Forma | Tratamento |
+|---|---|
+| Type(expressão) | E0079, exceto literal simples como "x", "m->x" ou "db->x" |
+| hb_threadStart | Ignora atributos numéricos literais iniciais. Aceita bloco literal ou referência direta em seguida |
+| hb_inetPeriodCallback | Permite consulta de um argumento e registro de bloco literal ou referência direta |
+| hb_hrbRun, hb_hrbLoad, hb_hrbDo, hb_hrbGetFunSym | E0079 para execução, carga e resolução de função em HRB |
+| hb_libLoad, hb_libGetFunSym, hb_dynCall | E0079 para carga e chamadas externas |
+| __dbgSendMsg | E0079 para envio de mensagem pelo depurador |
+
+A regra atua na construção da chamada antes da otimização. Abrange também
+referências como `@Do()`. A flag -kp cobre agora `@__mvPrivate()`.
+O teste policy.py verifica diagnósticos de compilação e exceções. Os casos
+de biblioteca nativa e callback de rede são testados sem carregar bibliotecas
+externas nem abrir conexões.
+
+Em indirect.prg, `Type( "Eval(b)" )` retornou N e incrementou o contador
+uma vez. Já `Type( "DoubleIt(7)" )` retornou UI sem incrementá-lo. A VM
+pode avaliar código ao determinar o tipo de uma expressão e trata funções
+de usuário de modo especial (src/rtl/type.c e src/vm/macro.c). Em início
+de comando, o mesmo texto pode virar __TypeFile pelo include/std.ch.
+O teste usa o resultado do pré-processador para distinguir os casos.
+
+No build multithread, hb_threadStart com atributo 0 e nome textual retornou
+14 via hb_threadJoin. Um módulo compilado de texto por hb_compileFromBuf
+e executado por hb_hrbRun também retornou 14. Esses testes executam apenas
+programas controlados. O índice não chama Type sobre texto do usuário.
+
+### Riscos que permanecem para refatoração
+
+1. Um módulo autorizado pode receber um nome ou devolver um símbolo ou
+   bloco. A chamada no consumidor não revela a origem. Bancos de dados,
+   parâmetros externos e código de terceiros podem guardar nomes antigos.
+2. A classe do receptor pode variar, inclusive para escalares. Métodos
+   Eval, Exec, mensagens resolvidas em execução e mudanças na hierarquia
+   podem redirecionar a chamada. Símbolos e blocos também podem chegar a
+   callbacks como AEval, sem um Eval explícito no consumidor.
+3. A regra por primitiva não examina todo o código da RTL. src/rdd/dbtotal.prg,
+   src/rtl/achoice.prg, src/rtl/dbedit.prg e src/rtl/treport.prg contêm
+   conversões de texto em bloco. Índices e filtros podem usar expressões
+   compiladas pelo RDD. Esses caminhos foram identificados por leitura.
+4. Em implicit.prg, com -knp -w3 -es2, tanto a atribuição a m->FreshName
+   quanto __mvPut criaram variáveis de escopo 2 (HB_MV_PRIVATE_GLOBAL,
+   include/hbmemvar.ch). A presença de uma memvar anterior pode mudar o
+   efeito da escrita. -kp não proíbe todas as escritas em memvars.
+5. Strings de reflexão como hb_IsFunction, __objHasMsg e referências
+   simples de Type podem mudar de significado sem executar uma função.
+   Uma renomeação pode afetar também o destino que já usa o nome novo.
+6. Um .ch pode transformar um identificador em texto ou mudar o vínculo
+   conforme o perfil de compilação. É preciso revisar consumidores e
+   configurações. A origem do token permite apontar o argumento correto.
+
+Há falsos positivos possíveis com blocos passados em variáveis, atributos
+calculados de threads, expressões de Type apenas consultivas e funções
+homônimas. As regras são opcionais. O índice registra indícios sem
+autorizar alterações nem vetar o projeto inteiro.

@@ -36,6 +36,12 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     decl = module("PRIVATE x\n   ? m->x").replace(" c, b, o ", "")
     for stmt in ('Do( c )', 'hb_ExecFromArray( { c, 7 } )', 'hb_macroBlock( c )',
                  'Eval( __dynsN2Sym( c ), 7 )', '__objSendMsg( o, c )',
+                 '? Type( "Eval(b)" )', '? Type( c )', '? Type( "x->(Eval(b))" )', 'hb_threadStart( 0, 0, c )',
+                 'hb_threadStart( "F" )', 'hb_hrbRun( c )', 'hb_hrbDo( c )',
+                 'hb_hrbLoad( c )', 'hb_hrbGetFunSym( o, c )', 'hb_libLoad( c )',
+                 'hb_libGetFunSym( o, c )', 'hb_dynCall( c )', '__dbgSendMsg( 0, o, c )',
+                 'hb_inetPeriodCallback( o, { c } )', 'Eval( @Do(), c )',
+                 'Eval( @hb_macroBlock(), c )', 'Eval( @__dynsN2Sym(), c )',
                  '? &( c )', '? &c.( 7 )', '? Eval( {|| &c } )',
                  '? o:&c.( 7 )', '? "&unknown."', 'Do( "Foo" )'):
         source = module(stmt)
@@ -44,13 +50,18 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
         compile_source(source, ("-kp",))
     for stmt in ('Eval( b )', 'Eval( {|| 42 } )', 'Do( {|| 42 } )',
                  'Do( @Foo() )', 'hb_ExecFromArray( {|| 1 }, {} )',
-                 'o:Do( c )', '? "Do( c )"', '? m->x'):
+                 '? Type( "x" )', '? Type( "m->x" )', '? Type( "db->x" )', 'ValType( b )', 'hb_threadStart( 0, {|| 1 } )',
+                 'hb_threadStart( @Foo() )', 'hb_inetPeriodCallback( o )',
+                 'hb_inetPeriodCallback( o, {|| 1 } )', 'o:Do( c )', '? "Do( c )"', '? m->x'):
         source = module(stmt)
         assert compile_source(source) == compile_source(source, ())
     compile_source(module('? "&unknown."'), ("-kn", "-km"))
+    # std.ch expands statement TYPE into __TypeFile, not the Type() function.
+    compile_source(module('Type( "Eval(b)" )'))
     compile_source(decl, ("-w3", "-es2"))
     compile_source(decl.replace("PRIVATE x", "PRIVATE x := 1"), ("-w3", "-es2"), ("W0002",))
     compile_source(module("? x").replace(" c, b, o ", ""), ("-w3", "-es2"), ("W0001",))
+    compile_source(module('Eval( @__mvPrivate(), "v" )'), errors=("E0080",))
     compile_source(decl, errors=("E0080",))
     compile_source(module("PRIVATE y := 1"), errors=("E0080",))
     compile_source(private + decl)

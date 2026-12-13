@@ -109,6 +109,10 @@ def inspect_dispatch(tree, work):
             if node["receiver"]:
                 visit(node["receiver"], env)
             return
+        if kind == "MethodCall" and node["callee"].get("kind") == "Message":
+            selector = node["callee"]["selector"]
+            if name(selector) in ("EVAL", "EXEC"):
+                record("message-" + name(selector).lower(), selector, {"status": "unknown-receiver"})
         if kind == "Call":
             callee, args = node["callee"], node["arguments"]
             fn = name(callee)
@@ -126,6 +130,19 @@ def inspect_dispatch(tree, work):
                 by_name("symbol-lookup", callee, arg, env)
             elif fn == "__OBJSENDMSG" and len(args) >= 2:
                 by_name("object-message", callee, args[1], env)
+            elif fn == "TYPE":
+                # The macro probe is compile-only. Never call Type on project text.
+                record("type-expression", callee, compile_text(text_value(arg, env)), arg)
+            elif fn == "HB_THREADSTART":
+                target = next((a for a in args if a["kind"] not in ("Integer", "Double")), {})
+                by_name("thread-start", callee, target, env)
+            elif fn in ("HB_HRBGETFUNSYM", "HB_LIBGETFUNSYM") and len(args) >= 2:
+                by_name("module-symbol", callee, args[1], env)
+            elif fn == "__DBGSENDMSG" and len(args) >= 3:
+                by_name("debug-message", callee, args[2], env)
+            elif fn in ("HB_HRBLOAD", "HB_HRBRUN", "HB_HRBDO", "HB_LIBLOAD", "HB_DYNCALL",
+                        "HB_COMPILEFROMBUF", "__CLSASSOCTYPE", "HB_EXECMSG", "HB_INETPERIODCALLBACK"):
+                record(fn.lower(), callee, {"status": "runtime-dependent"})
             elif fn == "HB_EXECFROMARRAY":
                 if len(args) == 1 and arg.get("kind") == "Array":
                     packed = arg["children"]

@@ -41,6 +41,14 @@ for module in ("binding", "objects", "dispatch"):
     build(module)
 assert run("binding").split() == ["14", "21", "14", "14"]
 assert run("objects").split() == ["28", "35", "35", "35"]
+# Invoke() receives a closure, a macro block, a symbol and a scalar object.
+build("consumer", "origin.prg", "-knp")
+assert run("consumer").split() == ["14", "21", "14", "14", "14", "14", "1004"]
+# -kp checks explicit creation. Both implicit writes report HB_MV_PRIVATE_GLOBAL.
+build("implicit", "-knp", "-w3", "-es2")
+assert run("implicit").split() == ["2", "3", "2", "4"]
+build("indirect", "-mt")
+assert run("indirect").split() == ["N", "1", "UI", "1", "14", "14"]
 build("local", reject=True)
 build("local", "-kd")
 assert run("local").split() == ["14"]
@@ -72,7 +80,12 @@ build("updated")
 assert report("updated", "NewPrice") == dict(expected, external="14")
 assert report("updated", "DynPrice") == dict(expected, external="ERR1001")
 
+indirect = scan("indirect")
+assert any(s["mode"] == "thread-start" and s.get("candidate") == "DOUBLEIT" for s in indirect)
+assert {"type-expression", "hb_hrbrun", "hb_compilefrombuf"} <= {s["mode"] for s in indirect}
+assert any(s["mode"] == "__clsassoctype" for s in scan("origin"))
 sites = scan("dispatch")
+assert any(s["mode"] == "message-exec" for s in sites)
 assert [s["status"] for s in sites if s["mode"] == "do"] == [
     "name-candidate", "non-identifier", "name-candidate", "unresolved"]
 header, = [s for s in sites if s.get("stringifiedFrom")]

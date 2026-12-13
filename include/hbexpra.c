@@ -98,6 +98,71 @@ HB_SIZE hb_compExprListEval2( HB_COMP_DECL, PHB_EXPR pExpr1, PHB_EXPR pExpr2, PH
    }
    return nLen;
 }
+
+/* Inspect original calls before Eval() is lowered to a message send.
+ * This is a source policy, not a type inference pass. */
+static HB_BOOL hb_compDynamicCall( const char * szName, PHB_EXPR pArg )
+{
+   static const char * const s_names[] =
+   {
+      "HB_MACROBLOCK", "__DYNSN2SYM", "__OBJSENDMSG", "__DBGSENDMSG",
+      "HB_HRBGETFUNSYM", "HB_HRBLOAD", "HB_HRBRUN", "HB_HRBDO",
+      "HB_LIBGETFUNSYM", "HB_LIBLOAD", "HB_DYNCALL"
+   };
+   HB_SIZE n;
+
+   if( strcmp( szName, "TYPE" ) == 0 )
+   {
+      /* Limit the exception to a literal name or alias->name.
+       * In particular, Type("Eval(b)") can run b. */
+      if( pArg && pArg->ExprType == HB_ET_STRING )
+      {
+         const char * szText = pArg->value.asString.string;
+         HB_SIZE nLen = pArg->nLength;
+         HB_BOOL fAlias = HB_FALSE;
+
+         n = 0;
+         while( n < nLen && HB_ISFIRSTIDCHAR( szText[ n ] ) )
+         {
+            ++n;
+            while( n < nLen && HB_ISNEXTIDCHAR( szText[ n ] ) )
+               ++n;
+            if( n == nLen )
+               return HB_FALSE;
+            if( fAlias || nLen - n < 3 || szText[ n ] != '-' || szText[ n + 1 ] != '>' )
+               break;
+            fAlias = HB_TRUE;
+            n += 2;
+         }
+      }
+      return HB_TRUE;
+   }
+
+   if( strcmp( szName, "HB_THREADSTART" ) == 0 )
+   {
+      /* Like the VM, skip leading numeric attributes when literal. */
+      while( pArg && pArg->ExprType == HB_ET_NUMERIC )
+         pArg = pArg->pNext;
+   }
+   else if( strcmp( szName, "HB_INETPERIODCALLBACK" ) == 0 )
+   {
+      if( pArg && ! pArg->pNext )
+         return HB_FALSE;  /* query only */
+      if( pArg )
+         pArg = pArg->pNext;
+   }
+   else if( strcmp( szName, "DO" ) != 0 && strcmp( szName, "HB_EXECFROMARRAY" ) != 0 )
+   {
+      for( n = 0; n < HB_SIZEOFARRAY( s_names ); ++n )
+      {
+         if( strcmp( szName, s_names[ n ] ) == 0 )
+            return HB_TRUE;
+      }
+      return HB_FALSE;
+   }
+
+   return ! pArg || ( pArg->ExprType != HB_ET_CODEBLOCK && pArg->ExprType != HB_ET_FUNREF );
+}
 #endif
 
 /* Create function call
@@ -135,17 +200,14 @@ PHB_EXPR hb_compExprNewFunCall( PHB_EXPR pName, PHB_EXPR pParms, HB_COMP_DECL )
        */
 
 #if ! defined( HB_MACRO_SUPPORT )
-      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic )
-      {
-         const char * szName = pName->value.asSymbol.name;
-         PHB_EXPR pFirst = pParms ? pParms->value.asList.pExprList : NULL;
-         if( strcmp( szName, "HB_MACROBLOCK" ) == 0 ||
-             strcmp( szName, "__DYNSN2SYM" ) == 0 ||
-             strcmp( szName, "__OBJSENDMSG" ) == 0 ||
-             ( ( strcmp( szName, "DO" ) == 0 || strcmp( szName, "HB_EXECFROMARRAY" ) == 0 ) &&
-               ( ! pFirst || ( pFirst->ExprType != HB_ET_CODEBLOCK && pFirst->ExprType != HB_ET_FUNREF ) ) ) )
-            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, szName, NULL );
-      }
+      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic &&
+          hb_compDynamicCall( pName->value.asSymbol.name, pParms ? pParms->value.asList.pExprList : NULL ) )
+         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED,
+                          pName->value.asSymbol.name, NULL );
+      /* A function reference can avoid the normal PRIVATE emission path. */
+      if( HB_COMP_PARAM->fNoPrivate && ! HB_COMP_PARAM->fAllowPrivate &&
+          strcmp( pName->value.asSymbol.name, "__MVPRIVATE" ) == 0 )
+         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_PRIVATE_DISABLED, NULL, NULL );
 #endif
       HB_TRACE( HB_TR_DEBUG, ( "hb_compExprNewFunCall(%s)", pName->value.asSymbol.name ) );
 
