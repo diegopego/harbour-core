@@ -630,6 +630,12 @@ typedef struct
    PHB_PP_INC_FUNC    pIncFunc;     /* function to register included files */
    PHB_PP_INLINE_FUNC pInLineFunc;  /* function for hb_inLine(...) {...} blocks */
    PHB_PP_SWITCH_FUNC pSwitchFunc;  /* function for compiler switches with #pragma ... */
+   /* Optional internal observer for one result marker. Borrowed data only.
+    * Input spans [pFirstToken,pNextExpr), output ends at NULL at call time.
+    * Do not modify tokens, retain pointers or re-enter the preprocessor. */
+   void ( * pMarkerFunc )( void * cargo, const HB_PP_TOKEN * pMarker,
+                           HB_USHORT usMatch, const HB_PP_RESULT * pInput,
+                           const HB_PP_TOKEN * pOutput );
 }
 HB_PP_STATE, * PHB_PP_STATE;
 

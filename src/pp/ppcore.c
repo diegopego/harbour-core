@@ -4249,6 +4249,7 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
                                             PHB_PP_TOKEN pMatch, HB_USHORT usMatch )
 {
    PHB_PP_RESULT pMarkerResult = hb_pp_matchResultGet( pRule, usMatch, pMatch->index );
+   PHB_PP_TOKEN * pStart = pResultPtr;
    PHB_PP_TOKEN pToken, pStop;
 
    if( HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_RMARKER_REGULAR )
@@ -4329,6 +4330,9 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
    {
       /* TODO? internal error? */
    }
+
+   if( pState->pMarkerFunc && pMarkerResult && pStart != pResultPtr )
+      pState->pMarkerFunc( pState->cargo, pMatch, usMatch, pMarkerResult, *pStart );
 
    return pResultPtr;
 }
