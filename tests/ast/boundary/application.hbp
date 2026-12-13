@@ -1,0 +1,8 @@
+-shared
+-knp
+-gtstd
+-oapplication
+main.prg
+pricing.prg
+-L.
+-lisolated

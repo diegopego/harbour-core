@@ -105,7 +105,9 @@ static HB_BOOL hb_compDynamicCall( const char * szName, PHB_EXPR pArg )
 {
    static const char * const s_names[] =
    {
-      "HB_MACROBLOCK", "__DYNSN2SYM", "__OBJSENDMSG", "__DBGSENDMSG",
+      "EVAL", "AEVAL", "DBEVAL", "HB_HEVAL", "HB_WAEVAL", "HB_MLEVAL",
+      "HB_MUTEXEVAL", "HB_EXECMSG", "HB_FORNEXT", "DO", "HB_EXECFROMARRAY",
+      "HB_THREADSTART", "HB_MACROBLOCK", "__DYNSN2SYM", "__OBJSENDMSG", "__DBGSENDMSG",
       "HB_COMPILE", "HB_COMPILEBUF", "HB_COMPILEFROMBUF",
       "HB_HRBGETFUNSYM", "HB_HRBLOAD", "HB_HRBRUN", "HB_HRBDO",
       "HB_LIBGETFUNSYM", "HB_LIBLOAD", "HB_DYNCALL"
@@ -139,30 +141,17 @@ static HB_BOOL hb_compDynamicCall( const char * szName, PHB_EXPR pArg )
       return HB_TRUE;
    }
 
-   if( strcmp( szName, "HB_THREADSTART" ) == 0 )
-   {
-      /* Like the VM, skip leading numeric attributes when literal. */
-      while( pArg && pArg->ExprType == HB_ET_NUMERIC )
-         pArg = pArg->pNext;
-   }
-   else if( strcmp( szName, "HB_INETPERIODCALLBACK" ) == 0 )
-   {
-      if( pArg && ! pArg->pNext )
-         return HB_FALSE;  /* query only */
-      if( pArg )
-         pArg = pArg->pNext;
-   }
-   else if( strcmp( szName, "DO" ) != 0 && strcmp( szName, "HB_EXECFROMARRAY" ) != 0 )
-   {
-      for( n = 0; n < HB_SIZEOFARRAY( s_names ); ++n )
-      {
-         if( strcmp( szName, s_names[ n ] ) == 0 )
-            return HB_TRUE;
-      }
-      return HB_FALSE;
-   }
+   /* No distinction between literal, received and compiled code blocks.
+    * A one-argument callback query does not register a new target. */
+   if( strcmp( szName, "HB_INETPERIODCALLBACK" ) == 0 )
+      return ! pArg || pArg->pNext != NULL;
 
-   return ! pArg || ( pArg->ExprType != HB_ET_CODEBLOCK && pArg->ExprType != HB_ET_FUNREF );
+   for( n = 0; n < HB_SIZEOFARRAY( s_names ); ++n )
+   {
+      if( strcmp( szName, s_names[ n ] ) == 0 )
+         return HB_TRUE;
+   }
+   return HB_FALSE;
 }
 #endif
 

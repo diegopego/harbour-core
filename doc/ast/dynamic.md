@@ -141,12 +141,14 @@ adaptador pode traduzir chaves externas para chamadas diretas conhecidas.
 
 ### Alcance e limites
 
-- A flag -kn detecta a sintaxe de macro com &, substituição de macrotext
-  quando o compilador a emite e chamadas diretas a hb_macroBlock,
-  __dynsN2Sym, __objSendMsg, Do e hb_ExecFromArray. Nos dois últimos casos
-  admite um bloco literal ou referência de função direta no primeiro
-  argumento. Uma variável contendo um bloco continua sujeita à regra em
-  Do e hb_ExecFromArray. A sintaxe Eval(b) continua permitida.
+- A flag -kn exige isolamento de Eval, :Eval e :Exec mesmo quando o
+  argumento é um bloco literal ou referência de função direta. Também
+  restringe AEval, dbEval, hb_HEval, hb_waEval, hb_MLEval, hb_mutexEval,
+  hb_execMsg, hb_forNext, Do e hb_ExecFromArray, sem inferir o receptor.
+  Continua detectando a sintaxe de macro com &, a emissão de macrotext,
+  hb_macroBlock, __dynsN2Sym, __objSendMsg e as funções de compilação.
+  A lista de funções está em hb_compDynamicCall, em include/hbexpra.c.
+  As mensagens são identificadas após o pré-processamento em complex.c.
 - O critério é sintático. Um método o:Do(c) não aciona a regra de Do(c).
   Símbolos recebidos de fora, chamadas indiretas, APIs adicionais, código
   nativo e serviços encapsulados podem escapar da lista. O pragma é uma
@@ -168,7 +170,7 @@ inclui o compilador de linha de comando e o embutido em hbmk2.
 
 Em tests/ast/dynamic/consumer.prg a mesma linha `Eval( x, 7 )` recebe
 quatro tipos de entrada. O módulo origin.prg concentra as operações com
-texto e declara ALLOWDYNAMIC. O consumidor é compilado com -knp sem exceção.
+texto e declara ALLOWDYNAMIC. Este teste de semântica usa o compilador padrão. Com -kn, o consumidor também precisa isolar Eval.
 
 | Entrada | Observação reproduzida |
 |---|---|
@@ -194,8 +196,8 @@ Com a classe instalada, `Eval( "DoubleIt", 7 )` retornou 14 e
 | Forma | Tratamento |
 |---|---|
 | Type(expressão) | E0079, exceto literal simples como "x", "m->x" ou "db->x" |
-| hb_threadStart | Ignora atributos numéricos literais iniciais. Aceita bloco literal ou referência direta em seguida |
-| hb_inetPeriodCallback | Permite consulta de um argumento e registro de bloco literal ou referência direta |
+| hb_threadStart | Requer módulo manual, inclusive com bloco literal |
+| hb_inetPeriodCallback | Permite consulta de um argumento. Registro exige módulo manual |
 | hb_hrbRun, hb_hrbLoad, hb_hrbDo, hb_hrbGetFunSym | E0079 para execução, carga e resolução de função em HRB |
 | hb_libLoad, hb_libGetFunSym, hb_dynCall | E0079 para carga e chamadas externas |
 | __dbgSendMsg | E0079 para envio de mensagem pelo depurador |

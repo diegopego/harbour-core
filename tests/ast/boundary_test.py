@@ -1,5 +1,6 @@
 """Module policy and a stable public interface, including an embedded compiler."""
 from pathlib import Path
+import os
 import shutil
 import subprocess
 import sys
@@ -25,13 +26,34 @@ def run():
     return subprocess.check_output([project / "example"], cwd=project, timeout=10).split()
 
 
+def run_shared():
+    # Build one library without a second VM. Both targets enforce the same policy.
+    mk = tools / "hbmk2"
+    for target in ("isolated.hbp", "application.hbp"):
+        subprocess.run([mk, target, "-q0", "-quiet"], cwd=project, timeout=30, check=True)
+    lib = tools.parents[2] / "lib" / tools.parent.name / tools.name
+    env = dict(os.environ, LD_LIBRARY_PATH=os.pathsep.join((str(project), str(lib))))
+    return subprocess.check_output([project / "application"], cwd=project, env=env, timeout=10).split()
+
+
+# A received block must not be evaluated outside the adapter.
+original = main.read_bytes()
+main.write_text("PROCEDURE Main( b )\n   OutStd( Eval( b, 7, 3 ) )\n   RETURN\n")
+rejected, _, authorized = scan()["modules"]
+assert rejected["mode"] == "invalid" and authorized["mode"] == "manual"
+assert any("E0079" in d and "EVAL" in d for d in rejected["diagnostics"])
+main.write_bytes(original)
 report = scan()
 ordinary, service, manual = report["modules"]
 assert [m["mode"] for m in report["modules"]] == ["ordinary", "ordinary", "manual"]
 assert manual["allowDynamic"] and "localCandidates" not in manual
 assert report["includes"] == [dict(file=str(header), consumers=sorted([str(main), str(adapter)]),
                                    manualConsumers=[str(adapter)])]
-assert run() == [b"14", b"14", b"U"]
+assert run() == [b"14", b"14", b"21", b"U"]
+
+if sys.platform.startswith("linux") and (tools.parents[2] / "lib" / tools.parent.name / tools.name / "libharbour.so").exists():
+    assert run_shared() == [b"14", b"14", b"21", b"U"]
+    print("OK shared library: concatenated block, two arguments, one Harbour VM")
 
 # Exercise a compiler-selected local and a known internal function in this fixture.
 rate, = [e for e in service["localCandidates"] if e["name"] == "NRATE"]
@@ -41,7 +63,7 @@ for start, end in reversed(rate["spans"]):
     assert raw[start:end] == b"nRate"
     raw = raw[:start] + b"nFactor" + raw[end:]
 pricing.write_bytes(raw.replace(b"NetPrice", b"CalculatePrice"))
-assert run() == [b"14", b"14", b"U"]
+assert run() == [b"14", b"14", b"21", b"U"]
 assert adapter.read_bytes() == (src / adapter.name).read_bytes()
 assert header.read_bytes() == (src / header.name).read_bytes()
 

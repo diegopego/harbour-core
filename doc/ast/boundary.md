@@ -7,19 +7,28 @@ no projeto hbmk2, ou -knp para acrescentar a restrição de PRIVATE.
 
 ## Exemplo executável
 
-Com o hbmk2 desta branch no PATH, a partir da raiz do repositório execute
+Com o Harbour desta branch já compilado em Linux/GCC, execute na raiz
+do repositório. Os dois projetos hbmk2 usam -knp. Somente adapter.prg
+tem a permissão explícita. A biblioteca compartilha a VM da aplicação.
 
 ```sh
+export PATH="$PWD/bin/linux/gcc:$PATH"
+export LD_LIBRARY_PATH="$PWD/lib/linux/gcc${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 cd tests/ast/boundary
-hbmk2 main.prg pricing.prg adapter.prg -knp -gtstd -oexample
-./example
+hbmk2 isolated.hbp
+hbmk2 application.hbp
+LD_LIBRARY_PATH="$PWD:$LD_LIBRARY_PATH" ./application
 ```
 
-O resultado é `14 14 U`. Os fontes ilustram o caso em que um sistema
-legado precisa aceitar despacho por nome e um módulo compilado em memória.
+O resultado é `14 14 21 U`. A aplicação usa apenas chaves de serviço e
+valores. A biblioteca oferece uma função pública, RunService. Ela executa
+a chamada por nome, o módulo compilado em memória ou o bloco montado por
+concatenação e recebe argumentos separados. O último resultado mostra a
+rejeição de uma chave desconhecida. A multiplicação é apenas um exemplo
+controlado. Em código novo, para uma regra fixa basta uma função comum.
 
 - [main.prg](../../tests/ast/boundary/main.prg) pede um serviço por chave.
-- [services.ch](../../tests/ast/boundary/services.ch) define PRICE e FORMULA.
+- [services.ch](../../tests/ast/boundary/services.ch) define PRICE, FORMULA e DISCOUNT.
 - [adapter.prg](../../tests/ast/boundary/adapter.prg) declara
   `#pragma ALLOWDYNAMIC(ON)` antes de incluir o cabeçalho. Resolve apenas as
   chaves previstas e devolve o resultado. A chave desconhecida ApiPrice
@@ -34,6 +43,20 @@ legados. Evite interfaces genéricas como Run(cCodigo) e Invoke(cNome).
 Elas espalham os nomes ou o código textual pelos consumidores. Devolver um
 bloco compilado, um símbolo ou um objeto que altera o sentido de Eval também
 transfere parte do comportamento dinâmico ao chamador.
+
+## Regra de isolamento
+
+O perfil -kn veda Eval inclusive em `Eval( {|| 1} )`, `Eval( b, n )`
+e `Eval( @Foo(), n )`. Também veda as mensagens :Eval e :Exec e os
+callbacks enumerados em [dynamic.md](dynamic.md). Um método de negócio
+homônimo pode ser afetado. A criação de um bloco literal isoladamente
+continua permitida. A validação ocorre após o pré-processamento, inclusive
+quando um comando .ch produz a chamada.
+
+O pragma é local ao .prg raiz. Não se propaga aos demais fontes da mesma
+biblioteca. O compilador não obriga o uso de uma biblioteca física nem
+proíbe outro módulo de declarar sua própria exceção. Verifique a lista
+manual no inventário do projeto para controlar essa convenção.
 
 ## Verificar o conjunto de módulos
 

@@ -34,7 +34,15 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     private = "#pragma ALLOWPRIVATE(ON)\n"
     dynamic = module("Do( c )")
     decl = module("PRIVATE x\n   ? m->x").replace(" c, b, o ", "")
-    for stmt in ('Do( c )', 'hb_ExecFromArray( { c, 7 } )', 'hb_macroBlock( c )',
+    for stmt in ('Eval( b )', 'Eval( {|| 42 } )', 'Eval( @Foo(), 7 )', 'Eval( "Foo", 7 )',
+                 'b:eVaL( 7 )', 'b:Exec( 7 )', '? b:Eval', '::Eval( 7 )',
+                 'WITH OBJECT o\n      :Eval( 7 )\n   END WITH',
+                 'AEval( { 1 }, b )', 'dbEval( b )', 'hb_HEval( {=>}, b )',
+                 'hb_waEval( 1, b )', 'hb_MLEval( c, b )', 'hb_mutexEval( o, b )',
+                 'hb_execMsg( c, o )', 'hb_forNext( 1, 2, b )',
+                 'Do( {|| 42 } )', 'Do( @Foo() )', 'hb_ExecFromArray( {|| 1 }, {} )',
+                 'hb_threadStart( 0, {|| 1 } )', 'hb_threadStart( @Foo() )',
+                 'hb_inetPeriodCallback( o, {|| 1 } )', 'Do( c )', 'hb_ExecFromArray( { c, 7 } )', 'hb_macroBlock( c )',
                  'Eval( __dynsN2Sym( c ), 7 )', '__objSendMsg( o, c )',
                  '? Type( "Eval(b)" )', '? Type( c )', '? Type( "x->(Eval(b))" )', 'hb_threadStart( 0, 0, c )',
                  'hb_compileFromBuf( c )', 'hb_compileBuf( c )', 'hb_compile( c )',
@@ -49,11 +57,9 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
         compile_source(source, errors=("E0079",))
         assert compile_source(allow + source) == compile_source(allow + source, ())
         compile_source(source, ("-kp",))
-    for stmt in ('Eval( b )', 'Eval( {|| 42 } )', 'Do( {|| 42 } )',
-                 'Do( @Foo() )', 'hb_ExecFromArray( {|| 1 }, {} )',
-                 '? Type( "x" )', '? Type( "m->x" )', '? Type( "db->x" )', 'ValType( b )', 'hb_threadStart( 0, {|| 1 } )',
-                 'hb_threadStart( @Foo() )', 'hb_inetPeriodCallback( o )',
-                 'hb_inetPeriodCallback( o, {|| 1 } )', 'o:Do( c )', '? "Do( c )"', '? m->x'):
+    for stmt in ('? Type( "x" )', '? Type( "m->x" )', '? Type( "db->x" )',
+                 'ValType( b )', 'hb_inetPeriodCallback( o )', 'o:Do( c )',
+                 '? "Eval( c )"', '? m->x', 'b := {|x| x * 2 }', 'Foo( c )'):
         source = module(stmt)
         assert compile_source(source) == compile_source(source, ())
     compile_source(module('? "&unknown."'), ("-kn", "-km"))
@@ -68,6 +74,8 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     compile_source(private + decl)
     compile_source(allow + decl, errors=("E0080",))
     compile_source(private + dynamic, errors=("E0079",))
+    compile_source(private + module("Eval( b )"), errors=("E0079",))
+    compile_source(module("Foo( @Eval() )"), errors=("E0079",))
     compile_source(allow + private + module("PRIVATE x\n   Do( c )"))
     compile_source(dynamic, ("-kn", "-kn-"))
     compile_source(decl, ("-kp", "-kp-"))
@@ -78,9 +86,12 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     (work / "outer.ch").write_text('#include "nested.ch"\n')
     header = '#include "outer.ch"\n'
     use = header + module("INVOKE Foo")
-    compile_source(header + module("Eval( b )"))
+    compile_source(header + module("Foo( b )"))
     compile_source(use, errors=("E0079", "sample.prg(3)"))
     compile_source(allow + use)
+    (work / "nested.ch").write_text('#xcommand APPLY <b> => Eval( <b>, 7 )\n')
+    compile_source(header + module("APPLY b"), errors=("E0079", "sample.prg(3)"))
+    compile_source(allow + header + module("APPLY b"))
     (work / "nested.ch").write_text(allow)
     compile_source(header + dynamic, errors=("E0024", "E0079"))
     (work / "nested.ch").write_text(private)

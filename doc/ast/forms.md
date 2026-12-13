@@ -6,6 +6,11 @@ Os rótulos da primeira coluna correspondem à [saída esperada](../../tests/ast
 A matriz cobre famílias de sintaxe e os 14 opcodes HB_P_MACRO* da revisão
 testada. Combinações de bibliotecas, objetos, dados e opções são abertas.
 
+Os exemplos de semântica usam o modo normal. Com -kn, Eval e as
+primitivas de despacho listadas em [dynamic.md](dynamic.md) pertencem
+a módulos manuais. A matriz serve para entender o legado e orientar a
+extração. Nenhum resultado desta matriz libera Eval num módulo comum.
+
 ## Primeiro escolha o símbolo
 
 Considere o trecho do teste com três declarações independentes.

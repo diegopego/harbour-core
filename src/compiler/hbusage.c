@@ -128,7 +128,7 @@ void hb_compPrintModes( HB_COMP_DECL )
       "\n          d[-]            accept macros with declared symbols",
       "\n          m[+]            turn off macrotext substitution",
       "\n          j[+]            turn off jump optimization in pcode",
-      "\n          n[-]            reject macro expansion and dynamic dispatch primitives",
+      "\n          n[-]            isolate Eval, macro expansion and dynamic dispatch",
       "\n          p[-]            reject PRIVATE declarations",
       "\n          ?               this info",
       "\n"

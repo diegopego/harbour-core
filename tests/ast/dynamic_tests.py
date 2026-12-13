@@ -42,7 +42,7 @@ for module in ("binding", "objects", "dispatch"):
 assert run("binding").split() == ["14", "21", "14", "14"]
 assert run("objects").split() == ["28", "35", "35", "35"]
 # Invoke() receives a closure, a macro block, a symbol and a scalar object.
-build("consumer", "origin.prg", "-knp")
+build("consumer", "origin.prg")
 assert run("consumer").split() == ["14", "21", "14", "14", "14", "14", "1004"]
 # -kp checks explicit creation. Both implicit writes report HB_MV_PRIVATE_GLOBAL.
 build("implicit", "-knp", "-w3", "-es2")
