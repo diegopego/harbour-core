@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/../.."
+tmp=$(mktemp -d "$PWD/tests/ast/run.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT
+export TMPDIR="$tmp"
+target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
+${CC:-cc} -Wall -Wextra -DHB_PP_ORIGIN_TEST -Iinclude tests/ast/origins.c \
+   src/pp/ppcore.c -L"lib/$target" -lhbnortl -lhbcommon -lm -lrt -o "$tmp/origins"
+python3 tests/ast/complex.py "$tmp" "$PWD/bin/$target"

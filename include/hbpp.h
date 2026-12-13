@@ -391,6 +391,9 @@ typedef struct _HB_PP_TOKEN
    HB_SIZE   spaces;                /* leading spaces for stringify */
    HB_USHORT type;                  /* token type, see HB_PP_TOKEN_* */
    HB_USHORT index;                 /* index to match marker or 0 */
+#ifdef HB_PP_ORIGIN_TEST
+   HB_SIZE origin; /* standalone probe only, zero means unknown */
+#endif
 }
 HB_PP_TOKEN, * PHB_PP_TOKEN;
 
@@ -636,6 +639,10 @@ typedef struct
    void ( * pMarkerFunc )( void * cargo, const HB_PP_TOKEN * pMarker,
                            HB_USHORT usMatch, const HB_PP_RESULT * pInput,
                            const HB_PP_TOKEN * pOutput );
+#ifdef HB_PP_ORIGIN_TEST
+   void ( * pRuleFunc )( void *, const char *, HB_SIZE, HB_SIZE );
+   HB_SIZE ( * pOriginFunc )( void *, const char *, int, HB_SIZE, HB_SIZE );
+#endif
 }
 HB_PP_STATE, * PHB_PP_STATE;
 

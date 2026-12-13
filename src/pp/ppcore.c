@@ -485,6 +485,9 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
    pToken->spaces = nSpaces;
    pToken->type   = type;
    pToken->index  = 0;
+#ifdef HB_PP_ORIGIN_TEST
+   pToken->origin = 0;
+#endif
    pToken->pNext  = NULL;
    pToken->pMTokens = NULL;
 
@@ -509,6 +512,9 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
       pToken->type &= ~HB_PP_TOKEN_STATIC;
    }
    pToken->len = nLen;
+#ifdef HB_PP_ORIGIN_TEST
+   pToken->origin = 0;
+#endif
 }
 
 static PHB_PP_TOKEN hb_pp_tokenClone( PHB_PP_TOKEN pSource )
@@ -603,7 +609,19 @@ static void hb_pp_tokenAddNext( PHB_PP_STATE pState, const char * value, HB_SIZE
        HB_PP_TOKEN_TYPE( type ) == HB_PP_TOKEN_KEYWORD )
       pState->nSpaces = pState->nSpacesMin;
 #endif
-   hb_pp_tokenAdd( &pState->pNextTokenPtr, value, nLen, pState->nSpaces, type );
+#ifdef HB_PP_ORIGIN_TEST
+   if( type == HB_PP_TOKEN_KEYWORD && pState->pOriginFunc &&
+       pState->pFile->szFileName && pState->pFile->szFileName[ 0 ] )
+   {
+      PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
+      HB_SIZE column = ( HB_SIZE ) ( value - hb_membufPtr( pState->pBuffer ) );
+      hb_pp_tokenAdd( &pState->pNextTokenPtr, value, nLen, pState->nSpaces, type );
+      ( *slot )->origin = pState->pOriginFunc( pState->cargo, pState->pFile->szFileName,
+                                               pState->pFile->iCurrentLine, column, nLen );
+   }
+   else
+#endif
+      hb_pp_tokenAdd( &pState->pNextTokenPtr, value, nLen, pState->nSpaces, type );
    pState->pFile->iTokens++;
    pState->fNewStatement = HB_FALSE;
 
@@ -4440,6 +4458,11 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
 
    /* store original matched token pointer */
    pSource = *pTokenPtr;
+
+#ifdef HB_PP_ORIGIN_TEST
+   if( pState->pRuleFunc && pRule->pMatch && pSource )
+      pState->pRuleFunc( pState->cargo, szType, pRule->pMatch->origin, pSource->origin );
+#endif
 
    /* Copy number of leading spaces from the first matched token
       to the first result token */
