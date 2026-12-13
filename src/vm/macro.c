@@ -1383,6 +1383,10 @@ void hb_macroGenPushSymbol( const char * szSymbolName, HB_BOOL bFunction, HB_COM
    HB_BYTE byBuf[ sizeof( PHB_DYNS ) + 1 ];
    PHB_DYNS pSym;
 
+#ifdef HB_MACRO_INDEX_TEST
+   if( bFunction )
+      fprintf( stderr, "function\t%s\n", szSymbolName );
+#endif
    if( HB_MACRO_DATA->Flags & HB_MACRO_GEN_TYPE )
    {
       /* we are determining the type of expression (called from Type() function)
@@ -1474,6 +1478,10 @@ void hb_macroGenPushTimeStamp( long lDate, long lTime, HB_COMP_DECL )
 /* sends a message to an object */
 void hb_macroGenMessage( const char * szMsgName, HB_BOOL bIsObject, HB_COMP_DECL )
 {
+#ifdef HB_MACRO_INDEX_TEST
+   if( szMsgName )
+      fprintf( stderr, "message\t%s\n", szMsgName );
+#endif
    if( szMsgName )
    {
       HB_BYTE byBuf[ sizeof( PHB_DYNS ) + 1 ];
