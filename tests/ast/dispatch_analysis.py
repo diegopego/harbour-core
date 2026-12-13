@@ -67,9 +67,15 @@ def inspect_dispatch(tree, work):
         return None
 
     def record(mode, token, detail, arg=None):
+        # Keep the spelling of the input variable separate from the name
+        # obtained by interpreting its value. Only the former has a span.
+        operand = expression(token) if token["kind"].startswith("Macro") else arg
         site = dict(routine=routine, mode=mode, source=token.get("source") or (token.get("name") or {}).get("source"), **detail)
         if arg and arg.get("stringifiedFrom"):
             site["stringifiedFrom"] = arg["stringifiedFrom"]
+        if operand and operand.get("kind") in ("MacroVariable", "Variable"):
+            ref = operand if operand["kind"] == "MacroVariable" else operand["name"]
+            site["inputVariable"] = dict(name=name(ref), source=ref.get("source"))
         sites.append(site)
 
     def by_name(mode, token, arg, env):
@@ -82,7 +88,7 @@ def inspect_dispatch(tree, work):
                 hint = {"status": "non-identifier"}
         record(mode, token, hint, arg)
 
-    def visit(node, env):
+    def visit(node, env, role=None):
         kind = node["kind"]
         if kind == "CodeBlock":
             # A block may outlive this frame. Names here are construction-time
@@ -96,11 +102,17 @@ def inspect_dispatch(tree, work):
             return
         if kind in ("MacroVariable", "MacroExpr", "MacroText"):
             source = expression(node)
-            if kind == "MacroExpr":
+            if role:
+                by_name(role, node, source, env)
+            elif kind == "MacroText":
+                record("composed-text", node, {"status": "runtime-dependent", "text": node.get("value")})
+            elif kind == "MacroExpr":
                 record("macro-expression", source or node, {"status": "deferred-or-immediate",
                        "atScan": compile_text(text_value(source, env))})
             else:
                 record("macro-substitution", node, compile_text(text_value(node, env)))
+        if kind == "String" and re.search(r"&[a-zA-Z_]", node.get("value", "")):
+            record("possible-string-substitution", node, {"status": "depends-on-macrotext-setting"})
         if kind == "Message" and node["selector"]["kind"].startswith("Macro"):
             selector = node["selector"]
             by_name("message", selector, expression(selector), env)
@@ -111,7 +123,7 @@ def inspect_dispatch(tree, work):
             return
         if kind == "MethodCall" and node["callee"].get("kind") == "Message":
             selector = node["callee"]["selector"]
-            if name(selector) in ("EVAL", "EXEC"):
+            if selector["kind"] == "Identifier" and name(selector) in ("EVAL", "EXEC"):
                 record("message-" + name(selector).lower(), selector, {"status": "unknown-receiver"})
         if kind == "Call":
             callee, args = node["callee"], node["arguments"]
@@ -163,7 +175,12 @@ def inspect_dispatch(tree, work):
                     arg.get("kind"), "unknown-receiver")
                 if arg.get("kind") == "Call" and name(arg["callee"]) == "__DYNSN2SYM":
                     status = "symbol-receiver"
-                record("eval", callee, {"status": status}, arg)
+                record("eval", callee, {"status": status, "receiverKind": arg.get("kind")}, arg)
+            elif fn in ("AEVAL", "DBEVAL", "HB_HEVAL"):
+                pos = 0 if fn == "DBEVAL" else 1
+                block = args[pos] if len(args) > pos else {}
+                record("callback-" + fn.lower(), callee, {"status": "callback",
+                       "receiverKind": block.get("kind")}, block)
         # A flow boundary prevents carrying assignments between alternatives.
         if kind in ("If", "ForEach", "ForNext", "Sequence", "DoWhile", "DoCase"):
             for child in children(node):
@@ -171,16 +188,29 @@ def inspect_dispatch(tree, work):
             env.clear()
             return
         for child in children(node):
-            visit(child, env)
+            child_role = None
+            if kind == "DoProc" and child["kind"].startswith("Macro"):
+                child_role = "macro-procedure"
+            elif kind in ("AliasVar", "AliasExpr"):
+                child_role = "macro-alias" if child is node["alias"] else "macro-aliased-name"
+            elif kind == "Assignment" and child is node["left"]:
+                child_role = "macro-write"
+            elif kind == "Unary" and node.get("operator") in ("++", "--"):
+                child_role = "macro-update"
+            elif kind == "ByReference":
+                child_role = "macro-reference"
+            elif kind == "ExtVarList" or (kind == "ExtVarDef" and child is node["children"][0]):
+                child_role = "macro-declaration"
+            visit(child, env, child_role)
         if kind in ("Declaration", "Assignment"):
             if kind == "Declaration":
                 key, rhs = name(node.get("name")), node.get("initializer")
             else:
-                key = name(node["left"])
+                key = name(node["left"]) if node["left"]["kind"] == "Variable" else None
                 rhs = node["right"] if node["operator"] == ":=" else None
             if key:
                 env[key] = text_value(rhs, env)
-        elif kind == "ByReference":
+        elif kind == "ByReference" and node["target"]["kind"] == "Variable":
             env.pop(name(node["target"]), None)
 
     for unit in tree["children"]:
