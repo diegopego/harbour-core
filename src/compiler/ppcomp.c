@@ -44,7 +44,22 @@
  *
  */
 
+#ifdef HB_COMP_BINDING_TEST
+#  define _HB_PP_INTERNAL
+#endif
 #include "hbcomp.h"
+
+#ifdef HB_COMP_BINDING_TEST
+static HB_SIZE hb_compSourceOrigin( void * cargo, const char * file, int line,
+                                    HB_SIZE column, HB_SIZE length )
+{
+   PHB_COMP pComp = ( PHB_COMP ) cargo;
+   HB_SIZE id = ++pComp->pLex->sourceCount;
+   fprintf( stderr, "src\t%lu\t%s\t%d\t%lu\t%lu\n", ( unsigned long ) id,
+            file, line, ( unsigned long ) column, ( unsigned long ) length );
+   return id;
+}
+#endif
 
 static void hb_pp_ErrorGen( void * cargo,
                             const char * const szMsgTable[],
@@ -402,6 +417,9 @@ void hb_compInitPP( HB_COMP_DECL, PHB_PP_OPEN_FUNC pOpenFunc )
                   HB_COMP_ISSUPPORTED( HB_COMPFLAG_HB_INLINE ) ?
                   hb_pp_hb_inLine : NULL, hb_pp_CompilerSwitch );
 
+#ifdef HB_COMP_BINDING_TEST
+      HB_COMP_PARAM->pLex->pPP->pOriginFunc = hb_compSourceOrigin;
+#endif
       if( HB_COMP_PARAM->iTraceInclude )
          hb_pp_setIncFunc( HB_COMP_PARAM->pLex->pPP, hb_pp_fileIncluded );
 

@@ -610,12 +610,19 @@ static void hb_pp_tokenAddNext( PHB_PP_STATE pState, const char * value, HB_SIZE
       pState->nSpaces = pState->nSpacesMin;
 #endif
 #ifdef HB_PP_ORIGIN_TEST
-   if( type == HB_PP_TOKEN_KEYWORD && pState->pOriginFunc &&
+   if( ( type == HB_PP_TOKEN_KEYWORD || type == HB_PP_TOKEN_MACROVAR ) &&
+       pState->pOriginFunc &&
        pState->pFile->szFileName && pState->pFile->szFileName[ 0 ] )
    {
       PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
       HB_SIZE column = ( HB_SIZE ) ( value - hb_membufPtr( pState->pBuffer ) );
       hb_pp_tokenAdd( &pState->pNextTokenPtr, value, nLen, pState->nSpaces, type );
+      /* The editable span of &name. excludes both macro delimiters. */
+      if( type == HB_PP_TOKEN_MACROVAR )
+      {
+         ++column;
+         nLen -= value[ nLen - 1 ] == '.' ? 2 : 1;
+      }
       ( *slot )->origin = pState->pOriginFunc( pState->cargo, pState->pFile->szFileName,
                                                pState->pFile->iCurrentLine, column, nLen );
    }

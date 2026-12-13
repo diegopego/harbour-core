@@ -436,6 +436,9 @@ typedef struct HB_EXPR_
    HB_EXPRTYPE ExprType;      /* internal expression type */
    HB_USHORT   ValType;       /* language level value type */
    struct HB_EXPR_ * pNext;   /* next expression in the list of expressions */
+#ifdef HB_COMP_BINDING_TEST
+   HB_SIZE origin, foldedOrigin; /* physical identifiers, zero if synthesized */
+#endif
 } HB_EXPR, * PHB_EXPR;
 
 typedef struct HB_ENUMERATOR_
@@ -731,6 +734,10 @@ typedef struct _HB_I18NTABLE
 typedef struct _HB_COMP_LEX
 {
    PHB_PP_STATE   pPP;
+#ifdef HB_COMP_BINDING_TEST
+   HB_SIZE        sourceCount, activeOrigin;
+   PHB_EXPR       activeExpr;
+#endif
    int            iState;
    int            iClose;
    int            iScope;

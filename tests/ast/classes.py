@@ -26,25 +26,6 @@ def compile_trace(verify=False):
                    tools / "harbour" if verify else None)
 
 
-def candidates():
-    origins, spans = {}, set()
-    trace = subprocess.check_output([work / "origins", module.name], cwd=project)
-    for row in trace.splitlines():
-        kind, key, *args = row.split(b"\t")
-        if kind == b"src":
-            origins[key] = args
-        elif kind == b"id" and args[0].upper() == b"CNOME":
-            file, line, column, length = origins[key]
-            path = project / file.decode()
-            require(path in (module, rules), path)
-            raw = path.read_bytes()
-            start = sum(map(len, raw.splitlines(True)[:int(line)-1])) + int(column)
-            end = start + int(length)
-            require(raw[start:end] == args[0], row)
-            spans.add((path, start, end))
-    return spans
-
-
 def output():
     subprocess.run([tools / "hbmk2", module.name, "-quiet", "-q0", "-w0",
                     "-gtstd", "-oreader"], cwd=project, check=True, timeout=30)
@@ -64,7 +45,7 @@ def plan():
                and e.name == b"CNOME" and e.symbol}
     require(len(targets) == 1, targets)
     target = targets.pop()
-    origins = associations(candidates(), compile_trace)
+    origins = associations(events, b"CNOME")
     own, shared = partition(origins, target)
     require(sum(e.symbol == target for group in origins.values() for e in group) ==
             sum(e.symbol == target for e in events), "lost child references")

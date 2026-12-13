@@ -58,6 +58,24 @@
 
 HB_EXTERN_BEGIN
 
+/* The parser copies the entire semantic value when reducing IdentName.
+ * Keep the source occurrence separate from the interned identifier. */
+#ifdef HB_COMP_BINDING_TEST
+#  define HB_COMP_AT_ORIGIN( id, action ) do { \
+      HB_SIZE previous = HB_COMP_PARAM->pLex->activeOrigin; \
+      HB_COMP_PARAM->pLex->activeOrigin = ( id ); \
+      action; \
+      HB_COMP_PARAM->pLex->activeOrigin = previous; \
+   } while( 0 )
+#  define HB_COMP_LEX_STRING  struct { const char * string; HB_SIZE origin; }
+#  define HB_COMP_LOCATE( expr, id ) hb_compLocatedExpr( expr, id )
+extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
+#else
+#  define HB_COMP_AT_ORIGIN( id, action ) action
+#  define HB_COMP_LEX_STRING  const char * string
+#  define HB_COMP_LOCATE( expr, id ) ( expr )
+#endif
+
 extern HB_ISIZ hb_compPCodeSize( PHB_HFUNC, HB_SIZE );
 extern void hb_compPCodeEval( PHB_HFUNC, const PHB_PCODE_FUNC *, void * );
 extern void hb_compPCodeTrace( PHB_HFUNC, const PHB_PCODE_FUNC *, void * );

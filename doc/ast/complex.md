@@ -44,7 +44,7 @@ O script complex.sh também compila um executável separado com HB_COMP_BINDING_
 
 A chave usada nos testes combina módulo, rotina, linha da declaração e posição original. Uma leitura de escopo zero significa que a busca não achou uma declaração estática. O valor efetivo da PRIVATE foi verificado pela execução dos exemplos. O compilador sozinho não determina esse valor.
 
-A associação entre intervalo físico e decisão semântica é experimental. Em uma cópia descartável, bindings.py substitui um candidato de cada vez por um nome de prova e recompila. A mudança de nome identifica os eventos correspondentes no fluxo original. O escopo é sempre lido do original. O teste rejeita mudanças de quantidade, rotina ou linha dos eventos e verifica a cobertura das referências esperadas. O custo é uma compilação adicional por candidato. A ordem de eventos ainda não é uma identidade persistente. Não usar este método para editar projetos externos.
+A associação agora é direta. O lexer guarda a origem no valor semântico do token e a gramática a transfere à expressão. O compilador emite a posição junto com a resolução da variável. Isso substitui a estratégia anterior de modificar e recompilar uma ocorrência por vez. Veja [Índice de origens](origins.md).
 
 ## Herança e comandos com hbclass.ch
 
@@ -57,5 +57,3 @@ O caso classes/reader.prg compila com os cabeçalhos hbclass.ch e hboo.ch do pr�
 | Renomear a local do filho após explicitar o argumento | Três edições no PRG. Saída idêntica, inclusive a chamada ao pai e o parâmetro de bloco |
 
 A conversão do comando é um controle positivo escrito para o exemplo. O teste ainda não sintetiza essa correção automaticamente. Os testes comparam o HRB emitido pelos compiladores normal e instrumentado nas verificações de referência e depois das alterações selecionadas. A opção de teste não fica ativa no compilador normal.
-
-O próximo passo é transportar a identidade de origem até os nós de expressão para substituir as recompilações de diagnóstico. Ainda falta tratar métodos e propriedades como alvos de renomeação, além de distinguir parâmetros de blocos individuais.

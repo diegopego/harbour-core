@@ -351,7 +351,7 @@ union HB_COMP_YYSTYPE
 {
 #line 126 "harbour.y" /* yacc.c:355  */
 
-   const char * string; /* to hold a string returned by lex */
+   HB_COMP_LEX_STRING;  /* to hold a string returned by lex */
    int     iNumber;     /* to hold a temporary integer number */
    HB_SIZE sNumber;     /* to hold a temporary HB_SIZE values */
    HB_MAXINT lNumber;   /* to hold a temporary long number */
@@ -3962,13 +3962,13 @@ yyreduce:
 
   case 53:
 #line 371 "harbour.y" /* yacc.c:1646  */
-    { hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ); (yyval.iNumber) = 1; }
+    { HB_COMP_AT_ORIGIN( (yyvsp[-1].origin), hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ) ); (yyval.iNumber) = 1; }
 #line 3964 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 54:
 #line 372 "harbour.y" /* yacc.c:1646  */
-    { hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ); (yyval.iNumber)++; }
+    { HB_COMP_AT_ORIGIN( (yyvsp[-1].origin), hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ) ); (yyval.iNumber)++; }
 #line 3970 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4499,7 +4499,7 @@ yyreduce:
 
   case 150:
 #line 644 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 4501 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4511,7 +4511,7 @@ yyreduce:
 
   case 152:
 #line 652 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewMacro( NULL, '&', (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewMacro( NULL, '&', (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 4513 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4625,7 +4625,7 @@ yyreduce:
 
   case 175:
 #line 697 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 4627 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4925,7 +4925,7 @@ yyreduce:
 
   case 231:
 #line 785 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ) ); }
+    { (yyval.asExpr) = hb_compCheckPassByRef( HB_COMP_PARAM, HB_COMP_LOCATE( hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ) ); }
 #line 4927 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4994,7 +4994,7 @@ yyreduce:
 
   case 243:
 #line 810 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVarRef( (yyvsp[-1].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVarRef( (yyvsp[-1].string), HB_COMP_PARAM ), (yyvsp[-1].origin) ); }
 #line 4996 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -5054,7 +5054,7 @@ yyreduce:
 
   case 289:
 #line 880 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVar( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 5056 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -5530,7 +5530,7 @@ yyreduce:
   case 401:
 #line 1144 "harbour.y" /* yacc.c:1646  */
     {
-                  hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) );
+                  HB_COMP_AT_ORIGIN( (yyvsp[-1].origin), hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ) );
                   if( HB_COMP_PARAM->iVarScope & HB_VSCOMP_STATIC )
                   {
                      hb_compStaticDefStart( HB_COMP_PARAM );   /* switch to statics pcode buffer */
@@ -5552,7 +5552,7 @@ yyreduce:
   case 402:
 #line 1161 "harbour.y" /* yacc.c:1646  */
     { (yyval.iNumber) = HB_COMP_PARAM->iVarScope;
-                                hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) );
+                                HB_COMP_AT_ORIGIN( (yyvsp[-1].origin), hb_compVariableAdd( HB_COMP_PARAM, (yyvsp[-1].string), (yyvsp[0].asVarType) ) );
                               }
 #line 5555 "harboury.c" /* yacc.c:1646  */
     break;
@@ -5564,7 +5564,7 @@ yyreduce:
                   if( HB_COMP_PARAM->iVarScope & HB_VSCOMP_STATIC )
                   {
                      hb_compStaticDefStart( HB_COMP_PARAM );   /* switch to statics pcode buffer */
-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssignStatic( hb_compExprNewVar( (yyvsp[-4].string), HB_COMP_PARAM ), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM ) );
+                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssignStatic( HB_COMP_LOCATE( hb_compExprNewVar( (yyvsp[-4].string), HB_COMP_PARAM ), (yyvsp[-4].origin) ), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM ) );
                      hb_compStaticDefEnd( HB_COMP_PARAM, (yyvsp[-4].string) );
                   }
                   else if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_PUBLIC || HB_COMP_PARAM->iVarScope == HB_VSCOMP_PRIVATE )
@@ -5579,7 +5579,7 @@ yyreduce:
                   }
                   else
                   {
-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( hb_compExprNewVar( (yyvsp[-4].string), HB_COMP_PARAM ), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM ) );
+                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( HB_COMP_LOCATE( hb_compExprNewVar( (yyvsp[-4].string), HB_COMP_PARAM ), (yyvsp[-4].origin) ), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM ) );
                   }
                   HB_COMP_PARAM->iVarScope = (yyvsp[-2].iNumber);
                }
@@ -6331,7 +6331,7 @@ yyreduce:
 
   case 566:
 #line 1680 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 6333 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -6355,7 +6355,7 @@ yyreduce:
 
   case 570:
 #line 1688 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 6357 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -6747,7 +6747,7 @@ yyreduce:
 
   case 639:
 #line 1972 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = HB_COMP_LOCATE( hb_compExprNewVarRef( (yyvsp[0].string), HB_COMP_PARAM ), (yyvsp[0].origin) ); }
 #line 6749 "harboury.c" /* yacc.c:1646  */
     break;
 

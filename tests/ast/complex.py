@@ -75,13 +75,12 @@ def bindings(module, flags, verify=False):
                    tools / "harbour" if verify else None)
 
 
-def local_origins(module, flags, tokens, owner, name):
+def local_origins(module, flags, owner, name):
     events = bindings(module, flags, True)
     target = [e for e in events if e.owner == owner and e.name == name and e.symbol]
     symbols = {e.symbol for e in target}
     require(len(symbols) == 1, symbols)
-    spans = {s for word, s in tokens if word.upper() == name}
-    mapping = associations(spans, lambda: bindings(module, flags))
+    mapping = associations(events, name)
     selected = {s for s, refs in mapping.items() if any(e.symbol in symbols for e in refs)}
     require(Counter(e for s in selected for e in mapping[s]) == Counter(target),
             ("incomplete or mixed binding", module, flags))
@@ -97,8 +96,8 @@ for flags in profiles:
     refs = [s for name, s in first + second if name == b"emitvalue"]
     require(len(refs) == 3, refs)
     calls.update(refs)
-    selected = local_origins(modules[0], flags, first, b"RUNFIRST", b"CNOME")
-    consumers = local_origins(modules[1], flags, second, b"OTHER", b"CNOME")
+    selected = local_origins(modules[0], flags, b"RUNFIRST", b"CNOME")
+    consumers = local_origins(modules[1], flags, b"OTHER", b"CNOME")
     implicit = selected & consumers
     local.update(selected - implicit)
     require(all(s[0].suffix == ".ch" for s in implicit), implicit)

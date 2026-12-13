@@ -124,7 +124,7 @@ static void hb_compDebugStart( void ) { }
 
 %union                  /* special structure used by lex and yacc to share info */
 {
-   const char * string; /* to hold a string returned by lex */
+   HB_COMP_LEX_STRING;  /* to hold a string returned by lex */
    int     iNumber;     /* to hold a temporary integer number */
    HB_SIZE sNumber;     /* to hold a temporary HB_SIZE values */
    HB_MAXINT lNumber;   /* to hold a temporary long number */
@@ -368,8 +368,8 @@ AsArray    : AS_ARRAY                      { $$ = hb_compVarTypeNew( HB_COMP_PAR
            | AS_CLASS_ARRAY IdentName      { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 's', $2 );   }
            ;
 
-ParamList  : IdentName AsType                { hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ); $$ = 1; }
-           | ParamList ',' IdentName AsType  { hb_compVariableAdd( HB_COMP_PARAM, $3, $4 ); $$++; }
+ParamList  : IdentName AsType                { HB_COMP_AT_ORIGIN( $<origin>1, hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ) ); $$ = 1; }
+           | ParamList ',' IdentName AsType  { HB_COMP_AT_ORIGIN( $<origin>3, hb_compVariableAdd( HB_COMP_PARAM, $3, $4 ) ); $$++; }
            ;
 
 /* NOTE: This allows the use of Expression as a statement.
@@ -641,7 +641,7 @@ HashList : Expression HASHOP EmptyExpression                { $$ = hb_compExprAd
 
 /* Variables
  */
-Variable : IdentName          { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
+Variable : IdentName          { $$ = HB_COMP_LOCATE( hb_compExprNewVar( $1, HB_COMP_PARAM ), $<origin>1 ); }
          ;
 
 VarAlias : IdentName ALIASOP  { $$ = hb_compExprNewAlias( $1, HB_COMP_PARAM ); }
@@ -649,7 +649,7 @@ VarAlias : IdentName ALIASOP  { $$ = hb_compExprNewAlias( $1, HB_COMP_PARAM ); }
 
 /* Macro variables
  */
-MacroVar : MACROVAR           { $$ = hb_compExprNewMacro( NULL, '&', $1, HB_COMP_PARAM ); }
+MacroVar : MACROVAR           { $$ = HB_COMP_LOCATE( hb_compExprNewMacro( NULL, '&', $1, HB_COMP_PARAM ), $<origin>1 ); }
          | MACROTEXT          { $$ = hb_compExprNewMacro( NULL, 0, $1, HB_COMP_PARAM ); }
          ;
 
@@ -694,7 +694,7 @@ FieldVarAlias  : FieldAlias VarAlias            { HB_COMP_EXPR_FREE( $1 ); $$ = 
                | FieldAlias IfInlineAlias       { HB_COMP_EXPR_FREE( $1 ); $$ = hb_compErrorAlias( HB_COMP_PARAM, $2 ); }
                ;
 
-AliasId     : IdentName       { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
+AliasId     : IdentName       { $$ = HB_COMP_LOCATE( hb_compExprNewVar( $1, HB_COMP_PARAM ), $<origin>1 ); }
             | MacroAny
             ;
 
@@ -782,7 +782,7 @@ Argument    : EmptyExpression
             | RefArgument
             ;
 
-RefArgument : '@' IdentName    { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewVarRef( $2, HB_COMP_PARAM ) ); }
+RefArgument : '@' IdentName    { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, HB_COMP_LOCATE( hb_compExprNewVarRef( $2, HB_COMP_PARAM ), $<origin>2 ) ); }
             | '@' MacroVar     { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewRef( $2, HB_COMP_PARAM ) ); }
             | '@' AliasVar     { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewRef( $2, HB_COMP_PARAM ) ); }
             | '@' ObjectData   { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewRef( $2, HB_COMP_PARAM ) ); }
@@ -807,7 +807,7 @@ SendId      : IdentName      { $$ = hb_compExprNewSend( $1, HB_COMP_PARAM ); }
             | MacroAny       { $$ = hb_compExprNewMacroSend( $1, HB_COMP_PARAM ); }
             ;
 
-ObjectRef   : '(' '@' IdentName ')'       { $$ = hb_compExprNewVarRef( $3, HB_COMP_PARAM ); }
+ObjectRef   : '(' '@' IdentName ')'       { $$ = HB_COMP_LOCATE( hb_compExprNewVarRef( $3, HB_COMP_PARAM ), $<origin>3 ); }
             ;
 
 ObjectDataAlias : ObjectData ALIASOP
@@ -877,7 +877,7 @@ EmptyExpression : /* nothing => nil */    { $$ = hb_compExprNewEmpty( HB_COMP_PA
                 | Expression
                 ;
 
-LValue      : IdentName                   { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
+LValue      : IdentName                   { $$ = HB_COMP_LOCATE( hb_compExprNewVar( $1, HB_COMP_PARAM ), $<origin>1 ); }
             | AliasVar
             | MacroVar
             | MacroExpr
@@ -1142,7 +1142,7 @@ ExtVarDef  : VarDef
 
 VarDef     : IdentName AsType
                {
-                  hb_compVariableAdd( HB_COMP_PARAM, $1, $2 );
+                  HB_COMP_AT_ORIGIN( $<origin>1, hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ) );
                   if( HB_COMP_PARAM->iVarScope & HB_VSCOMP_STATIC )
                   {
                      hb_compStaticDefStart( HB_COMP_PARAM );   /* switch to statics pcode buffer */
@@ -1159,7 +1159,7 @@ VarDef     : IdentName AsType
                   }
                }
            | IdentName AsType { $<iNumber>$ = HB_COMP_PARAM->iVarScope;
-                                hb_compVariableAdd( HB_COMP_PARAM, $1, $2 );
+                                HB_COMP_AT_ORIGIN( $<origin>1, hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ) );
                               }
              INASSIGN Expression
                {
@@ -1167,7 +1167,7 @@ VarDef     : IdentName AsType
                   if( HB_COMP_PARAM->iVarScope & HB_VSCOMP_STATIC )
                   {
                      hb_compStaticDefStart( HB_COMP_PARAM );   /* switch to statics pcode buffer */
-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssignStatic( hb_compExprNewVar( $1, HB_COMP_PARAM ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
+                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssignStatic( HB_COMP_LOCATE( hb_compExprNewVar( $1, HB_COMP_PARAM ), $<origin>1 ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
                      hb_compStaticDefEnd( HB_COMP_PARAM, $1 );
                   }
                   else if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_PUBLIC || HB_COMP_PARAM->iVarScope == HB_VSCOMP_PRIVATE )
@@ -1182,7 +1182,7 @@ VarDef     : IdentName AsType
                   }
                   else
                   {
-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( hb_compExprNewVar( $1, HB_COMP_PARAM ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
+                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( HB_COMP_LOCATE( hb_compExprNewVar( $1, HB_COMP_PARAM ), $<origin>1 ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
                   }
                   HB_COMP_PARAM->iVarScope = $<iNumber>3;
                }
@@ -1677,7 +1677,7 @@ EndForID   : NEXT
            | ErrEndSwitch
            ;
 
-ForVar     : IdentName     { $$ = hb_compExprNewVarRef( $1, HB_COMP_PARAM ); }
+ForVar     : IdentName     { $$ = HB_COMP_LOCATE( hb_compExprNewVarRef( $1, HB_COMP_PARAM ), $<origin>1 ); }
            | AliasVar      { $$ = hb_compExprNewRef( $1, HB_COMP_PARAM ); }
            ;
 
@@ -1685,7 +1685,7 @@ ForList    : ForVar              { $$ = hb_compExprNewArgList( $1, HB_COMP_PARAM
            | ForList ',' ForVar  { $$ = hb_compExprAddListExpr( $1, $3 ); }
            ;
 
-ForExpr    : '@' IdentName       { $$ = hb_compExprNewVarRef( $2, HB_COMP_PARAM ); }
+ForExpr    : '@' IdentName       { $$ = HB_COMP_LOCATE( hb_compExprNewVarRef( $2, HB_COMP_PARAM ), $<origin>2 ); }
            | Expression
            ;
 
@@ -1969,7 +1969,7 @@ DoArgList  : ','                       { $$ = hb_compExprAddListExpr( hb_compExp
            | DoArgList ',' DoArgument  { $$ = hb_compExprAddListExpr( $1, $3 ); }
            ;
 
-DoArgument : IdentName        { $$ = hb_compExprNewVarRef( $1, HB_COMP_PARAM ); }
+DoArgument : IdentName        { $$ = HB_COMP_LOCATE( hb_compExprNewVarRef( $1, HB_COMP_PARAM ), $<origin>1 ); }
            | RefArgument
            | FunRef
            | SimpleExpression

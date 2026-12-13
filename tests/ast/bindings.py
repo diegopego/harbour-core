@@ -2,6 +2,7 @@
 from collections import defaultdict
 from dataclasses import dataclass
 import subprocess
+from typing import Optional
 
 
 @dataclass(frozen=True)
@@ -14,6 +15,8 @@ class Access:
     slot: int
     owner_slot: int
     declaration: int
+    kind: bytes
+    span: Optional[tuple]
 
     @property
     def symbol(self):
@@ -22,62 +25,57 @@ class Access:
         return None
 
 
-def resolve(work, project, module, flags, include, compiler=None):
-    args = [module, "-n", "-q0", "-w0", "-gh", "-i" + str(include),
+def resolve(work, project, module, flags, include, compiler=None, extra=()):
+    obj = work / "trace.hrb"
+    args = [module, "-n", "-q0", "-w0", "-gh", "-o" + str(obj),
+            *("-i" + str(folder) for folder in extra), "-i" + str(include),
             *("-d" + flag for flag in flags)]
     result = subprocess.run([work / "bindings", *args], cwd=project,
                             capture_output=True, timeout=30)
     if result.returncode:
         raise RuntimeError((module, flags, result.stdout, result.stderr))
     if compiler:
-        obj = (project / module).with_suffix(".hrb")
         first = obj.read_bytes()
         obj.unlink()
         subprocess.run([compiler, *args], cwd=project, check=True, timeout=30)
         if first != obj.read_bytes():
             raise RuntimeError(("instrumentation changed HRB", module, flags))
-    accesses = []
+    accesses, sources, files = [], {}, {}
     for row in result.stderr.splitlines():
-        if row.startswith(b"bind\t"):
-            _, owner, line, name, *numbers = row.split(b"\t")
-            accesses.append(Access(module, owner, int(line), name, *map(int, numbers)))
-    if not accesses:
-        raise RuntimeError("missing compiler binding trace")
+        if row.startswith(b"src\t"):
+            _, key, file, line, column, length = row.split(b"\t")
+            sources[key] = file, int(line), int(column), int(length)
+        elif row.startswith((b"bind\t", b"decl\t", b"fold\t")):
+            kind, owner, line, name, *numbers, key = row.split(b"\t")
+            span = None
+            if key != b"0":
+                file, physical, column, length = sources[key]
+                path = (project / file.decode()).resolve()
+                if path not in files:
+                    raw = path.read_bytes()
+                    offsets = [0]
+                    for part in raw.splitlines(keepends=True):
+                        offsets.append(offsets[-1] + len(part))
+                    files[path] = raw, offsets
+                raw, offsets = files[path]
+                if 1 <= physical < len(offsets):
+                    start = offsets[physical - 1] + column
+                    end = start + length
+                    if end <= offsets[physical] and raw[start:end].upper() == name:
+                        span = path, start, end
+            accesses.append(Access(module, owner, int(line), name, *map(int, numbers),
+                                   kind, span))
     return accesses
 
 
-def associations(spans, read):
-    """Correlate PP origins and bindings by compiling one substitution at a time.
-
-    Only the original run determines scope. Reject changes in event alignment.
-    In particular, the probe name itself is never treated as a declaration.
-    """
-    base = read()
-    probe = b"HBORIGINPROBEZZ"
-    if any(record.name == probe for record in base):
-        raise ValueError("probe identifier already in use")
+def associations(events, name):
+    """Index compiler events by verified physical origin without rewriting input."""
     found = defaultdict(list)
-    covered = set()
-    for span in sorted(set(spans)):
-        path, start, end = span
-        original = path.read_bytes()
-        old = original[start:end].upper()
-        try:
-            path.write_bytes(original[:start] + probe + original[end:])
-            trial = read()
-        finally:
-            path.write_bytes(original)
-        if len(base) != len(trial):
-            raise ValueError(("unstable compiler trace", span))
-        for index, (before, after) in enumerate(zip(base, trial)):
-            if (before.owner, before.line) != (after.owner, after.line):
-                raise ValueError(("changed procedure or line", span))
-            if before.name == after.name:
-                continue
-            if before.name != old or after.name != probe or index in covered:
-                raise ValueError(("ambiguous reference", span))
-            covered.add(index)
-            found[span].append(before)
+    for event in events:
+        if event.name == name:
+            if event.span is None:
+                raise ValueError(("missing or inconsistent source location", event))
+            found[event.span].append(event)
     return found
 
 

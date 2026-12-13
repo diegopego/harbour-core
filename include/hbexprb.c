@@ -738,6 +738,18 @@ static HB_EXPR_FUNC( hb_compExprUseHash )
 
 /* actions for HB_ET_VARREF expression
  */
+#if defined( HB_COMP_BINDING_TEST ) && ! defined( HB_MACRO_SUPPORT )
+#  define HB_WITH_EXPR( expr, action ) do { \
+      PHB_EXPR previous = HB_COMP_PARAM->pLex->activeExpr; \
+      HB_COMP_PARAM->pLex->activeExpr = ( expr ); \
+      action; \
+      HB_COMP_PARAM->pLex->activeExpr = previous; \
+   } while( 0 )
+#else
+#  define HB_WITH_EXPR( expr, action ) action
+#endif
+#define HB_GEN_LOCATED_VAR( op ) HB_WITH_EXPR( pSelf, HB_GEN_FUNC1( op, pSelf->value.asSymbol.name ) )
+
 static HB_EXPR_FUNC( hb_compExprUseVarRef )
 {
    switch( iMessage )
@@ -757,7 +769,7 @@ static HB_EXPR_FUNC( hb_compExprUseVarRef )
          break;
 
       case HB_EA_PUSH_PCODE:
-         HB_GEN_FUNC1( PushVarRef, pSelf->value.asSymbol.name );
+         HB_GEN_LOCATED_VAR( PushVarRef );
          break;
 
       case HB_EA_POP_PCODE:
@@ -1595,7 +1607,8 @@ static HB_EXPR_FUNC( hb_compExprUseMacro )
                 * 'szMacro' is a variable name
                 */
 #if ! defined( HB_MACRO_SUPPORT )
-               hb_compPushMacroVar( HB_COMP_PARAM, pSelf->value.asMacro.szMacro );
+               HB_WITH_EXPR( pSelf,
+                  hb_compPushMacroVar( HB_COMP_PARAM, pSelf->value.asMacro.szMacro ) );
 #else
                HB_GEN_FUNC1( PushVar, pSelf->value.asMacro.szMacro );
 #endif
@@ -1687,7 +1700,8 @@ static HB_EXPR_FUNC( hb_compExprUseMacro )
                 * 'szMacro' is a variable name
                 */
 #if ! defined( HB_MACRO_SUPPORT )
-               hb_compPushMacroVar( HB_COMP_PARAM, pSelf->value.asMacro.szMacro );
+               HB_WITH_EXPR( pSelf,
+                  hb_compPushMacroVar( HB_COMP_PARAM, pSelf->value.asMacro.szMacro ) );
 #else
                HB_GEN_FUNC1( PushVar, pSelf->value.asMacro.szMacro );
 #endif
@@ -2576,9 +2590,9 @@ static HB_EXPR_FUNC( hb_compExprUseVariable )
          if( HB_MACRO_DATA->Flags & HB_MACRO_GEN_ALIASED )
             HB_GEN_FUNC4( PushAliasedVar, pSelf->value.asSymbol.name, HB_FALSE, NULL, 0 );
          else
-            HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
+            HB_GEN_LOCATED_VAR( PushVar );
 #else
-         HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
+         HB_GEN_LOCATED_VAR( PushVar );
 #endif
          break;
 
@@ -2587,15 +2601,15 @@ static HB_EXPR_FUNC( hb_compExprUseVariable )
          if( HB_MACRO_DATA->Flags & HB_MACRO_GEN_ALIASED )
             HB_GEN_FUNC4( PopAliasedVar, pSelf->value.asSymbol.name, HB_FALSE, NULL, 0 );
          else
-            HB_GEN_FUNC1( PopVar, pSelf->value.asSymbol.name );
+            HB_GEN_LOCATED_VAR( PopVar );
 #else
-         HB_GEN_FUNC1( PopVar, pSelf->value.asSymbol.name );
+         HB_GEN_LOCATED_VAR( PopVar );
 #endif
          break;
 
       case HB_EA_PUSH_POP:
       case HB_EA_STATEMENT:
-         HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
+         HB_GEN_LOCATED_VAR( PushVar );
          HB_GEN_FUNC1( PCode1, HB_P_POP );
          break;
 
@@ -2911,6 +2925,10 @@ static HB_EXPR_FUNC( hb_compExprUseAssign )
              strcmp( pSelf->value.asOperator.pLeft->value.asSymbol.name,
                      pExpr->value.asOperator.pLeft->value.asSymbol.name ) == 0 )
          {
+#if defined( HB_COMP_BINDING_TEST ) && ! defined( HB_MACRO_SUPPORT )
+            /* Keep the read occurrence before the right subtree is freed. */
+            pSelf->value.asOperator.pLeft->foldedOrigin = pExpr->value.asOperator.pLeft->origin;
+#endif
             /* NOTE: direct type change */
             switch( pExpr->ExprType )
             {
@@ -4924,7 +4942,8 @@ static void hb_compExprPushOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL )
 #else
          int iVar, iScope;
 
-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+         HB_WITH_EXPR( pSelf->value.asOperator.pLeft,
+            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope ) );
          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
              iScope != HB_VS_UNDECLARED )
          {
@@ -5078,7 +5097,8 @@ static void hb_compExprUseOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL )
 #else
          int iVar, iScope;
 
-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+         HB_WITH_EXPR( pSelf->value.asOperator.pLeft,
+            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope ) );
          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
              iScope != HB_VS_UNDECLARED )
          {
@@ -5189,7 +5209,8 @@ static void hb_compExprPushPreOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL )
       {
          int iVar, iScope;
 
-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+         HB_WITH_EXPR( pSelf->value.asOperator.pLeft,
+            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope ) );
          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
              iScope != HB_VS_UNDECLARED )
          {
@@ -5304,7 +5325,8 @@ static void hb_compExprPushPostOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL )
       {
          int iVar, iScope;
 
-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+         HB_WITH_EXPR( pSelf->value.asOperator.pLeft,
+            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope ) );
          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
              iScope != HB_VS_UNDECLARED )
          {
@@ -5404,7 +5426,8 @@ static void hb_compExprUsePreOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL )
       {
          int iVar, iScope;
 
-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+         HB_WITH_EXPR( pSelf->value.asOperator.pLeft,
+            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope ) );
          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
              iScope != HB_VS_UNDECLARED )
          {

@@ -1,0 +1,19 @@
+#!/bin/sh
+# From the repository root, after a Linux/GCC build.
+set -eu
+tmp=$1
+target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
+cp src/compiler/harbour.yyc "$tmp/harboury.c"
+cp src/compiler/harbour.yyh "$tmp/harboury.h"
+# The compiler library and the PP tables must share the test layouts.
+# hbcmplib is a VM wrapper and is not part of the command line compiler.
+set --
+for file in src/compiler/*.c; do
+   if [ "$file" != src/compiler/hbcmplib.c ]; then set -- "$@" "$file"; fi
+done
+${CC:-cc} -std=gnu11 -Wall -Wextra -Wno-missing-field-initializers \
+   -DHB_COMP_BINDING_TEST -DHB_PP_ORIGIN_TEST -Iinclude -I"$tmp" \
+   src/main/harbour.c "$tmp/harboury.c" "$@" \
+   src/common/expropt1.c src/common/expropt2.c src/pp/ppcore.c \
+   "src/pp/obj/$target/pptable.c" -L"lib/$target" \
+   -lhbnortl -lhbcommon -lm -lrt -o "$tmp/bindings"

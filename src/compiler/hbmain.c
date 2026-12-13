@@ -572,6 +572,13 @@ void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarT
          case HB_VSCOMP_PARAMETER:
          {
             HB_USHORT wLocal = hb_compVarListAdd( &pFunc->pLocals, pVar );
+#ifdef HB_COMP_BINDING_TEST
+            if( pFunc->szName && HB_COMP_PARAM->pLex->activeOrigin )
+               fprintf( stderr, "decl\t%s\t%d\t%s\t%d\t%d\t%d\t%d\t%lu\n",
+                        pFunc->szName, pVar->iDeclLine, szVarName, HB_VS_LOCAL_VAR,
+                        ( int ) wLocal, ( int ) wLocal, pVar->iDeclLine,
+                        ( unsigned long ) HB_COMP_PARAM->pLex->activeOrigin );
+#endif
 
             if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER )
             {
@@ -880,12 +887,19 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
 #ifdef HB_COMP_BINDING_TEST
    if( piPos != &iPos )
    {
+      PHB_EXPR expr = HB_COMP_PARAM->pLex->activeExpr;
       PHB_HFUNC owner = HB_COMP_PARAM->functions.pLast;
       while( owner && ! owner->szName )
          owner = owner->pOwner;
-      fprintf( stderr, "bind\t%s\t%d\t%s\t%d\t%d\t%d\t%d\n",
+      fprintf( stderr, "bind\t%s\t%d\t%s\t%d\t%d\t%d\t%d\t%lu\n",
                owner ? owner->szName : "", HB_COMP_PARAM->currLine,
-               szVarName, *piScope, *piPos, iOwnerSlot, iOwnerLine );
+               szVarName, *piScope, *piPos, iOwnerSlot, iOwnerLine,
+               expr ? ( unsigned long ) expr->origin : 0UL );
+      if( expr && expr->foldedOrigin && expr->foldedOrigin != expr->origin )
+         fprintf( stderr, "fold\t%s\t%d\t%s\t%d\t%d\t%d\t%d\t%lu\n",
+                  owner ? owner->szName : "", HB_COMP_PARAM->currLine,
+                  szVarName, *piScope, *piPos, iOwnerSlot, iOwnerLine,
+                  ( unsigned long ) expr->foldedOrigin );
    }
 #endif
    return pVar;

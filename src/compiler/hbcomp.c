@@ -85,6 +85,14 @@ static void hb_compExprDealloc( HB_COMP_DECL, PHB_EXPR pExpr )
       pExpr->ExprType = HB_ET_NONE;
 }
 
+#ifdef HB_COMP_BINDING_TEST
+PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin )
+{
+   pExpr->origin = origin;
+   return pExpr;
+}
+#endif
+
 static PHB_EXPR hb_compExprNew( HB_COMP_DECL, HB_EXPRTYPE iType )
 {
    PHB_EXPR pExpr;
@@ -93,6 +101,9 @@ static PHB_EXPR hb_compExprNew( HB_COMP_DECL, HB_EXPRTYPE iType )
 
    pExpr = hb_compExprAlloc( HB_COMP_PARAM );
    pExpr->ExprType = iType;
+#ifdef HB_COMP_BINDING_TEST
+   pExpr->origin = pExpr->foldedOrigin = 0;
+#endif
    pExpr->pNext    = NULL;
    pExpr->ValType  = HB_EV_UNKNOWN;
 

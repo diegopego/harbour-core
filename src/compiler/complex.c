@@ -540,6 +540,9 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
    }
 
    pToken = hb_pp_tokenGet( pLex->pPP );
+#ifdef HB_COMP_BINDING_TEST
+   yylval_ptr->origin = pToken ? pToken->origin : 0;
+#endif
 
    if( pLex->fEol )
    {

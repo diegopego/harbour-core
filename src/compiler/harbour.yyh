@@ -173,7 +173,7 @@ union HB_COMP_YYSTYPE
 {
 #line 126 "harbour.y" /* yacc.c:1909  */
 
-   const char * string; /* to hold a string returned by lex */
+   HB_COMP_LEX_STRING;  /* to hold a string returned by lex */
    int     iNumber;     /* to hold a temporary integer number */
    HB_SIZE sNumber;     /* to hold a temporary HB_SIZE values */
    HB_MAXINT lNumber;   /* to hold a temporary long number */
