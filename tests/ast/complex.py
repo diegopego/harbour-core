@@ -4,10 +4,12 @@ from collections import Counter
 import shutil
 import subprocess
 import sys
+from bindings import associations, resolve
 
 work, tools = map(Path, sys.argv[1:])
 sources = Path(__file__).with_name("complex")
 project = work / "project"
+include = sources.parents[2] / "include"
 profiles = [(), ("AUDIT",), ("IMPLICIT_READ",), ("AUDIT", "IMPLICIT_READ"),
             ("OTHER_AUDIT",)]
 modules = ("main.prg", "other.prg")
@@ -68,6 +70,24 @@ def execute(flags):
     return lines[1:]
 
 
+def bindings(module, flags, verify=False):
+    return resolve(work, project, module, flags, include,
+                   tools / "harbour" if verify else None)
+
+
+def local_origins(module, flags, tokens, owner, name):
+    events = bindings(module, flags, True)
+    target = [e for e in events if e.owner == owner and e.name == name and e.symbol]
+    symbols = {e.symbol for e in target}
+    require(len(symbols) == 1, symbols)
+    spans = {s for word, s in tokens if word.upper() == name}
+    mapping = associations(spans, lambda: bindings(module, flags))
+    selected = {s for s, refs in mapping.items() if any(e.symbol in symbols for e in refs)}
+    require(Counter(e for s in selected for e in mapping[s]) == Counter(target),
+            ("incomplete or mixed binding", module, flags))
+    return selected
+
+
 restore()
 calls, hidden, local = set(), set(), set()
 baseline = {}
@@ -77,20 +97,14 @@ for flags in profiles:
     refs = [s for name, s in first + second if name == b"emitvalue"]
     require(len(refs) == 3, refs)
     calls.update(refs)
-    # This fixture deliberately has one local cNome in the first module.
-    # No general Harbour scope resolution is assumed here.
-    decl = [s for i, (name, s) in enumerate(first)
-            if name == b"cnome" and first[i-1][0] == b"local"]
-    reads = Counter(s for name, s in first if name == b"cnome")
-    repeated = [s for s, count in reads.items() if count == 2]
-    require(len(decl) == len(repeated) == 1, reads)
-    local.update(decl + repeated)
-    implicit = {s for s in reads if s[0].suffix == ".ch"}
-    consumers = {s for name, s in second if name == b"cnome"}
-    require(implicit <= consumers, "expected shared header reference")
+    selected = local_origins(modules[0], flags, first, b"RUNFIRST", b"CNOME")
+    consumers = local_origins(modules[1], flags, second, b"OTHER", b"CNOME")
+    implicit = selected & consumers
+    local.update(selected - implicit)
+    require(all(s[0].suffix == ".ch" for s in implicit), implicit)
     hidden.update(implicit)
     audit, capture = "AUDIT" in flags, "IMPLICIT_READ" in flags
-    require(bool(transformed.intersection(repeated)) == audit, flags)
+    require(bool(transformed.intersection(selected)) == audit, flags)
     require(bool(implicit) == capture, flags)
     baseline[flags] = execute(flags)
     expected = [b"first first " + (b"cNoMe" if audit else b"fixed") + b" cNome",
@@ -100,7 +114,7 @@ for flags in profiles:
                 b"second" if capture else b"fixed"]
     require(baseline[flags] == expected, (flags, baseline[flags]))
     reasons = []
-    if transformed.intersection(repeated):
+    if transformed.intersection(selected):
         reasons.append("stringified")
     if implicit:
         reasons.append("shared capture")
@@ -111,6 +125,10 @@ require(Counter(s[0].name for s in calls) == {"main.prg": 1, "emit.ch": 2}, call
 # Force rejected edits in a disposable copy to prove each hazard at runtime.
 edit(local, b"cCliente")
 for flags in profiles:
+    current = bindings(modules[0], flags, True)
+    lost = [e for e in current if e.owner == b"RUNFIRST" and e.name == b"CNOME"]
+    require(len(lost) == int("IMPLICIT_READ" in flags) and
+            all(e.scope == 0 and e.symbol is None for e in lost), lost)
     expected = list(baseline[flags])
     if "AUDIT" in flags:
         expected[0] = b"first first cCliente cNome"
@@ -120,6 +138,9 @@ for flags in profiles:
 edit(hidden, b"cCliente")
 # A naive header repair breaks Other(). The fixture has a dynamic fallback
 # so the error can be checked without triggering an interactive error dialog.
+other = bindings(modules[1], ("IMPLICIT_READ",), True)
+require(any(e.owner == b"OTHER" and e.name == b"CCLIENTE" and e.scope == 0
+            for e in other), other)
 out = execute(("IMPLICIT_READ",))
 require(out[1] == b"first" and out[4] == b"wrong", out)
 restore()

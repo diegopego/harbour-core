@@ -35,6 +35,18 @@ static void marker( void * cargo, const HB_PP_TOKEN * rule, HB_USHORT match,
             printf( "transformed\t%lu\n", ( unsigned long ) token->origin );
 }
 
+/* Match the test compiler's -w0 for hbclass.ch. Reject other requests. */
+static HB_BOOL compilerSwitch( void * cargo, const char * name, int * value, HB_BOOL set )
+{
+   HB_SYMBOL_UNUSED( cargo );
+   if( ! set && strcmp( name, "w" ) == 0 )
+   {
+      *value = 0;
+      return HB_FALSE;
+   }
+   return HB_TRUE;
+}
+
 int main( int argc, char ** argv )
 {
    PHB_PP_STATE pp;
@@ -44,7 +56,7 @@ int main( int argc, char ** argv )
    if( argc < 2 )
       return 2;
    pp = hb_pp_new();
-   hb_pp_init( pp, HB_TRUE, HB_FALSE, 0, &count, NULL, NULL, NULL, NULL, NULL, NULL, NULL );
+   hb_pp_init( pp, HB_TRUE, HB_FALSE, 0, &count, NULL, NULL, NULL, NULL, NULL, NULL, compilerSwitch );
    pp->pOriginFunc = origin;
    pp->pRuleFunc = ruleMatch;
    pp->pMarkerFunc = marker;

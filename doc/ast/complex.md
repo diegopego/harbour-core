@@ -4,7 +4,7 @@ O teste usa dois módulos, main.prg e other.prg. Ambos incluem rules.ch, que inc
 
 ## Reprodução
 
-Em Linux x86_64 com GCC, Python 3.8 ou posterior e uma árvore limpa do Harbour com os dois commits aplicados, execute na raiz do projeto.
+Em Linux x86_64 com GCC, Python 3.8 ou posterior e uma árvore limpa do Harbour com o patch acumulado aplicado, execute na raiz do projeto.
 
 ```sh
 HB_BUILD_CONTRIBS=no HB_BUILD_DOC=no make -j6
@@ -38,4 +38,24 @@ Cada identificador lido recebe um número local à unidade de pré-processamento
 
 O teste conhece a forma das declarações e das regras do exemplo. O rastreamento ainda não resolve escopos arbitrários, macros em geral, abreviações, regras padrão pré-compiladas, diretivas de linha, BOM ou tokens compostos. O número da linha vem do pré-processador. O exemplo usa arquivos ASCII com LF. A saída idêntica para estas entradas não prova equivalência geral.
 
-Próximo critério de integração — obter da resolução de símbolos do compilador a identidade usada dentro de cada codeblock e distinguir a captura local da resolução dinâmica sem consultar a estrutura conhecida do exemplo.
+## Resolução de locais e capturas pelo compilador
+
+O script complex.sh também compila um executável separado com HB_COMP_BINDING_TEST. Em hb_compVariableFind, o observador guarda a linha e a posição da local antes que o Harbour crie a cópia capturada. A cópia pode ter a linha do uso e uma posição negativa relativa ao bloco. Uma nova busca apenas para diagnóstico teria efeitos colaterais, pois hb_compVariableGet marca a variável como usada.
+
+A chave usada nos testes combina módulo, rotina, linha da declaração e posição original. Uma leitura de escopo zero significa que a busca não achou uma declaração estática. O valor efetivo da PRIVATE foi verificado pela execução dos exemplos. O compilador sozinho não determina esse valor.
+
+A associação entre intervalo físico e decisão semântica é experimental. Em uma cópia descartável, bindings.py substitui um candidato de cada vez por um nome de prova e recompila. A mudança de nome identifica os eventos correspondentes no fluxo original. O escopo é sempre lido do original. O teste rejeita mudanças de quantidade, rotina ou linha dos eventos e verifica a cobertura das referências esperadas. O custo é uma compilação adicional por candidato. A ordem de eventos ainda não é uma identidade persistente. Não usar este método para editar projetos externos.
+
+## Herança e comandos com hbclass.ch
+
+O caso classes/reader.prg compila com os cabeçalhos hbclass.ch e hboo.ch do próprio repositório. O cabeçalho reader.ch introduz um codeblock que lê cNome sem receber essa variável como argumento. A mesma posição física no cabeçalho faz referência a duas locais distintas, uma em cada método. Ambas usam a posição 2 em suas rotinas. O campo ::cNome e o parâmetro homônimo de outro bloco têm significados próprios.
+
+| Experimento | Efeito verificado |
+|---|---|
+| Mudar apenas a local e seu argumento explícito no método filho | A última linha passa de child field para dynamic field |
+| Tornar o argumento do comando explícito em ambos os métodos | A saída original é preservada |
+| Renomear a local do filho após explicitar o argumento | Três edições no PRG. Saída idêntica, inclusive a chamada ao pai e o parâmetro de bloco |
+
+A conversão do comando é um controle positivo escrito para o exemplo. O teste ainda não sintetiza essa correção automaticamente. Os testes comparam o HRB emitido pelos compiladores normal e instrumentado nas verificações de referência e depois das alterações selecionadas. A opção de teste não fica ativa no compilador normal.
+
+O próximo passo é transportar a identidade de origem até os nós de expressão para substituir as recompilações de diagnóstico. Ainda falta tratar métodos e propriedades como alvos de renomeação, além de distinguir parâmetros de blocos individuais.

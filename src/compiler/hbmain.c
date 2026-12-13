@@ -688,6 +688,9 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
    HB_BOOL fStatic = HB_FALSE, fBlock = HB_FALSE, fGlobal = HB_FALSE;
    PHB_HVAR pVar = NULL;
    int iPos = 0, iScope = 0, iLevel = 0;
+#ifdef HB_COMP_BINDING_TEST
+   int iOwnerSlot = 0, iOwnerLine = 0;
+#endif
 
    if( piPos )
       *piPos = 0;
@@ -719,6 +722,12 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
          pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos );
          if( pVar )
          {
+#ifdef HB_COMP_BINDING_TEST
+            /* The detached copy below has the use line and a block-relative
+             * slot. Save the real declaration before replacing either. */
+            iOwnerSlot = *piPos;
+            iOwnerLine = pVar->iDeclLine;
+#endif
             *piScope = HB_VS_LOCAL_VAR;
             if( fStatic )
             {
@@ -868,6 +877,17 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
    if( pVar && fGlobal )
       *piScope |= HB_VS_FILEWIDE;
 
+#ifdef HB_COMP_BINDING_TEST
+   if( piPos != &iPos )
+   {
+      PHB_HFUNC owner = HB_COMP_PARAM->functions.pLast;
+      while( owner && ! owner->szName )
+         owner = owner->pOwner;
+      fprintf( stderr, "bind\t%s\t%d\t%s\t%d\t%d\t%d\t%d\n",
+               owner ? owner->szName : "", HB_COMP_PARAM->currLine,
+               szVarName, *piScope, *piPos, iOwnerSlot, iOwnerLine );
+   }
+#endif
    return pVar;
 }
 
