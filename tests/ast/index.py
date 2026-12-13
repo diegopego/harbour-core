@@ -45,7 +45,7 @@ def main():
                             slot=e.slot, declarationLine=e.declaration or None,
                             ownerSlot=e.owner_slot or None, source=location))
     print(json.dumps(dict(module=module.name, defines=args.defines,
-                          incomplete=True, ast=tree, events=records, **extras), indent=2))
+                          incomplete=True, automaticRename="blocked", ast=tree, events=records, **extras), indent=2))
 
 
 if __name__ == "__main__":

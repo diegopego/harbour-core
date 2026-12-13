@@ -169,5 +169,5 @@ def inspect_dispatch(tree, work):
     for unit in tree["children"]:
         routine = unit["name"].get("value") if unit["kind"] == "Routine" else None
         visit(unit, {})
-    return dict(automaticRename="review-required" if sites else "not-assessed",
+    return dict(automaticRename="blocked",
                 complete=False, evidence="lexical-hints-only", sites=sites)

@@ -82,6 +82,43 @@ de entrada compatível.
   pode mudar. O índice não modela todo o fluxo, efeitos de chamadas,
   aliases, macros recursivas, classes escalares ou todas as opções da VM.
   Valores externos e parâmetros sem valor conhecido ficam pendentes.
-- complete permanece falso. review-required sinaliza revisão ao consumidor
-  do JSON. not-assessed também não autoriza edição. O protótipo não possui
-  renomeação automática de funções públicas nem prova ausência de referências.
+
+## Decisão para a fase inicial
+
+A renomeação automática fica bloqueada enquanto faltar prova de segurança.
+Isso vale para todo o lote, inclusive quando a origem está num .ch.
+O índice sempre devolve `automaticRename: "blocked"`, mesmo se a varredura
+opcional estiver desligada. Para obter os motivos por módulo, execute
+
+```sh
+python3 -B tests/ast/rename_guard.py DynPrice NewPrice \
+  tests/ast/dynamic/dispatch.prg tests/ast/dynamic/objects.prg
+```
+
+O comando é um diagnóstico somente de leitura. Passe os consumidores .prg
+do cabeçalho e repita para cada configuração de -D e -I relevante.
+Ele inclui a análise dinâmica automaticamente. Não existe opção para forçar
+a gravação. Os testes que simulam edições continuam limitados a cópias
+descartáveis.
+
+| Resultado | Interpretação |
+|---|---|
+| Saída 3 | Verificação concluída com recusa. O JSON contém os impedimentos por módulo. |
+| Saída 1 | Falha na análise ou entrada inválida. Descartar a operação inteira. |
+| Outros erros, interrupção ou JSON ausente | Descartar a operação inteira. |
+
+O JSON de recusa contém `decision: "blocked"` e `edits: []`.
+O nome antigo pode continuar sendo usado por texto (possible-old-name).
+O novo pode capturar uma chamada anteriormente destinada a outro símbolo
+(possible-new-name-capture). Uma macro que não pôde ser analisada recebe
+macro-analysis-failed. Os demais casos dinâmicos ficam como unproven-dispatch,
+inclusive candidatos aparentemente alheios ao alvo. A comparação de nomes
+é apenas uma pista e não estabelece identidade entre métodos e funções.
+
+A AST atual é parcial (incomplete-analysis). Mesmo um módulo sem chamadas
+dinâmicas detectadas é recusado. Também falta verificar a cobertura de todo
+o projeto e dos seus consumidores externos (project-coverage-unverified).
+Nesta fase nenhuma renomeação automática é autorizada por este comando.
+Uma futura liberação precisa comprovar identidade, cobertura de referências
+e configurações, ausência de captura e segurança das origens compartilhadas
+antes de produzir qualquer edição.
