@@ -25,7 +25,10 @@ hooks = {
            length = yylval.valChar.length;
            break;
      }
-     fprintf( stderr, "shift\t%s\t%lu\t", yytname[ yytoken ], ( unsigned long ) origin );
+     if( yychar == LITERAL && ! origin && pComp->pLex->quotedOrigin )
+        fprintf( stderr, "shift\tLITERAL\tq%lu\t", ( unsigned long ) pComp->pLex->quotedOrigin );
+     else
+        fprintf( stderr, "shift\t%s\t%lu\t", yytname[ yytoken ], ( unsigned long ) origin );
      if( text )
         for( i = 0; i < length; ++i )
            fprintf( stderr, "%02x", ( unsigned char ) text[ i ] );

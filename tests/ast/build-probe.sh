@@ -2,12 +2,14 @@
 # From the repository root, after a Linux/GCC build.
 set -eu
 tmp=$1
+shape=${2:-no}
 target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
 python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
 cp src/compiler/harbour.yyh "$tmp/harboury.h"
 # The compiler library and the PP tables must share the test layouts.
 # hbcmplib is a VM wrapper and is not part of the command line compiler.
 set --
+if [ "$shape" = --shapes ]; then set -- -DHB_SHAPE_TEST; fi
 for file in src/compiler/*.c; do
    if [ "$file" != src/compiler/hbcmplib.c ]; then set -- "$@" "$file"; fi
 done

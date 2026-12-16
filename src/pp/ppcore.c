@@ -610,7 +610,11 @@ static void hb_pp_tokenAddNext( PHB_PP_STATE pState, const char * value, HB_SIZE
       pState->nSpaces = pState->nSpacesMin;
 #endif
 #ifdef HB_PP_ORIGIN_TEST
-   if( ( type == HB_PP_TOKEN_KEYWORD || type == HB_PP_TOKEN_MACROVAR ) &&
+   if( ( type == HB_PP_TOKEN_KEYWORD || type == HB_PP_TOKEN_MACROVAR
+#ifdef HB_SHAPE_TEST
+         || type == HB_PP_TOKEN_STRING
+#endif
+       ) &&
        pState->pOriginFunc &&
        pState->pFile->szFileName && pState->pFile->szFileName[ 0 ] )
    {

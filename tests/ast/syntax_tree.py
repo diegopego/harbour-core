@@ -31,10 +31,11 @@ def leaf(symbol, key, payload, project, locate):
         except UnicodeDecodeError:
             token["bytesHex"] = raw.hex()
         if key != b"0":
-            span = locate(key, raw.upper())
+            quoted = key.startswith(b"q")
+            span = locate(key[1:] if quoted else key, raw.upper())
             if span:
                 path, start, end = span
-                role = "stringifiedFrom" if symbol == "LITERAL" else "source"
+                role = "stringifiedFrom" if symbol == "LITERAL" and not quoted else "source"
                 token[role] = dict(file=os.path.relpath(path, project), start=start, end=end)
     elif symbol in ("FUNCTION", "PROCEDURE"):
         token["scopeFlags"] = int(payload)

@@ -282,6 +282,7 @@ static const char * hb_comp_tokenString( YYSTYPE * yylval_ptr, HB_COMP_DECL, PHB
 {
 #ifdef HB_COMP_BINDING_TEST
    HB_COMP_PARAM->pLex->literalOrigin = pToken->stringifiedFrom;
+   HB_COMP_PARAM->pLex->quotedOrigin = pToken->origin;
 #endif
    yylval_ptr->valChar.length = pToken->len;
    yylval_ptr->valChar.string = ( char * ) HB_UNCONST( pToken->value );

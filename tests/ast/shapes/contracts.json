@@ -1,0 +1,13 @@
+{
+  "shapes": {
+    "Produto": { "preco": "NUMERIC" },
+    "Fornecedor": { "preco": "NUMERIC" }
+  },
+  "modules": {
+    "factory.prg": { "Produto": { "$return": "Produto" }, "Fornecedor": { "$return": "Fornecedor" } },
+    "prices.prg": {
+      "Total": { "hProduto": "Produto", "hFornecedor": "Fornecedor" },
+      "Ajuste": { "hProduto": "Produto" }
+    }
+  }
+}
