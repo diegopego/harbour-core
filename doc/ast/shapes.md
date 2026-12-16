@@ -49,3 +49,5 @@ em projetos arbitrários. O código de edição atende apenas à amostra fechada
 Tipos de valores são conferidos em literais de construção e escrita.
 O analisador cobre corpos lineares simples. Instruções fora do subconjunto
 interrompem a análise da rotina com diagnóstico. Não há prova de imutabilidade.
+
+A motivação e as perguntas em aberto estão em [Identidade semântica](identity.md).
