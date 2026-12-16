@@ -1,0 +1,15 @@
+{
+  "shapes": {
+    "Produto": { "preco": "NUMERIC" },
+    "Servico": { "preco": "NUMERIC" }
+  },
+  "modules": {
+    "catalog.prg": {
+      "CriarProduto": { "$return": "Produto" },
+      "CriarServico": { "$return": "Servico" }
+    },
+    "order.prg": {},
+    "billing.prg": {}
+  },
+  "entry": "Pedido"
+}

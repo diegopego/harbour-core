@@ -20,7 +20,7 @@ def compile_probe(work):
     subprocess.run(["sh", "tests/ast/build-probe.sh", work, "--shapes"], cwd=ROOT, check=True)
 
 
-def analyze(project, spec, work):
+def analyze(project, spec, work, trees=None):
     shapes = spec["shapes"]
     fields, issues = [], []
     origins = defaultdict(set)
@@ -30,6 +30,8 @@ def analyze(project, spec, work):
     for module, signatures in spec["modules"].items():
         tree = {}
         resolve(work, project, module, (), ROOT / "include", ROOT / "bin/linux/gcc/harbour", tree=tree)
+        if trees is not None:
+            trees[module] = tree
         for routine, params in signatures.items():
             fn, = [f for f in tree["children"] if f["kind"] == "Routine" and
                    f["name"]["value"] == routine.upper()]
