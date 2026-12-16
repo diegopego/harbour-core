@@ -30,3 +30,15 @@ assert run("mxml", xml / "core.c", *sorted(mini.glob("mxml_*.c")),
 tree = run("tree", xhb / "txml.prg", xhb / "hbxml.c", "-i" + str(xhb))
 assert tree == ["attributes=U", "first/last/", "last/", "generic-parent=root",
                 "generic-next=last", "original-id=b"], tree
+
+# Original scalar, original child, destination scalar, second destination
+# reference to the same child, then case-insensitive lookup for hashes.
+for backend in ("-gc0", "-gc3"):
+    assert run("identity", backend, "-w3", "-es2") == [
+        "assignment array {20, 2, 20, 2}",
+        "assignment hash {20, 2, 20, 2, .T.}",
+        "copy array {10, 2, 20, 2}",
+        "copy hash {10, 2, 20, 2, .F.}",
+        "clone array {10, 1, 20, 2}",
+        "clone hash {10, 1, 20, 2, .T.}",
+    ]
