@@ -862,6 +862,8 @@ typedef struct _HB_COMP
    HB_BOOL           fAllowDynamic;       /* root module exceptions */
    HB_BOOL           fAllowPrivate;
    HB_BOOL           fModuleStarted;
+   int               iObjectLevel;        /* -kf0 off, 1 audit, 2 definitions, 3 also sends */
+   HB_BOOL           fAllowObjects;
 } HB_COMP, * PHB_COMP;
 
 typedef struct

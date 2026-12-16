@@ -129,6 +129,8 @@ void hb_compPrintModes( HB_COMP_DECL )
       "\n          m[+]            turn off macrotext substitution",
       "\n          j[+]            turn off jump optimization in pcode",
       "\n          n[0|1|2|-]      dynamic constructs: 0/off (default), 1/warn, 2/reject (-kn)",
+      "\n          f[0-3|-]        objects: 0/off (default), 1/warn, 2/no class definition",
+      "\n                          3/also reject message sends (-kf)",
       "\n          p[-]            reject PRIVATE declarations",
       "\n          ?               this info",
       "\n"

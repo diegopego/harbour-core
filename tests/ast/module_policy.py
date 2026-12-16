@@ -5,7 +5,7 @@ import os
 from bindings import resolve
 
 
-def inventory(work, modules, defines, include, folders=(), private=False):
+def inventory(work, modules, defines, include, folders=(), private=False, functional=False):
     reports = []
     consumers = defaultdict(set)
     for module in dict.fromkeys(p.resolve(strict=True) for p in modules):
@@ -13,7 +13,7 @@ def inventory(work, modules, defines, include, folders=(), private=False):
             raise ValueError("expected .prg root: " + str(module))
         policy = {}
         events = resolve(work, module.parent, module.name, defines, include, extra=folders,
-                         policy=policy, private=private)
+                         policy=policy, private=private, functional=functional)
         report = dict(file=str(module), **policy)
         for source in report.pop("includes"):
             consumers[source].add(str(module))
@@ -46,5 +46,8 @@ def inventory(work, modules, defines, include, folders=(), private=False):
                     report["includedAsSource"] = True
         headers.append(dict(file=path, consumers=sorted(users),
                             manualConsumers=sorted(u for u in users if modes[u] == "manual")))
-    return dict(defines=defines, flags=["-knp" if private else "-kn", "-m"],
+    flags = ["-knp" if private else "-kn", "-m"]
+    if functional:
+        flags.append("-kf3")
+    return dict(defines=defines, flags=flags,
                 incomplete=True, modules=reports, includes=headers)

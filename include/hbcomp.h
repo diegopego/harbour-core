@@ -175,6 +175,7 @@ extern void hb_compElseIfKill( PHB_HFUNC );
 extern void hb_compLoopKill( PHB_HFUNC );
 
 extern void hb_compGenError( HB_COMP_DECL, const char * const szErrors[], char cPrefix, int iError, const char * szError1, const char * szError2 ); /* generic parsing error management function */
+extern void hb_compObjectDiagnostic( HB_COMP_DECL, const char * szConstruct, int iMinimum );
 extern void hb_compDynamicDiagnostic( HB_COMP_DECL, const char * szConstruct );
 extern void hb_compGenWarning( HB_COMP_DECL, const char * const szWarnings[], char cPrefix, int iWarning, const char * szWarning1, const char * szWarning2); /* generic parsing warning management function */
 

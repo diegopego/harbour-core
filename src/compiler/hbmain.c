@@ -4282,6 +4282,7 @@ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuff
       HB_BOOL fSkip = HB_FALSE;
 
       HB_COMP_PARAM->fAllowDynamic = HB_FALSE;
+      HB_COMP_PARAM->fAllowObjects = HB_FALSE;
       HB_COMP_PARAM->fAllowPrivate = HB_FALSE;
       HB_COMP_PARAM->fModuleStarted = HB_FALSE;
 
@@ -4414,9 +4415,10 @@ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuff
             else
                hb_comp_yyparse( HB_COMP_PARAM );
 #ifdef HB_COMP_BINDING_TEST
-            fprintf( stderr, "policy\t%d\t%d\t%d\t%d\t%s\n",
+            fprintf( stderr, "policy\t%d\t%d\t%d\t%d\t%d\t%d\t%s\n",
                      ( int ) ( HB_COMP_PARAM->iDynamicLevel == 2 ), ( int ) HB_COMP_PARAM->fAllowDynamic,
-                     ( int ) HB_COMP_PARAM->fNoPrivate, ( int ) HB_COMP_PARAM->fAllowPrivate, szFileName );
+                     ( int ) HB_COMP_PARAM->fNoPrivate, ( int ) HB_COMP_PARAM->fAllowPrivate,
+                     HB_COMP_PARAM->iObjectLevel, ( int ) HB_COMP_PARAM->fAllowObjects, szFileName );
 #endif
             HB_COMP_PARAM->iExitLevel = HB_MAX( iExitLevel, HB_COMP_PARAM->iExitLevel );
          }

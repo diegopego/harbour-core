@@ -819,6 +819,8 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
          return NOT;
 
       case HB_PP_TOKEN_SEND:
+         if( HB_COMP_PARAM->iObjectLevel && ! HB_PP_LEX_SELF( pToken ) )
+            hb_compObjectDiagnostic( HB_COMP_PARAM, "message send", 3 );
          /* Check before optimization, including WITH OBJECT and ::Eval(). */
          if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic &&
              pToken->pNext && HB_PP_TOKEN_TYPE( pToken->pNext->type ) == HB_PP_TOKEN_KEYWORD &&
@@ -1221,6 +1223,8 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                   {
                      hb_pp_tokenGet( pLex->pPP );
                      pLex->iState = WITHOBJECT;
+                     if( HB_COMP_PARAM->iObjectLevel )
+                        hb_compObjectDiagnostic( HB_COMP_PARAM, "WITH OBJECT", 3 );
                      return WITHOBJECT;
                   }
                   else if( pLex->iState == MACROVAR ||
@@ -1326,6 +1330,8 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                   hb_pp_tokenGet( pLex->pPP );
                   hb_pp_tokenGet( pLex->pPP );
                   pLex->iState = RSEPARATOR;
+                  if( HB_COMP_PARAM->iObjectLevel )
+                     hb_compObjectDiagnostic( HB_COMP_PARAM, "QSelf()", 3 );
                   return SELF;
                }
                iType = IDENTIFIER;

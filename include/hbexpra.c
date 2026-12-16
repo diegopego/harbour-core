@@ -99,6 +99,43 @@ HB_SIZE hb_compExprListEval2( HB_COMP_DECL, PHB_EXPR pExpr1, PHB_EXPR pExpr2, PH
    return nLen;
 }
 
+/* hbclass.ch emits __clsLockDef even with HB_CLS_NO_DECLARATIONS.
+ * Detect registration primitives, not the spelling of user factories. */
+static void hb_compObjectCall( HB_COMP_DECL, const char * szName )
+{
+   static const char * const s_class[] =
+   {
+      "__CLSLOCKDEF", "__CLSNEW", "__CLSASSOCTYPE", "__CLSADDMSG",
+      "__CLSMODMSG", "__CLSDELMSG", "__CLSADDFRIEND", "__CLS_INCDATA",
+      "__CLS_DECDATA", "HBCLASS", "__OBJADDMETHOD", "__OBJADDINLINE",
+      "__OBJADDDATA", "__OBJMODMETHOD", "__OBJMODINLINE", "__OBJDELMETHOD",
+      "__OBJDELINLINE", "__OBJDELDATA"
+   };
+   static const char * const s_use[] =
+   {
+      "__OBJSENDMSG", "__OBJHASMSG", "__OBJHASMSGASSIGNED", "__OBJGETCLSNAME",
+      "__OBJCLONE", "__OBJGETIVARS", "__OBJSETIVARS", "__OBJRESTOREIVARS",
+      "__OBJSETCLASS", "__OBJSETCLASSHANDLE", "__CLSINST", "__CLSINSTSUPER",
+      "HB_EXECMSG", "QSELF", "__OBJHASDATA", "__OBJHASMETHOD", "__OBJGETMSGLIST",
+      "__OBJGETMETHODLIST", "__OBJGETVALUELIST", "__OBJSETVALUELIST",
+      "__OBJDERIVEDFROM", "__OBJGETPROPERTIES", "__CLSPARENT", "__CLSMSGTYPE",
+      "__CLSGETPROPERTIES", "__CLSGETANCESTORS"
+   };
+   HB_SIZE n;
+   for( n = 0; n < HB_SIZEOFARRAY( s_class ); ++n )
+      if( strcmp( szName, s_class[ n ] ) == 0 )
+      {
+         hb_compObjectDiagnostic( HB_COMP_PARAM, szName, 2 );
+         return;
+      }
+   for( n = 0; n < HB_SIZEOFARRAY( s_use ); ++n )
+      if( strcmp( szName, s_use[ n ] ) == 0 )
+      {
+         hb_compObjectDiagnostic( HB_COMP_PARAM, szName, 3 );
+         return;
+      }
+}
+
 /* Inspect original calls before Eval() is lowered to a message send.
  * This is a source policy, not a type inference pass. */
 static HB_BOOL hb_compDynamicCall( const char * szName, PHB_EXPR pArg )
@@ -190,6 +227,8 @@ PHB_EXPR hb_compExprNewFunCall( PHB_EXPR pName, PHB_EXPR pParms, HB_COMP_DECL )
        */
 
 #if ! defined( HB_MACRO_SUPPORT )
+      if( HB_COMP_PARAM->iObjectLevel && ! HB_COMP_PARAM->fAllowObjects )
+         hb_compObjectCall( HB_COMP_PARAM, pName->value.asSymbol.name );
       if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic &&
           hb_compDynamicCall( pName->value.asSymbol.name, pParms ? pParms->value.asList.pExprList : NULL ) )
          hb_compDynamicDiagnostic( HB_COMP_PARAM, pName->value.asSymbol.name );

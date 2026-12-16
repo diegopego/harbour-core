@@ -59,6 +59,22 @@ def inspect(project, module, options):
     warnings = [s for s in (proc.stdout + proc.stderr).decode(errors="replace").splitlines() if "W0035" in s]
     if bool(warnings) != bool(errors) or audit.read_bytes() != (work / "trace.hrb").read_bytes():
         raise RuntimeError(("migration mismatch", module, warnings, errors))
+    obj = {}
+    for level in (1, 2, 3):
+        audit.unlink(missing_ok=True)
+        proc = subprocess.run([tools / "harbour", module, *options, "-m", "-q0", "-kf" + str(level),
+                               "-es0", "-gh", "-o" + str(audit)], cwd=folder, capture_output=True, timeout=30)
+        lines = (proc.stdout + proc.stderr).decode(errors="replace").splitlines()
+        if level == 1:
+            notes = [s for s in lines if "W0036" in s]
+            obj["warnings"] = len(notes)
+        blocked = level > 1 and any("-kf" + str(n) in s for s in notes for n in range(2, level + 1))
+        if bool(proc.returncode) != blocked or (blocked and not any("E0081" in s for s in lines)):
+            raise RuntimeError(("object policy mismatch", module, level, lines[:3]))
+        if not blocked and audit.read_bytes() != (work / "trace.hrb").read_bytes():
+            raise RuntimeError(("object policy changed HRB", module, level))
+        if level > 1:
+            obj["kf" + str(level)] = "blocked" if blocked else "accepted"
     methods = []
     for node in walk(tree):
         if node.get("kind") != "MethodCall":
@@ -83,7 +99,7 @@ def inspect(project, module, options):
     if project.stem == "hbtip" and module == "thtml.prg":
         missing = {m["name"] for m in methods if not m["origin"]}
         assert {"_TEXT", "_attr", "+", "-"} <= missing
-    return dict(module=module, classes=classes, functions=functions, methods=methods, errors=errors, warnings=warnings)
+    return dict(module=module, classes=classes, functions=functions, methods=methods, errors=errors, warnings=warnings, objects=obj)
 
 
 report = []

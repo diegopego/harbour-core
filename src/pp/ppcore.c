@@ -2697,6 +2697,7 @@ static void hb_pp_pragmaNew( PHB_PP_STATE pState, PHB_PP_TOKEN pToken )
          /* conditional compilation - other preprocessing and output disabled */
       }
       else if( hb_pp_tokenValueCmp( pToken, "ALLOWDYNAMIC", HB_PP_CMP_STD ) ||
+               hb_pp_tokenValueCmp( pToken, "ALLOWOBJECTS", HB_PP_CMP_STD ) ||
                hb_pp_tokenValueCmp( pToken, "ALLOWPRIVATE", HB_PP_CMP_STD ) )
       {
          /* Only the root source can opt in. Use internal switch names
@@ -2705,7 +2706,8 @@ static void hb_pp_pragmaNew( PHB_PP_STATE pState, PHB_PP_TOKEN pToken )
          fError = ! pValue || pState->iFiles != 1 ||
                   hb_pp_setCompilerSwitch( pState,
                      hb_pp_tokenValueCmp( pToken, "ALLOWDYNAMIC", HB_PP_CMP_STD ) ?
-                     "@dynamic" : "@private", ( int ) fValue );
+                     "@dynamic" : hb_pp_tokenValueCmp( pToken, "ALLOWOBJECTS", HB_PP_CMP_STD ) ?
+                     "@objects" : "@private", ( int ) fValue );
       }
       else if( hb_pp_tokenValueCmp( pToken, "AUTOMEMVAR", HB_PP_CMP_DBASE ) )
       {

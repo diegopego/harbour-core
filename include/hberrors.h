@@ -134,6 +134,7 @@ HB_EXTERN_BEGIN
 #define HB_COMP_ERR_HISTORICAL_4                78
 #define HB_COMP_ERR_DYNAMIC_DISABLED            79
 #define HB_COMP_ERR_PRIVATE_DISABLED            80
+#define HB_COMP_ERR_OBJECT_DISABLED             81
 
 #define HB_COMP_WARN_AMBIGUOUS_VAR              1
 #define HB_COMP_WARN_MEMVAR_ASSUMED             2
@@ -170,6 +171,7 @@ HB_EXTERN_BEGIN
 #define HB_COMP_WARN_NEVER_ASSIGNED             33
 #define HB_COMP_WARN_STATIC_FUNC_UNUSED         34
 #define HB_COMP_WARN_DYNAMIC                    35
+#define HB_COMP_WARN_OBJECT                     36
 
 HB_EXTERN_END
 

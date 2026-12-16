@@ -28,9 +28,9 @@ class Access:
         return None
 
 
-def read_policy(result, project, module, private):
+def read_policy(result, project, module, private, functional):
     rows = result.stderr.splitlines()
-    policies = [row.split(b"\t", 5) for row in rows if row.startswith(b"policy\t")]
+    policies = [row.split(b"\t", 7) for row in rows if row.startswith(b"policy\t")]
     includes = {str((project / os.fsdecode(row.split(b"\t", 1)[1])).resolve())
                 for row in rows if row.startswith(b"included\t")}
     includes.discard(str((project / module).resolve()))
@@ -39,28 +39,35 @@ def read_policy(result, project, module, private):
         data["diagnostics"] = [os.fsdecode(row) for row in rows + result.stdout.splitlines()
                                if re.search(rb"\b[EF][0-9]{4}\b", row)] or ["compiler failed"]
         return data
-    if len(policies) != 1 or len(policies[0]) != 6:
+    if len(policies) != 1 or len(policies[0]) != 8:
         raise RuntimeError("missing or ambiguous policy for " + module)
-    _, kn, dynamic, kp, allow_private, source = policies[0]
+    _, kn, dynamic, kp, allow_private, kf, objects, source = policies[0]
+    if functional and kf != b"3":
+        raise RuntimeError("missing functional policy for " + module)
     if kn != b"1" or (private and kp != b"1") or (project / os.fsdecode(source)).resolve() != project / module:
         raise RuntimeError("unexpected compiler settings or root for " + module)
     data.update(allowDynamic=dynamic == b"1", allowPrivate=allow_private == b"1")
-    data["mode"] = "manual" if data["allowDynamic"] or data["allowPrivate"] else "ordinary"
+    if functional:
+        data["allowObjects"] = objects == b"1"
+    manual = data["allowDynamic"] or data["allowPrivate"] or data.get("allowObjects")
+    data["mode"] = "manual" if manual else "ordinary"
     return data
 
 
 def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
-            policy=None, private=False, options=()):
+            policy=None, private=False, options=(), functional=False):
     obj = work / "trace.hrb"
     args = [module, *(options or ("-n", "-w0")), "-q0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
             *("-d" + flag for flag in flags)]
     if policy is not None:
         args.extend(["-m", "-knp" if private else "-kn"])
+        if functional:
+            args.append("-kf3")
     result = subprocess.run([work / "bindings", *args], cwd=project,
                             capture_output=True, timeout=30)
     if policy is not None:
-        policy.update(read_policy(result, project, module, private))
+        policy.update(read_policy(result, project, module, private, functional))
         if policy["mode"] != "ordinary":
             return []
     if result.returncode:

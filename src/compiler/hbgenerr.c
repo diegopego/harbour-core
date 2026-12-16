@@ -106,7 +106,8 @@ const char * const hb_comp_szErrors[] =
    "Ford Maverick error number",
    "Something terrible has happened",
    "Dynamic construct '%s' disabled by -kn",
-   "PRIVATE disabled by -kp"
+   "PRIVATE disabled by -kp",
+   "Object construct '%s' disabled by -kf"
 };
 
 /* Table with parse warnings */
@@ -149,7 +150,8 @@ const char * const hb_comp_szWarnings[] =
    "3Variable '%s' is assigned but not used in function '%s'",
    "3Variable '%s' is never assigned in function '%s'",
    "2STATIC Function '%s' defined but never used",
-   "0Dynamic construct '%s' would be rejected by -kn2"
+   "0Dynamic construct '%s' would be rejected by -kn2",
+   "0Object construct '%s' would be rejected by %s"
 };
 
 static void hb_compDispMessage( HB_COMP_DECL, char cPrefix, int iValue,
@@ -182,6 +184,18 @@ void hb_compGenError( HB_COMP_DECL, const char * const szErrors[],
       /* fatal error - exit immediately */
       if( cPrefix == 'F' )
          HB_COMP_PARAM->fExit = HB_TRUE;
+   }
+}
+
+void hb_compObjectDiagnostic( HB_COMP_DECL, const char * szConstruct, int iMinimum )
+{
+   if( ! HB_COMP_PARAM->fAllowObjects )
+   {
+      if( HB_COMP_PARAM->iObjectLevel == 1 )
+         hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', HB_COMP_WARN_OBJECT,
+                            szConstruct, iMinimum == 2 ? "-kf2" : "-kf3" );
+      else if( HB_COMP_PARAM->iObjectLevel >= iMinimum )
+         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_OBJECT_DISABLED, szConstruct, NULL );
    }
 }
 
