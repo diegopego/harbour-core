@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import os
 import re
 import subprocess
+import sys
 from typing import Optional
 
 
@@ -49,9 +50,9 @@ def read_policy(result, project, module, private):
 
 
 def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
-            policy=None, private=False):
+            policy=None, private=False, options=()):
     obj = work / "trace.hrb"
-    args = [module, "-n", "-q0", "-w0", "-gh", "-o" + str(obj),
+    args = [module, *(options or ("-n", "-w0")), "-q0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
             *("-d" + flag for flag in flags)]
     if policy is not None:
@@ -67,7 +68,7 @@ def resolve(work, project, module, flags, include, compiler=None, extra=(), tree
     if compiler:
         first = obj.read_bytes()
         obj.unlink()
-        subprocess.run([compiler, *args], cwd=project, check=True, timeout=30)
+        subprocess.run([compiler, *args], cwd=project, stdout=sys.stderr, check=True, timeout=30)
         if first != obj.read_bytes():
             raise RuntimeError(("instrumentation changed HRB", module, flags))
     accesses, sources, files = [], {}, {}

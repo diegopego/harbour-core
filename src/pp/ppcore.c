@@ -4369,7 +4369,8 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
 
 #ifdef HB_PP_ORIGIN_TEST
    /* Only a single identifier converted to one string has a unique source. */
-   if( HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_RMARKER_STRSTD &&
+   if( ( HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_RMARKER_STRSTD ||
+         HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_RMARKER_STRSMART ) &&
        pMarkerResult && pMarkerResult->pFirstToken &&
        pMarkerResult->pFirstToken != pMarkerResult->pNextExpr &&
        pMarkerResult->pFirstToken->pNext == pMarkerResult->pNextExpr &&
