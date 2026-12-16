@@ -169,6 +169,7 @@ HB_EXTERN_BEGIN
 #define HB_COMP_WARN_ASSIGNED_UNUSED            32
 #define HB_COMP_WARN_NEVER_ASSIGNED             33
 #define HB_COMP_WARN_STATIC_FUNC_UNUSED         34
+#define HB_COMP_WARN_DYNAMIC                    35
 
 HB_EXTERN_END
 

@@ -51,6 +51,14 @@ def inspect(project, module, options):
     errors = [s for s in (proc.stdout + proc.stderr).decode(errors="replace").splitlines() if "Error " in s]
     if proc.returncode and not any("E0079" in s for s in errors):
         raise RuntimeError((module, errors))
+    # Audit independently of the manifest's warning-as-error setting.
+    audit = work / "audit.hrb"
+    audit.unlink(missing_ok=True)
+    proc = subprocess.run([tools / "harbour", module, *options, "-m", "-q0", "-kn1", "-es0", "-gh",
+                           "-o" + str(audit)], cwd=folder, capture_output=True, timeout=30, check=True)
+    warnings = [s for s in (proc.stdout + proc.stderr).decode(errors="replace").splitlines() if "W0035" in s]
+    if bool(warnings) != bool(errors) or audit.read_bytes() != (work / "trace.hrb").read_bytes():
+        raise RuntimeError(("migration mismatch", module, warnings, errors))
     methods = []
     for node in walk(tree):
         if node.get("kind") != "MethodCall":
@@ -75,7 +83,7 @@ def inspect(project, module, options):
     if project.stem == "hbtip" and module == "thtml.prg":
         missing = {m["name"] for m in methods if not m["origin"]}
         assert {"_TEXT", "_attr", "+", "-"} <= missing
-    return dict(module=module, classes=classes, functions=functions, methods=methods, errors=errors)
+    return dict(module=module, classes=classes, functions=functions, methods=methods, errors=errors, warnings=warnings)
 
 
 report = []

@@ -7,7 +7,7 @@ import tempfile
 compiler = Path(sys.argv[2]) / "harbour"
 
 
-def compile_source(text, flags=("-knp",), errors=(), extra=()):
+def compile_source(text, flags=("-knp",), errors=(), extra=(), warn=False):
     (work / "sample.prg").write_text(text)
     target = work / "sample.hrb"
     if target.exists():
@@ -15,6 +15,8 @@ def compile_source(text, flags=("-knp",), errors=(), extra=()):
     result = subprocess.run([compiler, "sample.prg", *extra, "-n", "-gh", "-q0", *flags],
                             cwd=work, capture_output=True, text=True, timeout=15)
     output = result.stdout + result.stderr
+    if ("W0035" in output) != warn:
+        raise RuntimeError(("unexpected migration diagnostics", text, flags, output))
     if errors:
         if not result.returncode or target.exists() or not all(e in output for e in errors):
             raise RuntimeError((text, flags, errors, result.returncode, output))
@@ -55,6 +57,7 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
                  '? o:&c.( 7 )', '? "&unknown."', 'Do( "Foo" )'):
         source = module(stmt)
         compile_source(source, errors=("E0079",))
+        assert compile_source(source, ("-kn1", "-w0"), warn=True) == compile_source(source, ())
         assert compile_source(allow + source) == compile_source(allow + source, ())
         compile_source(source, ("-kp",))
     for stmt in ('? Type( "x" )', '? Type( "m->x" )', '? Type( "db->x" )',
@@ -78,6 +81,14 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     compile_source(module("Foo( @Eval() )"), errors=("E0079",))
     compile_source(allow + private + module("PRIVATE x\n   Do( c )"))
     compile_source(dynamic, ("-kn", "-kn-"))
+    compile_source(dynamic, ("-kn2", "-kn0"))
+    compile_source(dynamic, ("-kn0", "-kn2"), ("E0079",))
+    compile_source(dynamic, ("-kn3",), ("F0035",))
+    compile_source(dynamic, ("-kn1p", "-es2"), ("W0035",), warn=True)
+    compile_source(dynamic, ("-kn1p", "-es0"), warn=True)
+    compile_source(decl, ("-kn1p",), ("E0080",))
+    compile_source(allow + dynamic, ("-kn1", "-es2"))
+    compile_source(module("Foo( b )"), ("-kn1", "-es2"))
     compile_source(decl, ("-kp", "-kp-"))
     compile_source(allow + "#pragma ALLOWDYNAMIC(OFF)\n" + dynamic, errors=("E0079",))
     compile_source("#ifdef NO_OPT_IN\n" + allow + "#endif\n" + dynamic, errors=("E0079",))
@@ -89,6 +100,7 @@ with tempfile.TemporaryDirectory(dir=sys.argv[1]) as folder:
     compile_source(header + module("Foo( b )"))
     compile_source(use, errors=("E0079", "sample.prg(3)"))
     compile_source(allow + use)
+    compile_source(use, ("-kn1",), warn=True)
     (work / "nested.ch").write_text('#xcommand APPLY <b> => Eval( <b>, 7 )\n')
     compile_source(header + module("APPLY b"), errors=("E0079", "sample.prg(3)"))
     compile_source(allow + header + module("APPLY b"))

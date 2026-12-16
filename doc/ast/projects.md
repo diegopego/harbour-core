@@ -42,8 +42,11 @@ de usuários do Harbour.
 
 ## Política dinâmica
 
-O inventário é feito em modo normal. A segunda compilação mede a política
-experimental separadamente. Houve 38 módulos com E0079, dos quais três
+O inventário é feito em modo normal. O teste também compila cada módulo com
+bloqueio e com aviso (`-kn1 -es0`). Exige que os mesmos módulos recebam
+W0035 e E0079 em suas respectivas compilações, e que os bytes do HRB em
+modo de aviso sejam idênticos aos da compilação normal. Os projetos servem
+apenas de amostra para testes. Nenhuma migração é aplicada a eles. Houve 38 módulos com E0079, dos quais três
 apenas com macrotext. Em [xlsxml.prg](../../extras/hbxlsxml/xlsxml.prg)
 as tabelas com entidades como `&amp;` produzem E0079 nas linhas 382 e 404.
 Compilei esse módulo isoladamente com `-kn -km` e os dois erros desapareceram.

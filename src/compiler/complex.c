@@ -570,11 +570,11 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
 
    if( ! HB_PP_TOKEN_ISEOC( pToken ) )
       HB_COMP_PARAM->fModuleStarted = HB_TRUE;
-   if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic &&
+   if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic &&
        ( HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_MACROVAR ||
          HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_MACROTEXT ||
          HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_AMPERSAND ) )
-      hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, "&", NULL );
+      hb_compDynamicDiagnostic( HB_COMP_PARAM, "&" );
 
    pLex->lasttok = pToken->value;
 
@@ -820,12 +820,11 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
 
       case HB_PP_TOKEN_SEND:
          /* Check before optimization, including WITH OBJECT and ::Eval(). */
-         if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic &&
+         if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic &&
              pToken->pNext && HB_PP_TOKEN_TYPE( pToken->pNext->type ) == HB_PP_TOKEN_KEYWORD &&
              ( hb_stricmp( pToken->pNext->value, "EVAL" ) == 0 ||
                hb_stricmp( pToken->pNext->value, "EXEC" ) == 0 ) )
-            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED,
-                             pToken->pNext->value, NULL );
+            hb_compDynamicDiagnostic( HB_COMP_PARAM, pToken->pNext->value );
          if( HB_PP_LEX_SELF( pToken ) )
          {
             pLex->lasttok = yylval_ptr->string = "SELF";

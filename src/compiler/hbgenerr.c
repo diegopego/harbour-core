@@ -148,7 +148,8 @@ const char * const hb_comp_szWarnings[] =
    "1Invalid variable '%s' for enumerator message",
    "3Variable '%s' is assigned but not used in function '%s'",
    "3Variable '%s' is never assigned in function '%s'",
-   "2STATIC Function '%s' defined but never used"
+   "2STATIC Function '%s' defined but never used",
+   "0Dynamic construct '%s' would be rejected by -kn2"
 };
 
 static void hb_compDispMessage( HB_COMP_DECL, char cPrefix, int iValue,
@@ -182,6 +183,14 @@ void hb_compGenError( HB_COMP_DECL, const char * const szErrors[],
       if( cPrefix == 'F' )
          HB_COMP_PARAM->fExit = HB_TRUE;
    }
+}
+
+void hb_compDynamicDiagnostic( HB_COMP_DECL, const char * szConstruct )
+{
+   if( HB_COMP_PARAM->iDynamicLevel == 1 )
+      hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', HB_COMP_WARN_DYNAMIC, szConstruct, NULL );
+   else if( HB_COMP_PARAM->iDynamicLevel == 2 )
+      hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, szConstruct, NULL );
 }
 
 void hb_compGenWarning( HB_COMP_DECL, const char * const szWarnings[],

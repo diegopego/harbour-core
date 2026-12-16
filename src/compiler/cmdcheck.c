@@ -541,11 +541,18 @@ static const char * hb_compChkParseSwitch( HB_COMP_DECL, const char * szSwitch,
                      break;
 
                   case 'N':
-                  case 'P':
-                     if( ch == 'N' )
-                        HB_COMP_PARAM->fNoDynamic = *szSwPtr != '-';
+                     if( *szSwPtr >= '0' && *szSwPtr <= '2' )
+                        HB_COMP_PARAM->iDynamicLevel = *szSwPtr++ - '0';
                      else
-                        HB_COMP_PARAM->fNoPrivate = *szSwPtr != '-';
+                     {
+                        HB_COMP_PARAM->iDynamicLevel = *szSwPtr == '-' ? 0 : 2;
+                        if( *szSwPtr == '-' )
+                           ++szSwPtr;
+                     }
+                     break;
+
+                  case 'P':
+                     HB_COMP_PARAM->fNoPrivate = *szSwPtr != '-';
                      if( *szSwPtr == '-' )
                         ++szSwPtr;
                      break;

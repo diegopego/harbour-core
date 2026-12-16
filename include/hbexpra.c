@@ -190,10 +190,9 @@ PHB_EXPR hb_compExprNewFunCall( PHB_EXPR pName, PHB_EXPR pParms, HB_COMP_DECL )
        */
 
 #if ! defined( HB_MACRO_SUPPORT )
-      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic &&
+      if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic &&
           hb_compDynamicCall( pName->value.asSymbol.name, pParms ? pParms->value.asList.pExprList : NULL ) )
-         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED,
-                          pName->value.asSymbol.name, NULL );
+         hb_compDynamicDiagnostic( HB_COMP_PARAM, pName->value.asSymbol.name );
       /* A function reference can avoid the normal PRIVATE emission path. */
       if( HB_COMP_PARAM->fNoPrivate && ! HB_COMP_PARAM->fAllowPrivate &&
           strcmp( pName->value.asSymbol.name, "__MVPRIVATE" ) == 0 )

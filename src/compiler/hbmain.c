@@ -1047,8 +1047,8 @@ void hb_compPushMacroText( HB_COMP_DECL, const char * szText, HB_SIZE nLen, HB_B
 
    if( fFound )
    {
-      if( HB_COMP_PARAM->fNoDynamic && ! HB_COMP_PARAM->fAllowDynamic )
-         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_DYNAMIC_DISABLED, "macrotext", NULL );
+      if( HB_COMP_PARAM->iDynamicLevel && ! HB_COMP_PARAM->fAllowDynamic )
+         hb_compDynamicDiagnostic( HB_COMP_PARAM, "macrotext" );
       hb_compGenPCode1( HB_P_MACROTEXT, HB_COMP_PARAM );
    }
 
@@ -4415,7 +4415,7 @@ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuff
                hb_comp_yyparse( HB_COMP_PARAM );
 #ifdef HB_COMP_BINDING_TEST
             fprintf( stderr, "policy\t%d\t%d\t%d\t%d\t%s\n",
-                     ( int ) HB_COMP_PARAM->fNoDynamic, ( int ) HB_COMP_PARAM->fAllowDynamic,
+                     ( int ) ( HB_COMP_PARAM->iDynamicLevel == 2 ), ( int ) HB_COMP_PARAM->fAllowDynamic,
                      ( int ) HB_COMP_PARAM->fNoPrivate, ( int ) HB_COMP_PARAM->fAllowPrivate, szFileName );
 #endif
             HB_COMP_PARAM->iExitLevel = HB_MAX( iExitLevel, HB_COMP_PARAM->iExitLevel );

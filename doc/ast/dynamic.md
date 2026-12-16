@@ -92,10 +92,22 @@ renomeação. A edição automática de funções públicas continua fora do esc
 
 | Opção | Diagnóstico | Exceção no início do .prg |
 |---|---|---|
-| `-kn` | E0079 para macros e primitivas de despacho dinâmico selecionadas | `#pragma ALLOWDYNAMIC(ON)` |
+| Sem opção, `-kn0` ou `-kn-` | Permite código dinâmico sem diagnóstico dessa política | Dispensável |
+| `-kn1` | W0035 para preparar a migração, inclusive com `-w0` | `#pragma ALLOWDYNAMIC(ON)` |
+| `-kn2` ou `-kn` | E0079 para macros e primitivas de despacho dinâmico selecionadas | `#pragma ALLOWDYNAMIC(ON)` |
 | `-kp` | E0080 para criação de PRIVATE via __mvPrivate | `#pragma ALLOWPRIVATE(ON)` |
 
-Combine as duas opções com `-knp`. Use `-kn-` ou `-kp-` para desligar
+Use `-kn1` para inventariar os mesmos usos que `-kn2` bloqueia.
+O aviso segue a política geral do Harbour. Com `-es0` o compilador gera
+a saída e retorna sucesso. Com `-es1` gera a saída e retorna falha.
+Com `-es2` retorna falha sem gerar a saída. Se o projeto exige `-es2`,
+rode uma compilação de auditoria separada com `-kn1 -es0`. Essa alteração
+de severidade afeta todos os avisos daquela compilação. O refatorador
+continua exigindo o nível de bloqueio para seu inventário.
+
+A última seleção de nível prevalece. A restrição de PRIVATE é independente.
+Use `-kn1p` para avisar sobre despacho e bloquear PRIVATE.
+Combine as duas opções de bloqueio com `-knp`. Use `-kn-` ou `-kp-` para desligar
 a opção correspondente na linha de comando. Consulte `harbour -k?`.
 Os pragmas aceitam ON e OFF e devem preceder o primeiro token de código.
 Coloque-os antes dos includes. A permissão vale para a unidade compilada e
