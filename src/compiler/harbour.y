@@ -413,7 +413,7 @@ Statement  : ExecFlow CrlfStmnt
                         hb_compGenPCode1( HB_P_ENDPROC, HB_COMP_PARAM );
                         if( ( HB_COMP_PARAM->functions.pLast->funFlags & HB_FUNF_PROCEDURE ) == 0 )
                         {
-                           /* return from a function without a return value */
+                           hb_compReturnValue( HB_COMP_PARAM, NULL );
                            hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', HB_COMP_WARN_NO_RETURN_VALUE, NULL, NULL );
                         }
                         HB_COMP_PARAM->functions.pLast->funFlags |= HB_FUNF_WITH_RETURN | HB_FUNF_BREAK_CODE;
@@ -425,8 +425,8 @@ Statement  : ExecFlow CrlfStmnt
                         {
                            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_EXIT_IN_SEQUENCE, "RETURN", NULL );
                         }
-                        /* TODO: check if return value agree with declared value */
-                        HB_COMP_EXPR_FREE( hb_compExprGenPush( $3, HB_COMP_PARAM ) );
+                        /* Check any declared primitive return before lowering. */
+                        hb_compReturnValue( HB_COMP_PARAM, $3 );
                         if( HB_COMP_PARAM->functions.pLast->funFlags & HB_FUNF_EXTBLOCK )
                            /* extended clodeblock, use HB_P_ENDBLOCK to return value and stop execution */
                            hb_compGenPCode1( HB_P_ENDBLOCK, HB_COMP_PARAM );

@@ -272,6 +272,7 @@ extern void hb_compOutStd( HB_COMP_DECL, const char * szMessage );
 extern void hb_compOutErr( HB_COMP_DECL, const char * szMessage );
 
 extern PHB_EXPR hb_compExprGenStatement( PHB_EXPR, HB_COMP_DECL );
+extern void hb_compReturnValue( HB_COMP_DECL, PHB_EXPR pExpr );
 extern PHB_EXPR hb_compExprGenPush( PHB_EXPR, HB_COMP_DECL );
 extern PHB_EXPR hb_compExprGenPop( PHB_EXPR, HB_COMP_DECL );
 extern PHB_EXPR hb_compExprReduce( PHB_EXPR, HB_COMP_DECL );

@@ -539,6 +539,7 @@ typedef struct _HB_HFUNC
    HB_USHORT         wCaseCounter;
    HB_USHORT         wSwitchCounter;
    HB_USHORT         wWithObjectCnt;
+   char              cReturnContract;   /* primitive DECLARE result, zero if unchecked */
 } HB_HFUNC, * PHB_HFUNC;
 
 /* structure to hold PP #define variables passed as command-line parameters */
@@ -864,6 +865,7 @@ typedef struct _HB_COMP
    HB_BOOL           fModuleStarted;
    int               iObjectLevel;        /* -kf0 off, 1 audit, 2 definitions, 3 also sends */
    HB_BOOL           fAllowObjects;
+   int               iReturnLevel;       /* -kt0 off, -kt1 warn, -kt2 enforce */
 } HB_COMP, * PHB_COMP;
 
 typedef struct

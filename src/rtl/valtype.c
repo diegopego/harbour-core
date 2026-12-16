@@ -48,6 +48,28 @@
 #include "hbapiitm.h"
 #include "hbapierr.h"
 
+/* Compiler-generated -kt2 return check. No coercion or substitution. */
+HB_FUNC( __HBRETCHECK )
+{
+   PHB_ITEM pValue = hb_param( 1, HB_IT_ANY );
+   int iType = hb_parni( 2 );
+
+   if( pValue && ( ( iType == 'N' && HB_IS_NUMERIC( pValue ) ) ||
+                   ( iType == 'C' && HB_IS_STRING( pValue ) ) ||
+                   ( iType == 'L' && HB_IS_LOGICAL( pValue ) ) ||
+                   ( iType == 'D' && HB_IS_DATE( pValue ) ) ) )
+      hb_itemReturn( pValue );
+   else
+   {
+      char szReason[ 96 ];
+      const char * szExpected = iType == 'N' ? "NUMERIC" : iType == 'C' ? "CHARACTER" :
+                                iType == 'L' ? "LOGICAL" : iType == 'D' ? "DATE" : "?";
+      hb_snprintf( szReason, sizeof( szReason ), "Expected %s return, got ValType %s",
+                   szExpected, pValue ? hb_itemTypeStr( pValue ) : "U" );
+      hb_errRT_BASE( EG_DATATYPE, 3098, szReason, hb_parcx( 3 ), 0 );
+   }
+}
+
 HB_FUNC( VALTYPE )
 {
    hb_retc( hb_itemTypeStr( hb_param( 1, HB_IT_ANY ) ) );

@@ -1247,7 +1247,7 @@ PHB_HDECLARED hb_compDeclaredAdd( HB_COMP_DECL, const char * szDeclaredName )
 {
    PHB_HDECLARED pDeclared;
 
-   if( HB_COMP_PARAM->iWarnings < 3 )
+   if( HB_COMP_PARAM->iWarnings < 3 && ! HB_COMP_PARAM->iReturnLevel )
       return NULL;
 
    #if 0
@@ -1897,6 +1897,64 @@ static void hb_compWarnUnusedVar( HB_COMP_DECL, const char * szFuncName,
                       HB_COMP_WARN_VAR_NOT_USED, szVarName, szFun );
 }
 
+/* Check only unambiguous literals statically. Unknown expressions may
+ * call overloaded operators, including assignment. Evaluate them once. */
+void hb_compReturnValue( HB_COMP_DECL, PHB_EXPR pExpr )
+{
+   PHB_HFUNC pFunc = HB_COMP_PARAM->functions.pLast;
+   char cType = pFunc->cReturnContract;
+   HB_BOOL fGuard = HB_FALSE;
+
+   if( cType && HB_COMP_PARAM->iReturnLevel )
+   {
+      char cActual = 0;
+      const char * szExpected = cType == 'N' ? "NUMERIC" : cType == 'C' ? "CHARACTER" :
+                                cType == 'L' ? "LOGICAL" : "DATE";
+
+      if( ! pExpr )
+         cActual = 'U';
+      else
+      {
+         switch( pExpr->ExprType )
+         {
+            case HB_ET_NIL:       cActual = 'U'; break;
+            case HB_ET_NUMERIC:   cActual = 'N'; break;
+            case HB_ET_STRING:    cActual = 'C'; break;
+            case HB_ET_LOGICAL:   cActual = 'L'; break;
+            case HB_ET_DATE:      cActual = 'D'; break;
+            case HB_ET_TIMESTAMP: cActual = 'T'; break;
+            case HB_ET_ARRAY:     cActual = 'A'; break;
+            case HB_ET_HASH:      cActual = 'H'; break;
+            case HB_ET_CODEBLOCK: cActual = 'B'; break;
+            default: break;
+         }
+      }
+      if( cActual && cActual != cType )
+      {
+         if( HB_COMP_PARAM->iReturnLevel == 1 )
+            hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', HB_COMP_WARN_RETURN_CONTRACT,
+                               pFunc->szName, szExpected );
+         else
+            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_RETURN_CONTRACT,
+                             pFunc->szName, szExpected );
+      }
+      else if( ! cActual && HB_COMP_PARAM->iReturnLevel == 2 )
+      {
+         fGuard = HB_TRUE;
+         hb_compGenPushFunCall( "__HBRETCHECK", HB_FN_RESERVED, HB_COMP_PARAM );
+      }
+   }
+
+   if( pExpr )
+      HB_COMP_EXPR_FREE( hb_compExprGenPush( pExpr, HB_COMP_PARAM ) );
+   if( fGuard )
+   {
+      hb_compGenPushLong( cType, HB_COMP_PARAM );
+      hb_compGenPushString( pFunc->szName, strlen( pFunc->szName ) + 1, HB_COMP_PARAM );
+      hb_compGenPCode2( HB_P_FUNCTIONSHORT, 3, HB_COMP_PARAM );
+   }
+}
+
 static void hb_compFinalizeFunction( HB_COMP_DECL ) /* fixes all last defined function returns jumps offsets */
 {
    PHB_HFUNC pFunc = HB_COMP_PARAM->functions.pLast;
@@ -1905,6 +1963,16 @@ static void hb_compFinalizeFunction( HB_COMP_DECL ) /* fixes all last defined fu
    {
       if( ( pFunc->funFlags & HB_FUNF_WITH_RETURN ) == 0 )
       {
+         /* A conditional may have returned on every path. Check only
+          * actual fall-through, never reject it from this flag alone. */
+         if( pFunc->cReturnContract && HB_COMP_PARAM->iReturnLevel == 2 )
+         {
+            hb_compGenPushFunCall( "__HBRETCHECK", HB_FN_RESERVED, HB_COMP_PARAM );
+            hb_compGenPushNil( HB_COMP_PARAM );
+            hb_compGenPushLong( pFunc->cReturnContract, HB_COMP_PARAM );
+            hb_compGenPushString( pFunc->szName, strlen( pFunc->szName ) + 1, HB_COMP_PARAM );
+            hb_compGenPCode2( HB_P_DOSHORT, 3, HB_COMP_PARAM );
+         }
          /* The last statement in a function/procedure was not a RETURN
           * Generate end-of-procedure pcode
           */
@@ -2277,6 +2345,14 @@ void hb_compFunctionAdd( HB_COMP_DECL, const char * szFunName, HB_SYMBOLSCOPE cS
 
    pFunc = hb_compFunctionNew( HB_COMP_PARAM, szFunName, cScope );
    pFunc->funFlags |= iType;
+
+   if( HB_COMP_PARAM->iReturnLevel && szFunName &&
+       !( iType & ( HB_FUNF_FILE_DECL | HB_FUNF_PROCEDURE ) ) )
+   {
+      PHB_HDECLARED pDecl = hb_compDeclaredFind( HB_COMP_PARAM, szFunName );
+      if( pDecl && pDecl->cType && strchr( "NCLD", pDecl->cType ) )
+         pFunc->cReturnContract = pDecl->cType;
+   }
 
    if( ( iType & HB_FUNF_FILE_DECL ) == 0 )
       hb_compRegisterFunc( HB_COMP_PARAM, pFunc, HB_TRUE );

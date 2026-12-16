@@ -107,7 +107,8 @@ const char * const hb_comp_szErrors[] =
    "Something terrible has happened",
    "Dynamic construct '%s' disabled by -kn",
    "PRIVATE disabled by -kp",
-   "Object construct '%s' disabled by -kf"
+   "Object construct '%s' disabled by -kf",
+   "Function '%s' must return %s"
 };
 
 /* Table with parse warnings */
@@ -151,7 +152,8 @@ const char * const hb_comp_szWarnings[] =
    "3Variable '%s' is never assigned in function '%s'",
    "2STATIC Function '%s' defined but never used",
    "0Dynamic construct '%s' would be rejected by -kn2",
-   "0Object construct '%s' would be rejected by %s"
+   "0Object construct '%s' would be rejected by %s",
+   "0Function '%s' must return %s"
 };
 
 static void hb_compDispMessage( HB_COMP_DECL, char cPrefix, int iValue,

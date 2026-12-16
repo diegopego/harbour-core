@@ -131,6 +131,7 @@ void hb_compPrintModes( HB_COMP_DECL )
       "\n          n[0|1|2|-]      dynamic constructs: 0/off (default), 1/warn, 2/reject (-kn)",
       "\n          f[0-3|-]        objects: 0/off (default), 1/warn, 2/no class definition",
       "\n                          3/also reject message sends (-kf)",
+      "\n          t[0-2|-]        primitive returns: 0/off, 1/warn literals, 2/enforce (-kt)",
       "\n          p[-]            reject PRIVATE declarations",
       "\n          ?               this info",
       "\n"
