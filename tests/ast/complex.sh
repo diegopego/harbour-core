@@ -19,3 +19,7 @@ python3 -B tests/ast/forms_test.py "$tmp" "$PWD/bin/$target"
 python3 -B tests/ast/boundary_test.py "$tmp" "$PWD/bin/$target"
 python3 -B tests/ast/functional_test.py "$tmp" "$PWD/bin/$target"
 python3 -B tests/ast/return_test.py "$tmp" "$PWD/bin/$target"
+for backend in -gc0 -gc3; do
+   "$PWD/bin/$target/hbmk2" tests/ast/collections.prg -gtstd -q0 -quiet -w3 -es2 "$backend" -o"$tmp/collections$backend"
+   "$tmp/collections$backend"
+done
