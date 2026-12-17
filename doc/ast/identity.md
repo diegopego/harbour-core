@@ -511,3 +511,46 @@ todos os símbolos externos ou perfis fora da seleção. A referência a um
 endereço de função não identifica todas as suas invocações posteriores.
 A verificação binária não garante a compatibilidade de consumidores externos
 ou de nomes observados em execução. Nenhum arquivo pesquisado é reescrito.
+
+## 34. Uma renomeação pode compilar e trocar o método executado
+
+Em tests/ast/messages, Esquerda define Valor() com resultado 10 e ViaSelf()
+chama ::Valor(). Especial herda ViaSelf() e redefine Valor() com resultado 30.
+Em uma cópia temporária alteramos apenas o nome da implementação em Especial
+para ValorNovo. O programa compilou com -w3 -es2 e terminou normalmente nos
+modos -gc0 e -gc3. Sete dos dezoito resultados mudaram de 30 para 10.
+A implementação herdada continuava disponível com o nome antigo. A mudança
+atingiu inclusive ViaSelf(), WITH OBJECT, o parâmetro declarado e b:&msg().
+
+Em Dupla, FROM Esquerda, Direita produziu 10. Em Inversa, inverter as bases
+produziu 20. Na primeira, ::Super:Valor() produziu 10 e ::Direita:Valor()
+produziu 20. São observações dessas classes. A busca mantém os dois candidatos
+quando há bases concorrentes. Um local AS CLASS Esquerda recebeu uma instância
+de Especial e respondeu 30. A classe declarada ajuda a delimitar a busca,
+mas não determina a implementação chamada.
+
+A mesma ocorrência de Valor em read.ch gerou três envios. Uma edição física
+atingiria todos. Em Outra, a leitura de Valor e a atribuição correspondem
+a VALOR e _VALOR. A concatenação do prefixo do ASSIGN perdeu a origem do
+seletor. Com classex.ch de contrib/xhb, PROPERTY Valor gerou FVALOR e
+_FVALOR sem posição direta. Não inventamos intervalos para editar.
+
+O índice experimental lê registros AddMethod, AddInline e AddMultiData do
+padrão oClass de hbclass.ch. Em core, widgets, log e tests/eshop de hbhttpd,
+encontrou 14 classes e 98 mensagens, incluindo os seletores de escrita.
+Identificou UHttpd:Run e deixou oServer:Run() sem destino porque o receptor
+não tinha declaração explícita. O servidor não foi executado.
+
+A saída é sempre parcial. Os candidatos usam apenas a hierarquia encontrada
+nos módulos selecionados. Uma lista vazia indica falta de resolução. Uma lista
+unitária também não prova o destino. A análise não modela a tabela completa
+da VM, escopos de blocos com sombreamento, atribuições compostas, registros
+arbitrários ou mudanças de classe em execução. Envios com seletor calculado
+aparecem separados em dynamic, sem associação a um nome específico.
+A busca é somente para consulta. Antes de editar uma família de métodos,
+precisamos verificar a preservação dos despachos e das origens compartilhadas.
+
+```sh
+python3 -B tests/ast/check_messages.py
+python3 -B tests/ast/messages.py tests/ast/messages main.prg models.prg extension.prg -I contrib/xhb --find Valor
+```
