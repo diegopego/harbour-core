@@ -14,6 +14,8 @@
    #xtranslate NOVO <t> <v>() => { "tipo" => #<t> + "." + #<v> }
 #xcommand PM_CTOR <!t!> <!v!>( <!f!> [, <!fs!>] ) => ;
    PM_FIELDS <f> [, <fs>] ; ;
+   #xcommand PM_BIND <t> <v> \<!PM_SOURCE!> ( \<! <f> !> [, \<! <fs> !>] ) => ;
+      PM_ALIASES \<PM_SOURCE> : \< <f> \> #<f> [, \< <fs> \> #<fs>] ; ;
    #xtranslate NOVO <t> <v>( \< <f> \> [, \< <fs> \>] ) => ;
       { "tipo" => #<t> + "." + #<v>, #<f> => \< <f> \> [, #<fs> => \< <fs> \>] }
 

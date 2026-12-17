@@ -869,3 +869,26 @@ O próximo problema de refatoração é associar uma chave de hash à declaraç�
 explícita de registro ou variante na qual foi gerada. A grafia sozinha
 não determina a identidade e o PP não verifica argumentos entre funções.
 As tabelas de métodos da seção 34 continuam no roteiro.
+
+## 46. A decomposição em RAMO tem o escopo de uma regra do PP
+
+O [experimento de decomposição](../../tests/ast/ppmatch/README.md)
+preserva a cobertura e gera acessos posicionais a chaves literais. No caso
+Area, os HRBs com -l e o mesmo nome de módulo foram idênticos aos da versão
+manual. A reutilização do mesmo nome em cem níveis restaurou todos os
+valores. Um #xuncommand de resultado vazio não removeu PM_DEFER. Repetir
+os dois marcadores usados no resultado resolveu a limpeza nesta versão.
+
+A escrita por um apelido alterou o hash. Um seletor homônimo também foi
+traduzido. O modo opcional PM_EXPLICIT_FIELDS exige CAMPO( nome ) e preservou
+o seletor no teste. Para o refatorador, é necessário distinguir declaração
+de campo, escolha do nome posicional e usos do apelido. Não classificar o
+apelido como LOCAL. Para obter escopo lexical genuíno, investigar suporte
+do compilador antes de ampliar essa sintaxe.
+
+O ensaio profundidade.py, com ramos simples sem decomposição, mediu medianas
+de 23,28 ms para 100 MATCH aninhados e 125,69 ms para 200 nesta execução,
+contra 9,33 e 42,80 ms na execução anterior da seção 45. A variação entre
+execuções não isola uma causa. O custo de manter regras por nível merece
+medição controlada antes de adotar a técnica. O trabalho da VM na seção
+34 permanece pendente.

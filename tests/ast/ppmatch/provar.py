@@ -168,3 +168,96 @@ PROCEDURE Main()
 compile_unit(wide, "wide.prg")
 execute(wide, ["wide.prg"], "33 33 32 17 Evento.Dados")
 print("OK 32 fields in both a record and a variant")
+
+# Pattern names should behave like temporary projections, not function locals.
+compile_unit(sample, "escopos.prg")
+execute(sample, ["escopos.prg"], "111 112")
+ppo = (sample / "escopos.ppo").read_text()
+for expected in ('n := x[ "raio" ]', 'n += y[ "raio" ]', 'n += x[ "raio" ]',
+                 'n := x[ "largura" ] * x[ "altura" ]', 'RETURN n + valor'):
+    if expected not in ppo:
+        raise RuntimeError((expected, ppo))
+for label, new, error in [
+        ("few", "Retangulo( base )", "assinatura incorreta"),
+        ("many", "Retangulo( p, q, r )", "assinatura incorreta"),
+        ("repeated", "Retangulo( base, BASE )", "nome repetido"),
+        ("receiver", "Retangulo( x, altura )", "nome de receptor ativo")]:
+    folder = records("pattern_" + label)
+    change(folder, "leitura.prg", "Retangulo( largura, altura )", new)
+    compile_unit(folder, "leitura.prg", (error,))
+print("OK aliases, nesting, restoration and invalid patterns")
+
+# Check the temporary rule table with hbpp alone, after the final arm.
+probe = (sample / "escopos.prg").read_text() + "\nPM_DEFER Forma x\nvalor h PM_TYPE( x )\n"
+(sample / "cleanup.prg").write_text(probe)
+run(sample, [tools / "hbpp", "cleanup.prg", "-q2", "-w"], "cleanup.log")
+if not (sample / "cleanup.ppo").read_text().strip().endswith("PM_DEFER Forma x\nvalor h PM_TYPE( x )"):
+    raise RuntimeError("temporary substitution survived END MATCH")
+
+# A writable alias is observable: this is a limitation, not a new LOCAL.
+(sample / "write.prg").write_text('''#include "registro.ch"
+UNION Caixa = Cheia( dado ), Vazia
+PROCEDURE Main()
+   LOCAL item := NOVO Caixa Cheia( 2 )
+   MATCH item AS Caixa
+   RAMO Cheia( valor )
+      valor := 9
+   RAMO Vazia
+   END MATCH
+   OutStd( item[ "dado" ] )
+   RETURN
+''')
+compile_unit(sample, "write.prg")
+execute(sample, ["write.prg"], "9")
+print("OK cleanup and write-through control")
+
+(wide / "pattern.prg").write_text(f'''#include "registro.ch"
+UNION Evento = Inicio, Dados( {names} ), Fim
+PROCEDURE Main()
+   LOCAL e := NOVO Evento Dados( {values} )
+   MATCH e AS Evento
+   RAMO Inicio
+   RAMO Dados( {names} )
+      OutStd( f1, f17, f32 )
+   RAMO Fim
+   END MATCH
+   RETURN
+''')
+compile_unit(wide, "pattern.prg")
+execute(wide, ["pattern.prg"], "1 17 32")
+
+depth = 100
+data = '#include "resultado.ch"\nPROCEDURE Main()\nLOCAL v := 0\n'
+for i in range(1, depth + 1):
+    data += f'LOCAL r{i} := NOVO Resultado Sucesso( {i} )\n'
+for i in range(1, depth + 1):
+    data += f'MATCH r{i} AS Resultado\nRAMO Sucesso( v )\nOutStd( v )\n'
+for i in range(depth, 0, -1):
+    data += 'OutStd( v )\nRAMO Falha\nEND MATCH\n'
+data += 'VERIFICAR MATCHES\nOutStd( v )\nRETURN\n'
+(base / "shadow.prg").write_text(data)
+compile_unit(base, "shadow.prg")
+sequence = [*range(1, depth + 1), *range(depth, -1, -1)]
+execute(base, ["shadow.prg"], " ".join(map(str, sequence)))
+print("OK 32 projections and 100 levels with the same alias")
+
+# Compare only after suppressing line numbers and keeping the module name fixed.
+compile_unit(sample, "explicito.prg")
+execute(sample, ["explicito.prg"], "100 12 100")
+for mode, target in (("bare", 'objeto:item[ "dado" ]'), ("explicit", "objeto:valor")):
+    probe = (sample / "write.prg").read_text().replace("valor := 9", "OutStd( objeto:valor )")
+    if mode == "explicit":
+        probe = "#define PM_EXPLICIT_FIELDS\n" + probe
+    (sample / (mode + ".prg")).write_text(probe)
+    run(sample, [tools / "hbpp", mode + ".prg", "-q2", "-w"], mode + ".log")
+    if target not in (sample / (mode + ".ppo")).read_text():
+        raise RuntimeError(mode)
+
+for name in ("leitura", "manual"):
+    shutil.copyfile(sample / (name + ".prg"), sample / "compare.prg")
+    run(sample, [tools / "harbour", "compare.prg", "-n", "-gh", "-l", "-w3", "-es2", "-q0"],
+        name + ".compare.log")
+    (sample / "compare.hrb").replace(sample / (name + "-no-lines.hrb"))
+if (sample / "leitura-no-lines.hrb").read_bytes() != (sample / "manual-no-lines.hrb").read_bytes():
+    raise RuntimeError("different HRBs")
+print("OK explicit mode, selector collision control and identical HRBs without line numbers")

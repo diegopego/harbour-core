@@ -139,3 +139,61 @@ não cresce com os níveis. Copiar a lista a cada transição custa mais
   Não misture CASE, OTHERWISE ou ENDCASE nativos com essa sintaxe.
 - O teste cobre o vocabulário do protótipo. Outras regras do PP podem
   reescrever a entrada. Os identificadores PM_ são internos.
+
+## Decomposição posicional em RAMO
+
+Em [leitura.prg](records/leitura.prg), os parâmetros de RAMO dão nomes
+a acessos às chaves declaradas, na ordem da declaração. Por exemplo,
+`RAMO Retangulo( base, h )` permite escrever `n := base * h`. O PP gera
+`n := x[ "largura" ] * x[ "altura" ]`. O ramo simples sem parâmetros
+continua aceito, inclusive para variantes com dados. Escreva RAMO Vazio
+para a variante sem campos. A verificação de exaustividade é a mesma.
+
+**Atenção ao escopo.** Esses nomes são traduções temporárias do PP.
+Cada ocorrência acessa o hash. Atribuir a um nome altera o campo original.
+Não há cópia, variável LOCAL nova ou bloqueio de escrita. O PP pode atingir
+outros identificadores, inclusive seletores de objeto e chamadas de função.
+Por exemplo, no teste com o nome valor, objeto:valor virou objeto:item[ "dado" ].
+Use nomes sem colisões ou prefira o modo explícito abaixo.
+
+```harbour
+#define PM_EXPLICIT_FIELDS
+#include "tipos.ch"
+```
+
+Com essa opção antes do primeiro include, use `CAMPO( base ) * CAMPO( h )`.
+A tradução só reconhece a forma CAMPO( nome ). A aplicação deve reservar
+essa grafia. A opção evita a colisão demonstrada e preserva o acesso por
+referência ao campo. Não dá imutabilidade ao valor. Reserve também os nomes
+internos PM_, os receptores ativos e as palavras da sintaxe.
+
+Em tests/ast/ppmatch/records, execute cada exemplo separadamente.
+
+```sh
+hbmk2 main.prg leitura.prg -i.. -gtstd -quiet -w3 -es2 && ./main
+hbmk2 escopos.prg -i.. -gtstd -quiet -w3 -es2 && ./escopos
+hbmk2 explicito.prg -i.. -gtstd -quiet -w3 -es2 && ./explicito
+```
+
+[escopos.prg](records/escopos.prg) produz 111 e 112. O primeiro cálculo usa
+2, 7, 2 e o LOCAL 100 restaurado. [explicito.prg](records/explicito.prg)
+produz 100, 12 e 100. O controle [manual.prg](records/manual.prg) substitui
+leitura.prg na comparação de HRBs. Ambos definem as mesmas funções.
+
+### Como evitar que o ramo anterior reescreva o próximo
+
+A instrução LOCAL após CASE dá E0004 no Harbour testado. A implementação
+gera um padrão PM_BIND por assinatura e guarda o cabeçalho seguinte em
+uma diretiva indireta temporária PM_DEFER. Os dois separadores antes
+dessa diretiva preservam os nomes para a segunda passagem. PM_LEAVE
+remove as traduções do ramo anterior. PM_BIND associa as posições aos
+campos declarados e instala as próximas regras. END MATCH encerra a
+última associação e restaura a anterior em aninhamentos. Para remover
+PM_DEFER, o #xuncommand reproduz os marcadores do resultado. Apenas
+repetir o lado esquerdo e deixar o resultado vazio deixou uma regra ativa
+no ensaio. O teste de limpeza verifica a saída do hbpp após o fechamento.
+
+A bateria em provar.py usa 32 campos e outro programa com 100 níveis
+reutilizando v, verificando a ida, a volta e o LOCAL 0 no final. Também
+testa nomes repetidos, conflito com o receptor, quantidade incorreta de
+parâmetros, escrita pelo apelido e colisão com seletor de objeto.

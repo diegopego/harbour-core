@@ -2,13 +2,13 @@
 FUNCTION Area( x )
    LOCAL n, s
    MATCH x AS Forma
-   RAMO Circulo
-      n := 3.14159265 * x[ "raio" ] ^ 2
-   RAMO Retangulo
-      n := x[ "largura" ] * x[ "altura" ]
-   RAMO Triangulo
-      s := ( x[ "a" ] + x[ "b" ] + x[ "c" ] ) / 2
-      n := Sqrt( s * ( s - x[ "a" ] ) * ( s - x[ "b" ] ) * ( s - x[ "c" ] ) )
+   RAMO Circulo( raio )
+      n := 3.14159265 * raio ^ 2
+   RAMO Retangulo( largura, altura )
+      n := largura * altura
+   RAMO Triangulo( a, b, c )
+      s := ( a + b + c ) / 2
+      n := Sqrt( s * ( s - a ) * ( s - b ) * ( s - c ) )
    RAMO Vazio
       n := 0
    END MATCH
