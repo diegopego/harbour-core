@@ -8,5 +8,4 @@ FUNCTION Cobrar( item )
    RAMO Recusado
       valor := 0
    END MATCH
-   VERIFICAR MATCHES
    RETURN valor

@@ -94,7 +94,7 @@ cases = [
     ("duplicate", "RAMO Falha", "RAMO Sucesso", "ramo desconhecido ou repetido Sucesso"),
     ("unknown", "RAMO Falha", "RAMO Outra", "ramo desconhecido ou repetido Outra"),
     ("inactive", "   RAMO Falha", "#ifdef INATIVO\n   RAMO Falha\n#endif", "falta Falha em r"),
-    ("unclosed", "END MATCH", "ENDCASE", "falta END MATCH em r"),
+    ("unclosed", "END MATCH", "ENDCASE\n   VERIFICAR MATCHES", "falta END MATCH em r"),
     ("type", "AS Resultado", "AS Inexistente", "union desconhecida"),
 ]
 for name, old, new, error in cases:
@@ -102,6 +102,20 @@ for name, old, new, error in cases:
     change(folder, "texto.prg", old, new)
     compile_unit(folder, "texto.prg", (error,))
 print("OK invalid branches, inactive branch, missing closure and unknown union")
+
+# END MATCH checks exhaustiveness itself. Without any closing token the parser
+# sees the unclosed DO CASE. Native closers bypass the PP's PM_CLOSE rule.
+missing = prepare("missing_end")
+change(missing, "texto.prg", "   END MATCH", "")
+run(missing, [tools / "harbour", "texto.prg", "-n", "-gh", "-q0"],
+    "missing.log", ("E0017", "CASE"))
+for closer in ("END", "ENDCASE"):
+    folder = prepare("bypass_" + closer)
+    change(folder, "texto.prg", '   RAMO Falha\n      saida := r[ "erro" ]\n   END MATCH', "   " + closer)
+    compile_unit(folder, "texto.prg")
+    change(folder, "texto.prg", "   RETURN saida", "   VERIFICAR MATCHES\n   RETURN saida")
+    compile_unit(folder, "texto.prg", ("falta END MATCH em r",))
+print("OK missing closer and optional PP diagnostic for native closers")
 
 # The compiler needs no -p, -p+ or program execution. The PP itself reports the current list.
 states = """VAZIA
@@ -234,7 +248,7 @@ for i in range(1, depth + 1):
     data += f'MATCH r{i} AS Resultado\nRAMO Sucesso( v )\nOutStd( v )\n'
 for i in range(depth, 0, -1):
     data += 'OutStd( v )\nRAMO Falha\nEND MATCH\n'
-data += 'VERIFICAR MATCHES\nOutStd( v )\nRETURN\n'
+data += 'OutStd( v )\nRETURN\n'
 (base / "shadow.prg").write_text(data)
 compile_unit(base, "shadow.prg")
 sequence = [*range(1, depth + 1), *range(depth, -1, -1)]

@@ -9,5 +9,4 @@ FUNCTION Descrever( estado )
    RAMO Recusado( erro )
       texto := CAMPO( erro )
    END MATCH
-   VERIFICAR MATCHES
    RETURN texto

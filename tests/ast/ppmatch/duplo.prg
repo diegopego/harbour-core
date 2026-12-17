@@ -13,5 +13,4 @@ FUNCTION Duplo( a, b )
    RAMO Falha
       s := "externo"
    END MATCH
-   VERIFICAR MATCHES
    RETURN s

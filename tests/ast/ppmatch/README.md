@@ -98,8 +98,16 @@ MATCH empilha o identificador do receptor e instala duas regras por caso.
 Uma autoriza gerar CASE com a grafia declarada. A outra acusa a ausência
 da variante. RAMO consome ambas com #xuncommand. END MATCH percorre a
 lista original e aciona os erros ainda pendentes. Em seguida remove as
-regras temporárias e restaura a pilha externa. VERIFICAR MATCHES é uma
-checagem explícita para detectar blocos deixados abertos.
+regras temporárias e restaura a pilha externa. O uso normal termina
+em `END MATCH`, inclusive em blocos aninhados. Cada nível verifica seus
+próprios ramos no fechamento.
+
+`VERIFICAR MATCHES` é opcional. Pode ser usado uma vez após o último bloco
+de uma função para diagnosticar uma pilha não vazia. Se faltar o fechamento,
+o compilador pode acusar E0017 no DO CASE gerado. Se alguém usar END ou
+ENDCASE no lugar de END MATCH, o parser pode aceitar o código sem validar
+os ramos nem limpar as regras. A checagem opcional detecta esse desvio.
+Não a coloque no fim de um bloco interno com um MATCH externo ainda aberto.
 
 O PP termina uma linha lógica mantendo as regras do contexto disponíveis
 para a próxima. O .prg não é reescrito. [consulta.prg](consulta.prg) usa

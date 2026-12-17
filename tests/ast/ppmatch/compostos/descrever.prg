@@ -12,5 +12,4 @@ FUNCTION Descrever( res )
    RAMO Falha( motivo )
       texto := CAMPO( motivo )
    END MATCH
-   VERIFICAR MATCHES
    RETURN texto

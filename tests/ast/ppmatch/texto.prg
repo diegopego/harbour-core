@@ -8,5 +8,4 @@ FUNCTION Texto( r )
    RAMO Falha
       saida := r[ "erro" ]
    END MATCH
-   VERIFICAR MATCHES
    RETURN saida

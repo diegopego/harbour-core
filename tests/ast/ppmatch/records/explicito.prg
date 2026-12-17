@@ -12,6 +12,5 @@ PROCEDURE Main()
    RAMO Triangulo
    RAMO Vazio
    END MATCH
-   VERIFICAR MATCHES
    OutStd( valor, hb_eol() )
    RETURN

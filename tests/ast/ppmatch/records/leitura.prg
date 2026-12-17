@@ -12,7 +12,6 @@ FUNCTION Area( x )
    RAMO Vazio
       n := 0
    END MATCH
-   VERIFICAR MATCHES
    RETURN n
 
 FUNCTION Via( e )
@@ -23,5 +22,4 @@ FUNCTION Via( e )
    RAMO Cancelada
       s := e[ "motivo" ]
    END MATCH
-   VERIFICAR MATCHES
    RETURN s

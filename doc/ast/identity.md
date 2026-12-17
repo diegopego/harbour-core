@@ -952,3 +952,14 @@ registro. A relação declarada não prova o tipo do valor em execução.
 Congelamos aqui a sintaxe experimental. Retomar a seção 34 com o caso de
 despacho alterado em execução, preservando também o novo contraexemplo dos
 construtores. A compilação bem-sucedida sozinha não verifica essas mudanças.
+
+## 50. END MATCH basta no uso normal
+
+PM_CLOSE executa PM_ALL para o nível corrente, remove as regras temporárias
+e restaura a pilha. Os exemplos dispensam VERIFICAR MATCHES. A bateria com
+100 níveis passou no Harbour original e no fork. O diagnóstico opcional
+pergunta se a pilha inteira está vazia, condição incorreta ao sair de um
+MATCH interno. Sem fechamento o parser acusou E0017. Substituir END MATCH
+por END ou ENDCASE aceitou um ramo ausente no teste. A checagem opcional
+depois do bloco detectou os dois desvios. Este limite deve ser considerado
+na futura análise das origens de comandos.

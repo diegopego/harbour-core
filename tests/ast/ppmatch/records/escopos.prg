@@ -27,5 +27,4 @@ FUNCTION Calcular( x, y )
    RAMO Vazio
       n := valor
    END MATCH
-   VERIFICAR MATCHES
    RETURN n + valor
