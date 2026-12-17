@@ -57,13 +57,15 @@ HB_FUNC( __HBRETCHECK )
    if( pValue && ( ( iType == 'N' && HB_IS_NUMERIC( pValue ) ) ||
                    ( iType == 'C' && HB_IS_STRING( pValue ) ) ||
                    ( iType == 'L' && HB_IS_LOGICAL( pValue ) ) ||
+                   ( iType == 'T' && HB_IS_TIMESTAMP( pValue ) ) ||
                    ( iType == 'D' && HB_IS_DATE( pValue ) ) ) )
       hb_itemReturn( pValue );
    else
    {
       char szReason[ 96 ];
       const char * szExpected = iType == 'N' ? "NUMERIC" : iType == 'C' ? "CHARACTER" :
-                                iType == 'L' ? "LOGICAL" : iType == 'D' ? "DATE" : "?";
+                                iType == 'L' ? "LOGICAL" : iType == 'D' ? "DATE" :
+                                iType == 'T' ? "TIMESTAMP" : "?";
       hb_snprintf( szReason, sizeof( szReason ), "Expected %s return, got ValType %s",
                    szExpected, pValue ? hb_itemTypeStr( pValue ) : "U" );
       hb_errRT_BASE( EG_DATATYPE, 3098, szReason, hb_parcx( 3 ), 0 );

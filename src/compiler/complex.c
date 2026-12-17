@@ -219,7 +219,7 @@ static const HB_LEX_KEY s_typetable[] =
    { "POINTER",   4, 7, _AS_POINTER   },
    { "STRING",    4, 6, _AS_CHARACTER },
    { "SYMBOL",    4, 6, _AS_SYMBOL    },
-   { "TIMESTAMP", 4, 8, _AS_DATETIME  },
+   { "TIMESTAMP", 4, 9, _AS_DATETIME  },
    { "USUAL",     4, 5, _AS_VARIANT   }
 };
 
@@ -1351,6 +1351,16 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                {
                   pLex->iState = DECLARE_TYPE;
                   pToken = hb_pp_tokenGet( pLex->pPP );
+                  /* Keep the scalar date/timestamp distinction without a new token.
+                   * Only DATE is a four-letter spelling starting with D. */
+                  if( iAs == AS_DATE )
+                     yylval_ptr->string = pToken->len == 4 && pToken->value[ 0 ] == 'D' ?
+                                          "DATE" : "TIMESTAMP";
+#ifdef HB_COMP_BINDING_TEST
+                  /* These grammar tokens merge distinct type spellings. */
+                  if( iAs == AS_DATE || iAs == AS_VARIANT )
+                     yylval_ptr->string = hb_compIdentifierNew( HB_COMP_PARAM, pToken->value, HB_IDENT_COPY );
+#endif
                   if( iAs == AS_ARRAY && pToken->pNext &&
                       HB_PP_TOKEN_TYPE( pToken->pNext->type ) == HB_PP_TOKEN_KEYWORD &&
                       hb_stricmp( "OF", pToken->pNext->value ) == 0 )

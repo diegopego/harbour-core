@@ -348,7 +348,7 @@ AsArrayType: /* not specified */           { $$ = hb_compVarTypeNew( HB_COMP_PAR
 
 StrongType : AS_NUMERIC                    { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'N', NULL ); }
            | AS_CHARACTER                  { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'C', NULL ); }
-           | AS_DATE                       { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'D', NULL ); }
+           | AS_DATE                       { $$ = hb_compVarTypeNew( HB_COMP_PARAM, HB_COMP_PARAM->iReturnLevel && strcmp( $<string>1, "DATE" ) != 0 ? 'T' : 'D', NULL ); }
            | AS_LOGICAL                    { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'L', NULL ); }
            | AS_BLOCK                      { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'B', NULL ); }
            | AS_OBJECT                     { $$ = hb_compVarTypeNew( HB_COMP_PARAM, 'O', NULL ); }

@@ -1909,7 +1909,7 @@ void hb_compReturnValue( HB_COMP_DECL, PHB_EXPR pExpr )
    {
       char cActual = 0;
       const char * szExpected = cType == 'N' ? "NUMERIC" : cType == 'C' ? "CHARACTER" :
-                                cType == 'L' ? "LOGICAL" : "DATE";
+                                cType == 'L' ? "LOGICAL" : cType == 'T' ? "TIMESTAMP" : "DATE";
 
       if( ! pExpr )
          cActual = 'U';
@@ -2350,7 +2350,7 @@ void hb_compFunctionAdd( HB_COMP_DECL, const char * szFunName, HB_SYMBOLSCOPE cS
        !( iType & ( HB_FUNF_FILE_DECL | HB_FUNF_PROCEDURE ) ) )
    {
       PHB_HDECLARED pDecl = hb_compDeclaredFind( HB_COMP_PARAM, szFunName );
-      if( pDecl && pDecl->cType && strchr( "NCLD", pDecl->cType ) )
+      if( pDecl && pDecl->cType && strchr( "NCLDT", pDecl->cType ) )
          pFunc->cReturnContract = pDecl->cType;
    }
 
