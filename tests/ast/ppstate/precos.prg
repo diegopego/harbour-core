@@ -1,0 +1,11 @@
+FUNCTION PrecoBase()
+   RETURN 100
+
+FUNCTION Frete()
+   RETURN 15
+
+FUNCTION Taxa()
+   RETURN 7
+
+FUNCTION Desconto()
+   RETURN -5

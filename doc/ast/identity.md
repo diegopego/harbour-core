@@ -2,6 +2,8 @@
 
 Nota de projeto de Diego e Codex · hipótese em investigação
 
+[Objetivo e ponto de retomada do refatorador](roadmap.md)
+
 > Estamos começando a separar o tipo físico do dado de sua identidade semântica.
 >
 > E isso pode ser muito mais valioso para nosso objetivo de refatoração do que criar novos tipos de dados na máquina virtual.
@@ -783,3 +785,33 @@ Um separador pode adiar um comando. A marca pode impedir que ele case.
 O pragma RECURSELEVEL limita as substituições. Os três efeitos são
 distintos. O exemplo de hbfoxpro.ch mostra que outras traduções ainda
 podem atuar no resultado marcado.
+
+## 41. Uma origem no .ch e várias chamadas no programa
+
+Pergunta que trouxe o estudo do estado de volta à refatoração. Se o PP
+acumula chamadas em uma expressão, quantas edições são necessárias para
+renomear uma das funções?
+
+[total.ch](../../tests/ast/ppstate/total.ch) escreve Frete uma vez.
+O PP guarda a chamada em TOTAL e amplia a expressão com outras parcelas.
+O programa emite dois totais no perfil padrão e três com COM_TAXA.
+A consulta agora agrupa em bySource as contagens por intervalo físico,
+módulo, perfil e papel. As cinco chamadas são ocorrências na AST somadas
+entre as duas compilações. Não representam cinco execuções de uma só versão.
+
+Frete para CustoFrete exigiu duas edições, uma no .ch e outra na definição
+em precos.prg. As saídas se mantiveram em 115 110 e 115 122 117. Em outra
+cópia, a prévia restrita ao perfil padrão aceitou Transporte. No segundo
+perfil o #define de total.ch redirecionou as chamadas para Taxa. O programa
+compilou e imprimiu 107 114 109. A verificação de ambos os perfis identificou
+COM_TAXA na divergência de HRB. Os dois cenários foram executados com
+-gc0 e -gc3. O exemplo é sintético e não altera projetos do core.
+
+```sh
+python3 tests/ast/check_pp_state.py
+python3 tests/ast/project_symbols.py tests/ast/ppstate main.prg precos.prg --profile - --profile COM_TAXA --find precos.prg Frete --preview CustoFrete
+```
+
+Retomar agora o problema da seção 34 nas tabelas da VM. O estudo da
+genealogia dos tokens deve ajudar a localizar os nomes de métodos gerados
+pelo PP. A enumeração de diretivas não precisa preceder esse trabalho.

@@ -148,8 +148,21 @@ class Project:
         sites = {origin(r["source"]) for r in refs}
         conflicts = [dict(file=f, start=a, end=b) for f, a, b in sorted(sites - {None})
                      if self.owners[f, a, b] != {key}]
+        # Retain every AST occurrence, but expose each editable span only once.
+        groups = defaultdict(lambda: defaultdict(int))
+        sources = {}
+        for ref in refs:
+            loc = origin(ref["source"])
+            if loc:
+                sources[loc] = ref["source"]
+                groups[loc][ref["module"], tuple(ref["defines"]), ref["role"]] += 1
+        by_source = [
+            dict(source=sources[loc], uses=[
+                dict(module=module, defines=flags, role=role, count=count)
+                for (module, flags, role), count in sorted(groups[loc].items())])
+            for loc in sorted(groups)]
         return dict(symbol=key, references=refs, definitions=len(defs), incomplete=True,
-                    physicalOrigins=len(sites - {None}), sharedOrigins=conflicts)
+                    physicalOrigins=len(by_source), sharedOrigins=conflicts, bySource=by_source)
 
     def preview(self, module, name, new):
         result = self.find(module, name)
@@ -198,7 +211,8 @@ class Project:
                     raise ValueError("candidate compilation failed: " + module)
                 expected = normalized(baseline, old if (flags, module) in touched else None, new)
                 if normalized(out.read_bytes(), None, None) != expected:
-                    raise ValueError("candidate changes HRB beyond routine names: " + module)
+                    raise ValueError("candidate changes HRB beyond routine names: " + module +
+                                     " (" + (",".join(flags) or "default") + ")")
 
 
 if __name__ == "__main__":
