@@ -1324,9 +1324,38 @@ extraia os valores explicitamente e valide o resultado.
 Na raiz do fork compilado em Linux/GCC, use
 
     python3 -B tests/ast/check_ranges.py resultados58
-    python3 -B tests/ast/nominal_contracts.py tests/ast/nominal ranges/main.prg ranges/validate.prg --level error
+    python3 -B tests/ast/nominal_contracts.py tests/ast/nominal ranges/main.prg ranges/validate.prg ranges/cotar.prg ranges/desconto.prg --level error
 
 O primeiro comando requer uma pasta nova. Para rodar a amostra com Harbour
 no PATH, entre em tests/ast/nominal e execute
 
-    hbmk2 ranges/main.prg ranges/validate.prg -gtstd -w3 -es2 -opercentual && ./percentual
+    hbmk2 ranges/main.prg ranges/validate.prg ranges/cotar.prg ranges/desconto.prg -gtstd -w3 -es2 -opercentual && ./percentual
+
+### 58.1 — Chamadas entre módulos e tempo de refatoração
+
+O exemplo agora liga Main, Cotar, Desconto e PMRangeCheck em quatro PRGs.
+api.ch declara os contratos, domain.ch define os tipos e nominal.ch fornece
+as regras. Trocar o limite superior para 99 em domain.ch acusa 100 em
+main.prg. Passar Temperatura(20) de Cotar para Desconto acusa o primeiro
+argumento em cotar.prg, embora 20 pertença aos dois intervalos.
+
+check_ranges.py também cria até 96 consumidores pequenos em uma cópia.
+Mede cinco análises completas por tamanho com o analisador já construído,
+sem cache de AST, sem incluir geração das amostras, compilação ou link.
+Medianas locais de 25,28 ms (4), 106,96 ms (20) e 480,14 ms (100).
+Com 100 módulos foram 500 referências expandidas. A edição por origem
+física incluiu a declaração e tocou 109 pontos em 101 arquivos em 9,71 ms.
+Uma segunda análise levou 479,49 ms. Depois foram compilados e ligados
+os 100 módulos e executada a cadeia principal. Os consumidores sintéticos
+são compilados, mas não invocados. Não é uma medição de aplicação real.
+
+A saída do caso inválido muda de Percentual para Porcentagem porque
+VALIDAR usa #<name> como argumento de Break. Uma comparação desse texto
+pelo consumidor pode mudar o fluxo. Tratar como efeito observável na
+prévia de refatoração. A experiência não autoriza renomeação automática
+sem revisão. Um código de erro estável independente do nome merece teste.
+
+Para os próximos experimentos, incluir chamadas entre PRGs, declaração
+compartilhada, controle negativo e tempos de busca, edição e reanálise.
+Medir em aplicação real também, incluindo uma edição local que não afete
+outras unidades, antes de concluir sobre latência interativa.

@@ -1,8 +1,8 @@
-#include "domain.ch"
+#include "api.ch"
 
 PROCEDURE Main()
    LOCAL inicio AS Percentual := NOVO Percentual( 0 )
-   LOCAL fim AS Percentual := NOVO Percentual( 100 )
+   LOCAL fim AS Percentual := Cotar( NOVO Percentual( 100 ) )
    LOCAL frio AS Temperatura := NOVO Temperatura( -10 )
    OutStd( BASE NUMERICA( inicio ), BASE NUMERICA( fim ), BASE NUMERICA( frio ), hb_eol() )
    Testar( 0 )
@@ -19,7 +19,7 @@ STATIC PROCEDURE Testar( entrada )
    LOCAL taxa AS Percentual
    LOCAL erro
    BEGIN SEQUENCE
-      taxa := VALIDAR Percentual( Ler( entrada, @contador ) )
+      taxa := Cotar( VALIDAR Percentual( Ler( entrada, @contador ) ) )
       OutStd( "ok", BASE NUMERICA( taxa ), contador, hb_eol() )
    RECOVER USING erro
       OutStd( "erro", erro, contador, hb_eol() )
