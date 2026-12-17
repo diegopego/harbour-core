@@ -1,0 +1,12 @@
+#include "blocos.ch"
+PROCEDURE Main()
+   BEGIN SEQUENCE NAMED Externo
+      BREAK
+   RECOVER
+      BEGIN SEQUENCE
+         ESTADO
+      END SEQUENCE
+      ESTADO
+   END SEQUENCE NAMED Externo
+   VERIFICAR BLOCOS
+   RETURN

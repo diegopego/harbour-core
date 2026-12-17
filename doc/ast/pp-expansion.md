@@ -180,3 +180,11 @@ Execute a partir da raiz em Linux com um diretório de saída novo.
 ```sh
 python3 tests/ast/marcador/provar.py bin/linux/gcc resultados-marcador --fox contrib/hbfoxpro
 ```
+
+## 7. Da expressão acumulada a uma pilha de escopos
+
+O [experimento de blocos](../../tests/ast/ppblocks/README.md) substitui
+o contador por uma lista de tokens. Empilhar preserva a lista anterior
+e desempilhar restaura a cauda. O teste combina o separador, a marca
+`<@>` e diretivas indiretas. O programa de preços demonstra um uso que
+gera chamadas diretas sem uma pilha adicional em execução.

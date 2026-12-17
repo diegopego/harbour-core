@@ -815,3 +815,18 @@ python3 tests/ast/project_symbols.py tests/ast/ppstate main.prg precos.prg --pro
 Retomar agora o problema da seção 34 nas tabelas da VM. O estudo da
 genealogia dos tokens deve ajudar a localizar os nomes de métodos gerados
 pelo PP. A enumeração de diretivas não precisa preceder esse trabalho.
+
+## 42. O PP pode reconhecer a entrada e a saída de um bloco?
+
+Sim, para uma sintaxe delimitada pelas próprias regras. Os
+[dois exemplos completos](../../tests/ast/ppblocks/README.md) usam o
+Harbour original e o fork. O executável hbpp independente rejeitou onze
+entradas inválidas sem invocar o parser. Um END isolado deixou estado antigo,
+controle que limita a conclusão. O PP não acompanha o fluxo da execução.
+
+A sequência nomeada gerou HRB idêntico ao equivalente manual com -l. Uma
+segunda pilha selecionou chamadas diretas de Varejo e Atacado. A prévia
+de Varejo para PrecoNormal mudou apenas a entrada de COM PRECO e a
+definição em tarifas.prg, preservando as duas chamadas derivadas. A prova
+não exige alterações no compilador. Retomar a seção 34 e a investigação
+das tabelas da VM quando encerrada esta exploração.
