@@ -110,6 +110,7 @@ typedef struct HB_CBVAR_
 {
    const char * szName;
    HB_BYTE bType;
+   const char * szFromClass; /* compiler-owned, as in HB_VARTYPE */
    HB_BOOL bUsed;
    struct HB_CBVAR_ * pNext;
 } HB_CBVAR, * PHB_CBVAR;
