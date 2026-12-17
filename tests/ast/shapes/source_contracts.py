@@ -22,15 +22,14 @@ def collect(project, module, tree, trace, locate):
             raise ValueError("expected a simple name in " + module)
         return value, dict(file=str(file.relative_to(project)), start=start, end=end)
 
-    fields, marks = [], Counter()
+    fields, marks = [], set()
     constants = tree["constantOrigins"] = set()
     for row in trace.splitlines():
         if row.startswith(b"shape-field\t"):
             _, owner, field, kind, annotation, array = row.split(b"\t")
             if array == b"1":
                 typ = "ARRAY OF HASH OF " + token(kind)[0].upper()
-            elif marks[annotation.decode()]:
-                marks[annotation.decode()] -= 1
+            elif annotation.decode() in marks:
                 typ = "HASH OF " + token(annotation)[0].upper()
             else:
                 typ = token(kind)[0].upper()
@@ -38,15 +37,14 @@ def collect(project, module, tree, trace, locate):
             fields.append(dict(shape=token(owner)[0].upper(), field=name,
                                type=typ, source=origin, access="declare"))
         elif row.startswith(b"shape-type\t"):
-            marks[row.split(b"\t")[1].decode()] += 1
+            marks.add(row.split(b"\t")[1].decode())
         elif row.startswith(b"shape-constant\t"):
             loc = locate(row.split(b"\t")[1], None)
             if loc:
                 file, start, end = loc
                 constants.add((str(file.relative_to(project)), start, end))
         elif row == b"shape-invalid":
-            raise ValueError("invalid or stripped DECLARE HASH in " + module +
-                             " (check literal keys and HB_CLS_NO_DECLARATIONS)")
+            raise ValueError("expected literal key in DECLARE HASH in " + module)
 
     def nominal(node):
         while node["kind"] in ("AsType", "StrongType") and len(node["children"]) == 1:
@@ -54,9 +52,11 @@ def collect(project, module, tree, trace, locate):
         key = node.get("typeOrigin")
         if key not in marks:
             return None
-        marks[key] -= 1
+        used[key] += 1
         return token(key.encode())[0].upper()
 
+    # Count actual parser uses, not the number of intermediate rewrites.
+    used = Counter()
     signatures = {}
     for unit in tree["children"]:
         if unit["kind"] == "Declaration":
@@ -79,17 +79,20 @@ def collect(project, module, tree, trace, locate):
                         if shape and previous:
                             signatures.setdefault(name, {})[previous] = shape
                     previous = item.get("value") if item["kind"] == "Identifier" else None
-    if any(marks.values()):
-        raise ValueError("unsupported or unmatched AS HASH OF in " + module)
+    # Intermediate translations may be discarded by later PP rules.
+    # Only annotations still present in the parser tree can be unsupported.
+    active = Counter(n["typeOrigin"] for n in nodes(tree) if "typeOrigin" in n)
+    if any(active[key] > used[key] for key in marks):
+        raise ValueError("unsupported active AS HASH OF in " + module)
     tree["contracts"] = (fields, signatures)
 
 
-def inspect(project, modules, work, start_routine=None):
+def inspect(project, modules, work, start_routine=None, defines=()):
     trees, shapes, signatures, declarations = {}, {}, {}, {}
     problems = []
     for module in modules:
         tree = trees[module] = {}
-        resolve(work, project, module, (), ROOT / "include", ROOT / "bin/linux/gcc/harbour",
+        resolve(work, project, module, defines, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
                 tree=tree, contracts=lambda *args: collect(project, module, *args))
         fields, routines = tree["contracts"]
         local = {}
@@ -153,6 +156,29 @@ def inspect(project, modules, work, start_routine=None):
     return report
 
 
+def references(project, report, shape, field):
+    """Keep separate expansions, including those sharing one editable literal."""
+    files = {}
+
+    def position(src):
+        path = src["file"]
+        if path not in files:
+            files[path] = (project / path).read_bytes()
+        before = files[path][:src["start"]]
+        return dict(src, line=1 + before.count(b"\n"), byteColumn=len(before) - before.rfind(b"\n"))
+
+    found = []
+    for ref in report["fields"]:
+        if ref["shape"] == shape.upper() and ref["field"] == field:
+            item = dict(ref, source=position(ref["source"]))
+            if ref.get("receiver"):
+                item["receiver"] = position(ref["receiver"])
+            found.append(item)
+    origins = {(r["source"]["file"], r["source"]["start"], r["source"]["end"]) for r in found}
+    return dict(scope=report.get("scope", "selected modules"), diagnostics=report["diagnostics"],
+                fields=found, physicalOrigins=len(origins))
+
+
 def preview(project, report, shape, old, new):
     """Compute a candidate patch for the indexed scope only. Never edit input files."""
     if report["diagnostics"] or not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", new):
@@ -194,9 +220,13 @@ if __name__ == "__main__":
     parser.add_argument("project", type=Path)
     parser.add_argument("modules", nargs="+")
     parser.add_argument("--level", type=int, choices=(0, 1, 2), default=0)
+    parser.add_argument("-D", "--define", action="append", default=[], help="active PP definition, repeatable")
+    parser.add_argument("--references", nargs=2, metavar=("SHAPE", "FIELD"))
     parser.add_argument("--entry", help="follow direct calls from this zero-argument function")
     parser.add_argument("--preview", nargs=3, metavar=("SHAPE", "OLD", "NEW"))
     args = parser.parse_args()
+    if args.references and (args.preview or not args.level):
+        parser.error("references require level 1 or 2 and cannot be combined with preview")
     if args.preview and args.level != 2:
         parser.error("preview requires --level 2")
     if args.level == 0:
@@ -207,7 +237,9 @@ if __name__ == "__main__":
         compile_probe(work)
         try:
             project = args.project.resolve()
-            report = inspect(project, args.modules, work, args.entry)
+            report = inspect(project, args.modules, work, args.entry, args.define)
+            if args.references:
+                report = references(project, report, *args.references)
             if args.preview and not report["diagnostics"]:
                 changes = preview(project, report, *args.preview)
                 report["candidatePatch"] = b"".join(patch(project, changes)).decode()

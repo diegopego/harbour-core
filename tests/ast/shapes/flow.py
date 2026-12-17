@@ -114,7 +114,8 @@ def trace(project, spec, work, prepared=None):
                     # Explicitly typed bodies were indexed once by analyze().
                     if not contract:
                         report["fields"].append(dict(module=module, routine=name, shape=shape,
-                                                     field=field, type=path, source=src, access="read"))
+                                                     field=field, type=path, source=src, access="read",
+                                                     receiver=base.get("name", base).get("source")))
                 if path.startswith("ARRAY OF "):
                     stop("escaping-array", base)
                 return path.split()[-1] if path.startswith("HASH OF ") else None

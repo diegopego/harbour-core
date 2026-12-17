@@ -396,3 +396,54 @@ afeta vários símbolos ainda precisa ser identificada na prévia de edição.
 O diagnóstico experimental de declarações removidas no ensaio 30 fica
 registrado como comportamento do protótipo, sem virar requisito de proteção.
 Esta decisão orienta o desenho. Não modifica o analisador neste commit.
+
+## Experimento 32 · o que chegou à análise e onde editar
+
+A decisão anterior agora está no protótipo. A expansão escolhida pelo
+pré-processador prevalece. Não há teste especial para hbclass.ch nem para
+HB_CLS_NO_DECLARATIONS no analisador. Se a configuração não fornecer
+contratos, o verificador de contratos relata no-contracts. Se uma assinatura
+ativa mencionar um contrato ausente, relata unresolved-contract.
+
+O problema do experimento anterior era confundir qualquer regra que
+apagasse uma linha iniciada por DECLARE HASH com a regra de declaração.
+Agora as regras opcionais de [syntax.ch](../../tests/ast/shapes/source/syntax.ch)
+usam a convenção de um marcador de resultado nulo inicial, <-name->.
+Esse recurso já existe no Harbour e não emite código. A instrumentação
+observa esse marcador nas regras de contrato que venceram a expansão.
+Uma anotação de tipo intermediária que desaparece antes do parser não
+cria por conta própria uma assinatura. O marcador é uma convenção deste
+protótipo, sem garantia de exclusividade diante de regras de terceiros.
+
+A [suíte](../../tests/ast/shapes/check_active.py) usa fontes em cópia
+temporária. Uma regra vazia ativada por SEM_PRODUTO apaga um contrato.
+Outra, ativada por SEM_RETORNO, retira apenas uma assinatura de retorno.
+A função que perdeu a assinatura sai do conjunto analisado por contrato.
+A declaração de retorno da outra função permanece. Um terceiro teste muda
+a chave de uma tradução conforme o ramo ativo do .ch.
+
+### Busca de referências
+
+Na raiz do checkout Linux/GCC compilado, execute
+
+```sh
+python3 -B tests/ast/shapes/check_active.py
+python3 -B tests/ast/shapes/source_contracts.py tests/ast/shapes/source factory.prg prices.prg --level 1 --references Produto preco
+python3 -B tests/ast/shapes/source_contracts.py tests/ast/shapes/paths order.prg route.prg --entry Consulta --level 2 --references Item preco
+```
+
+A opção -D NOME pode ser repetida para escolher as definições da compilação.
+A busca preserva os diagnósticos do conjunto selecionado e filtra as
+ocorrências pelo contrato e pela grafia exata da chave. source indica a
+origem física da chave. receiver, quando disponível, localiza a variável
+receptora do acesso. Linhas e colunas em bytes começam em 1. Os intervalos
+start e end continuam em bytes, a partir de zero e com fim exclusivo.
+
+No teste com duas ocorrências de PRECO DE, a busca contou oito ocorrências
+incluindo a declaração, mas apenas sete intervalos físicos distintos.
+Dois receptores no .prg, em linhas diferentes, apontaram para a mesma
+chave em prices.ch. A prévia editou essa chave uma única vez.
+
+A busca cobre a configuração ativa e o subconjunto de rotinas suportado.
+Ela não prova a inexistência de outros consumidores. Uma regra de terceiro
+que substitua a nossa pode mudar esse conjunto. Essa escolha é do projeto.

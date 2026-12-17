@@ -71,7 +71,7 @@ def analyze(project, spec, work, trees=None, prepared=None):
                     issue("unknown-field", src, shape=shape, field=field)
                     return
                 fields.append(dict(module=module, routine=routine, shape=shape, field=field,
-                                   type=expected, source=src, access="write" if write else "read"))
+                                   type=expected, source=src, receiver=receiver, access="write" if write else "read"))
                 if write:
                     if expected.startswith("HASH OF "):
                         constructor(write, expected.split()[-1])

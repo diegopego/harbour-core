@@ -4542,7 +4542,10 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
    pSource = *pTokenPtr;
 
 #if defined( HB_PP_ORIGIN_TEST ) && defined( HB_SHAPE_TEST )
-   hb_pp_shapeTrace( pSource, pRule->pNextExpr, pFinalResult );
+   /* The optional contract rules carry a leading null result marker.
+    * An unrelated rule that discards DECLARE must not create metadata. */
+   if( pRule->pResult && HB_PP_TOKEN_TYPE( pRule->pResult->type ) == HB_PP_RMARKER_NUL )
+      hb_pp_shapeTrace( pSource, pRule->pNextExpr, pFinalResult );
    if( strcmp( szType, "define" ) == 0 ||
        ( strcmp( szType, "translate" ) == 0 && pSource->pNext == pRule->pNextExpr ) )
    {

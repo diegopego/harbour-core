@@ -83,12 +83,9 @@ with tempfile.TemporaryDirectory() as tmp:
     source.write_text('#include "hbclass.ch"\n' + original)
     check(not scan()["diagnostics"], "hbclass.ch coexistence")
     source.write_text('#define HB_CLS_NO_DECLARATIONS\n#include "hbclass.ch"\n' + original)
-    try:
-        scan()
-    except ValueError as exc:
-        print("OK stripped declarations detected", exc)
-    else:
-        raise AssertionError("silently lost contracts")
+    stripped = scan()
+    check(stripped["diagnostics"] == [dict(code="no-contracts")] and not stripped["fields"], stripped)
+    print("OK no active contracts after hbclass.ch preprocessing")
     access = 'h[ "itens" ][ n ][ "preco" ]'
     for prefix, replacement, code in [
         ("", 'h[ "itens", n, "preco" ]', None),
