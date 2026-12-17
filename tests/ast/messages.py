@@ -58,6 +58,7 @@ class Messages:
         self.members = {}
         self.signatures = []
         self.bodies = {}
+        self.inline_blocks = {}
         self.sends = []
         self.issues = []
         self.routines = []
@@ -133,6 +134,8 @@ class Messages:
                     continue
                 selector = label["value"].upper()
                 src = label.get("stringifiedFrom") or label.get("source")
+                if op == "ADDINLINE" and args[1]["kind"] == "CodeBlock":
+                    self.inline_blocks[id(args[1])] = owner
                 body = None
                 if op == "ADDMETHOD" and args[1]["kind"] == "FunRef":
                     body = name_of_call(args[1]["children"][-1])
@@ -166,12 +169,17 @@ class Messages:
     def scan(self, module, fn):
         name = fn["name"]["value"]
         env = {"SELF": self.bodies.get((module, name))}
-        for group in fn["parameters"]:
-            previous = None
-            for item in group.get("children", []):
-                if previous and item["kind"] == "AsType":
-                    env[previous] = declared(item)
-                previous = item.get("value") if item["kind"] == "Identifier" else None
+        def parameters(groups):
+            for group in groups:
+                previous = None
+                for item in group.get("children", []):
+                    if previous and item["kind"] == "AsType":
+                        env[previous] = declared(item)
+                    previous = item.get("value") if item["kind"] == "Identifier" else None
+                    if previous:
+                        env[previous] = None  # even an untyped parameter shadows an outer name
+
+        parameters(fn["parameters"])
         for stmt in fn["body"]:
             if stmt["kind"] == "VarDefs" and stmt["children"][0]["kind"] == "LOCAL":
                 for decl in stmt["children"][1]["children"]:
@@ -198,7 +206,20 @@ class Messages:
             if not isinstance(n, dict):
                 return
             kind = n.get("kind")
-            if kind == "WithObject":
+            if kind == "CodeBlock":
+                outer = env.copy()
+                parameters(n["parameters"])
+                # hbclass.ch explicitly supplies Self as the first argument
+                # of the registered inline method, unlike an ordinary block.
+                owner = self.inline_blocks.get(id(n))
+                if owner and n["parameters"]:
+                    params = n["parameters"][0].get("children", [])
+                    if params and params[0].get("value") == "SELF":
+                        env["SELF"] = owner
+                visit(n["body"], context)
+                env.clear()
+                env.update(outer)
+            elif kind == "WithObject":
                 items = n["children"]
                 visit(items[1], context)
                 visit(items[2:], items[1])

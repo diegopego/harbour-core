@@ -57,7 +57,7 @@ def plan(index, project, owners, old, new):
 
     def record(role, item, targets):
         entry = dict(role=role, candidates=sorted(targets))
-        for key in ("receiver", "module", "routine", "via", "owner", "selector", "access"):
+        for key in ("receiver", "declared", "module", "routine", "via", "owner", "selector", "access"):
             if key in item:
                 entry[key] = item[key]
         src = item["source"]

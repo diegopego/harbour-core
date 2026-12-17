@@ -1088,3 +1088,52 @@ posições e preservou os 18 resultados em -gc0 e -gc3. O ensaio de Valor
 da seção 51 continuou comparando 19 envios. Próximo caso para investigar
 é a origem dos receptores sem classe declarada, incluindo a fronteira
 entre anotar explicitamente o receptor e isolar o despacho dinâmico.
+
+## 54. Receptor explícito entre módulos e parâmetros de bloco
+
+No exemplo real, tests/eshop.prg usa LOCAL oServer e depois atribui
+UHttpdNew(). A fábrica retorna UHttpd(). Não inferimos o receptor.
+Em uma cópia, AS CLASS UHttpd sozinho gerou W0025 com -w3 e impediu geração
+com -es2. Usamos um cabeçalho tests/http_api.ch com a assinatura pública
+
+    DECLARE UHttpd Run( hConfig )
+
+Antes de Main, incluímos esse cabeçalho. A variável passou a ser
+
+    LOCAL oServer AS CLASS UHttpd
+
+O HRB do consumidor, com -l, ficou idêntico ao original antes da renomeação.
+O plano passou a incluir declaração e corpo em core.prg, assinatura no .ch
+e envio no consumidor. RunServer compilou nos quatro módulos com -w3 -es2.
+O plano inverso reencontrou quatro posições. Não executamos o servidor e
+não alteramos contrib. O teste gera as cópias a partir do projeto real.
+A interface declarada é mínima. O compilador também aceitou uma declaração
+apenas de cError com a mesma chamada Run. Não há comprovação de contrato
+completo. O modo HB_CLS_NO_DECLARATIONS de hbclass.ch pode remover as
+anotações no PP e exige análise do perfil efetivamente usado.
+
+Nos blocos, o parser descartava szFromClass e a geração de código recriava
+o tipo com nome NULL. A falha de compilação foi reproduzida com -w3 no
+original e no fork anterior. O novo caminho preserva o nome até a criação
+do parâmetro nas duas formas de bloco. A API anterior continua disponível.
+O controle com classe desconhecida agora produz W0025 nos dois casos.
+O índice respeita o sombreamento dos parâmetros e as capturas testadas.
+O primeiro Self dos blocos registrados por AddInline mantém o dono da classe.
+
+O programa receivers/block.prg imprime 10 20 20 21 10 10 com -gc0 e -gc3.
+O último 10 resulta de passar Leitor ao bloco anotado para Outro. A classe
+declarada delimita a busca estática e não determina a instância da VM.
+Um plano sem pendências conhecidas ainda é uma prévia. Antes de automatizar
+essa edição, precisamos definir como detectar a passagem de outro tipo
+na fronteira do bloco sem inferir tipos arbitrários.
+
+A estrutura interna HB_CBVAR mudou. No build incremental reaproveitou-se
+exproptb.o antigo. Recompile o compilador e o hbmk2 por inteiro antes dos
+testes. A partir da raiz no Linux/GCC, use
+
+    make -B -j4 HB_BUILD_CONTRIBS=no
+    python3 -B tests/ast/check_receivers.py --out resultados54
+    python3 -B tests/ast/check_messages.py
+    python3 -B tests/ast/check_dispatch.py
+    python3 -B tests/ast/check_symbols.py
+    sh tests/ast/complex.sh
