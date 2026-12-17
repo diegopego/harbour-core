@@ -963,3 +963,44 @@ MATCH interno. Sem fechamento o parser acusou E0017. Substituir END MATCH
 por END ou ENDCASE aceitou um ramo ausente no teste. A checagem opcional
 depois do bloco detectou os dois desvios. Este limite deve ser considerado
 na futura análise das origens de comandos.
+
+## 51. Mesmo resultado, outro método
+
+O controle da seção 34 agora usa uma cópia temporária de hvmall.c e
+classes.c. A sonda em tests/ast/dispatch_probe.h observa as duas rotas
+de busca de mensagens em objetos em hb_objGetMethod. Consulta o quadro
+depois de hb_clsValidScope, porque a resolução de escopo pode alterar a
+classe e o índice. Para cada entrada resolvida registra chamador, linha,
+classe do objeto, classe de busca, seletor e classe de origem (uiSprClass).
+A VM distribuída pelo build permanece intacta.
+
+No Linux/GCC, com o fork compilado e a partir da raiz, execute em pasta de
+saída nova
+
+    python3 -B tests/ast/check_messages.py
+    python3 -B tests/ast/check_dispatch.py --out resultados
+
+Em -gc0 e -gc3 observamos 19 envios de interesse e 18 valores de saída.
+A escrita em Outra também conta como envio. A troca parcial de Especial:Valor
+por ValorNovo mudou sete destinos para Esquerda. Ao atribuir 10 às duas
+implementações antes de repetir o experimento, os sete destinos mudaram
+novamente e todos os valores impressos se mantiveram.
+
+O índice passou a registrar as assinaturas DECLARE de classe da amostra.
+Na cópia coordenada, a seleção explícita de Esquerda, Direita e Especial
+abrangeu três definições, cinco assinaturas e dez posições de envio.
+Três expansões de read.ch partilham uma única dessas posições. A regra
+LER VALOR continua com a mesma sintaxe externa. Só o seletor da expansão
+mudou. Os acessos em Outra e a propriedade XHB ficaram intactos.
+Dois ajustes adicionais estão codificados exclusivamente para esta amostra,
+solto:Valor() e a string que chega a b:&msg(). Nenhum deles é deduzido da
+execução para aplicação geral. Os registros de coordinated preservam
+receptor, classe de busca e origem nos 19 eventos com os nomes esperados.
+
+Limites do ensaio. O teste usa uma thread, com linhas estáveis e comparação
+por ordem dos eventos. A sonda observa resolução de entradas, sem cobrir
+todos os mecanismos de despacho nem garantir a execução do corpo até o fim.
+O mesmo dono pode ainda ter outra implementação. Comportamento em caminhos
+não executados continua desconhecido. O próximo passo é confrontar origens
+compartilhadas antes de propor edições, separando decisões explícitas dos
+casos em que há informação suficiente sobre os usos estáticos.

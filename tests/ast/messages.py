@@ -33,6 +33,7 @@ class Messages:
     def __init__(self, work, project, modules, includes=(), flags=()):
         self.parents = {}
         self.members = {}
+        self.signatures = []
         self.bodies = {}
         self.sends = []
         self.issues = []
@@ -42,6 +43,17 @@ class Messages:
             resolve(work, project, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
                     extra=includes, tree=tree, options=("-n", "-m", "-w0"))
             for fn in tree["children"]:
+                if fn.get("kind") == "Declaration":
+                    parts = fn.get("children", [])
+                    if (len(parts) >= 3 and parts[0]["kind"] == "DECLARE" and
+                            parts[1]["kind"] == "Identifier" and parts[2]["kind"] == "ClassInfo"):
+                        for entry in nodes(parts[2]):
+                            if entry.get("kind") == "DecMethod" and entry.get("children"):
+                                token = entry["children"][0]
+                                if token["kind"] == "Identifier":
+                                    self.signatures.append(dict(owner=parts[1]["value"],
+                                                                selector=token["value"],
+                                                                source=token.get("source")))
                 if fn.get("kind") == "Routine":
                     self.routines.append((module, fn))
                     self.register(module, fn)
@@ -194,6 +206,7 @@ class Messages:
             if send["source"]:
                 shared[origin(send["source"])].update(send["candidates"])
         return dict(incomplete=True, parents=self.parents, declarations=members, sends=sends,
+                    signatures=[s for s in self.signatures if s["selector"] in keys],
                     dynamic=[s for s in self.sends if not s["selector"]], diagnostics=self.issues,
                     ambiguousOrigins=[dict(file=f, start=a, end=b, owners=sorted(owners))
                                       for (f, a, b), owners in shared.items() if len(owners) > 1])
