@@ -44,10 +44,55 @@ O teste produz base, missing e fixed em diretórios separados. O último
 adiciona os ramos e exercita a terceira variante. Recompile todos os
 consumidores do .ch depois de alterar a união.
 
+## Registros e variantes de tamanhos diferentes
+
+A pasta [records](records) contém um segundo programa. Para executá-lo em
+Linux, entre na pasta tests/ast/ppmatch/records e use o diretório pai nas
+inclusões.
+
+```sh
+hbmk2 main.prg leitura.prg -i.. -gtstd -quiet -w3 -es2
+./main
+```
+
+[tipos.ch](records/tipos.ch) declara dois registros e três uniões. Exemplo
+de uma expressão aninhada aceita pelo PP.
+
+```harbour
+RECORD Cliente( nome, idade, saldo )
+RECORD Pedido( cliente, forma )
+UNION Forma = Circulo( raio ), Retangulo( largura, altura ), Vazio, Triangulo( a, b, c )
+
+LOCAL p := NOVO Pedido( NOVO Cliente( "Bia", 25, 8 ), NOVO Forma Retangulo( 2, 4 ) )
+```
+
+Declare antes de usar. Os argumentos são posicionais. Para uma variante
+sem campos use NOVO Forma Vazio(). Os registros independentes têm pelo
+menos um campo. PM_CTOR e RECORD geram uma regra de tradução específica
+com um marcador para cada campo. O teste cria também um registro e uma
+variante de 32 campos. Essa é uma medida do ensaio, não um limite da sintaxe.
+
+O PP acusa nomes de tipos ou variantes duplicados, campos repetidos e o
+campo reservado tipo. Na prova com argumentos de menos ou de mais, a
+tradução não casou e o parser emitiu E0030. Nos testes de cobertura, incluir
+Quadrado( lado ) somente na declaração fez Area falhar no END MATCH.
+
+**Mudança de representação.** A etiqueta de uma variante passa de Cancelada
+para Entrega.Cancelada ou Reserva.Cancelada. Recompile os consumidores em
+conjunto. Hashes antigos com etiquetas curtas não casam com os novos ramos.
+O ponto integra uma string. O acesso aos campos continua usando colchetes.
+
+No teste Via recebe deliberadamente uma Reserva. A chamada compila.
+A etiqueta distinta evita executar o ramo de Entrega. Como a variável de
+retorno não recebe valor, Via devolve NIL. Isso não é um diagnóstico
+automático de incompatibilidade. Um hash comum pode imitar a etiqueta.
+O programa não verifica o tipo ou a existência de cada campo, nem impede
+mutações. O acordo entre módulos depende da inclusão da mesma declaração.
+
 ## Como as regras mantêm estado
 
 [registro.ch](registro.ch) gera um construtor por variante. Por exemplo,
-`NOVO Resultado Sucesso( "ok" )` vira um hash com tipo e valor.
+`NOVO Resultado Sucesso( "ok" )` vira um hash com tipo igual a Resultado.Sucesso e um campo valor.
 [match.ch](match.ch) registra uma regra com a lista de variantes da união.
 MATCH empilha o identificador do receptor e instala duas regras por caso.
 Uma autoriza gerar CASE com a grafia declarada. A outra acusa a ausência
@@ -65,11 +110,12 @@ O .ppo contém o resultado e não é o armazenamento do estado.
 
 ## Medições e limites
 
+As medições abaixo correspondem à versão inicial do commit facc9ef.
 A mediana de 15 execuções após um aquecimento inclui inicialização do hbpp
 e gravação do .ppo, sem .ppt. Para cada tamanho há uma versão aninhada e
 uma com igual quantidade de blocos em sequência. A profundidade 100 também
 foi compilada e executada. O caso falha100 remove um ramo no nível interno.
-Os casos de 200 medem apenas o PP. Consulte tempos.csv para as amostras.
+Os casos de 200 medem apenas o PP. O script grava novas amostras em tempos.csv.
 
 | Profundidade | SEQUENCE aninhado | SEQUENCE em série | MATCH aninhado | MATCH em série |
 |---:|---:|---:|---:|---:|
@@ -85,9 +131,8 @@ não cresce com os níveis. Copiar a lista a cada transição custa mais
 - A prova cobre nomes de variantes na configuração compilada. Não há
   verificação de tipo, imutabilidade, validação de hashes externos,
   análise de guardas ou garantia de retorno em todos os caminhos.
-- Cada construtor desta experiência aceita um campo além de "tipo".
-  Reserve esse nome para a etiqueta. A etiqueta é o nome da variante.
-  O hash não distingue uniões com variantes homônimas.
+- Reserve tipo para a etiqueta. A declaração determina a grafia das chaves
+  e da etiqueta geradas. Não há verificação nominal dos argumentos.
 - Use um identificador simples por MATCH, distinto dos outros receptores
   ativos. Use um comando por linha, nomes sem colisões com macros,
   os delimitadores demonstrados e apenas RAMO para declarar alternativas.

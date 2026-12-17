@@ -115,3 +115,56 @@ for program, args in (("hbpp", ["-w"]), ("harbour", ["-n", "-gh", "-q0", "-w3", 
     if output.decode().splitlines()[-6:] != states:
         raise RuntimeError(output)
 print("OK direct #stdout inspection during preprocessing")
+
+
+def records(name):
+    folder = prepare(name)
+    for path in (here / "records").glob("*"):
+        if path.suffix in (".prg", ".ch"):
+            shutil.copyfile(path, folder / path.name)
+    return folder
+
+
+sample = records("records")
+for module in ("main.prg", "leitura.prg"):
+    compile_unit(sample, module)
+execute(sample, ["main.prg", "leitura.prg"], "Bia 8 Ana 21 4 12 0 6.00 12 estoque .T.")
+print("OK records, nested constructors, variants with 0-3 fields and qualified tags")
+
+changed = records("records_missing")
+change(changed, "tipos.ch", "Vazio,", "Vazio, Quadrado( lado ),")
+compile_unit(changed, "leitura.prg", ("falta Quadrado em x",))
+for label, declaration, diagnostic in [
+        ("duplicate_field", "RECORD R( id, Id )", "campo repetido"),
+        ("reserved", "UNION U = A( id, tipo ), B", "campo reservado"),
+        ("variant_field", "UNION U = A( id, id ), B", "campo repetido"),
+        ("duplicate_case", "UNION U = A, B, A( id )", "variante repetida"),
+        ("duplicate_type", "UNION U = A, B\nRECORD U( id )", "tipo duplicado")]:
+    folder = records(label)
+    (folder / "test.prg").write_text('#include "registro.ch"\n' + declaration + '\nPROCEDURE Main()\nRETURN\n')
+    compile_unit(folder, "test.prg", (diagnostic,))
+print("OK coverage and invalid declarations")
+
+for i, expression in enumerate(("NOVO Cliente( 1, 2 )", "NOVO Forma Retangulo( 1, 2, 3 )",
+                                "NOVO Forma Vazio( 1 )")):
+    folder = records("arity" + str(i))
+    (folder / "test.prg").write_text('#include "tipos.ch"\nFUNCTION Teste()\n   RETURN ' + expression + '\n')
+    # A constructor that fails to match remains in the source. The parser rejects it.
+    run(folder, [tools / "harbour", "test.prg", "-n", "-gh", "-p", "-q0"], "arity.log", ("E0030",))
+print("OK parser rejected unmatched constructors")
+
+wide = records("wide")
+names = ", ".join(f"f{i}" for i in range(1, 33))
+values = ", ".join(map(str, range(1, 33)))
+(wide / "wide.prg").write_text(f'''#include "registro.ch"
+RECORD Lote( {names} )
+UNION Evento = Inicio, Dados( {names} ), Fim
+PROCEDURE Main()
+   LOCAL a := NOVO Lote( {values} )
+   LOCAL b := NOVO Evento Dados( {values} )
+   OutStd( Len( a ), Len( b ), a[ "f32" ], b[ "f17" ], b[ "tipo" ] )
+   RETURN
+''')
+compile_unit(wide, "wide.prg")
+execute(wide, ["wide.prg"], "33 33 32 17 Evento.Dados")
+print("OK 32 fields in both a record and a variant")

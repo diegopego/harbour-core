@@ -847,3 +847,25 @@ e as limitações estão junto ao experimento. Para refatoração, a declaraçã
 de variante participa do construtor, das comparações e das verificações.
 Não renomear apenas o texto gerado. A pendência de despacho da seção 34
 continua registrada no roteiro.
+
+## 44. Variantes homônimas em uniões distintas
+
+O controle com Entrega e Reserva mostrou que a exaustividade de cada MATCH
+continuava válida mesmo quando a função Via recebia a união errada. A chave
+tipo continha apenas Cancelada nos dois hashes. A chamada selecionava o
+ramo errado. A pergunta seguinte foi como separar a identidade usada na
+comparação e a garantia estática do argumento.
+
+## 45. Construtores gerados pela declaração
+
+[O protótipo ampliado](../../tests/ast/ppmatch/README.md) gera os marcadores
+de uma tradução por campo declarado, com registros independentes, valores
+aninhados e variantes de zero a vários campos. A etiqueta de união agora
+inclui a união e a variante. A comparação evita a colisão da seção 44.
+A aplicação continua livre para passar uma Reserva a Via. O teste observa
+NIL como consequência de não executar nenhum ramo, sem erro de tipo.
+
+O próximo problema de refatoração é associar uma chave de hash à declaração
+explícita de registro ou variante na qual foi gerada. A grafia sozinha
+não determina a identidade e o PP não verifica argumentos entre funções.
+As tabelas de métodos da seção 34 continuam no roteiro.

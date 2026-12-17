@@ -1,0 +1,15 @@
+#include "tipos.ch"
+PROCEDURE Main()
+   LOCAL x := NOVO Cliente( "Ana", 21, Max( 3, 4 ) )
+   LOCAL a := NOVO Forma Retangulo( 3, 4 )
+   LOCAL b := NOVO Forma Vazio()
+   LOCAL c := NOVO Forma Triangulo( 3, 4, 5 )
+   LOCAL d := NOVO Forma Circulo( 2 )
+   LOCAL e := NOVO Entrega Cancelada( "estoque" )
+   LOCAL f := NOVO Reserva Cancelada( Date() )
+   LOCAL p := NOVO Pedido( NOVO Cliente( "Bia", 25, 8 ), NOVO Forma Retangulo( 2, 4 ) )
+   OutStd( p[ "cliente" ][ "nome" ], Area( p[ "forma" ] ), hb_eol() )
+   OutStd( x[ "nome" ], x[ "idade" ], x[ "saldo" ], hb_eol() )
+   OutStd( Area( a ), Area( b ), Area( c ), Int( Area( d ) ), hb_eol() )
+   OutStd( Via( e ), Via( f ) == NIL, hb_eol() )
+   RETURN
