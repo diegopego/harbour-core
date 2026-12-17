@@ -103,3 +103,21 @@ aninhadas. Um diagnóstico interrompe a exploração do caminho não suportado.
 O índice pode estar incompleto. A edição do teste é exclusiva da amostra.
 O próximo teste de maior valor é acompanhar as chaves fornecidas pelos
 chamadores de Run até a validação e o uso interno da configuração.
+
+## Hipótese que surgiu ao acompanhar as chamadas
+
+Talvez possamos concentrar as declarações explícitas nos pontos em que a
+informação semântica nasce ou atravessa uma fronteira importante do sistema.
+Entre esses pontos, a ferramenta pode acompanhar o que já foi declarado
+enquanto o caminho for inequívoco. Assim, o programador pode escolher nomes
+que expressem a intenção do código sem repetir tipos em cada variável local.
+
+O experimento anterior dá uma razão para investigar essa hipótese. Duas
+declarações de retorno bastaram para distinguir dois hashes estruturalmente
+iguais mesmo depois de atravessarem uma função intermediária. A inversão
+dos argumentos também mostrou que a identidade observada depende da chamada.
+
+A pergunta seguinte é se o próprio programa já expressa parte do contrato.
+Em UHttpd:Run, o servidor constrói uma configuração padrão e verifica cada
+opção recebida. Se conseguirmos ligar essas duas operações na AST, talvez
+possamos dispensar uma segunda lista de campos mantida pelo programador.
