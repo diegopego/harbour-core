@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import difflib
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -57,8 +58,42 @@ def identifier_uses(root, role="other"):
                 yield from identifier_uses(child)
 
 
+class ModuleCache:
+    """One editor session, stable toolchain/environment, flat include roots, no concurrent writes."""
+    def __init__(self):
+        self.entries = {}
+        self.context = None
+
+    def begin(self, work, root, includes):
+        # New files can shadow an include even when every old input is unchanged.
+        dirs = (root, *includes, ROOT / "include")
+        context = (work, tuple((p, frozenset(os.listdir(p))) for p in dirs))
+        if context != self.context:
+            self.entries.clear()
+            self.context = context
+        self.digests = {}
+        self.rebuilt = []
+
+    def digest(self, path):
+        if path not in self.digests:
+            self.digests[path] = hashlib.sha256(path.read_bytes()).digest()
+        return self.digests[path]
+
+    def load(self, key, parse):
+        if key in self.entries:
+            unit, inputs = self.entries[key]
+            if all(p.is_file() and self.digest(p) == digest for p, digest in inputs.items()):
+                return unit
+        self.rebuilt.append(key)
+        unit = parse()
+        self.entries[key] = unit, {p: self.digest(p) for p in unit[3]}
+        return unit
+
+
 class Project:
-    def __init__(self, work, root, modules, profiles, includes=()):
+    def __init__(self, work, root, modules, profiles, includes=(), cache=None):
+        if cache is not None:
+            cache.begin(work, root, includes)
         for module in modules:
             path = Path(module)
             if (path.is_absolute() or module.startswith("-") or path.suffix.lower() != ".prg"
@@ -75,13 +110,21 @@ class Project:
         self.hrb = {}
         self.data = {}
         for flags in profiles:
-            trees, events = {}, {}
+            trees, events, uses, strings = {}, {}, {}, {}
             for module in modules:
-                tree = trees[module] = {}
-                events[module] = resolve(work, root, module, flags, ROOT / "include",
-                                         ROOT / "bin/linux/gcc/harbour", tree=tree,
-                                         extra=includes, options=("-n", "-w0", "-m"), included=self.sources)
-                self.hrb[flags, module] = (work / "trace.hrb").read_bytes()
+                def parse():
+                    tree, inputs = {}, {(root / module).resolve()}
+                    events = resolve(work, root, module, flags, ROOT / "include",
+                                     ROOT / "bin/linux/gcc/harbour", tree=tree,
+                                     extra=includes, options=("-n", "-w0", "-m"), included=inputs)
+                    # Preserve token identity for definition checks. Rebind against all current routines.
+                    strings = [origin(n["stringifiedFrom"]) for n in nodes(tree) if "stringifiedFrom" in n]
+                    return tree, events, (work / "trace.hrb").read_bytes(), inputs, list(identifier_uses(tree)), strings
+
+                key = flags, module
+                unit = cache.load(key, parse) if cache is not None else parse()
+                trees[module], events[module], self.hrb[key], inputs, uses[module], strings[module] = unit
+                self.sources.update(inputs)
             routines = Routines(trees)
             for module, tree in trees.items():
                 # Local storage slots belong to their lexical owner, including captures.
@@ -98,7 +141,7 @@ class Project:
                     role = "definition" if e.kind == b"decl" else "capture" if e.slot < 0 else "use"
                     self.add(key, flags, module, role, dict(file=loc[0], start=a, end=b))
                 local_sites = {loc for loc, key in local}
-                for token, role in identifier_uses(tree):
+                for token, role in uses[module]:
                     name = token.get("value", "").upper()
                     src = token.get("source")
                     loc = origin(src)
@@ -118,9 +161,8 @@ class Project:
                     if not src or (role == "definition" and fn["name"] is not token):
                         self.missing.add(name)
                     self.add((target, name), flags, module, role, src)
-                for node in nodes(tree):
-                    if "stringifiedFrom" in node:
-                        self.owners[origin(node["stringifiedFrom"])].add(None)
+                for loc in strings[module]:
+                    self.owners[loc].add(None)
 
     def add(self, key, profile, module, role, src):
         loc = origin(src)

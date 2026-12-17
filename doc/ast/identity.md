@@ -1359,3 +1359,37 @@ Para os próximos experimentos, incluir chamadas entre PRGs, declaração
 compartilhada, controle negativo e tempos de busca, edição e reanálise.
 Medir em aplicação real também, incluindo uma edição local que não afete
 outras unidades, antes de concluir sobre latência interativa.
+
+### 59 — Índice incremental de rotinas na hbtip
+
+    python3 -B tests/ast/check_incremental.py
+    python3 -B tests/ast/check_symbols.py
+
+Project aceita cache=ModuleCache() reutilizado durante uma sessão.
+Por PRG e perfil, mantém AST, ocorrências, eventos locais, dependências
+observadas pelo PP e HRB. Confere SHA-256 dos arquivos lidos e descarta
+o cache quando mudam os nomes nas raízes de busca. Reconstrói os vínculos
+globais mesmo para chamadores sem edição. O teste altera encoder.prg antes
+de mail.prg e verifica a perda e a recuperação do vínculo entre eles.
+
+Em uma cópia dos 18 PRGs enumerados em hbtip.hbp, mudar TIP_RW de 2 para
+3 invalida ftpcli e smtpcli. Só o HRB de ftpcli muda. O teste compara
+índices, origens, fontes e HRBs com uma análise nova em cada etapa.
+Uma execução local levou 162 ms para a edição de encoder, 309 ms para
+mail e 336 ms para tip.ch, contra 2176, 2233 e 2277 ms completos.
+Sem edição, reconstruir o índice ainda levou 164 ms. Uma busca no índice
+pronto levou 0,076 ms. A prévia com recompilação dos PRGs e comparação
+de HRBs normalizados levou 176 ms. Medidas individuais, sem linkedição.
+
+Escopo experimental com raízes planas, arquivos estáveis durante a leitura,
+mesmo compilador e ambiente. Descartar a sessão para mudanças de ambiente,
+links simbólicos, buscas em subdiretórios ou entradas externas ao rastreio
+do PP. Não usar para fontes dependentes de relógio. A lista de módulos e
+os perfis são explícitos. O teste usa -n -m -w0 e os includes de hbssl
+e Harbour. Não reproduz o build completo do hbmk2.
+
+A prévia de tip_GetEncoder cobre cinco pontos de encoder.prg e mail.prg.
+O teste registra separadamente DYNAMIC tip_GetEncoder em hbtip.hbx.
+O índice de PRGs não acompanha automaticamente essa exportação nem os
+consumidores externos. Não aplicar essa prévia como migração de API.
+As fontes originais da biblioteca permanecem intactas.

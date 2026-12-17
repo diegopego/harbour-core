@@ -1,0 +1,72 @@
+"""Linux/GCC. Compare a warm project index against a fresh one after each change."""
+from pathlib import Path
+import json
+import shutil
+import tempfile
+from time import perf_counter
+
+from project_symbols import ROOT, ModuleCache, Project, build
+
+
+def timed(action):
+    start = perf_counter()
+    result = action()
+    return result, round(1000 * (perf_counter() - start), 3)
+
+
+def exercise(work):
+    root = work / "hbtip"
+    shutil.copytree(ROOT / "contrib/hbtip", root, ignore=shutil.ignore_patterns("lib", "obj"))
+    modules = [s for s in (root / "hbtip.hbp").read_text().splitlines() if s.endswith(".prg")]
+    assert len(modules) == 18
+    cache = ModuleCache()
+    stats = {}
+
+    def index(cache=None):
+        return Project(work, root, modules, [()], (ROOT / "contrib/hbssl",), cache=cache)
+
+    def compare(case, expected, previous=None):
+        warm, ms = timed(lambda: index(cache))
+        cold, full = timed(index)
+        for key in ("refs", "owners", "missing", "names", "sources", "hrb", "data"):
+            assert getattr(warm, key) == getattr(cold, key), (case, key)
+        rebuilt = [m for _, m in cache.rebuilt]
+        assert sorted(rebuilt) == sorted(expected), (case, rebuilt)
+        changed = [m for k, m in warm.hrb if previous and warm.hrb[k, m] != previous.hrb[k, m]]
+        stats[case] = dict(ms=ms, fresh_ms=full, rebuilt=rebuilt, changed_hrb=changed)
+        return warm
+
+    base = compare("first", modules)
+    compare("unchanged", [], base)
+    path = root / "tip.ch"
+    raw = path.read_bytes()
+    path.write_bytes(raw.replace(b"TIP_RW  2", b"TIP_RW  3"))
+    header = compare("header", ["ftpcli.prg", "smtpcli.prg"], base)
+    assert stats["header"]["changed_hrb"] == ["ftpcli.prg"]
+    path.write_bytes(raw)
+    compare("restore", ["ftpcli.prg", "smtpcli.prg"], header)
+    target = ("encoder.prg", "tip_GetEncoder")
+    refs, search = timed(lambda: base.find(*target))
+    edits, preview = timed(lambda: base.preview(*target, "tip_ResolveEncoder"))
+    assert set(edits) == {"encoder.prg", "mail.prg"}
+    stats["preview"] = dict(find_ms=search, verified_ms=preview, sites=refs["physicalOrigins"])
+    exports = [line for line in (root / "hbtip.hbx").read_text().splitlines()
+               if line.upper().split() == ["DYNAMIC", target[1].upper()]]
+    assert exports and "hbtip.hbx" not in edits
+    stats["preview"]["outside_prg_index"] = {"hbtip.hbx": exports}
+    # Change only the definition file. Cached callers must lose their old binding.
+    (root / "encoder.prg").write_bytes(edits["encoder.prg"])
+    partial = compare("local", ["encoder.prg"], base)
+    assert not any(r["module"] == "mail.prg" for r in partial.find(
+        "encoder.prg", "tip_ResolveEncoder")["references"])
+    (root / "mail.prg").write_bytes(edits["mail.prg"])
+    final = compare("caller", ["mail.prg"], partial)
+    assert final.find("encoder.prg", "tip_ResolveEncoder")["physicalOrigins"] == refs["physicalOrigins"]
+    return stats
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp).resolve()
+        build(work)
+        print(json.dumps(exercise(work), indent=2))
