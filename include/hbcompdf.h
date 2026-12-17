@@ -736,7 +736,7 @@ typedef struct _HB_COMP_LEX
 {
    PHB_PP_STATE   pPP;
 #ifdef HB_COMP_BINDING_TEST
-   HB_SIZE        sourceCount, activeOrigin, literalOrigin, quotedOrigin;
+   HB_SIZE        sourceCount, activeOrigin, literalOrigin, quotedOrigin, literalJoin;
    PHB_EXPR       activeExpr;
 #endif
    int            iState;

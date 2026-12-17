@@ -1042,3 +1042,49 @@ sem garantir todas as expansões possíveis, outros papéis de um token,
 perfis alternativos ou despacho dinâmico. A detecção de nomes em uso cobre
 a hierarquia indexada. A revisão de ADDMETHOD é conservadora. Um evento
 dinâmico em review não afirma que seu valor é o seletor pesquisado.
+
+## 53. A origem do texto e o nome que a regra consumiu
+
+A rotina UHTTPD_RUN da linha 68 de contrib/hbhttpd/core.prg é produzida
+com UHttpd da linha 33, o sublinhado de include/hbclass.ch linha 128 e
+Run da declaração na linha 37. A hipótese de que o sufixo vinha diretamente
+do corpo estava errada. O comando gerado por __HB_CLS_DECLARE_METHOD
+consome o Run da linha 68 como literal do padrão. Alterar apenas a origem
+do texto resultante perderia a segunda posição.
+
+A sonda registra os dois lados de cada concatenação antes de destruir
+os tokens. Cada junção aponta para origens físicas ou junções anteriores.
+A AST mantém os fragmentos separados de source. Uma folha só ganha posição
+se os bytes do arquivo conferem desconsiderando caixa ASCII. Preservamos
+também a composição ao converter um identificador em string. Nos exemplos
+de ASSIGN e PROPERTY, _ e F vêm dos cabeçalhos e Valor vem dos respectivos
+PRGs. Isso não habilita automaticamente a edição de propriedades.
+
+A segunda passagem do casamento registra literais consumidos. O plano usa
+a relação apenas para o padrão METHOD que resulta em DECLARED no hbclass.ch
+deste checkout, com proprietário, separador e seletor reconhecidos, sufixo
+originado na declaração indexada e ocorrência consumida única por módulo.
+Outros formatos ou origens ambíguas continuam em revisão. Não se recorta
+o nome da função por busca de texto. A instrumentação é exclusiva da sonda.
+
+Na raiz compilada em Linux/GCC, execute os comandos da seção 52 e
+
+    python3 -B tests/ast/check_messages.py
+    python3 -B tests/ast/check_dispatch.py
+    python3 -B tests/ast/check_pp_flow.py
+    python3 -B tests/ast/check_symbols.py
+    sh tests/ast/complex.sh
+
+Em cópias temporárias, RunServer gerou UHTTPD_RUNSERVER e o plano inverso
+reencontrou as duas posições. A matriz atribuiu nomes distintos a 26 pares
+de registro e corpo em 52 posições, inclusive a métodos Paint homônimos.
+A segunda análise conferiu as referências de função e as rotinas geradas.
+As comparações de HRB confrontam a sonda com o compilador normal sobre o
+mesmo fonte. Não comparam o original com o renomeado. O servidor não foi
+executado. O receptor OSERVER em tests/eshop.prg continua sem resolução.
+
+Em tests/ast/messages a troca de ViaSelf por ViaOrigem alterou cinco
+posições e preservou os 18 resultados em -gc0 e -gc3. O ensaio de Valor
+da seção 51 continuou comparando 19 envios. Próximo caso para investigar
+é a origem dos receptores sem classe declarada, incluindo a fronteira
+entre anotar explicitamente o receptor e isolar o despacho dinâmico.

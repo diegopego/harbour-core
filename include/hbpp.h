@@ -393,6 +393,7 @@ typedef struct _HB_PP_TOKEN
    HB_USHORT index;                 /* index to match marker or 0 */
 #ifdef HB_PP_ORIGIN_TEST
    HB_SIZE origin; /* standalone probe only, zero means unknown */
+   HB_SIZE joinId; /* probe-only composition, never a physical origin */
    HB_SIZE stringifiedFrom; /* indirect dependency, never an editable string span */
 #endif
 }
@@ -642,6 +643,7 @@ typedef struct
                            const HB_PP_TOKEN * pOutput );
 #ifdef HB_PP_ORIGIN_TEST
    void ( * pRuleFunc )( void *, const char *, HB_SIZE, HB_SIZE );
+   HB_SIZE joinCount;
    HB_SIZE ( * pOriginFunc )( void *, const char *, int, HB_SIZE, HB_SIZE );
 #endif
 }

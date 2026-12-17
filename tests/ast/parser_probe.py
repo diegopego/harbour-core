@@ -9,7 +9,7 @@ hooks = {
   /* Copy the value before a grammar action can consume or free it. */
   {
      const char * text = NULL;
-     HB_SIZE length = 0, origin = 0, i;
+     HB_SIZE length = 0, origin = 0, joinId = 0, i;
      switch( yychar )
      {
         case IDENTIFIER:
@@ -17,6 +17,7 @@ hooks = {
         case MACROVAR:
         case MACROTEXT:
            text = yylval.string;
+           joinId = yylval.joinId;
            length = text ? strlen( text ) : 0;
            origin = yylval.origin;
            break;
@@ -26,12 +27,15 @@ hooks = {
            break;
 #endif
         case LITERAL:
+           joinId = pComp->pLex->literalJoin;
            origin = pComp->pLex->literalOrigin;
            text = yylval.valChar.string;
            length = yylval.valChar.length;
            break;
      }
-     if( yychar == LITERAL && ! origin && pComp->pLex->quotedOrigin )
+     if( joinId )
+        fprintf( stderr, "shift\t%s\tj%lu\t", yytname[ yytoken ], ( unsigned long ) joinId );
+     else if( yychar == LITERAL && ! origin && pComp->pLex->quotedOrigin )
         fprintf( stderr, "shift\tLITERAL\tq%lu\t", ( unsigned long ) pComp->pLex->quotedOrigin );
      else
         fprintf( stderr, "shift\t%s\t%lu\t", yytname[ yytoken ], ( unsigned long ) origin );

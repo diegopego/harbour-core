@@ -281,6 +281,7 @@ static const char * hb_comp_tokenIdentifer( HB_COMP_DECL, PHB_PP_TOKEN pToken )
 static const char * hb_comp_tokenString( YYSTYPE * yylval_ptr, HB_COMP_DECL, PHB_PP_TOKEN pToken )
 {
 #ifdef HB_COMP_BINDING_TEST
+   HB_COMP_PARAM->pLex->literalJoin = pToken->joinId;
    HB_COMP_PARAM->pLex->literalOrigin = pToken->stringifiedFrom;
    HB_COMP_PARAM->pLex->quotedOrigin = pToken->origin;
 #endif
@@ -545,6 +546,7 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
 
    pToken = hb_pp_tokenGet( pLex->pPP );
 #ifdef HB_COMP_BINDING_TEST
+   yylval_ptr->joinId = pToken ? pToken->joinId : 0;
    yylval_ptr->origin = pToken ? pToken->origin : 0;
 #endif
 
@@ -1194,6 +1196,7 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                      /* DO identifier [WITH <args>] */
                      pToken = hb_pp_tokenGet( pLex->pPP );
 #ifdef HB_COMP_BINDING_TEST
+                     yylval_ptr->joinId = pToken->joinId;
                      yylval_ptr->origin = pToken->origin;
 #endif
                      /* do not upper next token for case sensitive file systems */

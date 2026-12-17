@@ -10,6 +10,17 @@ import tempfile
 from messages import Messages, build, origin
 
 
+def implementation_origin(index, item, token):
+    parts = token.get("fragments", [])
+    if ([p["text"].upper() for p in parts] != [item["owner"], "_", item["selector"]]
+            or not item["source"] or parts[-1].get("source") != item["source"]):
+        return None
+    links = index.literal_links[item["module"]][origin(item["source"])]
+    if len(links) == 1:
+        file, start, end = next(iter(links))
+        return dict(file=file, start=start, end=end)
+
+
 def plan(index, project, owners, old, new):
     project = project.resolve()
     owners = {name.upper() for name in owners}
@@ -29,6 +40,7 @@ def plan(index, project, owners, old, new):
         return {target for base in index.parents[cls] for target in remaining(base)}
 
     impacts, conflicts, review, edits = [], list(index.issues), [], []
+    bodies = []
     groups = defaultdict(list)
     cache = {}
     for cls in sorted(index.parents):
@@ -59,14 +71,18 @@ def plan(index, project, owners, old, new):
 
     routines = {(module, fn["name"]["value"]): fn["name"] for module, fn in index.routines}
     for item in index.members.values():
-        if (item["owner"] in owners and item["selector"] == old and
-                item["registration"] == "ADDMETHOD"):
-            # The generated function name can be a pasted token. A registration
-            # origin never establishes the byte range of a separate body.
+        if item["registration"] == "ADDMETHOD":
             body = item["implementation"]
             token = routines.get((item["module"], body), {})
-            review.append(dict(reason="separate-implementation", owner=item["owner"],
-                               module=item["module"], symbol=body, source=token.get("source")))
+            src = implementation_origin(index, item, token)
+            if item["owner"] in owners and item["selector"] == old:
+                bodies.append(dict(symbol=body, fragments=token.get("fragments", []), matched=src))
+                if not src:
+                    review.append(dict(reason="separate-implementation", owner=item["owner"],
+                                       module=item["module"], symbol=body, source=token.get("source")))
+            if src:
+                record("implementation", dict(item, source=src),
+                       [item["owner"]] if item["selector"] == old else [])
         record("definition", item, [item["owner"]] if item["selector"] == old else [])
     for item in index.signatures:
         record("signature", item, index.candidates(item["owner"], old, True)
@@ -96,7 +112,7 @@ def plan(index, project, owners, old, new):
         else:
             edits.append(dict(before=data[start:end].decode(), after=new, **site))
     return dict(previewOnly=True, incomplete=True, owners=sorted(owners), old=old, new=new,
-                impacts=impacts, conflicts=conflicts, review=review, proposals=edits)
+                bodies=bodies, impacts=impacts, conflicts=conflicts, review=review, proposals=edits)
 
 
 if __name__ == "__main__":

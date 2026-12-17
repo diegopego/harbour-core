@@ -163,13 +163,46 @@ def reduce_node(symbol, rhs):
     return node(symbol, parts)
 
 
+def fragments(joins, key, raw, project, locate):
+    # Walk the concatenation tree iteratively, preserving left-to-right order.
+    result = []
+    pending = [(key, b"0", len(raw))]
+    pos = 0
+    while pending:
+        child, src, size = pending.pop()
+        if child != b"0":
+            left, right = joins[child]
+            if left[2] + right[2] != size:
+                return []  # e.g. truncated identifier
+            pending.extend((right, left))
+            continue
+        value = raw[pos:pos + size]
+        part = dict(offset=pos, length=size, text=value.decode("utf-8", "replace"))
+        span = locate(src, value.upper())
+        if span:
+            path, start, end = span
+            part["source"] = dict(file=os.path.relpath(path, project), start=start, end=end)
+        result.append(part)
+        pos += size
+    return result
+
+
 def parse(trace, project, locate):
+    joins = {}
     stack = []
     accepted = False
     for row in trace.splitlines():
-        if row.startswith(b"shift\t"):
+        if row.startswith(b"join\t"):
+            _, key, a, src_a, size_a, b, src_b, size_b = row.split(b"\t")
+            joins[key] = ((a, src_a, int(size_a)), (b, src_b, int(size_b)))
+        elif row.startswith(b"shift\t"):
             _, symbol, key, payload = row.split(b"\t")
-            stack.append(leaf(symbol.decode(), key, payload, project, locate))
+            if key.startswith(b"j"):
+                token = leaf(symbol.decode(), b"0", payload, project, locate)
+                token["fragments"] = fragments(joins, key[1:], bytes.fromhex(payload.decode()), project, locate)
+                stack.append(token)
+            else:
+                stack.append(leaf(symbol.decode(), key, payload, project, locate))
         elif row.startswith(b"reduce\t"):
             _, symbol, size = row.split(b"\t")
             n = int(size)

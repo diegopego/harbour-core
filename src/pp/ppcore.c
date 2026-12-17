@@ -486,7 +486,7 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
    pToken->type   = type;
    pToken->index  = 0;
 #ifdef HB_PP_ORIGIN_TEST
-   pToken->origin = pToken->stringifiedFrom = 0;
+   pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
 #endif
    pToken->pNext  = NULL;
    pToken->pMTokens = NULL;
@@ -513,7 +513,7 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
    }
    pToken->len = nLen;
 #ifdef HB_PP_ORIGIN_TEST
-   pToken->origin = pToken->stringifiedFrom = 0;
+   pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
 #endif
 }
 
@@ -4074,6 +4074,17 @@ static HB_BOOL hb_pp_patternMatch( PHB_PP_TOKEN pMatch, PHB_PP_TOKEN * pTokenPtr
          pFirst = pToken;
          if( hb_pp_tokenMatch( pMatch, &pToken, pStop, mode ) )
          {
+#ifdef HB_COMP_BINDING_TEST
+            /* Only the capture pass of a matching rule has pRule. A literal
+             * may consume a physical identifier absent from the replacement. */
+            if( pRule && pRule->pMatch && pRule->pResult && pFirst &&
+                pFirst->origin && pMatch->origin && pFirst->origin != pMatch->origin &&
+                HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_TOKEN_KEYWORD )
+               fprintf( stderr, "match-literal\t%lu\t%lu\t%lu\t%lu\n",
+                        ( unsigned long ) pRule->pMatch->origin,
+                        ( unsigned long ) pRule->pResult->origin,
+                        ( unsigned long ) pMatch->origin, ( unsigned long ) pFirst->origin );
+#endif
             if( pRule && pMatch->index && pFirst != pToken )
             {
                if( ! hb_pp_patternAddResult( pRule, pMatch->index, pFirst, pToken ) )
@@ -4383,7 +4394,10 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
        HB_PP_TOKEN_TYPE( pMarkerResult->pFirstToken->type ) == HB_PP_TOKEN_KEYWORD &&
        pStart != pResultPtr && *pStart && !( *pStart )->pNext &&
        HB_PP_TOKEN_TYPE( ( *pStart )->type ) == HB_PP_TOKEN_STRING )
+   {
       ( *pStart )->stringifiedFrom = pMarkerResult->pFirstToken->origin;
+      ( *pStart )->joinId = pMarkerResult->pFirstToken->joinId;
+   }
 #endif
    if( pState->pMarkerFunc && pMarkerResult && pStart != pResultPtr )
       pState->pMarkerFunc( pState->cargo, pMatch, usMatch, pMarkerResult, *pStart );
@@ -4869,8 +4883,20 @@ static HB_BOOL hb_pp_concatenateKeywords( PHB_PP_STATE pState, PHB_PP_TOKEN * pF
                      pToken->value, pNext->value );
          }
 
+#ifdef HB_COMP_BINDING_TEST
+         /* Retain both inputs before SetValue invalidates the left span.
+          * Child IDs refer to earlier joins in this preprocessing run. */
+         fprintf( stderr, "join\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\n",
+                  ( unsigned long ) ++pState->joinCount,
+                  ( unsigned long ) pToken->joinId, ( unsigned long ) pToken->origin,
+                  ( unsigned long ) pToken->len, ( unsigned long ) pNext->joinId,
+                  ( unsigned long ) pNext->origin, ( unsigned long ) pNext->len );
+#endif
          hb_pp_tokenSetValue( pToken, hb_membufPtr( pState->pBuffer ),
                                       hb_membufLen( pState->pBuffer ) );
+#ifdef HB_COMP_BINDING_TEST
+         pToken->joinId = pState->joinCount;
+#endif
          pToken->pNext = pNext->pNext;
          hb_pp_tokenFree( pNext );
          fChanged = HB_TRUE;

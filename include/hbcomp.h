@@ -67,7 +67,7 @@ HB_EXTERN_BEGIN
       action; \
       HB_COMP_PARAM->pLex->activeOrigin = previous; \
    } while( 0 )
-#  define HB_COMP_LEX_STRING  struct { const char * string; HB_SIZE origin; }
+#  define HB_COMP_LEX_STRING  struct { const char * string; HB_SIZE origin, joinId; }
 #  define HB_COMP_LOCATE( expr, id ) hb_compLocatedExpr( expr, id )
 extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
 #else

@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+import os
 from pathlib import Path
 import tempfile
 
@@ -29,9 +30,31 @@ def declared(types):
             return n["children"][1]["value"]
 
 
+def method_literals(trace, project, locate, links):
+    """Only generated METHOD -> DECLARED rules from the indexed hbclass.ch."""
+    header = (ROOT / "include/hbclass.ch").resolve()
+    for row in trace.splitlines():
+        if not row.startswith(b"match-literal\t"):
+            continue
+        _, pattern, result, literal, use = row.split(b"\t")
+        first = locate(pattern, b"METHOD")
+        if not first or first[0] != header:
+            continue
+        replacement = locate(result, b"DECLARED")
+        if not replacement or replacement[0] != header:
+            continue
+        decl, impl = locate(literal, None), locate(use, None)
+        if decl and impl:
+            def relative(span):
+                path, start, end = span
+                return os.path.relpath(path, project), start, end
+            links[relative(decl)].add(relative(impl))
+
+
 class Messages:
     def __init__(self, work, project, modules, includes=(), flags=()):
         self.parents = {}
+        self.literal_links = {}
         self.members = {}
         self.signatures = []
         self.bodies = {}
@@ -40,8 +63,11 @@ class Messages:
         self.routines = []
         for module in modules:
             tree = {}
+            links = self.literal_links[module] = defaultdict(set)
             resolve(work, project, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
-                    extra=includes, tree=tree, options=("-n", "-m", "-w0"))
+                    extra=includes, tree=tree,
+                    pp_flow=lambda trace, locate: method_literals(trace, project, locate, links),
+                    options=("-n", "-m", "-w0"))
             for fn in tree["children"]:
                 if fn.get("kind") == "Declaration":
                     parts = fn.get("children", [])
@@ -115,7 +141,8 @@ class Messages:
                     if (owner, msg) in self.members:
                         self.issues.append(dict(code="duplicate-member", owner=owner, selector=msg))
                     self.members[owner, msg] = dict(owner=owner, selector=msg, registration=op, source=src,
-                                                        module=module, implementation=body)
+                                                        module=module, implementation=body,
+                                                        fragments=label.get("fragments", []))
 
     def ancestors(self, cls, seen=()):
         if cls in seen:
