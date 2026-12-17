@@ -100,7 +100,8 @@ def annotation(items):
     return primitive(items)
 
 
-def inspect(work, root, modules, flags=(), cache=None):
+def inspect(work, root, modules, flags=(), cache=None, summaries=None):
+    summaries = summaries or {}
     if cache is not None:
         cache.begin(work, root, ())
     trees, types, issues, references = {}, {}, [], []
@@ -124,7 +125,9 @@ def inspect(work, root, modules, flags=(), cache=None):
                 issues.append(dict(status="error", reason="invalid-range",
                                    module=module, source=decl["source"]))
             types[key] = decl
-        for n in nodes(tree):
+        if module in summaries:
+            references.extend(summaries[module]["references"])
+        for n in (() if module in summaries else nodes(tree)):
             if n.get("nominal") in ("type", "new", "validate"):
                 references.append(dict(module=module, role=n["nominal"], source=n["source"],
                                        declaration=n["type"]["source"]))
@@ -284,6 +287,9 @@ def inspect(work, root, modules, flags=(), cache=None):
         return None
 
     for module, tree in trees.items():
+        if module in summaries:
+            issues.extend(summaries[module]["issues"])
+            continue
         for fn in tree["children"]:
             if fn["kind"] != "Routine":
                 continue

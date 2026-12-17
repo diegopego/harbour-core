@@ -1509,3 +1509,53 @@ passagens independentes. O programa mantém a saída com -gc0 e -gc3.
 Reduzir o limite em domain.ch produz outside-range. Um erro no último
 módulo força rollback. A consulta rejeita fontes divergentes e, restaurados
 os originais, recupera o relatório anterior sem recompilar.
+
+### 63 — Dependências semânticas entre módulos
+
+    python3 -B tests/ast/check_dependencies.py
+    python3 -B tests/ast/check_reopen.py
+    python3 -B tests/ast/check_semantic_cache.py
+    python3 -B tests/ast/check_messages.py
+    python3 -B tests/ast/check_nominal.py
+
+O comando de atualização da seção 62 distingue rebuilt (PRGs que voltaram
+ao compilador) de analyzed (módulos cujos corpos foram reanalisados).
+O índice guarda um resumo por módulo, incluindo declarações, parâmetros,
+candidatos por nome, origens, registros de classes, envios e diagnósticos
+nominais. Uma edição local preserva os resumos dos demais módulos. Quando
+uma rotina muda de nome ou assinatura, a análise inclui os módulos que
+referenciam esses nomes, inclusive os que antes não encontravam destino.
+As referências de declarações compartilhadas também contam. Para métodos,
+a seleção por nome pode incluir classes homônimas. Mudanças no grafo de
+herança ainda restauram todos os corpos. A comparação das assinaturas cobre
+os tipos reconhecidos pelo verificador nominal e pode invalidar também por
+deslocamento de DECLARE. Mantêm-se as limitações das seções 61 e 62.
+
+Cada atualização do ensaio roda em um processo novo. Os testes comparam
+todas as respostas descomprimidas de symbols e semantic com outro banco
+criado do zero. Essa equivalência avalia o cache, sem provar que o
+analisador resolve todas as formas de despacho de Harbour. O ensaio de
+tip_GetEncoder altera o corpo deliberadamente em uma cópia temporária
+e depois acrescenta um parâmetro. Não se trata de migração da biblioteca.
+
+Medições individuais em Linux/GCC com o analisador já construído. Tempo
+total inclui inicialização. Pico em MiB pelo VmHWM do Python, sem filhos.
+
+| Mudança em hbtip | Corpos analisados | Incremental / completo (ms) | Pico incremental / completo (MiB) |
+| --- | --- | --- | --- |
+| Corpo de tip_GetEncoder | encoder | 320 / 3064 | 41,9 / 68,2 |
+| Parâmetro adicional | encoder, mail | 367 / 3090 | 45,0 / 70,2 |
+| Remoção do nome | encoder, mail | 347 / 3024 | 45,0 / 70,4 |
+| Reintrodução do nome | encoder, mail | 353 / 3009 | 45,0 / 71,2 |
+| TIP_RW em tip.ch | ftpcli, smtpcli | 651 / 3005 | 46,2 / 70,1 |
+
+O teste de contrato muda apenas o parâmetro de Desconto de Percentual
+para Temperatura. A chamada em cotar.prg passa a produzir argument-1.
+Na amostra de classes, uma troca de seletor analisa dois módulos em
+três. A troca de classe base analisa os três. Nestes projetos pequenos
+o pico de memória incremental ficou até ligeiramente acima do completo.
+
+O custo restante inclui ler todos os resumos, percorrer os nomes e
+reconstruir os relatórios para comparar com o SQLite. Um próximo teste
+pode indexar consumidores por nome e atualizar apenas os relatórios
+afetados, mantendo a comparação integral como controle.

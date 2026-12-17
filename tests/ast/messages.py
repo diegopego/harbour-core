@@ -52,7 +52,7 @@ def method_literals(trace, project, locate, links):
 
 
 class Messages:
-    def __init__(self, work, project, modules, includes=(), flags=(), cache=None):
+    def __init__(self, work, project, modules, includes=(), flags=(), cache=None, summaries=None):
         if cache is not None:
             cache.begin(work, project, includes)
         self.parents = {}
@@ -65,7 +65,21 @@ class Messages:
         self.issues = []
         self.routines = []
         self.declarations = defaultdict(list)
+        summaries = summaries or {}
+        self.registrations = {}
         for module in modules:
+            if module in summaries:
+                info = summaries[module]["classes"]
+                for cls, bases in info["parents"].items():
+                    if cls in self.parents:
+                        raise ValueError("multiple definitions for " + cls)
+                    self.parents[cls] = bases
+                for item in info["members"]:
+                    self.members[item["owner"], item["selector"]] = item
+                self.signatures.extend(info["signatures"])
+                self.issues.extend(info["issues"])
+                continue
+            pos = len(self.parents), len(self.signatures), len(self.issues)
             def parse():
                 tree, links, inputs = {}, defaultdict(set), {(project / module).resolve()}
                 resolve(work, project, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
@@ -93,13 +107,24 @@ class Messages:
                 if fn.get("kind") == "Routine":
                     self.routines.append((module, fn))
                     self.register(module, fn)
+            self.registrations[module] = dict(
+                parents=dict(list(self.parents.items())[pos[0]:]),
+                signatures=self.signatures[pos[1]:], issues=self.issues[pos[2]:],
+                members=[m for m in self.members.values() if m["module"] == module])
         for cls, parents in self.parents.items():
             self.ancestors(cls)
             for parent in parents:
                 if parent not in self.parents:
                     self.issues.append(dict(code="missing-base", owner=cls, base=parent))
+        grouped = defaultdict(list)
         for module, fn in self.routines:
-            self.scan(module, fn)
+            grouped[module].append(fn)
+        for module in modules:
+            if module in summaries:
+                self.sends.extend(summaries[module]["sends"])
+            else:
+                for fn in grouped[module]:
+                    self.scan(module, fn)
 
     def register(self, module, fn):
         calls = [n for n in nodes(fn["body"]) if method(n)]

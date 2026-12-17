@@ -11,6 +11,7 @@ from time import perf_counter
 import zlib
 
 from bindings import Access
+from semantic_dependencies import consumers, install, interface, summarize
 from disk_index import ROOT, configuration, fingerprint, lookup, symbol_rows
 from messages import Messages, method_literals
 from nominal_contracts import build, inspect, read
@@ -40,7 +41,7 @@ class Units:
         self.rebound = []
 
     def begin(self, *args):
-        self.links.clear()
+        self.rebound.clear()
 
     def restore(self, module, inputs, data):
         tree, types, accesses, pairs, hrb = json.loads(zlib.decompress(data))
@@ -78,6 +79,7 @@ def update(path, work, root, modules, includes=()):
         db.execute("CREATE TABLE IF NOT EXISTS symbols(module,name,owner,result,PRIMARY KEY(module,name,owner))")
         db.execute("CREATE TABLE IF NOT EXISTS semantic(kind,name,result,PRIMARY KEY(kind,name))")
         db.execute("CREATE TABLE IF NOT EXISTS probe(digest TEXT)")
+        db.execute("CREATE TABLE IF NOT EXISTS summaries(module TEXT PRIMARY KEY, data BLOB)")
         previous = db.execute("SELECT digest FROM probe").fetchone()
         row = db.execute("SELECT manifest FROM hb_snapshot").fetchone()
         current = fingerprint(root, includes, [])
@@ -93,24 +95,49 @@ def update(path, work, root, modules, includes=()):
                         current["hashes"][f] = fingerprint_file(Path(f))
                 if current == old:
                     return {"rebuilt": [], "unchanged": True, "ms": round(1000*(perf_counter()-start), 2)}
-        if not reuse:
+        old_info = {}
+        if reuse:
+            old_info = {m: json.loads(zlib.decompress(data))
+                        for m, data in db.execute("SELECT module,data FROM summaries")}
+        if set(old_info) != set(modules):
             db.execute("DELETE FROM units")
+            db.execute("DELETE FROM summaries")
+            old_info.clear()
         for module in modules:
-            saved = db.execute("SELECT inputs,payload FROM units WHERE module=?", (module,)).fetchone()
+            saved = db.execute("SELECT inputs FROM units WHERE module=?", (module,)).fetchone()
             if saved:
                 inputs = json.loads(saved[0])
-            if saved and all(current["hashes"].get(f) == old["hashes"][f] for f in inputs):
-                payload = saved[1]
-            else:
+            if not saved or not all(current["hashes"].get(f) == old["hashes"][f] for f in inputs):
                 inputs, payload = compile_unit(work, root, module, includes)
                 db.execute("INSERT OR REPLACE INTO units VALUES (?,?,?)", (module, json.dumps(inputs), payload))
                 rebuilt.append(module)
+                units.restore(module, inputs, payload)
             sources.update(inputs)
-            units.restore(module, inputs, payload)
+
+        active = set(rebuilt)
+        if old_info:
+            changes = {}
+            for m in rebuilt:
+                local = Messages(work, root, [m], includes, cache=units)
+                changes[m] = interface(units.units[(), m][0], local.registrations[m])
+            active.update(consumers(old_info, changes))
+        cached = {}
+        for module in modules:
+            if module not in active:
+                cached[module] = old_info[module]
+                install(module, cached[module], units, work, root)
+            elif module not in rebuilt:
+                inputs, payload = db.execute("SELECT inputs,payload FROM units WHERE module=?", (module,)).fetchone()
+                units.restore(module, json.loads(inputs), payload)
 
         project = Project(work, root, modules, [()], includes, cache=units)
-        messages = Messages(work, root, modules, includes, cache=units)
-        contracts = inspect(work, root, modules, cache=units)
+        if any(m not in active for _, m in units.rebound):
+            raise RuntimeError("dependency mismatch, rebuild the index")
+        messages = Messages(work, root, modules, includes, cache=units, summaries=cached)
+        contracts = inspect(work, root, modules, cache=units, summaries=cached)
+        for module in active:
+            db.execute("INSERT OR REPLACE INTO summaries VALUES (?,?)",
+                       (module, pack(summarize(module, units, messages, contracts))))
         names = {n for _, n in messages.members} | {s["selector"] for s in messages.sends if s["selector"]}
         names.update(s["selector"] for s in messages.signatures)
         names.update(n[1:] for n in list(names) if n.startswith("_"))
@@ -136,7 +163,7 @@ def update(path, work, root, modules, includes=()):
         db.execute("DELETE FROM hb_snapshot")
         meta = [config, sorted(sources), fingerprint(root, includes, sources)]
         db.execute("INSERT INTO hb_snapshot VALUES (?)", (json.dumps(meta),))
-    return {"rebuilt": rebuilt, "changed_rows": changed, "ms": round(1000*(perf_counter()-start), 2), "bytes": path.stat().st_size}
+    return {"rebuilt": rebuilt, "analyzed": sorted(active), "changed_rows": changed, "ms": round(1000*(perf_counter()-start), 2), "bytes": path.stat().st_size}
 
 
 def fingerprint_file(path):
@@ -170,4 +197,9 @@ if __name__ == "__main__":
     else:
         report = lookup(db, root, args.modules, "", args.method or "", includes=includes,
                         semantic="method" if args.method else "contracts")
+    if args.update:
+        # Linux process high-water mark since exec, excluding the launching interpreter.
+        for line in Path("/proc/self/status").read_text().splitlines():
+            if line.startswith("VmHWM:"):
+                report["peak_mib"] = round(int(line.split()[1]) / 1024, 2)
     print(json.dumps(report, indent=2))
