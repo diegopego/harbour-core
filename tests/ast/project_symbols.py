@@ -62,6 +62,7 @@ class ModuleCache:
     """One editor session, stable toolchain/environment, flat include roots, no concurrent writes."""
     def __init__(self):
         self.entries = {}
+        self.links = {}
         self.context = None
 
     def begin(self, work, root, includes):
@@ -70,9 +71,11 @@ class ModuleCache:
         context = (work, tuple((p, frozenset(os.listdir(p))) for p in dirs))
         if context != self.context:
             self.entries.clear()
+            self.links.clear()
             self.context = context
         self.digests = {}
         self.rebuilt = []
+        self.rebound = []
 
     def digest(self, path):
         if path not in self.digests:
@@ -84,6 +87,7 @@ class ModuleCache:
             unit, inputs = self.entries[key]
             if all(p.is_file() and self.digest(p) == digest for p, digest in inputs.items()):
                 return unit
+        self.links.pop(key, None)
         self.rebuilt.append(key)
         unit = parse()
         self.entries[key] = unit, {p: self.digest(p) for p in unit[3]}
@@ -109,6 +113,14 @@ class Project:
         self.sources = set()
         self.hrb = {}
         self.data = {}
+        self.exports = defaultdict(list)
+        self.public = set()
+        # Generated, single-name DYNAMIC lines only. Never treat the HBX as editable PRG.
+        for hbx in sorted(root.glob("*.hbx")) if modules else ():
+            for line, raw in enumerate(hbx.read_bytes().splitlines(), 1):
+                match = re.fullmatch(rb"\s*DYNAMIC\s+(\w+)\s*", raw, re.I)
+                if match:
+                    self.exports[match[1].decode().upper()].append(dict(file=hbx.name, line=line))
         for flags in profiles:
             trees, events, uses, strings = {}, {}, {}, {}
             for module in modules:
@@ -126,43 +138,71 @@ class Project:
                 trees[module], events[module], self.hrb[key], inputs, uses[module], strings[module] = unit
                 self.sources.update(inputs)
             routines = Routines(trees)
-            for module, tree in trees.items():
-                # Local storage slots belong to their lexical owner, including captures.
-                local = set()
-                for e in events[module]:
-                    if not e.symbol or not e.span:
-                        continue
-                    file, a, b = e.span
-                    loc = os.path.relpath(file, root), a, b
-                    key = (module, e.owner.decode(), e.name.decode(), e.owner_slot, e.declaration)
-                    if (loc, key) in local:
-                        continue
-                    local.add((loc, key))
-                    role = "definition" if e.kind == b"decl" else "capture" if e.slot < 0 else "use"
-                    self.add(key, flags, module, role, dict(file=loc[0], start=a, end=b))
-                local_sites = {loc for loc, key in local}
-                for token, role in uses[module]:
-                    name = token.get("value", "").upper()
-                    src = token.get("source")
-                    loc = origin(src)
-                    self.names.add(name)
-                    if role == "other":
-                        if loc and loc not in local_sites:
-                            self.owners[loc].add(None)
-                        continue
-                    choices = routines.lookup(module, name)
-                    if len(choices) != 1:
-                        if loc:
-                            self.owners[loc].add(None)
-                        if choices:
-                            self.missing.add(name)
-                        continue
-                    target, fn = choices[0]
-                    if not src or (role == "definition" and fn["name"] is not token):
-                        self.missing.add(name)
-                    self.add((target, name), flags, module, role, src)
-                for loc in strings[module]:
+            for name, definitions in routines.public.items():
+                self.public.update((m, name) for m, _ in definitions)
+            for module in modules:
+                args = (module, flags, routines, events[module], uses[module], strings[module])
+                if cache is None:
+                    self._bind(*args)
+                    continue
+                key = flags, module
+                # Include unknown names so a newly introduced definition rebinds old callers.
+                if key in cache.links:
+                    names, old, part = cache.links[key]
+                else:
+                    names = sorted({t["value"].upper() for t, role in uses[module] if role != "other"})
+                    old = None
+                targets = [tuple(m for m, _ in routines.lookup(module, n)) for n in names]
+                if old != targets:
+                    cache.rebound.append(key)
+                    part = Project(work, root, (), (), includes)
+                    part._bind(*args)
+                    cache.links[key] = names, targets, part
+                for symbol, refs in part.refs.items():
+                    self.refs[symbol].extend(refs)
+                for loc, owners in part.owners.items():
+                    self.owners[loc].update(owners)
+                self.names.update(part.names)
+                self.missing.update(part.missing)
+                self.data.update(part.data)
+
+    def _bind(self, module, flags, routines, events, uses, strings):
+        # Local storage slots belong to their lexical owner, including captures.
+        local = set()
+        for e in events:
+            if not e.symbol or not e.span:
+                continue
+            file, a, b = e.span
+            loc = os.path.relpath(file, self.root), a, b
+            key = (module, e.owner.decode(), e.name.decode(), e.owner_slot, e.declaration)
+            if (loc, key) in local:
+                continue
+            local.add((loc, key))
+            role = "definition" if e.kind == b"decl" else "capture" if e.slot < 0 else "use"
+            self.add(key, flags, module, role, dict(file=loc[0], start=a, end=b))
+        local_sites = {loc for loc, key in local}
+        for token, role in uses:
+            name = token.get("value", "").upper()
+            src = token.get("source")
+            loc = origin(src)
+            self.names.add(name)
+            if role == "other":
+                if loc and loc not in local_sites:
                     self.owners[loc].add(None)
+                continue
+            choices = routines.lookup(module, name)
+            if len(choices) != 1:
+                if loc:
+                    self.owners[loc].add(None)
+                if choices:
+                    self.missing.add(name)
+                continue
+            target, fn = choices[0]
+            if not src or (role == "definition" and fn["name"] is not token):
+                self.missing.add(name)
+            self.add((target, name), flags, module, role, src)
+        for loc in strings:
+            self.owners[loc].add(None)
 
     def add(self, key, profile, module, role, src):
         loc = origin(src)
@@ -203,12 +243,12 @@ class Project:
                 dict(module=module, defines=flags, role=role, count=count)
                 for (module, flags, role), count in sorted(groups[loc].items())])
             for loc in sorted(groups)]
-        return dict(symbol=key, references=refs, definitions=len(defs), incomplete=True,
+        return dict(symbol=key, exports=self.exports.get(key[1], []) if key in self.public else [], references=refs, definitions=len(defs), incomplete=True,
                     physicalOrigins=len(by_source), sharedOrigins=conflicts, bySource=by_source)
 
     def preview(self, module, name, new):
         result = self.find(module, name)
-        if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]{0,62}", new) or new.upper() in self.names:
+        if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]{0,62}", new) or new.upper() in self.names or new.upper() in self.exports:
             raise ValueError("invalid or occupied replacement")
         if result["sharedOrigins"] or result["definitions"] != 1 or name.upper() in self.missing:
             raise ValueError("ambiguous or incomplete physical origins")
@@ -278,6 +318,7 @@ if __name__ == "__main__":
                 if args.owner:
                     parser.error("preview supports routines only")
                 changes = index.preview(*args.find, args.preview)
+                report["regenerateHBX"] = sorted({r["file"] for r in report["exports"]})
                 report["patch"] = "".join("".join(difflib.unified_diff(
                     index.data[file].decode().splitlines(True), data.decode().splitlines(True),
                     "a/" + file, "b/" + file)) for file, data in changes.items())

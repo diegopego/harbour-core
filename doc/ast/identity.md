@@ -1393,3 +1393,40 @@ O teste registra separadamente DYNAMIC tip_GetEncoder em hbtip.hbx.
 O índice de PRGs não acompanha automaticamente essa exportação nem os
 consumidores externos. Não aplicar essa prévia como migração de API.
 As fontes originais da biblioteca permanecem intactas.
+
+### 60 — Vínculos incrementais e exportações
+
+    python3 -B tests/ast/check_symbols.py
+    python3 -B tests/ast/check_incremental.py
+    python3 -B tests/ast/check_link_scale.py
+
+ModuleCache retém referências por módulo e perfil. Recalcula os vínculos
+se o módulo foi recompilado ou se mudou a lista de módulos candidatos
+de algum nome usado, inclusive nomes antes sem destino. A sessão ainda
+percorre nomes e reúne os índices parciais. Valem os limites da seção 59.
+Apenas rotinas diretas e variáveis já cobertas pelo índice. Não há análise
+incremental de assinaturas ou de despacho de métodos neste teste.
+
+Em hbtip a edição de encoder.prg recompila só ele e atualiza também os
+vínculos de mail.prg. A alteração de tip.ch afeta ftpcli e smtpcli.
+A comparação com reconstrução independente inclui referências, origens,
+conflitos, definições públicas, exportações, fontes e HRBs.
+A busca associa a rotinas públicas as linhas DYNAMIC de nome único em
+*.hbx na raiz. A prévia CLI lista regenerateHBX. A leitura é textual,
+sem avaliar condicionais, listas, macros ou consumidores externos.
+Em cópia descartável, após as duas edições, hbmk2 -hblib -hbx=hbtip.hbx
+reconstrói a biblioteca com os PRGs e os três arquivos C. A diferença
+dos conjuntos de nomes exportados é apenas a substituição de tip_GetEncoder
+por tip_ResolveEncoder. Não se edita o HBX gerado. Uma API pública ainda
+pode ter clientes fora do projeto.
+
+Na xhb, 42 PRGs do manifesto, o ensaio troca hb_ArrayBlock em arrayblk.prg.
+Apenas esse módulo foi reanalisado e religado no índice. Medianas e picos
+dependem da máquina. Em nove atualizações sem edição a mediana foi 18 ms.
+As três acima de 140 ms incluíram 133 a 164 ms de coleta da geração 2
+do Python, medidos via gc.callbacks, sem desativar a coleta. A edição levou
+21 ms nessa execução e 225 ms em outra. Não há garantia de latência.
+O pico de RSS do processo Python no Linux foi 96,7 MiB após indexar e
+101,2 MiB após a edição, antes da comparação completa, com o índice anterior
+ainda vivo. Não inclui processos filhos. O experimento compara o índice
+de PRGs e não executa a biblioteca xhb.

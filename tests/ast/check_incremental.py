@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import shutil
+import subprocess
 import tempfile
 from time import perf_counter
 
@@ -28,12 +29,14 @@ def exercise(work):
     def compare(case, expected, previous=None):
         warm, ms = timed(lambda: index(cache))
         cold, full = timed(index)
-        for key in ("refs", "owners", "missing", "names", "sources", "hrb", "data"):
+        for key in ("refs", "owners", "missing", "names", "sources", "hrb", "data", "public", "exports"):
             assert getattr(warm, key) == getattr(cold, key), (case, key)
         rebuilt = [m for _, m in cache.rebuilt]
         assert sorted(rebuilt) == sorted(expected), (case, rebuilt)
         changed = [m for k, m in warm.hrb if previous and warm.hrb[k, m] != previous.hrb[k, m]]
-        stats[case] = dict(ms=ms, fresh_ms=full, rebuilt=rebuilt, changed_hrb=changed)
+        rebound = [m for _, m in cache.rebound]
+        assert sorted(rebound) == sorted(expected + (["mail.prg"] if case == "local" else [])), rebound
+        stats[case] = dict(rebound=rebound, ms=ms, fresh_ms=full, rebuilt=rebuilt, changed_hrb=changed)
         return warm
 
     base = compare("first", modules)
@@ -50,10 +53,8 @@ def exercise(work):
     edits, preview = timed(lambda: base.preview(*target, "tip_ResolveEncoder"))
     assert set(edits) == {"encoder.prg", "mail.prg"}
     stats["preview"] = dict(find_ms=search, verified_ms=preview, sites=refs["physicalOrigins"])
-    exports = [line for line in (root / "hbtip.hbx").read_text().splitlines()
-               if line.upper().split() == ["DYNAMIC", target[1].upper()]]
-    assert exports and "hbtip.hbx" not in edits
-    stats["preview"]["outside_prg_index"] = {"hbtip.hbx": exports}
+    assert refs["exports"] == [{"file": "hbtip.hbx", "line": 59}]
+    stats["preview"]["regenerate"] = refs["exports"]
     # Change only the definition file. Cached callers must lose their old binding.
     (root / "encoder.prg").write_bytes(edits["encoder.prg"])
     partial = compare("local", ["encoder.prg"], base)
@@ -62,6 +63,16 @@ def exercise(work):
     (root / "mail.prg").write_bytes(edits["mail.prg"])
     final = compare("caller", ["mail.prg"], partial)
     assert final.find("encoder.prg", "tip_ResolveEncoder")["physicalOrigins"] == refs["physicalOrigins"]
+    subprocess.run([ROOT / "bin/linux/gcc/hbmk2", "-hblib", "-o" + str(work / "hbtip_lib"),
+                    "-hbx=hbtip.hbx", "-i" + str(ROOT / "contrib/hbssl"), *modules,
+                    *sorted(p.name for p in root.glob("*.c")), "-quiet", "-q0"],
+                   cwd=root, check=True, timeout=90)
+    regenerated = compare("exports", [], final)
+    removed = set(base.exports) - set(regenerated.exports)
+    added = set(regenerated.exports) - set(base.exports)
+    assert removed == {"TIP_GETENCODER"} and added == {"TIP_RESOLVEENCODER"}, (removed, added)
+    stats["exports"].update(removed=sorted(removed), added=sorted(added))
+    assert regenerated.find("encoder.prg", "tip_ResolveEncoder")["exports"]
     return stats
 
 
