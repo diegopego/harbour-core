@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 
 from messages import Messages, ROOT, build
+from selector_plan import plan
 
 MODULES = ("main.prg", "models.prg", "extension.prg")
 XHB = ROOT / "contrib/xhb"
@@ -62,4 +63,9 @@ with tempfile.TemporaryDirectory() as tmp:
     run = server.find("Run")
     assert [d["owner"] for d in run["declarations"]] == ["UHTTPD"]
     assert [(s["receiver"], s["candidates"]) for s in run["sends"]] == [("OSERVER", [])]
+    preview = plan(server, ROOT / "contrib/hbhttpd", ["UHttpd"], "Run", "RunServer")
+    assert [(e["file"], e["line"]) for e in preview["proposals"]] == [("core.prg", 37)]
+    assert [(e["reason"], e.get("symbol"), e.get("receiver")) for e in preview["review"]] == [
+        ("separate-implementation", "UHTTPD_RUN", None), ("unresolved", None, "OSERVER")]
+    assert preview["review"][0]["source"] is None
     print("OK hbhttpd", len(server.parents), "classes,", len(server.members), "messages")

@@ -1,11 +1,13 @@
 """Differential dispatch tests for the messages fixture, Linux/GCC, single thread."""
 import argparse
+import json
 from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 
 from messages import Messages, ROOT, build, origin
+from selector_plan import plan
 
 HERE = Path(__file__).resolve().parent
 MODULES = ("main.prg", "models.prg", "extension.prg")
@@ -55,18 +57,33 @@ def edit(folder, changes):
         path.write_bytes(data[:start] + b"ValorNovo" + data[end:])
 
 
-def coordinated(index, folder):
-    # Fixed experiment. These owners are a deliberate selection, not an inference.
-    owners = {"ESQUERDA", "ESPECIAL", "DIREITA"}
+def coordinated(index, folder, out):
+    def preview(*owners, new="ValorNovo"):
+        return plan(index, folder, owners, "Valor", new)
+
+    partial = preview("Especial")
+    assert partial["impacts"] == [dict(receiver="ESPECIAL", before=["ESPECIAL"], oldAfter=["ESQUERDA"])]
+    shared = [c for c in partial["conflicts"] if c["reason"] == "shared-origin"]
+    assert len(shared) == 1 and shared[0]["file"] == "read.ch"
+    assert shared[0]["outside"] == ["DIREITA", "ESQUERDA"] and len(shared[0]["uses"]) == 3
+    assert len(partial["proposals"]) == 4 and len(partial["conflicts"]) == 3
+    assert all(site["file"] != "read.ch" for site in partial["proposals"])
+    collision = preview("Especial", new="viaSELF")
+    assert any(c["reason"] == "destination-in-use" and c["owners"] == ["ESQUERDA"]
+               for c in collision["conflicts"])
+    assert any(c["reason"] == "paired-writer" for c in preview("Outra")["conflicts"])
+    full = preview("Esquerda", "Especial", "Direita")
+    assert not full["conflicts"] and len(full["proposals"]) == 18
+    assert [(r["reason"], r["receiver"]) for r in full["review"]] == [
+        ("dynamic", "B"), ("unresolved", "SOLTO")]
+    headers = [p for p in full["proposals"] if p["file"] == "read.ch"]
+    assert len(headers) == 1 and len(headers[0]["uses"]) == 3
+    assert all((folder / f.name).read_bytes() == f.read_bytes() for f in (HERE / "messages").iterdir())
+    if out:
+        for label, data in [("partial", partial), ("family", full), ("collision", collision)]:
+            (out / (label + ".json")).write_text(json.dumps(data, indent=2) + "\n")
+    changes = {origin(site) for site in full["proposals"]}
     report = index.find("Valor")
-    signatures = [s for s in report["signatures"] if s["owner"] in owners | {"DUPLA", "INVERSA"}]
-    definitions = [d for d in report["declarations"] if d["owner"] in owners]
-    assert len(signatures) == 5 and len(definitions) == 3
-    identified = [s for s in report["sends"] if owners.intersection(s["candidates"])]
-    assert all(set(s["candidates"]) <= owners for s in identified)
-    assert len([s for s in identified if s["source"]["file"] == "read.ch"]) == 3
-    changes = {origin(s["source"]) for s in signatures + definitions + identified}
-    assert len([s for s in changes if s[0] == "read.ch"]) == 1
     edit(folder, changes)
     # Two manual decisions for this fixture only. Never rewrite arbitrary strings.
     assert [s["receiver"] for s in report["sends"] if not s["candidates"]] == ["SOLTO"]
@@ -90,7 +107,7 @@ def test(work, out):
         if name.startswith("equal"):
             substitute(folder, "models.prg", b"INLINE 30", b"INLINE 10")
         if name == "coordinated":
-            coordinated(index, folder)
+            coordinated(index, folder, out)
             after = Messages(work, folder, MODULES, [XHB])
             assert {s["owner"] for s in after.find("Valor")["signatures"]} == {"OUTRA"}
             assert len(after.find("ValorNovo")["signatures"]) == 5

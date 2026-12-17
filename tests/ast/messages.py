@@ -107,13 +107,15 @@ class Messages:
                     continue
                 selector = label["value"].upper()
                 src = label.get("stringifiedFrom") or label.get("source")
+                body = None
                 if op == "ADDMETHOD" and args[1]["kind"] == "FunRef":
                     body = name_of_call(args[1]["children"][-1])
                     self.bodies[module, body] = owner
                 for msg in ([selector, "_" + selector] if op == "ADDMULTIDATA" else [selector]):
                     if (owner, msg) in self.members:
                         self.issues.append(dict(code="duplicate-member", owner=owner, selector=msg))
-                    self.members[owner, msg] = dict(owner=owner, selector=msg, registration=op, source=src)
+                    self.members[owner, msg] = dict(owner=owner, selector=msg, registration=op, source=src,
+                                                        module=module, implementation=body)
 
     def ancestors(self, cls, seen=()):
         if cls in seen:

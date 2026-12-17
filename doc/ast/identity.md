@@ -1004,3 +1004,41 @@ O mesmo dono pode ainda ter outra implementação. Comportamento em caminhos
 não executados continua desconhecido. O próximo passo é confrontar origens
 compartilhadas antes de propor edições, separando decisões explícitas dos
 casos em que há informação suficiente sobre os usos estáticos.
+
+## 52. Plano de renomeação por seletor antes de editar
+
+Na raiz compilada em Linux/GCC, cada comando escreve JSON na saída padrão.
+O conjunto de proprietários é explícito. Repita --owner para incluir outras
+definições. Informe os módulos e o perfil (-I e -D) de interesse.
+
+    python3 -B tests/ast/selector_plan.py tests/ast/messages main.prg models.prg extension.prg -I contrib/xhb --owner Especial --rename Valor ValorNovo
+    python3 -B tests/ast/selector_plan.py tests/ast/messages main.prg models.prg extension.prg -I contrib/xhb --owner Especial --owner Esquerda --owner Direita --rename Valor ValorNovo
+    python3 -B tests/ast/selector_plan.py contrib/hbhttpd core.prg widgets.prg log.prg tests/eshop.prg -I contrib/hbssl --owner UHttpd --rename Run RunServer
+
+O plano sempre é parcial e somente para consulta. Não aplique proposals
+isoladamente. Os intervalos em bytes começam em zero e excluem o fim.
+Cada proposta informa o texto original, substituição, linha, SHA-256 e usos
+indexados. impacts mostra candidatos do nome antigo antes e após retirar
+as definições selecionadas. Uma lista vazia significa falta de candidato
+no modelo. Não estabelece o comportamento completo da VM.
+
+Ao selecionar apenas Especial, o plano prevê a queda para Esquerda e aponta
+três conflitos. Duas posições misturam destinos e uma regra de read.ch
+alimenta três envios. Selecionando as três definições, há 18 posições
+candidatas, sem conflito indexado. Os dois casos em review continuam
+exigindo decisões específicas. O teste check_dispatch.py usa as propostas
+na cópia temporária, ajusta explicitamente SOLTO e a string do exemplo e
+repete a comparação dos 19 envios e 18 resultados da seção 51. Escolher
+ViaSelf como destino de Especial detecta um nome herdado em uso.
+
+No servidor, core.prg linha 37 é a declaração. A implementação na linha 68
+chega como UHTTPD_RUN sem origem física do nome da rotina. Ambos são
+registrados separadamente. O envio OSERVER em tests/eshop.prg fica em
+review. Não houve edição nem execução do servidor. A próxima investigação
+é preservar origens dos fragmentos de identificadores concatenados no PP.
+
+Limites. A ferramenta observa os usos de mensagens reconhecidos pelo índice,
+sem garantir todas as expansões possíveis, outros papéis de um token,
+perfis alternativos ou despacho dinâmico. A detecção de nomes em uso cobre
+a hierarquia indexada. A revisão de ADDMETHOD é conservadora. Um evento
+dinâmico em review não afirma que seu valor é o seletor pesquisado.
