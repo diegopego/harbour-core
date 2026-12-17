@@ -4,7 +4,8 @@
 
 // Extract the variant list separately from the constructor signatures.
 #xcommand UNION <!t!> = <v> [, <vs>] => ;
-   ; PM_DECL <t> = PM_TAG <v> [, PM_TAG <vs>] ; ;
+   ; #xcommand PM_KNOWN <t> => ; ;
+   PM_DECL <t> = PM_TAG <v> [, PM_TAG <vs>] ; ;
    PM_CTOR <t> <v> [; PM_CTOR <t> <vs>]
 #xtranslate PM_TAG <!v!> => <v>
 #xtranslate PM_TAG <!v!>( [<fields,...>] ) => <v>
@@ -14,6 +15,7 @@
    #xtranslate NOVO <t> <v>() => { "tipo" => #<t> + "." + #<v> }
 #xcommand PM_CTOR <!t!> <!v!>( <!f!> [, <!fs!>] ) => ;
    PM_FIELDS <f> [, <fs>] ; ;
+   PM_SIGNATURE <t> <v> ( <f> [, <fs>] ) ; ;
    #xcommand PM_BIND <t> <v> \<!PM_SOURCE!> ( \<! <f> !> [, \<! <fs> !>] ) => ;
       PM_ALIASES \<PM_SOURCE> : \< <f> \> #<f> [, \< <fs> \> #<fs>] ; ;
    #xtranslate NOVO <t> <v>( \< <f> \> [, \< <fs> \>] ) => ;
@@ -22,6 +24,9 @@
 #xcommand RECORD <!t!>( <!f!> [, <!fs!>] ) => ;
    PM_FRESH <t> ; #xcommand PM_FRESH <t> => #error tipo duplicado <t> ; ;
    PM_FIELDS <f> [, <fs>] ; ;
+   #xcommand PM_KNOWN <t> => ; ;
+   #xcommand PM_RECORD <t> ( <f> [, <fs>] ) \<!obj!> \<key> => ;
+      PM_PROJECT \<obj> \<key> : <f> [, <fs>] ; ;
    #xtranslate NOVO <t>( \< <f> \> [, \< <fs> \>] ) => ;
       { "tipo" => #<t>, #<f> => \< <f> \> [, #<fs> => \< <fs> \>] }
 
@@ -31,4 +36,8 @@
 #xcommand PM_FIELD <!f!> => #xcommand PM_FIELD <f> => #error campo repetido <f>
 #xcommand PM_FIELD tipo => #error campo reservado tipo
 #xcommand PM_CLEAR <!f!> => #xuncommand PM_FIELD <f> =>
+
+#xcommand PM_SIGNATURE <!t!> <!v!> ( <args,...> ) =>
+#xcommand PM_SIGNATURE <!t!> <!v!> ( <!f!> ) => ;
+   #xcommand PM_UNARY <t> <v> ( <f> ) \<!inner!> => PM_LINK <t> <v> #<f> \<inner>
 #endif

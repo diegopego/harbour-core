@@ -913,3 +913,42 @@ Sem mudanças o alvo continua atualizado. Depois da correção dos dois ramos,
 a fábrica pôde emitir Pendente e os consumidores produziram aguardando e 0.
 Use -rebuild ao trocar flags ou se o rastreamento de dependências for incerto.
 Bibliotecas já compiladas precisam ser reconstruídas também.
+
+## 48. Quem depende do cabeçalho
+
+No experimento da seção 47, com -inc, uma alteração válida em dominio.ch
+regerou os arquivos C e objetos de fabrica, texto e total. O main permaneceu
+intacto. Uma unidade adicional com inclusão em #ifdef desativado foi
+recompilada em full e poupada em native. Sem mudanças nenhum dos dois modos
+regerou objetos. A granularidade observada é o arquivo incluído. A análise
+native ainda pode ler módulos que não serão recompilados.
+
+## 49. Composição e evolução dos contratos
+
+Em tests/ast/ppmatch/compostos, Resultado.Sucesso contém Situacao e
+Situacao.Ativo contém Cliente. CONTEM declara as duas ligações. Cada MATCH
+aberto controla suas próprias variantes. Alterar apenas o .ch acusa
+Pendente em situacaoAtual ou Cancelado em res, conforme a união modificada.
+A projeção confere a lista completa do registro. O PP rejeitou troca de
+ordem, acréscimo, remoção e renomeação mantendo o padrão antigo.
+
+Uma prova de perda de significado usa NOVO Cliente( "Ana", 21 ). Com
+RECORD Cliente( idade, nome ) a chamada produz "idade" => "Ana" e
+"nome" => 21. O programa imprime 21 Ana ao ler nome e idade. Inverter os
+argumentos restaura Ana 21. Se as expressões tiverem efeitos colaterais,
+permutar o texto pode alterar a ordem de avaliação. A refatoração terá
+de verificar essa ordem. Outro controle aceitou um número no lugar do
+registro. A relação declarada não prova o tipo do valor em execução.
+
+### Síntese para retomar a AST
+
+| Evidência | Implicação para a ferramenta |
+| --- | --- |
+| 35–41. Cada expansão pode usar um estado diferente. PPO mostra o resultado e PPT mostra as regras aplicadas. | Registrar unidade, inclusão, posição física e expansões de cada token. Uma edição pode afetar vários usos. |
+| 37–42. Regras criadas e removidas guardam estado entre comandos. Expansões finitas também podem atingir o limite. | Reprocessar as unidades afetadas com suas opções reais. Guardar o erro quando não se obtém uma expansão completa. |
+| 43–46. A pilha separa blocos. Apelidos podem colidir, escrever no hash e aumentar o custo em profundidade. | Distinguir o nome do padrão, a chave gerada e o receptor. Os tempos da seção 46 não isolam a causa. |
+| 47–49. O contrato compartilhado detecta padrões antigos, mas construtores posicionais ainda compilam. | Indexar a associação entre campo e argumento e comparar valores observáveis antes e depois da edição. |
+
+Congelamos aqui a sintaxe experimental. Retomar a seção 34 com o caso de
+despacho alterado em execução, preservando também o novo contraexemplo dos
+construtores. A compilação bem-sucedida sozinha não verifica essas mudanças.
