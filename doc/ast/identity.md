@@ -581,7 +581,9 @@ anterior, mesmo sendo outra função.
   pilha condicional. Há tratamento específico de pragmas, inclusive para
   blocos de texto. No caminho comum do Harbour, junta identificadores
   adjacentes, tenta definições, traduções e comandos nessa ordem. Cada
-  família pode fazer várias substituições. Havendo mudança, o laço externo
+  família pode fazer várias substituições. Definições e traduções podem
+  atravessar separadores de comando, como mostra a seção 36. Havendo
+  mudança, o laço externo
   volta ao início e pode encontrar uma diretiva gerada. Há limites de ciclos.
   O comando casa a partir do início do comando, a tradução pode casar
   dentro da expressão. HB_PP_TOKEN_ISEOS e HB_PP_TOKEN_ISEOP em include/hbpp.h
@@ -640,3 +642,40 @@ incluindo concatenação e conversão em string. Manter separadas as execuções
 por módulo e configuração, reunir os efeitos por intervalo físico apenas
 ao preparar uma edição e reprocessar as unidades afetadas. A VM continua
 necessária para estudar o despacho depois da expansão.
+
+## 36. O limite de um comando e o limite de substituição podem divergir
+
+A [prova independente](../../tests/ast/destino/README.md) usa o compilador
+habitual com -p e -p+, sem a sonda do projeto. Na master c3ab0b9 e no fork,
+o programa mínimo imprimiu 1 2 1 e, com -dOUTRO, 1 3 1. O primeiro número
+vem de MOSTRAR antes dos includes. No teste mais longo da seção 35, os
+resultados de use.ch ocupam as posições 2 e 6.
+
+A explicação anterior omitiu uma condição importante. No modo testado,
+hb_pp_processDefine e hb_pp_processTranslate percorrem tokens até
+HB_PP_TOKEN_ISEOS. Um separador comum seguido de OutStd não interrompe
+esse percurso. O fim da linha lógica ou um separador seguido de # o
+interrompe. Já hb_pp_processCommand procura o comando na frente da lista.
+Ver include/hbpp.h e src/pp/ppcore.c, especialmente hb_pp_preprocessToken.
+O item 21 de doc/pp.txt discute essa diferença em relação ao Clipper.
+
+1. O #xcommand direto guarda o resultado até o fim da linha lógica.
+   O separador interno de TROCAR fica no resultado. Na expansão de TROCAR
+   Dois, o comando produz #undef DESTINO seguido de #define DESTINO Dois.
+   Ao voltar ao laço externo, o PP encontra # no início e processa a diretiva
+   antes de substituir DESTINO pelo valor antigo. O #undef exige fim de
+   comando após o identificador. O #define indireto termina no fim de
+   comando, conforme HB_PP_TOKEN_ISEOP e hb_pp_tokenResultEnd.
+2. Em `TROCAR Dois ; MOSTRAR`, LER() só aparece quando o segundo comando
+   é expandido. A troca já aconteceu. O .ppt mostra TROCAR antes de LER().
+3. Em `TROCAR Dois ; OutStd( LER(), hb_eol() )`, LER() já está na entrada.
+   A tradução produz DESTINO() e a definição produz Um() antes que TROCAR
+   seja expandido. MOSTRAR na linha seguinte já chama Dois().
+4. Um único ponto e vírgula no fim da linha física continua a linha e
+   desaparece como separador. O resultado fica com #undef DESTINO #define
+   DESTINO Dois e falha com E0016. Com dois, sobra o separador necessário.
+
+A ordem dos eventos do PP é indispensável para interpretar a origem.
+Percorrer cada comando isoladamente em ordem textual daria um resultado
+errado no terceiro caso. O teste sem #undef também mostra por que observar
+apenas o retorno é insuficiente. A redefinição ainda funciona, mas gera W0002.
