@@ -830,3 +830,20 @@ de Varejo para PrecoNormal mudou apenas a entrada de COM PRECO e a
 definição em tarifas.prg, preservando as duas chamadas derivadas. A prova
 não exige alterações no compilador. Retomar a seção 34 e a investigação
 das tabelas da VM quando encerrada esta exploração.
+
+## 43. Conferir todos os ramos de uma união declarada
+
+O [protótipo de MATCH](../../tests/ast/ppmatch/README.md) gera construtores
+de hashes e verifica cobertura pelos nomes de variantes. Acrescentar apenas
+Pendente em resultado.ch fez três MATCH antigos em dois módulos falharem.
+Após corrigir os ramos, os exemplos rodaram com -gc0 e -gc3. Não há prova
+de que o valor recebido pertença à união. Um tipo nominal exigiria mais
+informação do que a lista de ramos e o hash fornecem.
+
+O estado entre linhas foi consultado ao vivo com #stdout e em uma instância
+isolada do PP. Cem níveis de SEQUENCE e de MATCH foram pré-processados,
+compilados e executados. Um erro no nível 100 foi identificado. Os tempos
+e as limitações estão junto ao experimento. Para refatoração, a declaração
+de variante participa do construtor, das comparações e das verificações.
+Não renomear apenas o texto gerado. A pendência de despacho da seção 34
+continua registrada no roteiro.
