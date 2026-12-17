@@ -1,0 +1,13 @@
+#include "hbclass.ch"
+
+CREATE CLASS Leitor
+   METHOD Ler() INLINE 10
+ENDCLASS
+
+CREATE CLASS Especial FROM Leitor
+   METHOD Ler() INLINE 30
+ENDCLASS
+
+CREATE CLASS Outro
+   METHOD Ler() INLINE 20
+ENDCLASS

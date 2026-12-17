@@ -1137,3 +1137,47 @@ testes. A partir da raiz no Linux/GCC, use
     python3 -B tests/ast/check_dispatch.py
     python3 -B tests/ast/check_symbols.py
     sh tests/ast/complex.sh
+
+## 55. Contratos de argumentos antes da execução
+
+O experimento compara declarações AS CLASS no projeto compilado em um
+perfil. A ferramenta separada lê a AST e usa a resolução de rotinas
+estáticas e públicas dos módulos informados. Não injeta testes no programa.
+A análise tem custo no build, inclusive a compilação da sonda. Na raiz do
+fork compilado em Linux/GCC, execute
+
+    python3 -B tests/ast/check_arguments.py
+    python3 -B tests/ast/argument_contracts.py tests/ast/arguments main.prg models.prg service.prg --level warn
+    python3 -B tests/ast/argument_contracts.py tests/ast/receivers block.prg --level error
+
+O nível off é padrão e pula a análise. warn registra divergências em JSON.
+error retorna 1 quando há divergência, para encadear com && antes do build.
+Falhas da ferramenta também podem retornar erro. Estes níveis pertencem
+ao verificador externo. O compilador normal não os aplica automaticamente.
+
+A regra avalia o argumento variável pela classe explicitamente declarada.
+Uma classe igual ou derivada satisfaz o contrato estático. Na hierarquia
+indexada, classes sem relação conhecida e sem descendente comum produzem
+mismatch. Isto sinaliza uma divergência de declarações no perfil analisado.
+Não prova qual será o valor. A presença de um descendente comum, inclusive
+em herança múltipla, deixa o caso para revisão. A lista de classes pode
+estar incompleta. Uma base desconhecida ou diagnóstico do índice reduz
+a cobertura. Não há inferência a partir do inicializador de um objeto.
+
+Para Eval a assinatura vem do bloco literal ou do inicializador literal de
+um LOCAL usado só como alvo direto de Eval na rotina. Se o bloco for
+reatribuído ou passado por referência, o protótipo não assume a assinatura
+inicial. O teste também verifica a captura e o sombreamento de parâmetros.
+A análise não substitui a política de isolamento de Eval. Métodos, chamadas
+calculadas e rotinas externas sem corpo indexado não recebem validação
+geral. review não bloqueia e o relatório não é inventário de todos os usos.
+
+Com -w3 -es2 a amostra compilou e executou em -gc0 e -gc3. Três divergências
+nas linhas 15 a 17 de main.prg foram aceitas pelo compilador e detectadas
+pela AST. Os HRBs dos três módulos permaneceram idênticos. Uma regra de
+types.ch gerou duas chamadas a Consulta com uma origem de função e duas
+origens de argumentos em main.prg. Só uma apresentou divergência.
+No programa da seção 54, o último Eval foi marcado corretamente. Em quatro
+módulos de hbhttpd, os 38 eventos registrados foram Eval sem assinatura
+resolvida. Esse número mede uma lacuna de cobertura. Não demonstra que os
+contratos do servidor estejam corretos. O servidor não foi executado.
