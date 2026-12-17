@@ -3,6 +3,8 @@ import argparse
 from collections import defaultdict
 import json
 import os
+import operator
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -15,6 +17,42 @@ from routines import Routines
 
 def build(work):
     subprocess.run(["sh", "tests/ast/build-probe.sh", work, "--nominal"], cwd=ROOT, check=True)
+
+
+def bounds(tokens):
+    # Only signed decimal integers, within a portable exact range.
+    match = re.fullmatch(rb"RANGE (-? ?[0-9]{1,10}) TO (-? ?[0-9]{1,10})",
+                         b" ".join(tokens).upper())
+    if match:
+        lo, hi = (int(item.replace(b" ", b"")) for item in match.groups())
+        if -(2**31) <= lo <= hi < 2**31:
+            return [lo, hi]
+    return []
+
+
+INTEGER_OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul}
+
+
+def literal(n):
+    if n["kind"] == "Integer":
+        return int(n["value"])
+    if n["kind"] == "Double":
+        return float(n["value"])
+    if n["kind"] == "Binary" and n["operator"] in INTEGER_OPS:
+        # Restrict every intermediate to exact, portable integers.
+        left, right = literal(n["left"]), literal(n["right"])
+        if all(type(v) is int and -(2**31) <= v < 2**31 for v in (left, right)):
+            result = INTEGER_OPS[n["operator"]](left, right)
+            if -(2**31) <= result < 2**31:
+                return result
+        return None
+    if n["kind"] == "Unary" and n["operator"] in ("+", "-"):
+        value = literal(n["operand"])
+        if value is not None:
+            return -value if n["operator"] == "-" else value
+    if n["kind"] in ("PareExpList", "ExpList") and len(n["children"]) == 1:
+        return literal(n["children"][0])
+    return None
 
 
 def read(work, root, module, flags):
@@ -36,6 +74,9 @@ def read(work, root, module, flags):
                 file, start, end = origin(src)
                 name = (root / file).read_bytes()[start:end].decode("ascii").upper()
                 types[key.decode()] = dict(name=name, source=src, additive=add == b"1")
+            elif row.startswith(b"nom-range\t"):
+                _, key, *tokens = row.split(b"\t")
+                types[key.decode()]["range"] = bounds(tokens)
         for token in list(nodes(tree)):
             if "nominal" in token:
                 key = token.pop("declaration")
@@ -70,9 +111,12 @@ def inspect(work, root, modules, flags=()):
                 issues.append(dict(status="error", reason="duplicate-or-divergent-type",
                                    module=module, source=decl["source"]))
             seen.add(decl["name"])
+            if decl.get("range") == []:
+                issues.append(dict(status="error", reason="invalid-range",
+                                   module=module, source=decl["source"]))
             types[key] = decl
         for n in nodes(tree):
-            if n.get("nominal") in ("type", "new"):
+            if n.get("nominal") in ("type", "new", "validate"):
                 references.append(dict(module=module, role=n["nominal"], source=n["source"],
                                        declaration=n["type"]["source"]))
         for n in tree["children"]:
@@ -99,6 +143,9 @@ def inspect(work, root, modules, flags=()):
                            actualOrigin=types.get(actual, {}).get("source")))
 
     def check(expected, actual, node, reason):
+        if not actual and types.get(expected, {}).get("range"):
+            issue("validation-required", node, expected)
+            return
         if expected in types or actual in types:
             if not expected or not actual:
                 issue(reason, node, expected, actual, "review")
@@ -121,14 +168,36 @@ def inspect(work, root, modules, flags=()):
             if len(n["children"]) != 1:
                 issue("constructor-arity", n)
                 return None
-            actual = infer(n["children"][0])
+            value = n["children"][0]
+            if n["nominal"] == "validate":
+                key = origin(n["type"]["source"])
+                args = value.get("arguments", [])
+                if (name_of_call(value) != "PMRANGECHECK" or len(args) != 4
+                        or [literal(a) for a in args[1:3]] != types[key].get("range")
+                        or args[3].get("value", "").upper() != types[key]["name"]):
+                    issue("invalid-validator", n, key)
+                elif infer(args[0]) in types:
+                    issue("explicit-base-required", n, key)
+                return key
+            actual = infer(value)
             if n["nominal"] == "base":
                 if actual not in types:
                     issue("expected-nominal", n, actual=actual, status="error" if actual else "review")
                 return "NUMERIC"
-            if actual != "NUMERIC":
-                issue("constructor-input", n, "NUMERIC", actual, "error" if actual else "review")
-            return origin(n["type"]["source"])
+            key = origin(n["type"]["source"])
+            limits = types[key].get("range")
+            if actual and actual != "NUMERIC":
+                issue("constructor-input", n, "NUMERIC", actual)
+            elif limits:
+                number = literal(value)
+                if number is None:
+                    issue("validation-required", n, key, actual)
+                elif not limits[0] <= number <= limits[1]:
+                    issue("outside-range", n, key, actual)
+                    issues[-1].update(value=number, limits=limits)
+            elif not actual:
+                issue("constructor-input", n, "NUMERIC", actual, "review")
+            return key
         if kind == "Variable":
             return env.get(variable(n))
         if kind == "Unary":

@@ -1,0 +1,6 @@
+#ifndef SAMPLE_RANGE_CH
+#define SAMPLE_RANGE_CH
+#include "../nominal.ch"
+DECLARE TYPE Percentual AS NUMERIC REQUIRE RANGE 0 TO 100
+DECLARE TYPE Temperatura AS NUMERIC REQUIRE RANGE -10 TO 40
+#endif

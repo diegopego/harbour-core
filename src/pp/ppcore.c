@@ -4578,8 +4578,28 @@ static void hb_pp_nominalTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first, PHB_PP_TOK
       while( last && last->pNext != rule->pNextExpr )
          last = last->pNext;
       if( name && last )
+      {
+         PHB_PP_TOKEN part = name->pNext;
          fprintf( stderr, "nom-decl\t%lu\t%d\n", ( unsigned long ) name->origin,
                   hb_pp_tokenValueCmp( last, "ADDITIVE", HB_PP_CMP_STD ) ? 1 : 0 );
+         while( part && part != rule->pNextExpr &&
+                ! hb_pp_tokenValueCmp( part, "REQUIRE", HB_PP_CMP_STD ) )
+            part = part->pNext;
+         if( part && part != rule->pNextExpr )
+         {
+            fprintf( stderr, "nom-range\t%lu", ( unsigned long ) name->origin );
+            for( part = part->pNext; part && part != rule->pNextExpr; part = part->pNext )
+            {
+               if( HB_PP_TOKEN_TYPE( part->type ) == HB_PP_TOKEN_NUMBER ||
+                   HB_PP_TOKEN_TYPE( part->type ) == HB_PP_TOKEN_MINUS ||
+                   HB_PP_TOKEN_TYPE( part->type ) == HB_PP_TOKEN_KEYWORD )
+                  fprintf( stderr, "\t%.*s", ( int ) part->len, part->value );
+               else
+                  fputs( "\t?", stderr );
+            }
+            fputc( '\n', stderr );
+         }
+      }
    }
    else if( rule->pMatch && rule->pMatch->pNext )
    {
@@ -4591,6 +4611,8 @@ static void hb_pp_nominalTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first, PHB_PP_TOK
       {
          if( hb_pp_tokenValueCmp( first, "NOVO", HB_PP_CMP_STD ) )
             kind = "new";
+         else if( hb_pp_tokenValueCmp( first, "VALIDAR", HB_PP_CMP_STD ) )
+            kind = "validate";
          else if( marked && hb_pp_tokenValueCmp( first, "BASE", HB_PP_CMP_STD ) &&
                   hb_pp_tokenValueCmp( second, "NUMERICA", HB_PP_CMP_STD ) )
             kind = "base";

@@ -3,5 +3,9 @@
 #xcommand DECLARE TYPE <!name!> AS NUMERIC [<add: ADDITIVE>] => ;
    <-name-> ; #xtranslate AS <name> => AS NUMERIC ; ;
    #xtranslate NOVO <name>( \<x> ) => ( \<x> )
+#xcommand DECLARE TYPE <!name!> AS NUMERIC REQUIRE RANGE <low> TO <high> => ;
+   <-name-> ; #xtranslate AS <name> => AS NUMERIC ; ;
+   #xtranslate NOVO <name>( \<x> ) => ( \<x> ) ; ;
+   #xtranslate VALIDAR <name>( \<x> ) => ( PMRangeCheck( \<x>, <low>, <high>, #<name> ) )
 #xtranslate BASE NUMERICA( <x> ) => <-x-> ( <x> )
 #endif

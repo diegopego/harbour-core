@@ -1283,3 +1283,50 @@ incrementou o contador só uma vez. O ensaio fez nove edições físicas em
 três arquivos para renomear Dinheiro em Centavos, deduplicando referências
 do cabeçalho e incluindo a declaração. Nova análise, HRBs e saídas foram
 conferidos. A transformação ocorreu só em cópia temporária, sem editor geral.
+
+## 58. Intervalos numéricos sem validação oculta
+
+Em tests/ast/nominal/ranges, domain.ch declara Percentual de 0 a 100 e
+Temperatura de -10 a 40. REQUIRE RANGE é um protótipo de intervalo fechado.
+Os limites são literais decimais inteiros com sinal opcional de menos,
+até dez dígitos, dentro de 32 bits com sinal. Os valores podem ser fracionários.
+Não implementamos predicados arbitrários ou contratos completos de Eiffel.
+
+NOVO exige valor verificável no subconjunto analisado. A sonda lê os limites
+da declaração ativa no PP. Verifica literais numéricos, sinais, parênteses
+e soma, subtração ou multiplicação de inteiros quando todos os intermediários
+cabem em 32 bits com sinal. 60 + 50 gera outside-range com valor 110. Uma
+divisão ou chamada sem valor conhecido pede validation-required, mesmo se
+o retorno for declarado NUMERIC. Uma atribuição direta de origem desconhecida
+a um destino limitado também exige validação nos casos tratados.
+
+VALIDAR Percentual( entrada ) gera uma chamada explícita a PMRangeCheck,
+definida em validate.prg. A entrada é avaliada uma vez. O exemplo usa
+BEGIN SEQUENCE e RECOVER para tratar Break com o nome do domínio quando
+o valor não é numérico ou está fora dos limites. Use o tratamento mostrado
+ao chamar VALIDAR. O exemplo não converte strings nem substitui valores.
+Em -gc0 e -gc3, zero, 100 e 12.5 passaram. -1, 101, a string 50 e NIL
+foram capturados. Cada execução incrementou o contador uma única vez.
+
+O HRB de static.prg com -l coincidiu com plain.prg e não contém o símbolo
+do validador. Trocar apenas o máximo de 100 para 99 invalidou o literal
+100 na análise. O compilador convencional continua apagando os nomes.
+A verificação estática depende do analisador externo, em modo error para
+bloquear o build. A validação explícita roda também no Harbour original.
+Ela introduz o custo de uma chamada e comparações onde for escrita.
+
+As restrições da seção 57 continuam aplicáveis. O protótipo não garante
+o intervalo de todo valor recebido por parâmetros, modificado por referência
+ou produzido por código dinâmico. Tipos limitados não habilitam ADDITIVE
+nesta sintaxe, pois uma soma pode deixar a faixa. Para somar percentuais,
+extraia os valores explicitamente e valide o resultado.
+
+Na raiz do fork compilado em Linux/GCC, use
+
+    python3 -B tests/ast/check_ranges.py resultados58
+    python3 -B tests/ast/nominal_contracts.py tests/ast/nominal ranges/main.prg ranges/validate.prg --level error
+
+O primeiro comando requer uma pasta nova. Para rodar a amostra com Harbour
+no PATH, entre em tests/ast/nominal e execute
+
+    hbmk2 ranges/main.prg ranges/validate.prg -gtstd -w3 -es2 -opercentual && ./percentual
