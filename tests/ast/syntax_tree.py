@@ -78,6 +78,8 @@ def reduce_node(symbol, rhs):
             parts[0]["children"].extend(parts[1:])
             return parts[0]
         return node(symbol, parts)
+    if symbol == "PareExpList" and parts and parts[0]["kind"] == "NominalMark":
+        return dict(parts[0], kind="Nominal", children=parts[1]["children"])
     if symbol == "HashList":
         pairs = parts[0]["children"] if len(parts) == 4 else []
         pairs.append(dict(kind="Pair", key=parts[-3], value=parts[-1]))
@@ -200,15 +202,27 @@ def fragments(joins, key, raw, project, locate):
 
 def parse(trace, project, locate):
     joins = {}
+    nominal = {}
+    declared_types = set()
     stack = []
     accepted = False
     for row in trace.splitlines():
-        if row.startswith(b"join\t"):
+        if row.startswith(b"nom-decl\t"):
+            declared_types.add(row.split(b"\t")[1])
+        elif row.startswith(b"nom-use\t"):
+            _, key, kind, decl = row.split(b"\t")
+            if kind == b"base" or decl in declared_types:
+                nominal[key] = kind.decode(), decl.decode()
+        elif row.startswith(b"join\t"):
             _, key, a, src_a, size_a, b, src_b, size_b = row.split(b"\t")
             joins[key] = ((a, src_a, int(size_a)), (b, src_b, int(size_b)))
         elif row.startswith(b"shift\t"):
             _, symbol, key, payload = row.split(b"\t")
-            if key.startswith(b"j"):
+            if key in nominal and symbol in (b"AS_NUMERIC", b"'('"):
+                kind, decl = nominal[key]
+                stack.append(dict(kind="AS_NUMERIC" if symbol == b"AS_NUMERIC" else "NominalMark",
+                                  nominal=kind, declaration=decl, occurrence=key.decode()))
+            elif key.startswith(b"j"):
                 token = leaf(symbol.decode(), b"0", payload, project, locate)
                 token["fragments"] = fragments(joins, key[1:], bytes.fromhex(payload.decode()), project, locate)
                 stack.append(token)

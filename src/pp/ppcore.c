@@ -4563,6 +4563,48 @@ static void hb_pp_flow( PHB_PP_STATE pState, const char * kind,
 }
 #endif
 
+#ifdef HB_NOMINAL_TEST
+/* Keep the active rule's literal and the user's occurrence distinct. */
+static void hb_pp_nominalTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first, PHB_PP_TOKEN result )
+{
+   PHB_PP_TOKEN second = first->pNext;
+   HB_BOOL marked = rule->pResult && HB_PP_TOKEN_TYPE( rule->pResult->type ) == HB_PP_RMARKER_NUL;
+   if( ! second || second == rule->pNextExpr || ! result )
+      return;
+   if( marked && hb_pp_tokenValueCmp( first, "DECLARE", HB_PP_CMP_STD ) &&
+       hb_pp_tokenValueCmp( second, "TYPE", HB_PP_CMP_STD ) )
+   {
+      PHB_PP_TOKEN name = second->pNext, last = name;
+      while( last && last->pNext != rule->pNextExpr )
+         last = last->pNext;
+      if( name && last )
+         fprintf( stderr, "nom-decl\t%lu\t%d\n", ( unsigned long ) name->origin,
+                  hb_pp_tokenValueCmp( last, "ADDITIVE", HB_PP_CMP_STD ) ? 1 : 0 );
+   }
+   else if( rule->pMatch && rule->pMatch->pNext )
+   {
+      const char * kind = NULL;
+      if( hb_pp_tokenValueCmp( first, "AS", HB_PP_CMP_STD ) &&
+          result->pNext && hb_pp_tokenValueCmp( result->pNext, "NUMERIC", HB_PP_CMP_STD ) )
+         kind = "type";
+      else if( HB_PP_TOKEN_TYPE( result->type ) == HB_PP_TOKEN_LEFT_PB )
+      {
+         if( hb_pp_tokenValueCmp( first, "NOVO", HB_PP_CMP_STD ) )
+            kind = "new";
+         else if( marked && hb_pp_tokenValueCmp( first, "BASE", HB_PP_CMP_STD ) &&
+                  hb_pp_tokenValueCmp( second, "NUMERICA", HB_PP_CMP_STD ) )
+            kind = "base";
+      }
+      if( kind && second->origin )
+      {
+         result->origin = second->origin;
+         fprintf( stderr, "nom-use\t%lu\t%s\t%lu\n", ( unsigned long ) second->origin,
+                  kind, ( unsigned long ) rule->pMatch->pNext->origin );
+      }
+   }
+}
+#endif
+
 static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
                                   PHB_PP_TOKEN * pTokenPtr, const char * szType )
 {
@@ -4572,6 +4614,9 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
 
    /* store original matched token pointer */
    pSource = *pTokenPtr;
+#ifdef HB_NOMINAL_TEST
+   hb_pp_nominalTrace( pRule, pSource, pFinalResult );
+#endif
 
 #if defined( HB_PP_ORIGIN_TEST ) && defined( HB_SHAPE_TEST )
    /* The optional contract rules carry a leading null result marker.

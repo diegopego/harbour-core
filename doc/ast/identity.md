@@ -1238,3 +1238,48 @@ HASH, POINTER, SYMBOL, ANYTYPE e USUAL compartilham AS_VARIANT. A sonda
 preserva a grafia sem atribuir garantia de tipo a essas declarações.
 Uma futura camada nominal tem de separar a identidade do domínio do tipo
 de armazenamento. A verificação atual não distingue dois IDs numéricos.
+
+## 57. Identidade nominal com representação numérica
+
+A amostra em tests/ast/nominal usa um .ch comum aos dois módulos. DECLARE
+TYPE gera regras de AS e NOVO para cada nome. O PP entrega AS NUMERIC e
+uma expressão entre parênteses ao compilador. BASE NUMERICA explicita
+a saída do domínio. A regra precisa ser incluída antes dos usos.
+HB_NOMINAL_TEST registra na sonda a origem do nome na declaração e a
+ocorrência que acionou a regra. No projeto analisado, a identidade é o
+arquivo físico e intervalo em bytes, dentro de um perfil. Ela deve ser
+recalculada após editar. Nomes iguais em dois .ch diferentes não unificam.
+O mesmo .ch em dois módulos compartilha identidade.
+
+ADDITIVE é uma escolha experimental por tipo. Para Dinheiro permite somar
+e subtrair dois valores desse mesmo tipo. IDs não habilitam aritmética.
+Multiplicação, escala, divisão, arredondamento, moedas e validação da faixa
+não foram definidos. Os valores de Dinheiro do exemplo representam centavos.
+A implementação não garante que sejam inteiros, positivos ou exatos.
+NOVO exige NUMERIC conhecido nos casos verificados. Extrair o número e
+construir outro tipo explicitamente é possível e fica sob controle do autor.
+
+Em Linux/GCC na raiz compilada, rode
+
+    python3 -B tests/ast/check_nominal.py resultados57
+    python3 -B tests/ast/nominal_contracts.py tests/ast/nominal main.prg service.prg --level error
+
+A primeira linha requer uma pasta de resultados nova. A segunda verifica
+o projeto informado. off é padrão, warn relata, error devolve código 1 para
+violações identificadas. O verificador é uma etapa externa. Use && antes
+de hbmk2 para interromper a construção. Erros de ferramenta também podem
+retornar um código diferente de zero. O compilador comum aceita a inversão
+de dois IDs porque o PP já apagou os nomes. O JSON indica que a análise
+é parcial. Revisões não bloqueiam. O escopo é um protótipo para rotinas
+diretas, parâmetros de implementação, assinaturas simples em .ch, locais,
+atribuições, operadores e retornos. Não cobre todos os fluxos de controle,
+métodos, blocos, expressões compostas, escrita por referência ou macros.
+Não use ausência de erros como prova geral de segurança.
+
+Os HRBs de main e service com -l coincidiram byte a byte com os de plain/
+e com a compilação do exemplo no Harbour original. Nos modos -gc0 e -gc3
+a VM mostrou N para os três valores e 1525 centavos. O controle em once.prg
+incrementou o contador só uma vez. O ensaio fez nove edições físicas em
+três arquivos para renomear Dinheiro em Centavos, deduplicando referências
+do cabeçalho e incluindo a declaração. Nova análise, HRBs e saídas foram
+conferidos. A transformação ocorreu só em cópia temporária, sem editor geral.

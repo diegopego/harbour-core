@@ -21,6 +21,12 @@ hooks = {
            length = text ? strlen( text ) : 0;
            origin = yylval.origin;
            break;
+#ifdef HB_NOMINAL_TEST
+        case AS_NUMERIC:
+        case '(':
+           origin = yylval.origin;
+           break;
+#endif
         case AS_DATE:
         case AS_VARIANT:
            text = yylval.string;

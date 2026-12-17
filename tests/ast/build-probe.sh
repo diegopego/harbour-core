@@ -10,6 +10,7 @@ cp src/compiler/harbour.yyh "$tmp/harboury.h"
 # hbcmplib is a VM wrapper and is not part of the command line compiler.
 set --
 if [ "$shape" = --shapes ]; then set -- -DHB_SHAPE_TEST; fi
+if [ "$shape" = --nominal ]; then set -- -DHB_NOMINAL_TEST; fi
 if [ "$shape" = --pp-flow ]; then set -- -DHB_PP_FLOW_TEST; fi
 for file in src/compiler/*.c; do
    if [ "$file" != src/compiler/hbcmplib.c ]; then set -- "$@" "$file"; fi
