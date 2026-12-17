@@ -1469,3 +1469,43 @@ Os testes também mudam a ordem de resolução por herança e uma tradução em
 read.ch. Os relatórios consultados coincidiram com os de uma análise nova.
 A persistência de métodos e contratos e a atualização parcial do SQLite
 continuam em aberto.
+
+### 62 — Reabrir e atualizar rotinas, métodos e contratos
+
+Em Bash a partir do clone compilado em Linux/GCC
+
+    mkdir -p ../probe62
+    sh tests/ast/build-probe.sh "$PWD/../probe62" --nominal
+    modules=( $(grep -E '^[A-Za-z0-9_]+\.prg$' contrib/hbtip/hbtip.hbp) )
+    args=( ../tip62.sqlite contrib/hbtip "${modules[@]}" -Icontrib/hbssl )
+    python3 -B tests/ast/reopen.py "${args[@]}" --update --probe ../probe62/bindings
+    python3 -B tests/ast/reopen.py "${args[@]}" --method Encode
+    python3 -B tests/ast/reopen.py "${args[@]}" --find encoder.prg tip_GetEncoder
+    python3 -B tests/ast/reopen.py "${args[@]}" --contracts
+    python3 -B tests/ast/check_reopen.py
+
+Use um banco novo para a etapa 62. --probe executa o analisador local
+de confiança. Sem essa opção o teste o constrói a cada atualização.
+O banco contém AST, vínculos, origens, HRBs e relatórios comprimidos.
+Trate-o como código do projeto. Não o distribua com os executáveis.
+As consultas validam as entradas e leem só o relatório solicitado.
+Valem as hipóteses da etapa 61, perfil único, fontes estáveis durante
+cada operação e ambiente de compilação controlado.
+
+O teste inicia um processo por atualização. Na hbtip os tempos totais
+com o analisador pronto foram 3031 ms para criar, 69 sem alterações,
+769 ao deslocar posições em encoder.prg e 987 ao mudar TIP_RW em tip.ch.
+O último caso reprocessou ftpcli e smtpcli, sem mudar nenhuma linha de
+resultado das buscas. A alteração afeta o código gerado. A escrita dos
+resultados é diferencial. Ainda se restauram as árvores de todas as
+unidades e se recalculam os vínculos globais após uma edição.
+
+check_reopen.py sobrepõe nominal/mixed a uma cópia de nominal/ranges.
+Em cinco PRGs troca Politica:Limitar por Conferir, inclusive na tradução
+de regra.ch, e Desconto por CalcularTaxa, inclusive na assinatura de api.ch.
+Os planejadores ainda leem as fontes ao vivo. Só a cópia de teste recebe
+as edições. Os resultados consultados no SQLite são confrontados com
+passagens independentes. O programa mantém a saída com -gc0 e -gc3.
+Reduzir o limite em domain.ch produz outside-range. Um erro no último
+módulo força rollback. A consulta rejeita fontes divergentes e, restaurados
+os originais, recupera o relatório anterior sem recompilar.

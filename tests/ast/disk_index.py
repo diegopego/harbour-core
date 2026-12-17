@@ -34,6 +34,21 @@ def fingerprint(root, includes, sources):
                 hashes={str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in files})
 
 
+def symbol_rows(project):
+    locals_by_owner = Counter(key[:3] for key in project.refs if len(key) > 2)
+    for key in project.refs:
+        module, owner, name = key[:3] if len(key) > 2 else (key[0], "", key[1])
+        if locals_by_owner[key[:3]] > 1:
+            result = {"error": "unknown or ambiguous local"}
+        else:
+            try:
+                result = project._report(key)
+            except ValueError as exc:
+                result = {"error": str(exc)}
+        payload = zlib.compress(json.dumps(result, separators=(",", ":")).encode(), 1)
+        yield module, name, owner, payload
+
+
 def create(path, work, root, modules, includes=(), profiles=((),)):
     if path.parent in (root, *includes, ROOT / "include"):
         raise ValueError("store the index outside source and include directories")
@@ -50,23 +65,12 @@ def create(path, work, root, modules, includes=(), profiles=((),)):
             db.execute("INSERT INTO hb_snapshot VALUES (?)", (json.dumps(meta),))
             db.execute("""CREATE TABLE symbols(module TEXT, name TEXT, owner TEXT, result BLOB,
                           PRIMARY KEY(module,name,owner)) WITHOUT ROWID""")
-            locals_by_owner = Counter(key[:3] for key in project.refs if len(key) > 2)
-            for key in project.refs:
-                module, owner, name = key[:3] if len(key) > 2 else (key[0], "", key[1])
-                if locals_by_owner[key[:3]] > 1:
-                    result = {"error": "unknown or ambiguous local"}
-                else:
-                    try:
-                        result = project._report(key)
-                    except ValueError as exc:
-                        result = {"error": str(exc)}
-                payload = zlib.compress(json.dumps(result, separators=(",", ":")).encode(), 1)
-                db.execute("INSERT OR IGNORE INTO symbols VALUES (?,?,?,?)", (module, name, owner, payload))
+            db.executemany("INSERT OR IGNORE INTO symbols VALUES (?,?,?,?)", symbol_rows(project))
         os.replace(temp, path)
     return project
 
 
-def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=((),)):
+def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=((),), semantic=None):
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
         config, sources, expected = json.loads(db.execute("SELECT manifest FROM hb_snapshot").fetchone()[0])
         if config != configuration(root, modules, includes, profiles):
@@ -77,8 +81,12 @@ def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=
             valid = False
         if not valid:
             raise StaleIndex("project inputs changed")
-        row = db.execute("SELECT result FROM symbols WHERE module=? AND name=? AND owner=?",
-                         (module, name.upper(), (owner or "").upper())).fetchone()
+        if semantic:
+            row = db.execute("SELECT result FROM semantic WHERE kind=? AND name=?",
+                             (semantic, name.upper())).fetchone()
+        else:
+            row = db.execute("SELECT result FROM symbols WHERE module=? AND name=? AND owner=?",
+                             (module, name.upper(), (owner or "").upper())).fetchone()
         if not row:
             raise ValueError("unknown symbol")
         result = json.loads(zlib.decompress(row[0]))

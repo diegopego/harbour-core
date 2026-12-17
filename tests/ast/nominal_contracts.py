@@ -55,7 +55,7 @@ def literal(n):
     return None
 
 
-def read(work, root, module, flags, included=None):
+def read(work, root, module, flags, included=None, extra=(), events=None, pp_flow=None):
     tree = {}
     types = {}
 
@@ -86,8 +86,10 @@ def read(work, root, module, flags, included=None):
                     token["type"] = types[key]
                 token["source"] = source(token.pop("occurrence").encode())
 
-    resolve(work, root, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
-            tree=tree, included=included, contracts=collect, options=("-n", "-m", "-w0"))
+    accesses = resolve(work, root, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
+            extra=extra, pp_flow=pp_flow, tree=tree, included=included, contracts=collect, options=("-n", "-m", "-w0"))
+    if events is not None:
+        events.extend(accesses)
     return tree, list(types.values())
 
 
