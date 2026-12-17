@@ -374,3 +374,25 @@ um índice válido nem que código externo preservou os elementos. A busca
 cobre os módulos selecionados, a configuração ativa, as rotinas contratadas
 e os caminhos diretos suportados a partir da entrada declarada. A operação
 produz uma prévia para revisão. A edição do teste ocorre em cópia temporária.
+
+## Decisão após o experimento 30 · autoridade do pré-processador
+
+O programador escolhe os includes, as definições, a ordem das regras e os
+flags. A ferramenta respeita o efeito dessas escolhas na configuração
+analisada. Não cria uma etapa para proteger declarações, alterar a prioridade
+de traduções ou reativar contratos que uma regra eliminou.
+
+A distinção importante é entre significado e localização. Para saber qual
+operação ocorre, seguimos a expansão efetiva. Para saber onde editar,
+preservamos a origem dos tokens em .prg e .ch. Por exemplo, se uma regra
+elimina uma declaração, não a recuperamos como contrato ativo. Se uma regra
+produz uma leitura de campo, a busca pode apontar a expressão que a gerou.
+
+Os níveis de rigor avaliam o programa resultante. Se uma política exigir
+um contrato e ele estiver ausente, o motivo do diagnóstico é essa ausência.
+O simples uso de uma tradução não constitui violação. Uma origem física que
+afeta vários símbolos ainda precisa ser identificada na prévia de edição.
+
+O diagnóstico experimental de declarações removidas no ensaio 30 fica
+registrado como comportamento do protótipo, sem virar requisito de proteção.
+Esta decisão orienta o desenho. Não modifica o analisador neste commit.
