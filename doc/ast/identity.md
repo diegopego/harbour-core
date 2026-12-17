@@ -762,3 +762,14 @@ O resultado não mede tempo nem memória de compilação.
 A reprodução da seção 37 agora verifica também fase.ppt, a saída de
 fase.prg e a igualdade dos dois HRBs com -l. Testamos o compilador da
 master c3ab0b9 e o do fork, ambos em Linux GCC.
+
+## 39. O diagnóstico de circularidade também aparece em expansões finitas
+
+Reunimos os testes de precedência, contador e limites em
+[Quando o Harbour expande um nome e quando acusa circularidade](pp-expansion.md).
+O pragma RECURSELEVEL ajusta o limite compartilhado. A proteção local por
+família e o limite de includes são independentes. Uma redução que consome
+um token por passo demonstrou por que o número de regras carregadas pode
+mudar o diagnóstico. O índice deve registrar o perfil e o diagnóstico
+observado, sem deduzir que toda ocorrência de E0020 a E0022 no PP prova
+uma autorreferência. Corrigimos os exemplos nos manuais do fork.

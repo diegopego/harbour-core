@@ -179,14 +179,12 @@
           Currently not supported in Harbour.
 
       =================
-      `-r=<max>`         sets maximum number of preprocessor iterations
+      `-r:<max>`         sets the initial preprocessor substitution limit
 
-          This set the maximum number of preprocessor iterations
-          during processing the source code. If this switch is not
-          used then the preprocessor stops after 1024 iterations.
-          This value is used to stop processing of infinite loops,
-          for example:
-          `#command ( => (,7`
+          The default is 4096. Use a positive integer, e.g. `-r:8192`.
+          `#pragma RECURSELEVEL(8192)` changes the current limit in source.
+          Separate limits on repeated substitutions and nested includes
+          still apply. A higher limit cannot resolve a circular definition.
 
       =================
       `-s[m]`            syntax check only [minimal for dependencies list]

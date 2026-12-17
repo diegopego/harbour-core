@@ -48,6 +48,7 @@ This is the list of the supported commands and switches:
   * LINENUMBER          =<On/Off>     -l<+/->
   * NOSTARTPROC         =<nLevel>     -n<nLevel> (read-only)
   * PREPROCESSING       =<On/Off>     -p<+/->
+  * RECURSELEVEL        =<nLevel>     -r:<nLevel>
   * SHORTCUT            =<On/Off>     -z<+/->
   * TEXTHIDDEN          =<On/Off>
   * TRACE               =<On/Off>     -p+
@@ -185,12 +186,17 @@ Syntax:
 #pragma RECURSELEVEL
 --------------------
 Syntax:
-  #pragma RECURSELEVEL <nNumberOfIterations>
+  #pragma RECURSELEVEL=<nLevel>
+  #pragma RECURSELEVEL(<nLevel>)
 
-  This pragma sets the maximum number of preprocess iterations during
-  the source code translation. The default value is 1024.
-  This is the same as /r= command-line switch
+  Sets the current preprocessor substitution limit. The initial limit
+  is 4096 unless the compiler option -r:<max> sets a different positive
+  value. Use a positive integer, for example
 
-  For example:
+  #pragma RECURSELEVEL(8192)
 
-  #pragma   RECURSELEVEL 2048
+  This changes the shared limit for defines, translations and commands.
+  The preprocessor resets the count when it starts processing ordinary
+  code. Consecutive #if directives can share the count. Separate limits
+  on repeated substitutions and nested includes still apply. Exceeding
+  a limit can report circularity even for a finite expansion.

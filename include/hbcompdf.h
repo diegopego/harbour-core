@@ -822,7 +822,7 @@ typedef struct _HB_COMP
    int               iErrorCount;
    int               iModulesCount;       /* number of compiled .prg modules */
    int               iStartProc;          /* holds if we need to create the starting procedure */
-   int               iMaxTransCycles;     /* maximum translate cycles in PP (-r=<n>) */
+   int               iMaxTransCycles;     /* maximum translate cycles in PP (-r:<n>) */
    int               iHidden;             /* hide strings */
    int               iWarnings;           /* enable parse warnings */
    int               iExitLevel;          /* holds if there was any warning during the compilation process */
