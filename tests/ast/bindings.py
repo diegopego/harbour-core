@@ -55,7 +55,7 @@ def read_policy(result, project, module, private, functional):
 
 
 def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
-            policy=None, private=False, options=(), functional=False, contracts=None, included=None):
+            policy=None, private=False, options=(), functional=False, contracts=None, included=None, pp_flow=None):
     obj = work / "trace.hrb"
     args = [module, *(options or ("-n", "-w0")), "-q0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
@@ -111,6 +111,8 @@ def resolve(work, project, module, flags, include, compiler=None, extra=(), tree
             span = locate(key, name)
             accesses.append(Access(module, owner, int(line), name, *map(int, numbers),
                                    kind, span))
+    if pp_flow is not None:
+        pp_flow(result.stderr, locate)
     if tree is not None:
         from syntax_tree import parse
         tree.update(parse(result.stderr, project, locate))

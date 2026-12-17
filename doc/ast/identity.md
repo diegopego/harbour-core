@@ -554,3 +554,89 @@ precisamos verificar a preservação dos despachos e das origens compartilhadas.
 python3 -B tests/ast/check_messages.py
 python3 -B tests/ast/messages.py tests/ast/messages main.prg models.prg extension.prg -I contrib/xhb --find Valor
 ```
+
+## 35. Uma ocorrência física pode participar de várias execuções do PP
+
+Em tests/ast/ppflow/use.ch há uma só palavra, MOSTRAR. Incluímos esse
+arquivo duas vezes no mesmo módulo, primeiro via switch.ch, depois diretamente.
+Na primeira inclusão a chamada final foi Dois() ou Tres(), conforme -dOUTRO.
+Na segunda foi Um(). Até as posições físicas da regra e do uso de DESTINO
+eram iguais nas duas expansões. O argumento que definiu o destino veio de
+switch.ch na primeira e de main.prg na segunda. O efeito da troca continuou
+depois de sair de switch.ch. Outra tradução de LER() prevaleceu até que
+#xuntranslate removesse a regra mais recente. Depois() ainda enxerga a regra
+anterior, mesmo sendo outra função.
+
+### Onde está o estado
+
+- doc/pp.txt, especialmente os itens 15 a 17 e 21 a 25, descreve Clipper e
+  propostas históricas. doc/pragma.txt documenta, entre outros recursos,
+  RECURSELEVEL. A referência para o comportamento atual é src/pp/ppcore.c.
+- src/compiler/ppcomp.c configura as regras e hb_pp_setStdBase.
+  src/compiler/hbmain.c chama hb_pp_reset no início do módulo. O reset
+  limpa condições e regras não marcadas como padrão. Um include empilha
+  um arquivo, sem criar um novo conjunto de regras. Em cross.prg o #ifdef
+  aberto em open.ch foi alternado e fechado pelo próprio .prg.
+- hb_pp_preprocessToken consome tokens, reconhece diretivas e mantém a
+  pilha condicional. Há tratamento específico de pragmas, inclusive para
+  blocos de texto. No caminho comum do Harbour, junta identificadores
+  adjacentes, tenta definições, traduções e comandos nessa ordem. Cada
+  família pode fazer várias substituições. Havendo mudança, o laço externo
+  volta ao início e pode encontrar uma diretiva gerada. Há limites de ciclos.
+  O comando casa a partir do início do comando, a tradução pode casar
+  dentro da expressão. HB_PP_TOKEN_ISEOS e HB_PP_TOKEN_ISEOP em include/hbpp.h
+  distinguem o limite da substituição e o término de padrões diretos e
+  indiretos. HB_CLP_STRICT tem diferenças.
+- doc/pp_prg.txt e src/pp/pplib.c tratam de instâncias criadas pelo programa.
+  Em contexts.prg dois __pp_Init receberam regras distintas. __pp_Reset de
+  uma instância preservou a outra. Esses contextos podem processar texto
+  em execução, fora da AST da compilação original.
+
+### O que as classes fazem
+
+Em include/hbclass.ch, CREATE CLASS gera diretivas que trocam _CLASS_NAME_
+e _CLASS_MODE_. ENDCLASS muda o modo para implementação. A declaração de
+ViaSelf() também aciona __HB_CLS_DECLARE_METHOD, que instala um #xcommand
+específico para a implementação de ViaSelf() em Esquerda. O nome da função
+estática Esquerda_ViaSelf resulta de concatenação. Em cópia isolada,
+mudar apenas a implementação para ViaOutra() acionou a regra genérica
+e W0001 com -w3. Já o caso da seção 34 manteve declarações válidas e
+alterou o despacho. Passar pela validação do PP não prova equivalência na VM.
+
+No perfil observado de hbhttpd encontramos 52 diretivas indiretas
+#xcommand METHOD, sendo 8 em core.prg, 36 em widgets.prg e 8 em log.prg.
+tests/eshop.prg não gerou nenhuma. A contagem mede diretivas, não métodos.
+Os quatro HRBs foram idênticos aos produzidos pelo compilador comum.
+
+### Despacho dinâmico e política do módulo
+
+INDIRETA Dois gera Eval de um bloco construído pelo operador macro a partir
+de texto. O perfil padrão executou a chamada. -kn1 avisou sobre & e EVAL,
+e -kn2 bloqueou a compilação. Em allow.prg a regra LIBERAR de allow.ch gera
+#pragma ALLOWDYNAMIC(ON) no início do arquivo principal. A exceção é aceita
+porque o PP já voltou ao módulo e o compilador ainda não iniciou o código.
+O local de execução e o de autoria são distintos. Preservamos essa escolha
+do programador. O índice deve consultar a política efetiva do compilador.
+
+### Como observar e como prosseguir
+
+O compilador comum com -p+ produz .ppt com substituições e concatenações.
+A sonda opcional HB_PP_FLOW_TEST acrescenta ao registro da AST eventos
+ordenados de reset, entrada e saída de includes, diretivas encontradas e
+substituições. A condição registrada é anterior à diretiva. Encontrar uma
+diretiva não prova que teve efeito. Os campos de origem apontam para
+fragmentos físicos quando disponíveis. firstResult cobre apenas o primeiro
+token do resultado e pode ser nulo. A sonda não reproduz todo o estado
+nem relaciona cada token final a todos os seus antecessores.
+
+```sh
+python3 -B tests/ast/check_pp_flow.py
+python3 -B tests/ast/pp_flow.py tests/ast/ppflow main.prg -D OUTRO
+python3 -B tests/ast/pp_flow.py tests/ast/messages models.prg
+```
+
+Propomos vincular cada expansão aos tokens que ela produz,
+incluindo concatenação e conversão em string. Manter separadas as execuções
+por módulo e configuração, reunir os efeitos por intervalo físico apenas
+ao preparar uma edição e reprocessar as unidades afetadas. A VM continua
+necessária para estudar o despacho depois da expansão.
