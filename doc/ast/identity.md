@@ -773,3 +773,13 @@ um token por passo demonstrou por que o número de regras carregadas pode
 mudar o diagnóstico. O índice deve registrar o perfil e o diagnóstico
 observado, sem deduzir que toda ocorrência de E0020 a E0022 no PP prova
 uma autorreferência. Corrigimos os exemplos nos manuais do fork.
+
+## 40. Um token que só o pré-processador vê
+
+O marcador de resultado `<@>` foi introduzido em 2010 para lidar com
+regras circulares. A [seção 6 do estudo do PP](pp-expansion.md) compara
+o efeito de inserir a marca no início, no meio e no fim de padrões.
+Um separador pode adiar um comando. A marca pode impedir que ele case.
+O pragma RECURSELEVEL limita as substituições. Os três efeitos são
+distintos. O exemplo de hbfoxpro.ch mostra que outras traduções ainda
+podem atuar no resultado marcado.

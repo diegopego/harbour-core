@@ -121,3 +121,62 @@ python3 tests/ast/contador/limites.py bin/linux/gcc resultados-limites
 As fontes de referência são [pp.txt, item 21](../pp.txt),
 [pragma.txt](../pragma.txt), [hbpp.h](../../include/hbpp.h),
 [ppcore.c](../../src/pp/ppcore.c) e [cmdcheck.c](../../src/compiler/cmdcheck.c).
+
+## 6. O marcador de resultado `<@>` e a circularidade
+
+Przemyslaw Czerpak registrou essa extensão em [ChangeLog.txt](../../ChangeLog.txt)
+em 19 de agosto de 2010, às 11:09 UTC+0200. O exemplo original trata de
+declarações FUNCTION. O marcador cria um token visível ao pré-processador.
+Em src/pp/ppcore.c, hb_pp_patternStuff o emite e hb_pp_tokenGet o remove
+antes de escrever o .ppo e entregar os tokens ao compilador. O .ppt permite
+observar a expansão intermediária.
+
+### Impedir a repetição de um comando
+
+```harbour
+#xcommand FUNCTION <!nome!>( <!arg!> ) => FUNCTION <nome>( <arg> ) <@>
+```
+
+Sem o marcador, FUNCTION Dobro( n ) reproduz o mesmo comando e gera E0022.
+Com ele, sobra um token após o parêntese. hb_pp_patternCmp exige o fim de
+comando para #command e #xcommand. O mesmo padrão já não casa. A função
+compilou e Dobro( 21 ) retornou 42. A marca não desativa regras globalmente.
+
+### A posição importa
+
+```harbour
+#xtranslate Dobro( <x> ) => Dobro <@> ( <x> )
+```
+
+Uma tradução pode casar apenas uma parte da entrada. Colocar a marca
+após o parêntese final deixa Dobro( 21 ) disponível para nova expansão
+e produz E0021. Entre o nome e o parêntese, a marca interrompe o padrão.
+O .ppt mostra que a tradução também alcançou a declaração da função.
+O teste fixou RECURSELEVEL(5) para encurtar o rastro da variante circular.
+Com -l e o mesmo nome de arquivo, os HRBs do controle, do comando marcado
+e da tradução marcada no meio foram idênticos.
+
+Em [hbfoxpro.ch](../../contrib/hbfoxpro/hbfoxpro.ch), PUBLIC e PRIVATE
+usam a marca no começo do resultado. No teste, PRIVATE lista( 3 ) gerou
+`<@> PRIVATE __FP_DIM( lista( 3 ) )`. A tradução de __FP_DIM ainda ocorreu.
+O .ppo contém PRIVATE lista[ 3 ] e a execução confirmou comprimento 3.
+
+### Por que o contador precisa de outro recurso
+
+| Resultado de AVANCAR | O que ocorreu na prova de um passo |
+|---|---|
+| `GRAVAR ( CONTADOR + 1 )` | GRAVAR casou imediatamente e a leitura posterior acusou E0020 |
+| `; GRAVAR ( CONTADOR + 1 )` | O comando seguinte recebeu o valor expandido e redefiniu CONTADOR como ( 1 + 1 ) |
+| `<@> GRAVAR ( CONTADOR + 1 )` | O marcador impediu o comando GRAVAR de casar no início. A definição de CONTADOR expandiu para 1 e a função Gravar recebeu a expressão. O contador permaneceu em 1 |
+
+O terceiro teste declara uma função Gravar para tornar a chamada observável
+no .ppo e permitir a execução. No ensaio com o include recursivo, a condição
+de parada nunca foi atingida e o PP emitiu F0031. A prova de um passo evita
+essa recursão. Para a refatoração, o .ppo isolado perde a marca que explica
+por que a regra parou de casar. Preserve o rastro junto com a origem.
+
+Execute a partir da raiz em Linux com um diretório de saída novo.
+
+```sh
+python3 tests/ast/marcador/provar.py bin/linux/gcc resultados-marcador --fox contrib/hbfoxpro
+```
