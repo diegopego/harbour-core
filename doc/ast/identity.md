@@ -718,3 +718,47 @@ Para reproduzir em Linux a partir da raiz, escolha uma pasta de saída nova.
 ```sh
 python3 tests/ast/contador/provar.py bin/linux/gcc resultados-contador
 ```
+
+## 38. Capturar a grafia ou o valor expandido com o mesmo comando
+
+O [exemplo mínimo](../../tests/ast/contador/fase.prg) isola a ordem de
+expansão sem contador, recursão, #undef ou redefinição.
+
+```harbour
+#define ALVO 42
+#xcommand CAPTURAR <x> => OutStd( #<x>, hb_eol() )
+#xcommand IMEDIATO => CAPTURAR ALVO
+#xcommand ADIADO => ; CAPTURAR ALVO
+```
+
+IMEDIATO imprimiu ALVO. ADIADO imprimiu 42. A regra introduz ALVO no
+resultado do primeiro comando. No primeiro caso hb_pp_processCommand
+casa CAPTURAR na mesma passagem e #<x> já produz uma string. No segundo
+caso, o separador inicial encerra o encadeamento. O .ppt registra a
+expansão de ALVO antes de CAPTURAR 42. O .ppo conserva o separador.
+Não se deve generalizar para um argumento que já estava na entrada,
+pois ele pode ser expandido antes do primeiro comando, como na seção 36.
+
+Um uso possível é escolher a grafia ou o valor expandido ao gerar textos
+de diagnóstico. Para o refatorador, inserir ou remover um separador que
+parece redundante pode alterar strings observáveis pelo programa.
+
+O item 21 de doc/pp.txt descreve o encadeamento e discute precedência.
+Na master c3ab0b9, contrib/xhb/cstruct.ch usa um separador inicial
+na regra END C STRUCTURE, seguido de continuação de linha. Isso não
+estabelece a intenção do autor. Não encontramos nesses textos uma
+explicação explícita do contraste acima. Não reivindicamos ineditismo.
+
+No contador, a expressão contém inicialmente um token numérico. Cada
+incremento parentetizado acrescenta quatro tokens. A quinta expressão
+tem 17 tokens, excluídos espaços e o contexto de OutStd. #if calcula
+um valor para decidir a inclusão. A expressão de saída segue até o
+compilador. Os HRBs originais de separador.prg e literal.prg diferiam.
+Com o mesmo nome de entrada, comparar.prg, e -l para omitir números de
+linha, os dois HRBs foram idênticos byte a byte. Nesse teste o crescimento
+no .ppo não implicou mais código executável para as somas constantes.
+O resultado não mede tempo nem memória de compilação.
+
+A reprodução da seção 37 agora verifica também fase.ppt, a saída de
+fase.prg e a igualdade dos dois HRBs com -l. Testamos o compilador da
+master c3ab0b9 e o do fork, ambos em Linux GCC.

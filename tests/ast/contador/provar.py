@@ -54,3 +54,31 @@ for name in [*expected, "falha"]:
     if output.split() != b"1 2 3 4 5".split():
         raise RuntimeError((name, output))
     print(name, *output.decode().split())
+
+# Isolate the expansion order without recursion or redefinition.
+shutil.copyfile(here / "fase.prg", out / "fase.prg")
+subprocess.run([tools / "harbour", "fase.prg", "-n", "-q0", "-gh", "-p", "-p+", "-w3", "-es2"],
+               cwd=out, check=True, timeout=15)
+trace = (out / "fase.ppt").read_text()
+if not (trace.index(">CAPTURAR ALVO<") < trace.index('>OutStd( "ALVO", hb_eol() )<')
+        < trace.index(">; CAPTURAR ALVO<") < trace.index("#define >42<")
+        < trace.index(">CAPTURAR 42<") < trace.index('>OutStd( "42", hb_eol() )<')):
+    raise RuntimeError(trace)
+subprocess.run([tools / "hbmk2", "fase.prg", "-gtstd", "-q0", "-quiet", "-w3", "-es2"],
+               cwd=out, check=True, timeout=45)
+output = subprocess.check_output([out / "fase"], cwd=out, timeout=5)
+(out / "fase.txt").write_bytes(output)
+if output.split() != [b"ALVO", b"42"]:
+    raise RuntimeError(output)
+print("fase", *output.decode().split())
+
+# Use the same input filename and omit line numbers for a byte-level comparison.
+for name in ("separador", "literal"):
+    shutil.copyfile(out / (name + ".prg"), out / "comparar.prg")
+    subprocess.run([tools / "harbour", "comparar.prg", "-n", "-q0", "-gh", "-l", "-w3", "-es2"],
+                   cwd=out, check=True, timeout=15)
+    (out / "comparar.hrb").replace(out / (name + "-sem-linhas.hrb"))
+(out / "comparar.prg").unlink()
+if (out / "separador-sem-linhas.hrb").read_bytes() != (out / "literal-sem-linhas.hrb").read_bytes():
+    raise RuntimeError("different HRBs without line numbers")
+print("OK identical HRBs with -l")
