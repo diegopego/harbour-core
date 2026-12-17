@@ -892,3 +892,24 @@ contra 9,33 e 42,80 ms na execução anterior da seção 45. A variação entre
 execuções não isola uma causa. O custo de manter regras por nível merece
 medição controlada antes de adotar a técnica. O trabalho da VM na seção
 34 permanece pendente.
+
+## 47. Contrato compartilhado e dependências incrementais
+
+Em tests/ast/ppmatch/projeto, dominio.ch declara Pedido e Situacao.
+Cada unidade importa as regras que usa. O PP cria estado por unidade e
+o linker não publica declarações de outro PRG. A proteção de inclusão
+evita duplicação na leitura direta e indireta em texto.prg. O main.prg
+apenas chama funções e dispensa o contrato. O HBP define PM_EXPLICIT_FIELDS
+para todo o projeto. Um MATCH verifica a lista visível naquela compilação,
+sem provar a origem do hash recebido ou a validade de suas chaves.
+
+Com -inc, acrescentar Pendente somente em dominio.ch deve invalidar os dois
+MATCH. Em Linux, -head=full retornou 6 até os dois serem atualizados.
+No original, -head=native imprimiu E0019 e retornou 0, inclusive ao corrigir
+somente o primeiro módulo. FindNewerHeaders tratava falha na coleta via
+-sm como ausência de dependência nova. No fork, a falha solicita compilação
+real, que retorna 6 nos dois casos. O diagnóstico pode aparecer duas vezes.
+Sem mudanças o alvo continua atualizado. Depois da correção dos dois ramos,
+a fábrica pôde emitir Pendente e os consumidores produziram aguardando e 0.
+Use -rebuild ao trocar flags ou se o rastreamento de dependências for incerto.
+Bibliotecas já compiladas precisam ser reconstruídas também.

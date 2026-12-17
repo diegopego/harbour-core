@@ -1,0 +1,13 @@
+-oloja
+-inc
+-head=full
+-gtstd
+-w3
+-es2
+-i..
+-iinclude
+-dPM_EXPLICIT_FIELDS
+src/main.prg
+src/fabrica.prg
+src/texto.prg
+src/total.prg
