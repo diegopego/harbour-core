@@ -121,3 +121,71 @@ A pergunta seguinte é se o próprio programa já expressa parte do contrato.
 Em UHttpd:Run, o servidor constrói uma configuração padrão e verifica cada
 opção recebida. Se conseguirmos ligar essas duas operações na AST, talvez
 possamos dispensar uma segunda lista de campos mantida pelo programador.
+
+## Experimento 27 · quando o programa já descreve a interface
+
+O servidor HTTP trouxe uma distinção útil. A inicialização de um hash mostra
+os valores que existem naquele instante. A regra que aceita ou rejeita as
+opções do chamador nos diz por que aquela lista importa. Juntas, as duas
+operações fornecem evidência de um contrato de entrada. Um hash literal
+isolado também poderia ser apenas o ponto de partida de uma coleção aberta.
+
+Em [core.prg](../../contrib/hbhttpd/core.prg), UHttpd:Run cria 11 opções
+padrão. Para cada opção recebida, o método consulta hb_HHasKey, compara os
+ValType, retorna falso em caso de falha e grava o valor sob a mesma chave.
+O protótipo confere essa sequência na AST. A grafia e o tipo de cada campo
+vêm da inicialização. A chave de entrada é dinâmica, mas o programa já
+limita o conjunto de valores que ela pode assumir quando chega à gravação.
+
+Em [eshop.prg](../../contrib/hbhttpd/tests/eshop.prg), o cliente cria o
+servidor com UHttpdNew e fornece dez opções em Run. O analisador localizou
+as 21 ocorrências físicas de chaves e distinguiu os dois lados da interface.
+
+| Evidência | Consequência para esta revisão |
+|---|---|
+| O laço percorre somente as opções recebidas | BindAddress pode ser omitida. O servidor mantém 0.0.0.0 |
+| A consulta à chave distingue maiúsculas de minúsculas | port é rejeitada mesmo que Port exista |
+| O tipo de Trace é bloco | Um lógico é incompatível. A assinatura do bloco permanece desconhecida |
+| O tipo de Mount é hash | As rotas internas não viram campos da configuração |
+| Port recebe nPort, inicializada com 8002 na chamada anterior a QOut | O valor observado passa pela verificação numérica |
+| Um segundo IF rejeita Port abaixo de 1 ou acima de 65535 | 70000 passa pelo tipo e falha pelo intervalo. A condição por si só não exige um inteiro |
+
+Em cópias temporárias, acrescentamos uma opção a ambos os lados sem alterar
+o analisador. Ele encontrou a décima segunda opção. Ao baixar o limite
+superior para 8001 somente no servidor, o mesmo cliente passou a gerar
+out-of-range. Ao inverter a comparação de tipos, o protótipo deixou de
+reconhecer a regra. Nenhuma lista externa de campos foi necessária.
+
+### O que fica em aberto
+
+Esta evidência permite sugerir diagnósticos locais e localizar configurações
+que merecem revisão. O conjunto de clientes possíveis continua aberto.
+Renomear uma chave de configuração pública pode quebrar clientes ausentes
+do checkout. Conhecer as chaves permitidas e conhecer todos os seus usos
+são problemas diferentes.
+
+O [analisador](../../tests/ast/shapes/http_contract.py) é especializado em
+UHttpd:Run e Main do eshop. Reconhece o formato de validação observado,
+a chamada imediatamente posterior à criação do servidor e uma atribuição
+local específica no último argumento de QOut. Não prova ausência de efeitos
+entre as operações. A checagem do intervalo reconhece um padrão de IF.
+A validação de SSL, os callbacks, o filtro de firewall, a semântica das rotas
+e as demais condições de execução estão fora do ensaio.
+
+### Reprodução
+
+Na raiz do checkout Linux/GCC compilado, use
+
+```sh
+python3 -B tests/ast/shapes/http_contract.py
+python3 -B tests/ast/shapes/check_http.py
+```
+
+O primeiro comando emite JSON com as origens, os tipos e o intervalo.
+O segundo compara HRBs com e sem instrumentação para cada fonte analisado
+e exercita mudanças em cópias temporárias. Também executa em -gc0 e -gc3
+uma classe isolada com os trechos originais de inicialização, validação e
+intervalo. Não inicia o servidor nem executa o comércio eletrônico completo.
+As portas 0 e 70000 falharam, 1 e 65535 passaram. A próxima pergunta é
+quanto desse reconhecimento sobrevive a uma validação equivalente escrita
+de outra forma ou dividida entre funções.
