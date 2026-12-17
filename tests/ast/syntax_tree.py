@@ -24,7 +24,7 @@ def leaf(symbol, key, payload, project, locate):
     if symbol in PUNCT:
         return None
     token = {"kind": KINDS.get(symbol, symbol.strip("'"))}
-    if symbol in ("IDENTIFIER", "MACROVAR", "MACROTEXT", "LITERAL"):
+    if symbol in ("IDENTIFIER", "DOIDENT", "MACROVAR", "MACROTEXT", "LITERAL"):
         raw = bytes.fromhex(payload.decode("ascii"))
         try:
             token["value"] = raw.decode("utf-8")

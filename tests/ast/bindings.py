@@ -55,7 +55,7 @@ def read_policy(result, project, module, private, functional):
 
 
 def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
-            policy=None, private=False, options=(), functional=False, contracts=None):
+            policy=None, private=False, options=(), functional=False, contracts=None, included=None):
     obj = work / "trace.hrb"
     args = [module, *(options or ("-n", "-w0")), "-q0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
@@ -72,6 +72,9 @@ def resolve(work, project, module, flags, include, compiler=None, extra=(), tree
             return []
     if result.returncode:
         raise RuntimeError((module, flags, result.stdout, result.stderr))
+    if included is not None:
+        included.update((project / os.fsdecode(row.split(b"\t", 1)[1])).resolve()
+                        for row in result.stderr.splitlines() if row.startswith(b"included\t"))
     if compiler:
         first = obj.read_bytes()
         obj.unlink()

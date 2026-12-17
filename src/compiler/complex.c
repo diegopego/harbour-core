@@ -1193,6 +1193,9 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                      }
                      /* DO identifier [WITH <args>] */
                      pToken = hb_pp_tokenGet( pLex->pPP );
+#ifdef HB_COMP_BINDING_TEST
+                     yylval_ptr->origin = pToken->origin;
+#endif
                      /* do not upper next token for case sensitive file systems */
                      #if 0
                      hb_pp_tokenUpper( pToken );

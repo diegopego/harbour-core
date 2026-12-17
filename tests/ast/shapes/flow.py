@@ -6,6 +6,7 @@ import tempfile
 from collections import defaultdict
 
 from analyze import analyze, compile_probe, LITERALS
+from routines import Routines
 
 
 def trace(project, spec, work, prepared=None):
@@ -17,13 +18,9 @@ def trace(project, spec, work, prepared=None):
     issues = report["diagnostics"]
     if issues:
         return report
-    targets = defaultdict(list)
+    targets = Routines(trees)
     factories = {}
-    for module, tree in trees.items():
-        for fn in tree["children"]:
-            if fn["kind"] == "Routine":
-                name = fn["name"]["value"]
-                targets[name].append((module, fn))
+    for module in trees:
         for name, contract in spec["modules"][module].items():
             if "$return" in contract:
                 factories[module, name.upper()] = contract["$return"]
@@ -42,8 +39,7 @@ def trace(project, spec, work, prepared=None):
         if callee.get("kind") != "Identifier":
             stop("dynamic-call", callee)
         name = callee["value"]
-        choices = [(mod, fn) for mod, fn in targets[name]
-                   if fn["scopeFlags"] == 1 or (fn["scopeFlags"] == 2 and mod == caller)]
+        choices = targets.lookup(caller, name)
         if len(choices) != 1:
             stop("unresolved-call", callee)
         module, fn = choices[0]

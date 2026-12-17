@@ -447,3 +447,67 @@ chave em prices.ch. A prévia editou essa chave uma única vez.
 A busca cobre a configuração ativa e o subconjunto de rotinas suportado.
 Ela não prova a inexistência de outros consumidores. Uma regra de terceiro
 que substitua a nossa pode mudar esse conjunto. Essa escolha é do projeto.
+
+## Experimento 33 · um nome, dois destinos, uma única linha no .ch
+
+A resolução de chamadas agora usa a mesma tabela em
+[project_symbols.py](../../tests/ast/project_symbols.py) e na propagação dos
+contratos entre funções. Primeiro reunimos as definições dos módulos
+selecionados. Para chamadas diretas procuramos uma rotina estática no módulo
+chamador e, em seguida, uma pública. Assim é possível indexar chamadas
+recursivas e mutuamente recursivas sem executar nem desenrolar a recursão.
+
+O teste mais revelador está em [calls.ch](../../tests/ast/symbols/calls.ch).
+Com LOCAL_CALL, a regra PRECO DE chama Preco. A expansão em main.prg
+resolve para a função pública de public.prg. A mesma expansão em store.prg
+resolve para a estática local. Com entrada 3, os resultados são 103 e 13.
+Na busca, cada referência pertence à sua definição. Na prévia, alterar
+o token Preco compartilhado mudaria os dois destinos. A ferramenta informa
+a colisão e não oferece essa edição. Sem LOCAL_CALL a regra chama Geral,
+e as duas funções Preco podem ser renomeadas separadamente nessa configuração.
+
+Outra nuance veio de DO Exibir WITH n. O analisador léxico consome dois tokens
+para gerar DOIDENT. O teste de origem agora registra o nome da rotina após
+consumir DO. O ensaio usa -m e a lista explícita de módulos. Ele não acompanha
+a procura implícita de arquivos feita por outras configurações de DO.
+
+### Como reproduzir
+
+Na raiz do checkout Linux/GCC compilado, com Python 3.9 ou superior, execute
+
+```sh
+python3 -B tests/ast/check_symbols.py
+python3 -B tests/ast/project_symbols.py tests/ast/symbols main.prg store.prg public.prg class.prg --profile - --profile LOCAL_CALL --find store.prg Preco
+python3 -B tests/ast/project_symbols.py tests/ast/symbols main.prg store.prg public.prg class.prg --find public.prg Dobrar --preview DuplicarValor
+python3 -B tests/ast/project_symbols.py tests/ast/symbols main.prg store.prg public.prg class.prg --find main.prg n --owner Main
+python3 -B tests/ast/project_symbols.py contrib/hbhttpd core.prg widgets.prg log.prg -I contrib/hbssl --find core.prg ProcessConnection --preview ProcessClient
+```
+
+Cada --profile seleciona uma compilação, com definições separadas por
+vírgulas. O hífen representa a configuração sem definições adicionais.
+O módulo de --find é o da definição. A resposta inclui os locais físicos,
+os papéis, os perfis e as origens compartilhadas. Para locais e parâmetros,
+--owner seleciona a rotina. Os vínculos de captura vêm dos eventos do
+compilador. Só há prévia para rotinas.
+
+### Verificação e limites
+
+A prévia recompila cópias temporárias dos módulos nas configurações pedidas.
+A comparação de [HRB v2](../../tests/ast/hrb_check.py) permite trocar apenas
+o nome da rotina nas entradas de função e símbolos pertinentes. Compara
+também o corpo de cada função, os atributos dos símbolos e a ordem das
+tabelas. Essa verificação conservadora pode excluir mudanças válidas.
+O teste ainda recompila os exemplos com -gc0 e -gc3 e os executa.
+
+A rotina Dobrar tem seis origens físicas, incluindo DECLARE, endereço
+@Dobrar(), chamada em bloco e tradução em .ch. O método homônimo de Caixa
+e a string avulsa permaneceram intactos. Em hbhttpd a busca por
+ProcessConnection localizou duas referências passadas a hb_threadStart
+e uma definição. A prévia preservou o PCode dos três módulos. Não executamos
+o servidor.
+
+O índice é parcial. Ele não resolve despachos por strings, métodos virtuais,
+todos os símbolos externos ou perfis fora da seleção. A referência a um
+endereço de função não identifica todas as suas invocações posteriores.
+A verificação binária não garante a compatibilidade de consumidores externos
+ou de nomes observados em execução. Nenhum arquivo pesquisado é reescrito.

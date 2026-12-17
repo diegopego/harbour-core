@@ -13,6 +13,7 @@ hooks = {
      switch( yychar )
      {
         case IDENTIFIER:
+        case DOIDENT:
         case MACROVAR:
         case MACROTEXT:
            text = yylval.string;
