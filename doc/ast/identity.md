@@ -679,3 +679,42 @@ A ordem dos eventos do PP é indispensável para interpretar a origem.
 Percorrer cada comando isoladamente em ordem textual daria um resultado
 errado no terceiro caso. O teste sem #undef também mostra por que observar
 apenas o retorno é insuficiente. A redefinição ainda funciona, mas gera W0002.
+
+## 37. Contar exige ler o estado anterior antes de substituí-lo
+
+Em tests/ast/contador/destino.prg, mantivemos TROCAR, MOSTRAR e LER()
+da seção 36. AVANCAR usa quatro traduções explícitas de sucessor. O .ppo
+contém as chamadas Um(), Dois(), Tres(), Quatro() e Cinco(). Essa tabela
+é finita. Para testar incremento aritmético sem uma tabela, usamos
+separador.prg e uma inclusão recursiva de contar.ch controlada por #if.
+
+O detalhe decisivo neste par de testes é um separador de comando.
+
+```harbour
+#xcommand GRAVAR <n> => #undef CONTADOR ; #define CONTADOR <n>
+#xcommand AVANCAR => ; GRAVAR ( CONTADOR + 1 )
+```
+
+Ao remover somente o primeiro separador de AVANCAR, hb_pp_processCommand
+pode casar GRAVAR imediatamente na mesma passagem. O .ppt registra
+`#define CONTADOR ( CONTADOR + 1 )`. A leitura seguinte encontra uma
+definição circular e o compilador emite E0020. O caso falha.prg é gerado
+pelo teste. Com o separador inicial, o laço de comandos encontra o fim
+do comando. Ao processar o próximo, hb_pp_processDefine substitui CONTADOR
+antes de GRAVAR. A primeira redefinição guarda `( 1 + 1 )`. Em contador.prg,
+um #define para AVANCAR também permite expandir o valor antes da gravação.
+
+hb_pp_condCompileIf usa hb_pp_calculateValue para decidir se entra de novo
+no arquivo. A expressão continua crescendo na saída para OutStd. No quinto
+passo o .ppo ainda contém quatro somas, embora o #if já saiba parar.
+literal.prg usa uma tabela explícita para gerar os próprios tokens 1 a 5.
+As quatro variantes imprimem os mesmos números. Comparar apenas stdout
+ocultaria as diferenças. A recursão é um ensaio pequeno sujeito aos limites
+de inclusão do PP. A sonda registrou entradas nas profundidades 2 a 6
+e saídas na ordem inversa. O mesmo trecho físico gerou cinco expressões.
+
+Para reproduzir em Linux a partir da raiz, escolha uma pasta de saída nova.
+
+```sh
+python3 tests/ast/contador/provar.py bin/linux/gcc resultados-contador
+```
