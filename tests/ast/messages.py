@@ -52,7 +52,9 @@ def method_literals(trace, project, locate, links):
 
 
 class Messages:
-    def __init__(self, work, project, modules, includes=(), flags=()):
+    def __init__(self, work, project, modules, includes=(), flags=(), cache=None):
+        if cache is not None:
+            cache.begin(work, project, includes)
         self.parents = {}
         self.literal_links = {}
         self.members = {}
@@ -64,12 +66,17 @@ class Messages:
         self.routines = []
         self.declarations = defaultdict(list)
         for module in modules:
-            tree = {}
-            links = self.literal_links[module] = defaultdict(set)
-            resolve(work, project, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
-                    extra=includes, tree=tree,
-                    pp_flow=lambda trace, locate: method_literals(trace, project, locate, links),
-                    options=("-n", "-m", "-w0"))
+            def parse():
+                tree, links, inputs = {}, defaultdict(set), {(project / module).resolve()}
+                resolve(work, project, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
+                        extra=includes, tree=tree, included=inputs,
+                        pp_flow=lambda trace, locate: method_literals(trace, project, locate, links),
+                        options=("-n", "-m", "-w0"))
+                return tree, links, inputs
+
+            key = "messages", tuple(flags), module
+            tree, links, _ = cache.load(key, parse, 2) if cache is not None else parse()
+            self.literal_links[module] = links
             for fn in tree["children"]:
                 if fn.get("kind") == "Declaration":
                     self.declarations[module].append(fn)

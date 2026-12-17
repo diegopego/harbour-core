@@ -55,7 +55,7 @@ def literal(n):
     return None
 
 
-def read(work, root, module, flags):
+def read(work, root, module, flags, included=None):
     tree = {}
     types = {}
 
@@ -87,7 +87,7 @@ def read(work, root, module, flags):
                 token["source"] = source(token.pop("occurrence").encode())
 
     resolve(work, root, module, flags, ROOT / "include", ROOT / "bin/linux/gcc/harbour",
-            tree=tree, contracts=collect, options=("-n", "-m", "-w0"))
+            tree=tree, included=included, contracts=collect, options=("-n", "-m", "-w0"))
     return tree, list(types.values())
 
 
@@ -98,11 +98,18 @@ def annotation(items):
     return primitive(items)
 
 
-def inspect(work, root, modules, flags=()):
+def inspect(work, root, modules, flags=(), cache=None):
+    if cache is not None:
+        cache.begin(work, root, ())
     trees, types, issues, references = {}, {}, [], []
     signatures = defaultdict(list)
     for module in modules:
-        tree, declarations = read(work, root, module, flags)
+        def parse():
+            inputs = {(root / module).resolve()}
+            return (*read(work, root, module, flags, inputs), inputs)
+
+        key = "nominal", tuple(flags), module
+        tree, declarations, _ = cache.load(key, parse, 2) if cache is not None else parse()
         trees[module] = tree
         seen = set()
         for decl in declarations:

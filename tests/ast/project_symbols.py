@@ -82,7 +82,7 @@ class ModuleCache:
             self.digests[path] = hashlib.sha256(path.read_bytes()).digest()
         return self.digests[path]
 
-    def load(self, key, parse):
+    def load(self, key, parse, dependency_slot=3):
         if key in self.entries:
             unit, inputs = self.entries[key]
             if all(p.is_file() and self.digest(p) == digest for p, digest in inputs.items()):
@@ -90,7 +90,7 @@ class ModuleCache:
         self.links.pop(key, None)
         self.rebuilt.append(key)
         unit = parse()
-        self.entries[key] = unit, {p: self.digest(p) for p in unit[3]}
+        self.entries[key] = unit, {p: self.digest(p) for p in unit[dependency_slot]}
         return unit
 
 
@@ -223,6 +223,9 @@ class Project:
             key = keys[0]
         else:
             key = (module, name.upper())
+        return self._report(key)
+
+    def _report(self, key):
         refs = self.refs.get(key, [])
         defs = {origin(r["source"]) for r in refs if r["role"] == "definition"}
         if not defs:

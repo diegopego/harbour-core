@@ -1430,3 +1430,42 @@ O pico de RSS do processo Python no Linux foi 96,7 MiB após indexar e
 101,2 MiB após a edição, antes da comparação completa, com o índice anterior
 ainda vivo. Não inclui processos filhos. O experimento compara o índice
 de PRGs e não executa a biblioteca xhb.
+
+### 61 — Busca persistente e reaproveitamento da AST
+
+A partir da raiz do clone, em Bash com as ferramentas Linux/GCC compiladas
+
+    modules=( $(grep -E '^[A-Za-z0-9_]+\.prg$' contrib/hbtip/hbtip.hbp) )
+    python3 -B tests/ast/disk_index.py ../tip.sqlite contrib/hbtip "${modules[@]}" -Icontrib/hbssl --create
+    python3 -B tests/ast/disk_index.py ../tip.sqlite contrib/hbtip "${modules[@]}" -Icontrib/hbssl --find encoder.prg tip_GetEncoder
+
+O exemplo usa a lista simples da hbtip. Para variáveis locais passe também
+--owner com o nome da rotina. A busca consulta uma linha SQLite comprimida
+por símbolo. Não restaura ASTs nem gera patches. Mantém as limitações de
+Project.find, incluindo a indicação de análise incompleta. Refaça --create
+se as entradas mudarem. A publicação usa troca atômica do arquivo local.
+Manter o banco fora das raízes de fontes e includes.
+
+check_disk_index.py mede nove consultas com validação de conteúdo por SHA-256.
+Na hbtip (18 PRGs) o banco ocupou 598016 bytes e a mediana foi 2,216 ms.
+Na xhb (42 PRGs) foram 1232896 bytes e 3,029 ms. Uma consulta em processo
+novo levou 57 e 68 ms respectivamente, incluindo a inicialização do Python.
+O sistema pode ter arquivos em cache. A criação inicial levou 2,01 e 4,16 s
+sem contar a construção do compilador instrumentado. Os testes comparam as
+buscas ao vivo e em disco, alteram arquivos com tamanho e data preservados,
+adicionam um include que oculta outro e variam o perfil e a lista de módulos.
+
+Escopo experimental em máquina local, fontes estáveis durante a operação,
+ferramentas e ambiente fixos e diretórios planos como na etapa 59. Mudanças
+no compilador instrumentado, links, relógio ou ambiente fora do manifesto
+exigem reconstrução manual. O inventário de diretórios é conservador e
+pode invalidar por adição de um arquivo irrelevante.
+
+check_semantic_cache.py usa o cache de AST em memória para métodos e tipos
+nominais. Recalcula os resultados semânticos do projeto. No servidor hbhttpd
+a troca de Add por WriteEntry em log.prg reprocessou somente esse módulo.
+A alteração de domain.ch reprocessou main, cotar e desconto, poupando validate.
+Os testes também mudam a ordem de resolução por herança e uma tradução em
+read.ch. Os relatórios consultados coincidiram com os de uma análise nova.
+A persistência de métodos e contratos e a atualização parcial do SQLite
+continuam em aberto.
