@@ -189,3 +189,31 @@ intervalo. Não inicia o servidor nem executa o comércio eletrônico completo.
 As portas 0 e 70000 falharam, 1 e 65535 passaram. A próxima pergunta é
 quanto desse reconhecimento sobrevive a uma validação equivalente escrita
 de outra forma ou dividida entre funções.
+
+## Decisão de projeto após o experimento 27 · adoção voluntária
+
+Neste diário, “projeto antigo” descreve a idade do sistema. Diego usa
+“legado” para um programa sem testes. Um projeto antigo pode ter testes e
+um programa novo pode ser legado. A escolha de usar o recurso independe
+dessas duas características.
+
+O caminho previsto para uma equipe que decide adotar o recurso é ativar
+os alertas, ajustar o código e então ativar os erros. A política proposta
+para os contratos de hashes segue os três níveis já discutidos.
+
+| Nível | Comportamento previsto |
+|---|---|
+| 0 · Desativado por padrão | Mantém a compilação convencional. |
+| 1 · Alerta | Informa as violações e permite compilar enquanto a equipe faz os ajustes. |
+| 2 · Erro | As mesmas violações impedem a compilação. |
+
+A equipe escolhe quando mudar de nível. O nível de alerta deve antecipar
+os diagnósticos do nível de erro. Esta seção registra a política de projeto.
+O protótipo de hashes ainda não implementa esse flag.
+
+Facilitar a adoção em projetos antigos por meio da dedução automática de
+contratos está fora do objetivo. Encerramos por ora a linha de investigação
+proposta ao fim do experimento 27. Os resultados ficam como registro.
+Continuamos distinguindo a propagação de uma identidade explicitamente
+declarada da tentativa de deduzi-la pelas chaves ou validações do programa.
+Quais declarações exigir em cada contexto ainda é uma questão aberta.
