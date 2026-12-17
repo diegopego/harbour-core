@@ -8594,7 +8594,8 @@ STATIC FUNCTION FindNewerHeaders( hbmk, cFileName, tTimeParent, lCMode, cBin_Com
                                 hbmk[ _HBMK_aOPTPRG ] } )
 
       IF ! HB_ISSTRING( tmp := hbmk_hb_compileBuf( hbmk, "harbour", aCommand ) )
-         RETURN .F.
+         /* A failed dependency scan must trigger real compilation. */
+         RETURN .T.
       ENDIF
 
       /* TODO: Module handling. */
