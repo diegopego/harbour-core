@@ -37,6 +37,8 @@ def leaf(symbol, key, payload, project, locate):
                 path, start, end = span
                 role = "stringifiedFrom" if symbol == "LITERAL" and not quoted else "source"
                 token[role] = dict(file=os.path.relpath(path, project), start=start, end=end)
+    elif symbol == "AS_VARIANT" and key != b"0":
+        token["typeOrigin"] = key.decode("ascii")
     elif symbol in ("FUNCTION", "PROCEDURE"):
         token["scopeFlags"] = int(payload)
     elif payload:
@@ -182,3 +184,13 @@ def parse(trace, project, locate):
     if not accepted or len(stack) != 2 or stack[-1] != {"kind": "$end"} or stack[0]["kind"] != "Module":
         raise ValueError("incomplete parser trace")
     return stack[0]
+
+
+def nodes(value):
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from nodes(child)
+    elif isinstance(value, list):
+        for item in value:
+            yield from nodes(item)

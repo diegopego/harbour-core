@@ -4,16 +4,7 @@ from pathlib import Path
 import tempfile
 
 from analyze import ROOT, compile_probe, resolve
-
-
-def nodes(value):
-    if isinstance(value, dict):
-        yield value
-        for child in value.values():
-            yield from nodes(child)
-    elif isinstance(value, list):
-        for item in value:
-            yield from nodes(item)
+from syntax_tree import nodes
 
 
 def inventory(work):

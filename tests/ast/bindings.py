@@ -55,7 +55,7 @@ def read_policy(result, project, module, private, functional):
 
 
 def resolve(work, project, module, flags, include, compiler=None, extra=(), tree=None,
-            policy=None, private=False, options=(), functional=False):
+            policy=None, private=False, options=(), functional=False, contracts=None):
     obj = work / "trace.hrb"
     args = [module, *(options or ("-n", "-w0")), "-q0", "-gh", "-o" + str(obj),
             *("-i" + str(folder) for folder in extra), "-i" + str(include),
@@ -95,7 +95,7 @@ def resolve(work, project, module, flags, include, compiler=None, extra=(), tree
             if 1 <= physical < len(offsets):
                 start = offsets[physical - 1] + column
                 end = start + length
-                if end <= offsets[physical] and raw[start:end].upper() == name:
+                if end <= offsets[physical] and (name is None or raw[start:end].upper() == name):
                     span = path, start, end
         return span
 
@@ -111,6 +111,8 @@ def resolve(work, project, module, flags, include, compiler=None, extra=(), tree
     if tree is not None:
         from syntax_tree import parse
         tree.update(parse(result.stderr, project, locate))
+        if contracts:
+            contracts(tree, result.stderr, locate)
     return accesses
 
 

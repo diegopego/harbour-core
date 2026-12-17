@@ -4485,6 +4485,45 @@ static char * hb_pp_tokenListStr( PHB_PP_TOKEN pToken, PHB_PP_TOKEN pStop,
    return hb_membufPtr( pBuffer );
 }
 
+#if defined( HB_PP_ORIGIN_TEST ) && defined( HB_SHAPE_TEST )
+/* Record only active, matched declarations, before the compatibility
+ * rules erase their nominal information. Use physical token origins. */
+static void hb_pp_shapeTrace( PHB_PP_TOKEN first, PHB_PP_TOKEN end, PHB_PP_TOKEN result )
+{
+   PHB_PP_TOKEN t[ 7 ];
+   int n = 0;
+
+   while( first && first != end && n < 7 )
+   {
+      t[ n++ ] = first;
+      first = first->pNext;
+   }
+   if( n < 4 ||
+       ! hb_pp_tokenValueCmp( t[ 1 ], "HASH", HB_PP_CMP_STD ) )
+      return;
+
+   if( n == 4 && result && result->pNext &&
+       hb_pp_tokenValueCmp( t[ 0 ], "AS", HB_PP_CMP_STD ) &&
+       hb_pp_tokenValueCmp( t[ 2 ], "OF", HB_PP_CMP_STD ) &&
+       hb_pp_tokenValueCmp( result, "AS", HB_PP_CMP_STD ) &&
+       hb_pp_tokenValueCmp( result->pNext, "HASH", HB_PP_CMP_STD ) )
+   {
+      result->origin = t[ 3 ]->origin;
+      fprintf( stderr, "shape-type\t%lu\n", ( unsigned long ) result->origin );
+   }
+   else if( ! result && hb_pp_tokenValueCmp( t[ 0 ], "DECLARE", HB_PP_CMP_STD ) )
+   {
+      if( first == end && n == 7 && hb_pp_tokenValueCmp( t[ 3 ], "KEY", HB_PP_CMP_STD ) &&
+          HB_PP_TOKEN_TYPE( t[ 4 ]->type ) == HB_PP_TOKEN_STRING &&
+          hb_pp_tokenValueCmp( t[ 5 ], "AS", HB_PP_CMP_STD ) )
+         fprintf( stderr, "shape-field\t%lu\t%lu\t%lu\n", ( unsigned long ) t[ 2 ]->origin,
+                  ( unsigned long ) t[ 4 ]->origin, ( unsigned long ) t[ 6 ]->origin );
+      else
+         fputs( "shape-invalid\n", stderr );
+   }
+}
+#endif
+
 static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
                                   PHB_PP_TOKEN * pTokenPtr, const char * szType )
 {
@@ -4495,6 +4534,9 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
    /* store original matched token pointer */
    pSource = *pTokenPtr;
 
+#if defined( HB_PP_ORIGIN_TEST ) && defined( HB_SHAPE_TEST )
+   hb_pp_shapeTrace( pSource, pRule->pNextExpr, pFinalResult );
+#endif
 #ifdef HB_PP_ORIGIN_TEST
    if( pState->pRuleFunc && pRule->pMatch && pSource )
       pState->pRuleFunc( pState->cargo, szType, pRule->pMatch->origin, pSource->origin );

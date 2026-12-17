@@ -217,3 +217,91 @@ proposta ao fim do experimento 27. Os resultados ficam como registro.
 Continuamos distinguindo a propagação de uma identidade explicitamente
 declarada da tentativa de deduzi-la pelas chaves ou validações do programa.
 Quais declarações exigir em cada contexto ainda é uma questão aberta.
+
+## Experimento 29 · declarar no fonte e preservar a identidade antes da expansão
+
+Voltamos à propagação de declarações explícitas. A principal descoberta foi
+onde a identidade desaparece. Em [complex.c](../../src/compiler/complex.c),
+_AS_HASH usa a mesma posição da tabela que _AS_VARIANT. Assim, AS HASH
+chega à gramática como AS_VARIANT e AS ARRAY OF HASH como AS_ARRAY.
+[harbour.y](../../src/compiler/harbour.y) preserva o nome em AS CLASS
+e AS ARRAY OF CLASS, com tratamento específico de objetos. Reutilizar uma
+declaração de classe para um hash confundiria essas duas identidades.
+
+Em [hbmain.c](../../src/compiler/hbmain.c), hb_compClassAdd e
+hb_compDeclaredParameterAdd dependem do nível de avisos 3.
+hb_compDeclaredAdd também pode operar no modo experimental de retornos.
+Por isso lemos a declaração na AST antes de depender dessas tabelas.
+A configuração do nível de avisos do compilador continua independente da
+política do analisador.
+
+### O ensaio
+
+O [cabeçalho opcional](../../tests/ast/shapes/source/syntax.ch) define duas
+regras do pré-processador. A declaração de campo é consumida por #xcommand.
+A anotação nominal é traduzida para AS HASH convencional por #xtranslate.
+A compilação instrumentada acompanha os tokens ativos antes dessa perda,
+associa os nomes às reduções do parser e preserva as posições nos arquivos.
+O verificador usa a representação interna dos ensaios anteriores em memória.
+O programador mantém uma única declaração de cada campo no fonte.
+
+```harbour
+DECLARE HASH Produto KEY "preco" AS NUMERIC
+DECLARE HASH Fornecedor KEY "preco" AS NUMERIC
+```
+
+A [fábrica](../../tests/ast/shapes/source/factory.prg) usa a forma existente
+de declaração separada da definição, com a extensão experimental de tipo.
+
+```harbour
+DECLARE Produto() AS HASH OF Produto
+
+FUNCTION Produto()
+   RETURN { "preco" => 12 }
+```
+
+Os parâmetros em [prices.prg](../../tests/ast/shapes/source/prices.prg)
+recebem AS HASH OF Produto ou AS HASH OF Fornecedor. LOCAL h := hProduto
+conserva o contrato. A identidade vem das declarações, independentemente de
+os hashes terem exatamente os mesmos campos. Nenhum JSON de entrada.
+
+### Reprodução
+
+Na raiz de uma build Linux/GCC do fork, com Python 3.9 ou superior, execute
+
+```sh
+python3 -B tests/ast/shapes/check_source.py
+python3 -B tests/ast/shapes/source_contracts.py tests/ast/shapes/source factory.prg prices.prg --level 2 --preview Produto preco precoVenda
+```
+
+O segundo comando retorna um relatório JSON com um diff proposto. Não altera os
+arquivos. O nível 0 é desativado por padrão. O nível 1 informa as violações
+e retorna sucesso. O nível 2 aponta as mesmas violações e retorna falha.
+A prévia só opera no nível 2 sem diagnósticos. Esses níveis pertencem ao
+analisador. Compilar com harbour ou hbmk2 sozinho não exige os contratos.
+
+### Resultado e limites
+
+A prévia alterou sete intervalos físicos, incluindo a declaração comum nos
+dois módulos, a fábrica, a regra em prices.ch, leituras e escrita. Preservou
+as três ocorrências de Fornecedor e a string avulsa. O teste aplicou a
+mudança apenas em cópia temporária. Antes e depois, -gc0 e -gc3 imprimiram
+12 45 12 12 preco 20. Em cada versão, retiramos as anotações mantendo as
+linhas e obtivemos HRBs idênticos byte a byte aos da versão anotada para
+cada módulo. Também conferimos a paridade do compilador instrumentado.
+
+Uma constante do pré-processador pode alimentar uma chave e uma string
+comum. Mesmo que só um contrato use a chave, alterar a constante mudaria
+o texto comum. O teste compara as ocorrências físicas dos literais indexados
+com as expansões observadas na AST dos módulos selecionados. Tanto esse
+caso quanto uma regra compartilhada entre contratos impedem a prévia.
+
+O exercício cobre fábricas sem parâmetros com retorno literal, parâmetros
+anotados e corpos lineares do subconjunto do experimento 23. As chaves da
+declaração são strings simples com grafia de identificador ASCII e caixa
+significativa. Ainda não verificamos todos os chamadores, rotinas sem
+contrato, hashes aninhados, caminhos condicionais ou outras configurações
+de inclusão. Esta versão não exige anotações nas rotinas omitidas. A prévia
+é material para revisão. O próximo passo é integrar as declarações de fonte
+ao acompanhamento de chamadas do experimento 25 e testar o mesmo parâmetro
+recebendo contratos nominalmente diferentes.

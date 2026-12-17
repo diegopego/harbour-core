@@ -19,6 +19,11 @@ hooks = {
            length = text ? strlen( text ) : 0;
            origin = yylval.origin;
            break;
+#ifdef HB_SHAPE_TEST
+        case AS_VARIANT:
+           origin = yylval.origin;
+           break;
+#endif
         case LITERAL:
            origin = pComp->pLex->literalOrigin;
            text = yylval.valChar.string;

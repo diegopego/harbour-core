@@ -20,7 +20,7 @@ def compile_probe(work):
     subprocess.run(["sh", "tests/ast/build-probe.sh", work, "--shapes"], cwd=ROOT, check=True)
 
 
-def analyze(project, spec, work, trees=None):
+def analyze(project, spec, work, trees=None, prepared=None):
     shapes = spec["shapes"]
     fields, issues = [], []
     origins = defaultdict(set)
@@ -28,8 +28,11 @@ def analyze(project, spec, work, trees=None):
         if not set(fieldspec.values()) <= set(LITERALS.values()):
             raise ValueError("unknown scalar type")
     for module, signatures in spec["modules"].items():
-        tree = {}
-        resolve(work, project, module, (), ROOT / "include", ROOT / "bin/linux/gcc/harbour", tree=tree)
+        if prepared is None:
+            tree = {}
+            resolve(work, project, module, (), ROOT / "include", ROOT / "bin/linux/gcc/harbour", tree=tree)
+        else:
+            tree = prepared[module]
         if trees is not None:
             trees[module] = tree
         for routine, params in signatures.items():
