@@ -62,6 +62,7 @@ class Messages:
         self.sends = []
         self.issues = []
         self.routines = []
+        self.declarations = defaultdict(list)
         for module in modules:
             tree = {}
             links = self.literal_links[module] = defaultdict(set)
@@ -71,6 +72,7 @@ class Messages:
                     options=("-n", "-m", "-w0"))
             for fn in tree["children"]:
                 if fn.get("kind") == "Declaration":
+                    self.declarations[module].append(fn)
                     parts = fn.get("children", [])
                     if (len(parts) >= 3 and parts[0]["kind"] == "DECLARE" and
                             parts[1]["kind"] == "Identifier" and parts[2]["kind"] == "ClassInfo"):

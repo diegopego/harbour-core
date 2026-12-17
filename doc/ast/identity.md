@@ -1181,3 +1181,60 @@ No programa da seção 54, o último Eval foi marcado corretamente. Em quatro
 módulos de hbhttpd, os 38 eventos registrados foram Eval sem assinatura
 resolvida. Esse número mede uma lacuna de cobertura. Não demonstra que os
 contratos do servidor estejam corretos. O servidor não foi executado.
+
+## 56. Primitivas, declarações e os limites da tipagem histórica
+
+O ChangeLog.txt registra a remoção da verificação que emulava a pilha da
+VM e, em 12 de maio de 2023, uma correção em código de tipagem inacabado.
+A referência histórica a HB_COMP_STRONG_TYPES não corresponde a um modo
+ativo em src ou include desta base. Existem diagnósticos específicos,
+como o de parâmetros de gettext em include/hbexprb.c. A presença de
+constantes de avisos não prova que haja validação geral.
+
+Em tests/ast/primitives, o compilador original e o fork sem -kt aceitaram
+os dois módulos com -w3 -es2 e geraram HRBs idênticos entre si. A amostra
+imprime texto invalido 5 abc e depois .F. 20261217 42 0. Há oito divergências
+de contrato no código. Uma inicialização, quatro reatribuições, uma chamada
+entre arquivos via .ch, um Eval e um retorno. A regra CALCULAR tem duas
+expansões. Apenas a que usa o argumento c conflita com o parâmetro NUMERIC.
+Os usos de variável são comparados pela declaração, sem propagar valores.
+
+O novo verificador externo primitive_contracts.py lê LOCAL, parâmetros
+das implementações, blocos e retornos explicitados em DECLARE no módulo.
+Trata NUMERIC, CHARACTER (também STRING), LOGICAL, DATE e TIMESTAMP.
+Uma chamada direta pode fornecer tipo por retorno declarado. Não há
+análise de todos os caminhos, mutações por referência, retornos implícitos,
+métodos, validação de arrays ou resolução geral de macros. NIL, expressões
+sem classe de valor conhecida e atribuições compostas ficam em revisão
+nos casos cobertos. A falta de anotação pode excluir o caso da análise.
+Nos quatro módulos de hbhttpd houve só 38 Eval sem assinatura resolvida.
+Não houve cobertura de contratos primitivos nessa amostra do servidor.
+
+Na raiz compilada em Linux/GCC, execute
+
+    python3 -B tests/ast/check_primitives.py
+    python3 -B tests/ast/primitive_contracts.py tests/ast/primitives main.prg service.prg --level warn
+
+O padrão off não inicia a análise. warn relata em JSON. error retorna 1
+para divergências, permitindo encadear com &&. É uma etapa de build e não
+insere verificações no executável. O sinalizador nativo de retornos -kt
+do fork permanece independente. Com -kt1 o retorno literal incompatível
+gera W0037, que -es2 promove a falha. Com -kt2 gera E0082 e os retornos
+desconhecidos podem executar __HBRETCHECK na VM, com custo em execução.
+
+### Data e hora
+
+Na base o lexer aceitava TIMESTAM mas não TIMESTAMP por limitar a grafia
+a oito caracteres. DATETIME e TIMESTAM entravam como AS_DATE. O -kt2
+anterior rejeitava o próprio literal de data e hora como retorno de
+DATETIME. O fork aceita o nome inteiro, distingue o contrato escalar T
+de D com -kt e preserva a grafia na sonda. No experimento DATETIME é
+sinônimo de TIMESTAMP. O modo normal mantém o código de tipo histórico D
+na gramática. A distinção não foi estendida aos elementos de array.
+Os dois controles dinâmicos em timecheck.prg produziram erro 3098 nas
+direções esperadas em -gc0 e -gc3. Atualizar o compilador e a RTL juntos.
+
+HASH, POINTER, SYMBOL, ANYTYPE e USUAL compartilham AS_VARIANT. A sonda
+preserva a grafia sem atribuir garantia de tipo a essas declarações.
+Uma futura camada nominal tem de separar a identidade do domínio do tipo
+de armazenamento. A verificação atual não distingue dois IDs numéricos.

@@ -21,11 +21,18 @@ hooks = {
            length = text ? strlen( text ) : 0;
            origin = yylval.origin;
            break;
-#ifdef HB_SHAPE_TEST
+        case AS_DATE:
         case AS_VARIANT:
+           text = yylval.string;
+           length = strlen( text );
+#ifdef HB_SHAPE_TEST
+           if( yychar == AS_VARIANT )
+              origin = yylval.origin;
+#endif
+           break;
+        case RETURN:
            origin = yylval.origin;
            break;
-#endif
         case LITERAL:
            joinId = pComp->pLex->literalJoin;
            origin = pComp->pLex->literalOrigin;

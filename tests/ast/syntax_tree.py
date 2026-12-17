@@ -37,8 +37,16 @@ def leaf(symbol, key, payload, project, locate):
                 path, start, end = span
                 role = "stringifiedFrom" if symbol == "LITERAL" and not quoted else "source"
                 token[role] = dict(file=os.path.relpath(path, project), start=start, end=end)
-    elif symbol == "AS_VARIANT" and key != b"0":
-        token["typeOrigin"] = key.decode("ascii")
+    elif symbol in ("AS_DATE", "AS_VARIANT"):
+        if payload:
+            token["spelling"] = bytes.fromhex(payload.decode()).decode("ascii")
+        if symbol == "AS_VARIANT" and key != b"0":
+            token["typeOrigin"] = key.decode("ascii")
+    elif symbol == "RETURN" and key != b"0":
+        span = locate(key, b"RETURN")
+        if span:
+            path, start, end = span
+            token["source"] = dict(file=os.path.relpath(path, project), start=start, end=end)
     elif symbol in ("FUNCTION", "PROCEDURE"):
         token["scopeFlags"] = int(payload)
     elif payload:
@@ -116,7 +124,10 @@ def reduce_node(symbol, rhs):
             return node("Break", parts[1:])
 
         if parts[0]["kind"] == "RETURN":
-            return node("Return", parts[1:])
+            result = node("Return", parts[1:])
+            if "source" in parts[0]:
+                result["source"] = parts[0]["source"]
+            return result
         if len(parts) == 1:
             return parts[0]
     if symbol in WRAPPERS and len(parts) == 1:

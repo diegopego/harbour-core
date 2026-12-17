@@ -9,14 +9,14 @@ from messages import Messages, build, declared, name_of_call, nodes, variable
 from routines import Routines
 
 
-def parameters(target):
+def parameters(target, annotation_type=declared):
     result = []
     for group in target["parameters"]:
         items = group.get("children", [])
         for i, token in enumerate(items):
             if token["kind"] == "Identifier":
                 annotation = items[i + 1] if i + 1 < len(items) else None
-                cls = declared(annotation) if annotation and annotation["kind"] == "AsType" else None
+                cls = annotation_type(annotation) if annotation and annotation["kind"] == "AsType" else None
                 result.append((token, cls))
     return result
 
