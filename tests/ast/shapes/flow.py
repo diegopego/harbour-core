@@ -8,10 +8,10 @@ from collections import defaultdict
 from analyze import analyze, compile_probe, LITERALS
 
 
-def trace(project, spec, work):
+def trace(project, spec, work, prepared=None):
     # The original checker validates the literals used in each factory.
     trees = {}
-    report = analyze(project, spec, work, trees)
+    report = analyze(project, spec, work, trees, prepared)
     report["scope"] = "declared factories and direct calls reachable from entry"
     report["calls"] = []
     issues = report["diagnostics"]
@@ -25,9 +25,8 @@ def trace(project, spec, work):
                 name = fn["name"]["value"]
                 targets[name].append((module, fn))
         for name, contract in spec["modules"][module].items():
-            if set(contract) != {"$return"}:
-                raise ValueError("flow supports only factory return contracts")
-            factories[module, name.upper()] = contract["$return"]
+            if "$return" in contract:
+                factories[module, name.upper()] = contract["$return"]
 
     active = set()
     visited = {}
@@ -48,12 +47,16 @@ def trace(project, spec, work):
         if len(choices) != 1:
             stop("unresolved-call", callee)
         module, fn = choices[0]
-        params = [p for group in fn["parameters"] for p in group["children"]]
+        params = [p for group in fn["parameters"] for p in group["children"] if p["kind"] != "AsType"]
         if len(params) != len(args) or any(p["kind"] != "Identifier" for p in params):
             stop("unsupported-arguments", callee)
         env = dict(zip((p["value"] for p in params), args))
         report["calls"].append(dict(module=module, routine=name, arguments=env.copy(),
                                      source=callee.get("source")))
+        contract = spec["modules"][module].get(name, {})
+        for param, expected in contract.items():
+            if param != "$return" and env.get(param.upper()) != expected:
+                stop("argument-contract-mismatch", callee)
         key = (module, name)
         if key in active:
             stop("recursive-call", callee)
@@ -87,22 +90,34 @@ def trace(project, spec, work):
                 shape = evaluate(base)
                 if not shape:
                     stop("unknown-receiver", base)
-                keys = indexes["children"]
-                if len(keys) != 1 or keys[0]["kind"] != "String":
-                    stop("dynamic-key", base.get("name", base))
-                token = keys[0]
-                src, field = token.get("source"), token.get("value")
-                if not src or not isinstance(field, str):
-                    stop("unlocated-key", token)
-                loc = (src["file"], src["start"], src["end"])
-                if (project / loc[0]).read_bytes()[loc[1]:loc[2]] != field.encode():
-                    stop("source-mismatch", token)
-                expected = spec["shapes"][shape].get(field)
-                if expected is None:
-                    stop("unknown-field", token)
-                report["fields"].append(dict(module=module, routine=name, shape=shape,
-                                             field=field, type=expected, source=src, access="read"))
-                return None
+                path = "HASH OF " + shape
+                for token in indexes["children"]:
+                    if path.startswith("ARRAY OF HASH OF "):
+                        if token["kind"] not in ("Integer", "Variable"):
+                            stop("unsupported-array-index", token)
+                        path = path[len("ARRAY OF "):]
+                        continue
+                    if not path.startswith("HASH OF "):
+                        stop("index-on-scalar", token)
+                    shape = path.split()[-1]
+                    if token["kind"] != "String":
+                        stop("dynamic-key", base.get("name", base))
+                    src, field = token.get("source"), token.get("value")
+                    if not src or not isinstance(field, str):
+                        stop("unlocated-key", token)
+                    loc = (src["file"], src["start"], src["end"])
+                    if (project / loc[0]).read_bytes()[loc[1]:loc[2]] != field.encode():
+                        stop("source-mismatch", token)
+                    path = spec["shapes"][shape].get(field)
+                    if path is None:
+                        stop("unknown-field", token)
+                    # Explicitly typed bodies were indexed once by analyze().
+                    if not contract:
+                        report["fields"].append(dict(module=module, routine=name, shape=shape,
+                                                     field=field, type=path, source=src, access="read"))
+                if path.startswith("ARRAY OF "):
+                    stop("escaping-array", base)
+                return path.split()[-1] if path.startswith("HASH OF ") else None
             stop("unsupported-expression", node)
 
         active.add(key)

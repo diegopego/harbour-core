@@ -4490,10 +4490,10 @@ static char * hb_pp_tokenListStr( PHB_PP_TOKEN pToken, PHB_PP_TOKEN pStop,
  * rules erase their nominal information. Use physical token origins. */
 static void hb_pp_shapeTrace( PHB_PP_TOKEN first, PHB_PP_TOKEN end, PHB_PP_TOKEN result )
 {
-   PHB_PP_TOKEN t[ 7 ];
+   PHB_PP_TOKEN t[ 11 ];
    int n = 0;
 
-   while( first && first != end && n < 7 )
+   while( first && first != end && n < 11 )
    {
       t[ n++ ] = first;
       first = first->pNext;
@@ -4513,11 +4513,18 @@ static void hb_pp_shapeTrace( PHB_PP_TOKEN first, PHB_PP_TOKEN end, PHB_PP_TOKEN
    }
    else if( ! result && hb_pp_tokenValueCmp( t[ 0 ], "DECLARE", HB_PP_CMP_STD ) )
    {
-      if( first == end && n == 7 && hb_pp_tokenValueCmp( t[ 3 ], "KEY", HB_PP_CMP_STD ) &&
+      HB_BOOL array = n == 11 &&
+                      hb_pp_tokenValueCmp( t[ 6 ], "ARRAY", HB_PP_CMP_STD ) &&
+                      hb_pp_tokenValueCmp( t[ 7 ], "OF", HB_PP_CMP_STD ) &&
+                      hb_pp_tokenValueCmp( t[ 8 ], "HASH", HB_PP_CMP_STD ) &&
+                      hb_pp_tokenValueCmp( t[ 9 ], "OF", HB_PP_CMP_STD );
+      if( first == end && ( n == 7 || array ) &&
+          hb_pp_tokenValueCmp( t[ 3 ], "KEY", HB_PP_CMP_STD ) &&
           HB_PP_TOKEN_TYPE( t[ 4 ]->type ) == HB_PP_TOKEN_STRING &&
           hb_pp_tokenValueCmp( t[ 5 ], "AS", HB_PP_CMP_STD ) )
-         fprintf( stderr, "shape-field\t%lu\t%lu\t%lu\n", ( unsigned long ) t[ 2 ]->origin,
-                  ( unsigned long ) t[ 4 ]->origin, ( unsigned long ) t[ 6 ]->origin );
+         fprintf( stderr, "shape-field\t%lu\t%lu\t%lu\t%lu\t%d\n",
+                  ( unsigned long ) t[ 2 ]->origin, ( unsigned long ) t[ 4 ]->origin,
+                  ( unsigned long ) t[ n - 1 ]->origin, ( unsigned long ) t[ 5 ]->origin, array );
       else
          fputs( "shape-invalid\n", stderr );
    }
@@ -4536,6 +4543,14 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
 
 #if defined( HB_PP_ORIGIN_TEST ) && defined( HB_SHAPE_TEST )
    hb_pp_shapeTrace( pSource, pRule->pNextExpr, pFinalResult );
+   if( strcmp( szType, "define" ) == 0 ||
+       ( strcmp( szType, "translate" ) == 0 && pSource->pNext == pRule->pNextExpr ) )
+   {
+      PHB_PP_TOKEN item;
+      for( item = pFinalResult; item; item = item->pNext )
+         if( HB_PP_TOKEN_TYPE( item->type ) == HB_PP_TOKEN_STRING )
+            fprintf( stderr, "shape-constant\t%lu\n", ( unsigned long ) item->origin );
+   }
 #endif
 #ifdef HB_PP_ORIGIN_TEST
    if( pState->pRuleFunc && pRule->pMatch && pSource )

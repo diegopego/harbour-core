@@ -23,16 +23,30 @@ def collect(project, module, tree, trace, locate):
         return value, dict(file=str(file.relative_to(project)), start=start, end=end)
 
     fields, marks = [], Counter()
+    constants = tree["constantOrigins"] = set()
     for row in trace.splitlines():
         if row.startswith(b"shape-field\t"):
-            _, owner, field, kind = row.split(b"\t")
+            _, owner, field, kind, annotation, array = row.split(b"\t")
+            if array == b"1":
+                typ = "ARRAY OF HASH OF " + token(kind)[0].upper()
+            elif marks[annotation.decode()]:
+                marks[annotation.decode()] -= 1
+                typ = "HASH OF " + token(annotation)[0].upper()
+            else:
+                typ = token(kind)[0].upper()
             name, origin = token(field)
             fields.append(dict(shape=token(owner)[0].upper(), field=name,
-                               type=token(kind)[0].upper(), source=origin, access="declare"))
+                               type=typ, source=origin, access="declare"))
         elif row.startswith(b"shape-type\t"):
             marks[row.split(b"\t")[1].decode()] += 1
+        elif row.startswith(b"shape-constant\t"):
+            loc = locate(row.split(b"\t")[1], None)
+            if loc:
+                file, start, end = loc
+                constants.add((str(file.relative_to(project)), start, end))
         elif row == b"shape-invalid":
-            raise ValueError("expected a literal field in " + module)
+            raise ValueError("invalid or stripped DECLARE HASH in " + module +
+                             " (check literal keys and HB_CLS_NO_DECLARATIONS)")
 
     def nominal(node):
         while node["kind"] in ("AsType", "StrongType") and len(node["children"]) == 1:
@@ -70,7 +84,7 @@ def collect(project, module, tree, trace, locate):
     tree["contracts"] = (fields, signatures)
 
 
-def inspect(project, modules, work):
+def inspect(project, modules, work, start_routine=None):
     trees, shapes, signatures, declarations = {}, {}, {}, {}
     problems = []
     for module in modules:
@@ -81,12 +95,19 @@ def inspect(project, modules, work):
         local = {}
         for entry in fields:
             owner, field, kind = entry["shape"], entry["field"], entry["type"]
-            if kind not in LITERALS.values() or field in local.setdefault(owner, {}):
+            if field in local.setdefault(owner, {}):
                 raise ValueError("unsupported or repeated declaration " + owner + " " + field)
             local[owner][field] = kind
             old = declarations.setdefault((owner, field), entry)
             if old != entry:
                 raise ValueError("conflicting field origins for " + owner + " " + field)
+        for entry in fields:
+            typ = entry["type"]
+            if typ.startswith(("HASH OF ", "ARRAY OF HASH OF ")):
+                if typ.split()[-1] not in local:
+                    problems.append(dict(code="unresolved-field-type", source=entry["source"]))
+            elif typ not in LITERALS.values():
+                raise ValueError("unsupported type " + typ)
         for owner, schema in local.items():
             if shapes.setdefault(owner, schema) != schema:
                 raise ValueError("different active definitions for " + owner)
@@ -99,7 +120,13 @@ def inspect(project, modules, work):
         problems.append(dict(code="no-contracts"))
     if problems:
         return dict(fields=[], diagnostics=problems)
-    report = analyze(project, dict(shapes=shapes, modules=signatures), work, prepared=trees)
+    spec = dict(shapes=shapes, modules=signatures)
+    if start_routine:
+        from flow import trace
+        spec["entry"] = start_routine
+        report = trace(project, spec, work, prepared=trees)
+    else:
+        report = analyze(project, spec, work, prepared=trees)
     # A PP literal can also be used as ordinary text or in an untyped routine.
     # Account for every expansion of each candidate location in the selected ASTs.
     def location(src):
@@ -114,7 +141,15 @@ def inspect(project, modules, work):
             report["diagnostics"].append(dict(code="mixed-literal-origin",
                                                source=dict(file=file, start=start, end=end)))
     report["fields"].extend(declarations.values())
-    report["scope"] = "explicitly contracted routines in the selected modules"
+    constants = set().union(*(t["constantOrigins"] for t in trees.values()))
+    # Prefer a more specific mixed-use diagnostic, once per physical origin.
+    constants.difference_update(location(d["source"]) for d in report["diagnostics"] if d.get("source"))
+    for ref in report["fields"]:
+        if location(ref["source"]) in constants:
+            constants.remove(location(ref["source"]))
+            report["diagnostics"].append(dict(code="indirect-key", source=ref["source"]))
+    if not start_routine:
+        report["scope"] = "explicitly contracted routines in the selected modules"
     return report
 
 
@@ -159,6 +194,7 @@ if __name__ == "__main__":
     parser.add_argument("project", type=Path)
     parser.add_argument("modules", nargs="+")
     parser.add_argument("--level", type=int, choices=(0, 1, 2), default=0)
+    parser.add_argument("--entry", help="follow direct calls from this zero-argument function")
     parser.add_argument("--preview", nargs=3, metavar=("SHAPE", "OLD", "NEW"))
     args = parser.parse_args()
     if args.preview and args.level != 2:
@@ -171,7 +207,7 @@ if __name__ == "__main__":
         compile_probe(work)
         try:
             project = args.project.resolve()
-            report = inspect(project, args.modules, work)
+            report = inspect(project, args.modules, work, args.entry)
             if args.preview and not report["diagnostics"]:
                 changes = preview(project, report, *args.preview)
                 report["candidatePatch"] = b"".join(patch(project, changes)).decode()

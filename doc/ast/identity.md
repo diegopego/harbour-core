@@ -305,3 +305,72 @@ de inclusão. Esta versão não exige anotações nas rotinas omitidas. A prévi
 é material para revisão. O próximo passo é integrar as declarações de fonte
 ao acompanhamento de chamadas do experimento 25 e testar o mesmo parâmetro
 recebendo contratos nominalmente diferentes.
+
+## Experimento 30 · DECLARE, chaves indiretas e índices de coleção
+
+A sintaxe que o programador vê e a declaração que chega ao compilador podem
+ter histórias diferentes. Há quatro casos que precisamos distinguir.
+
+| Fonte | O que ocorre nesta revisão |
+|---|---|
+| DECLARE Dobro( n AS NUMERIC ) AS NUMERIC | A gramática nativa declara a assinatura de função sem precisar de hbclass.ch |
+| DECLARE Caixa Ler() AS NUMERIC | A produção com ClassInfo declara a descrição de uma classe e seu método |
+| DECLARE variavel | O analisador léxico interpreta essa forma como PRIVATE |
+| DECLARE HASH Produto KEY "preco" AS NUMERIC | A regra experimental de syntax.ch consome a linha. Sem o cabeçalho, o teste direto produziu E0030 |
+
+A [gramática](../../src/compiler/harbour.y) contém as produções Declaration
+e ClassInfo. O [analisador léxico](../../src/compiler/complex.c) decide
+quando retornar PRIVATE. Em [hbclass.ch](../../include/hbclass.ch),
+CREATE CLASS, VAR e METHOD geram, entre outras coisas, _HB_CLASS e
+_HB_MEMBER e chamadas para construção da classe. O exemplo DECLARE HBClass
+está dentro de #if 0. A comparação dos .ppo mostrou que definir
+HB_CLS_NO_DECLARATIONS antes de incluir hbclass.ch remove inclusive
+DECLARE Dobro e anotações AS. AddMultiData e AddInline permaneceram.
+Na amostra com esse modo o analisador diagnosticou a perda das declarações.
+Isso não garante detectar toda combinação de regras de terceiros. Manter
+DECLARE HASH provisório até resolver o isolamento da sintaxe.
+
+### Qual parte de uma expressão precisa ser conhecida?
+
+Na [declaração do pedido](../../tests/ast/shapes/paths/order.ch), cliente
+é um hash de Cliente e itens é um array de hashes de Item. Cliente e Item
+possuem uma chave chamada preco. O fonte explicita o tipo dos elementos.
+O índice n escolhe uma posição. O nome do campo a buscar continua explícito.
+
+| Expressão | Política do protótipo |
+|---|---|
+| h[ "itens" ][ n ][ "preco" ] | A chave final pertence a Item |
+| h[ "itens", n, "preco" ] | Mesmo caminho na AST |
+| h[ "cliente" ][ "preco" ] | A chave final pertence a Cliente |
+| h[ "itens" ][ n ][ cChave ] | Chave dinâmica |
+| h[ "itens" ][ n ][ CHAVE ] com #define de string | Chave indireta, mesmo quando o texto é conhecido |
+| h[ "itens" ][ Executar() ][ "preco" ] | Expressão de índice fora do subconjunto atual |
+
+Uma constante do pré-processador pode ser determinada na compilação.
+A restrição experimental preserva a visibilidade das referências. O teste
+marca strings provenientes de #define ou tradução de um único token.
+Uma regra de comando que contém a própria chave literal em seu resultado
+pode continuar indexada pela origem no .ch. Estes mecanismos não cobrem
+todas as formas de produzir texto pelo pré-processador. O nível 1 avisa,
+o 2 impede a prévia. São níveis do analisador externo.
+
+O [teste](../../tests/ast/shapes/check_paths.py) liga a declaração de retorno
+de NovoPedido à entrada Consulta, em outro .prg. A função estática Repassar
+devolve o argumento. Ler recebe Pedido. Uma troca para um contrato nominal
+diferente com os mesmos campos produziu argument-contract-mismatch. A
+mudança de preco para valor em Item afetou a declaração, duas construções
+e uma leitura. As três referências de Cliente foram preservadas. Antes e
+depois, a execução com -gc0 e -gc3 produziu Ana 50 45.
+
+Na raiz do checkout Linux/GCC compilado, execute
+
+```sh
+python3 -B tests/ast/shapes/check_paths.py
+python3 -B tests/ast/shapes/source_contracts.py tests/ast/shapes/paths order.prg route.prg --entry Consulta --level 2 --preview Item preco valor
+```
+
+A análise assume o contrato de homogeneidade do array. Não prova que n é
+um índice válido nem que código externo preservou os elementos. A busca
+cobre os módulos selecionados, a configuração ativa, as rotinas contratadas
+e os caminhos diretos suportados a partir da entrada declarada. A operação
+produz uma prévia para revisão. A edição do teste ocorre em cópia temporária.

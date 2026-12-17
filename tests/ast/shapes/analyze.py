@@ -25,7 +25,9 @@ def analyze(project, spec, work, trees=None, prepared=None):
     fields, issues = [], []
     origins = defaultdict(set)
     for fieldspec in shapes.values():
-        if not set(fieldspec.values()) <= set(LITERALS.values()):
+        if any(t not in LITERALS.values() and not (
+                t.startswith(("HASH OF ", "ARRAY OF HASH OF ")) and t.split()[-1] in shapes)
+               for t in fieldspec.values()):
             raise ValueError("unknown scalar type")
     for module, signatures in spec["modules"].items():
         if prepared is None:
@@ -71,12 +73,22 @@ def analyze(project, spec, work, trees=None, prepared=None):
                 fields.append(dict(module=module, routine=routine, shape=shape, field=field,
                                    type=expected, source=src, access="write" if write else "read"))
                 if write:
-                    actual = LITERALS.get(write["kind"])
-                    if actual != expected:
-                        issue("wrong-type" if actual else "unknown-type", src,
-                              expected=expected, actual=actual)
+                    if expected.startswith("HASH OF "):
+                        constructor(write, expected.split()[-1])
+                    elif expected.startswith("ARRAY OF HASH OF "):
+                        if write["kind"] != "Array":
+                            issue("expected-array", src)
+                        else:
+                            for element in write["children"]:
+                                constructor(element, expected.split()[-1])
+                    else:
+                        actual = LITERALS.get(write["kind"])
+                        if actual != expected:
+                            issue("wrong-type" if actual else "unknown-type", src,
+                                  expected=expected, actual=actual)
+                return expected
 
-            def constructor(node):
+            def constructor(node, owner):
                 if node["kind"] != "Hash":
                     issue("unknown-result")
                     return
@@ -87,25 +99,41 @@ def analyze(project, spec, work, trees=None, prepared=None):
                     if field in seen:
                         issue("duplicate-field", key.get("source"))
                     seen.add(field)
-                    record(result, key, None, pair["value"])
-                for missing in sorted(shapes[result].keys() - seen):
-                    issue("missing-field", field=missing, shape=result)
+                    record(owner, key, None, pair["value"])
+                for missing in sorted(shapes[owner].keys() - seen):
+                    issue("missing-field", field=missing, shape=owner)
 
             def visit(node, write=None):
                 kind = node["kind"]
                 if kind == "VariableAt":
                     base, indexes = node["children"]
                     keys = indexes["children"]
-                    if base["kind"] != "Variable" or len(keys) != 1:
+                    if base["kind"] != "Variable" or not keys:
                         issue("unsupported-index")
                         return
                     name = base["name"]
                     shape = env.get(name["value"])
-                    key = keys[0]
                     if not shape:
                         issue("unknown-receiver", name.get("source"))
                         return
-                    record(shape, key, name.get("source"), write)
+                    path = "HASH OF " + shape
+                    for index, key in enumerate(keys):
+                        last = index + 1 == len(keys)
+                        if path.startswith("ARRAY OF HASH OF "):
+                            if key["kind"] not in ("Integer", "Variable"):
+                                issue("unsupported-array-index", name.get("source"))
+                                return
+                            if last and write:
+                                constructor(write, path.split()[-1])
+                            path = path[len("ARRAY OF "):]
+                        elif path.startswith("HASH OF "):
+                            path = record(path.split()[-1], key, name.get("source"),
+                                          write if last else None)
+                            if path is None:
+                                return
+                        else:
+                            issue("index-on-scalar", name.get("source"))
+                            return
                 elif kind == "Variable":
                     if node["name"]["value"] in env:
                         issue("escaping-hash", node["name"].get("source"))
@@ -129,7 +157,7 @@ def analyze(project, spec, work, trees=None, prepared=None):
                     visit(stmt["right"])
                 elif kind == "Return":
                     if result:
-                        constructor(stmt["children"][0])
+                        constructor(stmt["children"][0], result)
                     else:
                         visit(stmt)
                 else:
