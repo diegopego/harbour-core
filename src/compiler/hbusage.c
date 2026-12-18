@@ -133,7 +133,10 @@ void hb_compPrintModes( HB_COMP_DECL )
       "\n                          3/also reject message sends (-kf)",
       "\n          t[0-2|-]        primitive returns: 0/off, 1/warn literals, 2/enforce (-kt)",
 #ifdef HB_COMPARE_TEST
-      "\n          e[0-2]          explicit comparisons in owned sources: off/warn/reject",
+      "\n          a[0-2]          assignment with = in owned sources: off/warn/reject",
+      "\n          l[0-2]          comparisons = != <> # in owned sources: off/warn/reject",
+      "\n          q[0-2]          comparison == in owned sources: off/warn/reject",
+      "\n          e[0-2]          set both comparison levels (l and q)",
 #endif
       "\n          p[-]            reject PRIVATE declarations",
       "\n          ?               this info",

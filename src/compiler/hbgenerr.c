@@ -110,7 +110,9 @@ const char * const hb_comp_szErrors[] =
    "Object construct '%s' disabled by -kf",
    "Function '%s' must return %s"
 #ifdef HB_COMPARE_TEST
-   , "Comparison '%s' disabled by -ke2 at byte %s. Use an explicit function"
+   , "Comparison '%s' disabled at byte %s. Use an explicit function (-kl2)"
+   , "Exact comparison '%s' disabled at byte %s. Use an explicit function (-kq2)"
+   , "Assignment '%s' disabled at byte %s. Use := (-ka2)"
 #endif
 };
 
@@ -158,7 +160,9 @@ const char * const hb_comp_szWarnings[] =
    "0Object construct '%s' would be rejected by %s",
    "0Function '%s' must return %s"
 #ifdef HB_COMPARE_TEST
-   , "0Comparison '%s' at byte %s. Use an explicit function (-ke2)"
+   , "0Comparison '%s' at byte %s. Use an explicit function (-kl2)"
+   , "0Exact comparison '%s' at byte %s. Use an explicit function (-kq2)"
+   , "0Assignment '%s' at byte %s. Use := (-ka2)"
 #endif
 };
 

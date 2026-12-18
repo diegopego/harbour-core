@@ -138,7 +138,11 @@ HB_EXTERN_BEGIN
 #define HB_COMP_ERR_RETURN_CONTRACT             82
 #ifdef HB_COMPARE_TEST
 #define HB_COMP_ERR_COMPARISON                  83
+#define HB_COMP_ERR_EXACT_COMPARISON            84
+#define HB_COMP_ERR_IMPLICIT_ASSIGNMENT         85
 #define HB_COMP_WARN_COMPARISON                 38
+#define HB_COMP_WARN_EXACT_COMPARISON           39
+#define HB_COMP_WARN_IMPLICIT_ASSIGNMENT        40
 #endif
 
 #define HB_COMP_WARN_AMBIGUOUS_VAR              1

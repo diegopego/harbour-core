@@ -2070,3 +2070,50 @@ o alcance da restrição ampla. Não constitui evidência de 1.651 erros.
 Investigar configurações independentes para igualdade exata, comparações
 dependentes de SET EXACT e atribuição. Considerar um manifesto de fontes
 gerenciado pelo hbmk2 antes de promover a experiência a recurso estável.
+
+### 74 — Três políticas de operadores no código da aplicação
+
+O piloto da seção 73 agora separa as três decisões. Cada nível pode
+ser 0 (desligado, padrão), 1 (aviso) ou 2 (erro). Os nomes das opções
+continuam experimentais, exclusivos do build --compare.
+
+| Opção | O que aciona a regra | Aviso | Erro |
+|---|---|---|---|
+| -ka | Atribuição escrita com =, inclusive em FOR | W0040 | E0085 |
+| -kl | Comparação com =, !=, <> ou # | W0038 | E0083 |
+| -kq | Igualdade exata com == | W0039 | E0084 |
+
+-ke continua ajustando as duas regras de comparação de uma vez.
+A última configuração de cada regra prevalece. Por exemplo, -ke1 -kq0
+avisa sobre a igualdade comum e suas negações, permitindo a igualdade
+exata. No piloto anterior, a igualdade exata também usava W0038/E0083.
+Agora tem códigos próprios. O nível geral -es2 continua afetando avisos.
+
+    python3 -B tests/ast/check_comparisons.py
+    d=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$d" --compare
+    cd tests/ast/comparisons
+    "$d/bindings" --own=operators.prg --own=business.ch operators.prg -n -gh -ka1 -kl1 -kq0 -o"$d/operators.hrb"
+
+Em operators.prg, na expressão `result = a = b`, a atribuição está na
+coluna 11 e a comparação na coluna 15, em bytes, começando por 1.
+O parser resolve os papéis. O PP identifica o arquivo proprietário do
+operador. O teste inclui uma escrita definida em business.ch e uma
+comparação em vendor/api.ch dentro da mesma instrução. Apenas a primeira
+entrou no escopo selecionado.
+
+O teste percorre as 27 combinações, verifica a geração ou supressão do
+HRB, os códigos de diagnóstico e o efeito de opções sobrepostas. A
+aplicação main.prg foi compilada com as três regras em erro. O módulo
+compare.prg também foi selecionado, com -ka2 -kl2 -kq0 para que possa
+implementar a igualdade exata. A biblioteca de terceiros foi ligada
+separadamente e permaneceu intacta.
+
+Foram 646 avisos de igualdade comum ou desigualdade, 1.005 de igualdade
+exata e zero de atribuição com = nos 74 PRGs selecionados. A contagem
+inclui qualquer tipo de operando. Não indica a quantidade de comparações
+parciais de strings realmente executadas. Os HRBs permaneceram iguais
+ao controle. O hbtest recompilado com as três políticas em aviso e -es0
+passou nas 5.033 verificações. Ainda falta validar a regeneração com Bison.
+A próxima etapa da AST é disponibilizar o vínculo semântico junto da
+origem da expressão para consumidores do projeto.

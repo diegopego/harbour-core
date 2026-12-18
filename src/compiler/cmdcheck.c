@@ -541,11 +541,22 @@ static const char * hb_compChkParseSwitch( HB_COMP_DECL, const char * szSwitch,
                      break;
 
 #ifdef HB_COMPARE_TEST
-                  case 'E':
+                  case 'A':
+                  case 'L':
+                  case 'Q':
+                  case 'E':   /* compatibility shorthand for both comparisons */
                      if( *szSwPtr >= '0' && *szSwPtr <= '2' )
-                        HB_COMP_PARAM->iComparisonLevel = *szSwPtr++ - '0';
+                     {
+                        int level = *szSwPtr++ - '0';
+                        if( ch == 'A' )
+                           HB_COMP_PARAM->iAssignmentLevel = level;
+                        if( ch == 'L' || ch == 'E' )
+                           HB_COMP_PARAM->iLooseLevel = level;
+                        if( ch == 'Q' || ch == 'E' )
+                           HB_COMP_PARAM->iExactLevel = level;
+                     }
                      else
-                        hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'F', HB_COMP_ERR_BADOPTION, "-ke", NULL );
+                        hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'F', HB_COMP_ERR_BADOPTION, szSwPtr - 1, NULL );
                      break;
 #endif
                   case 'T':

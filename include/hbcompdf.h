@@ -863,7 +863,9 @@ typedef struct _HB_COMP
    HB_BOOL           fMeaningful;         /* do not generate warnings about meaningless expression usage */
    HB_BOOL           fINCLUDE;            /* use INCLUDE envvar as header path (default) */
 #ifdef HB_COMPARE_TEST
-   int               iComparisonLevel;
+   int               iLooseLevel;
+   int               iExactLevel;
+   int               iAssignmentLevel;
 #endif
    int               iDynamicLevel;       /* -kn0 off, -kn1 warn, -kn2 reject */
    HB_BOOL           fNoPrivate;          /* -kp */

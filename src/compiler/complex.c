@@ -545,11 +545,8 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
    }
 
    pToken = hb_pp_tokenGet( pLex->pPP );
-#ifdef HB_COMPARE_TEST
+#if defined( HB_COMPARE_TEST ) || defined( HB_LINT_TEST )
    yylval_ptr->origin = pToken ? pToken->origin : 0;
-#endif
-#ifdef HB_LINT_TEST
-   yylval_ptr->lintId = pToken ? pToken->origin : 0;
 #endif
 #ifdef HB_COMP_BINDING_TEST
    yylval_ptr->joinId = pToken ? pToken->joinId : 0;

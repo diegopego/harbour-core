@@ -27,7 +27,7 @@ HB_SIZE hb_cmpOrigin( void * cargo, const char * file, int line, HB_SIZE col,
    PHB_COMP comp = ( PHB_COMP ) cargo;
    HB_CMP_RUN * run = ( HB_CMP_RUN * ) comp->cargo;
    HB_CMP_SITE * site;
-   if( ! comp->iComparisonLevel || ! run )
+   if( ! run || ( ! comp->iLooseLevel && ! comp->iExactLevel && ! comp->iAssignmentLevel ) )
       return 0;
    if( ! run->last || strcmp( file, run->last ) != 0 )
    {
@@ -61,11 +61,10 @@ HB_SIZE hb_cmpOrigin( void * cargo, const char * file, int line, HB_SIZE col,
    return run->used;
 }
 
-PHB_EXPR hb_cmpObserve( HB_COMP_DECL, PHB_EXPR expr, HB_SIZE origin )
+static void hb_cmpReport( HB_COMP_DECL, HB_SIZE origin, int level, int warning, int error )
 {
    HB_CMP_RUN * run = ( HB_CMP_RUN * ) HB_COMP_PARAM->cargo;
-   if( origin && run && origin <= run->used &&
-       ( expr->ExprType == HB_EO_EQUAL || expr->ExprType == HB_EO_EQ || expr->ExprType == HB_EO_NE ) )
+   if( level && origin && run && origin <= run->used )
    {
       HB_CMP_SITE * site = &run->sites[ origin - 1 ];
       const char * module = HB_COMP_PARAM->currModule;
@@ -74,13 +73,33 @@ PHB_EXPR hb_cmpObserve( HB_COMP_DECL, PHB_EXPR expr, HB_SIZE origin )
       hb_snprintf( col, sizeof( col ), "%lu", ( unsigned long ) site->col + 1 );
       HB_COMP_PARAM->currModule = site->file;
       HB_COMP_PARAM->currLine = site->line;
-      if( HB_COMP_PARAM->iComparisonLevel == 1 )
-         hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', HB_COMP_WARN_COMPARISON, site->spelling, col );
-      else if( HB_COMP_PARAM->iComparisonLevel == 2 )
-         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_COMPARISON, site->spelling, col );
+      if( level == 1 )
+         hb_compGenWarning( HB_COMP_PARAM, hb_comp_szWarnings, 'W', warning, site->spelling, col );
+      else
+         hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', error, site->spelling, col );
       HB_COMP_PARAM->currModule = module;
       HB_COMP_PARAM->currLine = line;
    }
+}
+
+/* Only the grammar can distinguish an assignment from comparison. */
+void hb_cmpAssignment( HB_COMP_DECL, HB_SIZE origin )
+{
+   HB_CMP_RUN * run = ( HB_CMP_RUN * ) HB_COMP_PARAM->cargo;
+   if( origin && run && origin <= run->used &&
+       strcmp( run->sites[ origin - 1 ].spelling, "=" ) == 0 )
+      hb_cmpReport( HB_COMP_PARAM, origin, HB_COMP_PARAM->iAssignmentLevel,
+                    HB_COMP_WARN_IMPLICIT_ASSIGNMENT, HB_COMP_ERR_IMPLICIT_ASSIGNMENT );
+}
+
+PHB_EXPR hb_cmpObserve( HB_COMP_DECL, PHB_EXPR expr, HB_SIZE origin )
+{
+   if( expr->ExprType == HB_EO_EQUAL || expr->ExprType == HB_EO_NE )
+      hb_cmpReport( HB_COMP_PARAM, origin, HB_COMP_PARAM->iLooseLevel,
+                    HB_COMP_WARN_COMPARISON, HB_COMP_ERR_COMPARISON );
+   else if( expr->ExprType == HB_EO_EQ )
+      hb_cmpReport( HB_COMP_PARAM, origin, HB_COMP_PARAM->iExactLevel,
+                    HB_COMP_WARN_EXACT_COMPARISON, HB_COMP_ERR_EXACT_COMPARISON );
    return expr;
 }
 
@@ -103,7 +122,7 @@ int hb_cmpMain( int argc, char ** argv )
    }
    if( ! run.count )
    {
-      fputs( "Usage: compare --own=file [--own=file ...] module.prg [-ke0|-ke1|-ke2]\n", stderr );
+      fputs( "Usage: compare --own=file [--own=file ...] module.prg [-ka0..2] [-kl0..2] [-kq0..2] [-ke0..2]\n", stderr );
       goto cleanup;
    }
    argv[ run.count ] = argv[ 0 ];

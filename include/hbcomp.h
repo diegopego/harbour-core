@@ -76,6 +76,9 @@ extern PHB_EXPR hb_cmpObserve( HB_COMP_DECL, PHB_EXPR, HB_SIZE );
 extern HB_SIZE hb_lintOrigin( void *, const char *, int, HB_SIZE, HB_SIZE );
 extern void hb_lintAssignment( void *, HB_SIZE );
 #  define HB_LINT_ASSIGN( id ) do { if( HB_COMP_PARAM->cargo ) hb_lintAssignment( HB_COMP_PARAM->cargo, id ); } while( 0 )
+#elif defined( HB_COMPARE_TEST )
+extern void hb_cmpAssignment( HB_COMP_DECL, HB_SIZE );
+#  define HB_LINT_ASSIGN( id ) hb_cmpAssignment( HB_COMP_PARAM, id )
 #else
 #  define HB_LINT_ASSIGN( id ) do {} while( 0 )
 #endif
@@ -112,10 +115,8 @@ extern void hb_lintAssignment( void *, HB_SIZE );
 extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
 #else
 #  define HB_COMP_AT_ORIGIN( id, action ) action
-#  if defined( HB_COMPARE_TEST )
+#  if defined( HB_COMPARE_TEST ) || defined( HB_LINT_TEST )
 #     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE origin; }
-#  elif defined( HB_LINT_TEST )
-#     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE lintId; }
 #  else
 #     define HB_COMP_LEX_STRING const char * string
 #  endif
