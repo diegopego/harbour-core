@@ -1,6 +1,7 @@
 """Native compiler events, Harbour observer and HRB parity on Linux/GCC."""
 from collections import Counter
 import json
+import os
 import re
 from pathlib import Path
 import shutil
@@ -8,7 +9,7 @@ import subprocess
 import tempfile
 
 from hbp_profile import BIN, discover
-from routine_preview import preview
+from routine_preview import ScanCache, preview, scan
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -29,7 +30,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 4, "event": "begin"}
+    assert events[0] == {"version": 5, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -87,7 +88,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":4', b'"version":5')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":5', b'"version":6')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])
@@ -247,6 +248,7 @@ with tempfile.TemporaryDirectory() as temp:
                    "uhttpd_CookieNew", "uhttpd_CreateCookie")
     assert plan["status"] == "preview", plan
     assert [e["site"][0] for e in plan["edits"]] == ["_cookie.prg", "_session.prg"]
+    http_plan = plan
     print("OK shared-origin conflict, capture after rename, CH deduplication, DO and HTTP preview")
     # One argument feeds a direct call, a displayed string and a method.
     roles_dir = DEMO / "roles"
@@ -283,6 +285,42 @@ with tempfile.TemporaryDirectory() as temp:
         else:
             assert plan["status"] == "preview" and len(plan["edits"]) == 2, plan
     print("OK shared call/text/selector, three string markers and independent literal selector")
+    # Use the compiler's opened files, including empty and transitive headers.
+    cached = work / "cached"
+    shutil.copytree(demo, cached, ignore=shutil.ignore_patterns(".hbmk"))
+    header = cached / "dispatch.ch"
+    header.write_bytes(b'#include "nested.ch"\n' + header.read_bytes())
+    nested = cached / "nested.ch"
+    nested.write_bytes(b"")
+    profile = discover(cached / "example.hbp")
+    session = ScanCache()
+
+    def verify(expected):
+        actual = scan(work, cached, profile, session)
+        assert session.rebuilt == list(expected), (session.rebuilt, expected)
+        assert actual == scan(work, cached, profile)
+        return actual[0]
+
+    verify(profile.modules)
+    verify([])
+    nested.write_bytes(b"// now a comment only\n")
+    verify(profile.modules[:3])
+    service = cached / "service.prg"
+    timestamp = service.stat().st_mtime_ns
+    service.write_bytes(service.read_bytes().replace(b"Price", b"Other"))
+    os.utime(service, ns=(timestamp, timestamp))
+    changed = verify(["service.prg"])
+    assert any(owner == "app.prg" and name == "PRICE" and status == "external"
+               for _, owner, _, name, status, _ in changed)
+    header.write_bytes(header.read_bytes().replace(b'Price()', b'Other()'))
+    verify(profile.modules[:3])
+    # File creation can change include resolution even when no input changed.
+    (cached / "new.ch").write_bytes(b"")
+    verify(profile.modules)
+    verify([])
+    assert preview(work, ROOT / "extras/httpsrv/uhttpd.hbp", "_cookie.prg",
+                   "uhttpd_CookieNew", "uhttpd_CreateCookie", incremental=False, compact=False) == http_plan
+    print("OK incremental vs full, empty nested CH, same timestamp, external rebinding, new file")
     resolutions = Counter()
     cross = 0
     bindings = Counter()

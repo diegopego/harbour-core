@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from functools import cache
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -27,7 +28,67 @@ def build(work):
         "-o" + str(work / "indexer"), "-q0", "-quiet", cwd=ROOT / "tests/ast/hooks")
 
 
-def scan(tools, folder, profile):
+class ScanCache:
+    """One private project copy. Fixed compiler, environment and external include roots."""
+
+    def __init__(self, compact=True):
+        self.compact = compact
+        self.context = None
+        self.units = {}
+
+    def begin(self, tools, folder, profile):
+        # A new file may shadow a previously resolved header or satisfy a DO.
+        names = frozenset(p.relative_to(folder) for p in folder.rglob("*") if p.is_file())
+        context = tools, folder, profile, names
+        if context != self.context:
+            self.units.clear()
+            self.context = context
+        self.rebuilt = []
+        self.digests = {}
+
+    def digest(self, path):
+        if path not in self.digests:
+            self.digests[path] = hashlib.sha256(path.read_bytes()).digest()
+        return self.digests[path]
+
+    def load(self, module, folder, log, compile_unit):
+        if module in self.units:
+            inputs, data, events = self.units[module]
+            if all(p.is_file() and self.digest(p) == value for p, value in inputs.items()):
+                log.write_bytes(data)
+                return events
+        self.rebuilt.append(module)
+        log.unlink(missing_ok=True)
+        compile_unit()
+        data = log.read_bytes()
+        lines = data.splitlines(keepends=True)
+        events = [json.loads(line) for line in lines]
+        if (not events or events[0] != {"version": 5, "event": "begin"} or
+                events[-1]["event"] != "commit"):
+            raise ValueError("expected committed compiler stream v5")
+        paths = {(folder / e["file"]).resolve(strict=True) for e in events if e["event"] == "input"}
+        if (folder / module).resolve() not in paths:
+            raise ValueError("missing compiler input for " + module)
+        if self.compact:
+            # Forward original records byte for byte. The Harbour resolver only
+            # consumes routines and their call sites. Keep all roles for the planner.
+            ids = {e["origin"] for e in events if e["event"] in ("routineUse", "routine")}
+            data = b"".join(line for line, e in zip(lines, events)
+                            if e["event"] in ("begin", "commit", "routineUse", "routine")
+                            or (e["event"] == "source" and e["id"] in ids))
+            log.write_bytes(data)
+        # Keep only sources referenced by the planner, never expression trees.
+        kinds = ("routine", "role", "declaration", "binding")
+        ids = {e["origin"] for e in events if e["event"] in kinds}
+        events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
+        self.units[module] = {p: self.digest(p) for p in paths}, data, events
+        return events
+
+
+def scan(tools, folder, profile, session=None):
+    if session is None:
+        session = ScanCache(compact=False)
+    session.begin(tools, folder, profile)
     roles = defaultdict(list)
     logs, definitions, uses, variables = [], {}, [], defaultdict(list)
     # hbmk2 gives one compiler working directory for all of these modules.
@@ -46,13 +107,13 @@ def scan(tools, folder, profile):
 
     for i, module in enumerate(profile.modules, 1):
         log = folder.parent / f"{i}.jsonl"
-        log.unlink(missing_ok=True)
-        run(tools / "bindings", log, module, *options, *includes, "-gh", "-q0",
-            "-o" + str(folder.parent / "unit.hrb"), cwd=folder)
+
+        def compile_unit():
+            run(tools / "bindings", log, module, *options, *includes, "-gh", "-q0",
+                "-o" + str(folder.parent / "unit.hrb"), cwd=folder)
+
+        events = session.load(module, folder, log, compile_unit)
         logs.append(log)
-        events = [json.loads(line) for line in log.read_bytes().splitlines()]
-        if events[0] != {"version": 4, "event": "begin"}:
-            raise ValueError("role-aware preview requires compiler stream v4")
         sources = {e["id"]: location(e) for e in events if e["event"] == "source"}
         for e in events:
             if e["event"] == "routine" and e["kind"] in ("static", "public", "local"):
@@ -73,7 +134,7 @@ def scan(tools, folder, profile):
             for site, module, role, name, status, targets in uses], variables, roles
 
 
-def preview(tools, project, module, old, new):
+def preview(tools, project, module, old, new, *, incremental=True, compact=True):
     project = project.resolve(strict=True)
     if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", new):
         raise ValueError("preview expects an ASCII replacement")
@@ -91,7 +152,8 @@ def preview(tools, project, module, old, new):
         profile = discover(folder / project.name)
         if profile.exports:
             raise ValueError("HBX exports not supported")
-        before, variables, roles = scan(tools, folder, profile)
+        session = ScanCache(compact=compact)
+        before, variables, roles = scan(tools, folder, profile, session)
         matches = [targets[0] for _, owner, role, name, _, targets in before
                    if (owner, role, name) == (module, "definition", old)]
         if len(matches) != 1:
@@ -134,7 +196,9 @@ def preview(tools, project, module, old, new):
             lines[line - 1] = data[:col] + new.encode("ascii") + data[col + size:]
         for path, lines in files.items():
             path.write_bytes(b"\n".join(lines))
-        after, other, after_roles = scan(tools, folder, profile)
+        if not incremental:
+            session = ScanCache(compact=compact)
+        after, other, after_roles = scan(tools, folder, profile, session)
 
         def moved(site):
             if not site:

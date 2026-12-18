@@ -2321,3 +2321,44 @@ A política restringe esta prévia e não proíbe a construção no compilador.
 Paridade em 74 HRBs nos seis projetos e 5.033 verificações do hbtest.
 As ações de harbour.y e harbour.yyc foram sincronizadas manualmente.
 Falta regenerar com Bison.
+
+### 80 — Reanálise incremental dentro da prévia
+
+O PP já comunica os arquivos abertos a hb_pp_fileIncluded. O fluxo
+experimental v5 expõe cada entrada da lista como input, inclusive o PRG
+e cabeçalhos sem tokens. O planejador guarda o SHA-256 do conteúdo das
+entradas por módulo. A verificação da cópia editada recompila os módulos
+com entradas alteradas e reaproveita os restantes. Uma mudança no perfil
+ou no conjunto de arquivos da cópia invalida toda a sessão, pois um
+arquivo novo pode mudar a resolução de um include. A consulta em Harbour
+sempre cruza as rotinas do projeto inteiro. Uma definição pública pode
+mudar o destino de chamadas em módulos cujo próprio texto não mudou.
+
+A entrada reduzida do resolvedor contém os eventos originais de rotina,
+uso e respectivas origens, com início e fim do fluxo. A prévia continua
+comparando variáveis e papéis do PP. O compilador ainda produz o fluxo
+completo. Nenhuma regra de sintaxe é interpretada no cache.
+
+Em tests/ast/check_hooks.py, para quatro PRGs, foram recompilados zero
+sem alteração, três ao alterar um CH transitivo inicialmente vazio, um
+ao mudar somente service.prg preservando tamanho e data, três ao alterar
+dispatch.ch e quatro ao criar um arquivo. Em cada passo os resultados
+foram comparados aos da análise completa. Uma chamada em app.prg passou
+a externa depois da mudança em service.prg sem recompilar app.prg.
+
+Reprodução em Linux/GCC com python3 -B tests/ast/bench_routine_preview.py.
+Prévia de uhttpd_CookieNew para uhttpd_CreateCookie no servidor HTTP,
+oito execuções por configuração em ordem rotativa, mesma prévia nas 32.
+Medianas locais em ms, incluindo cópia e análise inicial, sem construir
+as ferramentas dentro do intervalo medido.
+
+| Análise da cópia editada | Fluxo completo no resolvedor | Entrada reduzida |
+| --- | ---: | ---: |
+| Completa | 653 | 507 |
+| Incremental | 530 | 380,5 |
+
+O cache dura uma prévia. Não altera o hbmk2 e não é um índice persistente
+de editor. Pressupõe cópia privada sem escritas concorrentes, ambiente,
+ferramentas e caminhos de busca externos estáveis. O teste não cobre
+mudanças de relógio em macros dependentes de tempo. O custo da primeira
+análise permanece, assim como o de cruzar novamente os símbolos.

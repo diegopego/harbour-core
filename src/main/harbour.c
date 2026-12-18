@@ -128,7 +128,7 @@ int main( int argc, char * argv[] )
    /* Experimental CLI runs one compiler in one process per stream. */
    if( argc < 3 || ( hb_compAstStream = fopen( argv[ 1 ], "wx" ) ) == NULL )
       return 1;
-   fputs( "{\"version\":4,\"event\":\"begin\"}\n", hb_compAstStream );
+   fputs( "{\"version\":5,\"event\":\"begin\"}\n", hb_compAstStream );
    argv[ 1 ] = argv[ 0 ];
    iResult = hb_compMain( argc - 1, ( const char * const * ) argv + 1 );
    if( ! iResult )

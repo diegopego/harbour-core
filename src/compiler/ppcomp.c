@@ -408,6 +408,9 @@ static void hb_pp_fileIncluded( void * cargo, const char * szFileName )
       pIncFilePtr = &( *pIncFilePtr )->pNext;
    }
 
+#ifdef HB_AST_HOOK_TEST
+   hb_compAstInput( szFileName );
+#endif
    iLen = ( int ) strlen( szFileName );
    pIncFile = ( PHB_INCLST ) hb_xgrab( sizeof( HB_INCLST ) + iLen );
    pIncFile->pNext = NULL;

@@ -101,6 +101,13 @@ void hb_compAstBinding( HB_SIZE symbol, HB_SIZE node, HB_SIZE origin, int scope,
    fputs( "}\n", hb_compAstStream );
 }
 
+void hb_compAstInput( const char * file )
+{
+   fputs( "{\"event\":\"input\",\"file\":", hb_compAstStream );
+   hb_astString( file );
+   fputs( "}\n", hb_compAstStream );
+}
+
 void hb_compAstSource( HB_SIZE id, const char * file, int line, HB_SIZE col, HB_SIZE len )
 {
    fprintf( hb_compAstStream, "{\"event\":\"source\",\"id\":%lu,\"file\":", ( unsigned long ) id );
