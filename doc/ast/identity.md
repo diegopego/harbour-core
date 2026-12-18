@@ -2192,3 +2192,47 @@ Próxima prova para o planejador de edição: reunir os destinos por trecho
 físico em todos os módulos, mostrar as expansões afetadas e comparar os
 vínculos antes e depois em cópia. Neste exemplo uma saída manual é passar
 o nome explicitamente pela regra DISPATCH nos pontos de uso.
+
+### 77 — Backlog de isolamento de variáveis PUBLIC e PRIVATE
+
+Para aplicações que optarem pela política, tratar a criação de variáveis
+PUBLIC e PRIVATE como prática a isolar em módulos de adaptação. A permissão
+deve ser explícita no próprio PRG, antes do primeiro token de código, sem
+propagação por cabeçalhos ou para o próximo PRG. A interface do adaptador
+pode expor funções públicas comuns. A restrição é sobre variáveis.
+
+Prova de referência no compilador deste fork com harbour -n -kp -q0 -gh.
+Cada linha abaixo foi compilada separadamente dentro de PROCEDURE Sample().
+
+| Trecho | Resultado atual |
+| --- | --- |
+| PRIVATE x | E0080 |
+| PUBLIC x | Compila |
+| __mvPublic( "X" ) | Compila |
+| m->x := 1 | Compila |
+| MEMVAR x | Compila |
+| PARAMETERS x | Compila |
+
+Com PRIVATE x, #pragma ALLOWPRIVATE(ON) no início do PRG liberou o uso.
+O mesmo pragma em permit.ch incluído na primeira linha gerou E0024 no
+cabeçalho e E0080 no PRG. A gramática encaminha PUBLIC a __MVPUBLIC e
+PRIVATE a __MVPRIVATE. O teste atual em hb_compGenPushFunCall só verifica
+a segunda rotina.
+
+Critérios para a próxima experiência:
+
+- Manter a política desligada por padrão e oferecer aviso e bloqueio.
+  Preservar o significado atual de -kp e de ALLOWPRIVATE. A permissão
+  para PRIVATE não deve liberar PUBLIC implicitamente.
+- Testar comandos, chamadas diretas e expansões de CH. Compilar dois PRGs
+  juntos e separadamente, invertendo a ordem, para verificar o isolamento.
+- Medir separadamente criação, escrita e leitura de memvars, inclusive
+  PARAMETERS e acessos indiretos. Uma declaração MEMVAR por si só não
+  identifica se o valor em execução é público ou privado. Investigar uma
+  política de acesso para evitar que o estado escape do adaptador.
+- Excluir os módulos autorizados da edição automática e manter as chamadas
+  à fachada visíveis nas consultas do projeto. Aplicar a política aos
+  módulos escolhidos pela aplicação, sem impor migração às dependências.
+
+Esta anotação não implementa um novo flag. A prova de destinos por origem
+da seção 76 continua como próxima tarefa da refatoração.
