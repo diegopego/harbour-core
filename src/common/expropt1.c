@@ -1420,6 +1420,9 @@ static PHB_CBVAR hb_compExprCBVarNew( const char * szVarName, HB_BYTE bType, con
    HB_TRACE( HB_TR_DEBUG, ( "hb_compExprCBVarNew(%s)", szVarName ) );
 
    pVar = ( PHB_CBVAR ) hb_xgrab( sizeof( HB_CBVAR ) );
+#ifdef HB_AST_HOOK_TEST
+   pVar->astOrigin = 0;
+#endif
 
    pVar->szName = szVarName;
    pVar->bType  = bType;

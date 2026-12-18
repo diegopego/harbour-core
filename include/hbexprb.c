@@ -2928,6 +2928,9 @@ static HB_EXPR_FUNC( hb_compExprUseAssign )
 #if defined( HB_COMP_BINDING_TEST ) && ! defined( HB_MACRO_SUPPORT )
             /* Keep the read occurrence before the right subtree is freed. */
             pSelf->value.asOperator.pLeft->foldedOrigin = pExpr->value.asOperator.pLeft->origin;
+#ifdef HB_AST_HOOK_TEST
+            pSelf->value.asOperator.pLeft->foldedNode = pExpr->value.asOperator.pLeft->astNode;
+#endif
 #endif
             /* NOTE: direct type change */
             switch( pExpr->ExprType )
@@ -4551,7 +4554,7 @@ static HB_BOOL hb_compExprCodeblockPush( PHB_EXPR pSelf, int iEarlyEvalPass, HB_
       pVar = pSelf->value.asCodeblock.pLocals;
       while( pVar )
       {
-         hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, pVar->szFromClass ) );
+         HB_AST_CB_DECLARE( pVar, hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, pVar->szFromClass ) ) );
          pVar = pVar->pNext;
       }
    }

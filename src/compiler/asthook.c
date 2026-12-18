@@ -19,6 +19,55 @@ static void hb_astString( const char * text )
    fputc( '"', hb_compAstStream );
 }
 
+/* These IDs are local to a compiler stream, never pointer values.
+ * A single PP origin may be expanded into several distinct declarations. */
+PHB_EXPR hb_compAstBlockParam( PHB_EXPR block, HB_SIZE origin )
+{
+   PHB_CBVAR var = block->value.asCodeblock.pLocals;
+   while( var->pNext )
+      var = var->pNext;
+   var->astOrigin = origin;
+   return block;
+}
+
+void hb_compAstDeclaration( HB_COMP_DECL, PHB_HVAR var, HB_USHORT slot )
+{
+   PHB_HFUNC owner = HB_COMP_PARAM->functions.pLast;
+   HB_BOOL block = ! owner->szName;
+   HB_BOOL param = HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER;
+   const char * kind;
+   if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_TH_STATIC )
+      kind = "threadStatic";
+   else if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_STATIC )
+      kind = "static";
+   else if( block )
+      kind = param ? "blockParameter" : "blockLocal";
+   else
+      kind = param ? "parameter" : "local";
+   while( owner && ! owner->szName )
+      owner = owner->pOwner;
+   var->astSymbol = ++HB_COMP_PARAM->pLex->astSymbols;
+   fprintf( hb_compAstStream, "{\"event\":\"declaration\",\"symbol\":%lu,\"origin\":%lu,"
+            "\"slot\":%u,\"kind\":\"%s\",\"owner\":",
+            ( unsigned long ) var->astSymbol, ( unsigned long ) HB_COMP_PARAM->pLex->activeOrigin,
+            ( unsigned ) slot, kind );
+   hb_astString( owner ? owner->szName : "" );
+   fputs( ",\"name\":", hb_compAstStream );
+   hb_astString( var->szName );
+   fputs( "}\n", hb_compAstStream );
+}
+
+void hb_compAstBinding( HB_SIZE symbol, HB_SIZE node, HB_SIZE origin, int scope,
+                        int slot, const char * name, HB_BOOL folded )
+{
+   fprintf( hb_compAstStream, "{\"event\":\"binding\",\"symbol\":%lu,\"node\":%lu,"
+            "\"origin\":%lu,\"scope\":%d,\"slot\":%d,\"captured\":%s,\"folded\":%s,\"name\":",
+            ( unsigned long ) symbol, ( unsigned long ) node, ( unsigned long ) origin,
+            scope, slot, scope == HB_VS_CBLOCAL_VAR ? "true" : "false", folded ? "true" : "false" );
+   hb_astString( name );
+   fputs( "}\n", hb_compAstStream );
+}
+
 void hb_compAstSource( HB_SIZE id, const char * file, int line, HB_SIZE col, HB_SIZE len )
 {
    fprintf( hb_compAstStream, "{\"event\":\"source\",\"id\":%lu,\"file\":", ( unsigned long ) id );
@@ -96,7 +145,8 @@ static void hb_astExpr( PHB_EXPR expr, unsigned depth )
    }
    else if( expr->ExprType == HB_ET_VARIABLE )
    {
-      fprintf( hb_compAstStream, "{\"kind\":\"variable\",\"origin\":%lu,\"name\":", ( unsigned long ) expr->origin );
+      fprintf( hb_compAstStream, "{\"kind\":\"variable\",\"node\":%lu,\"origin\":%lu,\"name\":",
+               ( unsigned long ) expr->astNode, ( unsigned long ) expr->origin );
       hb_astString( expr->value.asSymbol.name );
       fputc( '}', hb_compAstStream );
    }

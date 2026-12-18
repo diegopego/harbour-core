@@ -572,6 +572,9 @@ void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarT
          case HB_VSCOMP_PARAMETER:
          {
             HB_USHORT wLocal = hb_compVarListAdd( &pFunc->pLocals, pVar );
+#ifdef HB_AST_HOOK_TEST
+            hb_compAstDeclaration( HB_COMP_PARAM, pVar, wLocal );
+#endif
 #ifdef HB_COMP_BINDING_TEST
             if( pFunc->szName && HB_COMP_PARAM->pLex->activeOrigin )
                fprintf( stderr, "decl\t%s\t%d\t%s\t%d\t%d\t%d\t%d\t%lu\n",
@@ -598,7 +601,11 @@ void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarT
             /* fallthrough */
          case HB_VSCOMP_STATIC:
             ++HB_COMP_PARAM->iStaticCnt;
+#ifdef HB_AST_HOOK_TEST
+            hb_compAstDeclaration( HB_COMP_PARAM, pVar, hb_compVarListAdd( &pFunc->pStatics, pVar ) );
+#else
             hb_compVarListAdd( &pFunc->pStatics, pVar );
+#endif
             break;
 
          case HB_VSCOMP_FIELD:
@@ -697,6 +704,9 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
    int iPos = 0, iScope = 0, iLevel = 0;
 #ifdef HB_COMP_BINDING_TEST
    int iOwnerSlot = 0, iOwnerLine = 0;
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE astSymbol = 0;
+#endif
 #endif
 
    if( piPos )
@@ -732,6 +742,9 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
 #ifdef HB_COMP_BINDING_TEST
             /* The detached copy below has the use line and a block-relative
              * slot. Save the real declaration before replacing either. */
+#ifdef HB_AST_HOOK_TEST
+            astSymbol = pVar->astSymbol;
+#endif
             iOwnerSlot = *piPos;
             iOwnerLine = pVar->iDeclLine;
 #endif
@@ -826,6 +839,9 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
          pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos );
          if( pVar )
          {
+#ifdef HB_AST_HOOK_TEST
+            astSymbol = pVar->astSymbol;
+#endif
             *piScope = HB_VS_LOCAL_VAR;
             if( iLevel )
             {
@@ -889,6 +905,16 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
    {
       PHB_EXPR expr = HB_COMP_PARAM->pLex->activeExpr;
       PHB_HFUNC owner = HB_COMP_PARAM->functions.pLast;
+#ifdef HB_AST_HOOK_TEST
+      if( pVar && ( *piScope & HB_VS_STATIC_VAR ) )
+         astSymbol = pVar->astSymbol;
+      if( expr )
+      {
+         hb_compAstBinding( astSymbol, expr->astNode, expr->origin, *piScope, *piPos, szVarName, HB_FALSE );
+         if( expr->foldedNode )
+            hb_compAstBinding( astSymbol, expr->foldedNode, expr->foldedOrigin, *piScope, *piPos, szVarName, HB_TRUE );
+      }
+#endif
       while( owner && ! owner->szName )
          owner = owner->pOwner;
       fprintf( stderr, "bind\t%s\t%d\t%s\t%d\t%d\t%d\t%d\t%lu\n",

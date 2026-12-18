@@ -60,6 +60,9 @@ HB_EXTERN_BEGIN
 
 #ifdef HB_AST_HOOK_TEST
 extern FILE * hb_compAstStream;
+extern PHB_EXPR hb_compAstBlockParam( PHB_EXPR, HB_SIZE );
+extern void hb_compAstDeclaration( HB_COMP_DECL, PHB_HVAR, HB_USHORT );
+extern void hb_compAstBinding( HB_SIZE, HB_SIZE, HB_SIZE, int, int, const char *, HB_BOOL );
 extern void hb_compAstSource( HB_SIZE, const char *, int, HB_SIZE, HB_SIZE );
 extern PHB_EXPR hb_compAstOperator( PHB_EXPR, HB_SIZE, HB_SIZE );
 extern void hb_compAstRoot( PHB_EXPR, const char * );
@@ -81,6 +84,14 @@ extern void hb_cmpAssignment( HB_COMP_DECL, HB_SIZE );
 #  define HB_LINT_ASSIGN( id ) hb_cmpAssignment( HB_COMP_PARAM, id )
 #else
 #  define HB_LINT_ASSIGN( id ) do {} while( 0 )
+#endif
+
+#ifdef HB_AST_HOOK_TEST
+#  define HB_AST_CB_PARAM( expr, origin ) hb_compAstBlockParam( expr, origin )
+#  define HB_AST_CB_DECLARE( var, action ) HB_COMP_AT_ORIGIN( ( var )->astOrigin, action )
+#else
+#  define HB_AST_CB_PARAM( expr, origin ) ( expr )
+#  define HB_AST_CB_DECLARE( var, action ) action
 #endif
 
 /* The parser stack is contiguous. Recover the slot of a Bison named

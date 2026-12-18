@@ -2117,3 +2117,36 @@ ao controle. O hbtest recompilado com as três políticas em aviso e -es0
 passou nas 5.033 verificações. Ainda falta validar a regeneração com Bison.
 A próxima etapa da AST é disponibilizar o vínculo semântico junto da
 origem da expressão para consumidores do projeto.
+
+### 75 — Identidade de variáveis emitida pelo compilador
+
+O experimento --hooks emite JSONL v2. hb_compVariableAdd associa um
+symbol à declaração de local, parâmetro, variável de bloco ou estática.
+hb_compVariableFind registra consultas associadas a expressões. O campo
+node permite cruzar uma consulta com a folha de variável quando publicada.
+Os identificadores só valem dentro daquele fluxo. symbol zero indica que
+a consulta não recebeu vínculo. O slot de uma estática pode ser relativo
+à função na declaração e absoluto no uso. Uma captura pode ter slot
+negativo. Em ambos os casos a identidade é a da declaração original.
+
+Em tests/ast/hooks/scopes.prg, PREPARE declara duas variáveis distintas
+a partir do mesmo token em scopes.ch. A consulta por symbol da primeira
+encontra seis eventos, incluindo a inicialização, duas capturas e o uso
+preservado antes da otimização de BUMP. Os parâmetros homônimos dos dois
+blocos têm identidades próprias. Uma edição física em scopes.ch afetaria
+também a segunda função. Antes de renomear é preciso agrupar por origem
+e conferir todas as expansões atingidas, inclusive em outros módulos.
+
+OnBinding chama o observador Harbour após validar o fluxo concluído.
+lookup.prg mostra a consulta por symbol. OnExpression ainda lê v1.
+A contagem de consultas inclui inicializações e pode repetir ocorrências.
+Não mede o número de edições. Não há interpretação da sintaxe pelo hook.
+
+Reprodução em Linux/GCC com python3 -B tests/ast/check_hooks.py.
+Nos seis projetos foram 74 HRBs idênticos ao controle, 29.152 consultas
+vinculadas e 284 sem vínculo, todas HB_VS_GLOBAL_MEMVAR. Das 8.538
+expressões publicadas, 1.561 ainda contêm nós opacos. O hbtest gerado
+com a instrumentação passou em 5.033 verificações. O parser versionado
+foi sincronizado manualmente com harbour.y. Falta regenerar com Bison.
+A próxima prova é ligar funções entre módulos preservando a distinção
+entre funções públicas e estáticas homônimas.

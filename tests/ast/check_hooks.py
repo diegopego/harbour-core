@@ -1,6 +1,7 @@
 """Native compiler events, Harbour observer and HRB parity on Linux/GCC."""
 from collections import Counter
 import json
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -26,7 +27,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 1, "event": "begin"}
+    assert events[0] == {"version": 2, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -45,6 +46,20 @@ def gaps(node):
             yield node.get("description", "depth or missing")
         for child in node.values():
             yield from gaps(child)
+
+
+def check_symbols(events):
+    symbols = {}
+    refs = []
+    for e in events:
+        if e["event"] == "declaration":
+            assert e["symbol"] and e["symbol"] not in symbols
+            symbols[e["symbol"]] = e
+        elif e["event"] == "binding":
+            if e["symbol"]:
+                assert symbols[e["symbol"]]["name"] == e["name"], e
+            refs.append(e)
+    return symbols, refs
 
 
 with tempfile.TemporaryDirectory() as temp:
@@ -70,7 +85,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":1', b'"version":2')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":2', b'"version":3')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])
@@ -95,6 +110,41 @@ with tempfile.TemporaryDirectory() as temp:
     print("OK native trees, source bytes, nested PP, Harbour hook and incomplete streams", flush=True)
 
     missing = Counter()
+    scopes = compile_events(DEMO, "scopes.prg", ["-n"])
+    assert scopes == compile_events(DEMO, "scopes.prg", ["-n"])
+    symbols, refs = check_symbols(scopes)
+    saved = [s["symbol"] for s in symbols.values() if s["name"] == "NSAVED"]
+    assert len(saved) == 2 and [r["symbol"] for r in refs if r["name"] == "NSAVED"] == [s for s in saved for _ in range(2)]
+    common, = [s for s in symbols.values() if s["name"] == "NFILE"]
+    assert common["kind"] == "static" and common["origin"] != 0
+    assert [r["symbol"] for r in refs if r["name"] == "NFILE"] == [common["symbol"]] * 3
+    shared = [s for s in symbols.values() if s["name"] == "NSHARED"]
+    assert len(shared) == 2 and shared[0]["origin"] == shared[1]["origin"] != 0
+    assert [s["owner"] for s in shared] == ["FIRSTSCOPE", "SECONDSCOPE"]
+    params = [s for s in symbols.values() if s["name"] == "NVALUE"]
+    assert [s["kind"] for s in params] == ["parameter", "blockParameter", "blockParameter", "parameter"]
+    assert len({s["origin"] for s in params}) == 4 and all(s["slot"] == 1 for s in params)
+    assert [r["symbol"] for r in refs if r["captured"]] == [shared[0]["symbol"]] * 2
+    assert [r["symbol"] for r in refs if r["name"] == "NVALUE"] == [params[i]["symbol"] for i in (0, 1, 2, 0, 3)]
+    bumps = [e["tree"] for e in scopes if e["event"] == "expression" and e["tree"]["expansion"]]
+    assert len(bumps) == 2
+    for tree, decl in zip(bumps, shared):
+        for leaf, folded in ((tree["left"], False), (tree["right"]["left"], True)):
+            ref, = [r for r in refs if r["node"] == leaf["node"]]
+            assert ref["symbol"] == decl["symbol"] and ref["folded"] == folded
+            assert ref["origin"] == leaf["origin"] != 0
+    lookup = work / "lookup"
+    run(BIN / "hbmk2", "lookup.prg", "hooks.prg", "-gtstd", "-w3", "-es2", "-o" + str(lookup), "-q0", "-quiet", cwd=DEMO)
+    result = [json.loads(row) for row in run(lookup, log, str(shared[0]["symbol"])).splitlines()]
+    assert len(result) == 6 and all(row[0] == "FIRSTSCOPE" for row in result), result
+    assert sum(row[2] for row in result) == 2
+    assert any(row[1] == "scopes.ch" for row in result)
+    broken = log.read_bytes().replace(b'"event":"binding","symbol":1,', b'"event":"binding","symbol":9999,')
+    assert broken != log.read_bytes()
+    log.write_bytes(broken)
+    assert not run(lookup, log, str(shared[0]["symbol"]), success=False)
+    print("OK block shadowing, captures, same CH origin, folded nodes and replay")
+    bindings = Counter()
     total = partial = 0
     for name in ("tests/ast/ppmatch/projeto/loja.hbp", "contrib/hbtip/hbtip.hbp",
                  "contrib/hbhttpd/hbhttpd.hbp", "extras/hbxlsxml/hbxlsxml.hbp",
@@ -104,6 +154,10 @@ with tempfile.TemporaryDirectory() as temp:
         count = 0
         for module in profile.modules:
             events = compile_events(project.parent, module, [*profile.options, *("-i" + str(d) for d in profile.includes)])
+            symbols, refs = check_symbols(events)
+            bindings.update(s["kind"] for s in symbols.values())
+            bindings.update("linked" if r["symbol"] else "unlinked" for r in refs)
+            bindings.update("scope-" + str(r["scope"]) for r in refs if not r["symbol"])
             trees = [e["tree"] for e in events if e["event"] == "expression"]
             count += len(trees)
             for tree in trees:
@@ -112,5 +166,25 @@ with tempfile.TemporaryDirectory() as temp:
                 missing.update(reasons)
         total += count
         print(project.name, len(profile.modules), "identical HRBs,", count, "expression events", flush=True)
+    print("Native declarations and lookups", bindings)
     print(total, "expression events,", partial, "with opaque nodes")
     print("Opaque nodes by compiler description", missing.most_common(10))
+
+    # Exercise generated C too, including constructs outside the HRB corpus.
+    suite = ROOT / "utils/hbtest"
+    sources = []
+    for module in (suite / "hbtest.hbp").read_text().splitlines():
+        if module.endswith(".prg"):
+            target = work / Path(module).with_suffix(".c")
+            log.unlink(missing_ok=True)
+            run(work / "bindings", log, module, "-n", "-q0", "-i" + str(ROOT / "include"),
+                "-w3", "-es0", "-kmo", "-o" + str(target), cwd=suite)
+            events = [json.loads(line) for line in log.read_bytes().splitlines()]
+            assert events[-1]["event"] == "commit"
+            check_symbols(events)
+            sources.append(target)
+    program = work / "tests"
+    run(BIN / "hbmk2", *sources, suite / "rt_miscc.c", "-quiet", "-q0", "-gtstd", "-o" + str(program), cwd=work)
+    result = run(program, cwd=work)
+    assert re.search(rb"Test calls failed:\s+0\b", result), result[-500:]
+    print(result[-230:].decode(errors="replace"))

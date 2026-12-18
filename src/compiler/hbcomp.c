@@ -104,7 +104,8 @@ static PHB_EXPR hb_compExprNew( HB_COMP_DECL, HB_EXPRTYPE iType )
 #ifdef HB_COMP_BINDING_TEST
    pExpr->origin = pExpr->foldedOrigin = 0;
 #ifdef HB_AST_HOOK_TEST
-   pExpr->opOrigin = pExpr->expansion = 0;
+   pExpr->opOrigin = pExpr->expansion = pExpr->foldedNode = 0;
+   pExpr->astNode = ++HB_COMP_PARAM->pLex->astNodes;
 #endif
 #endif
    pExpr->pNext    = NULL;

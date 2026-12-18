@@ -5330,13 +5330,13 @@ yyreduce:
 
   case 368:
 #line 1017 "harbour.y" /* yacc.c:1646  */
-    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; (yyval.asExpr) = hb_compExprCBVarAddTyped( (yyvsp[-2].asExpr), (yyvsp[-1].string), (yyvsp[0].asVarType)->cVarType, (yyvsp[0].asVarType)->szFromClass, HB_COMP_PARAM ); }
+    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; (yyval.asExpr) = HB_AST_CB_PARAM( hb_compExprCBVarAddTyped( (yyvsp[-2].asExpr), (yyvsp[-1].string), (yyvsp[0].asVarType)->cVarType, (yyvsp[0].asVarType)->szFromClass, HB_COMP_PARAM ), (yyvsp[-1].origin) ); }
 #line 5332 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 369:
 #line 1018 "harbour.y" /* yacc.c:1646  */
-    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; (yyval.asExpr) = hb_compExprCBVarAddTyped( (yyvsp[-4].asExpr), (yyvsp[-1].string), (yyvsp[0].asVarType)->cVarType, (yyvsp[0].asVarType)->szFromClass, HB_COMP_PARAM ); }
+    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; (yyval.asExpr) = HB_AST_CB_PARAM( hb_compExprCBVarAddTyped( (yyvsp[-4].asExpr), (yyvsp[-1].string), (yyvsp[0].asVarType)->cVarType, (yyvsp[0].asVarType)->szFromClass, HB_COMP_PARAM ), (yyvsp[-1].origin) ); }
 #line 5338 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -5388,7 +5388,7 @@ yyreduce:
                pVar = (yyvsp[-1].asExpr)->value.asCodeblock.pLocals;
                while( pVar )
                {
-                  hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, pVar->szFromClass ) );
+                  HB_AST_CB_DECLARE( pVar, hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, pVar->szFromClass ) ) );
                   pVar =pVar->pNext;
                }
             }

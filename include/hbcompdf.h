@@ -98,6 +98,9 @@ typedef struct _HB_HVAR
    const char *   szName;           /* variable name */
    const char *   szAlias;          /* variable alias namespace */
    int            iUsed;            /* number of times used */
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE astSymbol;
+#endif
    int            iDeclLine;        /* declaration line number */
    HB_USHORT      uiFlags;          /* optional flags, f.e. THREAD STATIC */
    HB_BYTE        cType;            /* optional strong typing */
@@ -112,6 +115,9 @@ typedef struct HB_CBVAR_
    HB_BYTE bType;
    const char * szFromClass; /* compiler-owned, as in HB_VARTYPE */
    HB_BOOL bUsed;
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE astOrigin;
+#endif
    struct HB_CBVAR_ * pNext;
 } HB_CBVAR, * PHB_CBVAR;
 
@@ -439,6 +445,7 @@ typedef struct HB_EXPR_
    struct HB_EXPR_ * pNext;   /* next expression in the list of expressions */
 #ifdef HB_COMP_BINDING_TEST
 #ifdef HB_AST_HOOK_TEST
+   HB_SIZE astNode, foldedNode;
    HB_SIZE opOrigin, expansion;
 #endif
    HB_SIZE origin, foldedOrigin; /* physical identifiers, zero if synthesized */
@@ -741,6 +748,9 @@ typedef struct _HB_COMP_LEX
    PHB_PP_STATE   pPP;
 #ifdef HB_COMP_BINDING_TEST
    HB_SIZE        sourceCount, activeOrigin, literalOrigin, quotedOrigin, literalJoin;
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE astSymbols, astNodes;
+#endif
    PHB_EXPR       activeExpr;
 #endif
    int            iState;
