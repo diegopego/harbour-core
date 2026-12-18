@@ -12,6 +12,10 @@ grafia física e expansão de PP nos casos abaixo. O primeiro piloto pode
 usar os eventos atuais de operadores. Adiar correções automáticas até
 conhecer todos os consumidores do trecho editado.
 
+**Piloto realizado.** Ver [medição das quatro variantes](lint-cost.md).
+A regra de atribuição foi testada com operadores físicos em PRG e CH.
+A política de comparação de strings continua no backlog.
+
 **Hipótese.** O compilador determina o significado, a resolução de nomes,
 as ambiguidades e os erros da linguagem. O projeto decide se quer
 restringir uma construção válida. Comparar uma regra no compilador com a
@@ -60,6 +64,36 @@ Ver [geração de variáveis](../../src/compiler/hbmain.c),
 O último par usa um espaço final. O ensaio executado usou variáveis
 para evitar dobramento de constantes. Acrescentar operadores sobrecarregados
 e referências sob diferentes perfis de compilação à matriz de regressão.
+
+### D1.1 — Desigualdade parcial e exata de strings
+
+Investigar uma regra independente para comparações dependentes de SET EXACT.
+O ensaio [strings.prg](../../tests/ast/lint/strings.prg) executa 12 pares
+com seis operadores ou expressões por par. Na VM, hb_vmEqual e hb_vmNotEqual
+usam hb_itemStrCmp com HB_FALSE e testam o resultado contra zero em sentidos
+opostos. Para strings, hb_vmExactlyEqual exige tamanho igual e bytes iguais.
+Ver [hvm.c](../../src/vm/hvm.c) e [itemapi.c](../../src/vm/itemapi.c).
+
+| SET EXACT | a | b | `a = b` | `a != b` | `!(a == b)` |
+|---|---|---|---|---|---|
+| OFF | `"ABC"` | `"AB"` | .T. | .F. | .T. |
+| OFF | `"AB"` | `"ABC"` | .F. | .T. | .T. |
+| OFF | `"AB"` | `""` | .T. | .F. | .T. |
+| ON | `"ABC"` | `"AB"` | .F. | .T. | .T. |
+| ON | `"AB "` | `"AB"` | .T. | .F. | .T. |
+
+Nos pares testados, `<>` e `#` tiveram o mesmo resultado que `!=`.
+Com EXACT desligado, a string da direita pode ser prefixo da esquerda.
+Com EXACT ligado, os espaços finais continuam relevantes para a escolha
+entre igualdade comum e exata. O PP normaliza `!=` para `<>`. Usar a
+origem física se for preciso citar o operador que o autor escreveu.
+
+**Decisão pendente.** Avaliar uma política opcional que peça intenção
+explícita para prefixo e desigualdade exata. Começar por tipos comprovados
+pelo compilador. Não converter automaticamente `a != b` em `!(a == b)`.
+Testar alterações de SET EXACT em chamadas, collation, literais otimizados,
+operadores sobrecarregados e macros antes de ampliar o escopo. Uma troca
+textual pode inverter a condição de negócio.
 
 **Critério de saída.** Repetir com a loja e uma biblioteca real. A regra
 de atribuição deve localizar o operador certo no exemplo SAVE de

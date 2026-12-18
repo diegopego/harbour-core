@@ -2004,3 +2004,12 @@ Para migrar o índice, publicar também os vínculos decididos pelo
 compilador, os blocos, declarações e operações ausentes. Comparar as
 consultas nos projetos reais. A extensão deve poder indicar que um fato
 não está disponível sem recorrer a uma interpretação paralela do PRG.
+
+### 72 — Política de atribuição e custo de extensão
+
+O [ensaio de diagnósticos](lint-cost.md) compara decisão direta, módulo C,
+callback Harbour e processo persistente. Os quatro perderam o mesmo FOR
+até a correção no parser. Preservar esse teste como verificação independente
+da cobertura. A desigualdade não exata de strings foi reproduzida e ficou
+no [backlog D1.1](diagnostics-agents.md). Retomar a emissão nativa de fatos
+e vínculos antes de promover os observadores a API pública.

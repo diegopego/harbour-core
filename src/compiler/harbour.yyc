@@ -5114,13 +5114,13 @@ yyreduce:
 
   case 325:
 #line 935 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = HB_COMP_AST_OP( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), (yyvsp[-1].origin), (yyvsp[-1].expansion) ); }
+    { (yyval.asExpr) = HB_COMP_AST_OP( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), (yyvsp[-1].origin), (yyvsp[-1].expansion) ); HB_LINT_ASSIGN( (yyvsp[-1].lintId) ); }
 #line 5116 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 326:
 #line 938 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = HB_COMP_AST_OP( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), (yyvsp[-1].origin), (yyvsp[-1].expansion) ); }
+    { (yyval.asExpr) = HB_COMP_AST_OP( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), (yyvsp[-1].origin), (yyvsp[-1].expansion) ); HB_LINT_ASSIGN( (yyvsp[-1].lintId) ); }
 #line 5122 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -6228,7 +6228,7 @@ yyreduce:
                   hb_compDebugStart();
                   ++HB_COMP_PARAM->functions.pLast->wForCounter;
                   (yyvsp[-2].asExpr) = hb_compExprReduce( (yyvsp[-2].asExpr), HB_COMP_PARAM );
-                  (yyval.asExpr) = hb_compExprGenPush( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM );
+                  (yyval.asExpr) = hb_compExprGenPush( hb_compExprAssign( (yyvsp[-2].asExpr), (yyvsp[0].asExpr), HB_COMP_PARAM ), HB_COMP_PARAM ); HB_LINT_ASSIGN( (yyvsp[-1].lintId) );
                   if( hb_compExprAsSymbol( (yyvsp[-2].asExpr) ) )
                   {
                      hb_compForStart( HB_COMP_PARAM, hb_compExprAsSymbol( (yyvsp[-2].asExpr) ), 0 );

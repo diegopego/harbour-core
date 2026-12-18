@@ -44,7 +44,7 @@
  *
  */
 
-#ifdef HB_COMP_BINDING_TEST
+#if defined( HB_COMP_BINDING_TEST ) || defined( HB_LINT_TEST )
 #  define _HB_PP_INTERNAL
 #endif
 #include "hbcomp.h"
@@ -436,6 +436,10 @@ void hb_compInitPP( HB_COMP_DECL, PHB_PP_OPEN_FUNC pOpenFunc )
 #endif
          hb_pp_setIncFunc( HB_COMP_PARAM->pLex->pPP, hb_pp_fileIncluded );
 
+#ifdef HB_LINT_TEST
+      if( HB_COMP_PARAM->cargo )
+         HB_COMP_PARAM->pLex->pPP->lintOrigin = hb_lintOrigin;
+#endif
       if( ! HB_COMP_PARAM->szStdCh )
          hb_pp_setStdRules( HB_COMP_PARAM->pLex->pPP );
       else if( HB_COMP_PARAM->szStdCh[ 0 ] > ' ' )

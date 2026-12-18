@@ -68,6 +68,14 @@ extern void hb_compAstRoot( PHB_EXPR, const char * );
 #  define HB_COMP_AST_OP( expr, src, expansion ) ( expr )
 #endif
 
+#ifdef HB_LINT_TEST
+extern HB_SIZE hb_lintOrigin( void *, const char *, int, HB_SIZE, HB_SIZE );
+extern void hb_lintAssignment( void *, HB_SIZE );
+#  define HB_LINT_ASSIGN( id ) do { if( HB_COMP_PARAM->cargo ) hb_lintAssignment( HB_COMP_PARAM->cargo, id ); } while( 0 )
+#else
+#  define HB_LINT_ASSIGN( id ) do {} while( 0 )
+#endif
+
 /* The parser stack is contiguous. Recover the slot of a Bison named
  * reference from its union member address, without reading its contents.
  * The consumer uses these slots only during the current reduction. */
@@ -100,7 +108,11 @@ extern void hb_compAstRoot( PHB_EXPR, const char * );
 extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
 #else
 #  define HB_COMP_AT_ORIGIN( id, action ) action
-#  define HB_COMP_LEX_STRING  const char * string
+#  ifdef HB_LINT_TEST
+#     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE lintId; }
+#  else
+#     define HB_COMP_LEX_STRING const char * string
+#  endif
 #  define HB_COMP_LOCATE( expr, id ) ( expr )
 #endif
 

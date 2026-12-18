@@ -932,10 +932,10 @@ ExprUnary   : NOT Expression                 { $$ = hb_compExprNewNot( $2, HB_CO
             | '+' Expression  %prec UNARY    { $$ = $2; }
             ;
 
-ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); }
+ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); HB_LINT_ASSIGN( $<lintId>2 ); }
             ;
 
-ExprAssign  : LeftExpression INASSIGN Expression { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); }
+ExprAssign  : LeftExpression INASSIGN Expression { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); HB_LINT_ASSIGN( $<lintId>2 ); }
             ;
 
 ExprPlusEq  : LeftExpression PLUSEQ   Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPlusEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
@@ -1589,7 +1589,7 @@ ForNext    : FOR LValue ForAssign Expression          /* 1  2  3  4 */
                   hb_compDebugStart();
                   ++HB_COMP_PARAM->functions.pLast->wForCounter;
                   $2 = hb_compExprReduce( $2, HB_COMP_PARAM );
-                  $<asExpr>$ = hb_compExprGenPush( hb_compExprAssign( $2, $4, HB_COMP_PARAM ), HB_COMP_PARAM );
+                  $<asExpr>$ = hb_compExprGenPush( hb_compExprAssign( $2, $4, HB_COMP_PARAM ), HB_COMP_PARAM ); HB_LINT_ASSIGN( $<lintId>ForAssign );
                   if( hb_compExprAsSymbol( $2 ) )
                   {
                      hb_compForStart( HB_COMP_PARAM, hb_compExprAsSymbol( $2 ), 0 );

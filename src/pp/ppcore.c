@@ -490,6 +490,8 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
 #ifdef HB_AST_HOOK_TEST
    pToken->expansion = pToken->outerUse = 0;
 #endif
+#elif defined( HB_LINT_TEST )
+   pToken->origin = 0;
 #endif
    pToken->pNext  = NULL;
    pToken->pMTokens = NULL;
@@ -520,6 +522,8 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
 #ifdef HB_AST_HOOK_TEST
    pToken->expansion = pToken->outerUse = 0;
 #endif
+#elif defined( HB_LINT_TEST )
+   pToken->origin = 0;
 #endif
 }
 
@@ -1527,6 +1531,20 @@ static void hb_pp_getLine( PHB_PP_STATE pState )
                                    strlen( pOperator->value ),
                                    pOperator->type );
                n = pOperator->len;
+#ifdef HB_LINT_TEST
+               if( pState->lintOrigin && pState->pFile->szFileName &&
+                   ( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_EQ ||
+                     HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_ASSIGN ) )
+               {
+                  /* pNext is the first member of the appended token. */
+                  PHB_PP_TOKEN last = ( PHB_PP_TOKEN ) pState->pNextTokenPtr;
+                  if( ( n == 1 && pBuffer[ 0 ] == '=' ) ||
+                      ( n == 2 && memcmp( pBuffer, ":=", 2 ) == 0 ) )
+                     last->origin = pState->lintOrigin( pState->cargo, pState->pFile->szFileName,
+                                      pState->pFile->iCurrentLine,
+                                      ( HB_SIZE ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ), n );
+               }
+#endif
 #ifdef HB_AST_HOOK_TEST
                /* pNextTokenPtr points to pNext, the first member of the
                 * appended token. The spelling can differ from its value. */

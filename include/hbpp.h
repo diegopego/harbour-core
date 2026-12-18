@@ -402,6 +402,8 @@ typedef struct _HB_PP_TOKEN
    HB_SIZE origin; /* standalone probe only, zero means unknown */
    HB_SIZE joinId; /* probe-only composition, never a physical origin */
    HB_SIZE stringifiedFrom; /* indirect dependency, never an editable string span */
+#elif defined( HB_LINT_TEST )
+   HB_U32 origin; /* Uses the existing tail padding on Linux x86-64. */
 #endif
 }
 HB_PP_TOKEN, * PHB_PP_TOKEN;
@@ -648,6 +650,9 @@ typedef struct
    void ( * pMarkerFunc )( void * cargo, const HB_PP_TOKEN * pMarker,
                            HB_USHORT usMatch, const HB_PP_RESULT * pInput,
                            const HB_PP_TOKEN * pOutput );
+#ifdef HB_LINT_TEST
+   HB_SIZE ( * lintOrigin )( void *, const char *, int, HB_SIZE, HB_SIZE );
+#endif
 #ifdef HB_PP_ORIGIN_TEST
    void ( * pRuleFunc )( void *, const char *, HB_SIZE, HB_SIZE );
    HB_SIZE joinCount;
