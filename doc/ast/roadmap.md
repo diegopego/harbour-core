@@ -42,3 +42,12 @@ clientes externos, perfis omitidos ou nomes construídos em execução.
 Ao abrir uma investigação, registrar no diário o problema concreto, a
 evidência procurada e a tarefa para a qual se volta. Atualizar aqui a
 próxima decisão quando o teste responder à pergunta.
+
+## Backlog de extensibilidade
+
+- [D1 — Diagnósticos e políticas](diagnostics-agents.md#d1--separar-diagnóstico-da-linguagem-e-política-do-projeto).
+  Começar pelo uso de `=` em atribuições quando a proveniência estiver
+  disponível. Avaliar escopo dinâmico separadamente da ambiguidade.
+- [A1 — Consultas para agentes e editores](diagnostics-agents.md#a1--consultas-e-refatoração-para-agentes-e-editores).
+  Usar a loja como referência de repetibilidade. Evoluir a API à medida
+  que o compilador exportar vínculos e cobertura para o índice.
