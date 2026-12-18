@@ -60,8 +60,8 @@ def validate(tools, project, module, old, new, declaration=None):
         state = scan(tools, folder, profile, cache)
         if len(cache.units) != len(profile.modules):
             raise ValueError("clock-dependent module in transaction")
-        inputs = {str(p): value.hex() for paths, _, _ in cache.units.values()
-                  for p, value in paths.items() if not p.is_relative_to(folder)}
+        inputs = {str(p): value.hex() for unit in cache.units.values()
+                  for p, value in unit.inputs.items() if not p.is_relative_to(folder)}
         before = compile_all(folder, profile)
         args = tools, folder, profile, state, cache.fork(), module, old, new
         plan = plan_copy(*args) if declaration is None else plan_variable(*args, declaration)

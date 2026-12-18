@@ -1,6 +1,6 @@
 """Read-only experiment for trusted, self-contained HBP projects on Linux/GCC."""
 import argparse
-from collections import defaultdict
+from collections import defaultdict, namedtuple
 from functools import cache
 import hashlib
 import json
@@ -29,6 +29,9 @@ def build(work):
         "-o" + str(work / "indexer"), "-q0", "-quiet", cwd=ROOT / "tests/ast/hooks")
 
 
+Unit = namedtuple("Unit", "inputs data public facts")
+
+
 class ScanCache:
     """One private project copy. Fixed compiler, environment and external include roots."""
 
@@ -36,12 +39,16 @@ class ScanCache:
         self.compact = compact
         self.context = None
         self.units = {}
+        self.links = {}
+        self.exports = set()
 
     def fork(self):
         # Completed units are immutable. Only publish the new mapping on success.
         staged = ScanCache(self.compact)
         staged.context = self.context
         staged.units = self.units.copy()
+        staged.links = self.links.copy()
+        staged.exports = self.exports.copy()
         return staged
 
     def begin(self, tools, folder, profile):
@@ -56,6 +63,8 @@ class ScanCache:
         context = tools, folder, profile, names, outside, binaries, env
         if context != self.context:
             self.units.clear()
+            self.links.clear()
+            self.exports.clear()
             self.context = context
         self.rebuilt = []
         self.digests = {}
@@ -65,12 +74,11 @@ class ScanCache:
             self.digests[path] = hashlib.sha256(path.read_bytes()).digest()
         return self.digests[path]
 
-    def load(self, module, folder, log, compile_unit):
+    def load(self, module, folder, log, compile_unit, collect):
         if module in self.units:
-            inputs, data, events = self.units[module]
-            if all(p.is_file() and self.digest(p) == value for p, value in inputs.items()):
-                log.write_bytes(data)
-                return events
+            unit = self.units[module]
+            if all(p.is_file() and self.digest(p) == value for p, value in unit.inputs.items()):
+                return unit
         self.rebuilt.append(module)
         log.unlink(missing_ok=True)
         compile_unit()
@@ -91,22 +99,46 @@ class ScanCache:
             data = b"".join(line for line, e in zip(lines, events)
                             if e["event"] in ("begin", "commit", "routineUse", "routine")
                             or (e["event"] == "source" and e["id"] in ids))
-            log.write_bytes(data)
+        public = b"".join(line for line, e in zip(lines, events)
+                          if e["event"] in ("begin", "commit") or
+                          (e["event"] == "routine" and e["kind"] == "public"))
         # Keep only sources referenced by the planner, never expression trees.
         kinds = ("routine", "role", "declaration", "binding")
         ids = {e["origin"] for e in events if e["event"] in kinds}
         events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
+        unit = Unit({p: self.digest(p) for p in paths}, data, public, collect(events))
         if volatile:
             self.units.pop(module, None)
         else:
-            self.units[module] = {p: self.digest(p) for p in paths}, data, events
-        return events
+            self.units[module] = unit
+        return unit
+
+
+def project_unit(module, number, events, location):
+    """Collect facts from one compiler invocation. Do not resolve calls here."""
+    sources = {e["id"]: location(e) for e in events if e["event"] == "source"}
+    definitions, declarations, variables, roles = {}, [], [], []
+    exports = []
+    for e in events:
+        if e["event"] == "routine" and e["kind"] in ("static", "public", "local"):
+            key = number, e["slot"]
+            definitions[key] = module, e["kind"], e["name"]
+            declarations.append((sources.get(e["origin"]), module, "definition", e["name"],
+                                 e["kind"], (key,)))
+            if e["kind"] == "public":
+                exports.append((e["name"], key))
+        elif e["event"] == "role":
+            roles.append((sources[e["origin"]], (module, e["kind"])))
+        elif e["event"] in ("declaration", "binding"):
+            variables.append((sources.get(e["origin"]), (module, e["event"], e["name"], e["symbol"])))
+    return definitions, declarations, variables, roles, exports
 
 
 def scan(tools, folder, profile, session=None):
     if session is None:
         session = ScanCache(compact=False)
     session.begin(tools, folder, profile)
+    units, exports = [], set()
     roles = defaultdict(list)
     logs, definitions, uses, variables = [], {}, [], defaultdict(list)
     # hbmk2 gives one compiler working directory for all of these modules.
@@ -130,26 +162,51 @@ def scan(tools, folder, profile, session=None):
             run(tools / "bindings", log, module, *options, *includes, "-gh", "-q0",
                 "-o" + str(folder.parent / "unit.hrb"), cwd=folder)
 
-        events = session.load(module, folder, log, compile_unit)
+        unit = session.load(module, folder, log, compile_unit,
+                            lambda events: project_unit(module, i, events, location))
+        units.append(unit)
         logs.append(log)
-        sources = {e["id"]: location(e) for e in events if e["event"] == "source"}
-        for e in events:
-            if e["event"] == "routine" and e["kind"] in ("static", "public", "local"):
-                definitions[i, e["slot"]] = (module, e["kind"], e["name"])
-                uses.append((sources.get(e["origin"]), module, "definition", e["name"],
-                             e["kind"], ((i, e["slot"]),)))
-            elif e["event"] == "role":
-                roles[sources[e["origin"]]].append((module, e["kind"]))
-            elif e["event"] in ("declaration", "binding"):
-                variables[sources.get(e["origin"])].append((module, e["event"], e["name"], e["symbol"]))
-    for line in run(tools / "indexer", *logs, cwd=folder).splitlines():
-        row = json.loads(line)
-        uses.append((location(row["site"]), profile.modules[row["module"] - 1],
-                     row["kind"], row["name"], row["status"], tuple(map(tuple, row["targets"]))))
-    # A slot belongs to only one compilation. Compare destinations by module,
-    # visibility and canonical name across compilations, never by slot number.
-    return [(site, module, role, name, status, tuple(definitions[key] for key in targets))
-            for site, module, role, name, status, targets in uses], variables, roles
+        symbols, declarations, bindings, extra, public = unit.facts
+        definitions.update(symbols)
+        uses.extend(declarations)
+        for site, value in bindings:
+            variables[site].append(value)
+        for site, value in extra:
+            roles[site].append(value)
+        exports.update(public)
+
+    # A new export can bind a previously external call. Removal, a duplicate
+    # public definition or a slot change can invalidate an earlier result.
+    changed = {name for name, key in exports ^ session.exports}
+    dirty = set()
+    for i, unit in enumerate(units):
+        previous = session.links.get(i)
+        if previous is None or previous[0] is not unit or changed.intersection(previous[1]):
+            dirty.add(i)
+    session.rebound = [profile.modules[i] for i in sorted(dirty)]
+    links = session.links.copy()
+    if dirty:
+        # Keep all module numbers and public exports in the Harbour resolver.
+        # Only modules affected by this change need to send their calls.
+        for i, (unit, log) in enumerate(zip(units, logs)):
+            log.write_bytes(unit.data if i in dirty else unit.public)
+            if i in dirty:
+                links[i] = unit, set(), []
+        for line in run(tools / "indexer", *logs, cwd=folder).splitlines():
+            row = json.loads(line)
+            i = row["module"] - 1
+            if i not in dirty:
+                raise ValueError("unexpected call in public-only stream")
+            links[i][1].add(row["name"])
+            links[i][2].append((location(row["site"]), profile.modules[i], row["kind"],
+                                row["name"], row["status"], tuple(map(tuple, row["targets"]))))
+    for i in range(len(units)):
+        uses.extend(links[i][2])
+    # Publish bindings only after all cross-module targets have been validated.
+    result = [(site, module, role, name, status, tuple(definitions[key] for key in targets))
+              for site, module, role, name, status, targets in uses]
+    session.links, session.exports = links, exports
+    return result, variables, roles
 
 
 def prepare(project, folder):

@@ -346,6 +346,42 @@ with tempfile.TemporaryDirectory() as temp:
     assert preview(work, ROOT / "extras/httpsrv/uhttpd.hbp", "_cookie.prg",
                    "uhttpd_CookieNew", "uhttpd_CreateCookie", incremental=False, compact=False) == http_plan
     print("OK incremental vs full, empty nested CH, same timestamp, external rebinding, new file")
+    # A caller can change its target without any change to its own source.
+    links = work / "links"
+    links.mkdir()
+    modules = ["caller.prg", "target.prg", "second.prg", "isolated.prg"]
+    (links / "links.hbp").write_text("\n".join(modules) + "\n")
+    (links / modules[0]).write_text("FUNCTION Caller()\nRETURN QuotePrice()\n")
+    (links / modules[3]).write_text("FUNCTION Unrelated()\nRETURN 1\n")
+    declaration = "FUNCTION QuotePrice()\nRETURN 42\n"
+    target, second = links / modules[1], links / modules[2]
+    target.write_text("FUNCTION BasePrice()\nRETURN 0\n")
+    second.write_text("FUNCTION SecondPrice()\nRETURN 2\n")
+    config = discover(links / "links.hbp")
+    resolver = ScanCache()
+
+    def check_link(rebuilt, rebound, status):
+        actual = scan(work, links, config, resolver)
+        assert resolver.rebuilt == rebuilt and resolver.rebound == rebound, resolver.rebound
+        assert actual == scan(work, links, config)
+        row, = [r for r in actual[0] if r[2] == "call"]
+        assert row[4] == status, row
+
+    check_link(modules, modules, "external")
+    check_link([], [], "external")
+    target.write_text(declaration)
+    check_link([modules[1]], modules[:2], "project")
+    target.write_text("FUNCTION Padding()\nRETURN 1\n" + declaration)
+    check_link([modules[1]], modules[:2], "project")
+    target.write_text(target.read_text().replace("42", "43"))
+    check_link([modules[1]], [modules[1]], "project")
+    second.write_text(declaration)
+    check_link([modules[2]], [modules[0], modules[2]], "ambiguous")
+    target.write_text("FUNCTION BasePrice()\nRETURN 0\n")
+    check_link([modules[1]], modules[:2], "project")
+    second.write_text("FUNCTION SecondPrice()\nRETURN 2\n")
+    check_link([modules[2]], [modules[0], modules[2]], "external")
+    print("OK selective rebinding, changed slots, duplicates, removal and unchanged callers")
     resolutions = Counter()
     cross = 0
     bindings = Counter()
