@@ -78,6 +78,29 @@ def exercise(tools, tmp):
               "ms", round(elapsed, 1), "RSS KiB", rss(), flush=True)
 
 
+    # Alternate adding/removing a public symbol. Compare every published
+    # snapshot with one of the two independently compiled reference states.
+    source = root / profile.modules[1]
+    base = source.read_bytes()
+    variants = [base, base + b"\nFUNCTION IndexStressProbe()\n   RETURN 17\n"]
+    references = []
+    for variant in variants:
+        source.write_bytes(variant)
+        references.append(scan(tools, root, profile))
+    assert references[0] != references[1]
+    samples = []
+    for i in range(200):
+        variant = (i + 1) % 2
+        source.write_bytes(variants[variant])
+        start = perf_counter()
+        current = scan(tools, root, profile, cache)
+        samples.append((perf_counter() - start) * 1000)
+        assert cache.rebuilt == [profile.modules[1]] and current == references[variant]
+        if (i + 1) % 40 == 0:
+            print("XHB revision", i + 1, "RSS KiB", rss(), flush=True)
+    print("XHB 200 median ms", round(median(samples), 2))
+
+
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)

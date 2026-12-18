@@ -2522,3 +2522,97 @@ verifica uma raiz única, declarações, FOR, IF, WHILE, DO CASE, SEQUENCE,
 IIF, referências, blocos, alias e macro. Não foi gerado um grafo de
 fluxo de execução. Bison continua ausente no ambiente. O modo --hooks
 normal não paga o custo dos eventos syntax.
+
+### 85 — Cobertura observada do parser
+
+tests/ast/check_native_syntax.py também valida os 74 módulos dos seis
+projetos. Em cada fluxo cada filho é consumido uma vez e resta uma única
+raiz Main. Todos os HRBs coincidiram com o controle. Foram observadas 349
+regras entre as 656 numeradas pelo Bison. O teste imprime as não observadas.
+Essa contagem inclui regras internas e de tratamento de erros no denominador.
+Não equivale à cobertura semântica da linguagem. Para avaliar deriva,
+executar o teste novamente ao mudar a gramática ou o esqueleto do parser.
+
+### 86 — Transações de renomeação em Linux/GCC
+
+O ponto de entrada tests/ast/rename_transaction.py usa o compilador
+instrumentado para resolver os vínculos e o Harbour de controle para
+comparar os HRBs. No projeto confiável, a partir da raiz do fork,
+o comando abaixo apenas gera a prévia e o diff.
+
+    python3 -B tests/ast/rename_transaction.py tests/ast/hooks/project/example.hbp service.prg Finish FinishOrder
+
+Para aplicar numa cópia de trabalho, repetir o comando com --apply e
+o valor de revision. Para desfazer ou recuperar após interrupção, usar
+o caminho do mesmo HBP e --undo seguido da revisão, sem os nomes.
+O argumento --variable arquivo:linha:coluna seleciona a declaração de
+variável no módulo indicado. Linha começa em 1, coluna em bytes começa
+em 0. A declaração pode estar em CH. Mais de uma declaração no mesmo
+trecho do módulo impede a edição por essa interface.
+
+O modo de sessão com escrita é optativo. Exemplo de início
+
+    python3 -B tests/ast/rename_transaction.py tests/ast/hooks/project/example.hbp --session
+
+Enviar um objeto JSON por linha e usar a geração e a revisão retornadas.
+
+    {"op":"plan","module":"service.prg","old":"Finish","new":"FinishOrder"}
+    {"op":"apply","generation":1,"revision":"<revisão do plano>"}
+    {"op":"undo","generation":2,"revision":"<revisão do plano>"}
+
+Para variáveis, incluir em plan o campo variable com a lista de arquivo,
+linha e coluna da declaração. O leitor index_session.py continua sem
+aplicar edições. A sessão de escrita atualiza o índice depois de aplicar
+e desfazer. Se a atualização falhar, ready fica falso e refreshError
+identifica o problema. O estado da escrita vem em status.
+
+Antes de escrever, a ferramenta reconstrói o plano e verifica sua revisão,
+que inclui o conteúdo do projeto, dependências externas observadas, diff
+e hashes dos HRBs resultantes. Para variáveis o HRB deve permanecer
+idêntico. Para rotinas permite-se a troca de nome nas tabelas de rotinas
+e símbolos nos módulos atingidos. O planejador também verifica destinos,
+papéis compartilhados, locais, estáticas e parâmetros. A simulação ocorre
+em cópia privada. Os perfis suportados são os da seção 78. Módulos que
+expandem relógio não são aceitos para escrita.
+
+A gravação usa bloqueio cooperativo do diretório, substituição atômica
+por arquivo e registro de recuperação com os bytes originais no diretório
+pai do projeto. O registro .harbour-undo-REVISAO.json contém código-fonte,
+é privado e permanece até a reversão. Guardar a revisão e proteger esse
+diretório. Desfazer transações sobrepostas na ordem inversa. Se algum
+arquivo tiver outras edições, a recuperação se recusa a sobrescrevê-las.
+A operação não é atômica para leitores externos do conjunto de arquivos.
+Um editor que ignore o bloqueio ainda pode concorrer com a substituição.
+Preservam-se bytes não editados e permissões de modo. Não há garantia de
+preservar ACLs, atributos estendidos ou identidade de inode.
+
+Em tests/ast/check_transactions.py, os testes usam apenas cópias.
+Sete renomeações cobrem parâmetros, captura, parâmetro de bloco, estática,
+função estática, procedimento via DO e função pública via endereço e CH.
+Cada executável foi reconstruído, executado e comparado à saída inicial.
+Também foram exercitados variável criada por comando e uso otimizado,
+revisão obsoleta, falha na segunda gravação, interrupção real do processo
+após a primeira substituição, recuperação, edição concorrente e atualização
+da geração. O ensaio no servidor HTTP aplicou e desfez mudanças em dois
+PRGs e comparou HRBs. O servidor não foi iniciado.
+
+Limite fundamental: a verificação cobre os perfis e referências observados.
+Não prova que referências dinâmicas, ramos inativos do PP, consumidores
+externos ou código removido antes da emissão continuarão válidos.
+
+### 87 — Verificação final de escala com os novos eventos
+
+Após ampliar as expressões, o cenário de 12 módulos repetiu 200 alterações,
+mediana de 16,94 ms. No XHB, o teste prolongado alternou 200 vezes entre
+a inclusão e a remoção de uma função pública no mesmo módulo. Cada índice
+foi comparado a um dos dois estados de referência obtidos com análises
+completas independentes. Somente um PRG foi recompilado a cada alteração.
+Não houve divergência. A mediana local de 204,01 ms ficou acima da meta
+experimental de 100 ms. O RSS do processo de teste (incluindo as duas
+referências) foi 132.980 KiB nas cinco amostras em intervalos de 40.
+Não mede os processos filhos nem constitui prova de ausência de vazamentos.
+
+No servidor HTTP, check_session.py mediu 250 ms no carregamento inicial,
+39,8 ms na atualização sem edição e 194,3 ms na prévia com sessão aquecida.
+A transação de escrita tem verificações adicionais. Esses números não
+incluem o custo de aplicar uma transação.

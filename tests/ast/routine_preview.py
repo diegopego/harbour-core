@@ -140,7 +140,7 @@ def scan(tools, folder, profile, session=None):
                              e["kind"], ((i, e["slot"]),)))
             elif e["event"] == "role":
                 roles[sources[e["origin"]]].append((module, e["kind"]))
-            elif e["event"] in ("declaration", "binding") and e["origin"]:
+            elif e["event"] in ("declaration", "binding"):
                 variables[sources.get(e["origin"])].append((module, e["event"], e["name"], e["symbol"]))
     for line in run(tools / "indexer", *logs, cwd=folder).splitlines():
         row = json.loads(line)
@@ -209,6 +209,38 @@ def plan_copy(tools, folder, profile, state, session, module, old, new):
            (owner == module or (target[1] == "public" and status == "public"))
            for _, owner, role, name, status, _ in before):
         return dict(status="name-in-use", name=new)
+    return check_edits(tools, folder, profile, state, session, target, renamed, old, new,
+                       selected, groups)
+
+
+def plan_variable(tools, folder, profile, state, session, module, old, new, declaration):
+    """Select by physical declaration plus owning module, including CH declarations."""
+    if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", new) or old.upper() == new.upper():
+        raise ValueError("expected a different ASCII identifier")
+    old = old.upper()
+    before, variables, roles = state
+    matches = [(owner, symbol) for site, entries in variables.items()
+               if site and site[:3] == declaration
+               for owner, kind, name, symbol in entries
+               if (owner, kind, name) == (module, "declaration", old)]
+    if len(matches) != 1:
+        raise ValueError("expected one declaration at file:line:byte-column")
+    target = matches[0]
+    selected = {site for site, entries in variables.items()
+                if any((owner, symbol) == target for owner, _, _, symbol in entries)}
+    if None in selected:
+        return dict(status="unresolved")
+    routines = {row[0] for row in before}
+    for site in sorted(selected):
+        if (site in routines or roles.get(site) or
+                any((owner, symbol) != target for owner, _, _, symbol in variables[site])):
+            return dict(status="shared-origin", site=site)
+    return check_edits(tools, folder, profile, state, session, target, None, old, new,
+                       selected, variables)
+
+
+def check_edits(tools, folder, profile, state, session, target, renamed, old, new, selected, groups):
+    before, variables, roles = state
     edits, files = [], {}
     for site in sorted(selected, reverse=True):
         filename, line, col, size = site
@@ -239,7 +271,12 @@ def plan_copy(tools, folder, profile, state, session, module, old, new):
     expected = [(moved(site), owner, role, new.upper() if site in selected else name,
                  status, tuple(renamed if t == target else t for t in targets))
                 for site, owner, role, name, status, targets in before]
-    if (after != expected or {moved(k): v for k, v in variables.items()} != other or
+    expected_variables = {
+        moved(k): [(owner, kind, new.upper() if (owner, symbol) == target else name, symbol)
+                   for owner, kind, name, symbol in entries]
+        for k, entries in variables.items()
+    }
+    if (after != expected or expected_variables != other or
             {moved(k): v for k, v in roles.items()} != after_roles):
         return dict(status="changed-bindings")
     return dict(status="preview", target=target, edits=edits[::-1], routineEvents=len(after))

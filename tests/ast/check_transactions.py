@@ -1,0 +1,155 @@
+"""Use disposable trees only. Compare executables, raw bytes, and rollback."""
+from pathlib import Path
+import os
+import shutil
+import tempfile
+from unittest.mock import patch
+
+import rename_transaction as tx
+from routine_preview import ROOT, BIN, build, run
+
+
+def reject(fn, fragment):
+    try:
+        fn()
+    except (OSError, ValueError) as exc:
+        assert fragment in str(exc), exc
+        return
+    raise AssertionError("unexpected success: " + fragment)
+
+
+def check(tools, work):
+    folder = work / "app"
+    folder.mkdir()
+    project = folder / "demo.hbp"
+    project.write_text("app.prg\nworker.prg\n")
+    main = folder / "app.prg"
+    worker = folder / "worker.prg"
+    header = folder / "route.ch"
+    main.write_bytes(b'#include "route.ch"\r\nPROCEDURE Main()\r\n   LOCAL p := @Compute()\r\n'
+                     b'   REPORT 2\r\n   OutStd( Eval( p, 3 ) )\r\n   DO Finish\r\n   RETURN\r\n')
+    header.write_bytes(b'#xcommand REPORT <n> => OutStd( Compute( <n> ) )\r\n')
+    worker.write_bytes(b'FUNCTION Compute( nArg )\r\n   LOCAL nBase := nArg + 1\r\n'
+                       b'   LOCAL b := {| nArg | nArg + nBase }\r\n   STATIC nStep := 1\r\n'
+                       b'   RETURN Helper( Eval( b, nStep ) )\r\nSTATIC FUNCTION Helper( x )\r\n'
+                       b'   RETURN x\r\nPROCEDURE Finish()\r\n   OutStd( "!" )\r\n   RETURN\r\n// \xe9\r\n')
+    def output():
+        exe = work / "example"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work)
+    expected = output()
+    assert expected.strip().endswith(b"!")
+    for old, new, site in (("nArg", "nInput", (1, 18)), ("nBase", "nStart", (2, 9)),
+                           ("nArg", "nBlock", (3, 17)), ("nStep", "nDelta", (4, 10)),
+                           ("Helper", "FormatResult", None), ("Finish", "FinishOrder", None),
+                           ("Compute", "Calculate", None)):
+        args = ("worker.prg", old, new, ("worker.prg", *site) if site else None)
+        original = tx.manifest(folder)
+        plan = tx.validate(tools, project, *args)[0]
+        rid = plan["revision"]
+        assert tx.manifest(folder) == original
+        assert tx.execute(tools, project, rid, *args)["status"] == "applied"
+        assert new.encode() in worker.read_bytes() and worker.read_bytes().endswith(b"// \xe9\r\n")
+        if new == "Calculate":
+            assert new.encode() in header.read_bytes() and b"@Calculate()" in main.read_bytes()
+        if new == "nInput":
+            assert b"| nArg | nArg + nBase" in worker.read_bytes()
+        assert output() == expected
+        tx.execute(None, project, rid, undo=True)
+        assert tx.manifest(folder) == original
+        print("OK", new, len(plan["edits"]), "edits, executable and undo")
+    rid = tx.validate(tools, project, *args)[0]["revision"]
+    saved = header.read_bytes()
+    header.write_bytes(saved + b"// changed\n")
+    reject(lambda: tx.execute(tools, project, rid, *args), "stale revision")
+    header.write_bytes(saved)
+    real = tx.replace
+    calls = []
+
+    def fail_second(*item):
+        calls.append(item[0])
+        if len(calls) == 2:
+            raise OSError("injected write failure")
+        real(*item)
+
+    with patch.object(tx, "replace", fail_second):
+        reject(lambda: tx.execute(tools, project, rid, *args), "injected")
+    assert len(calls) == 3 and tx.manifest(folder) == original
+    tx.execute(tools, project, rid, *args)
+    saved = main.read_bytes()
+    main.write_bytes(saved + b"// user edit\n")
+    reject(lambda: tx.execute(None, project, rid, undo=True), "newer edits")
+    main.write_bytes(saved)
+    tx.execute(None, project, rid, undo=True)
+    assert tx.manifest(folder) == original
+    print("OK stale plan, injected failure, newer edits and recovery")
+    # An abrupt child exit bypasses the Python exception handler. Recover from disk.
+    pid = os.fork()
+    if pid == 0:
+        def interrupt(*item):
+            real(*item)
+            os._exit(37)
+        tx.replace = interrupt
+        tx.execute(tools, project, rid, *args)
+        os._exit(1)
+    assert os.waitpid(pid, 0)[1] == (37 << 8)
+    assert tx.manifest(folder) != original and tx.journal_for(project, rid).is_file()
+    tx.execute(None, project, rid, undo=True)
+    assert tx.manifest(folder) == original
+    session = tx.TransactionSession(tools, project, work / "session")
+    initial = session.request(dict(op="plan", module="worker.prg", old="Compute", new="Calculate"))
+    assert initial["plan"]["revision"] == rid
+    reject(lambda: session.request(dict(op="apply", generation=0, revision=rid)), "generation")
+    applied = session.request(dict(op="apply", generation=1, revision=rid))
+    assert applied["ready"] and applied["generation"] == 2
+    assert len(session.request(dict(op="find", name="Calculate", generation=2))["rows"]) == 3
+    restored = session.request(dict(op="undo", generation=2, revision=rid))
+    assert restored["ready"] and restored["generation"] == 3
+    assert not session.request(dict(op="find", name="Calculate", generation=3))["rows"]
+    assert tx.manifest(folder) == original
+    print("OK interrupted writer recovery and refreshed index after apply and undo")
+    # Tokens in two different command bodies plus a reference in the PRG.
+    cmd = work / "commands"
+    cmd.mkdir()
+    commands = cmd / "commands.hbp"
+    commands.write_text("entry.prg\n")
+    rules = cmd / "commands.ch"
+    rules.write_text('#xcommand STARTCOUNT => LOCAL nCount := 0\n'
+                     '#xcommand INCREMENT => nCount := nCount + 1\n')
+    entry = cmd / "entry.prg"
+    entry.write_text('#include "commands.ch"\nPROCEDURE Main()\n   STARTCOUNT\n'
+                     '   INCREMENT\n   OutStd( nCount )\n   RETURN\n')
+    site = ("commands.ch", 1, rules.read_bytes().index(b"nCount"))
+    args = ("entry.prg", "nCount", "nTotalCount", site)
+    original = tx.manifest(cmd)
+    plan = tx.validate(tools, commands, *args)[0]
+    assert len(plan["edits"]) == 4
+    rid = plan["revision"]
+    tx.execute(tools, commands, rid, *args)
+    assert rules.read_bytes().count(b"nTotalCount") == 3
+    assert b"nTotalCount" in entry.read_bytes()
+    tx.execute(None, commands, rid, undo=True)
+    assert tx.manifest(cmd) == original
+    with entry.open("a") as f:
+        f.write("PROCEDURE More()\n   STARTCOUNT\n   INCREMENT\n   RETURN\n")
+    reject(lambda: tx.validate(tools, commands, *args), "expected one declaration")
+    print("OK CH variable, folded reference, repeated command ambiguity")
+    http = work / "http"
+    shutil.copytree(ROOT / "extras/httpsrv", http, ignore=shutil.ignore_patterns(".hbmk"))
+    prj = http / "uhttpd.hbp"
+    original = tx.manifest(http)
+    args = ("_cookie.prg", "uhttpd_CookieNew", "uhttpd_CreateCookie")
+    rid = tx.validate(tools, prj, *args)[0]["revision"]
+    tx.execute(tools, prj, rid, *args)
+    for file in ("_cookie.prg", "_session.prg"):
+        assert b"uhttpd_CreateCookie" in (http / file).read_bytes()
+    tx.execute(None, prj, rid, undo=True)
+    assert tx.manifest(http) == original
+    print("OK HTTP two-file apply and undo")
+
+
+if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        tools = Path(tmp)
+        build(tools)
+        check(tools, tools)
