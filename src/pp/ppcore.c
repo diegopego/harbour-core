@@ -4322,6 +4322,10 @@ static PHB_PP_TOKEN * hb_pp_matchResultLstAdd( PHB_PP_STATE pState,
             hb_membufFlush( pState->pBuffer );
             do
             {
+#ifdef HB_AST_HOOK_TEST
+               if( HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_KEYWORD && pToken->origin )
+                  hb_pp_astText( pToken->origin );
+#endif
                hb_pp_tokenStr( pToken, pState->pBuffer, fSpaces, HB_FALSE, 0 );
                fSpaces = HB_TRUE;
                pToken = pToken->pNext;
@@ -4394,6 +4398,10 @@ static PHB_PP_TOKEN * hb_pp_matchResultAdd( PHB_PP_STATE pState,
             HB_BOOL fSpaces = HB_FALSE;
             do
             {
+#ifdef HB_AST_HOOK_TEST
+               if( HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_KEYWORD && pToken->origin )
+                  hb_pp_astText( pToken->origin );
+#endif
                hb_pp_tokenStr( pToken, pState->pBuffer, fSpaces, HB_FALSE, 0 );
                fSpaces = HB_TRUE;
                pToken = pToken->pNext;

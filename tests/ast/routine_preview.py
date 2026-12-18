@@ -28,6 +28,7 @@ def build(work):
 
 
 def scan(tools, folder, profile):
+    roles = defaultdict(list)
     logs, definitions, uses, variables = [], {}, [], defaultdict(list)
     # hbmk2 gives one compiler working directory for all of these modules.
     options = profile.options
@@ -50,12 +51,16 @@ def scan(tools, folder, profile):
             "-o" + str(folder.parent / "unit.hrb"), cwd=folder)
         logs.append(log)
         events = [json.loads(line) for line in log.read_bytes().splitlines()]
+        if events[0] != {"version": 4, "event": "begin"}:
+            raise ValueError("role-aware preview requires compiler stream v4")
         sources = {e["id"]: location(e) for e in events if e["event"] == "source"}
         for e in events:
             if e["event"] == "routine" and e["kind"] in ("static", "public", "local"):
                 definitions[i, e["slot"]] = (module, e["kind"], e["name"])
                 uses.append((sources.get(e["origin"]), module, "definition", e["name"],
                              e["kind"], ((i, e["slot"]),)))
+            elif e["event"] == "role":
+                roles[sources[e["origin"]]].append((module, e["kind"]))
             elif e["event"] in ("declaration", "binding") and e["origin"]:
                 variables[sources.get(e["origin"])].append((module, e["event"], e["name"], e["symbol"]))
     for line in run(tools / "indexer", *logs, cwd=folder).splitlines():
@@ -65,7 +70,7 @@ def scan(tools, folder, profile):
     # A slot belongs to only one compilation. Compare destinations by module,
     # visibility and canonical name across compilations, never by slot number.
     return [(site, module, role, name, status, tuple(definitions[key] for key in targets))
-            for site, module, role, name, status, targets in uses], variables
+            for site, module, role, name, status, targets in uses], variables, roles
 
 
 def preview(tools, project, module, old, new):
@@ -86,7 +91,7 @@ def preview(tools, project, module, old, new):
         profile = discover(folder / project.name)
         if profile.exports:
             raise ValueError("HBX exports not supported")
-        before, variables = scan(tools, folder, profile)
+        before, variables, roles = scan(tools, folder, profile)
         matches = [targets[0] for _, owner, role, name, _, targets in before
                    if (owner, role, name) == (module, "definition", old)]
         if len(matches) != 1:
@@ -103,8 +108,9 @@ def preview(tools, project, module, old, new):
                 selected.add(site)
         conflicts = []
         for site in sorted(selected):
-            if variables.get(site) or any(t != (target,) for _, _, _, t in groups[site]):
-                conflicts.append(dict(site=site, uses=groups[site], variables=variables.get(site, [])))
+            if variables.get(site) or roles.get(site) or any(t != (target,) for _, _, _, t in groups[site]):
+                conflicts.append(dict(site=site, uses=groups[site], roles=roles.get(site, []),
+                                      variables=variables.get(site, [])))
         if conflicts:
             return dict(status="shared-origin", conflicts=conflicts)
         if any(role == "definition" and name == new.upper() and
@@ -128,7 +134,7 @@ def preview(tools, project, module, old, new):
             lines[line - 1] = data[:col] + new.encode("ascii") + data[col + size:]
         for path, lines in files.items():
             path.write_bytes(b"\n".join(lines))
-        after, other = scan(tools, folder, profile)
+        after, other, after_roles = scan(tools, folder, profile)
 
         def moved(site):
             if not site:
@@ -141,7 +147,8 @@ def preview(tools, project, module, old, new):
         expected = [(moved(site), owner, role, new.upper() if site in selected else name,
                      status, tuple(renamed if t == target else t for t in targets))
                     for site, owner, role, name, status, targets in before]
-        if after != expected or {moved(k): v for k, v in variables.items()} != other:
+        if (after != expected or {moved(k): v for k, v in variables.items()} != other or
+                {moved(k): v for k, v in roles.items()} != after_roles):
             return dict(status="changed-bindings")
         return dict(status="preview", target=target, edits=edits[::-1], routineEvents=len(after))
 

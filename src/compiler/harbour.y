@@ -803,7 +803,7 @@ ObjectData  : LeftExpression ':' SendId   { $$ = hb_compCheckMethod( HB_COMP_PAR
                                           }
             ;
 
-SendId      : IdentName      { $$ = hb_compExprNewSend( $1, HB_COMP_PARAM ); }
+SendId      : IdentName      { $$ = HB_AST_SELECTOR( hb_compExprNewSend( $1, HB_COMP_PARAM ), $<origin>1 ); }
             | MacroAny       { $$ = hb_compExprNewMacroSend( $1, HB_COMP_PARAM ); }
             ;
 

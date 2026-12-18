@@ -60,6 +60,7 @@ HB_EXTERN_BEGIN
 
 #ifdef HB_AST_HOOK_TEST
 extern FILE * hb_compAstStream;
+extern PHB_EXPR hb_compAstSelector( PHB_EXPR, HB_SIZE );
 extern void hb_compAstRoutineUse( HB_COMP_DECL, HB_USHORT );
 extern void hb_compAstRoutines( HB_COMP_DECL );
 extern PHB_EXPR hb_compAstBlockParam( PHB_EXPR, HB_SIZE );
@@ -89,9 +90,11 @@ extern void hb_cmpAssignment( HB_COMP_DECL, HB_SIZE );
 #endif
 
 #ifdef HB_AST_HOOK_TEST
+#  define HB_AST_SELECTOR( expr, origin ) hb_compAstSelector( expr, origin )
 #  define HB_AST_CB_PARAM( expr, origin ) hb_compAstBlockParam( expr, origin )
 #  define HB_AST_CB_DECLARE( var, action ) HB_COMP_AT_ORIGIN( ( var )->astOrigin, action )
 #else
+#  define HB_AST_SELECTOR( expr, origin ) ( expr )
 #  define HB_AST_CB_PARAM( expr, origin ) ( expr )
 #  define HB_AST_CB_DECLARE( var, action ) action
 #endif

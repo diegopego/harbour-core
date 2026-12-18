@@ -2277,3 +2277,41 @@ despacho em execução, consumidores externos, usos eliminados antes da
 emissão ou todos os papéis de um token do PP. Preview não certifica
 equivalência semântica. Próxima prova: um mesmo argumento do PP usado
 como chamada e como texto ou seletor na mesma expansão.
+
+### 79 — Uma chamada, um texto e um seletor com a mesma origem
+
+Em tests/ast/hooks/roles, três PRGs e um CH reproduzem a falha.
+
+    #xcommand REPORT <obj> USING <fn> => OutStd( <fn>(), <"fn">, <obj>:<fn>() )
+    REPORT o USING Price
+
+A prévia v3 propunha alterar Price no argumento e na declaração pública.
+O executável imprimia "function Price original". Na cópia com as duas
+edições passou a imprimir "function QuotePrice redirected". Catalog
+implementa ambos os métodos. Nenhum erro de compilação ou de execução
+denuncia a troca. A função pública continua retornando o mesmo valor.
+
+A prévia agora exige o fluxo experimental v4. O PP registra o papel text
+quando serializa identificadores em texto, inclusive nos marcadores
+<"fn">, #<fn> e <(fn)> quando este realmente converte o argumento.
+A redução SendId registra selector para um identificador explícito.
+Assim, até um seletor fora das raízes exportadas da árvore é observado.
+O consumidor cruza essas ocorrências com o trecho que pretende editar.
+Uma origem compartilhada gera shared-origin sem uma lista de edições.
+Para reproduzir em Linux/GCC, na raiz do repositório, use
+
+    python3 -B tests/ast/routine_preview.py tests/ast/hooks/roles/roles.hbp service.prg Price QuotePrice
+
+O conflito esperado fica em app.prg, linha 4, coluna 18 em bytes a partir
+de zero, comprimento 5. O código de saída esperado é 1. Em check_hooks.py
+cada papel é testado isoladamente. Quando o CH usa <obj>:Price() escrito
+literalmente e não transforma o argumento em texto, a renomeação do
+argumento é permitida. A identidade física é diferente apesar do nome.
+
+O evento text registra uma operação do PP. Uma expansão posterior pode
+descartar o texto, portanto o diagnóstico é conservador. Não há prova
+de resolução de seletores por macro nem cobertura de toda concatenação.
+A política restringe esta prévia e não proíbe a construção no compilador.
+Paridade em 74 HRBs nos seis projetos e 5.033 verificações do hbtest.
+As ações de harbour.y e harbour.yyc foram sincronizadas manualmente.
+Falta regenerar com Bison.

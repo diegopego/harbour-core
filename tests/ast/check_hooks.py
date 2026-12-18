@@ -29,7 +29,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 3, "event": "begin"}
+    assert events[0] == {"version": 4, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -87,7 +87,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":3', b'"version":4')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":4', b'"version":5')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])
@@ -248,6 +248,41 @@ with tempfile.TemporaryDirectory() as temp:
     assert plan["status"] == "preview", plan
     assert [e["site"][0] for e in plan["edits"]] == ["_cookie.prg", "_session.prg"]
     print("OK shared-origin conflict, capture after rename, CH deduplication, DO and HTTP preview")
+    # One argument feeds a direct call, a displayed string and a method.
+    roles_dir = DEMO / "roles"
+    mixed = work / "mixed"
+    shutil.copytree(roles_dir, mixed, ignore=shutil.ignore_patterns(".hbmk"))
+    def role_plan():
+        return preview(work, mixed / "roles.hbp", "service.prg", "Price", "QuotePrice")
+
+    plan = role_plan()
+    assert plan["status"] == "shared-origin" and "edits" not in plan, plan
+    conflict, = plan["conflicts"]
+    assert conflict["site"] == ("app.prg", 4, 18, 5)
+    assert conflict["roles"] == [("app.prg", "text"), ("app.prg", "selector")]
+    assert conflict["uses"][0][1] == "call"
+    for stage, expected in (("original", b"function Price original"),
+                            ("redirected", b"function QuotePrice redirected")):
+        exe = work / stage
+        run(BIN / "hbmk2", "roles.hbp", "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=mixed)
+        assert run(exe) == expected
+        if stage == "original":
+            for filename in ("app.prg", "service.prg"):
+                path = mixed / filename
+                path.write_bytes(path.read_bytes().replace(b"Price", b"QuotePrice"))
+    for filename in ("app.prg", "service.prg"):
+        shutil.copyfile(roles_dir / filename, mixed / filename)
+    for expr, role in (('<"fn">', "text"), ('#<fn>', "text"), ('<(fn)>', "text"),
+                       ('<obj>:<fn>()', "selector"), ('<obj>:Price()', None)):
+        (mixed / "roles.ch").write_text(
+            '#xcommand REPORT <obj> USING <fn> => OutStd( <fn>(), ' + expr + ' )\n')
+        plan = role_plan()
+        if role:
+            assert plan["status"] == "shared-origin" and plan["conflicts"][0]["roles"] == [
+                ("app.prg", role)], (expr, plan)
+        else:
+            assert plan["status"] == "preview" and len(plan["edits"]) == 2, plan
+    print("OK shared call/text/selector, three string markers and independent literal selector")
     resolutions = Counter()
     cross = 0
     bindings = Counter()

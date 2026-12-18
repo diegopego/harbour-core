@@ -15,6 +15,9 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
    LOCAL hSources := { => }, hExpansions := { => }, aTrees := {}
    LOCAL hEvent, cLine, lStarted := .F., lCommitted := .F.
 
+   IF lProject
+      hModule[ "roles" ] := {}
+   ENDIF
    FOR EACH cLine IN aLines
       IF Empty( cLine )
          LOOP
@@ -26,7 +29,7 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
       IF ! lStarted
          nVersion := hb_HGetDef( hEvent, "version", 0 )
          IF !( hEvent[ "event" ] == "begin" ) .OR. ;
-            !( nVersion == 3 .OR. ( ! lProject .AND. ;
+            !( nVersion == 4 .OR. nVersion == 3 .OR. ( ! lProject .AND. ;
                ( nVersion == 2 .OR. ( nVersion == 1 .AND. ! lBindings ) ) ) )
             RETURN .F.
          ENDIF
@@ -54,13 +57,17 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
          IF lBindings
             AAdd( aUses, hEvent )
          ENDIF
-      CASE nVersion == 3 .AND. hEvent[ "event" ] == "routine"
+      CASE nVersion >= 3 .AND. hEvent[ "event" ] == "routine"
          IF hb_HHasKey( hRoutines, hEvent[ "slot" ] )
             RETURN .F.
          ENDIF
          hRoutines[ hEvent[ "slot" ] ] := hEvent
-      CASE nVersion == 3 .AND. hEvent[ "event" ] == "routineUse"
+      CASE nVersion >= 3 .AND. hEvent[ "event" ] == "routineUse"
          AAdd( aCalls, hEvent )
+      CASE nVersion == 4 .AND. hEvent[ "event" ] == "role"
+         IF lProject
+            AAdd( hModule[ "roles" ], hEvent )
+         ENDIF
       CASE hEvent[ "event" ] == "commit"
          lCommitted := .T.
       OTHERWISE

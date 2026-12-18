@@ -1,0 +1,2 @@
+FUNCTION Price()
+   RETURN "function"

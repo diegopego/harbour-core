@@ -109,6 +109,23 @@ void hb_compAstSource( HB_SIZE id, const char * file, int line, HB_SIZE col, HB_
             line, ( unsigned long ) col, ( unsigned long ) len );
 }
 
+/* These roles can share a source with a routine even if the resulting
+ * expression is never published as an AST root. */
+void hb_pp_astText( HB_SIZE origin )
+{
+   fprintf( hb_compAstStream, "{\"event\":\"role\",\"kind\":\"text\",\"origin\":%lu}\n",
+            ( unsigned long ) origin );
+}
+
+PHB_EXPR hb_compAstSelector( PHB_EXPR expr, HB_SIZE origin )
+{
+   expr->origin = origin;
+   if( origin )
+      fprintf( hb_compAstStream, "{\"event\":\"role\",\"kind\":\"selector\",\"origin\":%lu}\n",
+               ( unsigned long ) origin );
+   return expr;
+}
+
 void hb_pp_astExpansion( HB_SIZE id, const char * type, HB_SIZE rule, HB_SIZE use, HB_SIZE parent, HB_SIZE outer )
 {
    fprintf( hb_compAstStream, "{\"event\":\"expand\",\"id\":%lu,\"type\":", ( unsigned long ) id );

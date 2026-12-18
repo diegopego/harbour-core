@@ -382,6 +382,7 @@ typedef HB_PP_MSG_FUNC_( ( * PHB_PP_MSG_FUNC ) );
 #endif
 
 #ifdef HB_AST_HOOK_TEST
+extern void hb_pp_astText( HB_SIZE );
 extern void hb_pp_astExpansion( HB_SIZE, const char *, HB_SIZE, HB_SIZE, HB_SIZE, HB_SIZE );
 #endif
 
