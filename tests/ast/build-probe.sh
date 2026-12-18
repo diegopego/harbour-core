@@ -4,11 +4,16 @@ set -eu
 tmp=$1
 shape=${2:-no}
 target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
-python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
+if [ "$shape" = --hooks ]; then
+   cp src/compiler/harbour.yyc "$tmp/harboury.c"
+else
+   python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
+fi
 cp src/compiler/harbour.yyh "$tmp/harboury.h"
 # The compiler library and the PP tables must share the test layouts.
 # hbcmplib is a VM wrapper and is not part of the command line compiler.
 set --
+if [ "$shape" = --hooks ]; then set -- -DHB_AST_HOOK_TEST; fi
 if [ "$shape" = --shapes ]; then set -- -DHB_SHAPE_TEST; fi
 if [ "$shape" = --nominal ]; then set -- -DHB_NOMINAL_TEST; fi
 if [ "$shape" = --pp-flow ]; then set -- -DHB_PP_FLOW_TEST; fi

@@ -1916,3 +1916,91 @@ ambiente não tinha Bison. O espelho harbour.yyc foi atualizado à mão
 e compilado nos dois modos. Falta regenerá-lo a partir da gramática
 com a versão compatível e verificar a equivalência antes de ampliar
 o protocolo. Evitar uma série de adaptadores específicos por produção.
+
+### 71 — Observadores escritos em Harbour e árvores emitidas pelo compilador
+
+O compilador é a autoridade sobre sintaxe, significado das operações,
+vínculos e proveniência. Uma extensão pode definir uma política de negócio
+sobre esses fatos. Não deve precisar conhecer o texto de harbour.y, o
+esqueleto do Bison ou a forma de uma expansão para reconstruir a linguagem.
+Um comando criado pelo usuário continua sendo uma regra do PP, mesmo que
+seu nome pareça uma palavra reservada.
+
+O hbmk2 já tem plugins de build. O PP já tem callbacks e o compilador
+tem saídas de diagnóstico. Este experimento acrescenta um fluxo separado
+para observar expressões. A extensão roda em outro processo, em Harbour,
+após o sucesso da compilação. Ela recebe dados próprios, sem ponteiros do
+compilador. Pode contar usos, produzir diagnósticos ou mostrar a origem
+de uma operação. O callback não participa da geração de p-code.
+
+#### Reprodução
+
+Na raiz de um checkout Linux/GCC já construído, use um diretório privado.
+O arquivo de eventos contém nomes, caminhos e conteúdo de literais.
+
+    python3 -B tests/ast/check_hooks.py
+
+Para rodar somente o exemplo, com o diretório bin/linux/gcc no PATH,
+execute o bloco em um shell com saída em caso de erro.
+
+    set -e
+    tmp=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$tmp" --hooks
+    hbmk2 tests/ast/hooks/audit.hbp -o"$tmp/audit" -quiet -q0
+    "$tmp/bindings" "$tmp/orders.jsonl" tests/ast/hooks/orders.prg -iinclude -n -gh -q0 -o"$tmp/orders.hrb" 2>"$tmp/orders.log"
+    "$tmp/audit" "$tmp/orders.jsonl"
+
+O primeiro argumento do compilador experimental é um arquivo novo.
+A API de consumo no exemplo é OnExpression( cPath, bObserver ).
+O bloco recebe a árvore, as origens e as expansões. O consumidor espera
+um fluxo confiável de versão 1 encerrado por commit e só então chama o
+bloco. O processo hospedeiro também deve verificar a saída do compilador.
+O exemplo carrega tudo em memória e compartilha os mapas entre callbacks.
+Para IDEs, medir consumo e latência antes de escolher o transporte final.
+
+#### Origem e semântica
+
+No exemplo, SAVE em orders.prg expande para IF e uma atribuição.
+Os dois sinais de igualdade vêm de business.ch. O primeiro é EQUAL,
+o segundo ASSIGN. Os operadores de multiplicação e soma vieram do
+argumento escrito no PRG. Todos participaram da mesma expansão.
+Assim, ter passado pelo PP não indica por si só o local a editar.
+
+Cada registro source identifica arquivo, linha começando em 1, coluna
+em bytes começando em 0 e comprimento. Zero como identificador indica
+ausência de origem física conhecida. O registro expand distingue a regra,
+o uso imediato, a expansão pai e a chamada externa. Em payments.prg,
+PAY na linha 5 produz SAVE a partir da linha 2, que por sua vez usa
+business.ch. O diagnóstico cita a linha 5. A cadeia segue o primeiro
+token do padrão aplicado. Ainda não representa todas as contribuições
+de concatenações ou transformações com várias origens.
+
+A gramática marca o operador antes de hb_compExprSetOperand reorganizar
+a árvore. O compilador percorre HB_EXPR ao gerar um valor ou comando,
+antes da redução local, após a decisão de atribuição em contexto de
+comando. Não se preservam necessariamente simplificações anteriores.
+O caminho --hooks compila harbour.yyc diretamente. Não executa
+parser_probe.py nem syntax_tree.py. A gramática e o arquivo gerado
+foram sincronizados manualmente neste ambiente sem Bison. A regeneração
+com a versão compatível segue pendente.
+
+#### Limites e medidas
+
+O fluxo experimental cobre raízes binárias nesses dois pontos, inclusive
+em listas. Não é a AST inteira do módulo. Valores sem representação ou
+além do limite de profundidade aparecem como opaque. Um envio tem
+receptor, seletor e argumentos, sem afirmar que a classe foi resolvida.
+O build de teste usa um processo por fluxo e um FILE global. Antes de
+integrar compilação embutida ou concorrente, mover o destino para o
+contexto de cada compilação. O índice hbref existente ainda usa a árvore
+reconstruída em Python. O novo fluxo é independente dele.
+
+Nos seis projetos, 74 HRBs iguais aos do compilador comum. Dos 8.538
+eventos de expressão, 1.561 continham ao menos um nó opaque. A contagem
+não mede cobertura de todas as construções do Harbour. Sete objetos
+do caminho normal compilados com GCC -O2 foram idênticos aos anteriores.
+
+Para migrar o índice, publicar também os vínculos decididos pelo
+compilador, os blocos, declarações e operações ausentes. Comparar as
+consultas nos projetos reais. A extensão deve poder indicar que um fato
+não está disponível sem recorrer a uma interpretação paralela do PRG.

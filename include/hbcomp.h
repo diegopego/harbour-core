@@ -58,6 +58,16 @@
 
 HB_EXTERN_BEGIN
 
+#ifdef HB_AST_HOOK_TEST
+extern FILE * hb_compAstStream;
+extern void hb_compAstSource( HB_SIZE, const char *, int, HB_SIZE, HB_SIZE );
+extern PHB_EXPR hb_compAstOperator( PHB_EXPR, HB_SIZE, HB_SIZE );
+extern void hb_compAstRoot( PHB_EXPR, const char * );
+#  define HB_COMP_AST_OP( expr, src, expansion ) hb_compAstOperator( expr, src, expansion )
+#else
+#  define HB_COMP_AST_OP( expr, src, expansion ) ( expr )
+#endif
+
 /* The parser stack is contiguous. Recover the slot of a Bison named
  * reference from its union member address, without reading its contents.
  * The consumer uses these slots only during the current reduction. */
@@ -81,7 +91,11 @@ HB_EXTERN_BEGIN
       action; \
       HB_COMP_PARAM->pLex->activeOrigin = previous; \
    } while( 0 )
-#  define HB_COMP_LEX_STRING  struct { const char * string; HB_SIZE origin, joinId; }
+#  ifdef HB_AST_HOOK_TEST
+#     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE origin, joinId, expansion; }
+#  else
+#     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE origin, joinId; }
+#  endif
 #  define HB_COMP_LOCATE( expr, id ) hb_compLocatedExpr( expr, id )
 extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
 #else

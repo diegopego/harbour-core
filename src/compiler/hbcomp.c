@@ -103,6 +103,9 @@ static PHB_EXPR hb_compExprNew( HB_COMP_DECL, HB_EXPRTYPE iType )
    pExpr->ExprType = iType;
 #ifdef HB_COMP_BINDING_TEST
    pExpr->origin = pExpr->foldedOrigin = 0;
+#ifdef HB_AST_HOOK_TEST
+   pExpr->opOrigin = pExpr->expansion = 0;
+#endif
 #endif
    pExpr->pNext    = NULL;
    pExpr->ValType  = HB_EV_UNKNOWN;

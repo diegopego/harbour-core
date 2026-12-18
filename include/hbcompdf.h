@@ -438,6 +438,9 @@ typedef struct HB_EXPR_
    HB_USHORT   ValType;       /* language level value type */
    struct HB_EXPR_ * pNext;   /* next expression in the list of expressions */
 #ifdef HB_COMP_BINDING_TEST
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE opOrigin, expansion;
+#endif
    HB_SIZE origin, foldedOrigin; /* physical identifiers, zero if synthesized */
 #endif
 } HB_EXPR, * PHB_EXPR;

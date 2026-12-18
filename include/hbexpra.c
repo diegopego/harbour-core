@@ -836,6 +836,9 @@ PHB_EXPR hb_macroExprGenPop( PHB_EXPR pExpr, HB_COMP_DECL )
 PHB_EXPR hb_compExprGenPush( PHB_EXPR pExpr, HB_COMP_DECL )
 {
    HB_TRACE( HB_TR_DEBUG, ( "hb_compExprGenPush(%i)", pExpr->ExprType ) );
+#ifdef HB_AST_HOOK_TEST
+   hb_compAstRoot( pExpr, "push" );
+#endif
 
    pExpr = HB_EXPR_USE( pExpr, HB_EA_REDUCE );
    return HB_EXPR_USE( pExpr, HB_EA_PUSH_PCODE );
@@ -865,6 +868,9 @@ PHB_EXPR hb_compExprGenStatement( PHB_EXPR pExpr, HB_COMP_DECL )
          pExpr->ExprType = HB_EO_ASSIGN;
       }
 
+#ifdef HB_AST_HOOK_TEST
+      hb_compAstRoot( pExpr, "statement" );
+#endif
       pExpr = HB_EXPR_USE( pExpr, HB_EA_REDUCE );
       HB_EXPR_USE( pExpr, HB_EA_STATEMENT );
    }

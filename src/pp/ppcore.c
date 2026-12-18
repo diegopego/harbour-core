@@ -487,6 +487,9 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
    pToken->index  = 0;
 #ifdef HB_PP_ORIGIN_TEST
    pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
+#ifdef HB_AST_HOOK_TEST
+   pToken->expansion = pToken->outerUse = 0;
+#endif
 #endif
    pToken->pNext  = NULL;
    pToken->pMTokens = NULL;
@@ -514,6 +517,9 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
    pToken->len = nLen;
 #ifdef HB_PP_ORIGIN_TEST
    pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
+#ifdef HB_AST_HOOK_TEST
+   pToken->expansion = pToken->outerUse = 0;
+#endif
 #endif
 }
 
@@ -1521,6 +1527,17 @@ static void hb_pp_getLine( PHB_PP_STATE pState )
                                    strlen( pOperator->value ),
                                    pOperator->type );
                n = pOperator->len;
+#ifdef HB_AST_HOOK_TEST
+               /* pNextTokenPtr points to pNext, the first member of the
+                * appended token. The spelling can differ from its value. */
+               if( pState->pOriginFunc && pState->pFile->szFileName &&
+                   pState->pFile->szFileName[ 0 ] &&
+                   HB_PP_TOKEN_TYPE( pOperator->type ) >= HB_PP_TOKEN_ASSIGN )
+                  ( ( PHB_PP_TOKEN ) pState->pNextTokenPtr )->origin =
+                     pState->pOriginFunc( pState->cargo, pState->pFile->szFileName,
+                                         pState->pFile->iCurrentLine,
+                                         ( HB_SIZE ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ), n );
+#endif
             }
             else
             {
@@ -4657,6 +4674,20 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
 
    /* store original matched token pointer */
    pSource = *pTokenPtr;
+#ifdef HB_AST_HOOK_TEST
+   if( pSource && pRule->pMatch )
+   {
+      PHB_PP_TOKEN item;
+      HB_SIZE id = ++pState->expansionCount;
+      HB_SIZE outer = pSource->expansion ? pSource->outerUse : pSource->origin;
+      hb_pp_astExpansion( id, szType, pRule->pMatch->origin, pSource->origin, pSource->expansion, outer );
+      for( item = pFinalResult; item; item = item->pNext )
+      {
+         item->expansion = id;
+         item->outerUse = outer;
+      }
+   }
+#endif
 #ifdef HB_NOMINAL_TEST
    hb_pp_adtTrace( pRule, pSource );
    hb_pp_nominalTrace( pRule, pSource, pFinalResult );

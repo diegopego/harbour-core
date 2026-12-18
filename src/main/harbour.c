@@ -122,7 +122,22 @@ int main( int argc, char * argv[] )
 {
    int iResult;
 
+#ifdef HB_AST_HOOK_TEST
+   /* Experimental CLI runs one compiler in one process per stream. */
+   if( argc < 3 || ( hb_compAstStream = fopen( argv[ 1 ], "wx" ) ) == NULL )
+      return 1;
+   fputs( "{\"version\":1,\"event\":\"begin\"}\n", hb_compAstStream );
+   argv[ 1 ] = argv[ 0 ];
+   iResult = hb_compMain( argc - 1, ( const char * const * ) argv + 1 );
+   if( ! iResult )
+      fputs( "{\"event\":\"commit\"}\n", hb_compAstStream );
+   if( ferror( hb_compAstStream ) )
+      iResult = 1;
+   if( fclose( hb_compAstStream ) != 0 )
+      iResult = 1;
+#else
    iResult = hb_compMain( argc, ( const char * const * ) argv );
+#endif
 
    hb_xexit();
 

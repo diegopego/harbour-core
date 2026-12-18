@@ -381,6 +381,10 @@ typedef HB_PP_MSG_FUNC_( ( * PHB_PP_MSG_FUNC ) );
                                       HB_PP_TOKEN_TYPE(t) != HB_PP_TOKEN_LOGICAL )
 #endif
 
+#ifdef HB_AST_HOOK_TEST
+extern void hb_pp_astExpansion( HB_SIZE, const char *, HB_SIZE, HB_SIZE, HB_SIZE, HB_SIZE );
+#endif
+
 typedef struct _HB_PP_TOKEN
 {
    struct _HB_PP_TOKEN * pNext;     /* next token pointer */
@@ -392,6 +396,9 @@ typedef struct _HB_PP_TOKEN
    HB_USHORT type;                  /* token type, see HB_PP_TOKEN_* */
    HB_USHORT index;                 /* index to match marker or 0 */
 #ifdef HB_PP_ORIGIN_TEST
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE expansion, outerUse;
+#endif
    HB_SIZE origin; /* standalone probe only, zero means unknown */
    HB_SIZE joinId; /* probe-only composition, never a physical origin */
    HB_SIZE stringifiedFrom; /* indirect dependency, never an editable string span */
@@ -644,6 +651,9 @@ typedef struct
 #ifdef HB_PP_ORIGIN_TEST
    void ( * pRuleFunc )( void *, const char *, HB_SIZE, HB_SIZE );
    HB_SIZE joinCount;
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE expansionCount;
+#endif
    HB_SIZE ( * pOriginFunc )( void *, const char *, int, HB_SIZE, HB_SIZE );
 #endif
 }

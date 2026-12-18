@@ -55,6 +55,9 @@ static HB_SIZE hb_compSourceOrigin( void * cargo, const char * file, int line,
 {
    PHB_COMP pComp = ( PHB_COMP ) cargo;
    HB_SIZE id = ++pComp->pLex->sourceCount;
+#ifdef HB_AST_HOOK_TEST
+   hb_compAstSource( id, file, line, column, length );
+#endif
    fprintf( stderr, "src\t%lu\t%s\t%d\t%lu\t%lu\n", ( unsigned long ) id,
             file, line, ( unsigned long ) column, ( unsigned long ) length );
    return id;

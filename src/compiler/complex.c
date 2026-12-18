@@ -548,6 +548,9 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
 #ifdef HB_COMP_BINDING_TEST
    yylval_ptr->joinId = pToken ? pToken->joinId : 0;
    yylval_ptr->origin = pToken ? pToken->origin : 0;
+#ifdef HB_AST_HOOK_TEST
+   yylval_ptr->expansion = pToken ? pToken->expansion : 0;
+#endif
 #endif
 
    if( pLex->fEol )

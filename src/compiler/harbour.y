@@ -932,28 +932,28 @@ ExprUnary   : NOT Expression                 { $$ = hb_compExprNewNot( $2, HB_CO
             | '+' Expression  %prec UNARY    { $$ = $2; }
             ;
 
-ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = hb_compExprAssign( $1, $3, HB_COMP_PARAM ); }
+ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); }
             ;
 
-ExprAssign  : LeftExpression INASSIGN Expression { $$ = hb_compExprAssign( $1, $3, HB_COMP_PARAM ); }
+ExprAssign  : LeftExpression INASSIGN Expression { $$ = HB_COMP_AST_OP( hb_compExprAssign( $1, $3, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ); }
             ;
 
-ExprPlusEq  : LeftExpression PLUSEQ   Expression { $$ = hb_compExprSetOperand( hb_compExprNewPlusEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprPlusEq  : LeftExpression PLUSEQ   Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPlusEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprMinusEq : LeftExpression MINUSEQ  Expression { $$ = hb_compExprSetOperand( hb_compExprNewMinusEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprMinusEq : LeftExpression MINUSEQ  Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewMinusEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprMultEq  : LeftExpression MULTEQ   Expression { $$ = hb_compExprSetOperand( hb_compExprNewMultEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprMultEq  : LeftExpression MULTEQ   Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewMultEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprDivEq   : LeftExpression DIVEQ    Expression { $$ = hb_compExprSetOperand( hb_compExprNewDivEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprDivEq   : LeftExpression DIVEQ    Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewDivEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprModEq   : LeftExpression MODEQ    Expression { $$ = hb_compExprSetOperand( hb_compExprNewModEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprModEq   : LeftExpression MODEQ    Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewModEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprExpEq   : LeftExpression EXPEQ    Expression { $$ = hb_compExprSetOperand( hb_compExprNewExpEq( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprExpEq   : LeftExpression EXPEQ    Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewExpEq( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
 ExprOperEq  : ExprPlusEq
@@ -964,27 +964,27 @@ ExprOperEq  : ExprPlusEq
             | ExprExpEq
             ;
 
-ExprMath    : Expression '+' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewPlus( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '-' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewMinus( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '*' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewMult( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '/' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewDiv( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '%' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewMod( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression POWER Expression { $$ = hb_compExprSetOperand( hb_compExprNewPower( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprMath    : Expression '+' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPlus( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '-' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewMinus( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '*' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewMult( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '/' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewDiv( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '%' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewMod( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression POWER Expression { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPower( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprBool    : Expression AND Expression   { $$ = hb_compExprSetOperand( hb_compExprNewAnd( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression OR  Expression   { $$ = hb_compExprSetOperand( hb_compExprNewOr( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprBool    : Expression AND Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewAnd( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression OR  Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewOr( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
-ExprRelation: Expression EQ  Expression   { $$ = hb_compExprSetOperand( hb_compExprNewEQ( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '<' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewLT( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '>' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewGT( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression LE  Expression   { $$ = hb_compExprSetOperand( hb_compExprNewLE( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression GE  Expression   { $$ = hb_compExprSetOperand( hb_compExprNewGE( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression NE1 Expression   { $$ = hb_compExprSetOperand( hb_compExprNewNE( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression NE2 Expression   { $$ = hb_compExprSetOperand( hb_compExprNewNE( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '$' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewIN( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-            | Expression '=' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewEqual( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+ExprRelation: Expression EQ  Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewEQ( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '<' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewLT( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '>' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewGT( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression LE  Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewLE( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression GE  Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewGE( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression NE1 Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewNE( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression NE2 Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewNE( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '$' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewIN( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+            | Expression '=' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewEqual( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
             ;
 
 ArrayIndex : IndexList ']'
