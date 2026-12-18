@@ -11,25 +11,27 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import subprocess
 import tempfile
 
 from argument_contracts import parameters
 from adt_symbols import DataSymbols
-from disk_index import configuration, fingerprint, StaleIndex
+from disk_index import configuration, fingerprint, lookup, StaleIndex
 from messages import Messages
+import hbp_profile
 from nominal_contracts import build, inspect
 from project_symbols import Project, origin, identifier_uses, nodes
-from reopen import Units, compile_unit, fingerprint_file
+from reopen import Units, compile_unit, fingerprint_file, update
 from selector_plan import plan
 import refactor_journal as journal
 
 
-def snapshot(database, work, root, modules, includes):
+def snapshot(database, work, root, modules, includes, profile):
     """Read one consistent, validated generation. Do not update an editor's index."""
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
         db.execute("BEGIN")
         config, sources, expected = json.loads(db.execute("SELECT manifest FROM hb_snapshot").fetchone()[0])
-        if (config != configuration(root, modules, includes, ((),)) or
+        if (config != configuration(root, modules, includes, ((),), profile) or
                 db.execute("SELECT digest FROM probe").fetchone() != (fingerprint_file(work / "bindings"),)):
             raise StaleIndex("configuration or probe changed, run reopen.py --update")
         if fingerprint(root, includes, sources) != expected:
@@ -80,7 +82,9 @@ def relocate(units, module, previous, root):
 
 
 class Index:
-    def __init__(self, work, root, modules, includes, saved=None, previous=None, changed=()):
+    def __init__(self, work, root, modules, includes, saved=None, previous=None, changed=(), options=()):
+        if previous:
+            options = hbp_profile.relocate(previous.project.options, previous.project.root, root)
         self.units = units = Units()
         self.compiled = []
         for module in modules:
@@ -92,10 +96,10 @@ class Index:
             elif previous and previous.units.units[(), module][3].isdisjoint(changed):
                 relocate(units, module, previous, root)
             else:
-                units.restore(module, *compile_unit(work, root, module, includes))
+                units.restore(module, *compile_unit(work, root, module, includes, options))
                 self.compiled.append(module)
         self.data = DataSymbols(units.adt)
-        self.project = Project(work, root, modules, [()], includes, cache=units)
+        self.project = Project(work, root, modules, [()], includes, cache=units, options=options)
         self.messages = Messages(work, root, modules, includes, cache=units)
         self.contracts = inspect(work, root, modules, cache=units)
 
@@ -161,11 +165,11 @@ def destination_owner(owner, operations):
     return owner
 
 
-def preview(work, root, modules, operations, includes=(), database=None):
+def preview(work, root, modules, operations, includes=(), database=None, profile=None):
     if not operations:
         raise ValueError("at least one rename required")
-    saved = snapshot(database, work, root, modules, includes) if database else None
-    before = Index(work, root, modules, includes, saved=saved)
+    saved = snapshot(database, work, root, modules, includes, profile) if database else None
+    before = Index(work, root, modules, includes, saved=saved, options=profile.options if profile else ())
     del saved
     edits = defaultdict(list)
     review, destinations, stable = [], set(), set()
@@ -272,8 +276,10 @@ def preview(work, root, modules, operations, includes=(), database=None):
                   indexed=database is not None, candidateModules=after.compiled,
                   sha256=digests, sites=sum(map(len, expected)),
                   patch=b"".join(patch).decode("utf-8", errors="backslashreplace"))
+    if profile:
+        report["profile"] = profile.describe()
     inputs = before.project.sources | set(root.glob("*.hbx")) | set(root.glob("*.hbp"))
-    report["inputs"] = journal.digest(journal.encode([list(modules), list(map(str, includes)),
+    report["inputs"] = journal.digest(journal.encode([profile.signature() if profile else None, list(modules), list(map(str, includes)),
                        [(str(p), fingerprint_file(p)) for p in sorted(inputs)]]))
     report["planId"] = journal.digest(journal.receipt(root, report, changes))
     return report, changes
@@ -286,6 +292,10 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--apply", metavar="PLAN_ID")
     action.add_argument("--undo", metavar="PLAN_ID")
+    action.add_argument("--profile", action="store_true", help="show resolved hbmk2 profile")
+    action.add_argument("--update", action="store_true", help="refresh --index")
+    action.add_argument("--references", metavar="NAME", help="find indexed routine references")
+    parser.add_argument("--module", help="defining PRG for --references")
     parser.add_argument("-I", type=Path, action="append", default=[])
     parser.add_argument("--probe", type=Path, help="trusted bindings built with --nominal")
     parser.add_argument("--index", type=Path, help="validated reopen.py SQLite database")
@@ -299,30 +309,55 @@ if __name__ == "__main__":
     ops = [(kind, *op) for kind in kinds for op in getattr(args, kind)]
     ops.extend((kind, (m, fn), old, new) for kind in ("local", "parameter")
                for m, fn, old, new in getattr(args, kind))
+    manifest = args.project.suffix.lower() == ".hbp"
+    root = args.project.resolve().parent if manifest else args.project.resolve()
     if args.undo:
         if args.modules or ops:
             parser.error("--undo takes only the project and plan ID")
         try:
-            print(json.dumps(journal.undo(args.project.resolve(), args.undo), indent=2))
+            print(json.dumps(journal.undo(root, args.undo), indent=2))
         except (ValueError, OSError) as exc:
             parser.error(str(exc))
         parser.exit()
-    interrupted = journal.pending(args.project.resolve() / ".hbref")
-    if interrupted is not None:
-        parser.error("unfinished operation, use --undo " + interrupted)
-    if not args.modules:
-        parser.error("supply the project modules")
-    with tempfile.TemporaryDirectory() as tmp:
-        work = Path(tmp).resolve()
-        if args.probe:
-            (work / "bindings").symlink_to(args.probe.resolve(strict=True))
+    if (args.profile or args.update or args.references) and ops:
+        parser.error("choose a query or a rename")
+    if (args.update or args.references) and not args.index:
+        parser.error("--update and --references require --index PATH")
+    if args.module and not args.references:
+        parser.error("--module requires --references")
+    if manifest and (args.modules or args.I):
+        parser.error("the HBP supplies modules and include paths")
+    if not manifest and (not args.modules or args.profile):
+        parser.error("provide an HBP or an explicit project directory and modules")
+    try:
+        interrupted = journal.pending(root / ".hbref")
+        if interrupted is not None:
+            parser.error("unfinished operation, use --undo " + interrupted)
+        profile = hbp_profile.discover(args.project) if manifest else None
+        if args.profile:
+            print(json.dumps(profile.describe(), indent=2))
+            parser.exit()
+        modules = profile.modules if profile else args.modules
+        includes = profile.includes if profile else [p.resolve() for p in args.I]
+        database = args.index.resolve() if args.index else None
+        if args.references:
+            result = lookup(database, root, modules, args.module, args.references,
+                            includes=includes, profile=profile)
+            if profile:
+                result["profile"] = profile.describe()
         else:
-            build(work)
-        try:
-            result, edits = preview(work, args.project.resolve(), args.modules, ops, [p.resolve() for p in args.I],
-                                args.index.resolve() if args.index else None)
-            if args.apply:
-                result = journal.apply(args.project.resolve(), result, edits, args.apply)
-            print(json.dumps(result, indent=2))
-        except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
-            parser.error(str(exc)[:1000])
+            with tempfile.TemporaryDirectory() as tmp:
+                work = Path(tmp).resolve()
+                if args.probe:
+                    (work / "bindings").symlink_to(args.probe.resolve(strict=True))
+                else:
+                    build(work)
+                if args.update:
+                    result = update(database, work, root, modules, includes, profile)
+                else:
+                    result, edits = preview(work, root, modules, ops, includes, database, profile)
+                    if args.apply:
+                        result = journal.apply(root, result, edits, args.apply)
+        print(json.dumps(result, indent=2))
+    except (ValueError, OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError) as exc:
+        parser.error(str(exc)[:1000])

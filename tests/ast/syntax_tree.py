@@ -216,7 +216,10 @@ def parse(trace, project, locate):
         elif row.startswith(b"join\t"):
             _, key, a, src_a, size_a, b, src_b, size_b = row.split(b"\t")
             joins[key] = ((a, src_a, int(size_a)), (b, src_b, int(size_b)))
-        elif row.startswith(b"shift\t"):
+        elif row.startswith((b"shift\t", b"identifier\t")):
+            if row.startswith(b"identifier\t"):
+                # IdentName reduced a keyword. Replace its syntactic token.
+                stack.pop()
             _, symbol, key, payload = row.split(b"\t")
             if key in nominal and symbol in (b"AS_NUMERIC", b"'('"):
                 kind, decl = nominal[key]

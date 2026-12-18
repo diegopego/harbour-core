@@ -1821,3 +1821,50 @@ O teste compara saída e bytes serializados, altera uma dependência que
 não constava do patch, preserva uma edição posterior e força falha de
 escrita e saída abrupta após o primeiro arquivo. O rollback ordinário
 é automático. A recuperação após morte do processo usa --undo, sem probe.
+
+### 69 — Usar o projeto do hbmk2 na busca e na refatoração
+
+No Linux/GCC, com harbour e hbmk2 construídos neste checkout, execute
+na raiz do repositório. Mantenha o índice e o probe fora do projeto
+analisado e dos diretórios de inclusão.
+
+    tmp=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$tmp" --nominal
+    loja=tests/ast/ppmatch/projeto/loja.hbp
+    hbref_loja() {
+        python3 -B tests/ast/hbref.py "$loja" --probe "$tmp/bindings" --index "$tmp/loja.sqlite" "$@"
+    }
+    hbref_loja --profile
+    hbref_loja --update
+    hbref_loja --references Emitir
+    hbref_loja --function src/fabrica.prg Emitir CriarPedido --variant Situacao Aprovado Aceito
+
+A busca direta cobre rotinas. Use --module com o caminho relativo do
+módulo que define a rotina para distinguir homônimos. Para gravar,
+repita a prévia com --apply seguido do planId recebido. Para restaurar,
+use hbref_loja --undo seguido do mesmo identificador. Atualize o índice
+após cada mudança. O undo dispensa a resolução do projeto pelo hbmk2.
+
+Use apenas projetos confiáveis. A descoberta chama hbmk2 com -traceonly
+e -rebuild para obter a linha de compilação mesmo num projeto atualizado.
+O hbmk2 ainda pode executar plugins ou tentar copiar arquivos de instalação,
+como observado em hbxlsxml. Use uma cópia isolada para experimentos.
+
+O perfil vale para o ambiente atual e uma única invocação de harbour.
+Registra os PRGs em ordem, diretórios de inclusão, opções como -n, -w,
+-es e -d, cabeçalhos forçados por -u+ e arquivos HBX. Múltiplas invocações,
+PRGs externos à raiz e opções desconhecidas ficam fora deste protótipo.
+A análise não cobre C nem configurações inativas. Uma mudança efetiva de
+opções em um HBM invalida o índice mesmo com todos os PRGs intactos.
+
+    python3 -B tests/ast/check_hbp.py
+
+O teste reproduz as opções da linha original com o compilador comum
+em modo HRB e compara os bytes por módulo com o índice. Abrange loja,
+hbtip, hbhttpd, hbxlsxml, uhttpd e xhb. Só a cópia da loja passa também
+por edição, build nativo, execução, reindexação e restauração.
+
+Em contrib/xhb/hblog.prg, LOCAL PARAM mostra por que a AST precisa do
+resultado da produção IdentName. O lexer reconhece PARAMETERS e o parser
+devolve PARAM como identificador. O probe registra o nome resolvido
+e mantém a origem nos cinco bytes da declaração.

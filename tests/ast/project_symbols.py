@@ -10,6 +10,7 @@ import re
 import subprocess
 import tempfile
 
+from hbp_profile import relocate
 from bindings import resolve
 from routines import Routines
 from hrb_check import normalized
@@ -95,7 +96,7 @@ class ModuleCache:
 
 
 class Project:
-    def __init__(self, work, root, modules, profiles, includes=(), cache=None):
+    def __init__(self, work, root, modules, profiles, includes=(), cache=None, options=()):
         if cache is not None:
             cache.begin(work, root, includes)
         for module in modules:
@@ -110,6 +111,7 @@ class Project:
         self.missing = set()
         self.work = work
         self.includes = includes
+        self.options = options
         self.sources = set()
         self.hrb = {}
         self.data = {}
@@ -128,7 +130,7 @@ class Project:
                     tree, inputs = {}, {(root / module).resolve()}
                     events = resolve(work, root, module, flags, ROOT / "include",
                                      ROOT / "bin/linux/gcc/harbour", tree=tree,
-                                     extra=includes, options=("-n", "-w0", "-m"), included=inputs)
+                                     extra=includes, options=options or ("-n", "-w0", "-m"), included=inputs)
                     # Preserve token identity for definition checks. Rebind against all current routines.
                     strings = [origin(n["stringifiedFrom"]) for n in nodes(tree) if "stringifiedFrom" in n]
                     return tree, events, (work / "trace.hrb").read_bytes(), inputs, list(identifier_uses(tree)), strings
@@ -287,7 +289,8 @@ class Project:
                         for p in self.includes]
             for (flags, module), baseline in self.hrb.items():
                 out = self.work / "candidate.hrb"
-                args = [ROOT / "bin/linux/gcc/harbour", module, "-n", "-m", "-w0", "-q0",
+                opts = relocate(self.options, self.root, root) or ("-n", "-m", "-w0")
+                args = [ROOT / "bin/linux/gcc/harbour", module, *opts, "-q0",
                         "-gh", "-o" + str(out), *("-i" + str(p) for p in includes),
                         "-i" + str(ROOT / "include"), *("-d" + f for f in flags)]
                 out.unlink(missing_ok=True)

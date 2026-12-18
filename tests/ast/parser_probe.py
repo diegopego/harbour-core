@@ -68,6 +68,19 @@ hooks = {
 ''',
     "  yylen = yyr2[yyn];": r'''  yylen = yyr2[yyn];
   fprintf( stderr, "reduce\t%s\t%d\n", yytname[ yyr1[ yyn ] ], yylen );''',
+    '  YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);': r'''
+  /* Use the grammar's value for contextual keywords, including abbreviations. */
+  if( yylen == 1 && strcmp( yytname[ yyr1[ yyn ] ], "IdentName" ) == 0 &&
+      strcmp( yytname[ yystos[ *yyssp ] ], "IDENTIFIER" ) != 0 )
+  {
+     const unsigned char * name = ( const unsigned char * ) yyval.string;
+     fprintf( stderr, "identifier\tIDENTIFIER\t%s%lu\t", yyvsp[ 0 ].joinId ? "j" : "",
+              ( unsigned long ) ( yyvsp[ 0 ].joinId ? yyvsp[ 0 ].joinId : yyvsp[ 0 ].origin ) );
+     while( *name )
+        fprintf( stderr, "%02x", *name++ );
+     fputc( '\n', stderr );
+  }
+  YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);''',
     "yyacceptlab:": r'''yyacceptlab:
   fputs( "accepted\n", stderr );''',
 }

@@ -19,9 +19,9 @@ class StaleIndex(ValueError):
     pass
 
 
-def configuration(root, modules, includes, profiles):
+def configuration(root, modules, includes, profiles, profile=None):
     return [VERSION, str(root), list(modules), list(map(str, includes)), list(map(list, profiles)),
-            os.getenv("INCLUDE"), os.getenv("HARBOUR"), os.getenv("CLIPPER")]
+            os.getenv("INCLUDE"), os.getenv("HARBOUR"), os.getenv("CLIPPER"), profile.signature() if profile else None]
 
 
 def fingerprint(root, includes, sources):
@@ -70,10 +70,11 @@ def create(path, work, root, modules, includes=(), profiles=((),)):
     return project
 
 
-def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=((),), semantic=None):
+def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=((),), semantic=None, profile=None):
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
         config, sources, expected = json.loads(db.execute("SELECT manifest FROM hb_snapshot").fetchone()[0])
-        if config != configuration(root, modules, includes, profiles):
+        if config != configuration(root, modules, includes, profiles, profile):
             raise StaleIndex("project configuration changed")
         try:
             valid = fingerprint(root, includes, sources) == expected
@@ -81,6 +82,14 @@ def lookup(path, root, modules, module, name, owner=None, includes=(), profiles=
             valid = False
         if not valid:
             raise StaleIndex("project inputs changed")
+        if module is None and not semantic:
+            candidates = [r[0] for r in db.execute(
+                "SELECT module FROM symbols WHERE name=? AND owner='' ORDER BY module",
+                (name.upper(),))]
+            if len(candidates) != 1:
+                raise ValueError("unknown routine" if not candidates else
+                                 "choose --module from " + str(candidates))
+            module = candidates[0]
         if semantic:
             row = db.execute("SELECT result FROM semantic WHERE kind=? AND name=?",
                              (semantic, name.upper())).fetchone()

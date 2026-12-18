@@ -23,7 +23,7 @@ def pack(data):
     return zlib.compress(json.dumps(data, separators=(",", ":")).encode(), 1)
 
 
-def compile_unit(work, root, module, includes):
+def compile_unit(work, root, module, includes, options=()):
     inputs, links, events = {(root / module).resolve()}, defaultdict(set), []
     adt = []
 
@@ -31,7 +31,7 @@ def compile_unit(work, root, module, includes):
         method_literals(trace, root, locate, links)
         adt.extend(collect(trace, root, locate))
 
-    tree, types = read(work, root, module, (), inputs, includes, events, trace_rules)
+    tree, types = read(work, root, module, (), inputs, includes, events, trace_rules, options)
     accesses = [[e.owner.hex(), e.line, e.name.hex(), e.scope, e.slot, e.owner_slot,
                  e.declaration, e.kind.hex(), [str(e.span[0]), *e.span[1:]] if e.span else None]
                 for e in events]
@@ -68,11 +68,11 @@ class Units:
 
 
 
-def update(path, work, root, modules, includes=()):
+def update(path, work, root, modules, includes=(), profile=None):
     if path.parent in (root, *includes, ROOT / "include"):
         raise ValueError("keep database outside project")
     start = perf_counter()
-    config = configuration(root, modules, includes, ((),))
+    config = configuration(root, modules, includes, ((),), profile)
     units, rebuilt, sources = Units(), [], set()
     existing = path.exists() and path.stat().st_size > 0
     compiler = fingerprint_file(work / "bindings")
@@ -115,7 +115,7 @@ def update(path, work, root, modules, includes=()):
             if saved:
                 inputs = json.loads(saved[0])
             if not saved or not all(current["hashes"].get(f) == old["hashes"][f] for f in inputs):
-                inputs, payload = compile_unit(work, root, module, includes)
+                inputs, payload = compile_unit(work, root, module, includes, profile.options if profile else ())
                 db.execute("INSERT OR REPLACE INTO units VALUES (?,?,?)", (module, json.dumps(inputs), payload))
                 rebuilt.append(module)
                 units.restore(module, inputs, payload)
