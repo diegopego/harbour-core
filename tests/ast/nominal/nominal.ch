@@ -7,5 +7,9 @@
    <-name-> ; #xtranslate AS <name> => AS NUMERIC ; ;
    #xtranslate NOVO <name>( \<x> ) => ( \<x> ) ; ;
    #xtranslate VALIDAR <name>( \<x> ) => ( PMRangeCheck( \<x>, <low>, <high>, #<name> ) )
+#xcommand DECLARE TYPE <!name!> AS NUMERIC REQUIRE RANGE <low> TO <high> ERROR ID <!code!> => ;
+   <-name-> ; #xtranslate AS <name> => AS NUMERIC ; ;
+   #xtranslate NOVO <name>( \<x> ) => ( \<x> ) ; ;
+   #xtranslate VALIDAR <name>( \<x> ) => ( PMRangeCheck( \<x>, <low>, <high>, #<code> ) )
 #xtranslate BASE NUMERICA( <x> ) => <-x-> ( <x> )
 #endif

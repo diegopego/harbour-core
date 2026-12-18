@@ -76,7 +76,12 @@ def read(work, root, module, flags, included=None, extra=(), events=None, pp_flo
                 types[key.decode()] = dict(name=name, source=src, additive=add == b"1")
             elif row.startswith(b"nom-range\t"):
                 _, key, *tokens = row.split(b"\t")
-                types[key.decode()]["range"] = bounds(tokens)
+                decl = types[key.decode()]
+                if (len(tokens) >= 7 and [t.upper() for t in tokens[-3:-1]] == [b"ERROR", b"ID"]
+                        and re.fullmatch(rb"[A-Za-z_][A-Za-z_0-9]*", tokens[-1])):
+                    decl["errorId"] = tokens[-1].decode("ascii")
+                    tokens = tokens[:-3]
+                decl["range"] = bounds(tokens)
         for token in list(nodes(tree)):
             if "nominal" in token:
                 key = token.pop("declaration")
@@ -186,7 +191,8 @@ def inspect(work, root, modules, flags=(), cache=None, summaries=None):
                 args = value.get("arguments", [])
                 if (name_of_call(value) != "PMRANGECHECK" or len(args) != 4
                         or [literal(a) for a in args[1:3]] != types[key].get("range")
-                        or args[3].get("value", "").upper() != types[key]["name"]):
+                        or args[3].get("kind") != "String"
+                        or args[3].get("value", "").upper() != types[key].get("errorId", types[key]["name"]).upper()):
                     issue("invalid-validator", n, key)
                 elif infer(args[0]) in types:
                     issue("explicit-base-required", n, key)

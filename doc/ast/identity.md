@@ -1559,3 +1559,57 @@ O custo restante inclui ler todos os resumos, percorrer os nomes e
 reconstruir os relatórios para comparar com o SQLite. Um próximo teste
 pode indexar consumidores por nome e atualizar apenas os relatórios
 afetados, mantendo a comparação integral como controle.
+
+### 64 — Prévia conjunta de função, método e tipo nominal
+
+Na raiz do clone compilado em Linux/GCC, prepare uma cópia de teste.
+O perfil é explícito. Os fontes lidos precisam estar estáveis.
+
+    tmp=$(mktemp -d)
+    cp -R tests/ast/nominal/ranges "$tmp/projeto"
+    cp tests/ast/nominal/mixed/* tests/ast/nominal/nominal.ch "$tmp/projeto/"
+    sed -i 's@../nominal.ch@nominal.ch@;s/TO 100$/TO 100 ERROR ID Percentual/' "$tmp/projeto/domain.ch"
+    mkdir "$tmp/probe"
+    sh tests/ast/build-probe.sh "$tmp/probe" --nominal
+    python3 -B tests/ast/hbref.py "$tmp/projeto" main.prg cotar.prg desconto.prg politica.prg validate.prg \
+       --probe "$tmp/probe/bindings" \
+       --function desconto.prg Desconto CalcularTaxa \
+       --method Politica Limitar Conferir \
+       --type domain.ch Percentual Porcentagem
+
+O comando emite JSON com a prévia, os hashes dos arquivos originais e
+itens para revisão. Só execute um --probe local confiável. Sem essa opção
+o programa cria o analisador temporário. Para outro exemplo, na mesma sessão
+
+    python3 -B tests/ast/hbref.py contrib/hbhttpd core.prg log.prg widgets.prg tests/eshop.prg \
+       -Icontrib/hbssl --probe "$tmp/probe/bindings" \
+       --function core.prg UHttpdNew NovoServidor --method UHttpdLog IsOpen EstaAberto
+
+Cada operação usa a versão original. O planejador agrupa intervalos físicos,
+detecta sobreposição, calcula deslocamentos após todas as substituições e
+compila uma cópia. Refaz as buscas pelos novos nomes, exigindo exatamente
+os intervalos previstos. A prévia é experimental. Não aplique o patch
+automaticamente. O diff é para leitura em UTF-8 e exibe escapes para bytes
+inválidos. Não resolve outros perfis, consumidores externos nem despacho
+dinâmico arbitrário. Os cabeçalhos que receberão edições precisam estar
+na raiz do projeto ou abaixo dela. A prévia reconstrói as análises com os
+fontes atuais. Ainda não aproveita o índice persistente da etapa 63.
+
+A regra de nominal.ch permite declarar um identificador estável para Break
+
+    DECLARE TYPE Percentual AS NUMERIC REQUIRE RANGE 0 TO 100 ERROR ID Percentual
+
+O identificador final vira texto e permanece intacto ao renomear o tipo.
+É uma regra experimental de pré-processamento. A forma antiga conserva
+o comportamento anterior. Com VALIDAR, a prévia sinaliza break-value-changes
+quando o tipo não tem identificador explícito. A escolha do identificador
+cabe ao autor da API. O analisador não impõe unicidade entre domínios.
+
+Execute python3 -B tests/ast/check_integrated.py para repetir as duas
+variantes, os controles negativos e o exemplo hbhttpd. Em cinco PRGs
+foram 21 pontos em sete arquivos. Com ERROR ID a saída permaneceu igual
+em -gc0 e -gc3. Sem ele, quatro mensagens de erro mudaram. Na hbhttpd
+foram quatro pontos em três arquivos, incluindo a chamada em tests/eshop.prg.
+O teste recompila a biblioteca em cópias, regenera o HBX e compara seus
+nomes exportados. Não inicia o servidor. As exportações e os diagnósticos
+do verificador de contratos continuam visíveis para revisão.
