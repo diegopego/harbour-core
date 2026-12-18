@@ -30,7 +30,7 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
       IF ! lStarted
          nVersion := hb_HGetDef( hEvent, "version", 0 )
          IF !( hEvent[ "event" ] == "begin" ) .OR. ;
-            !( nVersion == 5 .OR. nVersion == 4 .OR. nVersion == 3 .OR. ( ! lProject .AND. ;
+            !( nVersion == 6 .OR. nVersion == 5 .OR. nVersion == 4 .OR. nVersion == 3 .OR. ( ! lProject .AND. ;
                ( nVersion == 2 .OR. ( nVersion == 1 .AND. ! lBindings ) ) ) )
             RETURN .F.
          ENDIF
@@ -38,7 +38,11 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
          LOOP
       ENDIF
       DO CASE
-      CASE nVersion == 5 .AND. hEvent[ "event" ] == "input"
+      CASE nVersion == 6 .AND. hEvent[ "event" ] == "clock"
+         IF lProject
+            hModule[ "clock" ] := .T.
+         ENDIF
+      CASE nVersion >= 5 .AND. hEvent[ "event" ] == "input"
          IF lProject
             AAdd( hModule[ "inputs" ], hEvent[ "file" ] )
          ENDIF

@@ -118,6 +118,11 @@ void hb_compAstSource( HB_SIZE id, const char * file, int line, HB_SIZE col, HB_
 
 /* These roles can share a source with a routine even if the resulting
  * expression is never published as an AST root. */
+void hb_pp_astClock( const char * name )
+{
+   fprintf( hb_compAstStream, "{\"event\":\"clock\",\"name\":\"%s\"}\n", name );
+}
+
 void hb_pp_astText( HB_SIZE origin )
 {
    fprintf( hb_compAstStream, "{\"event\":\"role\",\"kind\":\"text\",\"origin\":%lu}\n",

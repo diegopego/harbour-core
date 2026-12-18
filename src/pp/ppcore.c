@@ -4884,6 +4884,12 @@ static HB_BOOL hb_pp_processDefine( PHB_PP_STATE pState, PHB_PP_TOKEN * pFirstPt
             {
                if( hb_pp_patternCmp( pRule, *pFirstPtr, HB_FALSE ) )
                {
+#ifdef HB_AST_HOOK_TEST
+                  if( strcmp( pRule->pMatch->value, "__TIME__" ) == 0 ||
+                      strcmp( pRule->pMatch->value, "__DATE__" ) == 0 ||
+                      strcmp( pRule->pMatch->value, "__TIMESTAMP__" ) == 0 )
+                     hb_pp_astClock( pRule->pMatch->value );
+#endif
                   hb_pp_patternReplace( pState, pRule, pFirstPtr, "define" );
                   fSubst = fRepeat = HB_TRUE;
                   if( ++pState->iCycle > pState->iMaxCycles ||

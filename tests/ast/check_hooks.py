@@ -30,7 +30,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 5, "event": "begin"}
+    assert events[0] == {"version": 6, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -113,7 +113,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":5', b'"version":6')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":6', b'"version":7')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])

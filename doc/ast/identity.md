@@ -2482,3 +2482,21 @@ Continuam valendo os limites da seção 80. A cópia deve ser estável durante
 a atualização. Não há monitoramento de arquivos nem invalidação por
 relógio para __DATE__, __TIME__ e __TIMESTAMP__. A sessão pressupõe
 ambiente e caminhos externos estáveis e um projeto confiável autocontido.
+
+### 83 — Estabilidade e invalidação
+
+Em tests/ast/check_index_scale.py, 200 atualizações em 12 PRGs e três
+CHs, com comparação completa a cada passo. Foram 160 edições de comentário
+em um PRG e 40 mudanças de destino em regras compartilhadas. Mediana
+incremental local de 16,15 ms. RSS do processo Python amostrado a cada
+40 operações entre 16.788 e 17.000 KiB. O ensaio adicional do índice de
+PRGs do XHB (42 módulos, sem editar exports HBX) levou 2.059 ms a frio e
+158, 148 e 172 ms ao alterar um módulo por vez, acima da meta de 100 ms.
+Nenhuma divergência observada. A amostra curta no XHB não prova que o
+consumo de memória estabiliza nesse projeto.
+
+O PP emite clock no fluxo v6 ao expandir __DATE__, __TIME__ ou __TIMESTAMP__.
+Esses módulos voltam a ser processados a cada refresh. Mudanças no ambiente,
+nos executáveis e no inventário dos diretórios explícitos de include
+invalidam o cache. A hipótese continua sendo de projeto estável durante
+cada operação. Não há sincronização de relógios entre processos.

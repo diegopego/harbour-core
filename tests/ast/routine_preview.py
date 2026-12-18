@@ -4,6 +4,7 @@ from collections import defaultdict
 from functools import cache
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -46,7 +47,13 @@ class ScanCache:
     def begin(self, tools, folder, profile):
         # A new file may shadow a previously resolved header or satisfy a DO.
         names = frozenset(p.relative_to(folder) for p in folder.rglob("*") if p.is_file())
-        context = tools, folder, profile, names
+        # An added header can shadow an older match, even outside the project.
+        external = {p for p in profile.includes if not p.is_relative_to(folder)}
+        outside = frozenset(f for p in external for f in p.rglob("*") if f.is_file())
+        binaries = tuple(hashlib.sha256((tools / name).read_bytes()).digest()
+                         for name in ("bindings", "indexer"))
+        env = hashlib.sha256(repr(sorted(os.environ.items())).encode(errors="surrogateescape")).digest()
+        context = tools, folder, profile, names, outside, binaries, env
         if context != self.context:
             self.units.clear()
             self.context = context
@@ -70,12 +77,13 @@ class ScanCache:
         data = log.read_bytes()
         lines = data.splitlines(keepends=True)
         events = [json.loads(line) for line in lines]
-        if (not events or events[0] != {"version": 5, "event": "begin"} or
+        if (not events or events[0] != {"version": 6, "event": "begin"} or
                 events[-1]["event"] != "commit"):
-            raise ValueError("expected committed compiler stream v5")
+            raise ValueError("expected committed compiler stream v6")
         paths = {(folder / e["file"]).resolve(strict=True) for e in events if e["event"] == "input"}
         if (folder / module).resolve() not in paths:
             raise ValueError("missing compiler input for " + module)
+        volatile = any(e["event"] == "clock" for e in events)
         if self.compact:
             # Forward original records byte for byte. The Harbour resolver only
             # consumes routines and their call sites. Keep all roles for the planner.
@@ -88,7 +96,10 @@ class ScanCache:
         kinds = ("routine", "role", "declaration", "binding")
         ids = {e["origin"] for e in events if e["event"] in kinds}
         events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
-        self.units[module] = {p: self.digest(p) for p in paths}, data, events
+        if volatile:
+            self.units.pop(module, None)
+        else:
+            self.units[module] = {p: self.digest(p) for p in paths}, data, events
         return events
 
 
