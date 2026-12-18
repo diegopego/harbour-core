@@ -60,6 +60,8 @@ HB_EXTERN_BEGIN
 
 #ifdef HB_AST_HOOK_TEST
 extern FILE * hb_compAstStream;
+extern void hb_compAstRoutineUse( HB_COMP_DECL, HB_USHORT );
+extern void hb_compAstRoutines( HB_COMP_DECL );
 extern PHB_EXPR hb_compAstBlockParam( PHB_EXPR, HB_SIZE );
 extern void hb_compAstDeclaration( HB_COMP_DECL, PHB_HVAR, HB_USHORT );
 extern void hb_compAstBinding( HB_SIZE, HB_SIZE, HB_SIZE, int, int, const char *, HB_BOOL );

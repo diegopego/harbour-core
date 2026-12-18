@@ -280,6 +280,9 @@ static PHB_HSYMBOL hb_compSymbolAdd( HB_COMP_DECL, const char * szSymbolName, HB
    pSym->cScope = 0;
    pSym->iFunc = bFunction ? HB_COMP_PARAM->iModulesCount : 0;
    pSym->pFunc = NULL;
+#ifdef HB_AST_HOOK_TEST
+   pSym->astOrigin = 0;
+#endif
    pSym->pNext = NULL;
 
    if( ! HB_COMP_PARAM->symbols.iCount )
@@ -2338,6 +2341,9 @@ static HB_BOOL hb_compRegisterFunc( HB_COMP_DECL, PHB_HFUNC pFunc, HB_BOOL fErro
          pSym = hb_compSymbolAdd( HB_COMP_PARAM, pFunc->szName, NULL, HB_SYM_FUNCNAME );
       pSym->cScope |= pFunc->cScope | HB_FS_LOCAL;
       pSym->pFunc = pFunc;
+#ifdef HB_AST_HOOK_TEST
+      pSym->astOrigin = HB_COMP_PARAM->pLex->activeOrigin;
+#endif
       return HB_TRUE;
    }
    return HB_FALSE;
@@ -3204,6 +3210,9 @@ void hb_compGenPushFunCall( const char * szFunName, int iFlags, HB_COMP_DECL )
 
    pSym->cScope |= HB_FS_USED;
 
+#ifdef HB_AST_HOOK_TEST
+   hb_compAstRoutineUse( HB_COMP_PARAM, wSym );
+#endif
    hb_compGenPCode3( HB_P_PUSHFUNCSYM, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
 }
 
@@ -3229,7 +3238,12 @@ void hb_compGenPushSymbol( const char * szSymbolName, HB_BOOL bFunction, HB_COMP
       pSym = hb_compSymbolAdd( HB_COMP_PARAM, szSymbolName, &wSym, bFunction );
 
    if( bFunction )
+   {
       pSym->cScope |= HB_FS_USED;
+#ifdef HB_AST_HOOK_TEST
+      hb_compAstRoutineUse( HB_COMP_PARAM, wSym );
+#endif
+   }
 
    if( wSym > 255 )
       hb_compGenPCode3( HB_P_PUSHSYM, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
@@ -4688,6 +4702,9 @@ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuff
             hb_compOutStd( HB_COMP_PARAM, buffer );
          }
 
+#ifdef HB_AST_HOOK_TEST
+         hb_compAstRoutines( HB_COMP_PARAM );
+#endif
          hb_compGenOutput( HB_COMP_PARAM, HB_COMP_PARAM->iLanguage );
       }
       else

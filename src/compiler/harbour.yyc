@@ -3806,25 +3806,25 @@ yyreduce:
 
   case 19:
 #line 329 "harbour.y" /* yacc.c:1646  */
-    { hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), 0 ); }
+    { HB_COMP_AT_ORIGIN( (yyvsp[0].origin), hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), 0 ) ); }
 #line 3808 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 21:
 #line 330 "harbour.y" /* yacc.c:1646  */
-    { hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), HB_FUNF_PROCEDURE ); }
+    { HB_COMP_AT_ORIGIN( (yyvsp[0].origin), hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), HB_FUNF_PROCEDURE ) ); }
 #line 3814 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 23:
 #line 331 "harbour.y" /* yacc.c:1646  */
-    { hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), 0 ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; }
+    { HB_COMP_AT_ORIGIN( (yyvsp[0].origin), hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), 0 ) ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; }
 #line 3820 "harboury.c" /* yacc.c:1646  */
     break;
 
   case 25:
 #line 332 "harbour.y" /* yacc.c:1646  */
-    { hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), HB_FUNF_PROCEDURE ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;}
+    { HB_COMP_AT_ORIGIN( (yyvsp[0].origin), hb_compFunctionAdd( HB_COMP_PARAM, (yyvsp[0].string), ( HB_SYMBOLSCOPE ) (yyvsp[-1].iNumber), HB_FUNF_PROCEDURE ) ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;}
 #line 3826 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -4895,7 +4895,7 @@ yyreduce:
 
   case 222:
 #line 763 "harbour.y" /* yacc.c:1646  */
-    { (yyval.asExpr) = hb_compExprNewFunCall( hb_compExprNewFunName( (yyvsp[-3].string), HB_COMP_PARAM ), (yyvsp[-1].asExpr), HB_COMP_PARAM ); }
+    { (yyval.asExpr) = hb_compExprNewFunCall( HB_COMP_LOCATE( hb_compExprNewFunName( (yyvsp[-3].string), HB_COMP_PARAM ), (yyvsp[-3].origin) ), (yyvsp[-1].asExpr), HB_COMP_PARAM ); }
 #line 4897 "harboury.c" /* yacc.c:1646  */
     break;
 
@@ -6698,7 +6698,7 @@ yyreduce:
     {
                   hb_compModuleAdd( HB_COMP_PARAM, (yyvsp[-1].string), HB_FALSE );
                   /* DOIDENT is the only one identifier which can be returned in lower letters */
-                  (yyval.asExpr) = hb_compExprNewFunCall( hb_compExprNewFunName( hb_compIdentifierNew( HB_COMP_PARAM, hb_strupr( hb_strdup( (yyvsp[-1].string) ) ), HB_IDENT_FREE ), HB_COMP_PARAM ), (yyvsp[0].asExpr), HB_COMP_PARAM );
+                  (yyval.asExpr) = hb_compExprNewFunCall( HB_COMP_LOCATE( hb_compExprNewFunName( hb_compIdentifierNew( HB_COMP_PARAM, hb_strupr( hb_strdup( (yyvsp[-1].string) ) ), HB_IDENT_FREE ), HB_COMP_PARAM ), (yyvsp[-1].origin) ), (yyvsp[0].asExpr), HB_COMP_PARAM );
                }
 #line 6701 "harboury.c" /* yacc.c:1646  */
     break;
@@ -7867,7 +7867,7 @@ static PHB_EXPR hb_compCheckPassByRef( HB_COMP_DECL, PHB_EXPR pExpr )
          }
          else
          {
-            pExpr = hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM );
+            pExpr = HB_COMP_LOCATE( hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM ), pDelExpr->value.asFunCall.pFunName->origin );
             HB_COMP_EXPR_FREE( pDelExpr );
          }
          return pExpr;

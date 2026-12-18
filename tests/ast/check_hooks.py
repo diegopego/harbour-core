@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import re
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 
@@ -27,7 +28,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 2, "event": "begin"}
+    assert events[0] == {"version": 3, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -85,7 +86,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":2', b'"version":3')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":3', b'"version":4')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])
@@ -144,6 +145,64 @@ with tempfile.TemporaryDirectory() as temp:
     log.write_bytes(broken)
     assert not run(lookup, log, str(shared[0]["symbol"]), success=False)
     print("OK block shadowing, captures, same CH origin, folded nodes and replay")
+    indexer = work / "indexer"
+    run(BIN / "hbmk2", "routines.prg", "hooks.prg", "-gtstd", "-w3", "-es2",
+        "-o" + str(indexer), "-q0", "-quiet", cwd=DEMO)
+
+    def query(paths):
+        return [json.loads(row) for row in run(indexer, *paths).splitlines()]
+
+    demo = DEMO / "project"
+    program = work / "dispatch"
+    run(BIN / "hbmk2", "example.hbp", "-gtstd", "-q0", "-quiet", "-o" + str(program), cwd=demo)
+    assert run(program) == b"LLRRP!P"
+    paths = []
+    for module in (demo / "example.hbp").read_text().splitlines():
+        events = compile_events(demo, module, ["-n"])
+        paths.append(work / (module + ".log"))
+        log.rename(paths[-1])
+    rows = query(paths)
+    shared_calls = [r for r in rows if r["name"] == "PRICE" and r["site"]["file"] == "dispatch.ch"]
+    assert len({(r["site"]["line"], r["site"]["column"]) for r in shared_calls}) == 1
+    assert [(r["status"], r["targets"][0][0]) for r in shared_calls] == [
+        ("project", 4), ("static", 2), ("static", 3)]
+    address, = [r for r in rows if r["kind"] == "address"]
+    assert address["targets"] == shared_calls[0]["targets"] and address["site"]["line"] == 3
+    for name, target in (("LEFTSIDE", 2), ("RIGHTSIDE", 3), ("FINISH", 4)):
+        row, = [r for r in rows if r["name"] == name]
+        assert row["targets"][0][0] == target and row["site"]["file"] == "app.prg"
+    assert all(r["status"] == "external" for r in rows if r["name"] == "OUTSTD")
+    (work / "duplicate.prg").write_text('FUNCTION Price()\nRETURN "duplicate"\n')
+    compile_events(work, "duplicate.prg", ["-n"])
+    changed = query(paths + [log])
+    assert [r["status"] for r in changed if r["name"] == "PRICE"] == [
+        "ambiguous", "ambiguous", "static", "static", "static", "static"]
+    log.write_bytes(paths[0].read_bytes().replace(b'"event":"routineUse","slot":1,',
+                                                  b'"event":"routineUse","slot":9999,'))
+    assert not run(indexer, *paths, log, success=False)
+    print("OK public, static, DO, address, shared CH, ambiguity and dangling slot")
+    # Counterexample only. Change every physical site of the public routine
+    # in a disposable copy, even the CH token shared with both statics.
+    trial = work / "trial"
+    shutil.copytree(demo, trial)
+    service = [json.loads(line) for line in paths[3].read_bytes().splitlines()]
+    public, = [e for e in service if e["event"] == "routine" and e["name"] == "PRICE"]
+    declaration, = [e for e in service if e["event"] == "source" and e["id"] == public["origin"]]
+    edits = [declaration] + [r["site"] for r in rows if r["targets"] == [[4, public["slot"]]]]
+    assert len(edits) == 3
+    for site in edits:
+        path = trial / site["file"]
+        lines = path.read_bytes().splitlines(keepends=True)
+        line, column = site["line"] - 1, site["column"]
+        assert lines[line][column:column + site["length"]] == b"Price"
+        lines[line] = lines[line][:column] + b"QuotePrice" + lines[line][column + site["length"]:]
+        path.write_bytes(b"".join(lines))
+    changed_program = work / "changed"
+    run(BIN / "hbmk2", "example.hbp", "-gtstd", "-q0", "-quiet", "-o" + str(changed_program), cwd=trial)
+    assert run(changed_program) == b"PLPRP!P"
+    print("Confirmed shared CH rename compiles but changes LLRRP!P to PLPRP!P")
+    resolutions = Counter()
+    cross = 0
     bindings = Counter()
     total = partial = 0
     for name in ("tests/ast/ppmatch/projeto/loja.hbp", "contrib/hbtip/hbtip.hbp",
@@ -152,8 +211,11 @@ with tempfile.TemporaryDirectory() as temp:
         project = ROOT / name
         profile = discover(project)
         count = 0
+        paths = []
         for module in profile.modules:
             events = compile_events(project.parent, module, [*profile.options, *("-i" + str(d) for d in profile.includes)])
+            paths.append(work / f"module{len(paths)}.log")
+            log.replace(paths[-1])
             symbols, refs = check_symbols(events)
             bindings.update(s["kind"] for s in symbols.values())
             bindings.update("linked" if r["symbol"] else "unlinked" for r in refs)
@@ -164,8 +226,12 @@ with tempfile.TemporaryDirectory() as temp:
                 reasons = list(gaps(tree))
                 partial += bool(reasons)
                 missing.update(reasons)
+        rows = query(paths)
+        resolutions.update(r["status"] for r in rows)
+        cross += sum(r["status"] == "project" and r["targets"][0][0] != r["module"] for r in rows)
         total += count
         print(project.name, len(profile.modules), "identical HRBs,", count, "expression events", flush=True)
+    print("Routine uses", resolutions, cross, "cross-module")
     print("Native declarations and lookups", bindings)
     print(total, "expression events,", partial, "with opaque nodes")
     print("Opaque nodes by compiler description", missing.most_common(10))

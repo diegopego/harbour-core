@@ -326,10 +326,10 @@ Line       : LINE NUM_LONG Crlf
                     $5.dealloc = HB_FALSE; }
            ;
 
-Function   : FUNCTION  IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ); } Crlf
-           | PROCEDURE IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ); } Crlf
-           | FUNCTION  IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; } '(' Params ')' Crlf
-           | PROCEDURE IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;} '(' Params ')' Crlf
+Function   : FUNCTION  IdentName { HB_COMP_AT_ORIGIN( $<origin>2, hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ) ); } Crlf
+           | PROCEDURE IdentName { HB_COMP_AT_ORIGIN( $<origin>2, hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ) ); } Crlf
+           | FUNCTION  IdentName { HB_COMP_AT_ORIGIN( $<origin>2, hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ) ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; } '(' Params ')' Crlf
+           | PROCEDURE IdentName { HB_COMP_AT_ORIGIN( $<origin>2, hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ) ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;} '(' Params ')' Crlf
            ;
 
 Params     : /*no parameters */ { $$ = 0; }
@@ -760,7 +760,7 @@ VariableAtAlias : VariableAt ALIASOP
                 ;
 /* function call
  */
-FunIdentCall: IdentName '(' ArgList ')'   { $$ = hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+FunIdentCall: IdentName '(' ArgList ')'   { $$ = hb_compExprNewFunCall( HB_COMP_LOCATE( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $<origin>1 ), $3, HB_COMP_PARAM ); }
             ;
 
 FunCall     : FunIdentCall
@@ -1954,7 +1954,7 @@ DoProc     : DO MacroAny DoArgs
                {
                   hb_compModuleAdd( HB_COMP_PARAM, $1, HB_FALSE );
                   /* DOIDENT is the only one identifier which can be returned in lower letters */
-                  $$ = hb_compExprNewFunCall( hb_compExprNewFunName( hb_compIdentifierNew( HB_COMP_PARAM, hb_strupr( hb_strdup( $1 ) ), HB_IDENT_FREE ), HB_COMP_PARAM ), $2, HB_COMP_PARAM );
+                  $$ = hb_compExprNewFunCall( HB_COMP_LOCATE( hb_compExprNewFunName( hb_compIdentifierNew( HB_COMP_PARAM, hb_strupr( hb_strdup( $1 ) ), HB_IDENT_FREE ), HB_COMP_PARAM ), $<origin>1 ), $2, HB_COMP_PARAM );
                }
            ;
 
@@ -2860,7 +2860,7 @@ static PHB_EXPR hb_compCheckPassByRef( HB_COMP_DECL, PHB_EXPR pExpr )
          }
          else
          {
-            pExpr = hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM );
+            pExpr = HB_COMP_LOCATE( hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM ), pDelExpr->value.asFunCall.pFunName->origin );
             HB_COMP_EXPR_FREE( pDelExpr );
          }
          return pExpr;

@@ -805,7 +805,7 @@ static HB_EXPR_FUNC( hb_compExprUseFunRef )
          break;
 
       case HB_EA_PUSH_PCODE:
-         HB_GEN_FUNC1( PushFunRef, pSelf->value.asSymbol.name );
+         HB_WITH_EXPR( pSelf, HB_GEN_FUNC1( PushFunRef, pSelf->value.asSymbol.name ) );
          break;
 
       case HB_EA_POP_PCODE:
@@ -2180,8 +2180,8 @@ static HB_EXPR_FUNC( hb_compExprUseFunCall )
                }
 #endif
             }
-            HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
-                                       pSelf->value.asFunCall.pFunName->value.asSymbol.flags );
+            HB_WITH_EXPR( pSelf->value.asFunCall.pFunName, HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
+                                       pSelf->value.asFunCall.pFunName->value.asSymbol.flags ) );
          }
          else
          {
@@ -2229,8 +2229,8 @@ static HB_EXPR_FUNC( hb_compExprUseFunCall )
                HB_GEN_FUNC1( PCode1, HB_P_POPALIAS );
                break;
             }
-            HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
-                                       pSelf->value.asFunCall.pFunName->value.asSymbol.flags );
+            HB_WITH_EXPR( pSelf->value.asFunCall.pFunName, HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
+                                       pSelf->value.asFunCall.pFunName->value.asSymbol.flags ) );
          }
          else
          {
@@ -2520,8 +2520,8 @@ static HB_EXPR_FUNC( hb_compExprUseFunName )
          break;
 
       case HB_EA_PUSH_PCODE:
-         HB_GEN_FUNC2( PushFunSym, pSelf->value.asSymbol.name,
-                                   pSelf->value.asSymbol.flags );
+         HB_WITH_EXPR( pSelf, HB_GEN_FUNC2( PushFunSym, pSelf->value.asSymbol.name,
+                                   pSelf->value.asSymbol.flags ) );
          break;
 
       case HB_EA_POP_PCODE:

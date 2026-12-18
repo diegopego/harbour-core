@@ -5,7 +5,11 @@ FUNCTION OnExpression( cPath, bObserver )
 FUNCTION OnBinding( cPath, bObserver )
    RETURN ReadEvents( cPath, bObserver, .T. )
 
-STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings )
+FUNCTION ReadRoutines( cPath, hModule )
+   RETURN ReadEvents( cPath, NIL, .F., hModule )
+
+STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
+   LOCAL hRoutines := { => }, aCalls := {}, lProject := HB_ISHASH( hModule )
    LOCAL nVersion, hSymbols := { => }, aUses := {}
    LOCAL aLines := hb_ATokens( MemoRead( cPath ), Chr( 10 ) )
    LOCAL hSources := { => }, hExpansions := { => }, aTrees := {}
@@ -22,7 +26,8 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings )
       IF ! lStarted
          nVersion := hb_HGetDef( hEvent, "version", 0 )
          IF !( hEvent[ "event" ] == "begin" ) .OR. ;
-            !( nVersion == 2 .OR. ( nVersion == 1 .AND. ! lBindings ) )
+            !( nVersion == 3 .OR. ( ! lProject .AND. ;
+               ( nVersion == 2 .OR. ( nVersion == 1 .AND. ! lBindings ) ) ) )
             RETURN .F.
          ENDIF
          lStarted := .T.
@@ -34,21 +39,28 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings )
       CASE hEvent[ "event" ] == "expand"
          hExpansions[ hEvent[ "id" ] ] := hEvent
       CASE hEvent[ "event" ] == "expression"
-         IF ! lBindings
+         IF ! lBindings .AND. ! lProject
             AAdd( aTrees, hEvent[ "tree" ] )
          ENDIF
-      CASE nVersion == 2 .AND. hEvent[ "event" ] == "declaration"
+      CASE nVersion >= 2 .AND. hEvent[ "event" ] == "declaration"
          IF hb_HHasKey( hSymbols, hEvent[ "symbol" ] )
             RETURN .F.
          ENDIF
          hSymbols[ hEvent[ "symbol" ] ] := hEvent
-      CASE nVersion == 2 .AND. hEvent[ "event" ] == "binding"
+      CASE nVersion >= 2 .AND. hEvent[ "event" ] == "binding"
          IF hEvent[ "symbol" ] != 0 .AND. ! hb_HHasKey( hSymbols, hEvent[ "symbol" ] )
             RETURN .F.
          ENDIF
          IF lBindings
             AAdd( aUses, hEvent )
          ENDIF
+      CASE nVersion == 3 .AND. hEvent[ "event" ] == "routine"
+         IF hb_HHasKey( hRoutines, hEvent[ "slot" ] )
+            RETURN .F.
+         ENDIF
+         hRoutines[ hEvent[ "slot" ] ] := hEvent
+      CASE nVersion == 3 .AND. hEvent[ "event" ] == "routineUse"
+         AAdd( aCalls, hEvent )
       CASE hEvent[ "event" ] == "commit"
          lCommitted := .T.
       OTHERWISE
@@ -56,6 +68,16 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings )
       ENDCASE
    NEXT
    IF lCommitted
+      FOR EACH hEvent IN aCalls
+         IF ! hb_HHasKey( hRoutines, hEvent[ "slot" ] )
+            RETURN .F.
+         ENDIF
+      NEXT
+      IF lProject
+         hModule[ "routines" ] := hRoutines
+         hModule[ "calls" ] := aCalls
+         hModule[ "sources" ] := hSources
+      ENDIF
       FOR EACH hEvent IN aUses
          Eval( bObserver, hEvent, hb_HGetDef( hSymbols, hEvent[ "symbol" ], NIL ), hSources )
       NEXT

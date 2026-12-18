@@ -19,6 +19,39 @@ static void hb_astString( const char * text )
    fputc( '"', hb_compAstStream );
 }
 
+/* Use the same zero-based slot as the generated pcode. The final scope
+ * is only available after forward declarations have been resolved. */
+void hb_compAstRoutineUse( HB_COMP_DECL, HB_USHORT slot )
+{
+   PHB_EXPR expr = HB_COMP_PARAM->pLex->activeExpr;
+   if( expr && ( expr->ExprType == HB_ET_FUNNAME || expr->ExprType == HB_ET_FUNREF ) )
+      fprintf( hb_compAstStream, "{\"event\":\"routineUse\",\"slot\":%u,\"node\":%lu,"
+               "\"origin\":%lu,\"kind\":\"%s\"}\n", ( unsigned ) slot,
+               ( unsigned long ) expr->astNode, ( unsigned long ) expr->origin,
+               expr->ExprType == HB_ET_FUNREF ? "address" : "call" );
+}
+
+void hb_compAstRoutines( HB_COMP_DECL )
+{
+   PHB_HSYMBOL sym;
+   unsigned slot = 0;
+   for( sym = HB_COMP_PARAM->symbols.pFirst; sym; sym = sym->pNext, ++slot )
+   {
+      if( sym->iFunc )
+      {
+         HB_SYMBOLSCOPE scope = sym->cScope;
+         const char * kind = scope & HB_FS_INITEXIT ? "special" :
+                             scope & HB_FS_LOCAL ? ( scope & HB_FS_STATIC ? "static" :
+                                                     scope & HB_FS_PUBLIC ? "public" : "local" ) :
+                             scope & HB_FS_DEFERRED ? "deferred" : "external";
+         fprintf( hb_compAstStream, "{\"event\":\"routine\",\"slot\":%u,\"origin\":%lu,"
+                  "\"kind\":\"%s\",\"name\":", slot, ( unsigned long ) sym->astOrigin, kind );
+         hb_astString( sym->szName );
+         fputs( "}\n", hb_compAstStream );
+      }
+   }
+}
+
 /* These IDs are local to a compiler stream, never pointer values.
  * A single PP origin may be expanded into several distinct declarations. */
 PHB_EXPR hb_compAstBlockParam( PHB_EXPR block, HB_SIZE origin )
@@ -199,7 +232,7 @@ static void hb_astExpr( PHB_EXPR expr, unsigned depth )
    }
    else if( expr->ExprType == HB_ET_FUNNAME )
    {
-      fprintf( hb_compAstStream, "{\"kind\":\"function\",\"origin\":%lu,\"name\":", ( unsigned long ) expr->origin );
+      fprintf( hb_compAstStream, "{\"kind\":\"function\",\"node\":%lu,\"origin\":%lu,\"name\":", ( unsigned long ) expr->astNode, ( unsigned long ) expr->origin );
       hb_astString( expr->value.asSymbol.name );
       fputc( '}', hb_compAstStream );
    }

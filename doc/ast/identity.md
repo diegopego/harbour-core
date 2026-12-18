@@ -2150,3 +2150,45 @@ com a instrumentação passou em 5.033 verificações. O parser versionado
 foi sincronizado manualmente com harbour.y. Falta regenerar com Bison.
 A próxima prova é ligar funções entre módulos preservando a distinção
 entre funções públicas e estáticas homônimas.
+
+### 76 — Um token do cabeçalho, três destinos de chamada
+
+Em tests/ast/hooks/project, dispatch.ch contém a regra
+
+    #xcommand SHARED CALL => OutStd( Price() )
+
+Em app.prg a expansão alcança a função pública de service.prg.
+Em leftside.prg e rightside.prg alcança duas funções STATIC, ambas
+declaradas depois do uso. Os três usos têm o mesmo arquivo, linha e
+coluna na definição da regra. A outra regra, DISPATCH <target>, conserva
+a origem do argumento escrito no PRG. O exemplo inclui DO Finish e
+@Price(). O endereço de função aparece como address. O destino de
+Eval(p) em execução continua fora do alcance desta análise.
+
+Contraprova em diretório temporário com python3 -B tests/ast/check_hooks.py.
+O teste usa as posições emitidas pelo compilador (linhas a partir de 1,
+colunas em bytes a partir de 0) para trocar Price por QuotePrice na
+declaração pública, na tomada de endereço e no cabeçalho. A aplicação
+recompila e a saída muda de LLRRP!P para PLPRP!P. As duas chamadas
+expandidas nos módulos laterais agora alcançam a função pública.
+As duas chamadas diretas continuam locais.
+
+O fluxo experimental v3 registra routineUse durante a geração de pcode
+e routine com a tabela final do compilador. A chave é o módulo mais a
+posição do símbolo, válida nessa compilação. O consumidor routines.prg
+recebe um fluxo concluído por PRG, na ordem do projeto, e cruza apenas
+os símbolos emitidos. Preserva destinos estáticos, lista candidatas
+públicas e expõe duplicatas como ambiguous. A vinculação efetiva de
+bibliotecas e o carregamento dinâmico não foram simulados. A coleta
+não cobre chamadas eliminadas antes da emissão nem todos os usos de
+um token pelo PP. Não se deve interpretar ausência como prova de desuso.
+
+Nas seis amostras anteriores, 1.263 usos estáticos, 618 com uma candidata
+pública (179 entre módulos), 6.682 externos ao conjunto e 44 diferidos.
+Os 74 HRBs permaneceram idênticos. O hbtest instrumentado passou nas
+5.033 verificações. Parser sincronizado manualmente, Bison pendente.
+
+Próxima prova para o planejador de edição: reunir os destinos por trecho
+físico em todos os módulos, mostrar as expansões afetadas e comparar os
+vínculos antes e depois em cópia. Neste exemplo uma saída manual é passar
+o nome explicitamente pela regra DISPATCH nos pontos de uso.

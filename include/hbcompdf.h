@@ -599,6 +599,9 @@ typedef struct
 /* compiler symbol support structure */
 typedef struct _HB_HSYMBOL
 {
+#ifdef HB_AST_HOOK_TEST
+   HB_SIZE        astOrigin;
+#endif
    const char *   szName;     /* the name of the symbol */
    HB_SYMBOLSCOPE cScope;     /* the scope of the symbol */
    int            iFunc;      /* is it a function name (TRUE) or memvar (FALSE) */
