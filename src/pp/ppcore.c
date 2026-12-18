@@ -4077,12 +4077,13 @@ static HB_BOOL hb_pp_patternMatch( PHB_PP_TOKEN pMatch, PHB_PP_TOKEN * pTokenPtr
 #ifdef HB_COMP_BINDING_TEST
             /* Only the capture pass of a matching rule has pRule. A literal
              * may consume a physical identifier absent from the replacement. */
-            if( pRule && pRule->pMatch && pRule->pResult && pFirst &&
+            if( pRule && pRule->pMatch && pFirst &&
+                ( pRule->pResult || hb_pp_tokenValueCmp( pRule->pMatch, "PM_KNOWN", HB_PP_CMP_STD ) ) &&
                 pFirst->origin && pMatch->origin && pFirst->origin != pMatch->origin &&
                 HB_PP_TOKEN_TYPE( pMatch->type ) == HB_PP_TOKEN_KEYWORD )
                fprintf( stderr, "match-literal\t%lu\t%lu\t%lu\t%lu\n",
                         ( unsigned long ) pRule->pMatch->origin,
-                        ( unsigned long ) pRule->pResult->origin,
+                        ( unsigned long ) ( pRule->pResult ? pRule->pResult->origin : 0 ),
                         ( unsigned long ) pMatch->origin, ( unsigned long ) pFirst->origin );
 #endif
             if( pRule && pMatch->index && pFirst != pToken )
@@ -4564,6 +4565,25 @@ static void hb_pp_flow( PHB_PP_STATE pState, const char * kind,
 #endif
 
 #ifdef HB_NOMINAL_TEST
+/* Record identifiers consumed by the prototype's declaration rules.
+ * Literal matches elsewhere link generated rules back to these origins. */
+static void hb_pp_adtTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first )
+{
+   PHB_PP_TOKEN token;
+   if( rule->pMatch && first && HB_PP_TOKEN_TYPE( first->type ) == HB_PP_TOKEN_KEYWORD &&
+       ( hb_pp_tokenValueCmp( first, "RECORD", HB_PP_CMP_STD ) ||
+         hb_pp_tokenValueCmp( first, "PM_VARIANT", HB_PP_CMP_STD ) ||
+         hb_pp_tokenValueCmp( first, "PM_CTOR", HB_PP_CMP_STD ) ) )
+   {
+      fprintf( stderr, "adt-decl\t%lu\t%.*s", ( unsigned long ) rule->pMatch->origin,
+               ( int ) first->len, first->value );
+      for( token = first->pNext; token && token != rule->pNextExpr; token = token->pNext )
+         if( HB_PP_TOKEN_TYPE( token->type ) == HB_PP_TOKEN_KEYWORD )
+            fprintf( stderr, "\t%lu", ( unsigned long ) token->origin );
+      fputc( '\n', stderr );
+   }
+}
+
 /* Keep the active rule's literal and the user's occurrence distinct. */
 static void hb_pp_nominalTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first, PHB_PP_TOKEN result )
 {
@@ -4637,6 +4657,7 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
    /* store original matched token pointer */
    pSource = *pTokenPtr;
 #ifdef HB_NOMINAL_TEST
+   hb_pp_adtTrace( pRule, pSource );
    hb_pp_nominalTrace( pRule, pSource, pFinalResult );
 #endif
 

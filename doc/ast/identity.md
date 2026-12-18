@@ -1663,3 +1663,50 @@ sete arquivos. Ambos foram executados nas cópias com -gc0 e -gc3.
 A prévia em IPAddr2Num da hbhttpd levou 1374 e 723 ms para nove pontos.
 Só core.prg precisou ser recompilado na cópia. O servidor não foi iniciado.
 Os tempos individuais não constituem garantia de latência.
+
+### 66 — Records, unions, variantes e campos em MATCH
+
+Na raiz do clone compilado em Linux/GCC, com Bash
+
+    tmp=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$tmp" --nominal
+    pp=tests/ast/ppmatch
+    inputs=( "$pp/compostos" main.prg descrever.prg "-I$pp" )
+    python3 -B tests/ast/reopen.py "$tmp/tipos.sqlite" "${inputs[@]}" --update --probe "$tmp/bindings"
+    python3 -B tests/ast/hbref.py "${inputs[@]}" --index "$tmp/tipos.sqlite" --probe "$tmp/bindings" \
+       --variant Situacao Ativo Vigente \
+       --record dominio.ch Cliente Pessoa \
+       --field Cliente nome apelido \
+       --union dominio.ch Situacao Estado \
+       --field Situacao.Ativo pessoa titular
+
+O ponto em Situacao.Ativo qualifica o dono do campo na CLI. O código Harbour
+continua usando a sintaxe original. Recompile o analisador e atualize o banco
+após a mudança no formato das unidades. A prévia não grava os fontes.
+
+O PP instrumentado registra as origens dos identificadores consumidos por
+RECORD, PM_VARIANT e PM_CTOR. A regra efetivamente selecionada fornece o
+vínculo entre a declaração e os literais consumidos em NOVO, PM_ARM,
+PM_VARIANTS, PM_KNOWN, PM_UNARY, PM_RECORD e CAMPO. Isso inclui regras
+geradas cujo resultado é vazio. Os nomes de cabeçalho e regras são os
+dos protótipos registro.ch, match.ch e composto.ch. Outras implementações
+de sintaxe e perfis de compilação não estão cobertos.
+
+    python3 -B tests/ast/check_adt.py
+
+A composição aninhada altera 19 posições em três arquivos, inclusive
+CONTEM, RAMO e CAMPO. O ensaio homônimo altera três posições de
+Entrega.Cancelada e preserva Reserva.Cancelada. A etiqueta observada passa
+a Entrega.Devolvida. A prévia sinaliza mudanças de etiqueta ou chave
+porque strings, dados persistidos e clientes externos podem usar o nome
+anterior. Não há migração de dados. Dois acessos por chave literal nome
+sobreviveram em main.prg e foram relatados sem edição. O aviso procura
+índices literais restantes, pode incluir outros tipos e não cobre chaves
+calculadas. Um campo ligado por alias posicional não renomeia o alias.
+
+Na cópia de projeto/loja.hbp, o teste reproduz PM_EXPLICIT_FIELDS no
+cabeçalho, pois a ferramenta ainda recebe uma lista explícita de PRGs.
+Aprovado vira Aceito em dominio.ch, fabrica.prg, texto.prg e total.prg.
+Acrescentar Pendente à union provoca erro em cada um dos dois consumidores
+antes de incluir o novo ramo. O caminho corrigido imprime Pedido 42 120
+aguardando 0 em -gc0 e -gc3. A comparação inclui prévias com e sem SQLite.

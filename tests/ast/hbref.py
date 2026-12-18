@@ -14,10 +14,11 @@ import sqlite3
 import tempfile
 
 from argument_contracts import parameters
+from adt_symbols import DataSymbols
 from disk_index import configuration, fingerprint, StaleIndex
 from messages import Messages
 from nominal_contracts import build, inspect
-from project_symbols import Project, origin, identifier_uses
+from project_symbols import Project, origin, identifier_uses, nodes
 from reopen import Units, compile_unit, fingerprint_file
 from selector_plan import plan
 
@@ -71,6 +72,7 @@ def relocate(units, module, previous, root):
         uses = list(identifier_uses(tree))
         strings = [location(loc) for loc in strings]
         links = defaultdict(set, {location(k): {location(v) for v in values} for k, values in links.items()})
+    units.adt[module] = previous.units.adt[module]
     units.units[key] = tree, events, hrb, paths, uses, strings
     units.units["messages", (), module] = tree, links, paths
     units.units["nominal", (), module] = tree, types, paths
@@ -91,6 +93,7 @@ class Index:
             else:
                 units.restore(module, *compile_unit(work, root, module, includes))
                 self.compiled.append(module)
+        self.data = DataSymbols(units.adt)
         self.project = Project(work, root, modules, [()], includes, cache=units)
         self.messages = Messages(work, root, modules, includes, cache=units)
         self.contracts = inspect(work, root, modules, cache=units)
@@ -128,6 +131,8 @@ class Index:
                 raise ValueError(("method conflicts", result["conflicts"]))
             review.extend(result["review"])
             sites = {origin(r) for r in result["proposals"]}
+        elif kind in ("variant", "union", "record", "field"):
+            sites, review = self.data.sites(kind, owner, old, new)
         elif kind == "type":
             types = self.contracts["types"]
             matches = [t for t in types if t["name"] == old.upper() and t["source"]["file"] == owner]
@@ -169,7 +174,7 @@ def preview(work, root, modules, operations, includes=(), database=None):
         if kind in ("local", "parameter"):
             namespace = ("lexical", owner[0], owner[1].upper(), new.upper())
         else:
-            namespace = (kind, owner.upper() if kind == "method" else "", new.upper())
+            namespace = (kind, owner.upper() if kind in ("method", "variant", "field") else "", new.upper())
         if namespace in destinations:
             raise ValueError("duplicate destination")
         destinations.add(namespace)
@@ -232,6 +237,25 @@ def preview(work, root, modules, operations, includes=(), database=None):
         for i, (kind, owner, old, new) in enumerate(operations):
             if i in lexical:
                 owner = destination_owner(owner, operations)
+            elif kind in ("variant", "field"):
+                parts = owner.split(".")
+                for what, scope, source, dest in operations:
+                    if what in ("union", "record") and source.upper() == owner.split(".")[0].upper():
+                        parts[0] = dest
+                    if (what == "variant" and len(parts) == 2 and
+                            owner.upper() == (scope + "." + source).upper()):
+                        parts[1] = dest
+                owner = ".".join(parts)
+            if kind == "field":
+                # Generated projections should have changed. Surface surviving literal
+                # subscripts without guessing the runtime type of their receiver.
+                for module in modules:
+                    for node in nodes(after.units.units[(), module][0]):
+                        if node.get("kind") == "IndexList" and any(
+                                t.get("kind") == "String" and t.get("value", "").upper() == old.upper()
+                                for t in node["children"]):
+                            review.append(dict(operation=i, reason="untyped-subscript",
+                                               module=module, key=old))
             actual, _ = after.sites(kind, owner, new, old, reverse=True)
             if actual != expected[i]:
                 raise ValueError(("changed binding or unexpected capture", kind, new))
@@ -255,7 +279,7 @@ if __name__ == "__main__":
     for kind in ("local", "parameter"):
         parser.add_argument("--" + kind, nargs=4, action="append", default=[],
                             metavar=("MODULE", "ROUTINE", "OLD", "NEW"))
-    kinds = ("function", "method", "type")
+    kinds = ("function", "method", "type", "variant", "union", "record", "field")
     for kind in kinds:
         parser.add_argument("--" + kind, nargs=3, action="append", default=[], metavar=("OWNER", "OLD", "NEW"))
     args = parser.parse_args()

@@ -11,6 +11,7 @@ from time import perf_counter
 import zlib
 
 from bindings import Access
+from adt_symbols import collect
 from semantic_dependencies import consumers, install, interface, summarize
 from disk_index import ROOT, configuration, fingerprint, lookup, symbol_rows
 from messages import Messages, method_literals
@@ -24,19 +25,25 @@ def pack(data):
 
 def compile_unit(work, root, module, includes):
     inputs, links, events = {(root / module).resolve()}, defaultdict(set), []
-    tree, types = read(work, root, module, (), inputs, includes, events,
-                       lambda trace, locate: method_literals(trace, root, locate, links))
+    adt = []
+
+    def trace_rules(trace, locate):
+        method_literals(trace, root, locate, links)
+        adt.extend(collect(trace, root, locate))
+
+    tree, types = read(work, root, module, (), inputs, includes, events, trace_rules)
     accesses = [[e.owner.hex(), e.line, e.name.hex(), e.scope, e.slot, e.owner_slot,
                  e.declaration, e.kind.hex(), [str(e.span[0]), *e.span[1:]] if e.span else None]
                 for e in events]
     return sorted(map(str, inputs)), pack([tree, types, accesses, [(k, sorted(v)) for k, v in links.items()],
-                                          (work / "trace.hrb").read_bytes().hex()])
+                                          (work / "trace.hrb").read_bytes().hex(), adt])
 
 
 class Units:
     """Feed the same compiler pass to three independent project-wide resolvers."""
     def __init__(self):
         self.units = {}
+        self.adt = {}
         self.links = {}
         self.rebound = []
 
@@ -44,7 +51,7 @@ class Units:
         self.rebound.clear()
 
     def restore(self, module, inputs, data):
-        tree, types, accesses, pairs, hrb = json.loads(zlib.decompress(data))
+        tree, types, accesses, pairs, hrb, self.adt[module] = json.loads(zlib.decompress(data))
         events = [Access(module, bytes.fromhex(owner), line, bytes.fromhex(name), scope, slot,
                          owner_slot, decl, bytes.fromhex(kind), (Path(span[0]), *span[1:]) if span else None)
                   for owner, line, name, scope, slot, owner_slot, decl, kind, span in accesses]
