@@ -64,6 +64,10 @@ extern void hb_compAstSource( HB_SIZE, const char *, int, HB_SIZE, HB_SIZE );
 extern PHB_EXPR hb_compAstOperator( PHB_EXPR, HB_SIZE, HB_SIZE );
 extern void hb_compAstRoot( PHB_EXPR, const char * );
 #  define HB_COMP_AST_OP( expr, src, expansion ) hb_compAstOperator( expr, src, expansion )
+#elif defined( HB_COMPARE_TEST )
+extern int hb_cmpMain( int, char ** );
+extern PHB_EXPR hb_cmpObserve( HB_COMP_DECL, PHB_EXPR, HB_SIZE );
+#  define HB_COMP_AST_OP( expr, src, expansion ) hb_cmpObserve( HB_COMP_PARAM, expr, src )
 #else
 #  define HB_COMP_AST_OP( expr, src, expansion ) ( expr )
 #endif
@@ -108,7 +112,9 @@ extern void hb_lintAssignment( void *, HB_SIZE );
 extern PHB_EXPR hb_compLocatedExpr( PHB_EXPR pExpr, HB_SIZE origin );
 #else
 #  define HB_COMP_AT_ORIGIN( id, action ) action
-#  ifdef HB_LINT_TEST
+#  if defined( HB_COMPARE_TEST )
+#     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE origin; }
+#  elif defined( HB_LINT_TEST )
 #     define HB_COMP_LEX_STRING struct { const char * string; HB_SIZE lintId; }
 #  else
 #     define HB_COMP_LEX_STRING const char * string

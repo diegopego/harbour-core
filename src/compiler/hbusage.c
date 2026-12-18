@@ -132,6 +132,9 @@ void hb_compPrintModes( HB_COMP_DECL )
       "\n          f[0-3|-]        objects: 0/off (default), 1/warn, 2/no class definition",
       "\n                          3/also reject message sends (-kf)",
       "\n          t[0-2|-]        primitive returns: 0/off, 1/warn literals, 2/enforce (-kt)",
+#ifdef HB_COMPARE_TEST
+      "\n          e[0-2]          explicit comparisons in owned sources: off/warn/reject",
+#endif
       "\n          p[-]            reject PRIVATE declarations",
       "\n          ?               this info",
       "\n"

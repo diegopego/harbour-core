@@ -122,7 +122,9 @@ int main( int argc, char * argv[] )
 {
    int iResult;
 
-#ifdef HB_AST_HOOK_TEST
+#ifdef HB_COMPARE_TEST
+   iResult = hb_cmpMain( argc, argv );
+#elif defined( HB_AST_HOOK_TEST )
    /* Experimental CLI runs one compiler in one process per stream. */
    if( argc < 3 || ( hb_compAstStream = fopen( argv[ 1 ], "wx" ) ) == NULL )
       return 1;

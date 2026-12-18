@@ -109,6 +109,9 @@ const char * const hb_comp_szErrors[] =
    "PRIVATE disabled by -kp",
    "Object construct '%s' disabled by -kf",
    "Function '%s' must return %s"
+#ifdef HB_COMPARE_TEST
+   , "Comparison '%s' disabled by -ke2 at byte %s. Use an explicit function"
+#endif
 };
 
 /* Table with parse warnings */
@@ -154,6 +157,9 @@ const char * const hb_comp_szWarnings[] =
    "0Dynamic construct '%s' would be rejected by -kn2",
    "0Object construct '%s' would be rejected by %s",
    "0Function '%s' must return %s"
+#ifdef HB_COMPARE_TEST
+   , "0Comparison '%s' at byte %s. Use an explicit function (-ke2)"
+#endif
 };
 
 static void hb_compDispMessage( HB_COMP_DECL, char cPrefix, int iValue,

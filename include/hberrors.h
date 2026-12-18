@@ -136,6 +136,10 @@ HB_EXTERN_BEGIN
 #define HB_COMP_ERR_PRIVATE_DISABLED            80
 #define HB_COMP_ERR_OBJECT_DISABLED             81
 #define HB_COMP_ERR_RETURN_CONTRACT             82
+#ifdef HB_COMPARE_TEST
+#define HB_COMP_ERR_COMPARISON                  83
+#define HB_COMP_WARN_COMPARISON                 38
+#endif
 
 #define HB_COMP_WARN_AMBIGUOUS_VAR              1
 #define HB_COMP_WARN_MEMVAR_ASSUMED             2

@@ -1531,6 +1531,23 @@ static void hb_pp_getLine( PHB_PP_STATE pState )
                                    strlen( pOperator->value ),
                                    pOperator->type );
                n = pOperator->len;
+#ifdef HB_COMPARE_TEST
+               if( pState->cargo && pState->pFile->szFileName )
+               {
+                  switch( HB_PP_TOKEN_TYPE( pOperator->type ) )
+                  {
+                     case HB_PP_TOKEN_EQ:
+                     case HB_PP_TOKEN_EQUAL:
+                     case HB_PP_TOKEN_NE:
+                     case HB_PP_TOKEN_HASH:
+                        ( ( PHB_PP_TOKEN ) pState->pNextTokenPtr )->origin =
+                           hb_cmpOrigin( pState->cargo, pState->pFile->szFileName,
+                                         pState->pFile->iCurrentLine,
+                                         ( HB_SIZE ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
+                                         pBuffer, n );
+                  }
+               }
+#endif
 #ifdef HB_LINT_TEST
                if( pState->lintOrigin && pState->pFile->szFileName &&
                    ( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_EQ ||

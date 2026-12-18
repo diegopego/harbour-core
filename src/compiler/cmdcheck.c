@@ -540,6 +540,14 @@ static const char * hb_compChkParseSwitch( HB_COMP_DECL, const char * szSwitch,
                         HB_COMP_PARAM->supported &= ~HB_COMPFLAG_MACROTEXT;
                      break;
 
+#ifdef HB_COMPARE_TEST
+                  case 'E':
+                     if( *szSwPtr >= '0' && *szSwPtr <= '2' )
+                        HB_COMP_PARAM->iComparisonLevel = *szSwPtr++ - '0';
+                     else
+                        hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'F', HB_COMP_ERR_BADOPTION, "-ke", NULL );
+                     break;
+#endif
                   case 'T':
                      if( *szSwPtr >= '0' && *szSwPtr <= '2' )
                         HB_COMP_PARAM->iReturnLevel = *szSwPtr++ - '0';

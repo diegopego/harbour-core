@@ -176,3 +176,19 @@ de CH entre plano e aplicação, falha durante gravação e conflito entre
 dois agentes. Medir p50 e p95 a frio e a quente, tamanho da resposta e
 número de consultas até uma decisão. A repetibilidade do motor vale para
 entradas iguais. A seleção de intenções pela IA continua fora dessa garantia.
+
+### D1.2 — Escopo por origem do operador
+
+Ver [seção 73 do diário](identity.md). Preservar o controle do usuário
+sobre quais PRGs e CHs são da aplicação. Testar em separado biblioteca
+pré-compilada, cabeçalho de terceiros, código da aplicação capturado
+como argumento e o módulo de primitivas. Avaliar integração ao hbmk2
+e separação das políticas para igualdade exata e comparação parcial.
+Não deduzir que uma dependência é da aplicação por ter sido incluída.
+
+### A1.1 — Índice acessível a ferramentas em Harbour
+
+Avaliar o uso de [hbsqlit3](../../contrib/hbsqlit3) para ler o índice
+SQLite de uma ferramenta escrita em Harbour. Medir tempo de abertura,
+consultas e validação de versão e snapshot. Manter o compilador
+independente desse backend. O índice deve continuar reconstruível.

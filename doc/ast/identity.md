@@ -2013,3 +2013,60 @@ até a correção no parser. Preservar esse teste como verificação independent
 da cobertura. A desigualdade não exata de strings foi reproduzida e ficou
 no [backlog D1.1](diagnostics-agents.md). Retomar a emissão nativa de fatos
 e vínculos antes de promover os observadores a API pública.
+
+### 73 — A política de comparação pertence à aplicação
+
+O piloto restringe as comparações de igualdade e desigualdade pela
+origem física do operador após a expansão. A chamada de uma função
+externa não transfere a política ao corpo dela. Em um comando importado
+o PP pode combinar um operador da biblioteca com outro fornecido como
+argumento pelo programador. Cada um conserva sua própria origem.
+A decisão é tomada pelo compilador ao criar a expressão de comparação.
+
+O executável de teste Linux aceita uma lista explícita de caminhos
+no início da linha de comando. Os caminhos são resolvidos com realpath.
+Para incluir um CH próprio, listá-lo também. O ensaio não infere autoria
+por extensão de arquivo, pasta ou nome da função.
+
+    python3 -B tests/ast/check_comparisons.py
+    d=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$d" --compare
+    cd tests/ast/comparisons
+    "$d/bindings" --own=mixed.prg --own=business.ch mixed.prg -n -gh -ke1 -o"$d/mixed.hrb"
+
+As opções são exclusivas deste build experimental. O nível -ke0 deixa
+a regra desligada, -ke1 gera W0038 e -ke2 gera E0083. A severidade geral
+-es2 pode impedir a geração do alvo mesmo no modo de aviso. O piloto
+inclui = em comparação, ==, !=, <> e #. Atribuição por = fica na
+investigação D1. A política cobre qualquer tipo de operando e permite
+qualquer função. Não garante que uma função escolhida tenha a semântica
+desejada. Também não cobre fontes virtuais ou operadores sem uma posição
+física conhecida. Não há correção automática.
+
+Em mixed.prg a aplicação forneceu uma comparação como argumento de
+LIB_TEST. A inclusão da biblioteca gerou outra comparação. O teste exigiu
+o aviso na primeira e a ausência de aviso na segunda. Com apenas o PRG
+selecionado houve seis avisos. Com o CH próprio houve sete. O controle
+que seleciona deliberadamente vendor/api.ch falhou com E0083 no CH.
+
+A aplicação main.prg compilada com -ke2 foi ligada com uma biblioteca
+estática compilada separadamente e compare.prg fora da política.
+A biblioteca permaneceu idêntica. IgualExato e DiferenteExato encapsulam
+a operação exata. Para strings, hb_LeftEq já implementa a comparação de
+prefixo usando a página de código ativa. O exemplo teve o mesmo resultado
+com SET EXACT ligado e desligado, inclusive com prefixo vazio, inversão
+dos argumentos e espaço final. Os exemplos não incluem validação de
+tipo. Para uma API específica de texto, definir o contrato dos operandos.
+
+O PP testa comandos no começo de uma instrução lógica. Uma regra
+#xtranslate pode ser usada dentro de expressão. A função oferece nome,
+chamada e parâmetros normais sem outra expansão. Preferir funções na
+API pública e usar traduções apenas quando houver ganho demonstrável.
+
+No teste de escala, tratamos os PRGs de cada projeto como se fossem da
+aplicação, sem selecionar seus CHs. Foram 1.651 avisos em 74 PRGs,
+com HRBs idênticos ao controle e -es0 nos dois lados. A quantidade mede
+o alcance da restrição ampla. Não constitui evidência de 1.651 erros.
+Investigar configurações independentes para igualdade exata, comparações
+dependentes de SET EXACT e atribuição. Considerar um manifesto de fontes
+gerenciado pelo hbmk2 antes de promover a experiência a recurso estável.

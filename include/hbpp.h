@@ -385,6 +385,10 @@ typedef HB_PP_MSG_FUNC_( ( * PHB_PP_MSG_FUNC ) );
 extern void hb_pp_astExpansion( HB_SIZE, const char *, HB_SIZE, HB_SIZE, HB_SIZE, HB_SIZE );
 #endif
 
+#ifdef HB_COMPARE_TEST
+extern HB_SIZE hb_cmpOrigin( void *, const char *, int, HB_SIZE, const char *, HB_SIZE );
+#endif
+
 typedef struct _HB_PP_TOKEN
 {
    struct _HB_PP_TOKEN * pNext;     /* next token pointer */
