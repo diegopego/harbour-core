@@ -58,7 +58,22 @@ def node(kind, items):
     return dict(kind=kind, children=items)
 
 
-def reduce_node(symbol, rhs):
+def reduce_node(symbol, rhs, foreach=None):
+    if foreach is not None or symbol == "ForEach":
+        if symbol != "ForEach" or foreach is None:
+            raise ValueError("missing or misplaced native FOR EACH record")
+        variables, collections, direction, body = foreach
+        slots = {variables, collections, body}
+        if (direction not in (-1, 1) or len(slots) != 3 or min(slots) < 0 or
+                max(slots) >= len(rhs) or any(not rhs[i] for i in slots)):
+            raise ValueError("invalid native FOR EACH record")
+        loop = rhs[body]
+        if (rhs[variables]["kind"] != "ForList" or rhs[collections]["kind"] != "ForArgs" or
+                loop["kind"] != "LoopBody"):
+            raise ValueError("inconsistent native FOR EACH roles")
+        return dict(kind="ForEach", variables=rhs[variables]["children"],
+                    collections=rhs[collections]["children"], descending=direction < 0,
+                    body=loop["body"], end=loop["end"])
     if symbol.startswith(("@", "$@")) or symbol in SKIP:
         return None
     parts = [item for item in rhs if item is not None]
@@ -108,9 +123,6 @@ def reduce_node(symbol, rhs):
         if parts[0]["kind"] == "RecoverUsing":
             record["target"] = parts[0]["children"][-1]
         return record
-    if symbol == "ForEach":
-        return dict(kind="ForEach", variables=rhs[1]["children"], collections=rhs[3]["children"],
-                    descending=bool(rhs[5]), body=rhs[9]["body"], end=rhs[9]["end"])
     if symbol in ("IfBegin", "IfElseIf", "IfElse"):
         branches = parts[0]["children"] if parts[0]["kind"] == "Branches" else []
         test = next((p for p in parts if p["kind"] == "ExpList"), None)
@@ -206,6 +218,7 @@ def parse(trace, project, locate):
     declared_types = set()
     stack = []
     accepted = False
+    foreach = None
     for row in trace.splitlines():
         if row.startswith(b"nom-decl\t"):
             declared_types.add(row.split(b"\t")[1])
@@ -231,6 +244,10 @@ def parse(trace, project, locate):
                 stack.append(token)
             else:
                 stack.append(leaf(symbol.decode(), key, payload, project, locate))
+        elif row.startswith(b"ast-foreach\t"):
+            if foreach is not None:
+                raise ValueError("duplicate native FOR EACH record")
+            foreach = tuple(map(int, row.split(b"\t")[1:]))
         elif row.startswith(b"reduce\t"):
             _, symbol, size = row.split(b"\t")
             n = int(size)
@@ -239,10 +256,11 @@ def parse(trace, project, locate):
             rhs = stack[-n:] if n else []
             if n:
                 del stack[-n:]
-            stack.append(reduce_node(symbol.decode(), rhs))
+            stack.append(reduce_node(symbol.decode(), rhs, foreach))
+            foreach = None
         elif row == b"accepted":
             accepted = True
-    if not accepted or len(stack) != 2 or stack[-1] != {"kind": "$end"} or stack[0]["kind"] != "Module":
+    if foreach is not None or not accepted or len(stack) != 2 or stack[-1] != {"kind": "$end"} or stack[0]["kind"] != "Module":
         raise ValueError("incomplete parser trace")
     return stack[0]
 

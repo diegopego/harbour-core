@@ -1720,7 +1720,7 @@ ForEach    : FOREACH ForList IN ForArgs          /* 1  2  3  4 */
                 hb_compLoopHere( HB_COMP_PARAM );
                 hb_compEnumNext( HB_COMP_PARAM, $2, $6 );
                 hb_compGenJump( $<sNumber>7 - HB_COMP_PARAM->functions.pLast->nPCodePos, HB_COMP_PARAM );
-
+                HB_COMP_AST_FOREACH( $ForList, $ForArgs, $Descend, $<sNumber>ForStatements );
                 hb_compGenJumpHere( $<sNumber>9, HB_COMP_PARAM );
                 hb_compLoopEnd( HB_COMP_PARAM );
                 HB_COMP_PARAM->functions.pLast->funFlags &= ~ ( HB_FUNF_WITH_RETURN | HB_FUNF_BREAK_CODE );

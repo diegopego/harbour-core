@@ -6410,7 +6410,7 @@ yyreduce:
                 hb_compLoopHere( HB_COMP_PARAM );
                 hb_compEnumNext( HB_COMP_PARAM, (yyvsp[-8].asExpr), (yyvsp[-4].iNumber) );
                 hb_compGenJump( (yyvsp[-3].sNumber) - HB_COMP_PARAM->functions.pLast->nPCodePos, HB_COMP_PARAM );
-
+                HB_COMP_AST_FOREACH( (yyvsp[-8].asExpr), (yyvsp[-6].asExpr), (yyvsp[-4].iNumber), (yyvsp[0].sNumber) );
                 hb_compGenJumpHere( (yyvsp[-1].sNumber), HB_COMP_PARAM );
                 hb_compLoopEnd( HB_COMP_PARAM );
                 HB_COMP_PARAM->functions.pLast->funFlags &= ~ ( HB_FUNF_WITH_RETURN | HB_FUNF_BREAK_CODE );

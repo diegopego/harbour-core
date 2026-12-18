@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 from bindings import resolve
-from syntax_tree import parse
+from syntax_tree import parse, reduce_node
 
 work, tools = map(Path, sys.argv[1:])
 fixtures = Path(__file__).resolve().parent
@@ -44,6 +44,25 @@ def walk(item):
 def nodes(tree, kind):
     return [n for n in walk(tree) if n["kind"] == kind]
 
+
+loops = compile_tree(fixtures / "branches/loops.prg")
+outer, inner, empty = nodes(loops, "ForEach")
+check(outer["descending"] and not inner["descending"] and not empty["descending"], loops)
+check([v["value"] for v in outer["variables"]] == ["X", "K"], outer)
+check([v["name"]["value"] for v in outer["collections"]] == ["AVALUES", "AKEYS"], outer)
+check(outer["body"] == [inner] and not empty["body"], loops)
+check(inner["collections"][0]["children"][0]["operator"] == "+", inner)
+# Simulate a changed production with a different ordering and size.
+rhs = [dict(kind="LoopBody", body=[], end=None), None,
+       dict(kind="ForArgs", children=["items"]), dict(kind="ForList", children=["x"])]
+projected = reduce_node("ForEach", rhs, (3, 2, -1, 0))
+check(projected["variables"] == ["x"] and projected["collections"] == ["items"], projected)
+for record in (None, (2, 3, 1, 0), (3, 3, 1, 0), (3, 2, 0, 0), (3, 2, 1, 4)):
+    try:
+        reduce_node("ForEach", rhs, record)
+    except ValueError:
+        continue
+    raise RuntimeError(("accepted invalid FOR EACH record", record))
 
 flow = compile_tree(fixtures / "branches/flow.prg")
 seq, = nodes(flow, "Sequence")

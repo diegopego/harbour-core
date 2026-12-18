@@ -58,6 +58,20 @@
 
 HB_EXTERN_BEGIN
 
+/* The parser stack is contiguous. Recover the slot of a Bison named
+ * reference from its union member address, without reading its contents.
+ * The consumer uses these slots only during the current reduction. */
+#ifdef HB_COMP_BINDING_TEST
+#  define HB_COMP_AST_SLOT( value ) \
+      ( ( int ) ( ( YYSTYPE * ) &( value ) - ( yyvsp - ( yylen - 1 ) ) ) )
+#  define HB_COMP_AST_FOREACH( vars, args, direction, body ) \
+      fprintf( stderr, "ast-foreach\t%d\t%d\t%d\t%d\n", \
+               HB_COMP_AST_SLOT( vars ), HB_COMP_AST_SLOT( args ), \
+               ( direction ), HB_COMP_AST_SLOT( body ) )
+#else
+#  define HB_COMP_AST_FOREACH( vars, args, direction, body ) do {} while( 0 )
+#endif
+
 /* The parser copies the entire semantic value when reducing IdentName.
  * Keep the source occurrence separate from the interned identifier. */
 #ifdef HB_COMP_BINDING_TEST

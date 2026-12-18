@@ -1868,3 +1868,51 @@ Em contrib/xhb/hblog.prg, LOCAL PARAM mostra por que a AST precisa do
 resultado da produção IdentName. O lexer reconhece PARAMETERS e o parser
 devolve PARAM como identificador. O probe registra o nome resolvido
 e mantém a origem nos cinco bytes da declaração.
+
+### 70 — Quem decide a forma do FOR EACH
+
+O compilador já conhece os símbolos. Em src/compiler/hbmain.c,
+hb_compFunctionAdd e hb_compVariableAdd registram rotinas e variáveis.
+A árvore de expressões tem outra duração. Em src/compiler/hbcomp.c,
+hb_compExprNew cria um HB_EXPR e hb_compExprFree apaga seus componentes
+e libera o nó. A limpeza da lista restante em hb_comp_free é reservada
+a erros. Ao terminar uma compilação normal já perdemos essas expressões.
+
+Há perda de informação até antes da liberação. Em include/hbexpra.c,
+hb_compExprGenPush reduz antes de emitir p-code. hb_compExprGenStatement
+pode mudar HB_EO_EQUAL para HB_EO_ASSIGN no próprio nó. Para refatorar,
+é preciso guardar a forma escrita e ligar a ela a decisão semântica.
+Convém testar o sinal de igualdade em atribuições e comparações como
+próximo caso, incluindo ambos os usos numa expansão de .ch.
+
+Em src/compiler/harbour.y, ForEach reduz as listas antes de chamar
+hb_compEnumStart e as libera no fechamento do laço. A ação final agora
+identifica ForList, ForArgs, Descend e ForStatements por nome. No build
+HB_COMP_BINDING_TEST, HB_COMP_AST_FOREACH envia as posições dos filhos
+na redução atual e o valor de direção usado na geração do laço.
+O endereço de cada membro da união serve apenas para calcular a posição.
+Nenhum ponteiro de expressão é armazenado ou enviado ao leitor.
+
+O leitor usa os filhos já capturados. Não precisa saber quantas ações
+intermediárias há na produção. Falha se o registro faltar ou os papéis
+forem incompatíveis. Recompile o probe antes de atualizar o índice.
+O teste de árvores inclui laços aninhados, duas coleções, corpo vazio,
+NEXT com identificador, END e uma simulação de reordenação da produção.
+
+    tmp=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$tmp"
+    python3 -B tests/ast/trees.py "$tmp" "$PWD/bin/linux/gcc"
+    python3 -B tests/ast/check_hbp.py
+
+Nesta rodada, os leitores anterior (47de5c1) e atual receberam o mesmo
+fluxo instrumentado. As 74 árvores completas coincidiram, com 145 laços.
+Os 74 HRBs coincidiram com os do compilador comum. O objeto do parser
+sem instrumentação, compilado com GCC -O2, foi idêntico antes e depois.
+
+Limites do experimento. O leitor ainda monta o nó, conhece os tipos dos
+filhos e interpreta ForStatements e outras produções. O adaptador ainda
+depende de yyvsp, yylen e dos pontos de instrumentação do Bison. Este
+ambiente não tinha Bison. O espelho harbour.yyc foi atualizado à mão
+e compilado nos dois modos. Falta regenerá-lo a partir da gramática
+com a versão compatível e verificar a equivalência antes de ampliar
+o protocolo. Evitar uma série de adaptadores específicos por produção.

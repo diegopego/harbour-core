@@ -66,9 +66,9 @@ hooks = {
      fputc( '\n', stderr );
   }
 ''',
-    "  yylen = yyr2[yyn];": r'''  yylen = yyr2[yyn];
-  fprintf( stderr, "reduce\t%s\t%d\n", yytname[ yyr1[ yyn ] ], yylen );''',
     '  YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);': r'''
+  /* Emit after the action so native AST records precede their reduction. */
+  fprintf( stderr, "reduce\t%s\t%d\n", yytname[ yyr1[ yyn ] ], yylen );
   /* Use the grammar's value for contextual keywords, including abbreviations. */
   if( yylen == 1 && strcmp( yytname[ yyr1[ yyn ] ], "IdentName" ) == 0 &&
       strcmp( yytname[ yystos[ *yyssp ] ], "IDENTIFIER" ) != 0 )
