@@ -4,14 +4,20 @@ set -eu
 tmp=$1
 shape=${2:-no}
 target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
+parser=src/compiler/harbour.yyc
+header=src/compiler/harbour.yyh
+if [ -n "${HB_AST_PARSER_DIR:-}" ]; then
+   parser="$HB_AST_PARSER_DIR/harboury.c"
+   header="$HB_AST_PARSER_DIR/harboury.h"
+fi
 if [ "$shape" = --syntax ]; then
    python3 -B tests/ast/native_syntax.py "$tmp/harboury.c"
 elif [ "$shape" = --hooks ] || [ "$shape" = --compare ]; then
-   cp src/compiler/harbour.yyc "$tmp/harboury.c"
+   cp "$parser" "$tmp/harboury.c"
 else
    python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
 fi
-cp src/compiler/harbour.yyh "$tmp/harboury.h"
+cp "$header" "$tmp/harboury.h"
 # The compiler library and the PP tables must share the test layouts.
 # hbcmplib is a VM wrapper and is not part of the command line compiler.
 case "$shape" in

@@ -2,7 +2,9 @@
 from pathlib import Path
 import sys
 
-source = Path("src/compiler/harbour.yyc").read_text()
+from bison_skeleton import instrument, parser_path
+
+source = parser_path().read_text()
 hooks = {
     "#if HB_COMP_YYDEBUG || YYERROR_VERBOSE || 0": "#if 1 /* native symbol names */",
     "  YYSTYPE yyval;": """  YYSTYPE yyval;
@@ -20,8 +22,4 @@ hooks = {
   YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);""",
     "yyreturn:": "yyreturn:\n  hb_xfree( astStack );",
 }
-for marker, replacement in hooks.items():
-    if source.count(marker) != 1:
-        raise SystemExit("Unsupported Bison skeleton at " + marker)
-    source = source.replace(marker, replacement)
-Path(sys.argv[1]).write_text(source)
+Path(sys.argv[1]).write_text(instrument(source, hooks))

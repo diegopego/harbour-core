@@ -3,7 +3,9 @@ from pathlib import Path
 import json
 import re
 import tempfile
+import subprocess
 
+from bison_skeleton import parser_path
 from routine_preview import ROOT, BIN, run, discover
 
 program = """FUNCTION Inspect( a, n, c )
@@ -76,36 +78,63 @@ def check(work):
     print("OK native syntax", len(names), "symbols,", len(operators), "expression tags inventoried", sorted(kinds))
 
 
+def observe(work, folder, args, rules, optional=False):
+    log = work / "module.jsonl"
+    control, result = work / "control.hrb", work / "observed.hrb"
+    for path in (log, control, result):
+        path.unlink(missing_ok=True)
+    flags = [*args, "-gh", "-q0"]
+    expected = subprocess.run([BIN / "harbour", *flags, "-o" + str(control)], cwd=folder,
+                              capture_output=True, timeout=90)
+    actual = subprocess.run([work / "bindings", log, *flags, "-o" + str(result)],
+                            cwd=folder, capture_output=True, timeout=90)
+    assert expected.returncode == actual.returncode >= 0, (args, expected.stderr[-300:], actual.stderr[-300:])
+    if expected.returncode:
+        assert optional and not control.exists() and not result.exists(), (args, expected.stderr[-300:])
+        return False
+    assert control.read_bytes() == result.read_bytes(), args
+    pending = {}
+    with log.open("rb") as records:
+        for line in records:
+            if not line.startswith(b'{"event":"syntax"'):
+                continue
+            item = json.loads(line)
+            for child in item["children"]:
+                del pending[child]
+            pending[item["id"]] = item["name"]
+            if item["rule"]:
+                rules.add(item["rule"])
+    assert list(pending.values()) == ["Main"], (args[0], list(pending.values())[:10])
+    return True
+
+
 def corpus(work):
     rules = set()
     count = 0
-    log = work / "module.jsonl"
     for relative in ("tests/ast/ppmatch/projeto/loja.hbp", "contrib/hbtip/hbtip.hbp",
                      "contrib/hbhttpd/hbhttpd.hbp", "extras/hbxlsxml/hbxlsxml.hbp",
                      "extras/httpsrv/uhttpd.hbp", "contrib/xhb/xhb.hbp"):
         project = ROOT / relative
         profile = discover(project)
         for module in profile.modules:
-            log.unlink(missing_ok=True)
-            args = [module, *profile.options, *("-i" + str(p) for p in profile.includes), "-gh", "-q0"]
-            run(work / "bindings", log, *args, "-o" + str(work / "observed.hrb"), cwd=project.parent)
-            run(BIN / "harbour", *args, "-o" + str(work / "control.hrb"), cwd=project.parent)
-            assert (work / "observed.hrb").read_bytes() == (work / "control.hrb").read_bytes()
-            pending = {}
-            with log.open("rb") as records:
-                for line in records:
-                    if not line.startswith(b'{"event":"syntax"'):
-                        continue
-                    item = json.loads(line)
-                    for child in item["children"]:
-                        del pending[child]
-                    pending[item["id"]] = item["name"]
-                    if item["rule"]:
-                        rules.add(item["rule"])
-            assert list(pending.values()) == ["Main"], (module, pending)
+            args = [module, *profile.options, *("-i" + str(p) for p in profile.includes)]
+            observe(work, project.parent, args, rules)
             count += 1
         print("OK syntax and HRBs", relative, count, "modules so far", flush=True)
-    parser = (ROOT / "src/compiler/harbour.yyc").read_text()
+    print("Six projects:", len(rules), "rules")
+    suite = ROOT / "utils/hbtest"
+    opts = ["-n", "-i" + str(ROOT / "include")]
+    for name in (suite / "hbtest.hbp").read_text().splitlines():
+        if name.endswith(".prg"):
+            observe(work, suite, [name, *opts, "-kmo"], rules)
+    print("Including hbtest:", len(rules), "rules")
+    rejected = []
+    examples = sorted((ROOT / "tests").glob("*.prg"))
+    for source in examples:
+        if not observe(work, source.parent, [source.name, *opts, "-m"], rules, optional=True):
+            rejected.append(source.name)
+    print("Standalone examples:", len(examples) - len(rejected), "accepted, both rejected", rejected)
+    parser = (ROOT / parser_path()).read_text()
     total = int(re.search(r"#define YYNRULES\s+(\d+)", parser)[1])
     print("Observed", len(rules), "distinct Bison reductions of", total, "numbered rules")
     print("Unobserved rule numbers", sorted(set(range(1, total + 1)) - rules))

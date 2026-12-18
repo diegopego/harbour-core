@@ -2,7 +2,9 @@
 from pathlib import Path
 import sys
 
-parser = Path("src/compiler/harbour.yyc").read_text()
+from bison_skeleton import instrument, parser_path
+
+parser = parser_path().read_text()
 hooks = {
     "#if HB_COMP_YYDEBUG || YYERROR_VERBOSE || 0": "#if 1 /* AST symbol names */",
     "  /* Shift the lookahead token.  */": r'''
@@ -51,7 +53,7 @@ hooks = {
      else if( yychar == LITERAL && ! origin && pComp->pLex->quotedOrigin )
         fprintf( stderr, "shift\tLITERAL\tq%lu\t", ( unsigned long ) pComp->pLex->quotedOrigin );
      else
-        fprintf( stderr, "shift\t%s\t%lu\t", yytname[ yytoken ], ( unsigned long ) origin );
+        fprintf( stderr, "shift\t%s\t%lu\t", yytoken == 0 ? "$end" : yytname[ yytoken ], ( unsigned long ) origin );
      if( text )
         for( i = 0; i < length; ++i )
            fprintf( stderr, "%02x", ( unsigned char ) text[ i ] );
@@ -84,8 +86,4 @@ hooks = {
     "yyacceptlab:": r'''yyacceptlab:
   fputs( "accepted\n", stderr );''',
 }
-for anchor, replacement in hooks.items():
-    if parser.count(anchor) != 1:
-        raise SystemExit("unrecognized parser skeleton at " + anchor)
-    parser = parser.replace(anchor, replacement)
-Path(sys.argv[1]).write_text(parser)
+Path(sys.argv[1]).write_text(instrument(parser, hooks))
