@@ -2285,7 +2285,13 @@ Em tests/ast/hooks/roles, três PRGs e um CH reproduzem a falha.
     #xcommand REPORT <obj> USING <fn> => OutStd( <fn>(), <"fn">, <obj>:<fn>() )
     REPORT o USING Price
 
-A prévia v3 propunha alterar Price no argumento e na declaração pública.
+A conversão em texto é explícita na regra. O marcador <fn> captura o
+argumento Price, <"fn"> pede sua representação textual e <obj>:<fn>()
+reutiliza a captura como seletor. O PP cumpriu a diretiva exatamente
+como escrita. A instrumentação apenas observa essa transformação, que
+já existia. O erro estava na prévia v3, que propunha editar o argumento
+no PRG e a declaração pública sem informar os outros efeitos da edição.
+A diretiva no CH permaneceu intacta durante a contraprova.
 O executável imprimia "function Price original". Na cópia com as duas
 edições passou a imprimir "function QuotePrice redirected". Catalog
 implementa ambos os métodos. Nenhum erro de compilação ou de execução
