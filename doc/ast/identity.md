@@ -1613,3 +1613,53 @@ foram quatro pontos em três arquivos, incluindo a chamada em tests/eshop.prg.
 O teste recompila a biblioteca em cópias, regenera o HBX e compara seus
 nomes exportados. Não inicia o servidor. As exportações e os diagnósticos
 do verificador de contratos continuam visíveis para revisão.
+
+### 65 — Prévia com índice, variáveis locais e parâmetros
+
+Em Bash, a partir da raiz do clone compilado em Linux/GCC
+
+    tmp=$(mktemp -d)
+    sh tests/ast/build-probe.sh "$tmp" --nominal
+    inputs=( tests/ast/symbols main.prg public.prg store.prg class.prg )
+    python3 -B tests/ast/reopen.py "$tmp/symbols.sqlite" "${inputs[@]}" --probe "$tmp/bindings" --update
+    python3 -B tests/ast/hbref.py "${inputs[@]}" --index "$tmp/symbols.sqlite" --probe "$tmp/bindings" \
+       --local main.prg Main n quantidade \
+       --parameter public.prg Dobrar n valor \
+       --function public.prg Dobrar Duplicar
+
+O índice deve ser local e confiável, gerado pelo mesmo analisador. A prévia
+abre uma transação de leitura, valida a configuração e as entradas da seção
+62 e rejeita uma geração desatualizada. Para atualizar, repita o comando
+com --update. A prévia restaura todas as unidades originais do banco. Na
+cópia candidata, reaproveita as ASTs sem dependências alteradas, ajustando
+as origens relativas dos cabeçalhos externos. candidateModules lista as
+unidades compiladas na verificação conjunta final. As verificações isoladas
+de funções e variáveis podem executar compilações adicionais.
+
+Use o nome da rotina original, mesmo quando a rotina também será renomeada.
+Para uma implementação separada de método use o nome gerado, por exemplo
+--parameter politica.prg Politica_Limitar n valorTaxa. A identidade lexical
+vem dos eventos do compilador, incluindo o slot e a captura. O parâmetro
+formal de uma implementação não inclui o rótulo da assinatura DECLARE.
+Não há operação independente para parâmetros internos de blocos. A ferramenta
+recusa origens compartilhadas e exige HRBs idênticos para o conjunto de edições
+lexicais isolado. Isso não prova equivalência para referências dinâmicas.
+
+    python3 -B tests/ast/check_indexed_preview.py
+    python3 -B tests/ast/check_integrated.py
+    python3 -B tests/ast/check_reopen.py
+    python3 -B tests/ast/check_symbols.py
+
+O primeiro teste compara as prévias com e sem SQLite, inclusive patches,
+origens e revisões. A captura de n por um bloco acompanha a variável externa,
+enquanto um bloco vizinho com parâmetro n permanece intacto. O controle
+negativo tenta fazer a captura passar a usar um parâmetro do bloco.
+Alterações posteriores em .prg ou .ch invalidam a prévia antiga.
+
+Em uma execução local, sem inicialização do Python nem criação do banco,
+a prévia lexical levou 52 ms sem índice e 18 ms com índice. O exemplo
+com seis operações em cinco PRGs levou 154 e 101 ms, com 27 pontos em
+sete arquivos. Ambos foram executados nas cópias com -gc0 e -gc3.
+A prévia em IPAddr2Num da hbhttpd levou 1374 e 723 ms para nove pontos.
+Só core.prg precisou ser recompilado na cópia. O servidor não foi iniciado.
+Os tempos individuais não constituem garantia de latência.

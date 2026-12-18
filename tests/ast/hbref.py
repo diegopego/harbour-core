@@ -1,28 +1,96 @@
 """Integrated preview for one explicit Harbour profile. Never apply edits to user files."""
 import argparse
 from collections import defaultdict
+from contextlib import closing
+from dataclasses import replace
+from functools import lru_cache
 import difflib
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import sqlite3
 import tempfile
 
+from argument_contracts import parameters
+from disk_index import configuration, fingerprint, StaleIndex
 from messages import Messages
 from nominal_contracts import build, inspect
-from project_symbols import Project, origin
-from reopen import Units, compile_unit
+from project_symbols import Project, origin, identifier_uses
+from reopen import Units, compile_unit, fingerprint_file
 from selector_plan import plan
 
 
+def snapshot(database, work, root, modules, includes):
+    """Read one consistent, validated generation. Do not update an editor's index."""
+    with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as db:
+        db.execute("BEGIN")
+        config, sources, expected = json.loads(db.execute("SELECT manifest FROM hb_snapshot").fetchone()[0])
+        if (config != configuration(root, modules, includes, ((),)) or
+                db.execute("SELECT digest FROM probe").fetchone() != (fingerprint_file(work / "bindings"),)):
+            raise StaleIndex("configuration or probe changed, run reopen.py --update")
+        if fingerprint(root, includes, sources) != expected:
+            raise StaleIndex("sources changed, run reopen.py --update")
+        rows = {m: (json.loads(paths), data) for m, paths, data in db.execute("SELECT * FROM units")}
+        if set(rows) != set(modules):
+            raise StaleIndex("missing compiler units")
+        return rows
+
+
+def relocate(units, module, previous, root):
+    """Move unchanged physical paths to the verification copy. AST locations are relative."""
+    def move(p):
+        return root / p.relative_to(previous.project.root) if p.is_relative_to(previous.project.root) else p
+
+    @lru_cache(None)
+    def filename(file):
+        return os.path.relpath(move((previous.project.root / file).resolve()), root)
+
+    def location(loc):
+        return filename(loc[0]), *loc[1:]
+
+    def remap(value):
+        if isinstance(value, list):
+            return [remap(v) for v in value]
+        if isinstance(value, dict):
+            result = {k: remap(v) for k, v in value.items()}
+            if "file" in value and "start" in value and "end" in value:
+                result["file"] = filename(value["file"])
+            return result
+        return value
+
+    key = (), module
+    tree, events, hrb, inputs, uses, strings = previous.units.units[key]
+    paths = {move(p) for p in inputs}
+    events = [replace(e, span=(move(e.span[0]), *e.span[1:])) if e.span else e for e in events]
+    _, links, _ = previous.units.units["messages", (), module]
+    _, types, _ = previous.units.units["nominal", (), module]
+    if any(not p.is_relative_to(previous.project.root) for p in inputs):
+        tree, types = remap(tree), remap(types)
+        uses = list(identifier_uses(tree))
+        strings = [location(loc) for loc in strings]
+        links = defaultdict(set, {location(k): {location(v) for v in values} for k, values in links.items()})
+    units.units[key] = tree, events, hrb, paths, uses, strings
+    units.units["messages", (), module] = tree, links, paths
+    units.units["nominal", (), module] = tree, types, paths
+
+
 class Index:
-    def __init__(self, work, root, modules, includes):
-        units = Units()
+    def __init__(self, work, root, modules, includes, saved=None, previous=None, changed=()):
+        self.units = units = Units()
+        self.compiled = []
         for module in modules:
             if module.startswith("-") or Path(module).is_absolute() or Path(module).suffix.lower() != ".prg":
                 raise ValueError("expected project-relative PRG")
             (root / module).resolve(strict=True).relative_to(root)
-            units.restore(module, *compile_unit(work, root, module, includes))
+            if saved is not None:
+                units.restore(module, *saved[module])
+            elif previous and previous.units.units[(), module][3].isdisjoint(changed):
+                relocate(units, module, previous, root)
+            else:
+                units.restore(module, *compile_unit(work, root, module, includes))
+                self.compiled.append(module)
         self.project = Project(work, root, modules, [()], includes, cache=units)
         self.messages = Messages(work, root, modules, includes, cache=units)
         self.contracts = inspect(work, root, modules, cache=units)
@@ -36,6 +104,23 @@ class Index:
             elif result["definitions"] != 1 or result["sharedOrigins"] or old.upper() in self.project.missing:
                 raise ValueError("ambiguous candidate")
             review.extend(dict(reason="regenerate-hbx", **r) for r in result["exports"])
+            sites = {origin(r["source"]) for r in result["references"]}
+        elif kind in ("local", "parameter"):
+            module, routine = owner
+            result = self.project.find(module, old, routine)
+            if result["sharedOrigins"] or result["definitions"] != 1:
+                raise ValueError("ambiguous lexical origin")
+            tree, events = self.units.units[(), module][:2]
+            functions = [fn for fn in tree["children"] if fn["kind"] == "Routine"
+                         and fn["name"]["value"].upper() == routine.upper()]
+            if len(functions) != 1:
+                raise ValueError("unknown or ambiguous routine")
+            formals = {t["value"].upper() for t, _ in parameters(functions[0])}
+            if (old.upper() in formals) != (kind == "parameter"):
+                raise ValueError("wrong lexical declaration kind")
+            if not reverse and any(e.symbol and e.owner.decode() == routine.upper() and
+                                   e.name == new.upper().encode() for e in events):
+                raise ValueError("occupied lexical destination")
             sites = {origin(r["source"]) for r in result["references"]}
         elif kind == "method":
             result = plan(self.messages, self.project.root, [owner], old, new)
@@ -60,16 +145,31 @@ class Index:
         return sites, review
 
 
-def preview(work, root, modules, operations, includes=()):
+def destination_owner(owner, operations):
+    module, routine = owner
+    for kind, target, old, new in operations:
+        if kind == "function" and target == module and old.upper() == routine.upper():
+            return module, new
+        if kind == "method" and routine.upper() == (target + "_" + old).upper():
+            return module, target + "_" + new
+    return owner
+
+
+def preview(work, root, modules, operations, includes=(), database=None):
     if not operations:
         raise ValueError("at least one rename required")
-    before = Index(work, root, modules, includes)
+    saved = snapshot(database, work, root, modules, includes) if database else None
+    before = Index(work, root, modules, includes, saved=saved)
+    del saved
     edits = defaultdict(list)
     review, destinations = [], set()
     for i, (kind, owner, old, new) in enumerate(operations):
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,62}", new) or old.upper() == new.upper():
             raise ValueError("invalid replacement")
-        namespace = (kind, owner.upper() if kind == "method" else "", new.upper())
+        if kind in ("local", "parameter"):
+            namespace = ("lexical", owner[0], owner[1].upper(), new.upper())
+        else:
+            namespace = (kind, owner.upper() if kind == "method" else "", new.upper())
         if namespace in destinations:
             raise ValueError("duplicate destination")
         destinations.add(namespace)
@@ -109,8 +209,29 @@ def preview(work, root, modules, operations, includes=()):
                 (candidate / rel).parent.mkdir(parents=True, exist_ok=True)
                 (candidate / rel).write_bytes(changes.get(str(rel), p.read_bytes()))
         paths = [candidate / p.relative_to(root) if p.is_relative_to(root) else p for p in includes]
-        after = Index(work, candidate, modules, paths)
+        changed = {(root / file).resolve() for file in changes}
+        lexical = {i for i, op in enumerate(operations) if op[0] in ("local", "parameter")}
+        if lexical and len(lexical) != len(operations):
+            # Isolate lexical edits before checking the combined candidate's symbol changes.
+            local_files = set()
+            for file, spans in edits.items():
+                data = (root / file).read_bytes()
+                for start, end, i in sorted(spans, reverse=True):
+                    if i in lexical:
+                        local_files.add((root / file).resolve())
+                        data = data[:start] + operations[i][3].encode() + data[end:]
+                (candidate / file).write_bytes(data)
+            isolated = Index(work, candidate, modules, paths, previous=before, changed=local_files)
+            if isolated.project.hrb != before.project.hrb:
+                raise ValueError("lexical rename changed bytecode")
+            for file, data in changes.items():
+                (candidate / file).write_bytes(data)
+        after = Index(work, candidate, modules, paths, previous=before, changed=changed)
+        if len(lexical) == len(operations) and after.project.hrb != before.project.hrb:
+            raise ValueError("lexical rename changed bytecode")
         for i, (kind, owner, old, new) in enumerate(operations):
+            if i in lexical:
+                owner = destination_owner(owner, operations)
             actual, _ = after.sites(kind, owner, new, old, reverse=True)
             if actual != expected[i]:
                 raise ValueError(("changed binding or unexpected capture", kind, new))
@@ -118,6 +239,7 @@ def preview(work, root, modules, operations, includes=()):
             review.append(dict(reason="contract-diagnostics", before=before.contracts["issues"],
                                after=after.contracts["issues"]))
     report = dict(previewOnly=True, incomplete=True, operations=operations, review=review,
+                  indexed=database is not None, candidateModules=after.compiled,
                   sha256=digests, sites=sum(map(len, expected)),
                   patch=b"".join(patch).decode("utf-8", errors="backslashreplace"))
     return report, changes
@@ -129,11 +251,17 @@ if __name__ == "__main__":
     parser.add_argument("modules", nargs="+")
     parser.add_argument("-I", type=Path, action="append", default=[])
     parser.add_argument("--probe", type=Path, help="trusted bindings built with --nominal")
+    parser.add_argument("--index", type=Path, help="validated reopen.py SQLite database")
+    for kind in ("local", "parameter"):
+        parser.add_argument("--" + kind, nargs=4, action="append", default=[],
+                            metavar=("MODULE", "ROUTINE", "OLD", "NEW"))
     kinds = ("function", "method", "type")
     for kind in kinds:
         parser.add_argument("--" + kind, nargs=3, action="append", default=[], metavar=("OWNER", "OLD", "NEW"))
     args = parser.parse_args()
     ops = [(kind, *op) for kind in kinds for op in getattr(args, kind)]
+    ops.extend((kind, (m, fn), old, new) for kind in ("local", "parameter")
+               for m, fn, old, new in getattr(args, kind))
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
         if args.probe:
@@ -141,7 +269,8 @@ if __name__ == "__main__":
         else:
             build(work)
         try:
-            result, _ = preview(work, args.project.resolve(), args.modules, ops, [p.resolve() for p in args.I])
+            result, _ = preview(work, args.project.resolve(), args.modules, ops, [p.resolve() for p in args.I],
+                                args.index.resolve() if args.index else None)
             print(json.dumps(result, indent=2))
-        except (ValueError, OSError, RuntimeError) as exc:
+        except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
             parser.error(str(exc)[:1000])
