@@ -2362,3 +2362,74 @@ de editor. Pressupõe cópia privada sem escritas concorrentes, ambiente,
 ferramentas e caminhos de busca externos estáveis. O teste não cobre
 mudanças de relógio em macros dependentes de tempo. O custo da primeira
 análise permanece, assim como o de cruzar novamente os símbolos.
+
+### 81 — Ordem entre pré-processamento e compilação
+
+O PP prepara os tokens antes que o analisador sintático os consuma.
+No caminho normal de compilação do PRG, o processamento é sob demanda.
+O parser pode reduzir uma expressão anterior enquanto um include posterior
+ainda nem foi aberto. O PPO é uma saída opcional desse fluxo.
+
+```mermaid
+sequenceDiagram
+    participant C as Compilador
+    participant P as Parser
+    participant L as Léxico do compilador
+    participant PP as Pré-processador
+    C->>PP: hb_compInitPP e regras de base
+    C->>PP: hb_pp_reset e hb_pp_inFile por módulo
+    C->>P: hb_comp_yyparse
+    loop Conforme o parser pede entrada
+        P->>L: hb_comp_yylex
+        L->>PP: hb_pp_tokenGet
+        opt Sem tokens prontos
+            PP->>PP: hb_pp_preprocessToken
+            PP->>PP: Diretivas, includes e substituições
+        end
+        PP-->>L: Token pré-processado ou fim
+        L-->>P: Símbolo da gramática
+        P->>P: Reduções e ações do compilador
+    end
+    P-->>C: Fim da análise
+    C->>C: Finalização e geração da saída
+```
+
+O desenho resume o percurso normal. O léxico pode consumir vários tokens
+para devolver um símbolo e o parser pode antecipar a leitura. Também há
+tokens internos do léxico. Não há equivalência de uma linha física para
+uma redução. A opção de varredura que usa hb_compParserRun segue outro
+caminho.
+
+Referências no código do fork:
+
+- src/compiler/hbmain.c inicia o PP, reinicia o contexto por módulo, abre
+  a entrada e chama hb_comp_yyparse no caminho normal. src/compiler/ppcomp.c
+  instala as regras de base e o callback hb_pp_fileIncluded.
+- src/compiler/harbour.yyc associa yylex a hb_comp_yylex. Em
+  src/compiler/complex.c essa função obtém tokens com hb_pp_tokenGet.
+- src/pp/ppcore.c implementa hb_pp_tokenGet. Quando falta saída pronta,
+  ele chama hb_pp_preprocessToken. Esta rotina lê a entrada, trata a pilha
+  de includes e as diretivas, executa o ciclo de substituições e chama
+  hb_pp_genLineTokens. A escrita opcional do PPO ocorre em hb_pp_tokenGet.
+- doc/pp.txt contém notas históricas sobre a lógica e a compatibilidade
+  com Clipper. doc/pp_prg.txt descreve a API de PP para programas Harbour.
+  A ordem acima foi conferida no código do compilador.
+
+Prova em tests/ast/check_hooks.py. Em order.prg, TARGET começa definido
+como AlphaTarget. Depois da primeira chamada, switch.ch redefine TARGET
+como BetaTarget. A sequência filtrada do fluxo v5 foi
+
+1. Abertura de order.prg e expansão da primeira definição.
+2. Registro da chamada ALPHATARGET em hb_compGenPushFunCall, logo antes
+   da emissão de HB_P_PUSHFUNCSYM.
+3. Abertura de switch.ch e expansão da segunda definição.
+4. Registro da chamada BETATARGET.
+
+O teste compara eventos e HRB com e sem -p e verifica as duas expansões
+no PPO. As duas compilações produziram os mesmos eventos e bytes de HRB.
+
+Consequência para o cache: a unidade de reprocessamento é o módulo desde
+o início. Quando muda um CH, cada módulo dependente repete o fluxo inteiro,
+com seu próprio estado de PP. Não se compila o CH isoladamente nem se
+reaplica sua última definição às chamadas anteriores. A lista de entradas
+só é reutilizada depois de concluída a compilação instrumentada.

@@ -71,6 +71,31 @@ with tempfile.TemporaryDirectory() as temp:
     audit = work / "audit"
     run(BIN / "hbmk2", "audit.hbp", "-q0", "-quiet", "-o" + str(audit), cwd=DEMO)
     log = work / "ast.jsonl"
+    # The PP prepares tokens before their consumption, on demand. The compiler
+    # has already emitted the first call when the later include opens.
+    (work / "order.prg").write_text(
+        '#define TARGET AlphaTarget\nFUNCTION Demo()\n   LOCAL nBefore := TARGET()\n'
+        '   LOCAL nAfter\n#include "switch.ch"\n   nAfter := TARGET()\n   RETURN nBefore + nAfter\n')
+    (work / "switch.ch").write_text('#undef TARGET\n#define TARGET BetaTarget\n')
+    first = compile_events(work, "order.prg", ["-n"])
+    ppo = work / "order.ppo"
+    assert not ppo.exists()
+    baseline = (work / "unit.hrb").read_bytes()
+    traced = compile_events(work, "order.prg", ["-n", "-p"])
+    assert traced == first and baseline == (work / "unit.hrb").read_bytes()
+    assert b"nBefore := AlphaTarget()" in ppo.read_bytes() and b"nAfter := BetaTarget()" in ppo.read_bytes()
+    names = {e["slot"]: e["name"] for e in first if e["event"] == "routine"}
+    sequence = []
+    for e in first:
+        if e["event"] == "input":
+            sequence.append(e["file"])
+        elif e["event"] == "expand":
+            sequence.append(e["type"])
+        elif e["event"] == "routineUse":
+            sequence.append(names[e["slot"]])
+    assert sequence == ["order.prg", "define", "ALPHATARGET", "switch.ch", "define", "BETATARGET"], sequence
+    print("OK on-demand PP, emitted call before later include, identical events and HRB with -p")
+
     events = compile_events(DEMO, "orders.prg", ["-n"])
     sources = {e["id"]: e for e in events if e["event"] == "source"}
     comparison, write, direct = [e["tree"] for e in events if e["event"] == "expression"]
