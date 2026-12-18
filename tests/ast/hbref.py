@@ -1,4 +1,4 @@
-"""Integrated preview for one explicit Harbour profile. Never apply edits to user files."""
+"""Preview by default. Use --apply PLAN_ID to commit an inspected preview on Linux."""
 import argparse
 from collections import defaultdict
 from contextlib import closing
@@ -21,6 +21,7 @@ from nominal_contracts import build, inspect
 from project_symbols import Project, origin, identifier_uses, nodes
 from reopen import Units, compile_unit, fingerprint_file
 from selector_plan import plan
+import refactor_journal as journal
 
 
 def snapshot(database, work, root, modules, includes):
@@ -271,13 +272,20 @@ def preview(work, root, modules, operations, includes=(), database=None):
                   indexed=database is not None, candidateModules=after.compiled,
                   sha256=digests, sites=sum(map(len, expected)),
                   patch=b"".join(patch).decode("utf-8", errors="backslashreplace"))
+    inputs = before.project.sources | set(root.glob("*.hbx")) | set(root.glob("*.hbp"))
+    report["inputs"] = journal.digest(journal.encode([list(modules), list(map(str, includes)),
+                       [(str(p), fingerprint_file(p)) for p in sorted(inputs)]]))
+    report["planId"] = journal.digest(journal.receipt(root, report, changes))
     return report, changes
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
-    parser.add_argument("modules", nargs="+")
+    parser.add_argument("modules", nargs="*")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--apply", metavar="PLAN_ID")
+    action.add_argument("--undo", metavar="PLAN_ID")
     parser.add_argument("-I", type=Path, action="append", default=[])
     parser.add_argument("--probe", type=Path, help="trusted bindings built with --nominal")
     parser.add_argument("--index", type=Path, help="validated reopen.py SQLite database")
@@ -291,6 +299,19 @@ if __name__ == "__main__":
     ops = [(kind, *op) for kind in kinds for op in getattr(args, kind)]
     ops.extend((kind, (m, fn), old, new) for kind in ("local", "parameter")
                for m, fn, old, new in getattr(args, kind))
+    if args.undo:
+        if args.modules or ops:
+            parser.error("--undo takes only the project and plan ID")
+        try:
+            print(json.dumps(journal.undo(args.project.resolve(), args.undo), indent=2))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        parser.exit()
+    interrupted = journal.pending(args.project.resolve() / ".hbref")
+    if interrupted is not None:
+        parser.error("unfinished operation, use --undo " + interrupted)
+    if not args.modules:
+        parser.error("supply the project modules")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp).resolve()
         if args.probe:
@@ -298,8 +319,10 @@ if __name__ == "__main__":
         else:
             build(work)
         try:
-            result, _ = preview(work, args.project.resolve(), args.modules, ops, [p.resolve() for p in args.I],
+            result, edits = preview(work, args.project.resolve(), args.modules, ops, [p.resolve() for p in args.I],
                                 args.index.resolve() if args.index else None)
+            if args.apply:
+                result = journal.apply(args.project.resolve(), result, edits, args.apply)
             print(json.dumps(result, indent=2))
         except (ValueError, OSError, RuntimeError, sqlite3.Error) as exc:
             parser.error(str(exc)[:1000])

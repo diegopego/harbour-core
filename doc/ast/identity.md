@@ -1764,3 +1764,60 @@ seguidas de hb_Serialize produziram os mesmos 205 bytes em -gc0 e -gc3.
 O controle escopos.prg usa dois tipos com variantes homônimas, um record
 de um campo e uma variante de três campos. O PPO contém as chaves literais,
 sem consulta de mapeamento em execução.
+
+### 68 — RECORD compacto e gravação recuperável
+
+No protótipo storage.ch a declaração abaixo fixa os nomes persistidos do
+record e do primeiro campo. O segundo campo conserva o comportamento padrão.
+
+    RECORD Pessoa AS Cliente( apelido AS nome, idade )
+
+O PP consome um campo por vez. O marcador de cauda inclui o parêntese
+de fechamento, exigido nas duas regras terminais. Os nomes após AS ficam
+fora da renomeação. Para unions e variantes continue usando STORAGE.
+O ensaio de 32 campos alternados entre explícitos e implícitos preservou
+as chaves k1, f2, k31 e f32. A sintaxe é experimental e opcional.
+
+O modo padrão de hbref.py continua produzindo uma prévia. Exemplo isolado
+em Bash, Linux/GCC, na raiz do clone compilado
+
+    tmp=$(mktemp -d)
+    cp -r tests/ast/symbols "$tmp/projeto"
+    sh tests/ast/build-probe.sh "$tmp" --nominal
+    args=( "$tmp/projeto" main.prg public.prg store.prg class.prg --probe "$tmp/bindings" --local main.prg Main n quantidade )
+    python3 -B tests/ast/hbref.py "${args[@]}" > "$tmp/plano.json"
+    cat "$tmp/plano.json"
+    id=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["planId"])' "$tmp/plano.json")
+
+Após revisar o patch e os itens de review, aplique o plano e, se desejar,
+reverta com o mesmo identificador
+
+    python3 -B tests/ast/hbref.py "${args[@]}" --apply "$id"
+    python3 -B tests/ast/hbref.py "$tmp/projeto" --undo "$id"
+
+A aplicação refaz a prévia e compara o identificador que cobre a raiz,
+operações, entradas de compilação, revisões e hashes dos bytes antes e
+depois. O identificador detecta divergências, não autentica o usuário.
+Só use projetos e ferramentas de confiança. A ferramenta grava os PRGs
+e CHs listados. Regenerar HBX, atualizar índices e verificar consumidores
+externos continuam sendo operações separadas.
+
+O diretório privado .hbref/<planId> retém originais e manifesto. Não o
+publique. Uma marca .hbref/pending indica gravação interrompida. Execute
+--undo com o identificador indicado. O undo valida os originais e todas
+as versões atuais antes de restaurar. Uma edição independente exige revisão
+manual. Os backups permanecem disponíveis após o undo. Reserve esse
+diretório para o experimento e exclua-o do controle de versão do projeto.
+
+A substituição é atômica por arquivo. Outros leitores podem ver o projeto
+em estado intermediário. O bloqueio cooperativo protege instâncias deste
+gravador. Use sem editores ou compiladores concorrentes. O modo de acesso
+rwx é preservado, mas não há garantia sobre proprietário, ACL ou atributos
+estendidos. Links e arquivos com múltiplos nomes físicos são recusados.
+
+    python3 -B tests/ast/check_recovery.py
+
+O teste compara saída e bytes serializados, altera uma dependência que
+não constava do patch, preserva uma edição posterior e força falha de
+escrita e saída abrupta após o primeiro arquivo. O rollback ordinário
+é automático. A recuperação após morte do processo usa --undo, sem probe.
