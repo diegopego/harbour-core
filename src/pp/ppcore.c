@@ -4573,6 +4573,7 @@ static void hb_pp_adtTrace( PHB_PP_RULE rule, PHB_PP_TOKEN first )
    if( rule->pMatch && first && HB_PP_TOKEN_TYPE( first->type ) == HB_PP_TOKEN_KEYWORD &&
        ( hb_pp_tokenValueCmp( first, "RECORD", HB_PP_CMP_STD ) ||
          hb_pp_tokenValueCmp( first, "PM_VARIANT", HB_PP_CMP_STD ) ||
+         hb_pp_tokenValueCmp( first, "STORAGE", HB_PP_CMP_STD ) ||
          hb_pp_tokenValueCmp( first, "PM_CTOR", HB_PP_CMP_STD ) ) )
    {
       fprintf( stderr, "adt-decl\t%lu\t%.*s", ( unsigned long ) rule->pMatch->origin,

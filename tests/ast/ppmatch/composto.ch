@@ -24,14 +24,14 @@
    PM_RECORD <inner> ( <fields> ) <r> PM_PAYLOAD( PM_TYPE( <r> ), <v>, <inner> )
 #xcommand PM_RECORD <!inner!> ( <fields,...> ) <!r!> <key> => #error campos invalidos <inner>
 // The generated record rule supplies canonical field names, in declaration order.
-#xcommand PM_PROJECT <!r!> <key> : <!a!> [, <!as!>] => ;
+#xcommand PM_PROJECT <type> , <!r!> <key> : <!a!> [, <!as!>] => ;
    #xcommand PM_LEAVE <r> => PM_REMOVE <r> : <a> [, <as>] ; ;
-   #xtranslate CAMPO( <a> ) => PM_PATH( <r>, <key>, #<a> ) [; #xtranslate CAMPO( <as> ) => PM_PATH( <r>, <key>, #<as> )]
+   #xtranslate CAMPO( <a> ) => PM_PATH( <r>, <key>, PM_WIRE( <type>, #<a> ) ) [; #xtranslate CAMPO( <as> ) => PM_PATH( <r>, <key>, PM_WIRE( <type>, #<as> ) )]
 
 // A single field must not repeat the optional group via <r> and <key>.
-#xcommand PM_PROJECT <!r!> <key> : <!a!> => ;
+#xcommand PM_PROJECT <type> , <!r!> <key> : <!a!> => ;
    #xcommand PM_LEAVE <r> => PM_REMOVE <r> : <a> ; ;
-   #xtranslate CAMPO( <a> ) => PM_PATH( <r>, <key>, #<a> )
+   #xtranslate CAMPO( <a> ) => PM_PATH( <r>, <key>, PM_WIRE( <type>, #<a> ) )
 
 #xcommand RAMO <!v!>( MATCH <!child!> AS <!inner!> ) => ;
    ; PM_NEST <v> <child> <inner> : PM_STACK

@@ -1710,3 +1710,57 @@ Aprovado vira Aceito em dominio.ch, fabrica.prg, texto.prg e total.prg.
 Acrescentar Pendente à union provoca erro em cada um dos dois consumidores
 antes de incluir o novo ramo. O caminho corrigido imprime Pedido 42 120
 aguardando 0 em -gc0 e -gc3. A comparação inclui prévias com e sem SQLite.
+
+### 67 — Nomes persistidos independentes da refatoração
+
+O protótipo opcional storage.ch usa regras do PP para substituir os nomes
+de armazenamento por literais. Em um .ch compartilhado, inclua storage.ch,
+declare os tipos, depois os mapeamentos e só então CONTEM e os usos.
+Um trecho após a renomeação de Cliente e nome pode ser escrito assim
+
+    RECORD Pessoa( apelido, idade )
+    STORAGE Pessoa AS Cliente
+    STORAGE Pessoa apelido AS nome
+
+O construtor continua emitindo a etiqueta "Cliente" e a chave "nome".
+Para uma union, qualifique variantes e campos com os nomes do fonte
+
+    UNION Estado = Vigente( titular ), Inativo
+    STORAGE Estado AS Situacao
+    STORAGE Estado Vigente AS Ativo
+    STORAGE Estado Vigente titular AS pessoa
+    STORAGE Estado Inativo AS Suspenso
+
+A etiqueta da primeira variante será "Situacao.Ativo". O lado direito
+é um identificador convertido em texto com a grafia declarada. O lado
+esquerdo acompanha a refatoração. Campos sem mapeamento continuam usando
+seus nomes de origem. Ao adotar o recurso, reproduza os identificadores
+já persistidos, incluindo maiúsculas e minúsculas. A ferramenta não conhece
+os bytes de bases históricas. A ordem das regras do PP importa.
+
+O PP acusa mapeamentos repetidos, colisões explícitas no mesmo escopo e
+a chave reservada tipo. A instrumentação de hbref verifica ainda caminhos
+desconhecidos, colisões com nomes implícitos e divergências entre unidades
+que veem a mesma declaração. Essas últimas verificações exigem o analisador.
+A prévia compara HRBs antes e depois das trocas mapeadas, isolando-as de
+outras operações que possam alterar o código. storageVerified contém os
+índices das operações verificadas, a partir de zero. A prova limita-se aos
+módulos e ao perfil informados. Não abrange mudanças de formato, ordem de
+campos, dados externos desconhecidos ou outras versões da serialização.
+
+Para reproduzir em Linux/GCC, na raiz do clone com o histórico da etapa 66
+
+    python3 -B tests/ast/check_storage.py --legacy
+    python3 -B tests/ast/check_adt.py
+    python3 -B tests/ast/check_indexed_preview.py
+    python3 -B tests/ast/check_integrated.py
+
+Sem --legacy o controle usa os cabeçalhos atuais sem STORAGE. Com a opção,
+git show recupera os cabeçalhos do commit 04c03d0. A amostra reúne main.prg
+e fabrica.prg de ppmatch/storage e descrever.prg de ppmatch/compostos.
+Oito renomeações atingiram 39 pontos em três arquivos. Os dois executáveis
+leram os dados um do outro usando hb_Deserialize. Novas gravações e leituras
+seguidas de hb_Serialize produziram os mesmos 205 bytes em -gc0 e -gc3.
+O controle escopos.prg usa dois tipos com variantes homônimas, um record
+de um campo e uma variante de três campos. O PPO contém as chaves literais,
+sem consulta de mapeamento em execução.

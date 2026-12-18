@@ -167,7 +167,7 @@ def preview(work, root, modules, operations, includes=(), database=None):
     before = Index(work, root, modules, includes, saved=saved)
     del saved
     edits = defaultdict(list)
-    review, destinations = [], set()
+    review, destinations, stable = [], set(), set()
     for i, (kind, owner, old, new) in enumerate(operations):
         if not re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,62}", new) or old.upper() == new.upper():
             raise ValueError("invalid replacement")
@@ -179,6 +179,8 @@ def preview(work, root, modules, operations, includes=(), database=None):
             raise ValueError("duplicate destination")
         destinations.add(namespace)
         sites, notes = before.sites(kind, owner, old, new)
+        if kind in ("record", "union", "field", "variant") and not notes:
+            stable.add(i)
         review.extend(dict(note, operation=i) for note in notes)
         for file, start, end in sites:
             edits[file].append((start, end, i))
@@ -216,24 +218,25 @@ def preview(work, root, modules, operations, includes=(), database=None):
         paths = [candidate / p.relative_to(root) if p.is_relative_to(root) else p for p in includes]
         changed = {(root / file).resolve() for file in changes}
         lexical = {i for i, op in enumerate(operations) if op[0] in ("local", "parameter")}
-        if lexical and len(lexical) != len(operations):
-            # Isolate lexical edits before checking the combined candidate's symbol changes.
+        invariant = lexical | stable
+        if invariant and len(invariant) != len(operations):
+            # Isolate bytecode-preserving edits before checking the combined candidate's symbol changes.
             local_files = set()
             for file, spans in edits.items():
                 data = (root / file).read_bytes()
                 for start, end, i in sorted(spans, reverse=True):
-                    if i in lexical:
+                    if i in invariant:
                         local_files.add((root / file).resolve())
                         data = data[:start] + operations[i][3].encode() + data[end:]
                 (candidate / file).write_bytes(data)
             isolated = Index(work, candidate, modules, paths, previous=before, changed=local_files)
             if isolated.project.hrb != before.project.hrb:
-                raise ValueError("lexical rename changed bytecode")
+                raise ValueError("rename changed bytecode")
             for file, data in changes.items():
                 (candidate / file).write_bytes(data)
         after = Index(work, candidate, modules, paths, previous=before, changed=changed)
-        if len(lexical) == len(operations) and after.project.hrb != before.project.hrb:
-            raise ValueError("lexical rename changed bytecode")
+        if len(invariant) == len(operations) and after.project.hrb != before.project.hrb:
+            raise ValueError("rename changed bytecode")
         for i, (kind, owner, old, new) in enumerate(operations):
             if i in lexical:
                 owner = destination_owner(owner, operations)
@@ -246,7 +249,7 @@ def preview(work, root, modules, operations, includes=(), database=None):
                             owner.upper() == (scope + "." + source).upper()):
                         parts[1] = dest
                 owner = ".".join(parts)
-            if kind == "field":
+            if kind == "field" and i not in stable:
                 # Generated projections should have changed. Surface surviving literal
                 # subscripts without guessing the runtime type of their receiver.
                 for module in modules:
@@ -256,13 +259,15 @@ def preview(work, root, modules, operations, includes=(), database=None):
                                 for t in node["children"]):
                             review.append(dict(operation=i, reason="untyped-subscript",
                                                module=module, key=old))
-            actual, _ = after.sites(kind, owner, new, old, reverse=True)
+            actual, warnings = after.sites(kind, owner, new, old, reverse=True)
+            if i in stable and warnings:
+                raise ValueError("lost STORAGE mapping")
             if actual != expected[i]:
                 raise ValueError(("changed binding or unexpected capture", kind, new))
         if after.contracts["issues"] or before.contracts["issues"]:
             review.append(dict(reason="contract-diagnostics", before=before.contracts["issues"],
                                after=after.contracts["issues"]))
-    report = dict(previewOnly=True, incomplete=True, operations=operations, review=review,
+    report = dict(previewOnly=True, storageVerified=sorted(stable), incomplete=True, operations=operations, review=review,
                   indexed=database is not None, candidateModules=after.compiled,
                   sha256=digests, sites=sum(map(len, expected)),
                   patch=b"".join(patch).decode("utf-8", errors="backslashreplace"))

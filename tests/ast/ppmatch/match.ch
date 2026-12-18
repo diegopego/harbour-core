@@ -2,6 +2,11 @@
 #define DEMO_MATCH_CH
 #define PM_STACK PM_EMPTY
 
+// Fallback wire names. More specific rules can be installed by storage.ch.
+#xtranslate PM_WIRE( <name> ) => <name>
+#xtranslate PM_WIRE( <owner>, <name> ) => <name>
+#xtranslate PM_WIRE( <owner>, <variant>, <name> ) => <name>
+
 // Register the canonical tags once, then instantiate them per MATCH.
 #xcommand UNION <!t!> = <!v!> [, <!vs!>] => PM_DECL <t> = <v> [, <vs>]
 #xcommand PM_DECL <!t!> = <!v!> [, <!vs!>] => ;
@@ -23,7 +28,7 @@
    #xcommand PM_ALL <r> => PM_CHECK <r> : <v> [, <vs>] ; ;
    PM_ADD <t> <r> <v> [; PM_ADD <t> <r> <vs>]
 #xcommand PM_ADD <!t!> <!r!> <!v!> => ;
-   #xcommand PM_ARM <r> <v> => PM_EMIT <r> #<t>, #<v> ; ;
+   #xcommand PM_ARM <r> <v> => PM_EMIT <r> PM_WIRE( #<t> ), PM_WIRE( #<t>, #<v> ) ; ;
    #xcommand PM_MISSING <r> <v> => #error falta <v> em <r>
 #xcommand PM_EMIT <!r!> <t>, <tag> => CASE <r>\[ "tipo" \] == <t> + "." + <tag>
 #xcommand PM_ARM <!r!> <!v!> => #error ramo desconhecido ou repetido <v> em <r>
