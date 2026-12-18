@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from hbp_profile import BIN, discover
+from routine_preview import preview
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -201,6 +202,52 @@ with tempfile.TemporaryDirectory() as temp:
     run(BIN / "hbmk2", "example.hbp", "-gtstd", "-q0", "-quiet", "-o" + str(changed_program), cwd=trial)
     assert run(changed_program) == b"PLPRP!P"
     print("Confirmed shared CH rename compiles but changes LLRRP!P to PLPRP!P")
+    # The same physical call must not be edited for just one of three targets.
+    project = demo / "example.hbp"
+    for owner in ("service.prg", "leftside.prg", "rightside.prg"):
+        plan = preview(work, project, owner, "Price", "QuotePrice")
+        assert plan["status"] == "shared-origin" and "edits" not in plan, plan
+        conflict, = plan["conflicts"]
+        assert conflict["site"] == ("dispatch.ch", 2, 33, 5)
+        assert [use[3][0][0] for use in conflict["uses"]] == ["service.prg", "leftside.prg", "rightside.prg"]
+    assert preview(work, project, "leftside.prg", "LeftSide", "RightSide")["status"] == "name-in-use"
+    plan = preview(work, project, "service.prg", "Finish", "FinishOrder")
+    assert [e["site"][0] for e in plan["edits"]] == ["app.prg", "service.prg"]
+
+    # Remove both local shadows in a copy. Three expansions now share a target.
+    uniform = work / "uniform"
+    shutil.copytree(demo, uniform, ignore=shutil.ignore_patterns(".hbmk"))
+    for filename in ("leftside.prg", "rightside.prg"):
+        path = uniform / filename
+        path.write_bytes(path.read_bytes().replace(b"STATIC FUNCTION Price()", b"STATIC FUNCTION ReservedPrice()"))
+    project = uniform / "example.hbp"
+    # A different name can silently capture the new calls, despite compiling.
+    collision = preview(work, project, "service.prg", "Price", "ReservedPrice")
+    assert collision == {"status": "changed-bindings"}, collision
+    original = {p: p.read_bytes() for p in uniform.iterdir()}
+    plan = preview(work, project, "service.prg", "Price", "QuotePrice")
+    assert plan["status"] == "preview" and len(plan["edits"]) == 5, plan
+    header, = [e for e in plan["edits"] if e["site"][0] == "dispatch.ch"]
+    assert header["occurrences"] == 3
+    assert original == {p: p.read_bytes() for p in uniform.iterdir()}
+    for stage in ("before", "after"):
+        exe = work / stage
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=uniform)
+        assert run(exe) == b"PPPPP!P"
+        if stage == "before":
+            for edit in reversed(plan["edits"]):
+                filename, line, col, size = edit["site"]
+                path = uniform / filename
+                lines = path.read_bytes().split(b"\n")
+                data = lines[line - 1]
+                assert data[col:col + size] == edit["old"].encode()
+                lines[line - 1] = data[:col] + edit["new"].encode() + data[col + size:]
+                path.write_bytes(b"\n".join(lines))
+    plan = preview(work, ROOT / "extras/httpsrv/uhttpd.hbp", "_cookie.prg",
+                   "uhttpd_CookieNew", "uhttpd_CreateCookie")
+    assert plan["status"] == "preview", plan
+    assert [e["site"][0] for e in plan["edits"]] == ["_cookie.prg", "_session.prg"]
+    print("OK shared-origin conflict, capture after rename, CH deduplication, DO and HTTP preview")
     resolutions = Counter()
     cross = 0
     bindings = Counter()

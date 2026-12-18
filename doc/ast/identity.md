@@ -2236,3 +2236,44 @@ Critérios para a próxima experiência:
 
 Esta anotação não implementa um novo flag. A prova de destinos por origem
 da seção 76 continua como próxima tarefa da refatoração.
+
+### 78 — Prévia de renomeação com verificação dos destinos observados
+
+Em Linux/GCC com o Harbour construído, executar a partir da raiz
+
+    python3 -B tests/ast/routine_preview.py tests/ast/hooks/project/example.hbp service.prg Price QuotePrice
+    python3 -B tests/ast/routine_preview.py extras/httpsrv/uhttpd.hbp _cookie.prg uhttpd_CookieNew uhttpd_CreateCookie
+
+O primeiro comando retorna shared-origin, os três destinos em dispatch.ch
+e código de saída 1. O segundo retorna preview, duas edições em JSON e
+código 0. site contém caminho, linha a partir de 1, coluna a partir de 0
+e comprimento em bytes. As coordenadas se referem aos arquivos originais.
+Nenhum dos comandos aplica a prévia ao projeto.
+
+O compilador fornece posições e símbolos. routines.prg cruza destinos.
+O planejador Python agrupa pelo trecho físico, verifica os bytes, simula
+as edições em ordem inversa e recompila todos os módulos em cópia. Até
+a descoberta do perfil do hbmk2 ocorre na cópia. Compara a sequência de
+eventos de rotina com posições ajustadas e destinos identificados pelo
+módulo, visibilidade e nome esperado. Também compara eventos de variáveis
+com origem. Não interpreta a gramática do PRG ou as regras do PP.
+
+Em check_hooks.py, quando os três usos de Price passam a apontar para
+a mesma função, há cinco edições, uma delas no CH para três expansões.
+O executável imprime PPPPP!P antes e depois. Outra tentativa usa o nome
+de uma STATIC de outro módulo. A compilação passa, mas changed-bindings
+impede a emissão de edições. O teste cobre também DO e o conflito da
+seção 76 visto de cada uma das três declarações.
+
+No servidor HTTP de quatro módulos a prévia cruzou 1.198 eventos de
+rotina e propôs mudanças em _cookie.prg e _session.prg. Mediana de
+616 ms em cinco execuções locais com as ferramentas já construídas
+(587 a 661 ms). A CLI isolada também constrói as ferramentas. O servidor
+não foi executado. Ainda não há cache incremental nesta prova.
+
+Limites: projetos confiáveis autocontidos no perfil suportado, sem HBX
+nem links simbólicos. Apenas nomes novos ASCII. A comparação não cobre
+despacho em execução, consumidores externos, usos eliminados antes da
+emissão ou todos os papéis de um token do PP. Preview não certifica
+equivalência semântica. Próxima prova: um mesmo argumento do PP usado
+como chamada e como texto ou seletor na mesma expansão.
