@@ -101,6 +101,22 @@ void hb_compAstBinding( HB_SIZE symbol, HB_SIZE node, HB_SIZE origin, int scope,
    fputs( "}\n", hb_compAstStream );
 }
 
+/* Mirror the Bison stack. Replace the RHS with its parent only after
+ * emitting all child ids. Rule zero denotes a terminal. */
+void hb_compAstSyntax( HB_COMP_DECL, HB_SIZE * base, int count, const char * name, int rule, HB_SIZE origin )
+{
+   int i;
+   HB_SIZE id = ++HB_COMP_PARAM->pLex->syntaxNodes;
+   fprintf( hb_compAstStream, "{\"event\":\"syntax\",\"id\":%lu,\"rule\":%d,\"origin\":%lu,\"name\":",
+            ( unsigned long ) id, rule, ( unsigned long ) origin );
+   hb_astString( name );
+   fputs( ",\"children\":[", hb_compAstStream );
+   for( i = 0; i < count; ++i )
+      fprintf( hb_compAstStream, "%s%lu", i ? "," : "", ( unsigned long ) base[ i ] );
+   fputs( "]}\n", hb_compAstStream );
+   base[ 0 ] = id;
+}
+
 void hb_compAstInput( const char * file )
 {
    fputs( "{\"event\":\"input\",\"file\":", hb_compAstStream );
@@ -190,7 +206,7 @@ static const char * hb_astBinary( PHB_EXPR expr )
 static void hb_astExpr( PHB_EXPR expr, unsigned depth )
 {
    const char * op;
-   if( ! expr || depth >= 48 )
+   if( ! expr || depth >= 160 )
    {
       fputs( "{\"kind\":\"opaque\"}", hb_compAstStream );
       return;
@@ -214,6 +230,73 @@ static void hb_astExpr( PHB_EXPR expr, unsigned depth )
    }
    else if( expr->ExprType == HB_ET_NUMERIC && expr->value.asNum.NumType == HB_ET_LONG )
       fprintf( hb_compAstStream, "{\"kind\":\"integer\",\"value\":%lld}", ( long long ) expr->value.asNum.val.l );
+   else if( expr->ExprType == HB_ET_NONE )
+      fputs( "{\"kind\":\"empty\"}", hb_compAstStream );
+   else if( expr->ExprType == HB_ET_NUMERIC )
+      fprintf( hb_compAstStream, "{\"kind\":\"double\",\"value\":\"%.17g\",\"decimals\":%u}",
+               expr->value.asNum.val.d, ( unsigned ) expr->value.asNum.bDec );
+   else if( expr->ExprType == HB_ET_DATE || expr->ExprType == HB_ET_TIMESTAMP )
+      fprintf( hb_compAstStream, "{\"kind\":\"%s\",\"julian\":%ld,\"milliseconds\":%ld}",
+               expr->ExprType == HB_ET_DATE ? "date" : "timestamp", expr->value.asDate.lDate,
+               expr->ExprType == HB_ET_DATE ? 0L : expr->value.asDate.lTime );
+   else if( expr->ExprType == HB_EO_POSTINC || expr->ExprType == HB_EO_POSTDEC ||
+            expr->ExprType == HB_EO_PREINC || expr->ExprType == HB_EO_PREDEC ||
+            expr->ExprType == HB_EO_NOT || expr->ExprType == HB_EO_NEGATE )
+   {
+      const char * name = expr->ExprType == HB_EO_POSTINC ? "POSTINC" :
+                          expr->ExprType == HB_EO_POSTDEC ? "POSTDEC" :
+                          expr->ExprType == HB_EO_PREINC ? "PREINC" :
+                          expr->ExprType == HB_EO_PREDEC ? "PREDEC" :
+                          expr->ExprType == HB_EO_NOT ? "NOT" : "NEGATE";
+      fprintf( hb_compAstStream, "{\"kind\":\"unary\",\"op\":\"%s\",\"operand\":", name );
+      hb_astExpr( expr->value.asOperator.pLeft, depth + 1 );
+      fputc( '}', hb_compAstStream );
+   }
+   else if( expr->ExprType == HB_ET_ALIAS || expr->ExprType == HB_ET_FUNREF ||
+            expr->ExprType == HB_ET_VARREF )
+   {
+      const char * kind = expr->ExprType == HB_ET_ALIAS ? "alias" :
+                          expr->ExprType == HB_ET_FUNREF ? "functionRef" : "variableRef";
+      fprintf( hb_compAstStream, "{\"kind\":\"%s\",\"node\":%lu,\"origin\":%lu,\"name\":",
+               kind, ( unsigned long ) expr->astNode, ( unsigned long ) expr->origin );
+      hb_astString( expr->value.asSymbol.name );
+      fputc( '}', hb_compAstStream );
+   }
+   else if( expr->ExprType == HB_ET_REFERENCE )
+   {
+      fputs( "{\"kind\":\"reference\",\"target\":", hb_compAstStream );
+      hb_astExpr( expr->value.asReference, depth + 1 );
+      fputc( '}', hb_compAstStream );
+   }
+   else if( expr->ExprType == HB_ET_ALIASVAR || expr->ExprType == HB_ET_ALIASEXPR )
+   {
+      HB_BOOL var = expr->ExprType == HB_ET_ALIASVAR;
+      fprintf( hb_compAstStream, "{\"kind\":\"%s\",\"alias\":", var ? "aliasVar" : "aliasExpr" );
+      hb_astExpr( expr->value.asAlias.pAlias, depth + 1 );
+      fputs( ",\"target\":", hb_compAstStream );
+      hb_astExpr( var ? expr->value.asAlias.pVar : expr->value.asAlias.pExpList, depth + 1 );
+      fputc( '}', hb_compAstStream );
+   }
+   else if( expr->ExprType == HB_ET_MACRO || expr->ExprType == HB_ET_RTVAR )
+   {
+      HB_BOOL macro = expr->ExprType == HB_ET_MACRO;
+      const char * name = macro ? expr->value.asMacro.szMacro : expr->value.asRTVar.szName;
+      fprintf( hb_compAstStream, "{\"kind\":\"%s\",\"origin\":%lu,\"value\":",
+               macro ? "macro" : "runtimeVariable", ( unsigned long ) expr->origin );
+      if( name )
+         hb_astString( name );
+      else
+         hb_astExpr( macro ? expr->value.asMacro.pExprList : expr->value.asRTVar.pMacro, depth + 1 );
+      fputc( '}', hb_compAstStream );
+   }
+   else if( expr->ExprType == HB_ET_SETGET )
+   {
+      fputs( "{\"kind\":\"setGet\",\"variable\":", hb_compAstStream );
+      hb_astExpr( expr->value.asSetGet.pVar, depth + 1 );
+      fputs( ",\"target\":", hb_compAstStream );
+      hb_astExpr( expr->value.asSetGet.pExpr, depth + 1 );
+      fputc( '}', hb_compAstStream );
+   }
    else if( expr->ExprType == HB_ET_NIL )
       fputs( "{\"kind\":\"nil\"}", hb_compAstStream );
    else if( expr->ExprType == HB_ET_LOGICAL )
@@ -276,14 +359,31 @@ static void hb_astExpr( PHB_EXPR expr, unsigned depth )
          fputs( "{\"kind\":\"arguments\",\"items\":[]}", hb_compAstStream );
       fputc( '}', hb_compAstStream );
    }
-   else if( expr->ExprType == HB_ET_LIST || expr->ExprType == HB_ET_ARGLIST ||
+   else if( expr->ExprType == HB_ET_IIF || expr->ExprType == HB_ET_MACROARGLIST ||
+            expr->ExprType == HB_ET_CODEBLOCK || expr->ExprType == HB_ET_LIST || expr->ExprType == HB_ET_ARGLIST ||
             expr->ExprType == HB_ET_ARRAY || expr->ExprType == HB_ET_HASH )
    {
-      PHB_EXPR item = expr->value.asList.pExprList;
-      const char * kind = expr->ExprType == HB_ET_LIST ? "list" :
+      HB_BOOL block = expr->ExprType == HB_ET_CODEBLOCK;
+      PHB_EXPR item = block ? expr->value.asCodeblock.pExprList : expr->value.asList.pExprList;
+      const char * kind = block ? "block" : expr->ExprType == HB_ET_IIF ? "iif" :
+                          expr->ExprType == HB_ET_MACROARGLIST ? "macroArguments" :
+                          expr->ExprType == HB_ET_LIST ? "list" :
                           expr->ExprType == HB_ET_ARGLIST ? "arguments" :
                           expr->ExprType == HB_ET_ARRAY ? "array" : "hash";
-      fprintf( hb_compAstStream, "{\"kind\":\"%s\",\"items\":[", kind );
+      fprintf( hb_compAstStream, "{\"kind\":\"%s\",", kind );
+      if( block )
+      {
+         PHB_CBVAR param;
+         fprintf( hb_compAstStream, "\"flags\":%u,\"parameters\":[", ( unsigned ) expr->value.asCodeblock.flags );
+         for( param = expr->value.asCodeblock.pLocals; param; param = param->pNext )
+         {
+            hb_astString( param->szName );
+            if( param->pNext )
+               fputc( ',', hb_compAstStream );
+         }
+         fputs( "],", hb_compAstStream );
+      }
+      fputs( "\"items\":[", hb_compAstStream );
       for( ; item; item = item->pNext )
       {
          hb_astExpr( item, depth + 1 );
@@ -307,12 +407,9 @@ void hb_compAstRoot( PHB_EXPR expr, const char * context )
       expr = expr->value.asList.pExprList;
    for( ; expr; expr = list ? expr->pNext : NULL )
    {
-      if( hb_astBinary( expr ) )
-      {
-         fprintf( hb_compAstStream, "{\"event\":\"expression\",\"context\":\"%s\",\"tree\":", context );
-         hb_astExpr( expr, 0 );
-         fputs( "}\n", hb_compAstStream );
-      }
+      fprintf( hb_compAstStream, "{\"event\":\"expression\",\"context\":\"%s\",\"tree\":", context );
+      hb_astExpr( expr, 0 );
+      fputs( "}\n", hb_compAstStream );
    }
 }
 #endif

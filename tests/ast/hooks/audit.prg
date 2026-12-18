@@ -7,7 +7,7 @@ PROCEDURE Main( cPath )
 // Application policy. Report writes introduced by commands from the business header.
 STATIC PROCEDURE Audit( tree, sources, expansions )
    LOCAL expansion, rule, useSite
-   IF tree[ "op" ] == "ASSIGN" .AND. tree[ "left" ][ "kind" ] == "variable" .AND. ;
+   IF tree[ "kind" ] == "binary" .AND. tree[ "op" ] == "ASSIGN" .AND. tree[ "left" ][ "kind" ] == "variable" .AND. ;
       hb_HHasKey( expansions, tree[ "expansion" ] )
       expansion := expansions[ tree[ "expansion" ] ]
       IF expansion[ "type" ] == "command" .AND. hb_HHasKey( sources, expansion[ "rule" ] ) .AND. ;

@@ -98,7 +98,7 @@ with tempfile.TemporaryDirectory() as temp:
 
     events = compile_events(DEMO, "orders.prg", ["-n"])
     sources = {e["id"]: e for e in events if e["event"] == "source"}
-    comparison, write, direct = [e["tree"] for e in events if e["event"] == "expression"]
+    comparison, write, direct = [e["tree"] for e in events if e["event"] == "expression" and e["tree"]["kind"] == "binary"]
     assert [comparison["op"], write["op"], direct["op"]] == ["EQUAL", "ASSIGN", "ASSIGN"]
     assert write["expansion"] == comparison["expansion"] != 0 and not direct["expansion"]
     rhs = write["right"]
@@ -122,14 +122,14 @@ with tempfile.TemporaryDirectory() as temp:
     assert run(audit, log).strip() == b"payments.prg:5 WRITE NBALANCE via business.ch:1"
     (work / "invoice.prg").write_text('PROCEDURE Test( a, x )\nx := Invoice( a[ 1 ], "A", .T., NIL )\nRETURN\n')
     calls = compile_events(work, "invoice.prg", ["-n"])
-    call, = [e["tree"]["right"] for e in calls if e["event"] == "expression"]
+    call, = [e["tree"]["right"] for e in calls if e["event"] == "expression" and e["tree"]["kind"] == "binary"]
     assert call["kind"] == "call" and call["callee"]["name"] == "INVOICE"
     index, text, flag, nil = call["arguments"]["items"]
     assert index["kind"] == "index" and index["index"]["value"] == 1
     assert text["bytesHex"] == "41" and flag["value"] is True and nil["kind"] == "nil"
     (work / "send.prg").write_text("PROCEDURE Test( obj, x )\nx := obj:Total( x )\nRETURN\n")
     sends = compile_events(work, "send.prg", ["-n"])
-    send, = [e["tree"]["right"] for e in sends if e["event"] == "expression"]
+    send, = [e["tree"]["right"] for e in sends if e["event"] == "expression" and e["tree"]["kind"] == "binary"]
     assert send["kind"] == "send" and send["receiver"]["name"] == "OBJ"
     assert send["selector"]["name"] == "TOTAL" and send["arguments"]["items"][0]["name"] == "X"
     (work / "broken.prg").write_text("PROCEDURE Main()\nLOCAL a\na := 1\nIF\n")
@@ -154,7 +154,7 @@ with tempfile.TemporaryDirectory() as temp:
     assert len({s["origin"] for s in params}) == 4 and all(s["slot"] == 1 for s in params)
     assert [r["symbol"] for r in refs if r["captured"]] == [shared[0]["symbol"]] * 2
     assert [r["symbol"] for r in refs if r["name"] == "NVALUE"] == [params[i]["symbol"] for i in (0, 1, 2, 0, 3)]
-    bumps = [e["tree"] for e in scopes if e["event"] == "expression" and e["tree"]["expansion"]]
+    bumps = [e["tree"] for e in scopes if e["event"] == "expression" and e["tree"].get("expansion")]
     assert len(bumps) == 2
     for tree, decl in zip(bumps, shared):
         for leaf, folded in ((tree["left"], False), (tree["right"]["left"], True)):

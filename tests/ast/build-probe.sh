@@ -4,7 +4,9 @@ set -eu
 tmp=$1
 shape=${2:-no}
 target=${HB_PLATFORM:-linux}/${HB_COMPILER:-gcc}
-if [ "$shape" = --hooks ] || [ "$shape" = --compare ]; then
+if [ "$shape" = --syntax ]; then
+   python3 -B tests/ast/native_syntax.py "$tmp/harboury.c"
+elif [ "$shape" = --hooks ] || [ "$shape" = --compare ]; then
    cp src/compiler/harbour.yyc "$tmp/harboury.c"
 else
    python3 -B tests/ast/parser_probe.py "$tmp/harboury.c"
@@ -14,7 +16,7 @@ cp src/compiler/harbour.yyh "$tmp/harboury.h"
 # hbcmplib is a VM wrapper and is not part of the command line compiler.
 case "$shape" in
    --compare) set -- -DHB_COMPARE_TEST ;;
-   --hooks)   set -- -DHB_COMP_BINDING_TEST -DHB_AST_HOOK_TEST ;;
+   --syntax|--hooks)   set -- -DHB_COMP_BINDING_TEST -DHB_AST_HOOK_TEST ;;
    --shapes)  set -- -DHB_COMP_BINDING_TEST -DHB_SHAPE_TEST ;;
    --nominal) set -- -DHB_COMP_BINDING_TEST -DHB_NOMINAL_TEST ;;
    --pp-flow) set -- -DHB_COMP_BINDING_TEST -DHB_PP_FLOW_TEST ;;

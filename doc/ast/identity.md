@@ -2500,3 +2500,25 @@ Esses módulos voltam a ser processados a cada refresh. Mudanças no ambiente,
 nos executáveis e no inventário dos diretórios explícitos de include
 invalidam o cache. A hipótese continua sendo de projeto estável durante
 cada operação. Não há sincronização de relógios entre processos.
+
+### 84 — Expressões e estrutura do parser
+
+Em tests/ast/check_native_syntax.py, o inventário encontra os 58 nomes
+de HB_EXPR_OPERATOR no emissor. Essa verificação estática não demonstra
+todos os caminhos em execução. Os pontos de emissão de push e statement
+agora incluem raízes não binárias. No corpus de 74 PRGs foram 16.966
+eventos de expressão e zero com nós opacos. O limite defensivo é 160
+níveis. Reduções anteriores à emissão, corpos de blocos estendidos e
+valores gerados em execução continuam exigindo interpretação cuidadosa.
+
+O modo opcional --syntax do build-probe.sh gera uma cópia temporária do
+parser versionado. O script native_syntax.py acrescenta observadores C às
+operações de shift e reduce e falha se os pontos de inserção mudarem.
+A árvore concreta de reduções é montada no compilador com os nomes e
+tamanhos das regras do próprio Bison. É complementar à AST de expressões.
+Não há análise de sintaxe em Python. Terminais de identificadores diretos
+têm origem quando disponível. Os demais podem ter origem zero. A prova
+verifica uma raiz única, declarações, FOR, IF, WHILE, DO CASE, SEQUENCE,
+IIF, referências, blocos, alias e macro. Não foi gerado um grafo de
+fluxo de execução. Bison continua ausente no ambiente. O modo --hooks
+normal não paga o custo dos eventos syntax.

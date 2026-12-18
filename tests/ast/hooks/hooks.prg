@@ -16,6 +16,7 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
    LOCAL hEvent, cLine, lStarted := .F., lCommitted := .F.
 
    IF lProject
+      hModule[ "syntax" ] := {}
       hModule[ "roles" ] := {}
       hModule[ "inputs" ] := {}
    ENDIF
@@ -38,6 +39,10 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
          LOOP
       ENDIF
       DO CASE
+      CASE nVersion == 6 .AND. hEvent[ "event" ] == "syntax"
+         IF lProject
+            AAdd( hModule[ "syntax" ], hEvent )
+         ENDIF
       CASE nVersion == 6 .AND. hEvent[ "event" ] == "clock"
          IF lProject
             hModule[ "clock" ] := .T.
