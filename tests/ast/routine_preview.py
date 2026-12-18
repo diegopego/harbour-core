@@ -36,6 +36,13 @@ class ScanCache:
         self.context = None
         self.units = {}
 
+    def fork(self):
+        # Completed units are immutable. Only publish the new mapping on success.
+        staged = ScanCache(self.compact)
+        staged.context = self.context
+        staged.units = self.units.copy()
+        return staged
+
     def begin(self, tools, folder, profile):
         # A new file may shadow a previously resolved header or satisfy a DO.
         names = frozenset(p.relative_to(folder) for p in folder.rglob("*") if p.is_file())
@@ -134,87 +141,97 @@ def scan(tools, folder, profile, session=None):
             for site, module, role, name, status, targets in uses], variables, roles
 
 
+def prepare(project, folder):
+    if folder.is_relative_to(project.parent):
+        raise ValueError("temporary directory must be outside the project")
+    shutil.copytree(project.parent, folder, symlinks=True, ignore=shutil.ignore_patterns(".git", ".hbmk"))
+    if any(p.is_symlink() for p in folder.rglob("*")):
+        raise ValueError("symlinks not supported")
+    # Even -traceonly can create a .hbmk directory.
+    profile = discover(folder / project.name)
+    if profile.exports:
+        raise ValueError("HBX exports not supported")
+    return profile
+
+
 def preview(tools, project, module, old, new, *, incremental=True, compact=True):
     project = project.resolve(strict=True)
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp).resolve() / "project"
+        profile = prepare(project, folder)
+        session = ScanCache(compact=compact)
+        state = scan(tools, folder, profile, session)
+        return plan_copy(tools, folder, profile, state, session if incremental else ScanCache(compact),
+                         module, old, new)
+
+
+def plan_copy(tools, folder, profile, state, session, module, old, new):
+    """Only call on a disposable working copy."""
     if not re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", new):
         raise ValueError("preview expects an ASCII replacement")
     old = old.upper()
     if new.upper() == old:
         raise ValueError("expected a different name")
-    with tempfile.TemporaryDirectory() as temp:
-        folder = Path(temp).resolve() / "project"
-        if folder.is_relative_to(project.parent):
-            raise ValueError("temporary directory must be outside the project")
-        shutil.copytree(project.parent, folder, symlinks=True, ignore=shutil.ignore_patterns(".git", ".hbmk"))
-        if any(p.is_symlink() for p in folder.rglob("*")):
-            raise ValueError("symlinks not supported")
-        # Even -traceonly can create a .hbmk directory.
-        profile = discover(folder / project.name)
-        if profile.exports:
-            raise ValueError("HBX exports not supported")
-        session = ScanCache(compact=compact)
-        before, variables, roles = scan(tools, folder, profile, session)
-        matches = [targets[0] for _, owner, role, name, _, targets in before
-                   if (owner, role, name) == (module, "definition", old)]
-        if len(matches) != 1:
-            raise ValueError("expected one source definition")
-        target = matches[0]
-        renamed = (module, target[1], new.upper())
-        groups = defaultdict(list)
-        selected = set()
-        for site, owner, role, name, status, targets in before:
-            groups[site].append((owner, role, status, targets))
-            if target in targets:
-                if not site or len(targets) != 1:
-                    return dict(status="unresolved", module=owner, targets=targets)
-                selected.add(site)
-        conflicts = []
-        for site in sorted(selected):
-            if variables.get(site) or roles.get(site) or any(t != (target,) for _, _, _, t in groups[site]):
-                conflicts.append(dict(site=site, uses=groups[site], roles=roles.get(site, []),
-                                      variables=variables.get(site, [])))
-        if conflicts:
-            return dict(status="shared-origin", conflicts=conflicts)
-        if any(role == "definition" and name == new.upper() and
-               (owner == module or (target[1] == "public" and status == "public"))
-               for _, owner, role, name, status, _ in before):
-            return dict(status="name-in-use", name=new)
-        edits, files = [], {}
-        for site in sorted(selected, reverse=True):
-            filename, line, col, size = site
-            path = folder / filename
-            if not path.is_relative_to(folder) or path.suffix.lower() not in (".prg", ".ch"):
-                return dict(status="outside-project", site=site)
-            if path not in files:
-                files[path] = path.read_bytes().split(b"\n")
-            lines = files[path]
-            data = lines[line - 1]
-            token = data[col:col + size]
-            if token.upper() != old.encode("ascii"):
-                return dict(status="source-mismatch", site=site)
-            edits.append(dict(site=site, old=token.decode("ascii"), new=new, occurrences=len(groups[site])))
-            lines[line - 1] = data[:col] + new.encode("ascii") + data[col + size:]
-        for path, lines in files.items():
-            path.write_bytes(b"\n".join(lines))
-        if not incremental:
-            session = ScanCache(compact=compact)
-        after, other, after_roles = scan(tools, folder, profile, session)
+    before, variables, roles = state
+    matches = [targets[0] for _, owner, role, name, _, targets in before
+               if (owner, role, name) == (module, "definition", old)]
+    if len(matches) != 1:
+        raise ValueError("expected one source definition")
+    target = matches[0]
+    renamed = (module, target[1], new.upper())
+    groups = defaultdict(list)
+    selected = set()
+    for site, owner, role, name, status, targets in before:
+        groups[site].append((owner, role, status, targets))
+        if target in targets:
+            if not site or len(targets) != 1:
+                return dict(status="unresolved", module=owner, targets=targets)
+            selected.add(site)
+    conflicts = []
+    for site in sorted(selected):
+        if variables.get(site) or roles.get(site) or any(t != (target,) for _, _, _, t in groups[site]):
+            conflicts.append(dict(site=site, uses=groups[site], roles=roles.get(site, []),
+                                  variables=variables.get(site, [])))
+    if conflicts:
+        return dict(status="shared-origin", conflicts=conflicts)
+    if any(role == "definition" and name == new.upper() and
+           (owner == module or (target[1] == "public" and status == "public"))
+           for _, owner, role, name, status, _ in before):
+        return dict(status="name-in-use", name=new)
+    edits, files = [], {}
+    for site in sorted(selected, reverse=True):
+        filename, line, col, size = site
+        path = folder / filename
+        if not path.is_relative_to(folder) or path.suffix.lower() not in (".prg", ".ch"):
+            return dict(status="outside-project", site=site)
+        if path not in files:
+            files[path] = path.read_bytes().split(b"\n")
+        lines = files[path]
+        data = lines[line - 1]
+        token = data[col:col + size]
+        if token.upper() != old.encode("ascii"):
+            return dict(status="source-mismatch", site=site)
+        edits.append(dict(site=site, old=token.decode("ascii"), new=new, occurrences=len(groups[site])))
+        lines[line - 1] = data[:col] + new.encode("ascii") + data[col + size:]
+    for path, lines in files.items():
+        path.write_bytes(b"\n".join(lines))
+    after, other, after_roles = scan(tools, folder, profile, session)
 
-        def moved(site):
-            if not site:
-                return None
-            filename, line, col, size = site
-            shift = sum(len(new) - length for f, n, c, length in selected
-                        if (f, n) == (filename, line) and c < col)
-            return filename, line, col + shift, len(new) if site in selected else size
+    def moved(site):
+        if not site:
+            return None
+        filename, line, col, size = site
+        shift = sum(len(new) - length for f, n, c, length in selected
+                    if (f, n) == (filename, line) and c < col)
+        return filename, line, col + shift, len(new) if site in selected else size
 
-        expected = [(moved(site), owner, role, new.upper() if site in selected else name,
-                     status, tuple(renamed if t == target else t for t in targets))
-                    for site, owner, role, name, status, targets in before]
-        if (after != expected or {moved(k): v for k, v in variables.items()} != other or
-                {moved(k): v for k, v in roles.items()} != after_roles):
-            return dict(status="changed-bindings")
-        return dict(status="preview", target=target, edits=edits[::-1], routineEvents=len(after))
+    expected = [(moved(site), owner, role, new.upper() if site in selected else name,
+                 status, tuple(renamed if t == target else t for t in targets))
+                for site, owner, role, name, status, targets in before]
+    if (after != expected or {moved(k): v for k, v in variables.items()} != other or
+            {moved(k): v for k, v in roles.items()} != after_roles):
+        return dict(status="changed-bindings")
+    return dict(status="preview", target=target, edits=edits[::-1], routineEvents=len(after))
 
 
 if __name__ == "__main__":

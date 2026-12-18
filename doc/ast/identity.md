@@ -2433,3 +2433,52 @@ o início. Quando muda um CH, cada módulo dependente repete o fluxo inteiro,
 com seu próprio estado de PP. Não se compila o CH isoladamente nem se
 reaplica sua última definição às chamadas anteriores. A lista de entradas
 só é reutilizada depois de concluída a compilação instrumentada.
+
+### 82 — Sessão do índice e vida útil do estado do PP
+
+Em src/pp/ppcore.c, hb_pp_setStdBase marca definições, traduções e
+comandos de base. hb_pp_reset remove regras não padrão, limpa condições,
+fecha arquivos e reinicia contadores. No protótipo cada PRG reanalisado
+começa em um processo novo do compilador. Só os dados de módulos concluídos
+e os vínculos do projeto ficam na memória da sessão.
+
+Em Linux/GCC, a partir da raiz de um build pronto, executar
+
+    python3 -B tests/ast/index_session.py extras/httpsrv/uhttpd.hbp
+
+Enviar um objeto JSON por linha. A geração começa em 1 no primeiro refresh.
+
+    {"op":"refresh"}
+    {"op":"find","generation":1,"name":"uhttpd_CookieNew"}
+    {"op":"preview","module":"_cookie.prg","old":"uhttpd_CookieNew","new":"uhttpd_CreateCookie"}
+    {"op":"find","generation":2,"name":"uhttpd_CookieNew"}
+
+Cada refresh bem-sucedido copia o projeto em área privada, consulta o
+perfil, valida dependências, atualiza vínculos e publica uma nova geração.
+Find consulta apenas a geração indicada e retorna todos os homônimos
+com seus destinos. Não lê o disco. O cliente solicita refresh após editar.
+Preview começa por um refresh. O campo rebuilt descreve essa atualização
+e exclui as compilações da simulação. A prévia trabalha em uma ramificação
+do cache. O índice publicado ainda descreve os nomes originais.
+Se o refresh falhar, o cache anterior continua disponível para recuperação,
+mas consultas ficam suspensas até a próxima atualização válida.
+A sessão termina com o processo, sem persistência em disco.
+
+tests/ast/check_session.py compara cada atualização com uma análise nova.
+Dois PRGs incluem o mesmo CH. Uma definição local de A muda apenas seu
+destino. O CH transitivo de B só invalida B. A opção -DPRIVATE_RULE muda
+o perfil e desativa essa inclusão em ambos. Ao remover a opção o destino
+anterior volta. Um erro proposital no último módulo testa o descarte da
+atualização parcial. A prévia preserva o índice e os arquivos de origem.
+
+Medições locais com o servidor HTTP de quatro PRGs e ferramentas prontas:
+274 ms para a primeira atualização, medianas de 31,9 ms para seis
+atualizações sem edição, 187,2 ms para seis prévias e 0,0034 ms para mil
+consultas individuais ao nome acima. Os tempos de consulta incluem a
+serialização em memória, excluem transporte e leitura do disco.
+O teste separado da CLI verificou a rejeição de uma geração antiga.
+
+Continuam valendo os limites da seção 80. A cópia deve ser estável durante
+a atualização. Não há monitoramento de arquivos nem invalidação por
+relógio para __DATE__, __TIME__ e __TIMESTAMP__. A sessão pressupõe
+ambiente e caminhos externos estáveis e um projeto confiável autocontido.
