@@ -2835,3 +2835,37 @@ refatoração, conservar a origem de cada captura e a ordem das substituições.
 O contador não é uma identidade estável entre revisões. Não houve integração
 na consolidação, teste de estouro ou garantia de compatibilidade com usos
 anteriores do nome.
+
+### 94 — Custos da prévia HTTP com sessão aquecida
+
+Hipótese: a descoberta do perfil ou a cópia explicaria a maior parte da
+prévia. Executar python3 -B tests/ast/bench_session_preview.py com o
+perfil da seção 89 no branch de consolidação, sem o contador experimental.
+O teste usa uma cópia privada de extras/httpsrv, quatro módulos, e renomeia
+uhttpd_CookieNew para uhttpd_CreateCookie. As 12 prévias coincidiram com
+uma prévia completa independente, sem compactação nem reaproveitamento
+na simulação. Nenhum módulo foi recompilado no refresh anterior à simulação.
+
+| Trecho medido | Mediana local em ms |
+|---|---:|
+| Atualização fora de prepare e scan | 0,968 |
+| Cópia e caminhos | 1,134 |
+| Perfil | 4,380 |
+| Análise inicial em cache | 6,810 |
+| Plano e edição em cópia | 0,590 |
+| Reanálise da simulação fora dos subprocessos | 51,166 |
+| Subprocessos do compilador instrumentado | 48,212 |
+| Resolvedor Harbour | 2,652 |
+| Comparação após reanálise | 4,130 |
+| Prévia completa | 120,914 |
+
+Os intervalos são exclusivos. A mediana do total é calculada separadamente.
+O custo dominante está na simulação. A medição ainda agrupa leitura,
+decodificação, seleção de fatos e montagem do índice na reanálise.
+Antes de otimizar, separar esses custos e comparar novamente os vínculos.
+
+Em seis ciclos separados, a aplicação com revalidação levou 403,603 ms
+de mediana e o desfazimento 4,613 ms. O manifesto original voltou em
+cada ciclo. Esses tempos excluem a construção das ferramentas, a criação
+do plano inicial e o refresh de uma sessão de escrita. O servidor não
+foi executado. A meta de 100 ms continua restrita à atualização incremental.

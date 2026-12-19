@@ -10,10 +10,8 @@
   relatórios idênticos de sintaxe e classificação. Sem segundo build de controle.
   74 módulos em seis projetos, 231/237 avulsos aceitos, mesmas seis rejeições.
 - Sem divergências de HRB ou índice nos ensaios. Medianas em 200 atualizações
-  por cenário de 10,59 ms (12 módulos) e 44,71 ms (42 PRGs XHB, sem HBX).
-- HTTP, quatro módulos. Carga única 197,7 ms. Medianas de consulta 0,0029 ms
-  (1.000), atualização sem edição 12,5764 ms e prévia 109,7961 ms (seis cada).
-  Escrita sem cronometragem. A meta de 100 ms vale para atualização.
+  de 10,59 ms (12 módulos) e 44,71 ms (42 PRGs do XHB sem HBX).
+  A meta de 100 ms vale para atualização.
 - Etapas 0 e 1 reproduzidas. Corpus original 460/656. Das 196 ausências,
   68 exercitadas, 100 internas ou ligadas a diagnóstico e 28 em aberto.
   Ver seção 91 e python3 -B tests/ast/classify_reductions.py.
@@ -21,6 +19,12 @@
   Quatro PRGs e dois CHs. A regra com colchetes sem escape passou o array
   inteiro. Com escape, passou o elemento. Cinco edições da variável e duas
   da rotina, saída preservada e índice igual ao de sessão nova após apply/undo.
-- Próxima ação: instrumentar em cópia temporária a prévia de check_session.py
-  para separar cópia, perfil, análise, simulação e verificação dos vínculos.
-  Manter a comparação com análise completa e medir a escrita separadamente.
+- Spike isolado experiment/spike-pp-counter em 32226e8c55, seção 93.
+  128 combinações de diretivas por cenário. Sem integração do contador.
+- Seção 94, base 867e3ca90a com bench_session_preview.py. Mediana de 12
+  prévias HTTP 120,914 ms, incluindo 51,166 ms de reanálise fora dos
+  subprocessos e 48,212 ms de compilador. Seis aplicações com revalidação
+  403,603 ms e seis desfazimentos 4,613 ms. Sem divergências nos planos.
+- Próxima ação: separar em ScanCache.load os custos de leitura, JSON e
+  seleção de fatos, preservando a comparação completa. Depois ampliar
+  as provas de falhas transacionais.
