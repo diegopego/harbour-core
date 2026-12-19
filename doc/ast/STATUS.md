@@ -1,30 +1,27 @@
 # Consolidação • 19/12/2026
 
-- Base 61191faf32 em experiment/consolidate, extraída com git archive em /tmp.
-  Ensaio adicional bd1a18d056 copiado sobre essa base. Sem mudanças no compilador.
-- Linux, GCC 13.3.0, Make 4.3, Python 3.12.3, Bison 3.8.2, M4 1.4.19.
+- Branch experiment/consolidate. Plano e critérios em [roadmap.md](roadmap.md).
+  Base 26a54c9bdb com mudanças de consumo do fluxo em 86c65c3d70 e
+  check_transactions.py da seção 96. Nenhuma mudança no core neste lote.
+- Linux GCC 13.3.0, Make 4.3, Python 3.12.3, Bison 3.8.2, M4 1.4.19.
   HB_REBUILD_PARSER=yes HB_BUILD_CONTRIBS=no HB_BUILD_DYN=no make -j4.
-- hbtest comum e instrumentado 5.033/5.033. Passaram check_native_syntax,
+  Observadores 3.8.2 e 3.0.2 com o mesmo controle regenerado.
+- Etapas 0 e 1. Base 61191faf32, hbtest 5.033/5.033. Passaram check_native_syntax,
   check_hooks, check_transactions, check_session e check_index_scale.
-- Observadores 3.8.2 e 3.0.2 com o mesmo controle regenerado produziram
-  relatórios idênticos de sintaxe e classificação. Sem segundo build de controle.
-  74 módulos em seis projetos, 231/237 avulsos aceitos, mesmas seis rejeições.
-- Sem divergências de HRB ou índice nos ensaios. Medianas em 200 atualizações
-  de 10,59 ms (12 módulos) e 44,71 ms (42 PRGs do XHB sem HBX).
-  A meta de 100 ms vale para atualização.
-- Etapas 0 e 1 reproduzidas. Corpus original 460/656. Das 196 ausências,
-  68 exercitadas, 100 internas ou ligadas a diagnóstico e 28 em aberto.
-  Ver seção 91 e python3 -B tests/ast/classify_reductions.py.
-- Etapa 2, seção 92. Base ad4d439988 com check_transactions.py atualizado.
-  Quatro PRGs e dois CHs. A regra com colchetes sem escape passou o array
-  inteiro. Com escape, passou o elemento. Cinco edições da variável e duas
-  da rotina, saída preservada e índice igual ao de sessão nova após apply/undo.
-- Spike 32226e8c55 reproduzido por bash experiments/pp/counter/run.sh (seção 93).
-  128 combinações de diretivas por cenário. Sem integração do contador.
-- Seção 94, base 867e3ca90a com bench_session_preview.py. Mediana de 12
-  prévias HTTP 120,914 ms, incluindo 51,166 ms de reanálise fora dos
-  subprocessos e 48,212 ms de compilador. Seis aplicações com revalidação
-  403,603 ms e seis desfazimentos 4,613 ms. Sem divergências nos planos.
-- Próxima ação: separar em ScanCache.load os custos de leitura, JSON e
-  seleção de fatos, preservando a comparação completa. Depois ampliar
-  as provas de falhas transacionais.
+  74 módulos, 231/237 avulsos, 460/656 reduções e 68 adicionais na seção 91.
+  Restam 28 com aceitação em aberto, incluindo 10 nomes contextuais.
+- Etapa 2. Seções 92 e 96 cobrem referências em CH, homônimos, classe
+  gerada, perfil e recusa de captura compartilhada. Faltam contraprovas
+  para nomes contextuais e chamadas indiretas em macros.
+- Etapa 3. Seções 94–95. Doze prévias HTTP iguais à completa, mediana
+  114,865 ms. JSON 24,418 ms. Em 200 atualizações por cenário, 11,43 ms
+  (12 módulos) e 44,32 ms (42 do XHB). Meta de 100 ms só para atualização.
+  Repetidos check_session, check_hooks e check_index_scale sem divergências.
+- Etapa 4. check_transactions passou com ambos os observadores. Falha
+  de índice após escrita requer refresh. Undo interrompido retomado com
+  a mesma revisão. Sem garantia de atomicidade simultânea dos arquivos.
+- Etapa 5 em curso. Verificar os critérios por fase antes de encerrar.
+  O contador experimental continua isolado em experiments/pp/counter.
+- Próxima ação: testar STEP e TO como nomes em contextos distintos
+  com e sem std.ch. Comparar PPT, token do léxico, redução, vínculo e
+  trecho editável antes de ampliar os testes de renomeação.

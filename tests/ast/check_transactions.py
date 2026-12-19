@@ -79,7 +79,42 @@ def check_references(tools, work):
     print("OK FOR EACH @array, shared CH by-reference calls, cold index, executable and undo")
 
 
+def check_class_profile(tools, work):
+    folder = work / "class-profile"
+    shutil.copytree(ROOT / "tests/ast/hooks/roles", folder, ignore=shutil.ignore_patterns(".hbmk"))
+    project = folder / "roles.hbp"
+    profile = project.read_text()
+    header = folder / "roles.ch"
+    header.write_text("#ifdef SHARED_SELECTOR\n" + header.read_text() +
+                      "#else\n#xcommand REPORT <obj> USING <fn> => OutStd( <fn>(), <obj>:Price() )\n#endif\n")
+
+    def output():
+        exe = work / "class-demo"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-quiet", "-q0", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work).strip()
+
+    args = "service.prg", "Price", "QuotePrice"
+    assert output() == b"function original"
+    original = tx.manifest(folder)
+    plan = tx.validate(tools, project, *args)[0]
+    assert [e["site"][0] for e in plan["edits"]] == ["app.prg", "service.prg"]
+    rid = plan["revision"]
+    project.write_text(profile + "-DSHARED_SELECTOR\n")
+    active = tx.manifest(folder)
+    reject(lambda: tx.execute(tools, project, rid, *args), "shared-origin")
+    assert tx.manifest(folder) == active and not tx.journal_for(project, rid).exists()
+    assert output() == b"function Price original"
+    project.write_text(profile)
+    tx.execute(tools, project, rid, *args)
+    assert output() == b"function original"
+    assert tx.manifest(folder)["roles.ch"] == original["roles.ch"]
+    tx.execute(None, project, rid, undo=True)
+    assert tx.manifest(folder) == original and output() == b"function original"
+    print("OK active profile rejects shared class selector, literal selector preserved")
+
+
 def check(tools, work):
+    check_class_profile(tools, work)
     check_references(tools, work)
     folder = work / "app"
     folder.mkdir()
@@ -146,11 +181,12 @@ def check(tools, work):
     assert tx.manifest(folder) == original
     print("OK stale plan, injected failure, newer edits and recovery")
     # An abrupt child exit bypasses the Python exception handler. Recover from disk.
+    def interrupt(*item):
+        real(*item)
+        os._exit(37)
+
     pid = os.fork()
     if pid == 0:
-        def interrupt(*item):
-            real(*item)
-            os._exit(37)
         tx.replace = interrupt
         tx.execute(tools, project, rid, *args)
         os._exit(1)
@@ -170,6 +206,41 @@ def check(tools, work):
     assert not session.request(dict(op="find", name="Calculate", generation=3))["rows"]
     assert tx.manifest(folder) == original
     print("OK interrupted writer recovery and refreshed index after apply and undo")
+    # A write can succeed even when the subsequent index refresh fails.
+    response = session.request(dict(op="plan", module="worker.prg", old="Compute", new="Calculate"))
+    assert response["plan"]["revision"] == rid
+    generation = response["generation"]
+    for op, status, name in (("apply", "applied", "Calculate"), ("undo", "restored", "Compute")):
+        with patch("index_session.scan", side_effect=OSError("index offline")):
+            result = session.request(dict(op=op, generation=generation, revision=rid))
+        assert result["status"] == status and result["refreshError"] == "index offline"
+        assert not result["ready"] and result["generation"] == generation
+        assert tx.journal_for(project, rid).exists() == (op == "apply")
+        assert (tx.manifest(folder) == original) == (op == "undo")
+        reject(lambda: session.request(dict(op="find", generation=generation, name=name)), "refresh required")
+        generation += 1
+        assert session.request(dict(op="refresh"))["generation"] == generation
+        fresh = tx.IndexSession(tools, project, work / ("fresh-" + op))
+        fresh.refresh()
+        assert session.index == fresh.index
+        assert len(session.request(dict(op="find", generation=generation, name=name))["rows"]) == 3
+    print("OK failed refresh after successful apply and undo, suspended reads and cold index")
+
+    # Stop undo after one replacement. A second undo must skip restored files.
+    tx.execute(tools, project, rid, *args)
+    changed = tx.manifest(folder)
+    pid = os.fork()
+    if pid == 0:
+        tx.replace = interrupt
+        tx.execute(None, project, rid, undo=True)
+        os._exit(1)
+    assert os.waitpid(pid, 0)[1] == (37 << 8)
+    partial = tx.manifest(folder)
+    assert partial != original and partial != changed and tx.journal_for(project, rid).is_file()
+    tx.execute(None, project, rid, undo=True)
+    assert tx.manifest(folder) == original and not tx.journal_for(project, rid).exists()
+    print("OK interrupted undo resumed from the same journal")
+
     # Tokens in two different command bodies plus a reference in the PRG.
     cmd = work / "commands"
     cmd.mkdir()

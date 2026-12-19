@@ -2900,3 +2900,30 @@ Todos os planos coincidiram com a prévia completa. Não atribuir toda
 a diferença de tempo total ao JSON. Em 200 atualizações por cenário,
 check_index_scale.py mediu 11,43 ms em 12 módulos e 44,32 ms no XHB,
 com equivalência às referências completas.
+
+### 96 — Mudança de perfil e falhas após a escrita
+
+Hipótese: um plano válido pode se tornar inseguro sem mudar os PRGs.
+Em python3 -B tests/ast/check_transactions.py, uma cópia de hooks/roles
+usa a classe Catalog gerada por hbclass.ch. Com Price literal no seletor,
+o plano troca a função pública e a captura no PRG. Ao acrescentar
+-DSHARED_SELECTOR apenas ao HBP, a mesma captura passa a gerar chamada,
+texto e seletor. O executável imprime "function Price original".
+A revalidação recusa a aplicação com shared-origin antes de criar o
+registro de recuperação. Restaurado o perfil, aplicação e undo preservam
+"function original" e os bytes do cabeçalho. A verificação abrange o perfil
+ativo, sem garantia sobre uma mudança posterior para o ramo inativo.
+
+Outra hipótese: uma falha de índice após a escrita exige repetir a escrita.
+A injeção de OSError em index_session.scan após apply e após undo mostrou
+que a escrita já terminara. O resultado conservou applied ou restored e
+informou refreshError, ready falso e geração inalterada. Find foi recusado.
+Bastou refresh para recuperar o índice, igual ao de uma sessão nova em
+ambos os casos. O registro existia apenas depois da aplicação.
+
+Por fim, o processo filho saiu após a primeira substituição durante undo.
+O manifesto intermediário diferiu tanto do inicial quanto do aplicado.
+Repetir undo com a mesma revisão restaurou o manifesto e removeu o
+registro. Os dois observadores da seção 89 produziram relatórios iguais.
+A prova exercita interrupção de processo em Linux, sem simular perda
+de energia ou garantir atomicidade do conjunto de arquivos.
