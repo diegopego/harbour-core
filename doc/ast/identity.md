@@ -2747,7 +2747,9 @@ a tentativa de somar 10 ao argumento falhou em execução com BASE/1081.
     #xcommand UPDATEFIRST <items> => Bump( @<items>[ 1 ] )
 
 ValType do argumento retornou A. Com -p, app.ppo mostrou Bump( @a ).
-Os colchetes delimitavam uma parte opcional do resultado. Para produzir
+Os colchetes delimitavam um grupo repetível do resultado. Sem marcador
+dentro de [ 1 ], o PP emitiu o grupo zero vezes. Veja o [dicionário de
+marcadores](pp-expansion.md#9-dicionário-de-marcadores-do-pp). Para produzir
 a indexação literal, o teste usa a regra seguinte em update.ch:
 
     #xcommand UPDATEFIRST <items> => Bump( @<items>\[ 1 \] )

@@ -33,9 +33,8 @@ clientes externos, perfis omitidos ou nomes construídos em execução.
   separador, o marcador de referência e os limites como exemplos
   reproduzíveis. O acúmulo já foi aplicado à busca de rotinas. Retomar
   a pesquisa de estado quando surgir outra transformação a validar.
-- O catálogo de marcadores de casamento e de resultado continua pendente.
-  Marcadores são partes de regras. Um inventário de todas as diretivas
-  teria escopo maior. Nenhum dos dois é pré-requisito para retomar a VM.
+- [Dicionário de marcadores de casamento e resultado](pp-expansion.md#9-dicionário-de-marcadores-do-pp).
+  Um inventário de todas as diretivas teria escopo maior.
 - [Propostas de linguagem](design.md). Contratos adicionais e semântica
   de valores permanecem propostas independentes das prévias de rotinas.
 

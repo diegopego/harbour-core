@@ -194,3 +194,71 @@ gera chamadas diretas sem uma pilha adicional em execução.
 [O ensaio com uniões](../../tests/ast/ppmatch/README.md) adiciona regras
 para cada variante pendente e as consome em cada ramo. Inclui consulta
 por #stdout no próprio .prg e medições de aninhamento até 200 no hbpp.
+
+## 9. Dicionário de marcadores do PP
+
+Consulte as seções [15 e 16 de pp.txt](../pp.txt#L236) para os detalhes de
+compatibilidade com Clipper. Os nomes abaixo seguem [hbpp.h](../../include/hbpp.h#L125)
+e a implementação de [ppcore.c](../../src/pp/ppcore.c). Em uma regra de
+comando ou tradução, leia primeiro o lado de `=>` em que a forma aparece.
+
+### Casamento, à esquerda de `=>`
+
+| Forma | Sufixo de `HB_PP_MMARKER_` | O que casa |
+|---|---|---|
+| `<x>` | REGULAR | Uma expressão não vazia segundo o PP |
+| `<x,...>` | LIST | Uma lista de expressões separadas por vírgulas |
+| `<x:ON,OFF>` | RESTRICT | Uma das alternativas indicadas |
+| `<*x*>` | WILD | O restante da entrada, inclusive vazio |
+| `<(x)>` | EXTEXP | Expressão estendida, útil para nomes de arquivo sem aspas |
+| `<!x!>` | NAME | Um token de tipo `HB_PP_TOKEN_KEYWORD` |
+| `[ ... ]` | OPTIONAL | Grupo opcional que pode casar repetidamente |
+
+### Resultado, à direita de `=>`
+
+| Forma | Sufixo de `HB_PP_RMARKER_` | Efeito |
+|---|---|---|
+| `<x>` | REGULAR | Insere os tokens capturados |
+| `#<x>` | STRDUMP | Converte a captura inteira em uma única string |
+| `<"x">` | STRSTD | Converte cada expressão em texto, com tratamento especial de macros |
+| `<(x)>` | STRSMART | Conversão seletiva que preserva, por exemplo, expressões entre parênteses |
+| `<{x}>` | BLOCK | Forma blocos de código a partir das expressões |
+| `<.x.>` | LOGICAL | Indica se houve casamento, mesmo que a captura seja vazia |
+| `<-x->` | NUL | Não emite tokens para a captura |
+| `[ ... ]` | OPTIONAL | Repete o grupo conforme as capturas referidas dentro dele |
+| Interno | DYNVAL | Calcula o valor de uma definição dinâmica durante a expansão |
+| `<@>` | REFERENCE | Insere uma referência interna do PP que interfere em novos casamentos, como na seção 6 |
+
+Para comparar as conversões de texto, veja [tests/pp.prg](../../tests/pp.prg).
+Uma lista capturada por `<x,...>` pode conter vários itens em uma só captura.
+O contador de repetições de um grupo depende dos casamentos dos marcadores,
+não da quantidade de vírgulas que aparecem no texto.
+
+### Por que o índice desapareceu na seção 92 do diário?
+
+[hb_pp_patternStuff](../../src/pp/ppcore.c#L4482) começa com zero repetições
+e toma o maior número de casamentos entre os marcadores do grupo.
+Em `<x>[ 1 ]`, o marcador está fora do grupo. O literal `1` não contribui
+para a contagem. Com `\[ 1 \]`, os colchetes chegam à saída como tokens.
+
+Salve em diretório temporário como dict.prg e execute
+`harbour dict.prg -n -m -gh -q0 -p+`. Confira dict.ppt.
+
+```harbour
+#xcommand MANY <x> [, <y>] => F( <x> [, <y>] )
+#xcommand NAMEONLY <!x!> => F( <x> )
+#xcommand INDEXED <x> => F( <x>[ 1 ] )
+#xcommand LITERALIDX <x> => F( <x>\[ 1 \] )
+PROCEDURE Main()
+LOCAL a,b,c
+MANY a
+MANY a,b,c
+NAMEONLY a
+INDEXED a
+LITERALIDX a
+RETURN
+```
+
+As expansões observadas foram `F( a )`, `F( a, b, c )`, `F( a )`,
+`F( a )` e `F( a[ 1 ] )`, nessa ordem. O ensaio verifica a expansão e
+a compilação. Não requer implementação de F nem executa o programa.
