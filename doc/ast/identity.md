@@ -2927,3 +2927,46 @@ Repetir undo com a mesma revisão restaurou o manifesto e removeu o
 registro. Os dois observadores da seção 89 produziram relatórios iguais.
 A prova exercita interrupção de processo em Linux, sem simular perda
 de energia ou garantir atomicidade do conjunto de arquivos.
+
+### 97 — STEP e TO como delimitadores e nomes no mesmo FOR
+
+Hipótese: se o léxico devolve STEP ou TO, o consumidor pode perder uma
+referência ao supor que todo token desse tipo é um delimitador. Repetir
+python3 -B tests/ast/classify_reductions.py e
+python3 -B tests/ast/check_transactions.py no ambiente da seção 89,
+depois repetir sem HB_AST_PARSER_DIR. O caso está em
+[contextual.prg](../../tests/ast/hooks/contextual.prg).
+
+    LOCAL step := 2, to := 5, i
+    FOR i := 1 TO to STEP step
+
+Na linha 3 do arquivo, o léxico entrega TO nas colunas 14 e 17 e STEP
+nas colunas 20 e 25, contando bytes desde zero. Só 17 e 25 são filhos
+de IdentName (regras 109 e 108). O PPO mantém a linha nos dois perfis.
+O PPT padrão registra NEXT step e NEXT to convertidos em next.
+Com -u, o parser recebe os nomes no fechamento.
+
+Antes da alteração, a origem dos quatro terminais na árvore concreta
+era zero. As declarações e os vínculos já tinham as posições corretas.
+O filtro do observador de shift em native_syntax.py descartava a origem
+fornecida pelo léxico. O observador agora repassa essa informação para
+os sete tipos de token exercitados, inclusive nos usos como delimitador.
+A redução distingue o papel. O planejador continua usando os vínculos
+do compilador. Nenhuma mudança na gramática ou nas regras do PP.
+
+Em cada perfil as trocas independentes de step por stride e de to por
+limit editaram quatro trechos cada. Declaração, uso na linha 3, controle
+de outro FOR e NEXT correspondente. O programa imprimiu 135 antes, depois
+e após cada undo. A validação comparou HRBs e vínculos e o manifesto
+original foi restaurado. A prova trata nomes simples, sem generalizar
+para regras personalizadas ou sufixos TO e STEP em NEXT.
+
+Nos dois perfis, LOCAL seguido do nome e uma leitura em OutStd também
+exercitaram 112, 114, 115, 116 e 117 (IN, EXTERN, DYNAMIC, ANNOUNCE e
+LOCAL). O teste cruza a origem de cada nome reduzido com declaração e
+uso. Para EXIT, STATIC e _PROCREQ_ nas mesmas posições, complex.c
+devolve IDENTIFIER e a redução é 107. As regras 111, 119 e 123 continuam
+sem observação. Esses casos não demonstram que sejam inalcançáveis.
+
+O corpus original permanece em 460/656. Com os casos adicionais das
+seções 91 e 97 são 535/656. Das 28 pendências de aceitação restam 21.

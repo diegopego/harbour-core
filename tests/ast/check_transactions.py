@@ -113,7 +113,40 @@ def check_class_profile(tools, work):
     print("OK active profile rejects shared class selector, literal selector preserved")
 
 
+def check_contextual(tools, work):
+    folder = work / "contextual"
+    folder.mkdir()
+    project = folder / "loops.hbp"
+    source = folder / "contextual.prg"
+    shutil.copyfile(ROOT / "tests/ast/hooks/contextual.prg", source)
+
+    def output():
+        exe = work / "contextual_exe"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work).strip()
+
+    for flags in ("", "-u\n"):
+        project.write_text(flags + source.name + "\n")
+        assert output() == b"135"
+        before = tx.manifest(folder)
+        for name, new, positions in (
+            ("step", "stride", [(2, 9), (3, 25), (6, 7), (7, 8)]),
+            ("to", "limit", [(2, 20), (3, 17), (8, 7), (9, 8)]),
+        ):
+            args = source.name, name, new, (source.name, *positions[0])
+            plan = tx.validate(tools, project, *args)[0]
+            assert [e["site"] for e in plan["edits"]] == [
+                (source.name, line, col, len(name)) for line, col in positions]
+            rid = plan["revision"]
+            tx.execute(tools, project, rid, *args)
+            assert output() == b"135"
+            tx.execute(None, project, rid, undo=True)
+            assert tx.manifest(folder) == before and output() == b"135"
+    print("OK contextual STEP and TO, FOR delimiters, NEXT, executable and undo in both profiles")
+
+
 def check(tools, work):
+    check_contextual(tools, work)
     check_class_profile(tools, work)
     check_references(tools, work)
     folder = work / "app"

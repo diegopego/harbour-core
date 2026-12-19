@@ -35,8 +35,8 @@ antes de mudar a semântica. Base reproduzida nas seções 86–91.
 Usar o [relatório do Bison](../../tests/ast/classify_reductions.py) e as
 tabelas do próprio parser. Separar casos aceitos, dependência de perfil,
 ações internas e diagnóstico. A seção 91 classifica as 196 ausências
-iniciais. Das 28 com aceitação em aberto, priorizar as que possam ocultar
-referências. Repetir a classificação se mudar a gramática.
+iniciais. A seção 97 resolve sete das 28 pendências iniciais. Priorizar
+as que possam ocultar referências. Repetir a classificação se mudar a gramática.
 
 ### Etapa 2 — Exercer referências difíceis
 
@@ -46,7 +46,7 @@ referência, rotinas públicas e estáticas e mudanças de perfil. Para cada
 caso, prever o trecho editável e os vínculos que devem permanecer intactos.
 Conferir PPT, eventos e HRBs conforme o caso. Em cópias, testar a recusa
 ou executar antes, depois e após desfazer. Ver [origens e papéis](../../tests/ast/check_hooks.py),
-[transações](../../tests/ast/check_transactions.py) e seções 76–81, 90 e 92.
+[transações](../../tests/ast/check_transactions.py) e seções 76–81, 90, 92, 96 e 97.
 
 ### Etapa 3 — Decompor a prévia HTTP
 

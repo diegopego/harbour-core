@@ -2,6 +2,7 @@
 from collections import Counter
 from pathlib import Path
 import hashlib
+import json
 import re
 import subprocess
 import tempfile
@@ -39,6 +40,36 @@ def productions(work):
         rules[i] = (lines[i], name, rhs)
     assert len(rules) == len(lhs) - 1 == len(sizes) - 1
     return rules
+
+
+def contextual(work):
+    source = work / "contextual.prg"
+    source.write_bytes((ROOT / "tests/ast/hooks/contextual.prg").read_bytes())
+    observed = set()
+    for flags in ([], ["-u"]):
+        rules = set()
+        observe(work, work, [source.name, "-n", "-m", "-p+", "-p", *flags], rules)
+        assert {108, 109} <= rules
+        events = [json.loads(line) for line in (work / "module.jsonl").read_bytes().splitlines()]
+        origins = {e["id"]: e for e in events if e["event"] == "source"}
+        syntax = [e for e in events if e["event"] == "syntax"]
+        names = {e["children"][0] for e in syntax if e["name"] == "IdentName"}
+        # The same terminal can be a FOR delimiter or the child of IdentName.
+        positions = []
+        for token in syntax:
+            if token["name"] in ("STEP", "TO"):
+                site = origins[token["origin"]]
+                if site["line"] == 3:
+                    positions.append((token["name"], site["column"], token["id"] in names))
+        assert positions == [("TO", 14, False), ("TO", 17, True),
+                             ("STEP", 20, False), ("STEP", 25, True)], positions
+        ppo = source.with_suffix(".ppo").read_text()
+        assert "FOR i := 1 TO to STEP step" in ppo
+        assert ("NEXT step" in ppo) == bool(flags)
+        trace = source.with_suffix(".ppt").read_text()
+        assert (">NEXT step<" in trace) == (not flags)
+        observed.update(rules)
+    return observed
 
 
 def trials(work):
@@ -86,6 +117,19 @@ def trials(work):
     raw = sample(sequence, "-u")
     assert 611 in raw - standard
     assert {232, 233, 235, 294, 567, 570} <= accepted
+    accepted.update(contextual(work))
+    # EXIT, STATIC and _PROCREQ_ take the ordinary identifier path here.
+    for name, rule in (("in", 112), ("extern", 114), ("dynamic", 115), ("announce", 116),
+                       ("local", 117), ("exit", 107), ("static", 107), ("_procreq_", 107)):
+        for flags in ([], ["-u"]):
+            accepted.update(sample(f"LOCAL {name} := 2\nOutStd( {name} )", *flags))
+            events = [json.loads(line) for line in (work / "module.jsonl").read_bytes().splitlines()]
+            syntax = {e["id"]: e for e in events if e["event"] == "syntax"}
+            origins = {e["origin"] for e in events if e["event"] in ("declaration", "binding")
+                       and e["name"] == name.upper()}
+            assert len(origins) == 2 and 0 not in origins
+            assert origins <= {syntax[e["children"][0]]["origin"] for e in syntax.values()
+                               if e["rule"] == rule}, (name, flags)
     return accepted | standard | raw, {611, 210}
 
 

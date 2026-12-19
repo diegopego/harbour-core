@@ -14,7 +14,9 @@ hooks = {
     hb_compAstSyntax( pComp, astStack + ( yyssp - yyss ) + 1, 0,
                       yytname[ yytoken ], 0,
                       yychar == IDENTIFIER || yychar == DOIDENT || yychar == MACROVAR ||
-                      yychar == MACROTEXT ? yylval.origin : 0 );
+                      yychar == MACROTEXT || yychar == STEP || yychar == TO ||
+                      yychar == IN || yychar == EXTERN || yychar == DYNAMIC ||
+                      yychar == ANNOUNCE || yychar == LOCAL ? yylval.origin : 0 );
   /* Shift the lookahead token.  */""",
     '  YY_SYMBOL_PRINT ("-> $$ =", yyr1[yyn], &yyval, &yyloc);': """
   hb_compAstSyntax( pComp, astStack + ( yyssp - yyss ) + 1 - yylen, yylen,
