@@ -69,7 +69,7 @@ def discover(path):
             options.append("-u+" + str(source))
         elif flag.startswith("-o"):
             continue
-        elif re.fullmatch(r"-(?:n[012]?|w[0-3]?|es[012]|l-?|k[a-z0-9+-]*|d.+)", flag):
+        elif flag == "-u" or re.fullmatch(r"-(?:n[012]?|w[0-3]?|es[012]|l-?|k[a-z0-9+-]*|d.+)", flag):
             options.append(arg)
         else:
             raise ValueError("unsupported Harbour input or option: " + arg)

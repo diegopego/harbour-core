@@ -132,8 +132,36 @@ void hb_compAstSource( HB_SIZE id, const char * file, int line, HB_SIZE col, HB_
             line, ( unsigned long ) col, ( unsigned long ) len );
 }
 
-/* These roles can share a source with a routine even if the resulting
- * expression is never published as an AST root. */
+const char * hb_pp_astSpelling( void * cargo, const char * name )
+{
+   return hb_compIdentifierNew( ( PHB_COMP ) cargo, name, HB_IDENT_COPY );
+}
+
+/* NEXT accepts an optional spelling, not a new VM lookup. Only attach
+ * it to a matching loop variable from this production, never an outer FOR. */
+void hb_compAstEndFor( HB_COMP_DECL, PHB_EXPR control )
+{
+   const char * name = HB_COMP_PARAM->pLex->nextName;
+   if( name )
+   {
+      HB_SIZE origin = HB_COMP_PARAM->pLex->nextOrigin, node = 0;
+      HB_BOOL list = control && control->ExprType == HB_ET_ARGLIST;
+      PHB_EXPR item = list ? control->value.asList.pExprList : control;
+      HB_COMP_PARAM->pLex->nextName = NULL;
+      for( ; item; item = list ? item->pNext : NULL )
+      {
+         if( ( item->ExprType == HB_ET_VARIABLE || item->ExprType == HB_ET_VARREF ) &&
+             hb_stricmp( name, item->value.asSymbol.name ) == 0 )
+         {
+            node = item->astNode;
+            break;
+         }
+      }
+      fprintf( hb_compAstStream, "{\"event\":\"role\",\"kind\":\"next\",\"origin\":%lu,\"control\":%lu}\n",
+               ( unsigned long ) origin, ( unsigned long ) node );
+   }
+}
+
 void hb_pp_astClock( const char * name )
 {
    fprintf( hb_compAstStream, "{\"event\":\"clock\",\"name\":\"%s\"}\n", name );

@@ -1093,6 +1093,10 @@ int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
                       ( HB_PP_TOKEN_TYPE( pToken->pNext->type ) == HB_PP_TOKEN_KEYWORD &&
                         HB_PP_TOKEN_ISEOC( pToken->pNext->pNext ) ) )
                   {
+#ifdef HB_AST_HOOK_TEST
+                     yylval_ptr->string = pToken->nextName;
+                     yylval_ptr->origin = pToken->nextOrigin;
+#endif
                      pLex->iState = iType;
                      return iType;
                   }

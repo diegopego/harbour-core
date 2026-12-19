@@ -92,10 +92,18 @@ extern void hb_cmpAssignment( HB_COMP_DECL, HB_SIZE );
 #endif
 
 #ifdef HB_AST_HOOK_TEST
+extern void hb_compAstEndFor( HB_COMP_DECL, PHB_EXPR );
+#  define HB_AST_NEXT( name, src ) do { \
+      HB_COMP_PARAM->pLex->nextName = ( name ); \
+      HB_COMP_PARAM->pLex->nextOrigin = ( src ); \
+   } while( 0 )
+#  define HB_AST_END_FOR( expr ) hb_compAstEndFor( HB_COMP_PARAM, expr )
 #  define HB_AST_SELECTOR( expr, origin ) hb_compAstSelector( expr, origin )
 #  define HB_AST_CB_PARAM( expr, origin ) hb_compAstBlockParam( expr, origin )
 #  define HB_AST_CB_DECLARE( var, action ) HB_COMP_AT_ORIGIN( ( var )->astOrigin, action )
 #else
+#  define HB_AST_NEXT( name, src ) do {} while( 0 )
+#  define HB_AST_END_FOR( expr ) do {} while( 0 )
 #  define HB_AST_SELECTOR( expr, origin ) ( expr )
 #  define HB_AST_CB_PARAM( expr, origin ) ( expr )
 #  define HB_AST_CB_DECLARE( var, action ) action

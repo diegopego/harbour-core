@@ -488,7 +488,8 @@ static PHB_PP_TOKEN hb_pp_tokenNew( const char * value, HB_SIZE nLen,
 #ifdef HB_PP_ORIGIN_TEST
    pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
 #ifdef HB_AST_HOOK_TEST
-   pToken->expansion = pToken->outerUse = 0;
+   pToken->expansion = pToken->outerUse = pToken->nextOrigin = 0;
+   pToken->nextName = NULL;
 #endif
 #elif defined( HB_LINT_TEST )
    pToken->origin = 0;
@@ -520,7 +521,8 @@ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
 #ifdef HB_PP_ORIGIN_TEST
    pToken->joinId = pToken->origin = pToken->stringifiedFrom = 0;
 #ifdef HB_AST_HOOK_TEST
-   pToken->expansion = pToken->outerUse = 0;
+   pToken->expansion = pToken->outerUse = pToken->nextOrigin = 0;
+   pToken->nextName = NULL;
 #endif
 #elif defined( HB_LINT_TEST )
    pToken->origin = 0;
@@ -4723,6 +4725,19 @@ static void hb_pp_patternReplace( PHB_PP_STATE pState, PHB_PP_RULE pRule,
       PHB_PP_TOKEN item;
       HB_SIZE id = ++pState->expansionCount;
       HB_SIZE outer = pSource->expansion ? pSource->outerUse : pSource->origin;
+      /* std.ch discards the optional name. Preserve only the simple
+       * built-in NEXT <identifier> => next case, before freeing the input. */
+      if( ( pRule->mode & HB_PP_STD_RULE ) && pRule->pMatch->origin == 0 &&
+          strcmp( szType, "command" ) == 0 && pFinalResult && ! pFinalResult->pNext &&
+          hb_pp_tokenValueCmp( pRule->pMatch, "NEXT", HB_PP_CMP_STD ) &&
+          hb_pp_tokenValueCmp( pFinalResult, "NEXT", HB_PP_CMP_STD ) &&
+          pSource->pNext && pSource->pNext != pRule->pNextExpr &&
+          pSource->pNext->pNext == pRule->pNextExpr &&
+          HB_PP_TOKEN_TYPE( pSource->pNext->type ) == HB_PP_TOKEN_KEYWORD )
+      {
+         pFinalResult->nextOrigin = pSource->pNext->origin;
+         pFinalResult->nextName = hb_pp_astSpelling( pState->cargo, pSource->pNext->value );
+      }
       hb_pp_astExpansion( id, szType, pRule->pMatch->origin, pSource->origin, pSource->expansion, outer );
       for( item = pFinalResult; item; item = item->pNext )
       {

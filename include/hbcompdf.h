@@ -752,7 +752,8 @@ typedef struct _HB_COMP_LEX
 #ifdef HB_COMP_BINDING_TEST
    HB_SIZE        sourceCount, activeOrigin, literalOrigin, quotedOrigin, literalJoin;
 #ifdef HB_AST_HOOK_TEST
-   HB_SIZE astSymbols, astNodes, syntaxNodes;
+   HB_SIZE astSymbols, astNodes, syntaxNodes, nextOrigin;
+   const char * nextName;
 #endif
    PHB_EXPR       activeExpr;
 #endif

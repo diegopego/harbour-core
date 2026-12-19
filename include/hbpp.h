@@ -382,6 +382,7 @@ typedef HB_PP_MSG_FUNC_( ( * PHB_PP_MSG_FUNC ) );
 #endif
 
 #ifdef HB_AST_HOOK_TEST
+extern const char * hb_pp_astSpelling( void *, const char * );
 extern void hb_pp_astClock( const char * );
 extern void hb_pp_astText( HB_SIZE );
 extern void hb_pp_astExpansion( HB_SIZE, const char *, HB_SIZE, HB_SIZE, HB_SIZE, HB_SIZE );
@@ -403,7 +404,8 @@ typedef struct _HB_PP_TOKEN
    HB_USHORT index;                 /* index to match marker or 0 */
 #ifdef HB_PP_ORIGIN_TEST
 #ifdef HB_AST_HOOK_TEST
-   HB_SIZE expansion, outerUse;
+   HB_SIZE expansion, outerUse, nextOrigin;
+   const char * nextName;
 #endif
    HB_SIZE origin; /* standalone probe only, zero means unknown */
    HB_SIZE joinId; /* probe-only composition, never a physical origin */

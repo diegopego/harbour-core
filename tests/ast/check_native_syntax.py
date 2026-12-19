@@ -134,6 +134,23 @@ def corpus(work):
         if not observe(work, source.parent, [source.name, *opts, "-m"], rules, optional=True):
             rejected.append(source.name)
     print("Standalone examples:", len(examples) - len(rejected), "accepted, both rejected", rejected)
+    extra = work / "loopargs.prg"
+    extra.write_text("""PROCEDURE Replay( n, a, cProc )
+   LOCAL i, x
+   FOR i = 1 TO n
+      DO &cProc WITH , i, @n, @Replay(), ( i + n ),
+   NEXT i
+   FOR EACH x IN a
+      DO Handler WITH i, x
+   NEXT x
+   RETURN
+""")
+    for flags in ([], ["-u"]):
+        observe(work, work, [extra.name, *opts, "-m", *flags], rules)
+        events = [json.loads(line) for line in (work / "module.jsonl").read_bytes().splitlines()]
+        labels = [e for e in events if e["event"] == "role" and e["kind"] == "next"]
+        assert len(labels) == 2 and all(e["origin"] and e["control"] for e in labels), labels
+    print("OK labelled loops and DO WITH arguments, standard rules and -u")
     parser = (ROOT / parser_path()).read_text()
     total = int(re.search(r"#define YYNRULES\s+(\d+)", parser)[1])
     print("Observed", len(rules), "distinct Bison reductions of", total, "numbered rules")

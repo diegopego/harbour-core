@@ -134,6 +134,28 @@ def check(tools, work):
         f.write("PROCEDURE More()\n   STARTCOUNT\n   INCREMENT\n   RETURN\n")
     reject(lambda: tx.validate(tools, commands, *args), "expected one declaration")
     print("OK CH variable, folded reference, repeated command ambiguity")
+    loops = work / "loops"
+    loops.mkdir()
+    loop_project = loops / "loops.hbp"
+    code = loops / "nested.prg"
+    code.write_text("FUNCTION Demo( a, n )\n   LOCAL i, j, x\n"
+                    "   FOR i = 1 TO n\n      FOR j := 1 TO n\n         x := j + i\n"
+                    "      NEXT i\n   NEXT i\n   FOR EACH x IN a\n      j := x\n"
+                    "   NEXT x\n   RETURN j\n")
+    for flags in ("", "-u\n"):
+        loop_project.write_text(flags + "nested.prg\n")
+        before = tx.manifest(loops)
+        for old, new, col, expected_lines in (("i", "nOuter", 9, [2, 3, 5, 7]),
+                                               ("x", "item", 15, [2, 5, 8, 9, 10])):
+            args = ("nested.prg", old, new, ("nested.prg", 2, col))
+            plan = tx.validate(tools, loop_project, *args)[0]
+            assert [e["site"][1] for e in plan["edits"]] == expected_lines, plan
+            rid = plan["revision"]
+            tx.execute(tools, loop_project, rid, *args)
+            assert code.read_text().splitlines()[5] == "      NEXT i"
+            tx.execute(None, loop_project, rid, undo=True)
+            assert tx.manifest(loops) == before
+    print("OK matching NEXT, mismatched inner NEXT and FOR EACH with and without std.ch")
     http = work / "http"
     shutil.copytree(ROOT / "extras/httpsrv", http, ignore=shutil.ignore_patterns(".hbmk"))
     prj = http / "uhttpd.hbp"

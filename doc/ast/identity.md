@@ -2616,3 +2616,66 @@ No servidor HTTP, check_session.py mediu 250 ms no carregamento inicial,
 39,8 ms na atualização sem edição e 194,3 ms na prévia com sessão aquecida.
 A transação de escrita tem verificações adicionais. Esses números não
 incluem o custo de aplicar uma transação.
+
+### 88 — Reutilização das referências entre módulos
+
+A sessão conserva os fatos de cada unidade e os nomes consultados pelas
+chamadas, inclusive as ainda externas. A diferença simétrica dos conjuntos
+de exportações inclui o módulo e o slot. Ao mudar uma exportação, o índice
+resolve novamente o módulo alterado e os consumidores dos nomes afetados,
+com o mesmo resolvedor Harbour. Os testes incluem mudança de slot e criação
+de ambiguidade. A descoberta da sintaxe continua no compilador.
+
+Em check_index_scale.py a primeira mediana do XHB caiu de 204,01 para
+66,54 ms. Repetindo após a seção 90, foram 72,45 ms em 200 alterações
+de um PRG entre 42, com os dois índices completos de referência da seção 87.
+As cinco amostras de RSS do processo deram 95.192 KiB. O cenário de 12
+módulos mediu 15,14 ms em 200 alterações. O XHB foi analisado em modo
+de leitura, sem ensaio de escrita ou cobertura do HBX. A meta de 100 ms
+vale para atualização incremental. Na sessão HTTP, a prévia ainda mediu
+177,27 ms de mediana em seis execuções.
+
+### 89 — Regeneração e cobertura das reduções
+
+Em árvore limpa, com Bison 3.8.2 e M4 1.4.19, foram regenerados harboury.c
+e macroy.c. Para repetir em Linux com GCC, a partir da raiz limpa:
+
+    HB_REBUILD_PARSER=yes HB_BUILD_CONTRIBS=no HB_BUILD_DYN=no make -j6
+    export PATH="$PWD/bin/linux/gcc:$PATH"
+    export HB_AST_PARSER_DIR="$PWD/src/compiler/obj/linux/gcc"
+    hbtest
+    python3 -B tests/ast/check_native_syntax.py
+    python3 -B tests/ast/check_hooks.py
+    python3 -B tests/ast/check_transactions.py
+
+Sem HB_AST_PARSER_DIR os observadores usam os arquivos versionados do
+Bison 3.0.2. Os dois relatórios de sintaxe coincidiram, inclusive as regras
+ausentes. Os 74 módulos de seis projetos cobriram 349 regras. Com hbtest
+foram 380. Os exemplos avulsos elevaram a cobertura a 450 e o caso de
+laços e DO WITH com argumentos omitidos, referências e macro levou a 460
+de 656 (70,1%). A contagem inclui regras numeradas de recuperação de erros.
+Cada entrada aceita teve HRB idêntico ao controle no mesmo perfil.
+O hbtest comum e o ensaio instrumentado passaram nas 5.033 verificações.
+
+Com -n -m -gh e o include do projeto, 231 de 237 exemplos foram aceitos.
+Ambos rejeitaram dupvars.prg, hbinline.prg, keywords.prg, linecont.prg,
+lnlenli1.prg e pragma.prg. O teste compara o resultado de compilação e a
+ausência de HRB nesses casos. Não verifica equivalência dos diagnósticos.
+
+### 90 — O nome escrito em NEXT
+
+O rastreio .ppt mostrou a aplicação de uma regra padrão de std.ch que
+transforma NEXT i em next. O PP faz essa transformação antes de entregar
+o comando ao parser. Com os hooks, a expansão padrão simples preserva
+a origem física e a grafia do identificador descartado. Com -u o parser
+recebe NEXT IdentName diretamente. Em ambos os caminhos a redução do
+FOR ou FOR EACH associa a grafia ao nó de controle do próprio laço quando
+os nomes coincidem. O evento de papel next não cria uma leitura na VM.
+
+Em FOR i contendo FOR j, um NEXT i interno é aceito e fica intacto ao
+renomear i. O NEXT i externo acompanha a renomeação. check_transactions.py
+confere as linhas editadas, aplica e desfaz a operação nos dois perfis,
+inclusive para FOR EACH. O teste não atribui significado a nomes
+divergentes. A recuperação no PP se limita ao identificador simples da
+regra padrão. Formas com TO/STEP e comandos personalizados que descartem
+tokens ficam fora dessa garantia.

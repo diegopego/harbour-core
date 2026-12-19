@@ -1642,6 +1642,7 @@ ForNext    : FOR LValue ForAssign Expression          /* 1  2  3  4 */
 
                   hb_compGenJumpFalse( $<sNumber>11 - HB_COMP_PARAM->functions.pLast->nPCodePos, HB_COMP_PARAM );
                   hb_compLoopEnd( HB_COMP_PARAM );
+                  HB_AST_END_FOR( $2 );
                   if( hb_compExprAsSymbol( $2 ) )
                      hb_compForEnd( HB_COMP_PARAM, hb_compExprAsSymbol( $2 ) );
                   HB_COMP_EXPR_FREE( $<asExpr>5 );  /* deletes $5, $2, $4 */
@@ -1665,8 +1666,8 @@ ForStatements : EmptyStats EndForID
                   }
               ;
 
-EndForID   : NEXT
-           | NEXT IdentName
+EndForID   : NEXT { HB_AST_NEXT( $<string>1, $<origin>1 ); }
+           | NEXT IdentName { HB_AST_NEXT( $2, $<origin>2 ); }
            | END
            | ENDERR { hb_compErrUnclosed( HB_COMP_PARAM, "FOR" ); }
            | ErrEndIf
@@ -1724,6 +1725,7 @@ ForEach    : FOREACH ForList IN ForArgs          /* 1  2  3  4 */
                 hb_compGenJumpHere( $<sNumber>9, HB_COMP_PARAM );
                 hb_compLoopEnd( HB_COMP_PARAM );
                 HB_COMP_PARAM->functions.pLast->funFlags &= ~ ( HB_FUNF_WITH_RETURN | HB_FUNF_BREAK_CODE );
+                HB_AST_END_FOR( $2 );
                 hb_compEnumEnd( HB_COMP_PARAM, $2 );
                 HB_COMP_EXPR_FREE( $2 );
                 HB_COMP_EXPR_FREE( $4 );

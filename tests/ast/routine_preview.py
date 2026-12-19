@@ -119,6 +119,8 @@ def project_unit(module, number, events, location):
     sources = {e["id"]: location(e) for e in events if e["event"] == "source"}
     definitions, declarations, variables, roles = {}, [], [], []
     exports = []
+    controls = {e["node"]: (e["name"], e["symbol"]) for e in events
+                if e["event"] == "binding" and e["node"] and e["symbol"]}
     for e in events:
         if e["event"] == "routine" and e["kind"] in ("static", "public", "local"):
             key = number, e["slot"]
@@ -128,7 +130,13 @@ def project_unit(module, number, events, location):
             if e["kind"] == "public":
                 exports.append((e["name"], key))
         elif e["event"] == "role":
-            roles.append((sources[e["origin"]], (module, e["kind"])))
+            site = sources.get(e["origin"])
+            if e["kind"] == "next" and e["control"] in controls:
+                # Only a label paired by the compiler with this loop's control.
+                name, symbol = controls[e["control"]]
+                variables.append((site, (module, "next", name, symbol)))
+            else:
+                roles.append((site, (module, e["kind"])))
         elif e["event"] in ("declaration", "binding"):
             variables.append((sources.get(e["origin"]), (module, e["event"], e["name"], e["symbol"])))
     return definitions, declarations, variables, roles, exports
