@@ -2679,3 +2679,58 @@ inclusive para FOR EACH. O teste não atribui significado a nomes
 divergentes. A recuperação no PP se limita ao identificador simples da
 regra padrão. Formas com TO/STEP e comandos personalizados que descartem
 tokens ficam fora dessa garantia.
+
+### 91 — Quais reduções ausentes podem carregar referências?
+
+Hipótese: parte das 196 ausências da seção 89 corresponde a fontes aceitos
+que usam referências em posições pouco frequentes. Para testar, repetir a
+compilação da seção 89 e executar na raiz, com Bison 3.8.2 disponível:
+
+    python3 -B tests/ast/classify_reductions.py
+    unset HB_AST_PARSER_DIR
+    python3 -B tests/ast/classify_reductions.py
+
+O ensaio repete o corpus original antes de testar fragmentos separados.
+Obtém as produções de harbour.y pelo XML do Bison. A regra zero do XML
+corresponde ao índice 1 do parser C. Para cada produção confere o símbolo
+à esquerda e a aridade com yyr1 e yyr2. A linha é a de yyrline regenerada.
+A classificação numérica das ações exige revisão quando mudar harbour.y.
+Os dois relatórios foram idênticos com o mesmo controle regenerado.
+
+| Grupo exclusivo entre as 196 ausências | Quantidade |
+|---|---:|
+| Exercitadas nos casos adicionais, sem contraste de perfil registrado | 66 |
+| Exercitadas com diferença demonstrada de perfil | 2 |
+| Recuperação, incluindo fechamentos incompatíveis | 60 |
+| Diagnóstico explícito de alias ou OTHERWISE duplicado | 25 |
+| Internas, $accept e ação intermediária do OTHERWISE duplicado | 2 |
+| Intermediárias de alias associadas a caminhos de diagnóstico | 13 |
+| Identificadores contextuais | 10 |
+| Indexação | 7 |
+| Expressões à esquerda em instruções | 6 |
+| Diretivas de linha | 3 |
+| Argumentos variádicos | 2 |
+
+A união dos casos aceitos chegou a 528/656, com HRBs iguais aos do controle
+por entrada e perfil. Os cinco últimos grupos somam 28 regras cuja aceitação
+continua em aberto. Uma redução intermediária pode preceder um erro.
+Uma tentativa rejeitada tampouco demonstra que a produção é inalcançável.
+
+Em um PROCEDURE Demo(a), FOR EACH x IN @a alcançou 570 e FOR EACH m->x
+IN a alcançou 567. Os controles de FOR com macro, propriedade, índice e
+parênteses cobriram 291–295. Sink( @m->x ) alcançou 233 enquanto
+Sink( @field->x ) foi rejeitado pelos dois compiladores. A aceitação de
+um alias não se generaliza aos demais. Priorizar a origem e os vínculos
+de @a e @a[1] (235) entre módulos antes de autorizar edições nesses casos.
+
+Dois contrastes reproduzíveis com -n -m -gh no mesmo procedimento:
+
+- BEGIN SEQUENCE e END SEQUENCE em linhas próprias. Com -p+ o PPT mostrou
+  a regra padrão transformando END SEQUENCE em end. Com -u a redução 611
+  recebeu ENDSEQ. Ambos os fontes compilaram.
+- Sink( {=>}[a] ) alcançou 210 no perfil padrão. Com -kc os dois
+  compiladores rejeitaram a entrada. Isso não isola o motivo da rejeição.
+
+Os fragmentos verificam aceitação, estrutura e HRB. Não foram executados.
+A equivalência dos observadores não prova que toda referência tenha origem
+editável ou que o comportamento sobreviva a uma renomeação.
