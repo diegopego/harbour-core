@@ -17,7 +17,10 @@
 - Etapas 0 e 1 reproduzidas. Corpus original 460/656. Das 196 ausências,
   68 exercitadas, 100 internas ou ligadas a diagnóstico e 28 em aberto.
   Ver seção 91 e python3 -B tests/ast/classify_reductions.py.
-- Próxima ação em cópia temporária de tests/ast/hooks/project: incluir
-  FOR EACH x IN @a e uma chamada entre PRGs com @a[1] via CH. Conferir
-  origens, vínculos intactos, HRBs, execução e undo em check_transactions.py.
-- Depois decompor a prévia HTTP e ampliar os ensaios de falha transacional.
+- Etapa 2, seção 92. Base ad4d439988 com check_transactions.py atualizado.
+  Quatro PRGs e dois CHs. A regra com colchetes sem escape passou o array
+  inteiro. Com escape, passou o elemento. Cinco edições da variável e duas
+  da rotina, saída preservada e índice igual ao de sessão nova após apply/undo.
+- Próxima ação: instrumentar em cópia temporária a prévia de check_session.py
+  para separar cópia, perfil, análise, simulação e verificação dos vínculos.
+  Manter a comparação com análise completa e medir a escrita separadamente.

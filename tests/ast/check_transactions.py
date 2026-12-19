@@ -18,7 +18,69 @@ def reject(fn, fragment):
     raise AssertionError("unexpected success: " + fragment)
 
 
+def check_references(tools, work):
+    folder = work / "references"
+    shutil.copytree(ROOT / "tests/ast/hooks/project", folder, ignore=shutil.ignore_patterns(".hbmk"))
+    project = folder / "example.hbp"
+    with (folder / "dispatch.ch").open("a") as f:
+        f.write('#include "update.ch"\n')
+    header = folder / "update.ch"
+    # Unescaped brackets in the result are an optional PP clause.
+    header.write_text(r"#xcommand UPDATEFIRST <items> => Bump( @<items>\[ 1 \] )" + "\n")
+    with (folder / "service.prg").open("a") as f:
+        f.write('PROCEDURE Bump( n )\n   IF ValType( n ) == "N"\n      n += 10\n   ENDIF\n   RETURN\n')
+    main = folder / "app.prg"
+    body = """   LOCAL a := { 1, 2 }, x
+   FOR EACH x IN @a
+      x += 1
+   NEXT x
+   UPDATEFIRST a
+   OutStd( hb_ntos( a[ 1 ] ), hb_ntos( a[ 2 ] ) )
+"""
+    main.write_text(main.read_text().replace("   DISPATCH LeftSide", body + "   DISPATCH LeftSide"))
+    with (folder / "leftside.prg").open("a") as f:
+        f.write("PROCEDURE Other()\n   LOCAL a := { 5 }\n   UPDATEFIRST a\n   RETURN\n")
+
+    def output():
+        exe = work / "references_exe"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work)
+
+    literal = header.read_text()
+    header.write_text(literal.replace(r"\[", "[").replace(r"\]", "]"))
+    assert output().strip() == b"2 3LLRRP!P"
+    header.write_text(literal)
+    expected = output()
+    assert expected.strip() == b"12 3LLRRP!P", expected
+    original = tx.manifest(folder)
+    session = tx.TransactionSession(tools, project, work / "ref-session")
+    for module, old, new, site, sites in (
+        ("app.prg", "a", "items", ["app.prg", 4, 9],
+         [("app.prg", line, col, 1) for line, col in [(4, 9), (5, 18), (8, 15), (9, 20), (9, 39)]]),
+        ("service.prg", "Bump", "Increment", None,
+         [("service.prg", 6, 10, 4), ("update.ch", 1, 33, 4)]),
+    ):
+        response = session.request(dict(op="plan", module=module, old=old, new=new, variable=site))
+        plan = response["plan"]
+        assert [e["site"] for e in plan["edits"]] == sites, plan["edits"]
+        if not site:
+            assert plan["edits"][1]["occurrences"] == 2
+        assert tx.manifest(folder) == original
+        generation = response["generation"]
+        for op in ("apply", "undo"):
+            result = session.request(dict(op=op, generation=generation, revision=plan["revision"]))
+            generation += 1
+            assert result["ready"] and result["generation"] == generation
+            fresh = tx.IndexSession(tools, project, work / (new + op))
+            fresh.refresh()
+            assert session.index == fresh.index
+            assert output() == expected
+        assert tx.manifest(folder) == original
+    print("OK FOR EACH @array, shared CH by-reference calls, cold index, executable and undo")
+
+
 def check(tools, work):
+    check_references(tools, work)
     folder = work / "app"
     folder.mkdir()
     project = folder / "demo.hbp"

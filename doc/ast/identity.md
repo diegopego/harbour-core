@@ -2734,3 +2734,35 @@ Dois contrastes reproduzíveis com -n -m -gh no mesmo procedimento:
 Os fragmentos verificam aceitação, estrutura e HRB. Não foram executados.
 A equivalência dos observadores não prova que toda referência tenha origem
 editável ou que o comportamento sobreviva a uma renomeação.
+
+### 92 — Referência ao array e ao elemento em uma regra compartilhada
+
+Hipótese: renomear a variável local a deve alcançar tanto FOR EACH x IN @a
+quanto o argumento de UPDATEFIRST a. A chamada de Bump gerada em dois
+PRGs deve exigir uma única edição na regra do cabeçalho aninhado.
+
+Primeiro controle em cópia de tests/ast/hooks/project. Com a regra abaixo,
+a tentativa de somar 10 ao argumento falhou em execução com BASE/1081.
+
+    #xcommand UPDATEFIRST <items> => Bump( @<items>[ 1 ] )
+
+ValType do argumento retornou A. Com -p, app.ppo mostrou Bump( @a ).
+Os colchetes delimitavam uma parte opcional do resultado. Para produzir
+a indexação literal, o teste usa a regra seguinte em update.ch:
+
+    #xcommand UPDATEFIRST <items> => Bump( @<items>\[ 1 \] )
+
+Com -p+ o PPT registrou UPDATEFIRST a expandido para Bump( @a[ 1 ] ).
+Para reproduzir os dois comportamentos sem diálogo de erro, executar
+python3 -B tests/ast/check_transactions.py no perfil da seção 89.
+Bump só soma quando recebe um número. Após o incremento no FOR EACH,
+a saída começa por 2 3 com a primeira regra e por 12 3 com a segunda.
+
+Na segunda versão, a troca de a por items editou cinco posições em
+app.prg, inclusive a captura na linha 8. O homônimo em leftside.prg
+ficou intacto. A troca de Bump por Increment editou a declaração em
+service.prg e uma origem em update.ch para duas chamadas. A validação
+comparou vínculos e HRBs segundo a seção 86. Após cada aplicação e
+desfazimento, a saída permaneceu 12 3LLRRP!P e o índice de rotinas
+coincidiu com uma sessão nova. O manifesto original voltou após cada undo.
+A segunda chamada, em Other, foi compilada e indexada, sem execução.
