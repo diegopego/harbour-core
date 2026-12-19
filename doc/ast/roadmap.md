@@ -5,6 +5,29 @@ fonte original de aplicações com vários .prg e .ch. Usar o PP, o parser e
 a resolução de símbolos do Harbour. Preservar as decisões do programador
 sobre traduções, configurações e isolamento de código dinâmico.
 
+## Política para aplicações novas e para a pesquisa
+
+Priorizar recursos e opções que tornem a intenção explícita e permitam
+diagnosticar erros durante a compilação. A compatibilidade integral com
+Clipper deixou de ser objetivo do perfil recomendado. Avaliar cada opção
+pelo efeito sobre diagnósticos, código gerado e comportamento na VM.
+A data de introdução e a aceitação de mais fontes não bastam para escolher
+uma opção. Registrar a decisão com uma contraprova no diário.
+
+- **Aplicações novas** — deixar `-ks` desligado (padrão, ou `-ks-` explícito).
+  Ver seção 99. Para texto, preferir operações explícitas de acordo com
+  a unidade pretendida, caractere ou byte.
+- **Migração** — propor alertas de compilação para práticas desaconselhadas,
+  com posição, motivo e alternativa. Distinguir o uso comprovado de uma
+  suspeita. Não presumir que esses alertas já existam.
+- **Análise de projetos existentes** — respeitar o perfil efetivo do autor.
+  Sinalizar opções desaconselhadas separadamente. Nunca trocar opções
+  silenciosamente para analisar, validar ou aplicar uma refatoração.
+- **Experimentos** — iniciar pelo perfil recomendado. Usar outros perfis
+  como contraprova de compatibilidade ou migração quando houver uma
+  pergunta específica. Separar seus resultados. Uma redução observada
+  só com opção desaconselhada não é meta de cobertura do perfil recomendado.
+
 ## Plano de consolidação
 
 Consulte o [estado atual](STATUS.md) para a revisão testada e a próxima

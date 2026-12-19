@@ -3011,3 +3011,47 @@ preservou vínculos e HRBs e manteve a saída 1068b c antes, depois e após
 undo. O manifesto original foi restaurado. O corpus inicial continua em
 460/656. Com os adicionais são 542/656, incluindo nove casos classificados
 por contraste de perfil. Restam 14 das 28 pendências da seção 91.
+
+### 99 — Critério de escolha do perfil e o caso de -ks
+
+Decisão de pesquisa de Diego. Para aplicações novas, priorizar construções
+com intenção explícita e erros detectáveis na compilação. Ao estudar
+práticas herdadas que se deseja abandonar, procurar um alerta de migração
+útil. A compatibilidade total com Clipper não determina o perfil recomendado.
+Preservar o perfil efetivo ao trabalhar sobre programas existentes.
+A [política do roteiro](roadmap.md#política-para-aplicações-novas-e-para-a-pesquisa)
+orienta os próximos ensaios. Não houve alteração dos padrões do compilador.
+
+O histórico em doc/oldnews.txt descreve strings como arrays de bytes.
+A ajuda atual de harbour -k? descreve atribuição indexada em todos os
+tipos. A seção 98 mostrou que a opção também afeta leituras. Para verificar
+se muda a geração de código, usar três PRGs separados em diretório temporário:
+
+    FUNCTION Literal( i )
+       RETURN "abc"[ i ]
+
+    FUNCTION Variable( i )
+       LOCAL c := "abc"
+       RETURN c[ i ]
+
+    PROCEDURE SetAt( a, i )
+       a[ i ] := 7
+       RETURN
+
+Compilar cada PRG com -n -m -w3 -gh no padrão, com -ks e com -ks-.
+Comparar os HRBs do mesmo PRG. Repetir SetAt com -gc2 em lugar de -gh.
+O padrão e -ks- rejeitaram a leitura literal com E0038. -ks aceitou.
+A leitura via variável passou sem aviso nos três casos, com HRBs idênticos.
+Na atribuição, padrão e -ks- produziram o mesmo HRB. Com -ks houve mudança
+de HB_P_PUSHLOCALNEAR para HB_P_PUSHLOCALREF na base antes de HB_P_ARRAYPOP.
+Ver [emissão da atribuição](../../include/hbexprb.c#L1508). A diferença
+de p-code não demonstra mudança de resultado para todo array.
+
+Manter -ks desligado para código novo. A opção relaxa uma verificação e
+não instala o operador na VM. Tratar a seção 98 como contraprova para
+projetos que adotam despacho escalar deliberadamente. Os 542/656 são a
+união histórica de perfis. Não se obtém a cobertura do perfil recomendado
+por simples subtração de sete regras, pois o corpus inclui outros perfis.
+Fica em aberto um alerta para a leitura via variável quando houver evidência
+do tipo e do contexto de despacho. Recusar toda indexação de variável
+atingiria também arrays e hashes legítimos.
