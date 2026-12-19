@@ -5,27 +5,88 @@ fonte original de aplicações com vários .prg e .ch. Usar o PP, o parser e
 a resolução de símbolos do Harbour. Preservar as decisões do programador
 sobre traduções, configurações e isolamento de código dinâmico.
 
-**Retomar em seguida** — comparar o índice de mensagens com as tabelas da
-VM em [classes.c](../../src/vm/classes.c) usando
-[os casos de herança](../../tests/ast/messages/models.prg).
-Partir do caso em que renomear só Especial:Valor mudou sete resultados
-sem erro de compilação. Repetir com a ordem das bases invertida e com
-Self, Super e classe-base qualificada. Verificar quais dados vêm da
-declaração expandida e quais só existem no despacho em execução.
+## Plano de consolidação
 
-## Caminho de volta ao objetivo
+Consulte o [estado atual](STATUS.md) para a revisão testada e a próxima
+ação. O [diário](identity.md) guarda hipóteses, reproduções e limites.
+As fases definem o que entregar. As etapas abaixo organizam o trabalho
+que produz evidências para as três fases.
 
-| Trabalho | Evidência já disponível | Próxima decisão |
-|---|---|---|
-| Rotinas e locais | [Índice](../../tests/ast/project_symbols.py) e prévia para rotinas, com origens e perfis | Ampliar a prévia depois de validar a cobertura dos consumidores. A busca de locais ainda não equivale a uma renomeação |
-| Métodos e propriedades | [Busca parcial](../../tests/ast/messages.py), homônimos e herança múltipla | Delimitar uma família de métodos e testar a preservação dos despachos antes de propor alterações |
-| Origem no PP | [Sonda](../../tests/ast/pp_flow.py) e teste de estado acumulado na seção 41 do [diário](identity.md) | Para os casos de classe que perderam a posição original, avaliar os pontos que alimentam -p+, com concatenação e conversão em string. Registrar entradas e saídas sem reimplementar o PP |
-| Contratos e hashes | [Contratos explícitos](../../tests/ast/shapes/source_contracts.py) e referências de campos | Reutilizar o índice para uma prévia por contrato com chaves literais, incluindo declarações em .ch |
-| Integração | [Fronteira dinâmica](boundary.md) e ensaios com hbhttpd | Validar prévias em cópias e conferir recompilação por perfil, diferenças e comportamento. Manter adesão opcional |
+| Fase | Critério de conclusão no escopo declarado |
+|---|---|
+| 1. Estrutura nativa | Classificar lacunas das reduções, demonstrar a origem física dos casos suportados e comparar o compilador instrumentado com o controle. Usar o PP, o léxico, as ações e a resolução do Harbour sem reconstruir a gramática no consumidor. |
+| 2. Índice incremental | Obter os mesmos vínculos de análises completas independentes após mudanças em PRGs, includes, perfis e exportações. Descartar atualizações parciais e medir estabilidade, memória e tempo por operação. |
+| 3. Refatoração transacional | Revisar diffs e rejeitar revisões obsoletas, preservar vínculos afetados e intactos, verificar HRBs e comportamento, recuperar falhas e desfazer sem apagar edições posteriores. |
 
-A entrega continua sendo uma ferramenta que permite revisar mudanças.
-As prévias atuais são experimentais. A comparação de HRBs não cobre
-clientes externos, perfis omitidos ou nomes construídos em execução.
+A aprovação do hbtest é uma evidência comum às fases. Para encerrar cada
+uma, registrar os casos cobertos, os contraexemplos e os limites conhecidos.
+O perfil ativo não abrange automaticamente clientes externos, ramos
+inativos ou nomes construídos em execução. A substituição é por arquivo.
+
+### Etapa 0 — Reproduzir a linha de base
+
+Registrar revisão, ambiente e produtos anteriores. Compilar em cópia
+limpa, executar hbtest e as cinco suítes do [STATUS](STATUS.md). Comparar
+os observadores versionados e regenerados e isolar qualquer divergência
+antes de mudar a semântica. Base reproduzida nas seções 86–91.
+
+### Etapa 1 — Classificar reduções ausentes
+
+Usar o [relatório do Bison](../../tests/ast/classify_reductions.py) e as
+tabelas do próprio parser. Separar casos aceitos, dependência de perfil,
+ações internas e diagnóstico. A seção 91 classifica as 196 ausências
+iniciais. Das 28 com aceitação em aberto, priorizar as que possam ocultar
+referências. Repetir a classificação se mudar a gramática.
+
+### Etapa 2 — Exercer referências difíceis
+
+Combinar módulos, cabeçalhos compartilhados e aninhados, classes geradas
+por comandos, blocos com captura e sombreamento, macros, argumentos por
+referência, rotinas públicas e estáticas e mudanças de perfil. Para cada
+caso, prever o trecho editável e os vínculos que devem permanecer intactos.
+Conferir PPT, eventos e HRBs conforme o caso. Em cópias, testar a recusa
+ou executar antes, depois e após desfazer. Ver [origens e papéis](../../tests/ast/check_hooks.py),
+[transações](../../tests/ast/check_transactions.py) e seções 76–81, 90 e 92.
+
+### Etapa 3 — Decompor a prévia HTTP
+
+Comparar cada [prévia aquecida](../../tests/ast/bench_session_preview.py)
+com uma completa. Medir cópia, perfil, dependências, compilação, resolução,
+edições simuladas, reanálise e comparação. Separar carga, atualização,
+consulta, aplicação e desfazimento. Registrar medianas e amostras. A meta
+experimental de 100 ms vale para atualização incremental. Ver seções 88 e 94.
+
+### Etapa 4 — Consolidar as garantias de escrita
+
+Partir da seção 86. Testar geração e revisão obsoletas, falha entre arquivos,
+interrupção durante aplicação e reversão, edição concorrente e falha de
+atualização do índice. Conferir o registro de recuperação, os bytes originais
+e os resultados de uma nova sessão. Distinguir o estado da escrita da
+disponibilidade do índice. Registrar o que exige intervenção do usuário.
+
+### Etapa 5 — Rever as evidências
+
+Atualizar o diário após descobertas duráveis e substituir o STATUS a cada
+marco. Antes de encerrar a consolidação, confrontar os resultados das etapas
+0–4 com os três critérios acima e listar explicitamente o que resta sem prova.
+Preservar [experimentos](../../experiments/README.md) fora do build normal.
+
+## Depois da consolidação
+
+- Herança e despacho. Comparar o índice de mensagens com as tabelas da
+  VM em [classes.c](../../src/vm/classes.c) usando
+  [os casos de herança](../../tests/ast/messages/models.prg).
+  Partir do caso em que renomear só Especial:Valor mudou sete resultados
+  sem erro de compilação. Repetir com a ordem das bases invertida e com
+  Self, Super e classe-base qualificada. Verificar quais dados vêm da
+  declaração expandida e quais só existem no despacho em execução.
+- Retomar [contratos de hashes](shapes.md) com identidade explícita,
+  [cópia e clonagem](copy.md), imutabilidade, registros, uniões e MATCH.
+- Avaliar políticas opcionais para [código dinâmico](boundary.md), Eval,
+  macros e PUBLIC/PRIVATE com níveis desligado, aviso e erro e exceções
+  por arquivo. Preservar a escolha do projeto sobre classes e bibliotecas.
+- Investigar atribuição e comparação parcial sob SET EXACT, a divisão
+  entre compilador e linter e o [custo dos diagnósticos](lint-cost.md).
 
 ## Investigações que podem avançar separadamente
 
