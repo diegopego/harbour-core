@@ -2970,3 +2970,44 @@ sem observação. Esses casos não demonstram que sejam inalcançáveis.
 
 O corpus original permanece em 460/656. Com os casos adicionais das
 seções 91 e 97 são 535/656. Das 28 pendências de aceitação restam 21.
+
+### 98 — Indexação de literais, perfil de compilação e despacho de []
+
+Hipótese: as sete ausências de VariableAt poderiam resultar de perda
+de referências na redução. Para discriminar rejeição e perda de vínculo,
+executar python3 -B tests/ast/classify_reductions.py no perfil da seção 89.
+Em cada caso V representa uma das sete expressões do teste.
+
+    FUNCTION Demo( n )
+       LOCAL i := 1
+       RETURN { V[ i ], {|| V[ n ] } }
+
+Com -n -m -gh, o controle emitiu E0038 para número, NIL, data, timestamp,
+string, bloco e lógico. Sem as regras padrão (-u) ambos os compiladores
+também rejeitaram os sete casos. Com -ks, com ou sem -u, as 14 compilações
+por compilador passaram. Cada par de HRBs coincidiu e cada fluxo mostrou
+duas reduções da regra correspondente (203–209). As posições na linha 3
+apontaram para os símbolos declarados, com captura apenas do parâmetro n.
+Em [hb_compExprNewArrayAt](../../include/hbexpra.c#L648), HB_SUPPORT_ARRSTR
+dispensa o teste HB_EA_ARRAY_AT sobre a base e mantém o teste do índice.
+
+A aceitação de "abc"[ i ] com -ks sugeria que bastaria a opção para ler
+o segundo caractere. A execução refutou essa previsão. Em uma prova com
+i igual a 2 e recuperação de erro por expressão, as sete bases produziram
+BASE/1068. A [VM](../../src/vm/hvm.c#L5381) tenta o operador de indexação
+antes de emitir o erro. A redução de string com índice numérico constante
+em [hbexprb.c](../../include/hbexprb.c#L1373) está sob #if 0 nesta revisão.
+
+Contraprova reproduzível em tests/ast/hooks/indexing com dois PRGs.
+Executar python3 -B tests/ast/check_transactions.py. A primeira chamada
+de ReadText( 3 ) captura o erro 1068. EnableText associa ao tipo CHARACTER
+uma classe com operador [] implementado por SubStr. A segunda chamada à
+mesma rotina imprime b e c, respectivamente para i e n. A escolha de
+retornar caracteres é da classe usada no teste. O exemplo não atribui
+essa semântica à opção -ks nem cobre outros operadores instalados pela aplicação.
+
+Cada uma das duas renomeações editou a declaração e o uso esperado,
+preservou vínculos e HRBs e manteve a saída 1068b c antes, depois e após
+undo. O manifesto original foi restaurado. O corpus inicial continua em
+460/656. Com os adicionais são 542/656, incluindo nove casos classificados
+por contraste de perfil. Restam 14 das 28 pendências da seção 91.

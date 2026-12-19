@@ -72,6 +72,30 @@ def contextual(work):
     return observed
 
 
+def indexed_literals(work):
+    """Separate compiler acceptance from VM support for the indexed value."""
+    source = work / "indexed.prg"
+    values = ('1', 'NIL', '0d20260101', 't"2026-01-01 01:02"', '"abc"', '{|| 1 }', '.T.')
+    covered = set()
+    for rule, value in enumerate(values, 203):
+        line = f"   RETURN {{ {value}[ i ], {{|| {value}[ n ] }} }}"
+        source.write_text("FUNCTION Demo( n )\n   LOCAL i := 1\n" + line + "\n")
+        for flags in ([], ["-u"]):
+            args = [source.name, "-n", "-m", *flags]
+            if observe(work, work, args, set(), optional=True):
+                raise AssertionError(("unexpected acceptance without -ks", value, flags))
+            observe(work, work, [*args, "-ks"], covered)
+            events = [json.loads(row) for row in (work / "module.jsonl").read_bytes().splitlines()]
+            assert sum(e["event"] == "syntax" and e["rule"] == rule for e in events) == 2
+            sources = {e["id"]: e for e in events if e["event"] == "source"}
+            symbols = {e["name"]: e["symbol"] for e in events if e["event"] == "declaration"}
+            uses = [(sources[e["origin"]]["column"], e["symbol"], e["captured"])
+                    for e in events if e["event"] == "binding" and sources[e["origin"]]["line"] == 3]
+            assert uses == [(line.index("[ i ]") + 2, symbols["I"], False),
+                            (line.index("[ n ]") + 2, symbols["N"], True)], (value, flags, uses)
+    return covered
+
+
 def trials(work):
     accepted = set()
     examples = [
@@ -130,7 +154,8 @@ def trials(work):
             assert len(origins) == 2 and 0 not in origins
             assert origins <= {syntax[e["children"][0]]["origin"] for e in syntax.values()
                                if e["rule"] == rule}, (name, flags)
-    return accepted | standard | raw, {611, 210}
+    indexed = indexed_literals(work)
+    return accepted | standard | raw | indexed, {611, 210, *range(203, 210)}
 
 
 def category(i, name, rhs, accepted, profiles):

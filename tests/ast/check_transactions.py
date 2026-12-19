@@ -145,7 +145,35 @@ def check_contextual(tools, work):
     print("OK contextual STEP and TO, FOR delimiters, NEXT, executable and undo in both profiles")
 
 
+def check_indexed_text(tools, work):
+    folder = work / "indexing"
+    shutil.copytree(ROOT / "tests/ast/hooks/indexing", folder, ignore=shutil.ignore_patterns(".hbmk"))
+    project = folder / "index.hbp"
+
+    def output():
+        exe = work / "indexed_text"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work).strip()
+
+    # The first call catches BASE/1068. The same code runs again with [] installed.
+    assert output() == b"1068b c"
+    original = tx.manifest(folder)
+    for name, new, declaration, use in (("n", "position", (12, 20), (14, 25)),
+                                        ("i", "offset", (13, 9), (15, 18))):
+        args = "use.prg", name, new, ("use.prg", *declaration)
+        plan = tx.validate(tools, project, *args)[0]
+        assert [e["site"] for e in plan["edits"]] == [
+            ("use.prg", *declaration, 1), ("use.prg", *use, 1)]
+        rid = plan["revision"]
+        tx.execute(tools, project, rid, *args)
+        assert output() == b"1068b c"
+        tx.execute(None, project, rid, undo=True)
+        assert tx.manifest(folder) == original and output() == b"1068b c"
+    print("OK -ks string indexes, captured parameter, scalar operator dispatch and undo")
+
+
 def check(tools, work):
+    check_indexed_text(tools, work)
     check_contextual(tools, work)
     check_class_profile(tools, work)
     check_references(tools, work)
