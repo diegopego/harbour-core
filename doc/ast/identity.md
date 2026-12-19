@@ -2768,3 +2768,70 @@ comparou vínculos e HRBs segundo a seção 86. Após cada aplicação e
 desfazimento, a saída permaneceu 12 3LLRRP!P e o índice de rotinas
 coincidiu com uma sessão nova. O manifesto original voltou após cada undo.
 A segunda chamada, em Other, foi compilada e indexada, sem execução.
+
+### 93 — Diretivas que instalam diretivas e o instante da expansão
+
+Hipótese: é possível escolher em qual nível uma regra captura um nome e
+em qual nível o PP expande um valor dinâmico. Há precedentes em
+[pp.txt](../pp.txt#L535), em [match.ch](../../tests/ast/ppmatch/match.ch#L17)
+e no [ChangeLog de 27/06/2008](../../ChangeLog.txt#L183187). Este último
+registra uma correção para #command que gera #translate.
+
+Contraprova no Harbour de controle 867e3ca90a. Em pasta temporária,
+copiar as linhas 551–559 de doc/pp.txt para exact.prg e executar
+harbour exact.prg -gh -p+ -q0. Com os dois pontos e vírgulas após a
+seta, o PPT mostrou uma diretiva indireta terminada antes de QOut.
+MYCMD Hello expandiu para vazio e houve E0030 em '#'. Trocando apenas
+;; por ; no fim da linha, MYCMD Hello gerou QOut com "Hello".
+O texto histórico discute propostas. Essa diferença vale para o exemplo
+ensaiado, sem implicar uma substituição geral de separadores.
+
+Exemplo reduzido que funciona sem alterações no compilador:
+
+    #xcommand FACTORY <!cmd!> => #xcommand <cmd> \<!fn!> => #xtranslate RUN( \\\<arg> ) => \<fn>( \\\<arg>, __LINE__ )
+    #xtranslate VIA( <x> ) => RUN( <x> )
+    PROCEDURE Main()
+    FACTORY INSTALL
+    INSTALL Show
+    VIA( 42 )
+    VIA( 99 )
+    RETURN
+
+FACTORY captura INSTALL. A regra instalada captura Show. A tradução
+gerada captura o argumento só quando VIA produz RUN. Para adiar mais
+um nível, proteger cada barra e cada abertura de marcador. O teste
+acrescenta três comandos geradores externos. As sete escolhas independentes
+de prefixo com ou sem x deram 128 combinações. Os nomes foram escritos
+por extenso. A equivalência observada não se estende às abreviações.
+
+Spike local experiment/spike-pp-counter em 32226e8c55. Compilar como na
+seção 89 e passar o caminho absoluto do Harbour de controle a cada script:
+
+    python3 -B tests/ast/check_pp_counter.py "$CONTROLE"
+    python3 -B tests/ast/check_pp_indirect.py "$CONTROLE"
+
+O spike acrescenta um inteiro sem sinal por estado, zerado em hb_pp_reset,
+e um DYNVAL que devolve o valor anterior ao incremento. Não introduz API
+de callbacks. O hbtest passou nas 5.033 verificações. Na matriz ampliada,
+__LINE__ gerou 9 e 10 nos dois compiladores. __COUNTER__ gerou 0 e 1 no
+spike. HRBs idênticos entre variantes de cada cenário. A prova em CLP
+também comparou o HRB com literais no controle mantendo arquivos e linhas.
+
+O contador avança por expansão. Um include aninhado continuou a sequência,
+o ramo inativo não consumiu valor e o módulo seguinte recomeçou do zero.
+Uma captura descartada pelo comando já havia consumido um valor.
+Em PAIR ; OutStd( __COUNTER__ ), a definição à direita obteve 0 antes
+de PAIR gerar duas ocorrências à esquerda, que receberam 1 e 2.
+O ciclo externo volta às definições após substituições. Há também ciclos
+internos. hb_pp_processCommand pôde encadear TWICE INDIRECT antes da
+tradução de INDIRECT, duplicando a grafia. Quando uma tradução gerou
+o mesmo texto, TWICE recebeu o número já calculado e duplicou o valor.
+
+Na adaptação de contador/fase.prg, a captura textual deu "ALVO" e "0".
+Com GRAVAR gerando #undef e #define, o encadeamento imediato armazenou
+__COUNTER__ e duas leituras deram 0 e 1. O separador antes de GRAVAR
+permitiu armazenar o literal 2 e as duas leituras deram 2. Para a
+refatoração, conservar a origem de cada captura e a ordem das substituições.
+O contador não é uma identidade estável entre revisões. Não houve integração
+na consolidação, teste de estouro ou garantia de compatibilidade com usos
+anteriores do nome.
