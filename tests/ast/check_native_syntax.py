@@ -155,6 +155,7 @@ def corpus(work):
     total = int(re.search(r"#define YYNRULES\s+(\d+)", parser)[1])
     print("Observed", len(rules), "distinct Bison reductions of", total, "numbered rules")
     print("Unobserved rule numbers", sorted(set(range(1, total + 1)) - rules))
+    return set(range(1, total + 1)) - rules
 
 
 if __name__ == "__main__":
