@@ -2872,3 +2872,31 @@ de mediana e o desfazimento 4,613 ms. O manifesto original voltou em
 cada ciclo. Esses tempos excluem a construção das ferramentas, a criação
 do plano inicial e o refresh de uma sessão de escrita. O servidor não
 foi executado. A meta de 100 ms continua restrita à atualização incremental.
+
+### 95 — Custo de consumir o fluxo do compilador
+
+Hipótese: a decodificação por registro explica boa parte dos 51 ms da
+seção 94. Repetir python3 -B tests/ast/bench_session_preview.py com o
+perfil da seção 89. As medições envolvem funções inteiras por módulo
+para evitar um cronômetro por registro. O tempo restante em trial scan
+inclui validação de entradas, montagem do índice e liberação de objetos.
+
+Em 12 prévias, antes da alteração, leitura e separação das linhas levaram
+1,486 ms, JSON 29,048 ms, seleção 6,541 ms e coleta dos fatos 1,374 ms
+(medianas). Uma comparação alternada de 16 execuções por opção deu
+29,81 ms para JSON a partir de bytes e 23,67 ms convertendo antes para
+UTF-8. O ensaio alternado usou uma lista intermediária de strings.
+
+A versão mantida converte uma linha por vez com surrogatepass, evitando
+detectar a codificação a cada registro. O contrato é o JSONL UTF-8 do
+compilador. Continuam a verificação de início e commit e o repasse dos
+bytes originais ao resolvedor. Para repetir o controle, usar json.loads(line)
+em decode_stream com a mesma instrumentação em cópia temporária.
+
+Na versão final, as medianas de 12 prévias foram 1,459 ms de leitura e
+separação, 24,418 ms de JSON, 5,387 ms de seleção e 1,222 ms de coleta.
+Total de 114,865 ms, incluindo 47,802 ms nos subprocessos do compilador.
+Todos os planos coincidiram com a prévia completa. Não atribuir toda
+a diferença de tempo total ao JSON. Em 200 atualizações por cenário,
+check_index_scale.py mediu 11,43 ms em 12 módulos e 44,32 ms no XHB,
+com equivalência às referências completas.

@@ -82,36 +82,51 @@ class ScanCache:
         self.rebuilt.append(module)
         log.unlink(missing_ok=True)
         compile_unit()
-        data = log.read_bytes()
-        lines = data.splitlines(keepends=True)
-        events = [json.loads(line) for line in lines]
-        if (not events or events[0] != {"version": 6, "event": "begin"} or
-                events[-1]["event"] != "commit"):
-            raise ValueError("expected committed compiler stream v6")
+        data, lines = read_stream(log)
+        events = decode_stream(lines)
         paths = {(folder / e["file"]).resolve(strict=True) for e in events if e["event"] == "input"}
         if (folder / module).resolve() not in paths:
             raise ValueError("missing compiler input for " + module)
         volatile = any(e["event"] == "clock" for e in events)
-        if self.compact:
-            # Forward original records byte for byte. The Harbour resolver only
-            # consumes routines and their call sites. Keep all roles for the planner.
-            ids = {e["origin"] for e in events if e["event"] in ("routineUse", "routine")}
-            data = b"".join(line for line, e in zip(lines, events)
-                            if e["event"] in ("begin", "commit", "routineUse", "routine")
-                            or (e["event"] == "source" and e["id"] in ids))
-        public = b"".join(line for line, e in zip(lines, events)
-                          if e["event"] in ("begin", "commit") or
-                          (e["event"] == "routine" and e["kind"] == "public"))
-        # Keep only sources referenced by the planner, never expression trees.
-        kinds = ("routine", "role", "declaration", "binding")
-        ids = {e["origin"] for e in events if e["event"] in kinds}
-        events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
+        data, public, events = select_records(data, lines, events, self.compact)
         unit = Unit({p: self.digest(p) for p in paths}, data, public, collect(events))
         if volatile:
             self.units.pop(module, None)
         else:
             self.units[module] = unit
         return unit
+
+
+def read_stream(log):
+    data = log.read_bytes()
+    return data, data.splitlines(keepends=True)
+
+
+def decode_stream(lines):
+    # The compiler emits UTF-8 JSONL. Avoid detecting an encoding per record.
+    events = [json.loads(line.decode("utf-8", "surrogatepass")) for line in lines]
+    if (not events or events[0] != {"version": 6, "event": "begin"} or
+            events[-1]["event"] != "commit"):
+        raise ValueError("expected committed compiler stream v6")
+    return events
+
+
+def select_records(data, lines, events, compact):
+    if compact:
+        # Forward original records byte for byte. The Harbour resolver only
+        # consumes routines and their call sites. Keep all roles for the planner.
+        ids = {e["origin"] for e in events if e["event"] in ("routineUse", "routine")}
+        data = b"".join(line for line, e in zip(lines, events)
+                        if e["event"] in ("begin", "commit", "routineUse", "routine")
+                        or (e["event"] == "source" and e["id"] in ids))
+    public = b"".join(line for line, e in zip(lines, events)
+                      if e["event"] in ("begin", "commit") or
+                      (e["event"] == "routine" and e["kind"] == "public"))
+    # Keep only sources referenced by the planner, never expression trees.
+    kinds = ("routine", "role", "declaration", "binding")
+    ids = {e["origin"] for e in events if e["event"] in kinds}
+    events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
+    return data, public, events
 
 
 def project_unit(module, number, events, location):

@@ -42,6 +42,10 @@ def measure(session, request):
          patch.object(reader, "scan", timed(reader.scan, "initial scan")), \
          patch.object(reader, "plan_copy", timed(reader.plan_copy, "plan and edit")), \
          patch.object(rp, "scan", timed(rp.scan, "trial scan", "compare")), \
+         patch.object(rp, "read_stream", timed(rp.read_stream, "read and split")), \
+         patch.object(rp, "decode_stream", timed(rp.decode_stream, "decode JSON")), \
+         patch.object(rp, "select_records", timed(rp.select_records, "select records")), \
+         patch.object(rp, "project_unit", timed(rp.project_unit, "collect facts")), \
          patch.object(rp, "run", run):
         start = last = perf_counter()
         response = session.request(request)
