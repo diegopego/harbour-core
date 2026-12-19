@@ -19,7 +19,7 @@
   Quatro PRGs e dois CHs. A regra com colchetes sem escape passou o array
   inteiro. Com escape, passou o elemento. Cinco edições da variável e duas
   da rotina, saída preservada e índice igual ao de sessão nova após apply/undo.
-- Spike isolado experiment/spike-pp-counter em 32226e8c55, seção 93.
+- Spike 32226e8c55 reproduzido por bash experiments/pp/counter/run.sh (seção 93).
   128 combinações de diretivas por cenário. Sem integração do contador.
 - Seção 94, base 867e3ca90a com bench_session_preview.py. Mediana de 12
   prévias HTTP 120,914 ms, incluindo 51,166 ms de reanálise fora dos

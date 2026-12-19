@@ -1,0 +1,38 @@
+diff --git a/include/hbpp.h b/include/hbpp.h
+index 84f4207013..6043aba12e 100644
+--- a/include/hbpp.h
++++ b/include/hbpp.h
+@@ -670,4 +670,5 @@ typedef struct
+    HB_SIZE ( * pOriginFunc )( void *, const char *, int, HB_SIZE, HB_SIZE );
+ #endif
++   unsigned int counter;
+ }
+ HB_PP_STATE, * PHB_PP_STATE;
+diff --git a/src/pp/ppcore.c b/src/pp/ppcore.c
+index 1ef4787e27..9ce4e997f9 100644
+--- a/src/pp/ppcore.c
++++ b/src/pp/ppcore.c
+@@ -4513,4 +4513,11 @@ static PHB_PP_TOKEN *  hb_pp_patternStuff( PHB_PP_STATE pState,
+             pResultPtr = &( *pResultPtr )->pNext;
+          }
++         else if( hb_pp_tokenValueCmp( pResultPattern, "__COUNTER__", HB_PP_CMP_CASE ) )
++         {
++            char value[ 32 ];
++            hb_snprintf( value, sizeof( value ), "%u", pState->counter++ );
++            *pResultPtr = hb_pp_tokenNew( value, strlen( value ), 0, HB_PP_TOKEN_NUMBER );
++            pResultPtr = &( *pResultPtr )->pNext;
++         }
+          else if( hb_pp_tokenValueCmp( pResultPattern, "__LINE__", HB_PP_CMP_CASE ) )
+          {
+@@ -5985,4 +5992,5 @@ void hb_pp_reset( PHB_PP_STATE pState )
+    pState->fError        = HB_FALSE;
+    pState->iErrors       = 0;
++   pState->counter       = 0;
+    pState->iLineTot      = 0;
+    pState->fEscStr       = HB_FALSE;
+@@ -6132,4 +6140,5 @@ void hb_pp_initDynDefines( PHB_PP_STATE pState, HB_BOOL fArchDefs )
+    hb_pp_addDefine( pState, "__TIMESTAMP__", szResult );
+
++   hb_pp_addDefine( pState, "__COUNTER__", &s_pp_dynamicResult );
+    hb_pp_addDefine( pState, "__FILE__", &s_pp_dynamicResult );
+    hb_pp_addDefine( pState, "__LINE__", &s_pp_dynamicResult );

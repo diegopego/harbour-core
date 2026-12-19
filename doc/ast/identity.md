@@ -2804,11 +2804,14 @@ acrescenta três comandos geradores externos. As sete escolhas independentes
 de prefixo com ou sem x deram 128 combinações. Os nomes foram escritos
 por extenso. A equivalência observada não se estende às abreviações.
 
-Spike local experiment/spike-pp-counter em 32226e8c55. Compilar como na
-seção 89 e passar o caminho absoluto do Harbour de controle a cada script:
+O [experimento preservado](../../experiments/pp/counter/README.md) reproduz
+o spike local experiment/spike-pp-counter em 32226e8c55. A partir da raiz:
 
-    python3 -B tests/ast/check_pp_counter.py "$CONTROLE"
-    python3 -B tests/ast/check_pp_indirect.py "$CONTROLE"
+    bash experiments/pp/counter/run.sh
+
+A reprodução usou duas cópias limpas de 867e3ca90a. O patch aplicado
+recriou include/hbpp.h e src/pp/ppcore.c byte a byte como no spike.
+Os testes passaram sem consultar o branch do experimento.
 
 O spike acrescenta um inteiro sem sinal por estado, zerado em hb_pp_reset,
 e um DYNVAL que devolve o valor anterior ao incremento. Não introduz API
