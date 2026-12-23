@@ -3588,7 +3588,7 @@ PHB_ITEM hb_socketGetHosts( const char * szAddr, int af )
          iCount = 0;
          while( ai )
          {
-            char * szResult = hb_socketAddrGetName( res->ai_addr, ( unsigned ) res->ai_addrlen );
+            char * szResult = hb_socketAddrGetName( ai->ai_addr, ( unsigned ) ai->ai_addrlen );
             if( szResult )
             {
                int i;
@@ -3738,6 +3738,7 @@ char * hb_socketGetHostName( const void * pSockAddr, unsigned len )
             freeaddrinfo( res );
          }
          hb_vmLock();
+         hb_xfree( szAddr );
       }
 #else /* ! HB_HAS_ADDRINFO */
       struct hostent * he = NULL;
@@ -4198,6 +4199,7 @@ PHB_ITEM hb_socketGetIFaces( int af, HB_BOOL fNoAliases )
                }
                while( pAdapter );
             }
+            hb_xfree( pAdapterInfo );
          }
       }
       else

@@ -1595,7 +1595,7 @@ int hb_fsProcessRun( const char * pszFileName,
                else if( ( fds[ nfds ].revents & ( POLLHUP | POLLNVAL | POLLERR ) ) != 0 )
                {
                   hb_fsClose( hStdin );
-                  hStderr = FS_ERROR;
+                  hStdin = FS_ERROR;
                }
             }
          }

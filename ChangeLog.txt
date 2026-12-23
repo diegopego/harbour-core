@@ -7,6 +7,53 @@
    Entries may not always be in chronological/commit order.
    See license at the end of file. */
 
+2026-12-24 00:14 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl)
+  * src/rtl/gtcgi/gtcgi.c
+    ! fixed column calculation after console output when terminal used
+      code page with character instead of byte oriented indexes.
+    * added protection against zero-length console output in 3-rd party code.
+    * simplified hb_gt_cgi_WriteAtW().
+
+  * src/rtl/gtxwc/gtxwc.c
+    ! fixed operator precedence in setting shapes for HB_BOXCH_RC_BUTTON_C[LR]
+      characters.
+    ! check if pointer returned by XGetVisualInfo() is not NULL before
+      calling XFree().
+    ! fixed 2 bugs in hb_gt_xwc_GetColormapSize(): wrong checkTable index in
+      for() loop and ignored color with index 0.
+    ! fixed utf-8 detection.
+    * to make code more readable clear static variable s_wnd in
+      hb_gt_xwc_Exit().
+
+  * src/rtl/hbdyn.c
+    ! fixed float parameter passing on 64-bit platforms.
+    ! fixed double parameter passing on big endian 64-bit platforms.
+
+  * src/rtl/hbproces.c
+    ! fixed c&p typo (hStderr instead of hStdin) in *nix version of
+      hb_fsProcessRun().
+
+  * src/rtl/hbsocket.c
+    ! fixed hb_socketGetHosts() on platforms where getaddrinfo() is used.
+      Only the first address was processed.
+    ! fixed memory leak in hb_socketGetHostName() on platforms where
+      getaddrinfo() is used.
+    ! fixed memory leak in hb_socketGetIFaces() in MS-Windows builds.
+
+  * src/vm/hvm.c
+    ! fixed wrongly declared pFuncSym variable in hb_vmFindFuncSym().
+      By mistake it was static variable instead of local one.
+
+  * src/vm/memvars.c
+    ! added protection against corrupted .mem files which have length
+      of string with trailing 0-byte set to 0.
+    % do not call hb_fileRead() when 0-length string is decoded.
+
+  * src/vm/runner.c
+    * cleaned two conditions checking the size of loaded .hrb file.
+
+  ; many thanks to Itamar M. Lins Jr. who reported above problems.
+
 2026-12-23 00:42 UTC+0100 Aleksander Czajczynski (hb fki.pl)
   * src/vm/macro.c
     ! fix invalid free in hb_macroTextSymbol() caused by such code:

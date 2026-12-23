@@ -115,7 +115,7 @@ static HB_BOOL hb_hrbReadValue( const char * szBody, HB_SIZE nBodySize, HB_SIZE 
 {
    HB_TRACE( HB_TR_DEBUG, ( "hb_hrbReadValue(%p,%" HB_PFS "u,%p,%p)", ( const void * ) szBody, nBodySize, ( void * ) pnBodyOffset, ( void * ) pulValue ) );
 
-   if( *pnBodyOffset + 4 < nBodySize )
+   if( *pnBodyOffset + 4 <= nBodySize )
    {
       *pulValue = HB_PCODE_MKLONG( szBody + *pnBodyOffset );
       *pnBodyOffset += 4;
@@ -139,7 +139,7 @@ static char * hb_hrbReadId( const char * szBody, HB_SIZE nBodySize, HB_SIZE * pn
 
    do
    {
-      if( *pnBodyOffset > nBodySize )
+      if( *pnBodyOffset >= nBodySize )
          return NULL;
    }
    while( szBody[ ( *pnBodyOffset )++ ] );
@@ -337,7 +337,7 @@ static PHRB_BODY hb_hrbLoad( const char * szHrbBody, HB_SIZE nBodySize, HB_USHOR
       pHrbBody->pDynFunc = NULL;
       pHrbBody->pModuleSymbols = NULL;
       if( ! hb_hrbReadValue( szHrbBody, nBodySize, &nBodyOffset, &pHrbBody->ulSymbols ) ||
-            pHrbBody->ulSymbols == 0 )
+          pHrbBody->ulSymbols == 0 )
       {
          hb_hrbUnLoad( pHrbBody );
          hb_errRT_BASE( EG_CORRUPTION, 9996, NULL, HB_ERR_FUNCNAME, 0 );

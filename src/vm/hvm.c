@@ -7735,7 +7735,7 @@ HB_BOOL hb_vmFindModuleSymbols( PHB_SYMB pSym, PHB_SYMB * pSymbols,
 
 PHB_SYMB hb_vmFindFuncSym( const char * szFuncName, void * hDynLib )
 {
-   static PHB_SYMB pFuncSym = NULL;
+   PHB_SYMB pFuncSym = NULL;
 
    if( szFuncName )
    {

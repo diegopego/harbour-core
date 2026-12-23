@@ -254,64 +254,99 @@ static void hb_gt_cgi_conPos( PHB_GTCGI pGTCGI, int iRow, int iCol )
 static void hb_gt_cgi_conOut( PHB_GT pGT, const char * szText, HB_SIZE nLength,
                               PHB_CODEPAGE cdpHost, PHB_CODEPAGE cdpTerm )
 {
+   char * pBufFree = NULL;
    PHB_GTCGI pGTCGI = HB_GTCGI_GET( pGT );
 
    if( cdpTerm && cdpHost && cdpTerm != cdpHost )
    {
-      HB_SIZE nLen = nLength, nBufSize = 0;
-      char * pBuf = NULL;
-      const char * buffer = hb_cdpnDup3( szText, nLen,
-                                         NULL, &nLen,
-                                         &pBuf, &nBufSize,
-                                         cdpHost, cdpTerm );
-      hb_gt_cgi_termOut( pGTCGI, buffer, nLen );
-      if( pBuf )
-         hb_xfree( pBuf );
+      HB_SIZE nBufSize = 0;
+      szText = hb_cdpnDup3( szText, nLength, NULL, &nLength,
+                            &pBufFree, &nBufSize, cdpHost, cdpTerm );
    }
-   else
-      hb_gt_cgi_termOut( pGTCGI, szText, nLength );
+   hb_gt_cgi_termOut( pGTCGI, szText, nLength );
 
-   while( nLength-- )
+   if( cdpTerm && HB_CDP_ISCHARIDX( cdpTerm ) )
    {
-      switch( *szText++ )
+      HB_SIZE nIndex = 0;
+      HB_WCHAR wc;
+
+      while( HB_CDPCHAR_GET( cdpTerm, szText, nLength, &nIndex, &wc ) )
       {
-         case HB_CHAR_BEL:
-            break;
+         switch( wc )
+         {
+            case HB_CHAR_BEL:
+               break;
 
-         case HB_CHAR_BS:
-            if( pGTCGI->iCol )
-               pGTCGI->iCol--;
-            break;
+            case HB_CHAR_BS:
+               if( pGTCGI->iCol )
+                  pGTCGI->iCol--;
+               break;
 
-         case HB_CHAR_LF:
-            pGTCGI->iRow++;
-            break;
+            case HB_CHAR_LF:
+               pGTCGI->iRow++;
+               break;
 
-         case HB_CHAR_CR:
-            pGTCGI->iCol = 0;
-            break;
+            case HB_CHAR_CR:
+               pGTCGI->iCol = 0;
+               break;
 
-         default:
-            ++pGTCGI->iCol;
+            default:
+               ++pGTCGI->iCol;
+         }
       }
    }
+   else
+   {
+      while( nLength-- )
+      {
+         switch( *szText++ )
+         {
+            case HB_CHAR_BEL:
+               break;
+
+            case HB_CHAR_BS:
+               if( pGTCGI->iCol )
+                  pGTCGI->iCol--;
+               break;
+
+            case HB_CHAR_LF:
+               pGTCGI->iRow++;
+               break;
+
+            case HB_CHAR_CR:
+               pGTCGI->iCol = 0;
+               break;
+
+            default:
+               ++pGTCGI->iCol;
+         }
+      }
+   }
+
+   if( pBufFree )
+      hb_xfree( pBufFree );
+
    HB_GTSUPER_SETPOS( pGT, pGTCGI->iRow, pGTCGI->iCol );
 }
 
 static void hb_gt_cgi_WriteCon( PHB_GT pGT, const char * szText, HB_SIZE nLength )
 {
-   hb_gt_cgi_conOut( pGT, szText, nLength, HB_GTSELF_HOSTCP( pGT ), HB_GTSELF_TERMCP( pGT ) );
+   if( nLength > 0 )
+      hb_gt_cgi_conOut( pGT, szText, nLength, HB_GTSELF_HOSTCP( pGT ), HB_GTSELF_TERMCP( pGT ) );
 }
 
 static void hb_gt_cgi_WriteConW( PHB_GT pGT, const HB_WCHAR * szTextW, HB_SIZE nLength )
 {
-   PHB_CODEPAGE cdpTerm = HB_GTSELF_TERMCP( pGT );
-   HB_SIZE nSize = hb_cdpU16AsStrLen( cdpTerm, szTextW, nLength, 0 );
-   char * buffer = ( char * ) hb_xgrab( nSize );
+   if( nLength > 0 )
+   {
+      PHB_CODEPAGE cdpTerm = HB_GTSELF_TERMCP( pGT );
+      HB_SIZE nSize = hb_cdpU16AsStrLen( cdpTerm, szTextW, nLength, 0 );
+      char * buffer = ( char * ) hb_xgrab( nSize );
 
-   hb_cdpU16ToStr( cdpTerm, HB_CDP_ENDIAN_NATIVE, szTextW, nLength, buffer, nSize );
-   hb_gt_cgi_conOut( pGT, buffer, nSize, NULL, NULL );
-   hb_xfree( buffer );
+      hb_cdpU16ToStr( cdpTerm, HB_CDP_ENDIAN_NATIVE, szTextW, nLength, buffer, nSize );
+      hb_gt_cgi_conOut( pGT, buffer, nSize, NULL, cdpTerm );
+      hb_xfree( buffer );
+   }
 }
 
 static void hb_gt_cgi_WriteAt( PHB_GT pGT, int iRow, int iCol, const char * szText, HB_SIZE nLength )
@@ -322,17 +357,11 @@ static void hb_gt_cgi_WriteAt( PHB_GT pGT, int iRow, int iCol, const char * szTe
 
 static void hb_gt_cgi_WriteAtW( PHB_GT pGT, int iRow, int iCol, const HB_WCHAR * szTextW, HB_SIZE nLength )
 {
-   PHB_CODEPAGE cdpTerm = HB_GTSELF_TERMCP( pGT );
-   HB_SIZE nSize = hb_cdpU16AsStrLen( cdpTerm, szTextW, nLength, 0 );
-   char * buffer = ( char * ) hb_xgrab( nSize );
-
-   hb_cdpU16ToStr( cdpTerm, HB_CDP_ENDIAN_NATIVE, szTextW, nLength, buffer, nSize );
    hb_gt_cgi_conPos( HB_GTCGI_GET( pGT ), iRow, iCol );
-   hb_gt_cgi_conOut( pGT, buffer, nSize, NULL, NULL );
-   hb_xfree( buffer );
+   hb_gt_cgi_WriteConW( pGT, szTextW, nLength );
 }
 
-#else /* HB_GT_CGI_RAWOUTPUT */
+#else /* ! HB_GT_CGI_RAWOUTPUT */
 
 static void hb_gt_cgi_Redraw( PHB_GT pGT, int iRow, int iCol, int iSize )
 {
@@ -420,7 +449,7 @@ static void hb_gt_cgi_Refresh( PHB_GT pGT )
    HB_GTSUPER_REFRESH( pGT );
 }
 
-#endif /* HB_GT_CGI_RAWOUTPUT */
+#endif /* ! HB_GT_CGI_RAWOUTPUT */
 
 /* *********************************************************************** */
 

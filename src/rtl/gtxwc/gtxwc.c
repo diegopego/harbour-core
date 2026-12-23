@@ -1195,7 +1195,7 @@ static HB_BOOL hb_gt_xwc_DefineBoxChar( PXWND_DEF wnd, HB_USHORT usCh, XWC_CharT
 
          case HB_BOXCH_RC_BUTTON_CL:
             size = hb_gt_xwc_DefineBoxButtonL( segs, cellx, celly );
-            yy = celly - 2 / 3;
+            yy = ( celly - 2 ) / 3;
             xx = cellx - 4;
             if( yy > xx )
                yy = xx;
@@ -1224,7 +1224,7 @@ static HB_BOOL hb_gt_xwc_DefineBoxChar( PXWND_DEF wnd, HB_USHORT usCh, XWC_CharT
 
          case HB_BOXCH_RC_BUTTON_CR:
             size = hb_gt_xwc_DefineBoxButtonR( segs, cellx, celly );
-            yy = celly - 2 / 3;
+            yy = ( celly - 2 ) / 3;
             xx = cellx - 4;
             if( yy > xx )
                yy = xx;
@@ -3548,11 +3548,14 @@ static int hb_gt_xwc_GetColormapSize( PXWND_DEF wnd )
                                            DefaultScreen( wnd->dpy ) ) );
    visInfoPtr = XGetVisualInfo( wnd->dpy, ( long ) VisualIDMask,
                                 &visInfo, &nItems );
-   if( nItems >= 1 )
+   if( visInfoPtr )
    {
-      iCMapSize = visInfoPtr->colormap_size;
+      if( nItems >= 1 )
+      {
+         iCMapSize = visInfoPtr->colormap_size;
+      }
+      XFree( ( char * ) visInfoPtr );
    }
-   XFree( ( char * ) visInfoPtr );
 
    return iCMapSize;
 }
@@ -3578,7 +3581,6 @@ static HB_BOOL hb_gt_xwc_AllocColor( PXWND_DEF wnd, XColor * pColor )
        * with ideas from David Tong's "noflash" library ;-)
        */
       int     i, iClosestColor;
-      double  dDiff, dDistance;
       XColor *colorTable;
       HB_BYTE *checkTable;
 
@@ -3610,13 +3612,15 @@ static HB_BOOL hb_gt_xwc_AllocColor( PXWND_DEF wnd, XColor * pColor )
          dClosestColorDist = 1e20;
          for( i = 0; i < iCMapSize; i++ )
          {
-            if( ! checkTable[ iClosestColor ] )
+            if( ! checkTable[ i ] )
             {
                /*
                 * Use Euclidean distance in RGB space, weighted by Y (of YIQ)
                 * as the objective function, this accounts for differences
                 * in the color sensitivity of the eye.
                 */
+               double  dDiff, dDistance;
+
                dDiff = 0.30 * ( ( ( int ) pColor->red   ) - ( int ) colorTable[ i ].red );
                dDistance = dDiff * dDiff;
                dDiff = 0.61 * ( ( ( int ) pColor->green ) - ( int ) colorTable[ i ].green );
@@ -3630,11 +3634,11 @@ static HB_BOOL hb_gt_xwc_AllocColor( PXWND_DEF wnd, XColor * pColor )
                }
             }
          }
-         if( iClosestColor > 0 )
+         if( iClosestColor >= 0 )
          {
             if( XAllocColor( wnd->dpy, wnd->colorsmap, &colorTable[ iClosestColor ] ) != 0 )
             {
-               *pColor = colorTable[iClosestColor];
+               *pColor = colorTable[ iClosestColor ];
                fOK = HB_TRUE;
                break;
             }
@@ -4529,8 +4533,8 @@ static HB_BOOL hb_gt_xwc_isUTF8( void )
 
       if( i > 5 )
       {
-         fUTF8 = hb_stricmp( szLang + i - 5, ".UTF8" ) ||
-                 hb_stricmp( szLang + i - 6, ".UTF-8" );
+         fUTF8 = hb_stricmp( szLang + i - 5, ".UTF8" ) == 0 ||
+                 hb_stricmp( szLang + i - 6, ".UTF-8" ) == 0;
       }
    }
 
@@ -4996,6 +5000,8 @@ static void hb_gt_xwc_Exit( PHB_GT pGT )
 
    if( wnd )
    {
+      if( s_wnd == wnd )
+         s_wnd = NULL;
       hb_gt_xwc_DestroyWndDef( wnd );
    }
 }

@@ -188,11 +188,13 @@ static HB_U64 hb_u64par( PHB_ITEM pParam, PHB_DYNARG pArg )
          break;
 
       case HB_DYN_CTYPE_FLOAT:
-         /* FIXME */
+         pArg->value.t.nFL = ( float ) hb_itemGetND( pParam );
+         r = pArg->bByRef ? ( HB_PTRUINT ) &pArg->value.t.nFL : pArg->value.t.n64;
+         break;
 
       case HB_DYN_CTYPE_DOUBLE:
-         HB_PUT_LE_DOUBLE( ( HB_BYTE * ) &pArg->value.t.n64, hb_itemGetND( pParam ) );
-         r = pArg->bByRef ? ( HB_PTRUINT ) &pArg->value.t.n64 : pArg->value.t.n64;
+         pArg->value.t.nDB = hb_itemGetND( pParam );
+         r = pArg->bByRef ? ( HB_PTRUINT ) &pArg->value.t.nDB : pArg->value.t.n64;
          break;
 
       case HB_DYN_CTYPE_CHAR_UNSIGNED_PTR:

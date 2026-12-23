@@ -1633,19 +1633,22 @@ HB_FUNC( __MVRESTORE )
             {
                case 'C':
                {
-                  HB_BYTE * pbyString;
-
                   uiWidth += uiDec * 256;
-                  pbyString = ( HB_BYTE * ) hb_xgrab( uiWidth );
-
-                  if( hb_fileRead( fhnd, pbyString, uiWidth, -1 ) == ( HB_SIZE ) uiWidth )
-                     pItem = hb_itemPutCLPtr( pItem, ( char * ) pbyString, uiWidth - 1 );
-                  else
+                  if( uiWidth > 1 )
                   {
-                     hb_xfree( pbyString );
-                     pszName = NULL;
+                     HB_BYTE * pbyString = ( HB_BYTE * ) hb_xgrab( uiWidth );
+                     if( hb_fileRead( fhnd, pbyString, uiWidth, -1 ) == ( HB_SIZE ) uiWidth )
+                        pItem = hb_itemPutCLPtr( pItem, ( char * ) pbyString, uiWidth - 1 );
+                     else
+                     {
+                        hb_xfree( pbyString );
+                        pszName = NULL;
+                     }
                   }
-
+                  else if( uiWidth == 1 )
+                     pItem = hb_itemPutC( NULL, NULL );
+                  else
+                     pszName = NULL;
                   break;
                }
 
