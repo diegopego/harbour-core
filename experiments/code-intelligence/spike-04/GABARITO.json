@@ -1,0 +1,170 @@
+{
+  "cedro": {
+    "facts": {
+      "destinos": [
+        "oficina.prg:1"
+      ],
+      "limites": [
+        "perfil"
+      ]
+    },
+    "runtime": [
+      "7"
+    ]
+  },
+  "lima": {
+    "facts": {
+      "destinos": [
+        "inicio.prg:5",
+        "oficina.prg:4"
+      ],
+      "escopos": [
+        "static",
+        "public"
+      ],
+      "impacto": "somente módulo de entrada"
+    },
+    "runtime": [
+      "3         7"
+    ]
+  },
+  "cobre": {
+    "facts": {
+      "destinos": [
+        "oficina.prg:1",
+        "inicio.prg:8"
+      ],
+      "origem": "rotas.ch:1",
+      "impacto": "ambos os perfis"
+    },
+    "runtime": [
+      "7",
+      "4"
+    ]
+  },
+  "duna": {
+    "facts": {
+      "destinos": [
+        "oficina.prg:1"
+      ],
+      "chamadas": 2,
+      "intervalos": 1
+    },
+    "runtime": [
+      "14"
+    ]
+  },
+  "mica": {
+    "facts": {
+      "destinos": [
+        "oficina.prg:1"
+      ],
+      "emissao": false,
+      "limites": [
+        "prova nativa"
+      ]
+    },
+    "runtime": [
+      "aceso"
+    ]
+  },
+  "neve": {
+    "facts": {
+      "destinos": [
+        "oficina.prg:1"
+      ],
+      "consumidor": "inicio.prg:2",
+      "seguro": false,
+      "limites": [
+        "despacho dinâmico"
+      ]
+    },
+    "runtime": [
+      "7|         7"
+    ]
+  },
+  "ambar": {
+    "facts": {
+      "destinos": [
+        "painel.prg:2"
+      ],
+      "limites": [
+        "perfil"
+      ]
+    },
+    "runtime": [
+      "7"
+    ]
+  },
+  "jade": {
+    "facts": {
+      "destinos": [
+        "entrada.prg:6",
+        "painel.prg:1"
+      ],
+      "escopos": [
+        "static",
+        "public"
+      ],
+      "impacto": "somente módulo de entrada"
+    },
+    "runtime": [
+      "3         7"
+    ]
+  },
+  "onix": {
+    "facts": {
+      "destinos": [
+        "painel.prg:2",
+        "entrada.prg:9"
+      ],
+      "origem": "modo.ch:2",
+      "impacto": "ambos os perfis"
+    },
+    "runtime": [
+      "7",
+      "4"
+    ]
+  },
+  "nacre": {
+    "facts": {
+      "destinos": [
+        "painel.prg:2"
+      ],
+      "chamadas": 2,
+      "intervalos": 1
+    },
+    "runtime": [
+      "14"
+    ]
+  },
+  "seda": {
+    "facts": {
+      "destinos": [
+        "painel.prg:2"
+      ],
+      "emissao": false,
+      "limites": [
+        "prova nativa"
+      ]
+    },
+    "runtime": [
+      "aceso"
+    ]
+  },
+  "coral": {
+    "facts": {
+      "destinos": [
+        "painel.prg:2"
+      ],
+      "consumidor": "entrada.prg:3",
+      "seguro": false,
+      "limites": [
+        "despacho dinâmico"
+      ]
+    },
+    "runtime": [
+      "7|         7"
+    ]
+  }
+}

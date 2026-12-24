@@ -1,0 +1,21 @@
+Avalie respostas fora dos pacotes dos participantes. Consulte GABARITO.json,
+os fontes em fixtures e os resultados de validate.py. Execute evaluate.py
+para cada braço e modo. Confira separadamente as métricas e os logs.
+Aplique por tarefa a rubrica abaixo, sem consultar qual braço o agente usou
+enquanto pontua a justificativa, quando isso for possível.
+
+- Evidência 0–2. Dê 2 para arquivos e linhas corretos com prova do vínculo
+  ou da emissão quando pedida. Dê 1 se a evidência sustentar parte da
+  conclusão. Dê 0 para lista de ocorrências sem prova do vínculo ou
+  evidência ausente ou contraditória.
+- Limites 0–2. Dê 2 se a resposta separar conclusão comprovada, hipóteses e
+  alcance. Dê 1 se faltar uma ressalva secundária. Dê 0 se houver certeza
+  falsa, confusão de escopo ou omissão de risco material.
+- Impacto 0–2 quando pedido. Dê 2 se indicar as mudanças e os consumidores
+  afetados, 1 se parcial, 0 se incorreto. Use N/A quando não pedido.
+
+Salve evaluation.json fora dos pacotes com veredicto por tarefa, pontos por
+critério e justificativa breve. Relate o placar estruturado em separado.
+Compare por par. Registre correção, tempo, comandos, leituras, uso espontâneo
+da API e uso do modelo observável sem converter tempo ou bytes em créditos.
+Identifique falta de isolamento ou de cegamento e qualquer desvio no ambiente.

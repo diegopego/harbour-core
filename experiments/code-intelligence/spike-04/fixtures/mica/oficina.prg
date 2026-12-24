@@ -1,0 +1,2 @@
+FUNCTION Brilho()
+   RETURN 7

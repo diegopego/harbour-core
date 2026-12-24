@@ -1,0 +1,2 @@
+FUNCTION Pulso()
+   RETURN 7

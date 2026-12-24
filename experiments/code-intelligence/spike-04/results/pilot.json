@@ -1,0 +1,132 @@
+{
+  "normalized": [
+    {
+      "requests": 19,
+      "request_bytes": 2002,
+      "jsonl_response_bytes": 13567,
+      "compact_exposed_bytes": 10946,
+      "batch_total_bytes": 10249,
+      "dense_omitted_payload_bytes": 1684
+    },
+    {
+      "requests": 14,
+      "request_bytes": 1209,
+      "jsonl_response_bytes": 11666,
+      "compact_exposed_bytes": 9426,
+      "batch_total_bytes": 8728,
+      "dense_omitted_payload_bytes": 1635
+    },
+    {
+      "requests": 14,
+      "request_bytes": 1209,
+      "jsonl_response_bytes": 12090,
+      "compact_exposed_bytes": 9564,
+      "batch_total_bytes": 9277,
+      "dense_omitted_payload_bytes": 1869
+    }
+  ],
+  "live": [
+    {
+      "requests": 19,
+      "request_bytes": 2230,
+      "jsonl_response_bytes": 14103,
+      "compact_exposed_bytes": 11282,
+      "batch_total_bytes": 10860,
+      "dense_omitted_payload_bytes": 1884
+    },
+    {
+      "requests": 14,
+      "request_bytes": 1352,
+      "jsonl_response_bytes": 12100,
+      "compact_exposed_bytes": 9678,
+      "batch_total_bytes": 9147,
+      "dense_omitted_payload_bytes": 1817
+    },
+    {
+      "requests": 14,
+      "request_bytes": 1352,
+      "jsonl_response_bytes": 12524,
+      "compact_exposed_bytes": 9816,
+      "batch_total_bytes": 9708,
+      "dense_omitted_payload_bytes": 2051
+    }
+  ],
+  "diagnostic_followup": {
+    "request_bytes": 75,
+    "exposed_bytes": 635
+  },
+  "micro": {
+    "1": {
+      "open_ms": 71.376,
+      "query_ms": [
+        0.191
+      ],
+      "warm_update_ms": 11.064,
+      "rebuilt": [
+        "app.prg"
+      ],
+      "requests": 3,
+      "request_bytes": 332,
+      "jsonl_response_bytes": 4091,
+      "compact_exposed_bytes": 3062,
+      "batch_total_bytes": 3229,
+      "dense_omitted_payload_bytes": 761,
+      "followup_request_bytes": 75,
+      "followup_response_bytes": 2702
+    },
+    "8": {
+      "open_ms": 86.409,
+      "query_ms": [
+        0.492,
+        0.397,
+        0.389,
+        0.326,
+        0.28,
+        0.173,
+        0.254,
+        0.256
+      ],
+      "warm_update_ms": 14.579,
+      "rebuilt": [
+        "app.prg"
+      ],
+      "requests": 10,
+      "request_bytes": 1159,
+      "jsonl_response_bytes": 24630,
+      "compact_exposed_bytes": 18919,
+      "batch_total_bytes": 13698,
+      "dense_omitted_payload_bytes": 3764,
+      "followup_request_bytes": 75,
+      "followup_response_bytes": 2702
+    },
+    "existing_hbp": {
+      "profile": "default",
+      "modules": [
+        "app.prg",
+        "leftside.prg",
+        "rightside.prg",
+        "service.prg"
+      ],
+      "valid": true
+    }
+  },
+  "shell": {
+    "full": {
+      "cold_ms": 60.116,
+      "warm_ms": 0.163,
+      "request_bytes": 255,
+      "exposed_bytes": 1800
+    },
+    "compact": {
+      "cold_ms": 58.764,
+      "warm_ms": 0.171,
+      "request_bytes": 255,
+      "exposed_bytes": 1504
+    },
+    "rg": {
+      "elapsed_ms": 1.765,
+      "command_bytes": 34,
+      "exposed_bytes": 20
+    }
+  }
+}

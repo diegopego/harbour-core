@@ -1,0 +1,46 @@
+{
+  "base": "82d4aa4bc840a4c655d8a879caae09566385accc",
+  "total_expected": 14,
+  "totals": {
+    "A_session": {
+      "binding_correct": 9,
+      "binding_wrong": 0,
+      "candidate_exact": 0,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 5,
+      "occurrence_extra": 0
+    },
+    "A_project": {
+      "binding_correct": 0,
+      "binding_wrong": 0,
+      "candidate_exact": 12,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 2,
+      "occurrence_extra": 0
+    },
+    "B": {
+      "binding_correct": 9,
+      "binding_wrong": 0,
+      "candidate_exact": 5,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 0,
+      "occurrence_extra": 0
+    },
+    "C": {
+      "binding_correct": 10,
+      "binding_wrong": 0,
+      "candidate_exact": 4,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 0,
+      "occurrence_extra": 0
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "cedro": {
+    "pair": 1,
+    "side": 0,
+    "task": "Em que arquivo e linha está a definição de Medida chamada pelo ponto de entrada?",
+    "fields": "`destinos`: lista de arquivo:linha. `limites`: lista de etiquetas, use `perfil` quando a conclusão se restringir ao perfil investigado."
+  },
+  "lima": {
+    "pair": 2,
+    "side": 0,
+    "task": "Identifique a declaração usada pela chamada a Giro em cada módulo. Qual chamada muda se a declaração do ponto de entrada for renomeada junto com seus usos?",
+    "fields": "`destinos` e `escopos`: listas na ordem ponto de entrada, outro módulo. Use `static` ou `public`. `impacto`: `somente módulo de entrada`, `somente outro módulo`, `ambos` ou `nenhum`."
+  },
+  "cobre": {
+    "pair": 3,
+    "side": 0,
+    "task": "Que declaração atende VALOR_ATUAL nos builds padrão e com -dOWN_WORKER? Indique onde editar a grafia compartilhada e o alcance dessa edição.",
+    "fields": "`destinos`: lista de arquivo:linha na ordem padrão, -dOWN_WORKER. `origem`: arquivo:linha. `impacto`: `ambos os perfis`, `somente padrão`, `somente -dOWN_WORKER` ou `nenhum`."
+  },
+  "duna": {
+    "pair": 4,
+    "side": 0,
+    "task": "Quantas chamadas a Pulso são geradas pelo argumento de PARES, quantos intervalos físicos têm os identificadores nesse argumento e qual declaração recebe as chamadas?",
+    "fields": "`destinos`: lista de arquivo:linha. `chamadas` e `intervalos`: inteiros."
+  },
+  "mica": {
+    "pair": 5,
+    "side": 0,
+    "task": "Verifique se a expressão que menciona Brilho em Main gera uma chamada no build padrão. Qual conclusão a grafia em si permite e como você testou a emissão?",
+    "fields": "`destinos`: lista de arquivo:linha com declarações plausíveis pela grafia e pelo escopo. `emissao`: booleano. `limites`: lista de etiquetas, use `prova nativa` se verificou emissão pelo compilador."
+  },
+  "neve": {
+    "pair": 6,
+    "side": 0,
+    "task": "O que acontece se Farol for renomeada junto com a chamada direta? Localize e classifique os consumidores e indique o que mais precisa mudar.",
+    "fields": "`destinos`: lista de arquivo:linha. `consumidor`: arquivo:linha do outro consumidor, ou null. `seguro`: booleano. `limites`: lista de etiquetas, use `despacho dinâmico` se houver esse risco."
+  },
+  "ambar": {
+    "pair": 1,
+    "side": 1,
+    "task": "Em que arquivo e linha está a definição de Fatia chamada pelo ponto de entrada?",
+    "fields": "`destinos`: lista de arquivo:linha. `limites`: lista de etiquetas, use `perfil` quando a conclusão se restringir ao perfil investigado."
+  },
+  "jade": {
+    "pair": 2,
+    "side": 1,
+    "task": "Identifique a declaração usada pela chamada a Traco em cada módulo. Qual chamada muda se a declaração do ponto de entrada for renomeada junto com seus usos?",
+    "fields": "`destinos` e `escopos`: listas na ordem ponto de entrada, outro módulo. Use `static` ou `public`. `impacto`: `somente módulo de entrada`, `somente outro módulo`, `ambos` ou `nenhum`."
+  },
+  "onix": {
+    "pair": 3,
+    "side": 1,
+    "task": "Que declaração atende VALOR_ATUAL nos builds padrão e com -dOWN_WORKER? Indique onde editar a grafia compartilhada e o alcance dessa edição.",
+    "fields": "`destinos`: lista de arquivo:linha na ordem padrão, -dOWN_WORKER. `origem`: arquivo:linha. `impacto`: `ambos os perfis`, `somente padrão`, `somente -dOWN_WORKER` ou `nenhum`."
+  },
+  "nacre": {
+    "pair": 4,
+    "side": 1,
+    "task": "Quantas chamadas a Sinal são geradas pelo argumento de PARES, quantos intervalos físicos têm os identificadores nesse argumento e qual declaração recebe as chamadas?",
+    "fields": "`destinos`: lista de arquivo:linha. `chamadas` e `intervalos`: inteiros."
+  },
+  "seda": {
+    "pair": 5,
+    "side": 1,
+    "task": "Verifique se a expressão que menciona Vulto em Main gera uma chamada no build padrão. Qual conclusão a grafia em si permite e como você testou a emissão?",
+    "fields": "`destinos`: lista de arquivo:linha com declarações plausíveis pela grafia e pelo escopo. `emissao`: booleano. `limites`: lista de etiquetas, use `prova nativa` se verificou emissão pelo compilador."
+  },
+  "coral": {
+    "pair": 6,
+    "side": 1,
+    "task": "O que acontece se Marco for renomeada junto com a chamada direta? Localize e classifique os consumidores e indique o que mais precisa mudar.",
+    "fields": "`destinos`: lista de arquivo:linha. `consumidor`: arquivo:linha do outro consumidor, ou null. `seguro`: booleano. `limites`: lista de etiquetas, use `despacho dinâmico` se houver esse risco."
+  }
+}

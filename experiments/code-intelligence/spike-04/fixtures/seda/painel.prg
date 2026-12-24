@@ -1,0 +1,3 @@
+
+FUNCTION Vulto()
+   RETURN 7

@@ -1,0 +1,3 @@
+
+FUNCTION Fatia()
+   RETURN 7

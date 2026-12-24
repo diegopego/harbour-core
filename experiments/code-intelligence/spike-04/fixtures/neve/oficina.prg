@@ -1,0 +1,2 @@
+FUNCTION Farol()
+   RETURN 7

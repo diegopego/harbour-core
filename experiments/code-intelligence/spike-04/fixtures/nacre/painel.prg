@@ -1,0 +1,3 @@
+
+FUNCTION Sinal()
+   RETURN 7

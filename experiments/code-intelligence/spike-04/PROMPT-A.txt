@@ -1,0 +1,22 @@
+Modo desta sessão: econômico.
+
+Você está em uma sessão nova. Trabalhe apenas na pasta deste pacote.
+Leia TASKS.md. No modo econômico faça apenas as tarefas da seção Econômico.
+No modo completo faça as seis tarefas. Use até 5 minutos por tarefa.
+Use rg, leitura de fontes e provas nativas do Harbour conforme precisar.
+As instruções da ferramenta, quando disponível, estão em TOOLS.md.
+Preserve os fontes originais. Faça compilações e alterações em cópias privadas.
+Salve answers.json na raiz do pacote. Use um objeto cujas chaves sejam os IDs
+das tarefas. Em cada valor inclua:
+- conclusion: conclusão em texto;
+- evidence: lista de strings com arquivo:linha e o que cada trecho demonstra;
+- limits: lista de ressalvas;
+- facts: objeto com os campos pedidos para a tarefa;
+- metrics: objeto com elapsed_seconds, commands, reads e api_calls (contagens).
+  Conte cada comando invocado, cada operação que leu conteúdo de fonte e cada
+  pedido à API, incluindo abertura e detalhamento. Registre o uso do modelo
+  somente quando observável e use null se indisponível. Inclua os comandos e
+  leituras em log.txt com o ID da tarefa e ordem de execução. Informe modelo e
+  esforço se conhecidos, em environment.txt. A ferramenta é opcional quando
+  estiver disponível. Registre se e por que a usou ou deixou de usar.
+Neste braço use as ferramentas nativas descritas em TOOLS.md.

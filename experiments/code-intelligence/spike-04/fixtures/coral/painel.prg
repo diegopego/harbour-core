@@ -1,0 +1,3 @@
+
+FUNCTION Marco()
+   RETURN 7

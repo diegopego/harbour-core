@@ -1,0 +1,129 @@
+{
+  "A": {
+    "native": {
+      "ambar": {
+        "runtime": [
+          "7"
+        ]
+      },
+      "cobre": {
+        "runtime": [
+          "7",
+          "4"
+        ]
+      },
+      "lima": {
+        "runtime": [
+          "3 7"
+        ]
+      },
+      "nacre": {
+        "runtime": [
+          "14"
+        ],
+        "ppo_calls": 2
+      },
+      "neve": {
+        "runtime": [
+          "7|7"
+        ],
+        "dynamic_rename_and_repair": true
+      },
+      "seda": {
+        "runtime": [
+          "aceso"
+        ],
+        "emission_negative_and_positive": true
+      }
+    },
+    "api": {}
+  },
+  "B": {
+    "native": {
+      "cedro": {
+        "runtime": [
+          "7"
+        ]
+      },
+      "coral": {
+        "runtime": [
+          "7|7"
+        ],
+        "dynamic_rename_and_repair": true
+      },
+      "duna": {
+        "runtime": [
+          "14"
+        ],
+        "ppo_calls": 2
+      },
+      "jade": {
+        "runtime": [
+          "3 7"
+        ]
+      },
+      "mica": {
+        "runtime": [
+          "aceso"
+        ],
+        "emission_negative_and_positive": true
+      },
+      "onix": {
+        "runtime": [
+          "7",
+          "4"
+        ]
+      }
+    },
+    "api": {
+      "cedro": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ],
+      "coral": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ],
+      "duna": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ],
+      "jade": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ],
+      "mica": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ],
+      "onix": [
+        "open",
+        "resolve",
+        "references",
+        "update",
+        "detail",
+        "release"
+      ]
+    }
+  }
+}
