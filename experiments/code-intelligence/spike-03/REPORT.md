@@ -9,6 +9,13 @@ versões consultáveis, obter o diagnóstico de uma versão inválida e ver
 dois usos de uma única edição em `TWICE`. O contraexemplo E9 impede
 recomendar qualquer variante para renomeação pública automática.
 
+**Retificação em 24/12/2026.** O avaliador original de B/C comparava
+o destino quando havia vínculo. Para candidatos, a matriz histórica
+contava o rótulo da resposta. A revisão comparou os conjuntos de
+destinos completos nas mesmas 14 ocorrências e confirmou os cinco
+conjuntos de B e os quatro de C como exatos no oráculo. A matriz abaixo
+mantém as medições originais. [Revisão focal e matriz corrigida](REVIEW.md)
+
 ## Revisões e método
 
 | Item | Revisão ou configuração |
@@ -32,7 +39,8 @@ créditos. [Spike 02](../spike-02/REPORT.md) · [Protocolo](EXPERIMENTS.md)
 As 14 ocorrências do denominador são instâncias de chamadas de rotina
 ancoradas a bytes, contando módulo, perfil e multiplicidade. Uma chamada
 montada conta uma vez por conjunto de fragmentos. O teste diferencial
-confronta cada ocorrência com módulo e escopo esperados. Em A projeto,
+original confronta vínculos demonstrados com módulo, escopo e nome
+esperados e conta o rótulo dos candidatos B/C. Em A projeto,
 o rótulo candidato é conservador porque a trilha sintática infere alvos
 por nome e expõe `incomplete:true`. A contagem requer uma âncora
 física, então a emissão sem origem em A sessão e as linhas com
@@ -42,7 +50,7 @@ variantes compartilham a semântica do Harbour. PPO/PPT, HRB e execução
 fornecem controles adicionais às respostas de dois consumidores do mesmo
 evento. [Dados por ocorrência](results/measurements.json)
 
-| Variante | Localizadas / 14 | Vínculo demonstrado | Candidatos corretos no oráculo | Ambíguos | Vínculos errados | Ausentes |
+| Variante | Localizadas / 14 | Vínculo demonstrado | Ocorrências rotuladas como candidatas | Ambíguos | Vínculos errados | Ausentes |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | A sessão v7 | 9 | 9 | 0 | 0 | 0 | 5 |
 | A projeto | 12 | 0 | 12 | 0 | 0 | 2 |

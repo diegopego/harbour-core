@@ -1,0 +1,60 @@
+{
+  "scenarios": {
+    "historical_scenario_live": {
+      "request_count": 19,
+      "request_bytes": 2230,
+      "raw_response_bytes": 14117,
+      "dense_response_bytes": 12949,
+      "metadata_bytes": 1389,
+      "packed_payload_bytes": 7248,
+      "raw_total_bytes": 16347,
+      "compact_total_bytes": 10867,
+      "saved_bytes": 5480,
+      "dictionary_objects": 12,
+      "session_invariants": [
+        "limits",
+        "compilerRevision"
+      ]
+    },
+    "additional_B": {
+      "request_count": 14,
+      "request_bytes": 1384,
+      "raw_response_bytes": 12135,
+      "dense_response_bytes": 11203,
+      "metadata_bytes": 1142,
+      "packed_payload_bytes": 6660,
+      "raw_total_bytes": 13519,
+      "compact_total_bytes": 9186,
+      "saved_bytes": 4333,
+      "dictionary_objects": 13,
+      "session_invariants": [
+        "limits",
+        "compilerRevision"
+      ]
+    },
+    "additional_C": {
+      "request_count": 14,
+      "request_bytes": 1384,
+      "raw_response_bytes": 12559,
+      "dense_response_bytes": 11575,
+      "metadata_bytes": 1325,
+      "packed_payload_bytes": 7038,
+      "raw_total_bytes": 13943,
+      "compact_total_bytes": 9747,
+      "saved_bytes": 4196,
+      "dictionary_objects": 14,
+      "session_invariants": [
+        "limits",
+        "compilerRevision"
+      ]
+    }
+  },
+  "total": {
+    "raw_total_bytes": 43809,
+    "dense_only_total_bytes": 40725,
+    "compact_total_bytes": 29800,
+    "saved_bytes": 14009,
+    "saved_percent": 31.98,
+    "saved_vs_dense_bytes": 10925
+  }
+}

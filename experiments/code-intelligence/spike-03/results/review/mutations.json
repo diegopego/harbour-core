@@ -1,0 +1,168 @@
+{
+  "candidates": {
+    "module": {
+      "legacy": {
+        "expected": 1,
+        "found": 1,
+        "absent": 0,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "observed": [
+        {
+          "module": "other.prg",
+          "name": "WORKER",
+          "role": "definition",
+          "scope": "public",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        }
+      ],
+      "expected_verdict": "candidate_expected_missing",
+      "corrected": "candidate_expected_missing",
+      "reason": "nenhum destino retornado consta do oráculo"
+    },
+    "scope": {
+      "legacy": {
+        "expected": 1,
+        "found": 1,
+        "absent": 0,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "observed": [
+        {
+          "module": "service.prg",
+          "name": "WORKER",
+          "role": "definition",
+          "scope": "static",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        }
+      ],
+      "expected_verdict": "candidate_expected_missing",
+      "corrected": "candidate_expected_missing",
+      "reason": "nenhum destino retornado consta do oráculo"
+    },
+    "name": {
+      "legacy": {
+        "expected": 1,
+        "found": 1,
+        "absent": 0,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "observed": [
+        {
+          "module": "service.prg",
+          "name": "SPARE",
+          "role": "definition",
+          "scope": "public",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        }
+      ],
+      "expected_verdict": "candidate_expected_missing",
+      "corrected": "candidate_expected_missing",
+      "reason": "nenhum destino retornado consta do oráculo"
+    },
+    "empty": {
+      "legacy": {
+        "expected": 1,
+        "found": 1,
+        "absent": 0,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "observed": [],
+      "expected_verdict": "candidate_empty",
+      "corrected": "candidate_empty",
+      "reason": "nenhuma declaração devolvida"
+    },
+    "extra": {
+      "legacy": {
+        "expected": 1,
+        "found": 1,
+        "absent": 0,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 1,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "observed": [
+        {
+          "module": "service.prg",
+          "name": "WORKER",
+          "role": "definition",
+          "scope": "public",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        },
+        {
+          "module": "other.prg",
+          "name": "WORKER",
+          "role": "definition",
+          "scope": "public",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        }
+      ],
+      "expected_verdict": "expected_among_alternatives",
+      "corrected": "expected_among_alternatives",
+      "reason": "há alvo admissível e diferença entre os conjuntos"
+    }
+  },
+  "additional_checks": [
+    "legitimate_ambiguity",
+    "wrong_bound",
+    "unexpected_use_name",
+    "multiplicity_extra",
+    "row_order",
+    "profile",
+    "snapshot",
+    "origin"
+  ]
+}

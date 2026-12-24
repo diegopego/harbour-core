@@ -1,0 +1,2792 @@
+{
+  "base": "82d4aa4bc840a4c655d8a879caae09566385accc",
+  "legacy_reproduction": {
+    "A_session": {
+      "expected": 14,
+      "found": 9,
+      "absent": 5,
+      "extra": 0,
+      "correct": 9,
+      "wrong": 0,
+      "candidate": 0,
+      "ambiguous": 0,
+      "unresolved": 0
+    },
+    "A_project": {
+      "expected": 14,
+      "found": 12,
+      "absent": 2,
+      "extra": 0,
+      "correct": 0,
+      "wrong": 0,
+      "candidate": 12,
+      "ambiguous": 0,
+      "unresolved": 0
+    },
+    "B": {
+      "expected": 14,
+      "found": 14,
+      "absent": 0,
+      "extra": 0,
+      "correct": 9,
+      "wrong": 0,
+      "candidate": 5,
+      "ambiguous": 0,
+      "unresolved": 0
+    },
+    "C": {
+      "expected": 14,
+      "found": 14,
+      "absent": 0,
+      "extra": 0,
+      "correct": 10,
+      "wrong": 0,
+      "candidate": 4,
+      "ambiguous": 0,
+      "unresolved": 0
+    }
+  },
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "bison": "bison (GNU Bison) 3.8.2"
+  },
+  "total_expected": 14,
+  "totals": {
+    "A_session": {
+      "binding_correct": 9,
+      "binding_wrong": 0,
+      "candidate_exact": 0,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 5,
+      "occurrence_extra": 0
+    },
+    "A_project": {
+      "binding_correct": 0,
+      "binding_wrong": 0,
+      "candidate_exact": 12,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 2,
+      "occurrence_extra": 0
+    },
+    "B": {
+      "binding_correct": 9,
+      "binding_wrong": 0,
+      "candidate_exact": 5,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 0,
+      "occurrence_extra": 0
+    },
+    "C": {
+      "binding_correct": 10,
+      "binding_wrong": 0,
+      "candidate_exact": 4,
+      "expected_among_alternatives": 0,
+      "candidate_expected_missing": 0,
+      "candidate_empty": 0,
+      "occurrence_absent": 0,
+      "occurrence_extra": 0
+    }
+  },
+  "profiles": [
+    {
+      "case": "demo",
+      "variant": "B",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "app.prg",
+        "other.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "demo",
+      "variant": "C",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "app.prg",
+        "other.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "profile",
+      "variant": "B",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "variant.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "profile",
+      "variant": "C",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "variant.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "profile",
+      "variant": "B",
+      "profile": "own-worker",
+      "options": [
+        "-n2",
+        "-DOWN_WORKER"
+      ],
+      "modules": [
+        "variant.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "profile",
+      "variant": "C",
+      "profile": "own-worker",
+      "options": [
+        "-n2",
+        "-DOWN_WORKER"
+      ],
+      "modules": [
+        "variant.prg",
+        "service.prg"
+      ]
+    },
+    {
+      "case": "new",
+      "variant": "B",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "local.prg",
+        "public.prg"
+      ]
+    },
+    {
+      "case": "new",
+      "variant": "C",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "local.prg",
+        "public.prg"
+      ]
+    },
+    {
+      "case": "dynamic",
+      "variant": "B",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "dynamic.prg"
+      ]
+    },
+    {
+      "case": "dynamic",
+      "variant": "C",
+      "profile": "default",
+      "options": [
+        "-n2"
+      ],
+      "modules": [
+        "dynamic.prg"
+      ]
+    }
+  ],
+  "occurrences": [
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E1",
+        "module": "app.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "app.prg",
+          "line": 23,
+          "byteColumn": 24,
+          "start": 466,
+          "end": 472
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "service.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "service.prg",
+              "start": 10,
+              "end": 16,
+              "line": 1,
+              "byteColumn": 11
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "syntax-trace",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 466,
+                "end": 472,
+                "line": 23,
+                "byteColumn": 24
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [],
+              "relation": "unpaired",
+              "occurrence": "S0:40",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "callToken",
+                "syntax-trace-same-site",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 466,
+                "end": 472,
+                "line": 23,
+                "byteColumn": 24
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "occurrence": "S0:40",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "app.prg",
+                "start": 466,
+                "end": 472,
+                "line": 23,
+                "byteColumn": 24
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E3a",
+        "module": "app.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "leaf.ch",
+          "line": 1,
+          "byteColumn": 23,
+          "start": 22,
+          "end": 28
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "service.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "service.prg",
+              "start": 10,
+              "end": 16,
+              "line": 1,
+              "byteColumn": 11
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:34",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "define",
+                "invocation": {
+                  "file": "app.prg",
+                  "start": 501,
+                  "end": 514,
+                  "line": 26,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "leaf.ch",
+                  "start": 8,
+                  "end": 21,
+                  "line": 1,
+                  "byteColumn": 9
+                }
+              },
+              "occurrence": "S0:34",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "service.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E3b",
+        "module": "other.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "leaf.ch",
+          "line": 1,
+          "byteColumn": 23,
+          "start": 22,
+          "end": 28
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "other.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "other.prg",
+              "start": 89,
+              "end": 95,
+              "line": 7,
+              "byteColumn": 18
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "other.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:35",
+              "target": {
+                "module": "other.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "other.prg",
+                  "start": 89,
+                  "end": 95,
+                  "line": 7,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "other.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "define",
+                "invocation": {
+                  "file": "other.prg",
+                  "start": 45,
+                  "end": 58,
+                  "line": 4,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "leaf.ch",
+                  "start": 8,
+                  "end": 21,
+                  "line": 1,
+                  "byteColumn": 9
+                }
+              },
+              "occurrence": "S0:35",
+              "target": {
+                "module": "other.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "other.prg",
+                  "start": 89,
+                  "end": 95,
+                  "line": 7,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "other.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "other.prg",
+                "scope": "static",
+                "name": "WORKER",
+                "source": {
+                  "file": "other.prg",
+                  "start": 89,
+                  "end": 95,
+                  "line": 7,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "other.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "leaf.ch",
+                "start": 22,
+                "end": 28,
+                "line": 1,
+                "byteColumn": 23
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "other.prg",
+                  "name": "WORKER",
+                  "scope": "static",
+                  "source": {
+                    "file": "other.prg",
+                    "start": 89,
+                    "end": 95,
+                    "line": 7,
+                    "byteColumn": 18
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E4",
+        "module": "app.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "app.prg",
+          "line": 8,
+          "byteColumn": 10,
+          "start": 186,
+          "end": 192
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "service.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "service.prg",
+              "start": 10,
+              "end": 16,
+              "line": 1,
+              "byteColumn": 11
+            }
+          }
+        ],
+        "multiplicity": 2
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:24",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          },
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:25",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "command",
+                "invocation": {
+                  "file": "app.prg",
+                  "start": 180,
+                  "end": 185,
+                  "line": 8,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "leaf.ch",
+                  "start": 39,
+                  "end": 44,
+                  "line": 2,
+                  "byteColumn": 11
+                }
+              },
+              "occurrence": "S0:24",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          },
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "command",
+                "invocation": {
+                  "file": "app.prg",
+                  "start": 180,
+                  "end": 185,
+                  "line": 8,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "leaf.ch",
+                  "start": 39,
+                  "end": 44,
+                  "line": 2,
+                  "byteColumn": 11
+                }
+              },
+              "occurrence": "S0:25",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "service.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          },
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "service.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          },
+          {
+            "observed": {
+              "module": "app.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "app.prg",
+                "start": 186,
+                "end": 192,
+                "line": 8,
+                "byteColumn": 10
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E11default",
+        "module": "variant.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "profile.ch",
+          "line": 1,
+          "byteColumn": 24,
+          "start": 23,
+          "end": 29
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "service.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "service.prg",
+              "start": 10,
+              "end": 16,
+              "line": 1,
+              "byteColumn": 11
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:4",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "define",
+                "invocation": {
+                  "file": "variant.prg",
+                  "start": 46,
+                  "end": 60,
+                  "line": 4,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "profile.ch",
+                  "start": 8,
+                  "end": 22,
+                  "line": 1,
+                  "byteColumn": 9
+                }
+              },
+              "occurrence": "S0:4",
+              "target": {
+                "module": "service.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "service.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "service.prg",
+                  "start": 10,
+                  "end": 16,
+                  "line": 1,
+                  "byteColumn": 11
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "service.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "service.prg",
+                    "start": 10,
+                    "end": 16,
+                    "line": 1,
+                    "byteColumn": 11
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "own-worker",
+      "expected": {
+        "case": "E11own",
+        "module": "variant.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "profile.ch",
+          "line": 1,
+          "byteColumn": 24,
+          "start": 23,
+          "end": 29
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "variant.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "variant.prg",
+              "start": 109,
+              "end": 115,
+              "line": 8,
+              "byteColumn": 18
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:5",
+              "target": {
+                "module": "variant.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "variant.prg",
+                  "start": 109,
+                  "end": 115,
+                  "line": 8,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "expansion": {
+                "kind": "define",
+                "invocation": {
+                  "file": "variant.prg",
+                  "start": 46,
+                  "end": 60,
+                  "line": 4,
+                  "byteColumn": 4
+                },
+                "rule": {
+                  "file": "profile.ch",
+                  "start": 8,
+                  "end": 22,
+                  "line": 1,
+                  "byteColumn": 9
+                }
+              },
+              "occurrence": "S0:5",
+              "target": {
+                "module": "variant.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "variant.prg",
+                  "start": 109,
+                  "end": 115,
+                  "line": 8,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "variant.prg",
+                "scope": "static",
+                "name": "WORKER",
+                "source": {
+                  "file": "variant.prg",
+                  "start": 109,
+                  "end": 115,
+                  "line": 8,
+                  "byteColumn": 18
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "variant.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "profile.ch",
+                "start": 23,
+                "end": 29,
+                "line": 1,
+                "byteColumn": 24
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "variant.prg",
+                  "name": "WORKER",
+                  "scope": "static",
+                  "source": {
+                    "file": "variant.prg",
+                    "start": 109,
+                    "end": 115,
+                    "line": 8,
+                    "byteColumn": 18
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N1folded",
+        "module": "local.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "local.prg",
+          "line": 10,
+          "byteColumn": 32,
+          "start": 162,
+          "end": 168
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "local.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "local.prg",
+              "start": 381,
+              "end": 387,
+              "line": 17,
+              "byteColumn": 17
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "syntax-trace",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 162,
+                "end": 168,
+                "line": 10,
+                "byteColumn": 32
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [],
+              "relation": "unpaired",
+              "occurrence": "S0:19",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "callToken",
+                "syntax-trace-same-site",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 162,
+                "end": 168,
+                "line": 10,
+                "byteColumn": 32
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "occurrence": "S0:19",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "local.prg",
+                "start": 162,
+                "end": 168,
+                "line": 10,
+                "byteColumn": 32
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N1local",
+        "module": "local.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "local.prg",
+          "line": 11,
+          "byteColumn": 12,
+          "start": 191,
+          "end": 197
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "local.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "local.prg",
+              "start": 381,
+              "end": 387,
+              "line": 17,
+              "byteColumn": 17
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 191,
+                "end": 197,
+                "line": 11,
+                "byteColumn": 12
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:12",
+              "target": {
+                "module": "local.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "local.prg",
+                  "start": 381,
+                  "end": 387,
+                  "line": 17,
+                  "byteColumn": 17
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 191,
+                "end": 197,
+                "line": 11,
+                "byteColumn": 12
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:12",
+              "target": {
+                "module": "local.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "local.prg",
+                  "start": 381,
+                  "end": 387,
+                  "line": 17,
+                  "byteColumn": 17
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "local.prg",
+                "start": 191,
+                "end": 197,
+                "line": 11,
+                "byteColumn": 12
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "local.prg",
+                "scope": "static",
+                "name": "WORKER",
+                "source": {
+                  "file": "local.prg",
+                  "start": 381,
+                  "end": 387,
+                  "line": 17,
+                  "byteColumn": 17
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "local.prg",
+                "start": 191,
+                "end": 197,
+                "line": 11,
+                "byteColumn": 12
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N1public",
+        "module": "public.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "public.prg",
+          "line": 5,
+          "byteColumn": 11,
+          "start": 63,
+          "end": 69
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "public.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "public.prg",
+              "start": 9,
+              "end": 15,
+              "line": 1,
+              "byteColumn": 10
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "public.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "public.prg",
+                "start": 63,
+                "end": 69,
+                "line": 5,
+                "byteColumn": 11
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:18",
+              "target": {
+                "module": "public.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "public.prg",
+                  "start": 9,
+                  "end": 15,
+                  "line": 1,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "public.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "public.prg",
+                "start": 63,
+                "end": 69,
+                "line": 5,
+                "byteColumn": 11
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:18",
+              "target": {
+                "module": "public.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "public.prg",
+                  "start": 9,
+                  "end": 15,
+                  "line": 1,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "public.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "public.prg",
+                "start": 63,
+                "end": 69,
+                "line": 5,
+                "byteColumn": 11
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "public.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "public.prg",
+                  "start": 9,
+                  "end": 15,
+                  "line": 1,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "public.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "public.prg",
+                "start": 63,
+                "end": 69,
+                "line": 5,
+                "byteColumn": 11
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "public.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "public.prg",
+                    "start": 9,
+                    "end": 15,
+                    "line": 1,
+                    "byteColumn": 10
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N2",
+        "module": "local.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "local.prg",
+          "line": 12,
+          "byteColumn": 29,
+          "start": 253,
+          "end": 259
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "local.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "local.prg",
+              "start": 381,
+              "end": 387,
+              "line": 17,
+              "byteColumn": 17
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "syntax-trace",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 253,
+                "end": 259,
+                "line": 12,
+                "byteColumn": 29
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [],
+              "relation": "unpaired",
+              "occurrence": "S0:20",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "callToken",
+                "syntax-trace-same-site",
+                "expression-tree-same-site"
+              ],
+              "source": {
+                "file": "local.prg",
+                "start": 253,
+                "end": 259,
+                "line": 12,
+                "byteColumn": 29
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "occurrence": "S0:20",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "local.prg",
+                "start": 253,
+                "end": 259,
+                "line": 12,
+                "byteColumn": 29
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N3",
+        "module": "local.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "local.prg",
+          "line": 13,
+          "byteColumn": 13,
+          "start": 325,
+          "end": 329
+        },
+        "fragments": [
+          {
+            "file": "local.prg",
+            "line": 13,
+            "byteColumn": 13,
+            "start": 325,
+            "end": 329
+          },
+          {
+            "file": "local.prg",
+            "start": 331,
+            "end": 333,
+            "line": 13,
+            "byteColumn": 19
+          }
+        ],
+        "admissible": [
+          {
+            "module": "local.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "local.prg",
+              "start": 381,
+              "end": 387,
+              "line": 17,
+              "byteColumn": 17
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "syntax-trace"
+              ],
+              "source": null,
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [
+                {
+                  "offset": 0,
+                  "length": 4,
+                  "text": "WORK",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 325,
+                    "end": 329,
+                    "line": 13,
+                    "byteColumn": 13
+                  }
+                },
+                {
+                  "offset": 4,
+                  "length": 2,
+                  "text": "ER",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 331,
+                    "end": 333,
+                    "line": 13,
+                    "byteColumn": 19
+                  }
+                }
+              ],
+              "relation": "same-name-source-less-emission-possible",
+              "occurrence": "S0:23",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": null,
+              "resolution": "bound",
+              "emission": "native-use",
+              "fragments": [
+                {
+                  "offset": 0,
+                  "length": 4,
+                  "text": "WORK",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 325,
+                    "end": 329,
+                    "line": 13,
+                    "byteColumn": 13
+                  }
+                },
+                {
+                  "offset": 4,
+                  "length": 2,
+                  "text": "ER",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 331,
+                    "end": 333,
+                    "line": 13,
+                    "byteColumn": 19
+                  }
+                }
+              ],
+              "occurrence": "S0:16",
+              "target": {
+                "module": "local.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "static",
+                "source": {
+                  "file": "local.prg",
+                  "start": 381,
+                  "end": 387,
+                  "line": 17,
+                  "byteColumn": 17
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "N3dead",
+        "module": "local.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "local.prg",
+          "line": 12,
+          "byteColumn": 69,
+          "start": 293,
+          "end": 297
+        },
+        "fragments": [
+          {
+            "file": "local.prg",
+            "line": 12,
+            "byteColumn": 69,
+            "start": 293,
+            "end": 297
+          },
+          {
+            "file": "local.prg",
+            "start": 299,
+            "end": 301,
+            "line": 12,
+            "byteColumn": 75
+          }
+        ],
+        "admissible": [
+          {
+            "module": "local.prg",
+            "name": "WORKER",
+            "scope": "static",
+            "source": {
+              "file": "local.prg",
+              "start": 381,
+              "end": 387,
+              "line": 17,
+              "byteColumn": 17
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "syntax-trace"
+              ],
+              "source": null,
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [
+                {
+                  "offset": 0,
+                  "length": 4,
+                  "text": "WORK",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 293,
+                    "end": 297,
+                    "line": 12,
+                    "byteColumn": 69
+                  }
+                },
+                {
+                  "offset": 4,
+                  "length": 2,
+                  "text": "ER",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 299,
+                    "end": 301,
+                    "line": 12,
+                    "byteColumn": 75
+                  }
+                }
+              ],
+              "relation": "same-name-source-less-emission-possible",
+              "occurrence": "S0:22",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "local.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "callToken",
+                "syntax-trace-same-site"
+              ],
+              "source": null,
+              "resolution": "candidate",
+              "emission": "unknown",
+              "fragments": [
+                {
+                  "offset": 0,
+                  "length": 4,
+                  "text": "WORK",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 293,
+                    "end": 297,
+                    "line": 12,
+                    "byteColumn": 69
+                  }
+                },
+                {
+                  "offset": 4,
+                  "length": 2,
+                  "text": "ER",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 299,
+                    "end": 301,
+                    "line": 12,
+                    "byteColumn": 75
+                  }
+                }
+              ],
+              "occurrence": "S0:21",
+              "candidates": [
+                {
+                  "module": "local.prg",
+                  "name": "WORKER",
+                  "role": "definition",
+                  "scope": "static",
+                  "source": {
+                    "file": "local.prg",
+                    "start": 381,
+                    "end": 387,
+                    "line": 17,
+                    "byteColumn": 17
+                  }
+                }
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": null,
+            "count": 1,
+            "verdict": "occurrence_absent",
+            "reason": "multiplicidade observada difere da prevista"
+          }
+        ]
+      }
+    },
+    {
+      "profile": "default",
+      "expected": {
+        "case": "E9direct",
+        "module": "dynamic.prg",
+        "name": "WORKER",
+        "origin": {
+          "file": "dynamic.prg",
+          "line": 2,
+          "byteColumn": 21,
+          "start": 44,
+          "end": 50
+        },
+        "fragments": [],
+        "admissible": [
+          {
+            "module": "dynamic.prg",
+            "name": "WORKER",
+            "scope": "public",
+            "source": {
+              "file": "dynamic.prg",
+              "start": 212,
+              "end": 218,
+              "line": 10,
+              "byteColumn": 10
+            }
+          }
+        ],
+        "multiplicity": 1
+      },
+      "variants": {
+        "B": [
+          {
+            "observed": {
+              "module": "dynamic.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "dynamic.prg",
+                "start": 44,
+                "end": 50,
+                "line": 2,
+                "byteColumn": 21
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:8",
+              "target": {
+                "module": "dynamic.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "dynamic.prg",
+                  "start": 212,
+                  "end": 218,
+                  "line": 10,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "C": [
+          {
+            "observed": {
+              "module": "dynamic.prg",
+              "name": "WORKER",
+              "role": "call",
+              "evidence": [
+                "routineUse",
+                "callToken-same-node",
+                "expression-tree-same-node",
+                "syntax-trace-same-site"
+              ],
+              "source": {
+                "file": "dynamic.prg",
+                "start": 44,
+                "end": 50,
+                "line": 2,
+                "byteColumn": 21
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "occurrence": "S0:8",
+              "target": {
+                "module": "dynamic.prg",
+                "name": "WORKER",
+                "role": "definition",
+                "scope": "public",
+                "source": {
+                  "file": "dynamic.prg",
+                  "start": 212,
+                  "end": 218,
+                  "line": 10,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_session": [
+          {
+            "observed": {
+              "module": "dynamic.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "dynamic.prg",
+                "start": 44,
+                "end": 50,
+                "line": 2,
+                "byteColumn": 21
+              },
+              "resolution": "bound",
+              "emission": "native-use",
+              "evidence": [
+                "IndexSession/routines.prg"
+              ],
+              "target": {
+                "module": "dynamic.prg",
+                "scope": "public",
+                "name": "WORKER",
+                "source": {
+                  "file": "dynamic.prg",
+                  "start": 212,
+                  "end": 218,
+                  "line": 10,
+                  "byteColumn": 10
+                }
+              }
+            },
+            "verdict": "binding_correct",
+            "reason": "vínculo único com declaração admissível"
+          }
+        ],
+        "A_project": [
+          {
+            "observed": {
+              "module": "dynamic.prg",
+              "name": "WORKER",
+              "role": "call",
+              "source": {
+                "file": "dynamic.prg",
+                "start": 44,
+                "end": 50,
+                "line": 2,
+                "byteColumn": 21
+              },
+              "resolution": "candidate",
+              "emission": "unknown",
+              "candidates": [
+                {
+                  "module": "dynamic.prg",
+                  "name": "WORKER",
+                  "scope": "public",
+                  "source": {
+                    "file": "dynamic.prg",
+                    "start": 212,
+                    "end": 218,
+                    "line": 10,
+                    "byteColumn": 10
+                  }
+                }
+              ],
+              "evidence": [
+                "Project.refs/Routines.lookup"
+              ]
+            },
+            "verdict": "candidate_exact",
+            "reason": "conjunto admissível completo, com resolução hipotética"
+          }
+        ]
+      }
+    }
+  ]
+}
