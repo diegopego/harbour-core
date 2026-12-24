@@ -96,6 +96,32 @@ def indexed_literals(work):
     return covered
 
 
+def left_expressions(work):
+    source = work / "left.prg"
+    observed = set()
+    cases = (
+        (298, "0d20260101", False),
+        (299, 't"2026-01-01 01:02"', False),
+        (305, "{ a, b }[1]", True),
+        (306, '{ "a" => a }', False),
+        (308, "(alias)->(a)", False),
+        (314, "iif(.T., a, b)", True),
+    )
+    for rule, expr, writable in cases:
+        # Probe the same LeftExpression production in a send and an assignment.
+        # Sends may require a scalar class at runtime, so only compile these.
+        for suffix, accepted in ((":Test()", True), (" := 7", writable)):
+            source.write_text(f"FUNCTION Demo(a,b,alias)\n   {expr}{suffix}\n   RETURN a\n")
+            rules = set()
+            ok = observe(work, work, [source.name, "-n", "-m", "-ks-"],
+                         rules, optional=True)
+            assert ok == accepted, (expr, suffix)
+            if ok:
+                assert rule in rules, (expr, suffix, rules)
+                observed.update(rules)
+    return observed
+
+
 def trials(work):
     accepted = set()
     examples = [
@@ -154,6 +180,7 @@ def trials(work):
             assert len(origins) == 2 and 0 not in origins
             assert origins <= {syntax[e["children"][0]]["origin"] for e in syntax.values()
                                if e["rule"] == rule}, (name, flags)
+    accepted.update(left_expressions(work))
     indexed = indexed_literals(work)
     return accepted | standard | raw | indexed, {611, 210, *range(203, 210)}
 

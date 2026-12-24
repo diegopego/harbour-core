@@ -3055,3 +3055,52 @@ por simples subtração de sete regras, pois o corpus inclui outros perfis.
 Fica em aberto um alerta para a leitura via variável quando houver evidência
 do tipo e do contexto de despacho. Recusar toda indexação de variável
 atingiria também arrays e hashes legítimos.
+
+### 100 — Retomar o plano pelo vínculo eliminado na redução
+
+O perfil de aplicações novas permanece no modo Harbour, com -ks desligado.
+O histórico do -ks também contempla sobrecarga de [] em tipos escalares
+e passagem da base por referência. O commit b5d010fbeb, de 01/10/2007,
+removeu os caminhos diretos de leitura, escrita e referência de caracteres
+da VM, no trabalho de transferir compatibilidade para a biblioteca XHB.
+Essa finalidade é legítima para quem a escolhe. O perfil recomendado não
+habilita a opção globalmente. Ver ChangeLog.txt, entradas de 28/09 e
+01/10/2007. A discussão não abre tarefa de implementar indexação de strings.
+
+Hipótese: as seis produções LeftExpression em aberto podem ocultar usos.
+O teste left_expressions em classify_reductions.py usa -ks- e compara
+aceitação e HRBs do compilador de controle e instrumentado. As seis bases
+aceitam um envio :Test(), exercitando 298, 299, 305, 306, 308 e 314.
+Somente o elemento de array literal e o IIF dos casos ensaiados aceitaram
+a atribuição direta. Os envios foram compilados, sem execução.
+
+O contraexemplo com maior relevância para refatoração já ocorre sem flags
+de compatibilidade. Criar um HBP e um PRG em pasta temporária e executar,
+a partir da raiz do fork:
+
+    d=$(mktemp -d)
+    printf '%s\n' -ks- case.prg > "$d/case.hbp"
+    printf 'FUNCTION Demo(a,b,i)\n   RETURN {a,b}[1]\n' > "$d/case.prg"
+    python3 -B tests/ast/rename_transaction.py "$d/case.hbp" case.prg b renamed --variable case.prg:1:16
+
+A prévia aceita editar apenas a declaração de b. O mesmo ocorre trocando
+a expressão por iif(.T.,a,b). Com {a,b}[i] a prévia inclui declaração
+e uso. O HRB idêntico após a edição incompleta explica por que a verificação
+transacional atual passa. Se mais tarde o índice ou a condição mudar,
+a ocorrência física deixada para trás poderá ter outro destino.
+
+O evento expression anterior à redução já contém nome, nó e origem
+de b nos dois casos constantes. O evento binding correspondente está
+ausente. Em hbexprb.c, hb_compExprUseArrayAt extrai a expressão escolhida
+e libera o restante. Para corrigir a lacuna, investigar uma consulta
+de vínculo somente para observação, com escopo efetivo antes do descarte.
+hb_compVariableFind tem efeitos de compilação, especialmente na captura
+de locais. Não basta chamá-la indiscriminadamente no observador. Verificar
+slot, sombreamento, captura, rotinas e origem em CH sem modificar HRB.
+Quando a identidade não puder ser demonstrada, explicitar a ocorrência
+e a incerteza na prévia. Não presumir que todos os nomes iguais são usos
+da declaração escolhida.
+
+Com as seis novas regras, a união histórica de perfis chega a 548/656.
+Restam oito casos de aceitação em aberto. A perda de vínculo demonstrada
+tem precedência sobre aumentar a contagem de reduções.

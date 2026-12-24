@@ -15,7 +15,8 @@ A data de introdução e a aceitação de mais fontes não bastam para escolher
 uma opção. Registrar a decisão com uma contraprova no diário.
 
 - **Aplicações novas** — deixar `-ks` desligado (padrão, ou `-ks-` explícito).
-  Ver seção 99. Para texto, preferir operações explícitas de acordo com
+  Ver seções 99–100. A sobrecarga deliberada de [] tem finalidade própria.
+  Para texto, preferir operações explícitas de acordo com
   a unidade pretendida, caractere ou byte.
 - **Migração** — propor alertas de compilação para práticas desaconselhadas,
   com posição, motivo e alternativa. Distinguir o uso comprovado de uma
@@ -58,7 +59,7 @@ antes de mudar a semântica. Base reproduzida nas seções 86–91.
 Usar o [relatório do Bison](../../tests/ast/classify_reductions.py) e as
 tabelas do próprio parser. Separar casos aceitos, dependência de perfil,
 ações internas e diagnóstico. A seção 91 classifica as 196 ausências
-iniciais. As seções 97 e 98 resolvem 14 das 28 pendências iniciais. Priorizar
+iniciais. As seções 97, 98 e 100 resolvem 20 das 28 pendências iniciais. Priorizar
 as que possam ocultar referências. Repetir a classificação se mudar a gramática.
 
 ### Etapa 2 — Exercer referências difíceis
@@ -70,6 +71,10 @@ caso, prever o trecho editável e os vínculos que devem permanecer intactos.
 Conferir PPT, eventos e HRBs conforme o caso. Em cópias, testar a recusa
 ou executar antes, depois e após desfazer. Ver [origens e papéis](../../tests/ast/check_hooks.py),
 [transações](../../tests/ast/check_transactions.py) e seções 76–81, 90, 92 e 96–98.
+
+A seção 100 demonstra uma prévia incompleta quando a redução elimina um
+uso físico. Resolver a identidade anterior ao descarte e validar o efeito
+sobre o índice e a transação antes de declarar as fases concluídas.
 
 ### Etapa 3 — Decompor a prévia HTTP
 
