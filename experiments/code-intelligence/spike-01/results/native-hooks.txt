@@ -1,0 +1,24 @@
+OK on-demand PP, emitted call before later include, identical events and HRB with -p
+OK native trees, source bytes, nested PP, Harbour hook and incomplete streams
+OK block shadowing, captures, same CH origin, folded nodes and replay
+OK public, static, DO, address, shared CH, ambiguity and dangling slot
+Confirmed shared CH rename compiles but changes LLRRP!P to PLPRP!P
+OK shared-origin conflict, capture after rename, CH deduplication, DO and HTTP preview
+OK shared call/text/selector, three string markers and independent literal selector
+OK incremental vs full, empty nested CH, same timestamp, external rebinding, new file
+OK selective rebinding, changed slots, duplicates, removal and unchanged callers
+loja.hbp 4 identical HRBs, 17 expression events
+hbtip.hbp 18 identical HRBs, 3856 expression events
+hbhttpd.hbp 3 identical HRBs, 1521 expression events
+hbxlsxml.hbp 3 identical HRBs, 898 expression events
+uhttpd.hbp 4 identical HRBs, 1797 expression events
+xhb.hbp 42 identical HRBs, 8877 expression events
+Routine uses Counter({'external': 6682, 'static': 1263, 'project': 618, 'deferred': 44}) 179 cross-module
+Native declarations and lookups Counter({'linked': 29152, 'local': 2503, 'parameter': 1732, 'blockParameter': 590, 'unlinked': 284, 'scope-36': 284, 'static': 141, 'threadStatic': 22})
+16966 expression events, 0 with opaque nodes
+Opaque nodes by compiler description []
+=====================================================
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+                   ----------
+            Total:       5033 ( Time elapsed: 0.03 seconds )

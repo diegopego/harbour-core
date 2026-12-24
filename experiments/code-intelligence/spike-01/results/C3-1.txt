@@ -1,0 +1,50 @@
+src/compiler/hbdead.c:430:   hb_p_default,               /* HB_P_PLUS                  */
+src/common/expropt2.c:753:PHB_EXPR hb_compExprReducePlus( PHB_EXPR pSelf, HB_COMP_DECL )
+src/compiler/hbfix.c:218:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/gencc.c:284:         case HB_P_PLUS:
+src/compiler/gencc.c:933:   fprintf( cargo->yyc, "\tif( hb_xvmPlus() ) break;\n" );
+src/compiler/hbmain.c:1084:                     hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/compiler/hbmain.c:1088:                  hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/compiler/hbmain.c:1110:         hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/common/expropt1.c:888:PHB_EXPR hb_compExprNewPlus( PHB_EXPR pLeftExpr, HB_COMP_DECL )
+include/hbexprop.h:94:extern HB_EXPORT_INT PHB_EXPR hb_compExprNewPlus( PHB_EXPR, HB_COMP_DECL );
+include/hbexprop.h:169:extern HB_EXPORT_INT PHB_EXPR hb_compExprReducePlus( PHB_EXPR pSelf, HB_COMP_DECL );
+src/compiler/hblbl.c:261:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/harbour.yyc:5165:    { (yyval.asExpr) = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPlus( (yyvsp[-2].asExpr), HB_COMP_PARAM ), (yyvsp[-1].origin), (yyvsp[-1].expansion) ), (yyvsp[0].asExpr), HB_COMP_PARAM ); }
+src/compiler/hbopt.c:815:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/hbpcode.c:190:   1,        /* HB_P_PLUS                  */
+src/compiler/hbpcode.c:382:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/hbstripl.c:172:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/harbour.y:967:ExprMath    : Expression '+' Expression   { $$ = hb_compExprSetOperand( HB_COMP_AST_OP( hb_compExprNewPlus( $1, HB_COMP_PARAM ), $<origin>2, $<expansion>2 ), $3, HB_COMP_PARAM ); }
+src/compiler/genc.c:1239:   fprintf( cargo->yyc, "\tHB_P_PLUS,\n" );
+include/hbxvm.h:153:extern HB_EXPORT HB_BOOL hb_xvmPlus( void );                       /* sums the latest two values on the stack, removes them and leaves the result */
+include/hbexprb.c:1644:            HB_GEN_FUNC1( PCode1, HB_P_PLUS );
+include/hbexprb.c:3058:         hb_compExprPushOperEq( pSelf, HB_P_PLUS, HB_COMP_PARAM );
+include/hbexprb.c:3066:         hb_compExprUseOperEq( pSelf, HB_P_PLUS, HB_COMP_PARAM );
+include/hbexprb.c:3984:         pSelf = hb_compExprReducePlus( pSelf, HB_COMP_PARAM );
+include/hbexprb.c:4045:         HB_GEN_FUNC1( PCode1, HB_P_PLUS );
+include/hbexprb.c:4662:      pNew = hb_compExprSetOperand( hb_compExprNewPlus( pNew, HB_COMP_PARAM ), pVar, HB_COMP_PARAM );
+include/hbexprb.c:4663:      pNew = hb_compExprSetOperand( hb_compExprNewPlus( pNew, HB_COMP_PARAM ), hb_compExprNewString( "}", 1, HB_FALSE, HB_COMP_PARAM ), HB_COMP_PARAM );
+include/hbexprb.c:4868:         case HB_P_PLUS:
+include/hbexprb.c:4961:                ( bOpEq == HB_P_PLUS || bOpEq == HB_P_MINUS ) )
+include/hbexprb.c:5021:         case HB_P_PLUS:
+include/hbexprb.c:5116:                ( bOpEq == HB_P_PLUS || bOpEq == HB_P_MINUS ) )
+include/hbpcode.h:139:   HB_P_PLUS,                  /*  72 adds the latest two values on the stack, removing them and leaving the result */
+src/macro/macro.y:642:ExprMath    : Expression '+' Expression     { $$ = hb_compExprSetOperand( hb_compExprNewPlus( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+src/macro/macro.yyc:2561:    { (yyval.asExpr) = hb_compExprSetOperand( hb_compExprNewPlus( (yyvsp[-2].asExpr), HB_COMP_PARAM ), (yyvsp[0].asExpr), HB_COMP_PARAM ); }
+src/vm/hvm.c:90:static void    hb_vmPlus( PHB_ITEM pResult, PHB_ITEM pItem1, PHB_ITEM pItem2 );        /* sums given values */
+src/vm/hvm.c:1401:         case HB_P_PLUS:
+src/vm/hvm.c:1402:            hb_vmPlus( hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );
+src/vm/hvm.c:1412:               hb_vmPlus( pResult, pResult, pValue );
+src/vm/hvm.c:1424:               hb_vmPlus( pResult, pResult, hb_stackItemFromTop( -1 ) );
+src/vm/hvm.c:3285:static void hb_vmPlus( PHB_ITEM pResult, PHB_ITEM pItem1, PHB_ITEM pItem2 )
+src/vm/hvm.c:3287:   HB_TRACE( HB_TR_DEBUG, ( "hb_vmPlus(%p,%p,%p)", ( void * ) pResult, ( void * ) pItem1, ( void * ) pItem2 ) );
+src/vm/hvm.c:10244:   hb_vmPlus( pLocal, hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );
+src/vm/hvm.c:10261:   hb_vmPlus( pStatic, hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );
+src/vm/hvm.c:10282:         hb_vmPlus( pMemVar, pVal1, pVal2 );
+src/vm/hvm.c:10289:   hb_vmPlus( pVal1, pVal1, pVal2 );
+src/vm/hvm.c:11154:HB_BOOL hb_xvmPlus( void )
+src/vm/hvm.c:11158:   HB_TRACE( HB_TR_DEBUG, ( "hb_xvmPlus()" ) );
+src/vm/hvm.c:11160:   hb_vmPlus( hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -2 ),
+src/vm/hvm.c:11176:   hb_vmPlus( pResult, pResult, pValue );
+src/vm/hvm.c:11192:   hb_vmPlus( pResult, pResult, hb_stackItemFromTop( -1 ) );

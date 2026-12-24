@@ -1,0 +1,12 @@
+seek.prg(1) >REQUEST DBFCDX<
+#command >EXTERNAL DBFCDX<
+seek.prg(10) >INDEX ON FIELD->K TAG keytag<
+#command >ordCondSet(,,,,,, RecNo(),,,,,,,,,,,,, ) ; ordCreate(, "keytag", "FIELD->K", {|| FIELD->K}, )<
+seek.prg(11) >SEEK "BBB" SOFTSEEK<
+#command >dbSeek( "BBB", iif( .T., .T., NIL ), iif( .F., .T., NIL ) )<
+seek.prg(12) >? "SOFT", Found(), FIELD->K<
+#command >QOut( "SOFT", Found(), FIELD->K )<
+seek.prg(16) >SEEK "AAA"<
+#command >dbSeek( "AAA", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )<
+seek.prg(17) >? "EXACT", Found(), FIELD->K<
+#command >QOut( "EXACT", Found(), FIELD->K )<

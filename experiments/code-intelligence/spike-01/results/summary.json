@@ -1,0 +1,2147 @@
+{
+  "text": {
+    "C1": {
+      "n": 3,
+      "bytes": 6459,
+      "sum_ms": 18.05,
+      "median_ms": 5.72,
+      "files_with_matches": 20,
+      "lines": 83
+    },
+    "C2": {
+      "n": 2,
+      "bytes": 32299,
+      "sum_ms": 15.978,
+      "median_ms": 7.989,
+      "files_with_matches": 70,
+      "lines": 465
+    },
+    "C3": {
+      "n": 1,
+      "bytes": 4856,
+      "sum_ms": 5.742,
+      "median_ms": 5.742,
+      "files_with_matches": 20,
+      "lines": 50
+    },
+    "C4": {
+      "n": 2,
+      "bytes": 4935,
+      "sum_ms": 11.794,
+      "median_ms": 5.897,
+      "files_with_matches": 12,
+      "lines": 74
+    },
+    "C5": {
+      "n": 2,
+      "bytes": 18005,
+      "sum_ms": 16.298,
+      "median_ms": 8.149,
+      "files_with_matches": 17,
+      "lines": 200
+    },
+    "A1": {
+      "n": 1,
+      "bytes": 202,
+      "sum_ms": 3.632,
+      "median_ms": 3.632,
+      "files_with_matches": 2,
+      "lines": 3
+    },
+    "A2": {
+      "n": 1,
+      "bytes": 308,
+      "sum_ms": 4.685,
+      "median_ms": 4.685,
+      "files_with_matches": 1,
+      "lines": 3
+    },
+    "A3": {
+      "n": 1,
+      "bytes": 644,
+      "sum_ms": 4.207,
+      "median_ms": 4.207,
+      "files_with_matches": 2,
+      "lines": 8
+    },
+    "A4": {
+      "n": 1,
+      "bytes": 879,
+      "sum_ms": 4.38,
+      "median_ms": 4.38,
+      "files_with_matches": 3,
+      "lines": 9
+    },
+    "A5": {
+      "n": 1,
+      "bytes": 2135,
+      "sum_ms": 5.6,
+      "median_ms": 5.6,
+      "files_with_matches": 13,
+      "lines": 26
+    },
+    "A6": {
+      "n": 1,
+      "bytes": 5923,
+      "sum_ms": 4.159,
+      "median_ms": 4.159,
+      "files_with_matches": 2,
+      "lines": 100
+    }
+  },
+  "item_copy_comparison": {
+    "raw_rg_locations": 168,
+    "shared_lsp_serena": 143,
+    "only_lsp": 0,
+    "only_serena": 0,
+    "shared_lsp_rg": 143,
+    "sample": [
+      {
+        "path": "src/vm/arrays.c",
+        "line": 433,
+        "rg": true,
+        "lsp": true,
+        "serena": true
+      },
+      {
+        "path": "src/vm/hashes.c",
+        "line": 1129,
+        "rg": true,
+        "lsp": true,
+        "serena": true
+      },
+      {
+        "path": "src/vm/memvars.c",
+        "line": 274,
+        "rg": true,
+        "lsp": true,
+        "serena": true
+      }
+    ]
+  },
+  "lsp": {
+    "lsp-cold": {
+      "C1": {
+        "n": 39,
+        "bytes": 62693,
+        "sum_ms": 258.916,
+        "median_ms": 0.228
+      },
+      "C2": {
+        "n": 17,
+        "bytes": 209504,
+        "sum_ms": 45.501,
+        "median_ms": 0.222
+      },
+      "C3": {
+        "n": 16,
+        "bytes": 8387,
+        "sum_ms": 175.685,
+        "median_ms": 0.253
+      },
+      "C4": {
+        "n": 18,
+        "bytes": 12328,
+        "sum_ms": 40.445,
+        "median_ms": 0.216
+      },
+      "C5": {
+        "n": 16,
+        "bytes": 18144,
+        "sum_ms": 74.61,
+        "median_ms": 0.295
+      },
+      "A1": {
+        "n": 14,
+        "bytes": 536,
+        "sum_ms": 27.764,
+        "median_ms": 0.175
+      },
+      "A2": {
+        "n": 14,
+        "bytes": 536,
+        "sum_ms": 237.958,
+        "median_ms": 0.265
+      },
+      "A3": {
+        "n": 7,
+        "bytes": 6762,
+        "sum_ms": 25.398,
+        "median_ms": 0.312
+      },
+      "A4": {
+        "n": 7,
+        "bytes": 1066,
+        "sum_ms": 20.973,
+        "median_ms": 0.315
+      },
+      "A5": {
+        "n": 10,
+        "bytes": 109863,
+        "sum_ms": 158.942,
+        "median_ms": 0.289
+      },
+      "A6": {
+        "n": 7,
+        "bytes": 268,
+        "sum_ms": 70.132,
+        "median_ms": 0.232
+      },
+      "total": {
+        "n": 173,
+        "bytes": 444587,
+        "sum_ms": 1140.318,
+        "median_ms": 0.246
+      },
+      "index_ms": 3965.322,
+      "diagnostics": {
+        "2": 9,
+        "1": 20
+      },
+      "item_copy": {
+        "n": 1,
+        "bytes": 20562,
+        "sum_ms": 2.613,
+        "median_ms": 2.613,
+        "refs": 143,
+        "files": 20
+      },
+      "item_copy_locations": [
+        [
+          "src/debug/dbgentry.c",
+          1832
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          818
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          845
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1024
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1052
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          832
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          860
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          260
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          262
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          290
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          292
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          324
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          349
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          351
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          353
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          355
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          357
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          359
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          361
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          401
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          403
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          575
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          577
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          579
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          581
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          583
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          615
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          617
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          619
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          622
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          625
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          728
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          731
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          733
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          1985
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2026
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2054
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2139
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2168
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2935
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2978
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2998
+        ],
+        [
+          "src/rdd/workarea.c",
+          839
+        ],
+        [
+          "src/rdd/workarea.c",
+          1581
+        ],
+        [
+          "src/rdd/workarea.c",
+          1702
+        ],
+        [
+          "src/rtl/errapi.c",
+          438
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1791
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1984
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          579
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          602
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          609
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          751
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          824
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          909
+        ],
+        [
+          "src/rtl/hbsocket.c",
+          3243
+        ],
+        [
+          "src/rtl/itemseri.c",
+          447
+        ],
+        [
+          "src/rtl/itemseri.c",
+          478
+        ],
+        [
+          "src/rtl/math.c",
+          613
+        ],
+        [
+          "src/vm/arrays.c",
+          337
+        ],
+        [
+          "src/vm/arrays.c",
+          433
+        ],
+        [
+          "src/vm/arrays.c",
+          462
+        ],
+        [
+          "src/vm/arrays.c",
+          967
+        ],
+        [
+          "src/vm/arrays.c",
+          1005
+        ],
+        [
+          "src/vm/arrays.c",
+          1478
+        ],
+        [
+          "src/vm/arrays.c",
+          1551
+        ],
+        [
+          "src/vm/arrays.c",
+          1596
+        ],
+        [
+          "src/vm/classes.c",
+          1829
+        ],
+        [
+          "src/vm/classes.c",
+          1927
+        ],
+        [
+          "src/vm/classes.c",
+          1934
+        ],
+        [
+          "src/vm/classes.c",
+          1937
+        ],
+        [
+          "src/vm/classes.c",
+          1940
+        ],
+        [
+          "src/vm/classes.c",
+          1947
+        ],
+        [
+          "src/vm/classes.c",
+          1949
+        ],
+        [
+          "src/vm/classes.c",
+          2158
+        ],
+        [
+          "src/vm/classes.c",
+          2171
+        ],
+        [
+          "src/vm/classes.c",
+          2172
+        ],
+        [
+          "src/vm/classes.c",
+          2622
+        ],
+        [
+          "src/vm/garbage.c",
+          378
+        ],
+        [
+          "src/vm/hashes.c",
+          410
+        ],
+        [
+          "src/vm/hashes.c",
+          442
+        ],
+        [
+          "src/vm/hashes.c",
+          982
+        ],
+        [
+          "src/vm/hashes.c",
+          1107
+        ],
+        [
+          "src/vm/hashes.c",
+          1129
+        ],
+        [
+          "src/vm/hashfunc.c",
+          170
+        ],
+        [
+          "src/vm/hashfunc.c",
+          251
+        ],
+        [
+          "src/vm/hashfunc.c",
+          278
+        ],
+        [
+          "src/vm/hashfunc.c",
+          279
+        ],
+        [
+          "src/vm/hashfunc.c",
+          357
+        ],
+        [
+          "src/vm/hvm.c",
+          1413
+        ],
+        [
+          "src/vm/hvm.c",
+          1443
+        ],
+        [
+          "src/vm/hvm.c",
+          1473
+        ],
+        [
+          "src/vm/hvm.c",
+          1503
+        ],
+        [
+          "src/vm/hvm.c",
+          1533
+        ],
+        [
+          "src/vm/hvm.c",
+          1563
+        ],
+        [
+          "src/vm/hvm.c",
+          1593
+        ],
+        [
+          "src/vm/hvm.c",
+          1618
+        ],
+        [
+          "src/vm/hvm.c",
+          2919
+        ],
+        [
+          "src/vm/hvm.c",
+          3343
+        ],
+        [
+          "src/vm/hvm.c",
+          3346
+        ],
+        [
+          "src/vm/hvm.c",
+          3471
+        ],
+        [
+          "src/vm/hvm.c",
+          3477
+        ],
+        [
+          "src/vm/hvm.c",
+          4854
+        ],
+        [
+          "src/vm/hvm.c",
+          5327
+        ],
+        [
+          "src/vm/hvm.c",
+          5371
+        ],
+        [
+          "src/vm/hvm.c",
+          5411
+        ],
+        [
+          "src/vm/hvm.c",
+          5899
+        ],
+        [
+          "src/vm/hvm.c",
+          6841
+        ],
+        [
+          "src/vm/hvm.c",
+          7345
+        ],
+        [
+          "src/vm/hvm.c",
+          7363
+        ],
+        [
+          "src/vm/hvm.c",
+          7389
+        ],
+        [
+          "src/vm/hvm.c",
+          7406
+        ],
+        [
+          "src/vm/hvm.c",
+          7459
+        ],
+        [
+          "src/vm/hvm.c",
+          7470
+        ],
+        [
+          "src/vm/hvm.c",
+          7472
+        ],
+        [
+          "src/vm/hvm.c",
+          7483
+        ],
+        [
+          "src/vm/hvm.c",
+          8510
+        ],
+        [
+          "src/vm/hvm.c",
+          8545
+        ],
+        [
+          "src/vm/hvm.c",
+          8680
+        ],
+        [
+          "src/vm/hvm.c",
+          8932
+        ],
+        [
+          "src/vm/hvm.c",
+          8995
+        ],
+        [
+          "src/vm/hvm.c",
+          10229
+        ],
+        [
+          "src/vm/hvm.c",
+          11177
+        ],
+        [
+          "src/vm/hvm.c",
+          11222
+        ],
+        [
+          "src/vm/hvm.c",
+          11312
+        ],
+        [
+          "src/vm/hvm.c",
+          11470
+        ],
+        [
+          "src/vm/hvm.c",
+          11514
+        ],
+        [
+          "src/vm/hvm.c",
+          11557
+        ],
+        [
+          "src/vm/hvm.c",
+          11600
+        ],
+        [
+          "src/vm/hvm.c",
+          11641
+        ],
+        [
+          "src/vm/hvm.c",
+          11705
+        ],
+        [
+          "src/vm/hvm.c",
+          11735
+        ],
+        [
+          "src/vm/itemapi.c",
+          799
+        ],
+        [
+          "src/vm/itemapi.c",
+          1751
+        ],
+        [
+          "src/vm/itemapi.c",
+          1768
+        ],
+        [
+          "src/vm/itemapi.c",
+          1881
+        ],
+        [
+          "src/vm/itemapi.c",
+          2234
+        ],
+        [
+          "src/vm/memvars.c",
+          274
+        ],
+        [
+          "src/vm/memvars.c",
+          407
+        ],
+        [
+          "src/vm/memvars.c",
+          409
+        ],
+        [
+          "src/vm/memvars.c",
+          462
+        ],
+        [
+          "src/vm/memvars.c",
+          488
+        ],
+        [
+          "src/vm/memvars.c",
+          679
+        ],
+        [
+          "src/vm/memvars.c",
+          1042
+        ]
+      ]
+    },
+    "lsp-warm": {
+      "C1": {
+        "n": 39,
+        "bytes": 62693,
+        "sum_ms": 274.762,
+        "median_ms": 0.217
+      },
+      "C2": {
+        "n": 17,
+        "bytes": 209504,
+        "sum_ms": 47.334,
+        "median_ms": 0.197
+      },
+      "C3": {
+        "n": 16,
+        "bytes": 8387,
+        "sum_ms": 181.14,
+        "median_ms": 0.22
+      },
+      "C4": {
+        "n": 18,
+        "bytes": 12328,
+        "sum_ms": 44.672,
+        "median_ms": 0.32
+      },
+      "C5": {
+        "n": 16,
+        "bytes": 18144,
+        "sum_ms": 78.007,
+        "median_ms": 0.395
+      },
+      "A1": {
+        "n": 14,
+        "bytes": 536,
+        "sum_ms": 28.911,
+        "median_ms": 0.183
+      },
+      "A2": {
+        "n": 14,
+        "bytes": 536,
+        "sum_ms": 236.708,
+        "median_ms": 0.276
+      },
+      "A3": {
+        "n": 7,
+        "bytes": 6762,
+        "sum_ms": 24.0,
+        "median_ms": 0.277
+      },
+      "A4": {
+        "n": 7,
+        "bytes": 1066,
+        "sum_ms": 18.678,
+        "median_ms": 0.167
+      },
+      "A5": {
+        "n": 10,
+        "bytes": 109863,
+        "sum_ms": 151.538,
+        "median_ms": 0.356
+      },
+      "A6": {
+        "n": 7,
+        "bytes": 268,
+        "sum_ms": 67.082,
+        "median_ms": 0.159
+      },
+      "total": {
+        "n": 173,
+        "bytes": 444587,
+        "sum_ms": 1156.261,
+        "median_ms": 0.266
+      },
+      "index_ms": 238.916,
+      "diagnostics": {
+        "2": 9,
+        "1": 20
+      },
+      "item_copy": {
+        "n": 1,
+        "bytes": 20562,
+        "sum_ms": 2.611,
+        "median_ms": 2.611,
+        "refs": 143,
+        "files": 20
+      },
+      "item_copy_locations": [
+        [
+          "src/debug/dbgentry.c",
+          1832
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          818
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          845
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1024
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1052
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          832
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          860
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          260
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          262
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          290
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          292
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          324
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          349
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          351
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          353
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          355
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          357
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          359
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          361
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          401
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          403
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          575
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          577
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          579
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          581
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          583
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          615
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          617
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          619
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          622
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          625
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          728
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          731
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          733
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          1985
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2026
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2054
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2139
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2168
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2935
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2978
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2998
+        ],
+        [
+          "src/rdd/workarea.c",
+          839
+        ],
+        [
+          "src/rdd/workarea.c",
+          1581
+        ],
+        [
+          "src/rdd/workarea.c",
+          1702
+        ],
+        [
+          "src/rtl/errapi.c",
+          438
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1791
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1984
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          579
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          602
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          609
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          751
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          824
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          909
+        ],
+        [
+          "src/rtl/hbsocket.c",
+          3243
+        ],
+        [
+          "src/rtl/itemseri.c",
+          447
+        ],
+        [
+          "src/rtl/itemseri.c",
+          478
+        ],
+        [
+          "src/rtl/math.c",
+          613
+        ],
+        [
+          "src/vm/arrays.c",
+          337
+        ],
+        [
+          "src/vm/arrays.c",
+          433
+        ],
+        [
+          "src/vm/arrays.c",
+          462
+        ],
+        [
+          "src/vm/arrays.c",
+          967
+        ],
+        [
+          "src/vm/arrays.c",
+          1005
+        ],
+        [
+          "src/vm/arrays.c",
+          1478
+        ],
+        [
+          "src/vm/arrays.c",
+          1551
+        ],
+        [
+          "src/vm/arrays.c",
+          1596
+        ],
+        [
+          "src/vm/classes.c",
+          1829
+        ],
+        [
+          "src/vm/classes.c",
+          1927
+        ],
+        [
+          "src/vm/classes.c",
+          1934
+        ],
+        [
+          "src/vm/classes.c",
+          1937
+        ],
+        [
+          "src/vm/classes.c",
+          1940
+        ],
+        [
+          "src/vm/classes.c",
+          1947
+        ],
+        [
+          "src/vm/classes.c",
+          1949
+        ],
+        [
+          "src/vm/classes.c",
+          2158
+        ],
+        [
+          "src/vm/classes.c",
+          2171
+        ],
+        [
+          "src/vm/classes.c",
+          2172
+        ],
+        [
+          "src/vm/classes.c",
+          2622
+        ],
+        [
+          "src/vm/garbage.c",
+          378
+        ],
+        [
+          "src/vm/hashes.c",
+          410
+        ],
+        [
+          "src/vm/hashes.c",
+          442
+        ],
+        [
+          "src/vm/hashes.c",
+          982
+        ],
+        [
+          "src/vm/hashes.c",
+          1107
+        ],
+        [
+          "src/vm/hashes.c",
+          1129
+        ],
+        [
+          "src/vm/hashfunc.c",
+          170
+        ],
+        [
+          "src/vm/hashfunc.c",
+          251
+        ],
+        [
+          "src/vm/hashfunc.c",
+          278
+        ],
+        [
+          "src/vm/hashfunc.c",
+          279
+        ],
+        [
+          "src/vm/hashfunc.c",
+          357
+        ],
+        [
+          "src/vm/hvm.c",
+          1413
+        ],
+        [
+          "src/vm/hvm.c",
+          1443
+        ],
+        [
+          "src/vm/hvm.c",
+          1473
+        ],
+        [
+          "src/vm/hvm.c",
+          1503
+        ],
+        [
+          "src/vm/hvm.c",
+          1533
+        ],
+        [
+          "src/vm/hvm.c",
+          1563
+        ],
+        [
+          "src/vm/hvm.c",
+          1593
+        ],
+        [
+          "src/vm/hvm.c",
+          1618
+        ],
+        [
+          "src/vm/hvm.c",
+          2919
+        ],
+        [
+          "src/vm/hvm.c",
+          3343
+        ],
+        [
+          "src/vm/hvm.c",
+          3346
+        ],
+        [
+          "src/vm/hvm.c",
+          3471
+        ],
+        [
+          "src/vm/hvm.c",
+          3477
+        ],
+        [
+          "src/vm/hvm.c",
+          4854
+        ],
+        [
+          "src/vm/hvm.c",
+          5327
+        ],
+        [
+          "src/vm/hvm.c",
+          5371
+        ],
+        [
+          "src/vm/hvm.c",
+          5411
+        ],
+        [
+          "src/vm/hvm.c",
+          5899
+        ],
+        [
+          "src/vm/hvm.c",
+          6841
+        ],
+        [
+          "src/vm/hvm.c",
+          7345
+        ],
+        [
+          "src/vm/hvm.c",
+          7363
+        ],
+        [
+          "src/vm/hvm.c",
+          7389
+        ],
+        [
+          "src/vm/hvm.c",
+          7406
+        ],
+        [
+          "src/vm/hvm.c",
+          7459
+        ],
+        [
+          "src/vm/hvm.c",
+          7470
+        ],
+        [
+          "src/vm/hvm.c",
+          7472
+        ],
+        [
+          "src/vm/hvm.c",
+          7483
+        ],
+        [
+          "src/vm/hvm.c",
+          8510
+        ],
+        [
+          "src/vm/hvm.c",
+          8545
+        ],
+        [
+          "src/vm/hvm.c",
+          8680
+        ],
+        [
+          "src/vm/hvm.c",
+          8932
+        ],
+        [
+          "src/vm/hvm.c",
+          8995
+        ],
+        [
+          "src/vm/hvm.c",
+          10229
+        ],
+        [
+          "src/vm/hvm.c",
+          11177
+        ],
+        [
+          "src/vm/hvm.c",
+          11222
+        ],
+        [
+          "src/vm/hvm.c",
+          11312
+        ],
+        [
+          "src/vm/hvm.c",
+          11470
+        ],
+        [
+          "src/vm/hvm.c",
+          11514
+        ],
+        [
+          "src/vm/hvm.c",
+          11557
+        ],
+        [
+          "src/vm/hvm.c",
+          11600
+        ],
+        [
+          "src/vm/hvm.c",
+          11641
+        ],
+        [
+          "src/vm/hvm.c",
+          11705
+        ],
+        [
+          "src/vm/hvm.c",
+          11735
+        ],
+        [
+          "src/vm/itemapi.c",
+          799
+        ],
+        [
+          "src/vm/itemapi.c",
+          1751
+        ],
+        [
+          "src/vm/itemapi.c",
+          1768
+        ],
+        [
+          "src/vm/itemapi.c",
+          1881
+        ],
+        [
+          "src/vm/itemapi.c",
+          2234
+        ],
+        [
+          "src/vm/memvars.c",
+          274
+        ],
+        [
+          "src/vm/memvars.c",
+          407
+        ],
+        [
+          "src/vm/memvars.c",
+          409
+        ],
+        [
+          "src/vm/memvars.c",
+          462
+        ],
+        [
+          "src/vm/memvars.c",
+          488
+        ],
+        [
+          "src/vm/memvars.c",
+          679
+        ],
+        [
+          "src/vm/memvars.c",
+          1042
+        ]
+      ]
+    }
+  },
+  "serena": {
+    "serena-tools": {
+      "C1": {
+        "n": 9,
+        "bytes": 120154,
+        "sum_ms": 8006.141,
+        "median_ms": 169.088
+      },
+      "C2": {
+        "n": 2,
+        "bytes": 42680,
+        "sum_ms": 2543.732,
+        "median_ms": 1271.866
+      },
+      "C3": {
+        "n": 4,
+        "bytes": 4851,
+        "sum_ms": 661.433,
+        "median_ms": 96.33
+      },
+      "C4": {
+        "n": 2,
+        "bytes": 1720,
+        "sum_ms": 408.587,
+        "median_ms": 204.294
+      },
+      "C5": {
+        "n": 4,
+        "bytes": 24684,
+        "sum_ms": 1102.083,
+        "median_ms": 162.185
+      },
+      "A1": {
+        "n": 2,
+        "bytes": 45806,
+        "sum_ms": 1359.267,
+        "median_ms": 679.633
+      },
+      "A2": {
+        "n": 4,
+        "bytes": 35546,
+        "sum_ms": 2255.921,
+        "median_ms": 588.469
+      },
+      "A3": {
+        "n": 2,
+        "bytes": 93,
+        "sum_ms": 239.919,
+        "median_ms": 119.96
+      },
+      "A4": {
+        "n": 2,
+        "bytes": 95,
+        "sum_ms": 143.429,
+        "median_ms": 71.714
+      },
+      "A5": {
+        "n": 2,
+        "bytes": 280,
+        "sum_ms": 39.855,
+        "median_ms": 19.927
+      },
+      "A6": {
+        "n": 2,
+        "bytes": 97,
+        "sum_ms": 140.278,
+        "median_ms": 70.139
+      },
+      "total": {
+        "n": 40,
+        "bytes": 285285,
+        "sum_ms": 17374.72,
+        "median_ms": 102.497
+      },
+      "errors": 10,
+      "unavailable": 1,
+      "item_copy": {
+        "n": 1,
+        "bytes": 42505,
+        "sum_ms": 2441.745,
+        "median_ms": 2441.745,
+        "marked_locations": 143,
+        "files": 20
+      },
+      "item_copy_locations": [
+        [
+          "src/debug/dbgentry.c",
+          1832
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          818
+        ],
+        [
+          "src/rdd/dbfcdx/dbfcdx1.c",
+          845
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1024
+        ],
+        [
+          "src/rdd/dbfnsx/dbfnsx1.c",
+          1052
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          832
+        ],
+        [
+          "src/rdd/dbfntx/dbfntx1.c",
+          860
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          260
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          262
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          290
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          292
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          324
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          349
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          351
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          353
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          355
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          357
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          359
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          361
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          401
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          403
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          575
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          577
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          579
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          581
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          583
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          615
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          617
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          619
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          622
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          625
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          728
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          731
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          733
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          1985
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2026
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2054
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2139
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2168
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2935
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2978
+        ],
+        [
+          "src/rdd/usrrdd/usrrdd.c",
+          2998
+        ],
+        [
+          "src/rdd/workarea.c",
+          839
+        ],
+        [
+          "src/rdd/workarea.c",
+          1581
+        ],
+        [
+          "src/rdd/workarea.c",
+          1702
+        ],
+        [
+          "src/rtl/errapi.c",
+          438
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1791
+        ],
+        [
+          "src/rtl/hbgtcore.c",
+          1984
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          579
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          602
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          609
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          751
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          824
+        ],
+        [
+          "src/rtl/hbi18n1.c",
+          909
+        ],
+        [
+          "src/rtl/hbsocket.c",
+          3243
+        ],
+        [
+          "src/rtl/itemseri.c",
+          447
+        ],
+        [
+          "src/rtl/itemseri.c",
+          478
+        ],
+        [
+          "src/rtl/math.c",
+          613
+        ],
+        [
+          "src/vm/arrays.c",
+          337
+        ],
+        [
+          "src/vm/arrays.c",
+          433
+        ],
+        [
+          "src/vm/arrays.c",
+          462
+        ],
+        [
+          "src/vm/arrays.c",
+          967
+        ],
+        [
+          "src/vm/arrays.c",
+          1005
+        ],
+        [
+          "src/vm/arrays.c",
+          1478
+        ],
+        [
+          "src/vm/arrays.c",
+          1551
+        ],
+        [
+          "src/vm/arrays.c",
+          1596
+        ],
+        [
+          "src/vm/classes.c",
+          1829
+        ],
+        [
+          "src/vm/classes.c",
+          1927
+        ],
+        [
+          "src/vm/classes.c",
+          1934
+        ],
+        [
+          "src/vm/classes.c",
+          1937
+        ],
+        [
+          "src/vm/classes.c",
+          1940
+        ],
+        [
+          "src/vm/classes.c",
+          1947
+        ],
+        [
+          "src/vm/classes.c",
+          1949
+        ],
+        [
+          "src/vm/classes.c",
+          2158
+        ],
+        [
+          "src/vm/classes.c",
+          2171
+        ],
+        [
+          "src/vm/classes.c",
+          2172
+        ],
+        [
+          "src/vm/classes.c",
+          2622
+        ],
+        [
+          "src/vm/garbage.c",
+          378
+        ],
+        [
+          "src/vm/hashes.c",
+          410
+        ],
+        [
+          "src/vm/hashes.c",
+          442
+        ],
+        [
+          "src/vm/hashes.c",
+          982
+        ],
+        [
+          "src/vm/hashes.c",
+          1107
+        ],
+        [
+          "src/vm/hashes.c",
+          1129
+        ],
+        [
+          "src/vm/hashfunc.c",
+          170
+        ],
+        [
+          "src/vm/hashfunc.c",
+          251
+        ],
+        [
+          "src/vm/hashfunc.c",
+          278
+        ],
+        [
+          "src/vm/hashfunc.c",
+          279
+        ],
+        [
+          "src/vm/hashfunc.c",
+          357
+        ],
+        [
+          "src/vm/hvm.c",
+          1413
+        ],
+        [
+          "src/vm/hvm.c",
+          1443
+        ],
+        [
+          "src/vm/hvm.c",
+          1473
+        ],
+        [
+          "src/vm/hvm.c",
+          1503
+        ],
+        [
+          "src/vm/hvm.c",
+          1533
+        ],
+        [
+          "src/vm/hvm.c",
+          1563
+        ],
+        [
+          "src/vm/hvm.c",
+          1593
+        ],
+        [
+          "src/vm/hvm.c",
+          1618
+        ],
+        [
+          "src/vm/hvm.c",
+          2919
+        ],
+        [
+          "src/vm/hvm.c",
+          3343
+        ],
+        [
+          "src/vm/hvm.c",
+          3346
+        ],
+        [
+          "src/vm/hvm.c",
+          3471
+        ],
+        [
+          "src/vm/hvm.c",
+          3477
+        ],
+        [
+          "src/vm/hvm.c",
+          4854
+        ],
+        [
+          "src/vm/hvm.c",
+          5327
+        ],
+        [
+          "src/vm/hvm.c",
+          5371
+        ],
+        [
+          "src/vm/hvm.c",
+          5411
+        ],
+        [
+          "src/vm/hvm.c",
+          5899
+        ],
+        [
+          "src/vm/hvm.c",
+          6841
+        ],
+        [
+          "src/vm/hvm.c",
+          7345
+        ],
+        [
+          "src/vm/hvm.c",
+          7363
+        ],
+        [
+          "src/vm/hvm.c",
+          7389
+        ],
+        [
+          "src/vm/hvm.c",
+          7406
+        ],
+        [
+          "src/vm/hvm.c",
+          7459
+        ],
+        [
+          "src/vm/hvm.c",
+          7470
+        ],
+        [
+          "src/vm/hvm.c",
+          7472
+        ],
+        [
+          "src/vm/hvm.c",
+          7483
+        ],
+        [
+          "src/vm/hvm.c",
+          8510
+        ],
+        [
+          "src/vm/hvm.c",
+          8545
+        ],
+        [
+          "src/vm/hvm.c",
+          8680
+        ],
+        [
+          "src/vm/hvm.c",
+          8932
+        ],
+        [
+          "src/vm/hvm.c",
+          8995
+        ],
+        [
+          "src/vm/hvm.c",
+          10229
+        ],
+        [
+          "src/vm/hvm.c",
+          11177
+        ],
+        [
+          "src/vm/hvm.c",
+          11222
+        ],
+        [
+          "src/vm/hvm.c",
+          11312
+        ],
+        [
+          "src/vm/hvm.c",
+          11470
+        ],
+        [
+          "src/vm/hvm.c",
+          11514
+        ],
+        [
+          "src/vm/hvm.c",
+          11557
+        ],
+        [
+          "src/vm/hvm.c",
+          11600
+        ],
+        [
+          "src/vm/hvm.c",
+          11641
+        ],
+        [
+          "src/vm/hvm.c",
+          11705
+        ],
+        [
+          "src/vm/hvm.c",
+          11735
+        ],
+        [
+          "src/vm/itemapi.c",
+          799
+        ],
+        [
+          "src/vm/itemapi.c",
+          1751
+        ],
+        [
+          "src/vm/itemapi.c",
+          1768
+        ],
+        [
+          "src/vm/itemapi.c",
+          1881
+        ],
+        [
+          "src/vm/itemapi.c",
+          2234
+        ],
+        [
+          "src/vm/memvars.c",
+          274
+        ],
+        [
+          "src/vm/memvars.c",
+          407
+        ],
+        [
+          "src/vm/memvars.c",
+          409
+        ],
+        [
+          "src/vm/memvars.c",
+          462
+        ],
+        [
+          "src/vm/memvars.c",
+          488
+        ],
+        [
+          "src/vm/memvars.c",
+          679
+        ],
+        [
+          "src/vm/memvars.c",
+          1042
+        ]
+      ]
+    },
+    "serena-tuned": {
+      "C1": {
+        "n": 3,
+        "bytes": 3548,
+        "sum_ms": 2331.437,
+        "median_ms": 195.634
+      },
+      "C2": {
+        "n": 1,
+        "bytes": 173,
+        "sum_ms": 220.867,
+        "median_ms": 220.867
+      },
+      "C3": {
+        "n": 1,
+        "bytes": 2978,
+        "sum_ms": 468.758,
+        "median_ms": 468.758
+      },
+      "C4": {},
+      "C5": {},
+      "A1": {},
+      "A2": {},
+      "A3": {},
+      "A4": {},
+      "A5": {
+        "n": 1,
+        "bytes": 1765,
+        "sum_ms": 105.59,
+        "median_ms": 105.59
+      },
+      "A6": {},
+      "total": {
+        "n": 6,
+        "bytes": 8464,
+        "sum_ms": 3126.652,
+        "median_ms": 208.25
+      },
+      "errors": 0,
+      "unavailable": 0
+    }
+  }
+}

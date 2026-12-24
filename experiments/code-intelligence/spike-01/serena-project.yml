@@ -1,0 +1,9 @@
+project_name: harbour-spike01
+language_servers: [cpp]
+read_only: true
+ignored_paths:
+  - "**/obj/**"
+  - "bin/**"
+  - "lib/**"
+  - ".cache/**"
+  - "src/3rd/**"

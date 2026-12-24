@@ -1,0 +1,68 @@
+include/hbstack.h:354:extern void        hb_stackIsStackRef( void *, PHB_TSD_FUNC );
+include/hbapi.h:612:extern void       hb_gcItemRef( PHB_ITEM pItem ); /* mark complex variables inside given item as used */
+include/hbapi.h:613:extern void       hb_vmIsStackRef( void ); /* hvm.c - mark all local variables as used */
+include/hbapi.h:627:extern HB_EXPORT void         hb_gcCollectAll( HB_BOOL fForce ); /* checks if all memory blocks can be released */
+src/vm/garbage.c:150:static PHB_GARBAGE s_pLockedBlock = NULL;
+src/vm/garbage.c:153:static PHB_GARBAGE s_pDeletedBlock = NULL;
+src/vm/garbage.c:202:   hb_gcLink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:223:      hb_gcCollectAll( HB_TRUE );
+src/vm/garbage.c:247:            hb_gcUnlink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:308:                  hb_gcUnlink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:347:   hb_gcItemRef( ( PHB_ITEM ) Cargo );
+src/vm/garbage.c:374:   hb_gcLink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:401:         hb_gcLink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:429:               hb_gcUnlink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:453:            hb_gcUnlink( &s_pLockedBlock, pAlloc );
+src/vm/garbage.c:479:void hb_gcItemRef( PHB_ITEM pItem )
+src/vm/garbage.c:569:   hb_gcCollectAll( HB_FALSE );
+src/vm/garbage.c:574:void hb_gcCollectAll( HB_BOOL fForce )
+src/vm/garbage.c:600:      hb_vmIsStackRef();
+src/vm/garbage.c:607:      if( s_pLockedBlock )
+src/vm/garbage.c:609:         pAlloc = s_pLockedBlock;
+src/vm/garbage.c:615:         while( s_pLockedBlock != pAlloc );
+src/vm/garbage.c:641:            hb_gcLink( &s_pDeletedBlock, pDelete );
+src/vm/garbage.c:680:      if( s_pDeletedBlock )
+src/vm/garbage.c:683:         pAlloc = s_pDeletedBlock;
+src/vm/garbage.c:686:            s_pDeletedBlock->pFuncs->clear( HB_BLOCK_PTR( s_pDeletedBlock ) );
+src/vm/garbage.c:688:            s_pDeletedBlock = s_pDeletedBlock->pNext;
+src/vm/garbage.c:690:         while( pAlloc != s_pDeletedBlock );
+src/vm/garbage.c:695:            pDelete = s_pDeletedBlock;
+src/vm/garbage.c:696:            hb_gcUnlink( &s_pDeletedBlock, pDelete );
+src/vm/garbage.c:711:         while( s_pDeletedBlock );
+src/vm/garbage.c:785:   hb_gcCollectAll( hb_parldef( 1, HB_TRUE ) );
+src/vm/estack.c:1304:      hb_gcItemRef( pMemvar );
+src/vm/estack.c:1321:         hb_gcItemRef( pMemvar );
+src/vm/estack.c:1332:            hb_gcItemRef( pMemvar );
+src/vm/estack.c:1352:            hb_gcItemRef( pItem );
+src/vm/estack.c:1361:void hb_stackIsStackRef( void * pStackId, PHB_TSD_FUNC pCleanFunc )
+src/vm/estack.c:1366:   HB_TRACE( HB_TR_DEBUG, ( "hb_stackIsStackRef()" ) );
+src/vm/estack.c:1375:         hb_gcItemRef( pItem );
+src/vm/estack.c:1378:   hb_gcItemRef( &pStack->Return );
+src/vm/hashes.c:152:            hb_gcItemRef( &pPairs[ nLen ].key );
+src/vm/hashes.c:154:            hb_gcItemRef( &pPairs[ nLen ].value );
+src/vm/classes.c:1290:         hb_gcItemRef( pClass->pInlines );
+src/vm/classes.c:1293:         hb_gcItemRef( pClass->pClassDatas );
+src/vm/classes.c:1296:         hb_gcItemRef( pClass->pSharedDatas );
+src/vm/classes.c:1306:               hb_gcItemRef( pInitData->pInitValue );
+src/vm/arrays.c:135:            hb_gcItemRef( pItems + nLen );
+src/vm/hvm.c:1250:   hb_gcCollectAll( HB_TRUE );
+src/vm/hvm.c:1263:   hb_gcCollectAll( HB_TRUE );
+src/vm/hvm.c:1289:   hb_gcCollectAll( HB_TRUE );
+src/vm/hvm.c:4792:      hb_gcItemRef( &( ( PHB_ENUMREF ) value )->basevalue );
+src/vm/hvm.c:4794:      hb_gcItemRef( &( ( PHB_ENUMREF ) value )->oldvalue );
+src/vm/hvm.c:4796:      hb_gcItemRef( &( ( PHB_ENUMREF ) value )->enumref );
+src/vm/hvm.c:6755:      hb_gcItemRef( &( ( PHB_TSVREF ) value )->source );
+src/vm/hvm.c:6759:      hb_gcItemRef( pItem );
+src/vm/hvm.c:8580:   hb_gcItemRef( ( ( PHB_ITMREF ) value )->memvar );
+src/vm/hvm.c:8581:   hb_gcItemRef( ( ( PHB_ITMREF ) value )->value );
+src/vm/hvm.c:8743:      hb_gcItemRef( &( ( PHB_MSGREF ) value )->object );
+src/vm/hvm.c:8745:      hb_gcItemRef( &( ( PHB_MSGREF ) value )->value );
+src/vm/hvm.c:8904:      hb_gcItemRef( &( ( PHB_MSGIDXREF ) value )->object );
+src/vm/hvm.c:8906:      hb_gcItemRef( &( ( PHB_MSGIDXREF ) value )->index );
+src/vm/hvm.c:8908:      hb_gcItemRef( &( ( PHB_MSGIDXREF ) value )->value );
+src/vm/hvm.c:12409:void hb_vmIsStackRef( void )
+src/vm/hvm.c:12411:   HB_TRACE( HB_TR_DEBUG, ( "hb_vmIsStackRef()" ) );
+src/vm/hvm.c:12421:            hb_stackIsStackRef( pStack->pStackId, hb_vmTSVarClean );
+src/vm/hvm.c:12427:   hb_stackIsStackRef( hb_stackId(), NULL );
+src/vm/codebloc.c:102:         hb_gcItemRef( &pLocals[ uiLocals ] );
+src/rtl/idle.c:104:            hb_gcCollectAll( HB_FALSE );

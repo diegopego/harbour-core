@@ -1,0 +1,598 @@
+{
+  "total": 4187,
+  "total_bytes": 68493937,
+  "source_bytes": 48734269,
+  "source_lines": 1468457,
+  "by_extension": {
+    ".c": [
+      1236,
+      35064529,
+      1085984
+    ],
+    ".prg": [
+      1183,
+      7421466,
+      234408
+    ],
+    ".txt": [
+      350,
+      11972599,
+      null
+    ],
+    ".h": [
+      267,
+      4023504,
+      91283
+    ],
+    ".ch": [
+      196,
+      1157738,
+      24542
+    ],
+    ".hbp": [
+      122,
+      49962,
+      3057
+    ],
+    ".mk": [
+      120,
+      234231,
+      null
+    ],
+    ".py": [
+      95,
+      568273,
+      null
+    ],
+    ".hbc": [
+      88,
+      15749,
+      670
+    ],
+    "(sem extens\u00e3o)": [
+      87,
+      224991,
+      null
+    ],
+    ".hbx": [
+      77,
+      216889,
+      8582
+    ],
+    ".hbm": [
+      69,
+      12240,
+      null
+    ],
+    ".md": [
+      53,
+      994820,
+      null
+    ],
+    ".hb": [
+      19,
+      192944,
+      null
+    ],
+    ".png": [
+      18,
+      12570,
+      null
+    ],
+    ".html": [
+      15,
+      14524,
+      null
+    ],
+    ".gif": [
+      14,
+      57445,
+      null
+    ],
+    ".diff": [
+      13,
+      72517,
+      null
+    ],
+    ".ico": [
+      13,
+      60466,
+      null
+    ],
+    ".sh": [
+      13,
+      19948,
+      null
+    ],
+    ".exe": [
+      10,
+      1340571,
+      null
+    ],
+    ".bmp": [
+      10,
+      29700,
+      null
+    ],
+    ".api": [
+      9,
+      31403,
+      null
+    ],
+    ".po": [
+      9,
+      707658,
+      null
+    ],
+    ".yml": [
+      8,
+      26545,
+      null
+    ],
+    ".bat": [
+      8,
+      23720,
+      null
+    ],
+    ".jpg": [
+      6,
+      170831,
+      null
+    ],
+    ".ini": [
+      6,
+      7587,
+      null
+    ],
+    ".patch": [
+      6,
+      111508,
+      null
+    ],
+    ".xml": [
+      5,
+      6036,
+      null
+    ],
+    ".dbf": [
+      5,
+      1369136,
+      null
+    ],
+    ".def": [
+      5,
+      75525,
+      null
+    ],
+    ".rc": [
+      4,
+      3797,
+      null
+    ],
+    ".css": [
+      3,
+      4091,
+      null
+    ],
+    ".json": [
+      3,
+      14057,
+      null
+    ],
+    ".mdb": [
+      2,
+      172032,
+      null
+    ],
+    ".pem": [
+      2,
+      1235,
+      null
+    ],
+    ".js": [
+      2,
+      7489,
+      null
+    ],
+    ".xsl": [
+      2,
+      2903,
+      null
+    ],
+    ".in": [
+      2,
+      10175,
+      null
+    ],
+    ".nsi": [
+      2,
+      22253,
+      null
+    ],
+    ".y": [
+      2,
+      159971,
+      4085
+    ],
+    ".yyc": [
+      2,
+      481948,
+      11380
+    ],
+    ".yyh": [
+      2,
+      9873,
+      368
+    ],
+    ".1": [
+      2,
+      3910,
+      null
+    ],
+    ".ucf": [
+      1,
+      27960,
+      null
+    ],
+    ".sfc": [
+      1,
+      37624,
+      null
+    ],
+    ".cpp": [
+      1,
+      132640,
+      4098
+    ],
+    ".pdf": [
+      1,
+      10215,
+      null
+    ],
+    ".afm": [
+      1,
+      42833,
+      null
+    ],
+    ".pfb": [
+      1,
+      69958,
+      null
+    ],
+    ".vbs": [
+      1,
+      175,
+      null
+    ],
+    ".bas": [
+      1,
+      437,
+      null
+    ],
+    ".odt": [
+      1,
+      14317,
+      null
+    ],
+    ".sqlite3": [
+      1,
+      12288,
+      null
+    ],
+    ".ng": [
+      1,
+      52555,
+      null
+    ],
+    ".dat": [
+      1,
+      5376,
+      null
+    ],
+    ".tif": [
+      1,
+      40188,
+      null
+    ],
+    ".lib": [
+      1,
+      297984,
+      null
+    ],
+    ".a": [
+      1,
+      430212,
+      null
+    ],
+    ".icns": [
+      1,
+      94628,
+      null
+    ],
+    ".mft": [
+      1,
+      1234,
+      null
+    ],
+    ".rb": [
+      1,
+      431,
+      null
+    ],
+    ".spec": [
+      1,
+      35497,
+      null
+    ],
+    ".sx": [
+      1,
+      3002,
+      null
+    ],
+    ".frm": [
+      1,
+      1990,
+      null
+    ],
+    ".lbl": [
+      1,
+      1034,
+      null
+    ]
+  },
+  "directories": {
+    "(raiz)": {
+      "(sem extens\u00e3o)": 3,
+      ".yml": 1,
+      ".md": 3,
+      ".txt": 2,
+      ".exe": 3
+    },
+    ".github": {
+      ".yml": 7
+    },
+    "addons": {
+      ".md": 1
+    },
+    "bin": {
+      ".hb": 3,
+      ".ucf": 1
+    },
+    "config": {
+      ".mk": 120,
+      ".exe": 7,
+      ".hb": 4
+    },
+    "contrib": {
+      ".c": 506,
+      ".diff": 9,
+      ".h": 117,
+      ".hbc": 77,
+      ".hbp": 93,
+      "(sem extens\u00e3o)": 13,
+      ".sfc": 1,
+      ".hbm": 60,
+      ".hbx": 65,
+      ".prg": 619,
+      ".cpp": 1,
+      ".hb": 4,
+      ".ch": 74,
+      ".ico": 9,
+      ".pdf": 1,
+      ".bmp": 10,
+      ".txt": 240,
+      ".gif": 13,
+      ".css": 2,
+      ".xml": 5,
+      ".jpg": 5,
+      ".ini": 1,
+      ".png": 18,
+      ".afm": 1,
+      ".pfb": 1,
+      ".dbf": 3,
+      ".html": 9,
+      ".mdb": 1,
+      ".md": 9,
+      ".pem": 2,
+      ".def": 3,
+      ".rc": 1,
+      ".js": 1,
+      ".vbs": 1,
+      ".bas": 1,
+      ".odt": 1,
+      ".sqlite3": 1
+    },
+    "debian": {
+      "(sem extens\u00e3o)": 8
+    },
+    "doc": {
+      "(sem extens\u00e3o)": 1,
+      ".md": 21,
+      ".json": 1,
+      ".txt": 83
+    },
+    "experiments": {
+      ".md": 2,
+      ".py": 2,
+      ".patch": 1,
+      ".sh": 1
+    },
+    "extras": {
+      ".md": 3,
+      ".hbp": 15,
+      ".patch": 5,
+      ".hbc": 9,
+      ".hbx": 7,
+      ".txt": 6,
+      ".ch": 5,
+      ".ng": 1,
+      ".prg": 29,
+      ".c": 5,
+      ".dbf": 1,
+      ".h": 1,
+      ".hbm": 6,
+      ".dat": 1,
+      ".jpg": 1,
+      ".tif": 1,
+      ".html": 5,
+      ".css": 1,
+      ".ico": 1,
+      ".gif": 1,
+      ".js": 1,
+      ".xsl": 2,
+      ".ini": 1,
+      ".mdb": 1,
+      ".hb": 1
+    },
+    "include": {
+      "(sem extens\u00e3o)": 1,
+      ".ch": 59,
+      ".h": 72,
+      ".api": 9,
+      ".hbx": 5,
+      ".c": 3
+    },
+    "lib": {
+      "(sem extens\u00e3o)": 2,
+      ".lib": 1,
+      ".txt": 2,
+      ".a": 1
+    },
+    "package": {
+      ".txt": 10,
+      ".bat": 4,
+      ".ico": 3,
+      ".in": 2,
+      ".icns": 1,
+      ".mft": 1,
+      ".rb": 1,
+      ".rc": 1,
+      ".spec": 1,
+      ".sh": 5,
+      ".nsi": 2
+    },
+    "src/3rd": {
+      "(sem extens\u00e3o)": 11,
+      ".txt": 4,
+      ".c": 136,
+      ".h": 41,
+      ".sx": 1,
+      ".diff": 4
+    },
+    "src/Makefile": {
+      "(sem extens\u00e3o)": 1
+    },
+    "src/codepage": {
+      "(sem extens\u00e3o)": 1,
+      ".c": 172,
+      ".h": 25
+    },
+    "src/common": {
+      "(sem extens\u00e3o)": 1,
+      ".c": 20
+    },
+    "src/compiler": {
+      "(sem extens\u00e3o)": 1,
+      ".c": 26,
+      ".y": 1,
+      ".yyc": 1,
+      ".yyh": 1
+    },
+    "src/debug": {
+      "(sem extens\u00e3o)": 1,
+      ".prg": 13,
+      ".c": 1,
+      ".txt": 1
+    },
+    "src/dynlib": {
+      "(sem extens\u00e3o)": 2
+    },
+    "src/harbour.def": {
+      ".def": 1
+    },
+    "src/hbextern": {
+      "(sem extens\u00e3o)": 1,
+      ".prg": 1
+    },
+    "src/lang": {
+      "(sem extens\u00e3o)": 1,
+      ".c": 39
+    },
+    "src/macro": {
+      "(sem extens\u00e3o)": 1,
+      ".y": 1,
+      ".yyc": 1,
+      ".yyh": 1,
+      ".c": 3
+    },
+    "src/main": {
+      "(sem extens\u00e3o)": 1,
+      ".1": 1,
+      ".c": 1,
+      ".rc": 1
+    },
+    "src/nortl": {
+      "(sem extens\u00e3o)": 1,
+      ".c": 1
+    },
+    "src/pp": {
+      "(sem extens\u00e3o)": 1,
+      ".1": 1,
+      ".c": 4
+    },
+    "src/rdd": {
+      "(sem extens\u00e3o)": 10,
+      ".c": 38,
+      ".prg": 23
+    },
+    "src/rtl": {
+      "(sem extens\u00e3o)": 14,
+      ".c": 223,
+      ".prg": 74,
+      ".h": 9,
+      ".def": 1
+    },
+    "src/vm": {
+      "(sem extens\u00e3o)": 6,
+      ".c": 47,
+      ".prg": 1
+    },
+    "tests": {
+      ".prg": 408,
+      ".py": 93,
+      ".ch": 55,
+      ".hbp": 11,
+      ".sh": 7,
+      ".md": 5,
+      ".h": 1,
+      ".c": 10,
+      ".txt": 1,
+      ".json": 2,
+      "(sem extens\u00e3o)": 1,
+      ".html": 1,
+      ".ini": 4,
+      ".hb": 5,
+      ".hbm": 1,
+      ".bat": 2,
+      ".dbf": 1,
+      ".frm": 1,
+      ".lbl": 1
+    },
+    "utils": {
+      "(sem extens\u00e3o)": 4,
+      ".hbp": 3,
+      ".prg": 15,
+      ".txt": 1,
+      ".md": 9,
+      ".hbc": 2,
+      ".hb": 2,
+      ".rc": 1,
+      ".hbm": 2,
+      ".po": 9,
+      ".bat": 2,
+      ".ch": 3,
+      ".h": 1,
+      ".c": 1
+    }
+  }
+}

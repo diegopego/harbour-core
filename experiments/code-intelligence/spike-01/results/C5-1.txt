@@ -1,0 +1,75 @@
+include/hbapirdd.h:640:typedef struct _RDDFUNCS
+include/hbapirdd.h:791:typedef RDDFUNCS * PRDDFUNCS;
+include/hbapirdd.h:793:#define RDDFUNCSCOUNT   ( sizeof( RDDFUNCS ) / sizeof( DBENTRYP_V ) )
+include/hbapirdd.h:1180:extern HB_EXPORT HB_ERRCODE   hb_rddInherit( RDDFUNCS * pTable, const RDDFUNCS * pSubTable, RDDFUNCS * pSuperTable, const char * szDrvName );
+include/hbapirdd.h:1181:extern HB_EXPORT HB_ERRCODE   hb_rddInheritEx( RDDFUNCS * pTable, const RDDFUNCS * pSubTable, RDDFUNCS * pSuperTable, const char * szDrvName, HB_USHORT * puiSuperRddId );
+src/rdd/workarea.c:2110:static const RDDFUNCS waTable =
+src/rdd/workarea.c:2487:HB_ERRCODE hb_rddInheritEx( RDDFUNCS * pTable, const RDDFUNCS * pSubTable,
+src/rdd/workarea.c:2488:                            RDDFUNCS * pSuperTable, const char * szDrvName,
+src/rdd/workarea.c:2507:      memcpy( pTable, &waTable, sizeof( RDDFUNCS ) );
+src/rdd/workarea.c:2508:      memcpy( pSuperTable, &waTable, sizeof( RDDFUNCS ) );
+src/rdd/workarea.c:2521:      memcpy( pTable, &pRddNode->pTable, sizeof( RDDFUNCS ) );
+src/rdd/workarea.c:2522:      memcpy( pSuperTable, &pRddNode->pTable, sizeof( RDDFUNCS ) );
+src/rdd/workarea.c:2530:   for( uiCount = 0; uiCount < RDDFUNCSCOUNT; uiCount++ )
+src/rdd/workarea.c:2540:HB_ERRCODE hb_rddInherit( RDDFUNCS * pTable, const RDDFUNCS * pSubTable,
+src/rdd/workarea.c:2541:                          RDDFUNCS * pSuperTable, const char * szDrvName )
+src/rdd/dbf1.c:6858:static const RDDFUNCS dbfTable =
+src/rdd/dbf1.c:6966:   RDDFUNCS * pTable;
+src/rdd/dbf1.c:6970:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/dbf1.c:6980:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/dbffpt/dbffpt1.c:93:static RDDFUNCS fptSuper;
+src/rdd/dbffpt/dbffpt1.c:5249:static const RDDFUNCS fptTable =
+src/rdd/dbffpt/dbffpt1.c:5407:   RDDFUNCS * pTable;
+src/rdd/dbffpt/dbffpt1.c:5411:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/dbffpt/dbffpt1.c:5422:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/dbfnsx/dbfnsx1.c:8113:static const RDDFUNCS nsxTable = {
+src/rdd/dbfnsx/dbfnsx1.c:8220:   RDDFUNCS * pTable;
+src/rdd/dbfnsx/dbfnsx1.c:8224:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/dbfnsx/dbfnsx1.c:8233:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/dbfcdx/dbfcdx1.c:125:static RDDFUNCS cdxSuper;
+src/rdd/dbfcdx/dbfcdx1.c:9840:static const RDDFUNCS cdxTable =
+src/rdd/dbfcdx/dbfcdx1.c:10000:   RDDFUNCS * pTable;
+src/rdd/dbfcdx/dbfcdx1.c:10004:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/dbfcdx/dbfcdx1.c:10015:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/usrrdd/usrrdd.c:2872:   RDDFUNCS * pSelfTable, * pSuperTable;
+src/rdd/usrrdd/usrrdd.c:2880:   pSelfTable  = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/usrrdd/usrrdd.c:2881:   pSuperTable = ( RDDFUNCS * ) hb_parptr( 3 );
+src/rdd/usrrdd/usrrdd.c:2896:      *puiCount = RDDFUNCSCOUNT;
+src/rdd/usrrdd/usrrdd.c:2903:      for( uiCount = 1; uiCount <= RDDFUNCSCOUNT; ++uiCount )
+src/rdd/dbfntx/dbfntx1.c:7808:static const RDDFUNCS ntxTable = {
+src/rdd/dbfntx/dbfntx1.c:7915:   RDDFUNCS * pTable;
+src/rdd/dbfntx/dbfntx1.c:7919:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/dbfntx/dbfntx1.c:7928:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/delim1.c:1675:static const RDDFUNCS delimTable =
+src/rdd/delim1.c:1783:   RDDFUNCS * pTable;
+src/rdd/delim1.c:1787:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/delim1.c:1794:         *puiCount = RDDFUNCSCOUNT;
+src/rdd/sdf1.c:1258:static const RDDFUNCS sdfTable =
+src/rdd/sdf1.c:1366:   RDDFUNCS * pTable;
+src/rdd/sdf1.c:1370:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+src/rdd/sdf1.c:1377:         *puiCount = RDDFUNCSCOUNT;
+contrib/rddbm/bmdbfx.c:221:static const RDDFUNCS * hb_bmGetRdd( HB_USHORT uiRddId )
+contrib/rddbm/bmdbfx.c:598:static const RDDFUNCS bmTable =
+contrib/rddbm/bmdbfx.c:728:   RDDFUNCS * pTable, * pSuperTable;
+contrib/rddbm/bmdbfx.c:732:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+contrib/rddbm/bmdbfx.c:733:   pSuperTable = ( RDDFUNCS * ) hb_parptr( 3 );
+contrib/rddbm/bmdbfx.c:743:      *puiCount = RDDFUNCSCOUNT;
+contrib/rddsql/sqlmix.c:90:static RDDFUNCS sqlmixSuper;
+contrib/rddsql/sqlmix.c:1994:static RDDFUNCS sqlmixTable =
+contrib/rddsql/sqlmix.c:2102:   RDDFUNCS *  pTable;
+contrib/rddsql/sqlmix.c:2106:   pTable        = ( RDDFUNCS * ) hb_parptr( 2 );
+contrib/rddsql/sqlmix.c:2115:         *puiCount = RDDFUNCSCOUNT;
+contrib/rddsql/sqlbase.c:175:static RDDFUNCS sqlbaseSuper;
+contrib/rddsql/sqlbase.c:1616:static RDDFUNCS sqlbaseTable =
+contrib/rddsql/sqlbase.c:1729:   RDDFUNCS *  pTable;
+contrib/rddsql/sqlbase.c:1733:   pTable   = ( RDDFUNCS * ) hb_parptr( 2 );
+contrib/rddsql/sqlbase.c:1741:         *puiCount = RDDFUNCSCOUNT;
+contrib/rddads/adsx.c:1635:static RDDFUNCS adsxTable = { NULL,
+contrib/rddads/adsx.c:1739:   RDDFUNCS * pTable;
+contrib/rddads/adsx.c:1743:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+contrib/rddads/adsx.c:1752:         *puiCount = RDDFUNCSCOUNT;
+contrib/rddads/ads1.c:75:static RDDFUNCS adsSuper;
+contrib/rddads/ads1.c:5555:static const RDDFUNCS adsTable = { ( DBENTRYP_BP ) adsBof,
+contrib/rddads/ads1.c:5658:   RDDFUNCS * pTable;
+contrib/rddads/ads1.c:5662:   pTable = ( RDDFUNCS * ) hb_parptr( 2 );
+contrib/rddads/ads1.c:5671:         *puiCount = RDDFUNCSCOUNT;

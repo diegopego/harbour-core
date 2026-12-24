@@ -1,0 +1,3 @@
+Controle em processo autorizado, sem código Harbour e sem rede. Transcrição das duas respostas observadas pelo mcp_handshake.py.
+default [(5, '{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-06-18","serverInfo":{"name":"minimal","version":""}}}\n')]
+explicit [(5, '{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-06-18","serverInfo":{"name":"minimal","version":""}}}\n')]

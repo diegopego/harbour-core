@@ -1,0 +1,2 @@
+seek_last.prg(2) >SEEK "AAA" SOFTSEEK LAST<
+#command >dbSeek( "AAA", iif( .T., .T., NIL ), iif( .T., .T., NIL ) )<

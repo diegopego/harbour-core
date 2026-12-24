@@ -1,0 +1,26 @@
+src/compiler/hbdead.c:430:   hb_p_default,               /* HB_P_PLUS                  */
+src/compiler/genc.c:1239:   fprintf( cargo->yyc, "\tHB_P_PLUS,\n" );
+src/compiler/hbfix.c:218:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/gencc.c:284:         case HB_P_PLUS:
+src/compiler/gencc.c:933:   fprintf( cargo->yyc, "\tif( hb_xvmPlus() ) break;\n" );
+src/compiler/hbmain.c:1084:                     hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/compiler/hbmain.c:1088:                  hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/compiler/hbmain.c:1110:         hb_compGenPCode1( HB_P_PLUS, HB_COMP_PARAM );
+src/compiler/hblbl.c:261:   NULL,                       /* HB_P_PLUS                  */
+include/hbxvm.h:153:extern HB_EXPORT HB_BOOL hb_xvmPlus( void );                       /* sums the latest two values on the stack, removes them and leaves the result */
+src/compiler/hbopt.c:815:   NULL,                       /* HB_P_PLUS                  */
+src/compiler/hbpcode.c:190:   1,        /* HB_P_PLUS                  */
+src/compiler/hbpcode.c:382:   NULL,                       /* HB_P_PLUS                  */
+include/hbexprb.c:1644:            HB_GEN_FUNC1( PCode1, HB_P_PLUS );
+include/hbexprb.c:3058:         hb_compExprPushOperEq( pSelf, HB_P_PLUS, HB_COMP_PARAM );
+include/hbexprb.c:3066:         hb_compExprUseOperEq( pSelf, HB_P_PLUS, HB_COMP_PARAM );
+include/hbexprb.c:4045:         HB_GEN_FUNC1( PCode1, HB_P_PLUS );
+include/hbexprb.c:4868:         case HB_P_PLUS:
+include/hbexprb.c:4961:                ( bOpEq == HB_P_PLUS || bOpEq == HB_P_MINUS ) )
+include/hbexprb.c:5021:         case HB_P_PLUS:
+include/hbexprb.c:5116:                ( bOpEq == HB_P_PLUS || bOpEq == HB_P_MINUS ) )
+src/compiler/hbstripl.c:172:   NULL,                       /* HB_P_PLUS                  */
+include/hbpcode.h:139:   HB_P_PLUS,                  /*  72 adds the latest two values on the stack, removing them and leaving the result */
+src/vm/hvm.c:1401:         case HB_P_PLUS:
+src/vm/hvm.c:11154:HB_BOOL hb_xvmPlus( void )
+src/vm/hvm.c:11158:   HB_TRACE( HB_TR_DEBUG, ( "hb_xvmPlus()" ) );

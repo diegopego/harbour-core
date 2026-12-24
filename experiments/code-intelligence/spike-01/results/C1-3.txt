@@ -1,0 +1,5 @@
+include/std.ch:342:#command FIND <*text*>           => dbSeek( <(text)> )
+include/std.ch:348:            dbSeek( <exp>, iif( <.soft.>, .T., NIL ), iif( <.last.>, .T., NIL ) )
+include/std.ch:351:            dbSeek( <exp>, iif( <.soft.>, .T., NIL ) )
+tests/largefil.prg:32:      if ! long->( dbSeek( PadL( nRec, 30, Space( 1 ) ) ) )
+src/rdd/dbupdat.prg:69:            IF dbSeek( xKey )

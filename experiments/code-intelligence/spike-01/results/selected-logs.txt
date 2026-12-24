@@ -1,0 +1,9 @@
+I[23:36:57.789] Enqueueing 769 commands for indexing
+I[23:38:57.351] ASTWorker building file /tmp/harbour-spike01/source/src/vm/hvm.c version 1 with command inferred from /tmp/harbour-spike01/source/src/vm/hvmall.c
+/tmp/harbour-spike01/source/lib/linux/gcc/librddcdx.a:dbfcdx1.o:0000000000000160 t HB_FUN__GETFUNCTABLE
+/tmp/harbour-spike01/source/lib/linux/gcc/librddcdx.a:dbfcdx1.o:000000000000b2a0 t hb_cdxSeek
+/tmp/harbour-spike01/source/lib/linux/gcc/librddcdx.a:sixcdx1.o:0000000000000160 t HB_FUN__GETFUNCTABLE
+/tmp/harbour-spike01/source/lib/linux/gcc/librddcdx.a:sixcdx1.o:000000000000b3c0 t hb_cdxSeek
+/tmp/harbour-spike01/probes/seek:00000000000a85d0 T HB_FUN_DBSEEK
+/tmp/harbour-spike01/probes/seek:00000000000dfa70 t hb_cdxSeek
+18:HB_FUNC_EXTERN( DBSEEK );

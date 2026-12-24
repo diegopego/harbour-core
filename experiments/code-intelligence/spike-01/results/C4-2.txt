@@ -1,0 +1,6 @@
+tests/destruct.prg:71:   ? "=> hb_gcAll()"
+tests/destruct.prg:73:      hb_gcAll()
+tests/onidle.prg:19:   hb_gcAll()
+tests/onidle.prg:47:   hb_gcAll()
+src/vm/garbage.c:769:HB_FUNC( HB_GCALL )
+src/vm/garbage.c:780:    * It's quite common situation that people executes hb_gcAll()

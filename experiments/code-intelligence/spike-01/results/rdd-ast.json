@@ -1,0 +1,76 @@
+{
+  "number_of_fields": 100,
+  "seek_index": 7,
+  "results": [
+    {
+      "translation_unit": "src/rdd/dbfcdx/dbfcdx1.c",
+      "table": "cdxTable",
+      "slot": "seek",
+      "static_function_slots": 25,
+      "functions": [
+        "hb_cdxSeek"
+      ],
+      "location": {
+        "offset": 304819,
+        "line": 9852,
+        "col": 4,
+        "tokLen": 1
+      }
+    },
+    {
+      "translation_unit": "src/rdd/dbfcdx/sixcdx1.c",
+      "table": "cdxTable",
+      "slot": "seek",
+      "static_function_slots": 25,
+      "functions": [
+        "hb_cdxSeek"
+      ],
+      "location": {
+        "offset": 304819,
+        "line": 9852,
+        "col": 4,
+        "tokLen": 1,
+        "includedFrom": {
+          "file": "../../../sixcdx1.c"
+        }
+      }
+    },
+    {
+      "translation_unit": "src/rdd/dbfntx/dbfntx1.c",
+      "table": "ntxTable",
+      "slot": "seek",
+      "static_function_slots": 22,
+      "functions": [
+        "hb_ntxSeek"
+      ],
+      "location": {
+        "offset": 235968,
+        "line": 7816,
+        "col": 13,
+        "tokLen": 1
+      }
+    },
+    {
+      "translation_unit": "src/rdd/dbfnsx/dbfnsx1.c",
+      "table": "nsxTable",
+      "slot": "seek",
+      "static_function_slots": 22,
+      "functions": [
+        "hb_nsxSeek"
+      ],
+      "location": {
+        "offset": 246841,
+        "line": 8121,
+        "col": 13,
+        "tokLen": 1
+      }
+    },
+    {
+      "translation_unit": "src/rdd/dbf1.c",
+      "table": "dbfTable",
+      "slot": "seek",
+      "static_function_slots": 60,
+      "functions": []
+    }
+  ]
+}

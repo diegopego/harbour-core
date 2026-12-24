@@ -1,0 +1,4 @@
+seek_last.prg(2) Error E0030  Syntax error "syntax error at 'AAA'"
+1 error
+
+No code generated.

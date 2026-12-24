@@ -1,0 +1,25 @@
+{
+ "C1": [
+  ["dbseek", "src/rdd/dbcmd.c", "HB_FUNC( DBSEEK )", "DBSEEK"],
+  ["self_seek", "src/rdd/dbcmd.c", "if( SELF_SEEK( pArea", "SELF_SEEK"],
+  ["seek_slot", "include/hbapirdd.h", "DBENTRYP_BIB   seek;", "seek"],
+  ["cdx_seek", "src/rdd/dbfcdx/dbfcdx1.c", "( DBENTRYP_BIB )   hb_cdxSeek,", "hb_cdxSeek"],
+  ["prg_boundary", "include/std.ch", "#command SEEK <exp>", "SEEK"]
+ ],
+ "C2": [["item_copy", "src/vm/itemapi.c", "void hb_itemCopy( PHB_ITEM pDest", "hb_itemCopy"],
+         ["item_type", "src/vm/itemapi.c", "void hb_itemCopy( PHB_ITEM pDest", "PHB_ITEM"]],
+ "C3": [["vm_plus", "src/vm/hvm.c", "static void hb_vmPlus( PHB_ITEM", "hb_vmPlus"],
+         ["plus_opcode", "src/vm/hvm.c", "case HB_P_PLUS:", "HB_P_PLUS"]],
+ "C4": [["collect", "src/vm/garbage.c", "void hb_gcCollectAll( HB_BOOL", "hb_gcCollectAll"],
+         ["mark", "src/vm/garbage.c", "void hb_gcItemRef( PHB_ITEM", "hb_gcItemRef"]],
+ "C5": [["rdd_layout", "include/hbapirdd.h", "} RDDFUNCS;", "RDDFUNCS"],
+         ["inherit", "src/rdd/workarea.c", "HB_ERRCODE hb_rddInheritEx(", "hb_rddInheritEx"]],
+ "A1": [["alias_from", "src/rtl/gete.c", "HB_FUNC_TRANSLATE( GETE, GETENV )", "GETE"],
+         ["alias_to", "src/rtl/gete.c", "HB_FUNC_TRANSLATE( GETE, GETENV )", "GETENV"]],
+ "A2": [["static_cdx", "src/rdd/dbfcdx/dbfcdx1.c", "HB_FUNCNAME( _GETFUNCTABLE )}, NULL }", "_GETFUNCTABLE"],
+         ["static_ntx", "src/rdd/dbfntx/dbfntx1.c", "HB_FUNCNAME( DBFNTX_GETFUNCTABLE )}, NULL }", "DBFNTX_GETFUNCTABLE"]],
+ "A3": [["nested", "src/rdd/dbcmd.c", "if( ! HB_ISNIL( 1 ) )", "HB_ISNIL"]],
+ "A4": [["super_seek", "include/hbapirdd.h", "#define SUPER_SEEK(", "SUPER_SEEK"]],
+ "A5": [["generated_parser", "src/compiler/obj/linux/gcc/harboury.c", "hb_compExprNewPlus( (yyvsp", "hb_compExprNewPlus"]],
+ "A6": [["inactive_win", "src/rtl/filesys.c", "GetLastError()", "GetLastError"]]
+}

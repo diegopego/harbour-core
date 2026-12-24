@@ -1,0 +1,9 @@
+include/hbapirdd.h:982:#define _SUPERTABLE(w)                  SUPERTABLE
+include/hbapirdd.h:997:#define SUPER_SEEK(w, i1, v, i2)        ((*(_SUPERTABLE(w))->seek)(w, i1, v, i2))
+src/rdd/usrrdd/usrrdd.c:65:#define _SUPERTABLE( w )   ( SELF_USRNODE( w )->pSuperTable )
+src/rdd/usrrdd/usrrdd.c:1086:      return SUPER_SEEK( pArea, fSoftSeek, pItem, fFindLast );
+src/rdd/usrrdd/usrrdd.c:3239:      hb_retni( SUPER_SEEK( pArea, hb_parl( 2 ), hb_param( 3, HB_IT_ANY ),
+src/rdd/dbfcdx/dbfcdx1.c:6636:/* ( DBENTRYP_BIB )   hb_cdxSeek */
+src/rdd/dbfcdx/dbfcdx1.c:6637:static HB_ERRCODE hb_cdxSeek( CDXAREAP pArea, HB_BOOL fSoftSeek, PHB_ITEM pKeyItm, HB_BOOL fFindLast )
+src/rdd/dbfcdx/dbfcdx1.c:6641:   HB_TRACE( HB_TR_DEBUG, ( "hb_cdxSeek(%p, %d, %p, %d)", ( void * ) pArea, fSoftSeek, ( void * ) pKeyItm, fFindLast ) );
+src/rdd/dbfcdx/dbfcdx1.c:9852:   ( DBENTRYP_BIB )   hb_cdxSeek,

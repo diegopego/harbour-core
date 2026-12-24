@@ -1,0 +1,22 @@
+EXTERNAL DBFCDX
+
+PROCEDURE Main()
+   LOCAL cFile := "probe"
+   dbCreate( cFile, { { "K", "C", 3, 0 } }, "DBFCDX", .T., "SPIKE" )
+   dbAppend()
+   FIELD->K := "AAA"
+   dbAppend()
+   FIELD->K := "CCC"
+   ordCondSet(,,,,,, RecNo(),,,,,,,,,,,,, ) ; ordCreate(, "keytag", "FIELD->K", {|| FIELD->K}, )
+   dbSeek( "BBB", iif( .T., .T., NIL ), iif( .F., .T., NIL ) )
+   QOut( "SOFT", Found(), FIELD->K )
+   IF Found() .OR. FIELD->K <> "CCC"
+      ErrorLevel( 1 )
+   ENDIF
+   dbSeek( "AAA", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )
+   QOut( "EXACT", Found(), FIELD->K )
+   IF ! Found() .OR. FIELD->K <> "AAA"
+      ErrorLevel( 2 )
+   ENDIF
+   dbCloseArea()
+RETURN

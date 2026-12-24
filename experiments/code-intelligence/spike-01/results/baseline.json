@@ -1,0 +1,290 @@
+{
+  "C1": {
+    "searches": 3,
+    "distinct_hit_files": 20,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "^\\s*#command SEEK|HB_COMPAT_C53",
+          "include/hbapirdd.h",
+          "include/std.ch",
+          "src/rdd",
+          "tests",
+          "contrib/hbtest"
+        ],
+        "ms": 5.232592,
+        "bytes": 1832,
+        "lines": 40
+      },
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "HB_FUNC\\( DBSEEK|SELF_SEEK\\(|SUPER_SEEK\\(|DBENTRYP_BIB.*seek|hb_cdxSeek|DBFCDX_GETFUNCTABLE|hb_rddInheritEx\\(|hb_(ntx|nsx)Seek",
+          "include/hbapirdd.h",
+          "include/std.ch",
+          "src/rdd",
+          "tests",
+          "contrib/hbtest"
+        ],
+        "ms": 7.09771,
+        "bytes": 4243,
+        "lines": 38
+      },
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hbSeek\\(|dbSeek\\(|^\\s*SEEK ",
+          "include/hbapirdd.h",
+          "include/std.ch",
+          "src/rdd",
+          "tests",
+          "contrib/hbtest"
+        ],
+        "ms": 5.719821,
+        "bytes": 384,
+        "lines": 5
+      }
+    ]
+  },
+  "C2": {
+    "searches": 2,
+    "distinct_hit_files": 70,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "\\bhb_itemCopy\\b",
+          "src",
+          "include",
+          "contrib"
+        ],
+        "ms": 6.757885,
+        "bytes": 13692,
+        "lines": 168
+      },
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_itemRawCpy|hb_itemClear\\(|hb_gcRefInc\\(|hb_xRefInc\\(|HB_IS_(ENUM|EXTREF|MEMVAR)\\( pSource",
+          "src",
+          "include",
+          "contrib"
+        ],
+        "ms": 9.220567,
+        "bytes": 18607,
+        "lines": 297
+      }
+    ]
+  },
+  "C3": {
+    "searches": 1,
+    "distinct_hit_files": 20,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_compExprNewPlus\\(|hb_compExprReducePlus\\(|HB_P_PLUS[, :)]|hb_vmPlus\\(|hb_xvmPlus\\(",
+          "src",
+          "include"
+        ],
+        "ms": 5.741646,
+        "bytes": 4856,
+        "lines": 50
+      }
+    ]
+  },
+  "C4": {
+    "searches": 2,
+    "distinct_hit_files": 12,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_gcCollectAll\\(|hb_gcItemRef\\(|HB_GARBAGE_FUNCS|s_pLockedBlock|s_pDeletedBlock|hb_vmIsStackRef|hb_stackIsStackRef",
+          "src",
+          "include",
+          "tests"
+        ],
+        "ms": 5.819583,
+        "bytes": 4657,
+        "lines": 68
+      },
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_gcAll\\(|HB_FUNC\\( HB_GCALL",
+          "src",
+          "include",
+          "tests"
+        ],
+        "ms": 5.974192,
+        "bytes": 278,
+        "lines": 6
+      }
+    ]
+  },
+  "C5": {
+    "searches": 2,
+    "distinct_hit_files": 17,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "typedef struct _RDDFUNCS|\\bRDDFUNCSCOUNT\\b|sizeof\\( RDDFUNCS|\\bRDDFUNCS [*a-zA-Z_]",
+          "src/rdd",
+          "include/hbapirdd.h",
+          "contrib"
+        ],
+        "ms": 7.942388,
+        "bytes": 5190,
+        "lines": 75
+      },
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "UR_SEEK|offsetof\\( RDDFUNCS|pSubTable|\\blprfsHost\\b",
+          "src/rdd",
+          "include/hbapirdd.h",
+          "contrib"
+        ],
+        "ms": 8.355672,
+        "bytes": 12815,
+        "lines": 125
+      }
+    ]
+  },
+  "A1": {
+    "searches": 1,
+    "distinct_hit_files": 2,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "HB_FUNC_TRANSLATE\\( GETE|HB_FUNC\\( GETENV|HB_FUNC_TRANSLATE\\(",
+          "src/rtl/gete.c",
+          "include/hbdefs.h"
+        ],
+        "ms": 3.631893,
+        "bytes": 202,
+        "lines": 3
+      }
+    ]
+  },
+  "A2": {
+    "searches": 1,
+    "distinct_hit_files": 1,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "HB_FUNC_STATIC\\( _GETFUNCTABLE|HB_FUNCNAME\\( _GETFUNCTABLE",
+          "src/rdd"
+        ],
+        "ms": 4.685132,
+        "bytes": 308,
+        "lines": 3
+      }
+    ]
+  },
+  "A3": {
+    "searches": 1,
+    "distinct_hit_files": 2,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "HB_ISNIL\\( 1 \\)|#\\s*define HB_ISNIL|#\\s*define HB_IS_NIL",
+          "src/rdd/dbcmd.c",
+          "include"
+        ],
+        "ms": 4.207441,
+        "bytes": 644,
+        "lines": 8
+      }
+    ]
+  },
+  "A4": {
+    "searches": 1,
+    "distinct_hit_files": 3,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_cdxSeek|SUPER_SEEK\\(|#define _SUPERTABLE",
+          "src/rdd",
+          "include/hbapirdd.h"
+        ],
+        "ms": 4.379739,
+        "bytes": 879,
+        "lines": 9
+      }
+    ]
+  },
+  "A5": {
+    "searches": 1,
+    "distinct_hit_files": 13,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "hb_xvmPlus\\(|HB_P_PLUS[, :)]",
+          "src",
+          "include"
+        ],
+        "ms": 5.599547,
+        "bytes": 2135,
+        "lines": 26
+      }
+    ]
+  },
+  "A6": {
+    "searches": 1,
+    "distinct_hit_files": 2,
+    "operations": [
+      {
+        "command": [
+          "rg",
+          "-nH",
+          "--no-heading",
+          "HB_OS_WIN|HB_OS_UNIX|HB_OS_LINUX",
+          "src/rtl/filesys.c",
+          "include/hbsetup.h"
+        ],
+        "ms": 4.158669,
+        "bytes": 5923,
+        "lines": 100
+      }
+    ]
+  }
+}

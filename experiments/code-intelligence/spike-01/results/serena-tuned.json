@@ -1,0 +1,117 @@
+{
+  "transport": "Serena native tools via apply_ex",
+  "records": [
+    {
+      "case": "C1",
+      "label": "header-overview",
+      "tool": "get_symbols_overview",
+      "args": {
+        "relative_path": "include/hbapirdd.h",
+        "depth": 1,
+        "max_answer_chars": 50000
+      },
+      "response": {
+        "result": "{\"Class\": [\"_RDDFUNCS\", \"_AREA\", \"_RDDNODE\", \"(anonymous struct)\", \"DBFIELDINFO\", \"LPDBFIELDINFO\", \"(anonymous struct)\", \"DBOPENINFO\", \"LPDBOPENINFO\", \"_DBORDERCONDINFO\", \"DBORDERCONDINFO\", \"LPDBORDERCONDINFO\", \"(anonymous struct)\", \"DBCONSTRAINTINFO\", \"LPDBCONSTRAINTINFO\", \"(anonymous struct)\", \"DBORDERCREATEINFO\", \"LPDBORDERCREATEINFO\", \"(anonymous struct)\", \"DBORDERINFO\", \"LPDBORDERINFO\", \"(anonymous struct)\", \"DBSCOPEINFO\", \"LPDBSCOPEINFO\", \"(anonymous struct)\", \"DBORDSCOPEINFO\", \"LPDBORDSCOPEINFO\", \"(anonymous struct)\", \"DBFILTERINFO\", \"LPDBFILTERINFO\", \"_DBRELINFO\", \"DBRELINFO\", \"LPDBRELINFO\", \"(anonymous struct)\", \"DBEVALINFO\", \"LPDBEVALINFO\", \"(anonymous struct)\", \"DBTRANSITEM\", \"LPDBTRANSITEM\", \"(anonymous struct)\", \"DBTRANSINFO\", \"LPDBTRANSINFO\", \"(anonymous struct)\", \"DBSORTITEM\", \"LPDBSORTITEM\", \"(anonymous struct)\", \"DBSORTINFO\", \"LPDBSORTINFO\", \"(anonymous struct)\", \"DBLOCKINFO\", \"LPDBLOCKINFO\", \"_FIELD\", \"FIELD\", \"LPFIELD\", \"HB_EVALSCOPE_FUNC\", \"_AREA\", \"AREA\", \"LPAREA\", \"DBENTRYP_V\", \"DBENTRYP_BP\", \"DBENTRYP_B\", \"DBENTRYP_L\", \"DBENTRYP_UL\", \"DBENTRYP_I\", \"DBENTRYP_SI\", \"DBENTRYP_VO\", \"DBENTRYP_VT\", \"DBENTRYP_VF\", \"DBENTRYP_VL\", \"DBENTRYP_VR\", \"DBENTRYP_VS\", \"DBENTRYP_VFI\", \"DBENTRYP_VEI\", \"DBENTRYP_VLO\", \"DBENTRYP_VOC\", \"DBENTRYP_VOO\", \"DBENTRYP_VOS\", \"DBENTRYP_VOI\", \"DBENTRYP_SVOI\", \"DBENTRYP_SP\", \"DBENTRYP_P\", \"DBENTRYP_CP\", \"DBENTRYP_CC\", \"DBENTRYP_PP\", \"DBENTRYP_S\", \"DBENTRYP_LP\", \"DBENTRYP_ULP\", \"DBENTRYP_SVP\", \"DBENTRYP_SSP\", \"DBENTRYP_SCP\", \"DBENTRYP_SCCS\", \"DBENTRYP_VSP\", \"DBENTRYP_SVL\", \"DBENTRYP_SSI\", \"DBENTRYP_ISI\", \"DBENTRYP_BIB\", \"DBENTRYP_VPL\", \"DBENTRYP_VPLP\", \"DBENTRYP_LSP\", \"DBENTRYP_R\", \"DBENTRYP_RVVL\", \"DBENTRYP_RVVVL\", \"DBENTRYP_RSLV\", \"_RDDFUNCS\", \"RDDFUNCS\", \"PRDDFUNCS\", \"_RDDNODE\", \"RDDNODE\", \"LPRDDNODE\", \"HB_RDDACCEPT\", \"WACALLBACK\"], \"Function\": [\"hb_rddCloseDetachedAreas\", \"hb_rddShutDown\", \"hb_rddGetFieldValue\", \"hb_rddPutFieldValue\", \"hb_rddFieldGet\", \"hb_rddFieldPut\", \"hb_rddGetCurrentWorkAreaNumber\", \"hb_rddSelectWorkAreaNumber\", \"hb_rddSelectWorkAreaAlias\", \"hb_rddSelectWorkAreaSymbol\", \"hb_rddGetAliasNumber\", \"hb_rddAllocWorkAreaAlias\", \"hb_rddGetCurrentWorkAreaPointer\", \"hb_rddGetWorkAreaPointer\", \"hb_rddInsertAreaNode\", \"hb_rddReleaseCurrentArea\", \"hb_rddRegister\", \"hb_rddInherit\", \"hb_rddInheritEx\", \"hb_rddIsDerivedFrom\", \"hb_rddGetNode\", \"hb_rddFindNode\", \"hb_rddFindFileNode\", \"hb_rddSetFileRedirector\", \"hb_rddFieldIndex\", \"hb_rddFieldExpIndex\", \"hb_rddFindDrv\", \"hb_rddDefaultDrv\", \"hb_rddSelectFirstAvailable\", \"hb_rddVerifyAliasName\", \"hb_rddNewAreaNode\", \"hb_rddList\", \"hb_rddCloseAll\", \"hb_rddFlushAll\", \"hb_rddUnLockAll\", \"hb_rddGetNetErr\", \"hb_rddSetNetErr\", \"hb_rddOpenTable\", \"hb_rddCreateTable\", \"hb_rddCreateTableTemp\", \"hb_dbTransCounters\", \"hb_dbTransInfoPut\", \"hb_dbTransInfoGet\", \"hb_dbTransStruct\", \"hb_rddTransRecords\", \"hb_tblStructure\", \"hb_rddCloseAllParentRelations\", \"hb_rddEvalWA\", \"hb_rddDetachArea\", \"hb_rddRequestArea\", \"hb_rddDetachedList\", \"hb_rddIterateWorkAreas\", \"hb_rddGetTempAlias\"]}"
+      },
+      "bytes": 3355,
+      "ms": 195.63356501748785
+    },
+    {
+      "case": "C1",
+      "label": "slot-leaf",
+      "tool": "find_symbol",
+      "args": {
+        "name_path_pattern": "seek",
+        "relative_path": "include/hbapirdd.h"
+      },
+      "response": {
+        "result": "[{\"name_path\": \"_RDDFUNCS[1]/seek\", \"kind\": \"Field\", \"relative_path\": \"include/hbapirdd.h\", \"body_location\": {\"start_line\": 650, \"end_line\": 650}}]"
+      },
+      "bytes": 178,
+      "ms": 1.366787008009851
+    },
+    {
+      "case": "C1",
+      "label": "slot-leaf",
+      "tool": "find_implementations",
+      "args": {
+        "name_path": "seek",
+        "relative_path": "include/hbapirdd.h"
+      },
+      "response": {
+        "result": "[]"
+      },
+      "bytes": 15,
+      "ms": 2134.436238964554
+    },
+    {
+      "case": "C2",
+      "label": "declaration",
+      "tool": "find_declaration",
+      "args": {
+        "regex": "(hb_itemCopy)\\( hb_stackReturnItem\\(\\), pItem \\)",
+        "relative_path": "src/vm/itemapi.c"
+      },
+      "response": {
+        "result": "{\"name_path\": \"hb_itemCopy\", \"kind\": \"Function\", \"relative_path\": \"src/vm/itemapi.c\", \"body_location\": {\"start_line\": 1662, \"end_line\": 1718}}"
+      },
+      "bytes": 173,
+      "ms": 220.86743300314993
+    },
+    {
+      "case": "C3",
+      "label": "hb_vmPlus[1]",
+      "tool": "find_referencing_symbols",
+      "args": {
+        "name_path": "hb_vmPlus[1]",
+        "relative_path": "src/vm/hvm.c"
+      },
+      "response": {
+        "result": "{\"src/vm/hvm.c\": {\"Function\": [{\"name_path\": \"hb_vmExecute\", \"body_location\": {\"start_line\": 1324, \"end_line\": 3087}, \"content_around_reference\": \"...1400:         case HB_P_PLUS:\\n  >1401:            hb_vmPlus( hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );\\n...1402:            hb_stackPop();\"}, {\"name_path\": \"hb_vmExecute\", \"body_location\": {\"start_line\": 1324, \"end_line\": 3087}, \"content_around_reference\": \"...1410:               pValue = hb_stackItemFromTop( -1 );\\n  >1411:               hb_vmPlus( pResult, pResult, pValue );\\n...1412:               hb_itemCopy( pValue, pResult );\"}, {\"name_path\": \"hb_vmExecute\", \"body_location\": {\"start_line\": 1324, \"end_line\": 3087}, \"content_around_reference\": \"...1422:               pResult = hb_itemUnRef( hb_stackItemFromTop( -2 ) );\\n  >1423:               hb_vmPlus( pResult, pResult, hb_stackItemFromTop( -1 ) );\\n...1424:               hb_stackPop();\"}, {\"name_path\": \"hb_xvmLocalAdd\", \"body_location\": {\"start_line\": 10233, \"end_line\": 10248}, \"content_around_reference\": \"...10242:      pLocal = hb_itemUnRef( pLocal );\\n  >10243:   hb_vmPlus( pLocal, hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );\\n...10244:   hb_stackPop();\"}, {\"name_path\": \"hb_xvmStaticAdd\", \"body_location\": {\"start_line\": 10250, \"end_line\": 10265}, \"content_around_reference\": \"...10259:      pStatic = hb_itemUnRef( pStatic );\\n  >10260:   hb_vmPlus( pStatic, hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -1 ) );\\n...10261:   hb_stackPop();\"}, {\"name_path\": \"hb_xvmMemvarAdd\", \"body_location\": {\"start_line\": 10267, \"end_line\": 10294}, \"content_around_reference\": \"...10280:      {\\n  >10281:         hb_vmPlus( pMemVar, pVal1, pVal2 );\\n...10282:         hb_stackPop();\"}, {\"name_path\": \"hb_xvmMemvarAdd\", \"body_location\": {\"start_line\": 10267, \"end_line\": 10294}, \"content_around_reference\": \"...10287:\\n  >10288:   hb_vmPlus( pVal1, pVal1, pVal2 );\\n...10289:   hb_memvarSetValue( pSymbol, pVal1 );\"}, {\"name_path\": \"hb_xvmPlus\", \"body_location\": {\"start_line\": 11153, \"end_line\": 11164}, \"content_around_reference\": \"...11158:\\n  >11159:   hb_vmPlus( hb_stackItemFromTop( -2 ), hb_stackItemFromTop( -2 ),\\n...11160:              hb_stackItemFromTop( -1 ) );\"}, {\"name_path\": \"hb_xvmPlusEq\", \"body_location\": {\"start_line\": 11166, \"end_line\": 11181}, \"content_around_reference\": \"...11174:   pValue = hb_stackItemFromTop( -1 );\\n  >11175:   hb_vmPlus( pResult, pResult, pValue );\\n...11176:   hb_itemCopy( pValue, pResult );\"}, {\"name_path\": \"hb_xvmPlusEqPop\", \"body_location\": {\"start_line\": 11183, \"end_line\": 11196}, \"content_around_reference\": \"...11190:   pResult = hb_itemUnRef( hb_stackItemFromTop( -2 ) );\\n  >11191:   hb_vmPlus( pResult, pResult, hb_stackItemFromTop( -1 ) );\\n...11192:   hb_stackPop();\"}]}}"
+      },
+      "bytes": 2978,
+      "ms": 468.75761495903134
+    },
+    {
+      "case": "A5",
+      "label": "parser-file",
+      "tool": "get_symbols_overview",
+      "args": {
+        "relative_path": "src/compiler/obj/linux/gcc/harboury.c",
+        "depth": 0,
+        "max_answer_chars": 20000
+      },
+      "response": {
+        "result": "{\"Function\": [\"hb_compLoopStart\", \"hb_compLoopEnd\", \"hb_compLoopLoop\", \"hb_compLoopExit\", \"hb_compLoopHere\", \"hb_compLoopCount\", \"hb_compElseIfGen\", \"hb_compElseIfFix\", \"hb_compRTVariableAdd\", \"hb_compRTVariableGen\", \"hb_compArrayDimPush\", \"hb_compVariableDim\", \"hb_compForStart\", \"hb_compForEnd\", \"hb_compEnumStart\", \"hb_compEnumNext\", \"hb_compEnumEnd\", \"hb_compSwitchStart\", \"hb_compSwitchAdd\", \"hb_compSwitchEnd\", \"hb_compCheckMethod\", \"hb_compCheckPassByRef\", \"hb_compErrStru\", \"hb_compErrUnclosed\", \"hb_compDebugStart\", \"yydestruct\", \"hb_compLoopStart\", \"hb_compLoopCount\", \"hb_compLoopLoop\", \"hb_compLoopExit\", \"hb_compLoopHere\", \"hb_compLoopEnd\", \"hb_compLoopKill\", \"hb_compElseIfGen\", \"hb_compElseIfFix\", \"hb_compElseIfKill\", \"hb_compRTVariableAdd\", \"hb_compRTVariableGen\", \"hb_compRTVariableKill\", \"hb_compArrayDimPush\", \"hb_compVariableDim\", \"hb_compForStart\", \"hb_compForEachVarError\", \"hb_compForEnd\", \"hb_compEnumStart\", \"hb_compEnumNext\", \"hb_compEnumEnd\", \"hb_compSwitchStart\", \"hb_compSwitchAdd\", \"hb_compSwitchEnd\", \"hb_compSwitchKill\", \"hb_compCheckPassByRef\", \"hb_compCheckMethod\", \"hb_compErrStru\", \"hb_compErrUnclosed\", \"hb_compCheckUnclosedStru\"], \"Enum\": [\"yysymbol_kind_t\", \"(anonymous enum)\"], \"Class\": [\"yysymbol_kind_t\", \"yytype_int8\", \"yytype_int16\", \"yytype_uint8\", \"yytype_uint16\", \"yy_state_t\", \"yy_state_fast_t\", \"yyalloc\"], \"String\": [\"yylex\", \"yyerror\", \"yyparse\", \"HB_COMP_CARGO2_FUNC\", \"HB_COMP_CARGO_FUNC\", \"yyerror\"], \"Variable\": [\"yytranslate\", \"yypact\", \"yydefact\", \"yypgoto\", \"yydefgoto\", \"yytable\", \"yycheck\", \"yystos\", \"yyr1\", \"yyr2\"]}"
+      },
+      "bytes": 1765,
+      "ms": 105.58994702296332
+    }
+  ],
+  "init_ms": 40.078018966596574,
+  "tools": [
+    "activate_project",
+    "delete_memory",
+    "edit_memory",
+    "find_declaration",
+    "find_implementations",
+    "find_referencing_symbols",
+    "find_symbol",
+    "get_current_config",
+    "get_diagnostics_for_file",
+    "get_symbols_overview",
+    "initial_instructions",
+    "insert_after_symbol",
+    "insert_before_symbol",
+    "list_memories",
+    "onboarding",
+    "read_memory",
+    "rename_memory",
+    "rename_symbol",
+    "replace_in_files",
+    "replace_symbol_body",
+    "safe_delete_symbol",
+    "search_for_pattern",
+    "write_memory"
+  ]
+}

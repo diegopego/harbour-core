@@ -1,0 +1,168 @@
+src/rdd/workarea.c:839:            hb_itemCopy( pItem, pArea->dbfi.abFilterText );
+src/rdd/workarea.c:1581:         hb_itemCopy( pExpr, lpdbRelations->abKey );
+src/rdd/workarea.c:1702:      hb_itemCopy( pFilter, pArea->dbfi.abFilterText );
+src/rdd/dbfcdx/dbfcdx1.c:818:      hb_itemCopy( *pScope, pItem );
+src/rdd/dbfcdx/dbfcdx1.c:845:      hb_itemCopy( pItem, *pScope );
+include/hbapiitm.h:161:extern HB_EXPORT void         hb_itemCopy      ( PHB_ITEM pDest, PHB_ITEM pSource ); /* copies an item to one place to another respecting its content */
+src/rdd/dbfntx/dbfntx1.c:832:      hb_itemCopy( pScope->scopeItem, pItem );
+src/rdd/dbfntx/dbfntx1.c:860:      hb_itemCopy( pItem, pScope->scopeItem );
+contrib/hbamf/amfdec.c:278:      hb_itemCopy( pItem, pRefItem );
+contrib/hbamf/amfdec.c:418:      hb_itemCopy( pItem, pRefItem );
+contrib/hbamf/amfdec.c:511:      hb_itemCopy( pItem, pRefItem );
+contrib/hbamf/amfdec.c:558:      hb_itemCopy( pItem, pRefItem );
+contrib/hbamf/amfdec.c:791:      hb_itemCopy( pClass, pRefItem );
+contrib/hbamf/amfdec.c:959:      hb_itemCopy( pItem, pRefItem );
+contrib/hbamf/amfenc.c:57:      hb_itemCopy( pKey, pItem );
+src/rdd/dbfnsx/dbfnsx1.c:1024:      hb_itemCopy( pScope->scopeItem, pItem );
+src/rdd/dbfnsx/dbfnsx1.c:1052:      hb_itemCopy( pItem, pScope->scopeItem );
+src/rdd/usrrdd/usrrdd.c:260:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_FRI_BEXPR ), pFilterInfo->itmCobExpr );
+src/rdd/usrrdd/usrrdd.c:262:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_FRI_CEXPR ), pFilterInfo->abFilterText );
+src/rdd/usrrdd/usrrdd.c:290:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_RI_BEXPR ), pRelInfo->itmCobExpr );
+src/rdd/usrrdd/usrrdd.c:292:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_RI_CEXPR ), pRelInfo->abKey );
+src/rdd/usrrdd/usrrdd.c:324:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_LI_RECORD ), pLockInfo->itmRecID );
+src/rdd/usrrdd/usrrdd.c:349:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_BFOR ), pScopeInfo->itmCobFor );
+src/rdd/usrrdd/usrrdd.c:351:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_CFOR ), pScopeInfo->lpstrFor );
+src/rdd/usrrdd/usrrdd.c:353:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_BWHILE ), pScopeInfo->itmCobWhile );
+src/rdd/usrrdd/usrrdd.c:355:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_CWHILE ), pScopeInfo->lpstrWhile );
+src/rdd/usrrdd/usrrdd.c:357:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_NEXT ), pScopeInfo->lNext );
+src/rdd/usrrdd/usrrdd.c:359:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_RECORD ), pScopeInfo->itmRecID );
+src/rdd/usrrdd/usrrdd.c:361:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_SI_REST ), pScopeInfo->fRest );
+src/rdd/usrrdd/usrrdd.c:401:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_EI_BLOCK ), pEvalInfo->itmBlock );
+src/rdd/usrrdd/usrrdd.c:403:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_EI_CEXPR ), pEvalInfo->abBlock );
+src/rdd/usrrdd/usrrdd.c:575:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORI_BAG ), pOrderInfo->atomBagName );
+src/rdd/usrrdd/usrrdd.c:577:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORI_TAG ), pOrderInfo->itmOrder );
+src/rdd/usrrdd/usrrdd.c:579:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORI_BLOCK ), pOrderInfo->itmCobExpr );
+src/rdd/usrrdd/usrrdd.c:581:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORI_RESULT ), pOrderInfo->itmResult );
+src/rdd/usrrdd/usrrdd.c:583:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORI_NEWVAL ), pOrderInfo->itmNewVal );
+src/rdd/usrrdd/usrrdd.c:615:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORC_BFOR ), pOrderCondInfo->itmCobFor );
+src/rdd/usrrdd/usrrdd.c:617:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORC_BWHILE ), pOrderCondInfo->itmCobWhile );
+src/rdd/usrrdd/usrrdd.c:619:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORC_BEVAL ), pOrderCondInfo->itmCobEval );
+src/rdd/usrrdd/usrrdd.c:622:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORC_STARTREC ), pOrderCondInfo->itmStartRecID );
+src/rdd/usrrdd/usrrdd.c:625:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORC_RECORD ), pOrderCondInfo->itmRecID );
+src/rdd/usrrdd/usrrdd.c:728:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORCR_ORDER ), pOrderCreateInfo->itmOrder );
+src/rdd/usrrdd/usrrdd.c:731:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORCR_BKEY ), pOrderCreateInfo->itmCobExpr );
+src/rdd/usrrdd/usrrdd.c:733:      hb_itemCopy( hb_arrayGetItemPtr( pItem, UR_ORCR_CKEY ), pOrderCreateInfo->abExpr );
+src/rdd/usrrdd/usrrdd.c:1985:         hb_itemCopy( pOrderInfo->itmResult, pResult );
+src/rdd/usrrdd/usrrdd.c:2026:         hb_itemCopy( pOrderInfo->itmResult, pResult );
+src/rdd/usrrdd/usrrdd.c:2054:         hb_itemCopy( pOrderInfo->itmResult, pResult );
+src/rdd/usrrdd/usrrdd.c:2139:         hb_itemCopy( pOrderInfo->itmResult, pResult );
+src/rdd/usrrdd/usrrdd.c:2168:         hb_itemCopy( pOrderInfo->itmResult, pResult );
+src/rdd/usrrdd/usrrdd.c:2935:         hb_itemCopy( pItem, hb_param( 2, HB_IT_ANY ) );
+src/rdd/usrrdd/usrrdd.c:2978:         hb_itemCopy( pItem, hb_param( 2, HB_IT_ANY ) );
+src/rdd/usrrdd/usrrdd.c:2998:         hb_itemCopy( pArea->valResult, hb_param( 2, HB_IT_ANY ) );
+contrib/hbmxml/core.c:594:         hb_itemCopy( hb_stackReturnItem(), pItem );
+contrib/rddsql/sqlbase.c:201:      hb_itemCopy( pConnData->pItemNewID, pItem );
+contrib/rddsql/sqlbase.c:1596:         hb_itemCopy( pItem, pConnData->pItemNewID );
+contrib/hbgd/gdwrp.c:1528:         hb_itemCopy( pRect, pArray );
+contrib/hbmisc/spd.c:483:                  hb_itemCopy( pItmCpy = hb_itemNew( NULL ), pItmPar );
+contrib/hbmisc/spd.c:576:                  hb_itemCopy( pItmCpy = hb_itemNew( NULL ), pItmPar );
+src/debug/dbgentry.c:1832:         hb_itemCopy( hb_dbgVarGet( scope ), xNewValue );
+contrib/xhb/xhbhasha.c:135:         hb_itemCopy( pItem, pValue );
+src/harbour.def:2821:hb_itemCopy
+contrib/xhb/xhbarr.c:188:         hb_itemCopy( hb_arrayGetItemPtr( pArray1, nStart + nIndex ),
+contrib/xhb/xhbarr.c:191:      hb_itemCopy( hb_stackReturnItem(), pArray1 );
+src/rtl/hbi18n1.c:579:            hb_itemCopy( pOldForm, pBlock );
+src/rtl/hbi18n1.c:602:               hb_itemCopy( pI18N->base_plural_block, pForm );
+src/rtl/hbi18n1.c:609:               hb_itemCopy( pI18N->plural_block, pForm );
+src/rtl/hbi18n1.c:751:               hb_itemCopy( pValue, pItem );
+src/rtl/hbi18n1.c:824:                  hb_itemCopy( pMsgDst, pMsgID );
+src/rtl/hbi18n1.c:909:                  hb_itemCopy( pMsgDst, pMsgID );
+src/rtl/math.c:613:         hb_itemCopy( pMathErr->block, pNewErrorBlock );
+contrib/xhb/hbxml.c:1663:         /* hb_itemCopy() should not be applied to strings, as it rises the
+src/rtl/hbsocket.c:3243:                           hb_itemCopy( hb_arrayGetItemPtr( pItemSets[ i ], nPos ),
+src/rtl/hbsocket.c:3357:                     hb_itemCopy( hb_arrayGetItemPtr( pItemSets[ i ], nPos ),
+src/rtl/itemseri.c:447:      hb_itemCopy( pItem, ( PHB_ITEM ) pRef->value );
+src/rtl/itemseri.c:478:         hb_itemCopy( pItem, ( PHB_ITEM ) pRef->value );
+src/rtl/hbgtcore.c:1791:         hb_itemCopy( pInfo->pResult, *pItemPtr );
+src/rtl/hbgtcore.c:1984:               hb_itemCopy( pInfo->pResult, pGT->pCargo );
+src/vm/hashfunc.c:170:            hb_itemCopy( pDest, pDefault );
+src/vm/hashfunc.c:251:            hb_itemCopy( pItem, pValue );
+src/vm/hashfunc.c:278:            hb_itemCopy( pDstKey, pKey );
+src/vm/hashfunc.c:279:            hb_itemCopy( pDstVal, pValue );
+src/vm/hashfunc.c:357:         hb_itemCopy( pDest, pValue );
+src/rtl/errapi.c:438:      hb_itemCopy( pErrorBlock, pNewErrorBlock );
+src/vm/garbage.c:378:      hb_itemCopy( pItem, pOrigin );
+src/vm/memvars.c:274:      hb_itemCopy( pMemvar, pValue );
+src/vm/memvars.c:407:            hb_itemCopy( pItem, hb_itemUnRef( pMemvar ) );
+src/vm/memvars.c:409:            hb_itemCopy( pItem, pMemvar );
+src/vm/memvars.c:462:            hb_itemCopy( pItem, pMemvar );
+src/vm/memvars.c:488:                  hb_itemCopy( pItem, pMemvar );
+src/vm/memvars.c:679:            hb_itemCopy( pMemvar, pValue );
+src/vm/memvars.c:1042:               hb_itemCopy( pItem, pMemvar );
+src/vm/hashes.c:410:      hb_itemCopy( &pBaseHash->pPairs[ nPos ].key, pKey );
+src/vm/hashes.c:442:      hb_itemCopy( &pBaseHash->pPairs[ nPos ].key, pKey );
+src/vm/hashes.c:982:      hb_itemCopy( &pDest->item.asHash.value->pPairs[ nPos ].key,
+src/vm/hashes.c:1107:         hb_itemCopy( pDest, pKey );
+src/vm/hashes.c:1129:         hb_itemCopy( pDest, pVal );
+src/vm/classes.c:1829:                  hb_itemCopy( hb_stackReturnItem(), pObject->item.asArray.value->pItems );
+src/vm/classes.c:1927:                     hb_itemCopy( hb_stackReturnItem(), pBase );
+src/vm/classes.c:1934:                  hb_itemCopy( hb_stackReturnItem(),
+src/vm/classes.c:1937:                  hb_itemCopy( hb_stackReturnItem(),
+src/vm/classes.c:1940:                  hb_itemCopy( pEnum->item.asEnum.basePtr,
+src/vm/classes.c:1947:               hb_itemCopy( hb_stackReturnItem(), pEnum );
+src/vm/classes.c:1949:                  hb_itemCopy( pEnum, hb_itemUnRef( hb_stackItemFromBase( 1 ) ) );
+src/vm/classes.c:2158:            hb_itemCopy( hb_stackReturnItem(), pItem );
+src/vm/classes.c:2171:            hb_itemCopy( pItem, hb_stackItemFromBase( 1 ) );
+src/vm/classes.c:2172:            hb_itemCopy( hb_stackReturnItem(), pItem );
+src/vm/classes.c:2622:   hb_itemCopy( pDest, pObject );
+src/vm/thread.c:1253:            hb_itemCopy( pParam, hb_itemUnRef( pParam ) );
+src/vm/arrays.c:337:         hb_itemCopy( pBaseArray->pItems + ( pBaseArray->nLen - 1 ), pValue );
+src/vm/arrays.c:433:      hb_itemCopy( pArray->item.asArray.value->pItems + ( nIndex - 1 ), pItem );
+src/vm/arrays.c:462:      hb_itemCopy( pItem, pArray->item.asArray.value->pItems + ( nIndex - 1 ) );
+src/vm/arrays.c:967:         hb_itemCopy( pResult, pArray->item.asArray.value->pItems +
+src/vm/arrays.c:1005:               hb_itemCopy( pBaseArray->pItems + nStart++, pValue );
+src/vm/arrays.c:1478:                  hb_itemCopy( pDstBaseArray->pItems + nTarget, pSrcBaseArray->pItems + nStart );
+src/vm/arrays.c:1551:         hb_itemCopy( pDest, pRef[ nMiddle ].pDest );
+src/vm/arrays.c:1596:      hb_itemCopy( pDstItem, pSrcItem );
+src/vm/itemapi.c:799:      hb_itemCopy( hb_stackReturnItem(), pItem );
+src/vm/itemapi.c:1663:void hb_itemCopy( PHB_ITEM pDest, PHB_ITEM pSource )
+src/vm/itemapi.c:1665:   HB_TRACE( HB_TR_DEBUG, ( "hb_itemCopy(%p, %p)", ( void * ) pDest, ( void * ) pSource ) );
+src/vm/itemapi.c:1668:      hb_errInternal( HB_EI_ITEMBADCOPY, NULL, "hb_itemCopy()", NULL );
+src/vm/itemapi.c:1751:   hb_itemCopy( pDest, pSource );
+src/vm/itemapi.c:1768:   hb_itemCopy( pDest, pSource );
+src/vm/itemapi.c:1881:         hb_itemCopy( pDest, pUnRef );
+src/vm/itemapi.c:2234:      hb_itemCopy( pDest, pSource );
+src/vm/hvm.c:955:         hb_itemCopy( pState->pResult, pReturn );
+src/vm/hvm.c:1413:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1443:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1473:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1503:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1533:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1563:               hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:1593:               hb_itemCopy( pTemp, pValue );
+src/vm/hvm.c:1618:               hb_itemCopy( pTemp, pValue );
+src/vm/hvm.c:2919:            hb_itemCopy( hb_stackAllocItem(), pLocal );
+src/vm/hvm.c:3343:            hb_itemCopy( pResult, pItem2 );
+src/vm/hvm.c:3346:         hb_itemCopy( pResult, pItem1 );
+src/vm/hvm.c:3471:         hb_itemCopy( pResult, pItem2 );
+src/vm/hvm.c:3477:            hb_itemCopy( pResult, pItem1 );
+src/vm/hvm.c:4854:      hb_itemCopy( &( ( PHB_ENUMREF ) pValue->item.asExtRef.value )->enumref,
+src/vm/hvm.c:5327:         hb_itemCopy( pIndex, pValue );
+src/vm/hvm.c:5371:         hb_itemCopy( pIndex, pArray->item.asArray.value->pItems + nIndex - 1 );
+src/vm/hvm.c:5411:         hb_itemCopy( pIndex, pValue );
+src/vm/hvm.c:5899:         hb_itemCopy( pCount, pArray->item.asArray.value->pItems );
+src/vm/hvm.c:6841:   hb_itemCopy( hb_stackAllocItem(), pItem );
+src/vm/hvm.c:7345:   hb_itemCopy( hb_stackAllocItem(),
+src/vm/hvm.c:7363:         hb_itemCopy( pTop, pLocal );
+src/vm/hvm.c:7389:   hb_itemCopy( hb_stackAllocItem(),
+src/vm/hvm.c:7406:      hb_itemCopy( pTop, pBase->item.asArray.value->pItems + uiStatic - 1 );
+src/vm/hvm.c:7459:   hb_itemCopy( hb_stackAllocItem(), pItem );
+src/vm/hvm.c:7470:   hb_itemCopy( hb_stackAllocItem(), pItem );
+src/vm/hvm.c:7472:      hb_itemCopy( pItem, hb_itemUnRef( pItem ) );
+src/vm/hvm.c:7483:   hb_itemCopy( hb_stackAllocItem(),
+src/vm/hvm.c:8510:   hb_itemCopy( pDest, ( PHB_ITEM ) pDest->item.asExtRef.value );
+src/vm/hvm.c:8545:   hb_itemCopy( pDest, &( ( PHB_ITMREF ) pDest->item.asExtRef.value )->memvar );
+src/vm/hvm.c:8680:      hb_itemCopy( &pMsgRef->value, pSource );
+src/vm/hvm.c:8932:   hb_itemCopy( &pMsgIdxRef->object, HB_IS_STRING( pObject ) ? pRefer : pObject );
+src/vm/hvm.c:8995:         hb_itemCopy( hb_stackItem( nRecoverBase + HB_RECOVER_VALUE ), pItem );
+src/vm/hvm.c:10229:   hb_itemCopy( hb_stackAllocItem(), pLocal );
+src/vm/hvm.c:11177:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11222:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11312:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11470:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11514:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11557:   hb_itemCopy( pValue, pResult );
+src/vm/hvm.c:11600:   hb_itemCopy( pTemp, pValue );
+src/vm/hvm.c:11641:   hb_itemCopy( pTemp, pValue );
+src/vm/hvm.c:11705:         hb_itemCopy( pItem, pArray->item.asArray.value->pItems + nIndex - 1 );
+src/vm/hvm.c:11735:         hb_itemCopy( pIndex, pValue );

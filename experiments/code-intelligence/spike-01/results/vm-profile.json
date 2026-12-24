@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "src/vm/obj/linux/gcc",
+    "defines": [],
+    "has_thread_ref": false
+  },
+  {
+    "directory": "src/vm/vmmt/obj/linux/gcc",
+    "defines": [
+      "-DHB_MT_VM"
+    ],
+    "has_thread_ref": true
+  }
+]

@@ -1,0 +1,1 @@
+RDDFUNCS=800 pointer=8 count=100 seek=56 reset=792 RDDNODE=1648 pTable=40 pSuperTable=840

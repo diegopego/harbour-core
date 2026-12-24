@@ -1,0 +1,8 @@
+src/rdd/dbcmd.c:672:      if( ! dbLockInfo.itmRecID || HB_ISNIL( 1 ) )
+src/rdd/dbcmd.c:714:      if( ! HB_ISNIL( 1 ) )
+src/rdd/dbcmd.c:1436:         if( ! HB_ISNIL( 1 ) )
+src/rdd/dbcmd.c:1520:      if( ! ( pOrderInfo.itmOrder || HB_ISNIL( 1 ) ) ||
+include/hbapi.h:123:#define HB_IS_NIL( p )        HB_IS_OF_TYPE( p, HB_IT_NIL )
+include/hbapi.h:159:#define HB_IS_NIL( p )        ( HB_ITEM_TYPE( p ) == HB_IT_NIL )
+include/hbapi.h:193:#define HB_IS_NIL( p )        ( HB_ITEM_TYPE( p ) == HB_IT_NIL )
+include/hbapi.h:225:#define HB_ISNIL( n )         ( hb_extIsNil( n ) )                         /* NOTE: Intentionally using a different method */

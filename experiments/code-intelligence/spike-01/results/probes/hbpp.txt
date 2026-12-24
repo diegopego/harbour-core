@@ -1,0 +1,16 @@
+Harbour Preprocessor 3.2.1dev
+Copyright (c) 1999-present, https://harbour.github.io/
+
+Syntax:  hbpp <file[.prg]> [options]
+
+Options:  -d<id>[=<val>]	#define <id>
+          -e[<func>]    	use <func> as entry function in generated .c
+          -i<path>      	add #include file search path
+          -u[<file>]    	use command def set in <file> (or none)
+          -c[<file>]    	look for ChangeLog file
+          -o<file>      	creates .c file with PP rules
+          -v<file>      	creates .h file with version information
+          -w            	write preprocessed (.ppo) file
+          -q[012]       	disable information messages
+
+Note:  if neither -o nor -v is specified then -w is default action

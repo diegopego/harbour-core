@@ -1,0 +1,100 @@
+src/rtl/filesys.c:86:#if defined( HB_OS_UNIX )
+src/rtl/filesys.c:103:#if ! defined( HB_OS_WIN )
+src/rtl/filesys.c:107:#if ( ( defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE ) ) || \
+src/rtl/filesys.c:138:#elif defined( __GNUC__ ) || defined( HB_OS_UNIX )
+src/rtl/filesys.c:172:#elif defined( HB_OS_WIN )
+src/rtl/filesys.c:175:   #if defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:185:   #if defined( HB_OS_WIN_64 )
+src/rtl/filesys.c:197:#if defined( HB_OS_LINUX )
+src/rtl/filesys.c:201:#if ! defined( HB_USE_LARGEFILE64 ) && defined( HB_OS_UNIX )
+src/rtl/filesys.c:209:   #elif defined( HB_OS_UNIX ) && defined( O_LARGEFILE ) && \
+src/rtl/filesys.c:240:#elif defined( HB_OS_WIN )
+src/rtl/filesys.c:280:#if ! defined( HB_OS_UNIX )
+src/rtl/filesys.c:316:#if defined( HB_OS_UNIX ) && defined( EINTR )
+src/rtl/filesys.c:337:#if defined( HB_OS_WIN ) && defined( HB_OS_HAS_DRIVE_LETTER )
+src/rtl/filesys.c:391:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:571:#if defined( HB_OS_UNIX )
+src/rtl/filesys.c:649:#elif ! defined( HB_OS_UNIX )
+src/rtl/filesys.c:694:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:701:#if defined( HB_OS_UNIX ) || defined( __DJGPP__ )
+src/rtl/filesys.c:703:   intentionally covered by HB_OS_UNIX macro to generate compile time
+src/rtl/filesys.c:1024:#endif /* HB_OS_UNIX */
+src/rtl/filesys.c:1032:#if defined( HB_OS_UNIX ) && ! defined( HB_OS_VXWORKS ) && ! defined( HB_OS_SYMBIAN )
+src/rtl/filesys.c:1194:#if defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:1284:#elif defined( HB_OS_UNIX ) && ! defined( HB_OS_VXWORKS ) && ! defined( HB_OS_SYMBIAN )
+src/rtl/filesys.c:1310:#if defined( HB_OS_UNIX )
+src/rtl/filesys.c:1323:#elif defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:1350:#if defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:1366:#elif defined( HB_OS_UNIX ) && ! defined( HB_OS_MINIX )
+src/rtl/filesys.c:1397:#if defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:1471:#elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:1524:#if defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:1623:#elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:1694:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:1784:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:1814:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:1899:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:1995:#elif defined( HB_OS_UNIX ) || defined( HB_OS_DOS ) || defined( __GNUC__ )
+src/rtl/filesys.c:2017:#if defined( HB_OS_LINUX ) && ( defined( _BSD_SOURCE ) || defined( _SVID_SOURCE ) ) && \
+src/rtl/filesys.c:2054:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2098:#  elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:2143:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2236:#elif defined( HB_OS_UNIX ) || defined( HB_OS_DOS )
+src/rtl/filesys.c:2244:#  if defined( HB_OS_LINUX ) && ! defined( __WATCOMC__ )
+src/rtl/filesys.c:2282:#  if defined( HB_OS_LINUX ) && ! defined( __WATCOMC__ )
+src/rtl/filesys.c:2323:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2388:#  elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:2430:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2470:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2535:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2641:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:2772:#if defined( HB_OS_UNIX ) && ! defined( __WATCOMC__ ) && ! defined( HB_OS_VXWORKS ) && ! defined( HB_OS_SYMBIAN )
+src/rtl/filesys.c:2782:#elif defined( HB_OS_WIN )
+src/rtl/filesys.c:2911:#if defined( HB_OS_UNIX ) && ! defined( __WATCOMC__ ) && ! defined( HB_OS_VXWORKS ) && ! defined( HB_OS_SYMBIAN )
+src/rtl/filesys.c:2921:#elif defined( HB_OS_WIN )
+src/rtl/filesys.c:3050:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3100:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3108:#elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:3172:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3294:#elif defined( HB_OS_UNIX )
+src/rtl/filesys.c:3363:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3515:#if defined( HB_OS_UNIX )
+src/rtl/filesys.c:3564:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3611:#  if defined( HB_OS_UNIX )
+src/rtl/filesys.c:3642:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3713:#  if defined( HB_OS_UNIX )
+src/rtl/filesys.c:3751:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3773:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3835:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3907:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:3950:#  if ! defined( HB_OS_UNIX ) && \
+src/rtl/filesys.c:3975:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4040:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4128:#if defined( HB_OS_WIN ) || ! ( defined( HB_OS_OS2 ) || defined( __MINGW32__ ) )
+src/rtl/filesys.c:4139:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4229:#if ! defined( HB_OS_WIN )
+src/rtl/filesys.c:4259:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4324:#if ! defined( HB_OS_WIN )
+src/rtl/filesys.c:4350:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4519:#if defined( HB_OS_WIN ) && ! defined( HB_OS_WIN_CE )
+src/rtl/filesys.c:4576:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:4982:#if defined( HB_OS_WIN )
+src/rtl/filesys.c:5109:#endif /* HB_OS_WIN */
+include/hbsetup.h:121: * Use native Windows memory allocation functions (HB_OS_WIN)
+include/hbsetup.h:304:      #define HB_OS_WIN
+include/hbsetup.h:306:      #define HB_OS_LINUX
+include/hbsetup.h:336:#ifndef HB_OS_WIN
+include/hbsetup.h:338:      #define HB_OS_WIN
+include/hbsetup.h:342:/* Sub-option inside HB_OS_WIN */
+include/hbsetup.h:343:#ifndef HB_OS_WIN_64
+include/hbsetup.h:345:      #define HB_OS_WIN_64
+include/hbsetup.h:349:/* Sub-option inside HB_OS_WIN */
+include/hbsetup.h:350:#ifndef HB_OS_WIN_CE
+include/hbsetup.h:352:      #define HB_OS_WIN_CE
+include/hbsetup.h:356:#ifndef HB_OS_LINUX
+include/hbsetup.h:358:      #define HB_OS_LINUX
+include/hbsetup.h:447:#ifndef HB_OS_UNIX
+include/hbsetup.h:448:   #if defined( HB_OS_LINUX ) || \
+include/hbsetup.h:461:      #define HB_OS_UNIX
+include/hbsetup.h:477:#if defined( HB_OS_UNIX )
+include/hbsetup.h:496:   #if defined( HB_OS_WIN_CE )

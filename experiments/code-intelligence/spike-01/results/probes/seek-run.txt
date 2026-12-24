@@ -1,0 +1,3 @@
+
+SOFT .F. CCC
+EXACT .T. AAA

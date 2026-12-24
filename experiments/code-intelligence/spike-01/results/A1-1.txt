@@ -1,0 +1,3 @@
+src/rtl/gete.c:58:HB_FUNC( GETENV )
+src/rtl/gete.c:90:HB_FUNC_TRANSLATE( GETE, GETENV )
+include/hbdefs.h:1679:#define HB_FUNC_TRANSLATE( w, o )  HB_FUNC_EXTERN( o ); HB_FUNC( w ) { HB_FUNC_EXEC( o ); }

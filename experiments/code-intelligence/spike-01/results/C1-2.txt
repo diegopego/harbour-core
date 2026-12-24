@@ -1,0 +1,38 @@
+include/hbapirdd.h:651:   DBENTRYP_BIB   seek;             /*  */
+include/hbapirdd.h:826:#define SELF_SEEK(w, i1, v, i2)         ((*(w)->lprfsHost->seek)(w, i1, v, i2))
+include/hbapirdd.h:997:#define SUPER_SEEK(w, i1, v, i2)        ((*(_SUPERTABLE(w))->seek)(w, i1, v, i2))
+include/hbapirdd.h:1181:extern HB_EXPORT HB_ERRCODE   hb_rddInheritEx( RDDFUNCS * pTable, const RDDFUNCS * pSubTable, RDDFUNCS * pSuperTable, const char * szDrvName, HB_USHORT * puiSuperRddId );
+src/rdd/workarea.c:1531:                     errCode = SELF_SEEK( pArea, HB_FALSE, pResult, HB_FALSE );
+src/rdd/workarea.c:2487:HB_ERRCODE hb_rddInheritEx( RDDFUNCS * pTable, const RDDFUNCS * pSubTable,
+src/rdd/workarea.c:2496:   HB_TRACE( HB_TR_DEBUG, ( "hb_rddInheritEx(%p, %p, %p, %s, %p)", ( void * ) pTable, ( const void * ) pSubTable, ( void * ) pSuperTable, szDrvName, ( void * ) puiSuperRddId ) );
+src/rdd/workarea.c:2545:   return hb_rddInheritEx( pTable, pSubTable, pSuperTable, szDrvName, NULL );
+src/rdd/usrrdd/usrrdd.c:1086:      return SUPER_SEEK( pArea, fSoftSeek, pItem, fFindLast );
+src/rdd/usrrdd/usrrdd.c:2915:      uiResult = hb_rddInheritEx( pSelfTable, &funcTable.funcTable, pSuperTable, szSuperRDD, puiSuperRddId );
+src/rdd/usrrdd/usrrdd.c:3239:      hb_retni( SUPER_SEEK( pArea, hb_parl( 2 ), hb_param( 3, HB_IT_ANY ),
+src/rdd/dbfntx/dbfntx1.c:5720:static HB_ERRCODE hb_ntxSeek( NTXAREAP pArea, HB_BOOL fSoftSeek, PHB_ITEM pItem, HB_BOOL fFindLast )
+src/rdd/dbfntx/dbfntx1.c:5722:   HB_TRACE( HB_TR_DEBUG, ( "hb_ntxSeek(%p, %d, %p, %d)", ( void * ) pArea, fSoftSeek, ( void * ) pItem, fFindLast ) );
+src/rdd/dbfntx/dbfntx1.c:7816:            ( DBENTRYP_BIB ) hb_ntxSeek,
+src/rdd/dbfntx/dbfntx1.c:7929:      errCode = hb_rddInheritEx( pTable, &ntxTable, &ntxSuper, "DBFFPT", puiSuperRddId );
+src/rdd/dbfntx/dbfntx1.c:7931:         errCode = hb_rddInheritEx( pTable, &ntxTable, &ntxSuper, "DBFDBT", puiSuperRddId );
+src/rdd/dbfntx/dbfntx1.c:7933:         errCode = hb_rddInheritEx( pTable, &ntxTable, &ntxSuper, "DBF", puiSuperRddId );
+src/rdd/nulsys/nulsys.c:155:HB_FUNC( DBSEEK ) { hb_retl( HB_FALSE ); }
+src/rdd/sdf1.c:1378:      hb_retni( hb_rddInheritEx( pTable, &sdfTable, &sdfSuper, NULL, NULL ) );
+src/rdd/dbffpt/dbffpt1.c:5424:      errCode = hb_rddInheritEx( pTable, &fptTable, &fptSuper, "DBF", puiSuperRddId );
+src/rdd/delim1.c:1795:      hb_retni( hb_rddInheritEx( pTable, &delimTable, &delimSuper, NULL, NULL ) );
+src/rdd/dbcmd.c:708:HB_FUNC( DBSEEK )
+src/rdd/dbcmd.c:719:         if( SELF_SEEK( pArea, bSoftSeek, pKey, bFindLast ) == HB_SUCCESS )
+src/rdd/dbf1.c:6981:      errCode = hb_rddInheritEx( pTable, &dbfTable, &dbfSuper, NULL, NULL );
+src/rdd/hbsix/sxord.c:652:      if( SELF_SEEK( pArea, bSoftSeek, pKey, HB_TRUE ) == HB_SUCCESS )
+src/rdd/dbfcdx/dbfcdx1.c:6636:/* ( DBENTRYP_BIB )   hb_cdxSeek */
+src/rdd/dbfcdx/dbfcdx1.c:6637:static HB_ERRCODE hb_cdxSeek( CDXAREAP pArea, HB_BOOL fSoftSeek, PHB_ITEM pKeyItm, HB_BOOL fFindLast )
+src/rdd/dbfcdx/dbfcdx1.c:6641:   HB_TRACE( HB_TR_DEBUG, ( "hb_cdxSeek(%p, %d, %p, %d)", ( void * ) pArea, fSoftSeek, ( void * ) pKeyItm, fFindLast ) );
+src/rdd/dbfcdx/dbfcdx1.c:9852:   ( DBENTRYP_BIB )   hb_cdxSeek,
+src/rdd/dbfcdx/dbfcdx1.c:10016:      errCode = hb_rddInheritEx( pTable, &cdxTable, &cdxSuper, "DBFFPT", puiSuperRddId );
+src/rdd/dbfcdx/dbfcdx1.c:10018:         errCode = hb_rddInheritEx( pTable, &cdxTable, &cdxSuper, "DBFDBT", puiSuperRddId );
+src/rdd/dbfcdx/dbfcdx1.c:10020:         errCode = hb_rddInheritEx( pTable, &cdxTable, &cdxSuper, "DBF", puiSuperRddId );
+src/rdd/dbfcdx/dbfcdx1.c:10077:{ "DBFCDX_GETFUNCTABLE", {HB_FS_PUBLIC|HB_FS_LOCAL}, {HB_FUNCNAME( _GETFUNCTABLE )}, NULL }
+src/rdd/dbfnsx/dbfnsx1.c:6200:static HB_ERRCODE hb_nsxSeek( NSXAREAP pArea, HB_BOOL fSoftSeek, PHB_ITEM pItem, HB_BOOL fFindLast )
+src/rdd/dbfnsx/dbfnsx1.c:6202:   HB_TRACE( HB_TR_DEBUG, ( "hb_nsxSeek(%p, %d, %p, %d)", ( void * ) pArea, fSoftSeek, ( void * ) pItem, fFindLast ) );
+src/rdd/dbfnsx/dbfnsx1.c:8121:            ( DBENTRYP_BIB ) hb_nsxSeek,
+src/rdd/dbfnsx/dbfnsx1.c:8234:      errCode = hb_rddInheritEx( pTable, &nsxTable, &nsxSuper, "DBFFPT", puiSuperRddId );
+src/rdd/dbfnsx/dbfnsx1.c:8236:         errCode = hb_rddInheritEx( pTable, &nsxTable, &nsxSuper, "DBF", puiSuperRddId );

@@ -1,0 +1,40 @@
+include/std.ch:189:#ifdef HB_COMPAT_C53
+include/std.ch:226:#ifdef HB_COMPAT_C53
+include/std.ch:346:#ifdef HB_COMPAT_C53
+include/std.ch:347:   #command SEEK <exp> [<soft: SOFTSEEK>] [<last: LAST>] => ;
+include/std.ch:350:   #command SEEK <exp> [<soft: SOFTSEEK>] => ;
+include/std.ch:567:#ifdef HB_COMPAT_C53
+include/std.ch:678:#endif /* HB_COMPAT_C53 */
+src/rdd/dbcmd53.c:56:#ifdef HB_COMPAT_C53
+src/rdd/dbfcdx/dbfcdx1.c:7642:#if defined( HB_COMPAT_C53 ) && defined( HB_CLP_STRICT )
+tests/tbrowse.prg:18:#ifndef HB_COMPAT_C53
+tests/tbrowse.prg:60:#ifdef HB_COMPAT_C53
+tests/tbrowse.prg:134:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:59:   #ifndef HB_COMPAT_C53
+tests/rto_tb.prg:61:      /* #define HB_COMPAT_C53 */
+tests/rto_tb.prg:238:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:309:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:334:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:473:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:479:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:508:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:555:#ifdef HB_COMPAT_C53
+tests/rto_tb.prg:561:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:858:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:892:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:926:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:960:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:994:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1028:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1062:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1096:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1130:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1164:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1208:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1242:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1279:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1315:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1349:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1383:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1622:#ifdef HB_COMPAT_C53
+tests/rto_get.prg:1632:#ifdef HB_COMPAT_C53

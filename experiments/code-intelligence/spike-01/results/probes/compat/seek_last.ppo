@@ -1,0 +1,3 @@
+PROCEDURE Main()
+   dbSeek( "AAA", iif( .T., .T., NIL ), iif( .T., .T., NIL ) )
+RETURN
