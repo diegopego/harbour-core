@@ -3104,3 +3104,64 @@ da declaração escolhida.
 Com as seis novas regras, a união histórica de perfis chega a 548/656.
 Restam oito casos de aceitação em aberto. A perda de vínculo demonstrada
 tem precedência sobre aumentar a contagem de reduções.
+
+### 101 — Identidade léxica de variáveis descartadas
+
+Hipótese: a mesma busca de variáveis do compilador pode fornecer a
+identidade antes do descarte sem criar referências de execução. A busca
+em hbmain.c passou a compartilhar um modo de observação que não altera
+iUsed, não cria slots destacados e não emite erros de acesso. O caminho
+normal de hb_compVariableFind continua usando a busca com seus efeitos
+originais. O observador usa esse modo somente nos descartes de elemento
+de array literal e ramo de IIF constante. Percorre os operandos de valor
+(binariedade, unários, referências, índices e listas) do nó descartado.
+Um evento discardedBinding do protocolo 7 traz o símbolo de declaração,
+a origem e o escopo, sem inventar slot de VM. O índice consome esses fatos
+e os compara na simulação. O leitor Harbour aceita os fluxos anteriores,
+enquanto a prévia exige o novo protocolo para evitar uso inadvertido de
+um observador antigo.
+
+Reprodução em check_transactions.py, função check_discarded. Dois PRGs
+incluem o mesmo CH e executam PICK(a,b+1), IIF com condição constante e
+blocos com captura e sombreamento. Trocar o parâmetro b da rotina edita
+quatro posições. Trocar o parâmetro homônimo do bloco edita duas. A
+validação compara os HRBs e todos os vínculos do perfil. A execução
+imprime 16 6 antes, depois e após undo. O manifesto original volta.
+Trocando a captura do segundo argumento por b literal no CH, a prévia
+recusa a edição devido às duas declarações que compartilham a origem.
+
+Para discriminar observação de captura de execução, a função também
+compila LOCAL b não usado, mencionado apenas em {|| {a,b}[1]}. Com -w3
+o controle e o observador emitem W0003 para b, geram HRBs idênticos e o
+evento descartado identifica a declaração sem slot de execução.
+Um compilador convencional reconstruído por ligação dos fontes C
+alterados com as bibliotecas existentes também produziu o mesmo aviso
+e HRB do controle anterior nesse fragmento.
+
+Limites. A mudança cobre os descartes indicados e operandos de valor
+percorridos. Não resolve nomes de rotina, aliases, macros ou escopo de
+um bloco inteiro descartado. Há outras reduções que podem eliminar
+referências. Em particular, repetir a prova da seção 100 com dois PRGs:
+
+    FUNCTION Demo()
+       RETURN iif(.T.,1,Worker())
+
+e, no segundo PRG:
+
+    FUNCTION Worker()
+       RETURN 2
+
+A prévia de Worker para NewWorker ainda edita só a declaração. O nome
+presente em uma expressão descartada precisa de evidência de resolução
+final, inclusive rotina estática e pública noutro módulo, sem criar
+símbolo fictício na tabela da VM. Essa é a próxima tarefa, antes de
+retomar as oito produções com aceitação em aberto.
+
+Passaram check_hooks (incluindo 5.033 verificações do hbtest instrumentado),
+check_session e check_index_scale. check_transactions e classify_reductions
+passaram com os observadores 3.8.2 e 3.0.2, com relatórios iguais.
+Em check_index_scale, 200 atualizações por cenário deram medianas de
+14,36 ms em 12 módulos e 57,43 ms em 42 módulos XHB. A carga inicial HTTP
+foi 236,99 ms. Houve 6 atualizações sem edição com mediana de 15,6824 ms
+e 6 prévias de 134,7776 ms. Parte da rodada coincidiu com compilações
+locais de verificação. Os números não isolam o custo da mudança.

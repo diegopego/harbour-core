@@ -1,6 +1,9 @@
 """Use disposable trees only. Compare executables, raw bytes, and rollback."""
 from pathlib import Path
+import json
 import os
+import re
+import subprocess
 import shutil
 import tempfile
 from unittest.mock import patch
@@ -172,7 +175,82 @@ def check_indexed_text(tools, work):
     print("OK -ks string indexes, captured parameter, scalar operator dispatch and undo")
 
 
+def check_discarded(tools, work):
+    folder = work / "discarded"
+    folder.mkdir()
+    project = folder / "discarded.hbp"
+    project.write_text("-ks-\nmain.prg\nworker.prg\n")
+    header = folder / "shared.ch"
+    header.write_text(r"#xtranslate PICK( <first>, <second> ) => { <first>, <second> }\[1\]" + "\n")
+    main = folder / "main.prg"
+    main.write_text("""#include "shared.ch"
+PROCEDURE Main()
+   OutStd( hb_ntos( Demo( 4, 5 ) ), hb_ntos( Worker( 6, 7 ) ) )
+   RETURN
+FUNCTION Demo(a,b)
+   RETURN PICK(a,b+1) + iif(.F.,b,a) + Eval({|| iif(.T.,a,b)}) + Eval({|b| iif(.T.,a,b)},99)
+""")
+    worker = folder / "worker.prg"
+    worker.write_text('#include "shared.ch"\nFUNCTION Worker(a,b)\n   RETURN PICK(a,b)\n')
+
+    def output():
+        exe = work / "discarded_exe"
+        run(BIN / "hbmk2", project.name, "-gtstd", "-q0", "-quiet", "-o" + str(exe), cwd=folder)
+        return run(exe, cwd=work).strip()
+
+    expected = b"16 6"
+    assert output() == expected
+    original = tx.manifest(folder)
+    # The outer parameter also appears in a discarded part of a closure.
+    # The shadowing block parameter and its deleted use are different symbols.
+    line = main.read_text().splitlines()[5]
+    for site, columns in (
+        (("main.prg", 5, 16), [(5, 16), (6, line.index("PICK(a,b+1)") + 7),
+                              (6, line.index(".F.,b") + 4), (6, line.index(".T.,a,b") + 6)]),
+        (("main.prg", 6, line.index("{|b|") + 2),
+         [(6, line.index("{|b|") + 2), (6, line.rindex(".T.,a,b") + 6)]),
+    ):
+        args = "main.prg", "b", "renamed", site
+        plan = tx.validate(tools, project, *args)[0]
+        assert [edit["site"] for edit in plan["edits"]] == [
+            ("main.prg", row, col, 1) for row, col in columns], plan
+        rid = plan["revision"]
+        tx.execute(tools, project, rid, *args)
+        assert output() == expected and tx.manifest(folder)["worker.prg"] == original["worker.prg"]
+        tx.execute(None, project, rid, undo=True)
+        assert tx.manifest(folder) == original and output() == expected
+
+    # Reproduce the original literal cases and verify that even an unused
+    # variable mentioned in a discarded closure receives no VM capture slot.
+    probe = work / "discarded-probe"
+    probe.mkdir()
+    source = probe / "unused.prg"
+    source.write_text("FUNCTION Demo(a)\n   LOCAL b\n   RETURN Eval({|| {a,b}[1]})\n")
+    log = probe / "events.jsonl"
+    flags = [source.name, "-n", "-m", "-ks-", "-w3", "-gh", "-q0"]
+    control = subprocess.run([BIN / "harbour", *flags, "-ocontrol.hrb"], cwd=probe,
+                             capture_output=True, check=True)
+    observed = subprocess.run([tools / "bindings", log, *flags, "-oobserved.hrb"], cwd=probe,
+                              capture_output=True, check=True)
+    warnings = lambda result: re.findall(rb"Warning W[^\r\n]+", result.stdout + result.stderr)
+    assert warnings(control) == warnings(observed)
+    assert any(b"W0003" in msg and b"'B'" in msg for msg in warnings(control))
+    assert (probe / "control.hrb").read_bytes() == (probe / "observed.hrb").read_bytes()
+    events = [json.loads(row) for row in log.read_bytes().splitlines()]
+    declaration, = [event for event in events if event["event"] == "declaration" and event["name"] == "B"]
+    discarded, = [event for event in events if event["event"] == "discardedBinding" and event["name"] == "B"]
+    assert discarded["symbol"] == declaration["symbol"] and discarded["captured"] and "slot" not in discarded
+    assert not any(event["event"] == "binding" and event["symbol"] == declaration["symbol"] for event in events)
+
+    # A literal CH token is expanded to different declarations in two modules.
+    header.write_text(r"#xtranslate PICK( <first>, <second> ) => { <first>, b }\[1\]" + "\n")
+    reject(lambda: tx.validate(tools, project, "worker.prg", "b", "renamed",
+                               ("worker.prg", 2, 18)), "shared-origin")
+    print("OK discarded variable identities, CH captures, closure shadowing and undo")
+
+
 def check(tools, work):
+    check_discarded(tools, work)
     check_indexed_text(tools, work)
     check_contextual(tools, work)
     check_class_profile(tools, work)

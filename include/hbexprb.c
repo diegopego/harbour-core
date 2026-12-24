@@ -1355,6 +1355,12 @@ static HB_EXPR_FUNC( hb_compExprUseArrayAt )
                      /* extract a single expression from the array
                       */
                      PHB_EXPR pNew = HB_COMP_EXPR_NEW( HB_ET_NONE );
+#if defined( HB_AST_HOOK_TEST ) && ! defined( HB_MACRO_SUPPORT )
+                     PHB_EXPR item = pSelf->value.asList.pExprList->value.asList.pExprList;
+                     for( ; item; item = item->pNext )
+                        if( item != pExpr )
+                           hb_compAstDiscardedExpr( HB_COMP_PARAM, item );
+#endif
                      memcpy( pNew, pExpr, sizeof( HB_EXPR ) );
                      /* This will suppress releasing of memory occupied by components of
                       * the expression - we have just copied them into the new expression.

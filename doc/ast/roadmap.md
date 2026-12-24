@@ -23,7 +23,8 @@ o [STATUS](STATUS.md). O diário conserva as reproduções completas.
 | [94–96 — retorno: custo e recuperação](identity.md#94--custos-da-prévia-http-com-sessão-aquecida) | Prévia comparada à análise completa. Decodificação medida. Atualização após escrita, revisão de perfil e undo interrompido exercitados. |
 | [97–98 — nomes contextuais e indexação](identity.md#97--step-e-to-como-delimitadores-e-nomes-no-mesmo-for) | STEP e TO preservam delimitadores e referências. Indexação de literais com -ks comprovou dependência de perfil e despacho da VM. |
 | [99–100 — desvio encerrado: flags e compatibilidade](identity.md#99--critério-de-escolha-do-perfil-e-o-caso-de--ks) | Priorizar diagnósticos e intenção explícita em modo Harbour. -ks desligado no perfil recomendado e disponível para sobrecarga deliberada. Preservar opções reais de projetos existentes. |
-| [100 — ponto atual: voltar à refatoração](identity.md#100--retomar-o-plano-pelo-vínculo-eliminado-na-redução) | 548/656 observadas na união histórica. Restam oito casos de aceitação em aberto. A perda de vínculo físico antes da emissão de p-code em array literal e IIF constante passa à frente da contagem de regras. |
+| [100 — voltar à refatoração](identity.md#100--retomar-o-plano-pelo-vínculo-eliminado-na-redução) | 548/656 observadas na união histórica. Restam oito casos de aceitação em aberto. A perda de vínculo físico antes da emissão de p-code em array literal e IIF constante passa à frente da contagem de regras. |
+| [101 — ponto atual: vínculos descartados](identity.md#101--identidade-léxica-de-variáveis-descartadas) | Variáveis em elementos de array e ramos IIF descartados têm identidade léxica no fluxo 7. CH, captura, sombreamento e undo verificados. Chamada de rotina descartada ainda perde a referência. |
 
 ### Onde estamos nas etapas
 
@@ -38,9 +39,9 @@ o [STATUS](STATUS.md). O diário conserva as reproduções completas.
 
 ### Próxima retomada
 
-1. Resolver o caso da seção 100, começando pelo vínculo anterior ao
-   descarte em `{a,b}[1]` e `iif(.T.,a,b)`. Conferir captura, sombreamento
-   e referências oriundas de CH. Manter HRBs iguais aos do controle.
+1. Resolver a referência de rotina descartada da seção 101, incluindo
+   estáticas, públicas e usos por CH. Usar resolução final sem inserir
+   slots na VM. Investigar outros descartes com risco para refatoração.
 2. Voltar às oito pendências de aceitação, priorizando risco de perder
    referências. Evitar ampliar a linguagem apenas para aumentar cobertura.
 3. Reexecutar as suítes de índice e transações e fazer a revisão das três
@@ -117,9 +118,9 @@ Conferir PPT, eventos e HRBs conforme o caso. Em cópias, testar a recusa
 ou executar antes, depois e após desfazer. Ver [origens e papéis](../../tests/ast/check_hooks.py),
 [transações](../../tests/ast/check_transactions.py) e seções 76–81, 90, 92 e 96–98.
 
-A seção 100 demonstra uma prévia incompleta quando a redução elimina um
-uso físico. Resolver a identidade anterior ao descarte e validar o efeito
-sobre o índice e a transação antes de declarar as fases concluídas.
+As seções 100–101 demonstram a perda de usos físicos e recuperam a
+identidade de variáveis em dois descartes. Resolver as referências de
+rotinas e verificar outras reduções com risco antes de concluir as fases.
 
 ### Etapa 3 — Decompor a prévia HTTP
 

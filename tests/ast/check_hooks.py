@@ -30,7 +30,7 @@ def compile_events(folder, module, options, success=True):
     args = [module, *options, "-gh", "-q0", "-o" + str(output)]
     run(work / "bindings", log, *args, cwd=folder, success=success)
     events = [json.loads(line) for line in log.read_bytes().splitlines()]
-    assert events[0] == {"version": 6, "event": "begin"}
+    assert events[0] == {"version": 7, "event": "begin"}
     assert (events[-1]["event"] == "commit") == success
     if success:
         hrb = output.read_bytes()
@@ -58,10 +58,13 @@ def check_symbols(events):
         if e["event"] == "declaration":
             assert e["symbol"] and e["symbol"] not in symbols
             symbols[e["symbol"]] = e
-        elif e["event"] == "binding":
+        elif e["event"] in ("binding", "discardedBinding"):
             if e["symbol"]:
                 assert symbols[e["symbol"]]["name"] == e["name"], e
-            refs.append(e)
+            if e["event"] == "binding":
+                refs.append(e)
+            else:
+                assert "slot" not in e, e
     return symbols, refs
 
 
@@ -113,7 +116,7 @@ with tempfile.TemporaryDirectory() as temp:
         assert line[start:start + src["length"]] == spelling
     assert run(audit, log).strip() == b"orders.prg:4 WRITE NTOTAL via business.ch:1"
     complete = log.read_bytes()
-    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":6', b'"version":7')):
+    for bad in (complete.rsplit(b'{"event":"commit"}', 1)[0], complete.replace(b'"version":7', b'"version":8')):
         log.write_bytes(bad)
         assert not run(audit, log, success=False)
     chain = compile_events(DEMO, "payments.prg", ["-n"])

@@ -2015,6 +2015,9 @@ PHB_EXPR hb_compExprReduceIIF( PHB_EXPR pSelf, HB_COMP_DECL )
           */
          pSelf = pExpr;
          pExpr = pExpr->pNext;       /* skip to FALSE expression */
+#ifdef HB_AST_HOOK_TEST
+         hb_compAstDiscardedExpr( HB_COMP_PARAM, pExpr );
+#endif
          HB_COMP_EXPR_FREE( pExpr ); /* delete FALSE expression */
          pSelf->pNext = NULL;
       }
@@ -2035,6 +2038,9 @@ PHB_EXPR hb_compExprReduceIIF( PHB_EXPR pSelf, HB_COMP_DECL )
          /* store the FALSE expression as a result of reduction
           */
          pSelf = pExpr->pNext;
+#ifdef HB_AST_HOOK_TEST
+         hb_compAstDiscardedExpr( HB_COMP_PARAM, pExpr );
+#endif
          HB_COMP_EXPR_FREE( pExpr );      /* delete TRUE expression */
          pSelf->pNext = NULL;
       }

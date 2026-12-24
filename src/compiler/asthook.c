@@ -101,6 +101,18 @@ void hb_compAstBinding( HB_SIZE symbol, HB_SIZE node, HB_SIZE origin, int scope,
    fputs( "}\n", hb_compAstStream );
 }
 
+/* Discarded expressions have lexical identity but no emitted VM slot. */
+void hb_compAstDiscardedBinding( PHB_EXPR expr, HB_SIZE symbol, int scope )
+{
+   fprintf( hb_compAstStream, "{\"event\":\"discardedBinding\",\"symbol\":%lu,\"node\":%lu,"
+            "\"origin\":%lu,\"scope\":%d,\"captured\":%s,\"name\":",
+            ( unsigned long ) symbol, ( unsigned long ) expr->astNode,
+            ( unsigned long ) expr->origin, scope,
+            ( scope & HB_VS_CBLOCAL_VAR ) ? "true" : "false" );
+   hb_astString( expr->value.asSymbol.name );
+   fputs( "}\n", hb_compAstStream );
+}
+
 /* Mirror the Bison stack. Replace the RHS with its parent only after
  * emitting all child ids. Rule zero denotes a terminal. */
 void hb_compAstSyntax( HB_COMP_DECL, HB_SIZE * base, int count, const char * name, int rule, HB_SIZE origin )
@@ -228,6 +240,55 @@ static const char * hb_astBinary( PHB_EXPR expr )
       HB_AST_CASE( POWER );
 #undef HB_AST_CASE
       default: return NULL;
+   }
+}
+
+/* Walk discarded value operands. Alias targets, macro names, routine
+ * symbols and complete nested blocks need their own resolution context. */
+void hb_compAstDiscardedExpr( HB_COMP_DECL, PHB_EXPR expr )
+{
+   if( ! expr )
+      return;
+   if( hb_astBinary( expr ) )
+   {
+      hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asOperator.pLeft );
+      hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asOperator.pRight );
+   }
+   else
+   {
+      PHB_EXPR item;
+      switch( expr->ExprType )
+      {
+         case HB_ET_VARIABLE:
+         case HB_ET_VARREF:
+            hb_compAstDiscardedVariable( HB_COMP_PARAM, expr );
+            break;
+         case HB_EO_POSTINC:
+         case HB_EO_POSTDEC:
+         case HB_EO_PREINC:
+         case HB_EO_PREDEC:
+         case HB_EO_NEGATE:
+         case HB_EO_NOT:
+            hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asOperator.pLeft );
+            break;
+         case HB_ET_REFERENCE:
+            hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asReference );
+            break;
+         case HB_ET_ARRAYAT:
+            hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asList.pExprList );
+            hb_compAstDiscardedExpr( HB_COMP_PARAM, expr->value.asList.pIndex );
+            break;
+         case HB_ET_ARRAY:
+         case HB_ET_HASH:
+         case HB_ET_IIF:
+         case HB_ET_LIST:
+         case HB_ET_ARGLIST:
+            for( item = expr->value.asList.pExprList; item; item = item->pNext )
+               hb_compAstDiscardedExpr( HB_COMP_PARAM, item );
+            break;
+         default:
+            break;
+      }
    }
 }
 

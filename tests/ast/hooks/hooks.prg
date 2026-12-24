@@ -31,7 +31,7 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
       IF ! lStarted
          nVersion := hb_HGetDef( hEvent, "version", 0 )
          IF !( hEvent[ "event" ] == "begin" ) .OR. ;
-            !( nVersion == 6 .OR. nVersion == 5 .OR. nVersion == 4 .OR. nVersion == 3 .OR. ( ! lProject .AND. ;
+            !( nVersion == 7 .OR. nVersion == 6 .OR. nVersion == 5 .OR. nVersion == 4 .OR. nVersion == 3 .OR. ( ! lProject .AND. ;
                ( nVersion == 2 .OR. ( nVersion == 1 .AND. ! lBindings ) ) ) )
             RETURN .F.
          ENDIF
@@ -39,11 +39,11 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
          LOOP
       ENDIF
       DO CASE
-      CASE nVersion == 6 .AND. hEvent[ "event" ] == "syntax"
+      CASE nVersion >= 6 .AND. hEvent[ "event" ] == "syntax"
          IF lProject
             AAdd( hModule[ "syntax" ], hEvent )
          ENDIF
-      CASE nVersion == 6 .AND. hEvent[ "event" ] == "clock"
+      CASE nVersion >= 6 .AND. hEvent[ "event" ] == "clock"
          IF lProject
             hModule[ "clock" ] := .T.
          ENDIF
@@ -65,6 +65,13 @@ STATIC FUNCTION ReadEvents( cPath, bObserver, lBindings, hModule )
          ENDIF
          hSymbols[ hEvent[ "symbol" ] ] := hEvent
       CASE nVersion >= 2 .AND. hEvent[ "event" ] == "binding"
+         IF hEvent[ "symbol" ] != 0 .AND. ! hb_HHasKey( hSymbols, hEvent[ "symbol" ] )
+            RETURN .F.
+         ENDIF
+         IF lBindings
+            AAdd( aUses, hEvent )
+         ENDIF
+      CASE nVersion >= 7 .AND. hEvent[ "event" ] == "discardedBinding"
          IF hEvent[ "symbol" ] != 0 .AND. ! hb_HHasKey( hSymbols, hEvent[ "symbol" ] )
             RETURN .F.
          ENDIF

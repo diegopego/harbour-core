@@ -105,9 +105,9 @@ def read_stream(log):
 def decode_stream(lines):
     # The compiler emits UTF-8 JSONL. Avoid detecting an encoding per record.
     events = [json.loads(line.decode("utf-8", "surrogatepass")) for line in lines]
-    if (not events or events[0] != {"version": 6, "event": "begin"} or
+    if (not events or events[0] != {"version": 7, "event": "begin"} or
             events[-1]["event"] != "commit"):
-        raise ValueError("expected committed compiler stream v6")
+        raise ValueError("expected committed compiler stream v7")
     return events
 
 
@@ -123,7 +123,7 @@ def select_records(data, lines, events, compact):
                       if e["event"] in ("begin", "commit") or
                       (e["event"] == "routine" and e["kind"] == "public"))
     # Keep only sources referenced by the planner, never expression trees.
-    kinds = ("routine", "role", "declaration", "binding")
+    kinds = ("routine", "role", "declaration", "binding", "discardedBinding")
     ids = {e["origin"] for e in events if e["event"] in kinds}
     events = [e for e in events if e["event"] in kinds or (e["event"] == "source" and e["id"] in ids)]
     return data, public, events
@@ -152,7 +152,7 @@ def project_unit(module, number, events, location):
                 variables.append((site, (module, "next", name, symbol)))
             else:
                 roles.append((site, (module, e["kind"])))
-        elif e["event"] in ("declaration", "binding"):
+        elif e["event"] in ("declaration", "binding", "discardedBinding"):
             variables.append((sources.get(e["origin"]), (module, e["event"], e["name"], e["symbol"])))
     return definitions, declarations, variables, roles, exports
 

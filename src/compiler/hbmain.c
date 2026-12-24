@@ -655,7 +655,7 @@ int hb_compFieldsCount( HB_COMP_DECL )
    return iFields;
 }
 
-static PHB_HVAR hb_compVariableGet( PHB_HVAR pVars, const char * szVarName, int * piPos )
+static PHB_HVAR hb_compVariableGet( PHB_HVAR pVars, const char * szVarName, int * piPos, HB_BOOL fObserve )
 {
    int iVar = 1;
 
@@ -663,7 +663,8 @@ static PHB_HVAR hb_compVariableGet( PHB_HVAR pVars, const char * szVarName, int 
    {
       if( pVars->szName && ! strcmp( pVars->szName, szVarName ) )
       {
-         pVars->iUsed |= HB_VU_USED;
+         if( ! fObserve )
+            pVars->iUsed |= HB_VU_USED;
          *piPos = iVar;
          return pVars;
       }
@@ -699,7 +700,7 @@ static HB_USHORT hb_compVariableGetPos( PHB_HVAR pVars, const char * szVarName )
    return 0;
 }
 
-PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope )
+static PHB_HVAR hb_compVariableFindInternal( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope, HB_BOOL fObserve )
 {
    PHB_HFUNC pFunc, pGlobal, pOutBlock = NULL;
    HB_BOOL fStatic = HB_FALSE, fBlock = HB_FALSE, fGlobal = HB_FALSE;
@@ -739,7 +740,7 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
       {
          /* normal function/procedure */
          /* check local parameters */
-         pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos );
+         pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos, fObserve );
          if( pVar )
          {
 #ifdef HB_COMP_BINDING_TEST
@@ -752,7 +753,16 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
             iOwnerLine = pVar->iDeclLine;
 #endif
             *piScope = HB_VS_LOCAL_VAR;
-            if( fStatic )
+            if( fObserve )
+            {
+               /* A lexical identity has no detached runtime slot when the
+                * expression is discarded. Never mark usage or create one. */
+               if( fStatic )
+                  return NULL;
+               if( fBlock && HB_COMP_PARAM->functions.pLast->iEarlyEvalPass < 2 )
+                  *piScope = HB_VS_CBLOCAL_VAR;
+            }
+            else if( fStatic )
             {
                /* local variable was referenced in a codeblock during
                 * initialization of static variable. This cannot be supported
@@ -812,7 +822,7 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
          else
          {
             /* check static variables */
-            pVar = hb_compVariableGet( pFunc->pStatics, szVarName, piPos );
+            pVar = hb_compVariableGet( pFunc->pStatics, szVarName, piPos, fObserve );
             if( pVar )
             {
                *piScope = HB_VS_STATIC_VAR;
@@ -821,13 +831,13 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
             else
             {
                /* check FIELDs */
-               pVar = hb_compVariableGet( pFunc->pFields, szVarName, piPos );
+               pVar = hb_compVariableGet( pFunc->pFields, szVarName, piPos, fObserve );
                if( pVar )
                   *piScope = HB_VS_LOCAL_FIELD;
                else
                {
                   /* check MEMVARs */
-                  pVar = hb_compVariableGet( pFunc->pMemvars, szVarName, piPos );
+                  pVar = hb_compVariableGet( pFunc->pMemvars, szVarName, piPos, fObserve );
                   if( pVar )
                      *piScope = HB_VS_LOCAL_MEMVAR;
                }
@@ -839,13 +849,15 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
          /* codeblock */
          fBlock = HB_TRUE;
          /* check local parameters */
-         pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos );
+         pVar = hb_compVariableGet( pFunc->pLocals, szVarName, piPos, fObserve );
          if( pVar )
          {
 #ifdef HB_AST_HOOK_TEST
             astSymbol = pVar->astSymbol;
 #endif
             *piScope = HB_VS_LOCAL_VAR;
+            if( fObserve && iLevel )
+               return NULL;
             if( iLevel )
             {
                /* this variable is defined in a parent codeblock
@@ -859,7 +871,7 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
          {
             /* extended codeblock */
             /* check static variables */
-            pVar = hb_compVariableGet( pFunc->pStatics, szVarName, piPos );
+            pVar = hb_compVariableGet( pFunc->pStatics, szVarName, piPos, fObserve );
             if( pVar )
             {
                *piScope = HB_VS_STATIC_VAR;
@@ -868,13 +880,13 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
             else
             {
                /* check FIELDs */
-               pVar = hb_compVariableGet( pFunc->pFields, szVarName, piPos );
+               pVar = hb_compVariableGet( pFunc->pFields, szVarName, piPos, fObserve );
                if( pVar )
                   *piScope = HB_VS_LOCAL_FIELD;
                else
                {
                   /* check MEMVARs */
-                  pVar = hb_compVariableGet( pFunc->pMemvars, szVarName, piPos );
+                  pVar = hb_compVariableGet( pFunc->pMemvars, szVarName, piPos, fObserve );
                   if( pVar )
                      *piScope = HB_VS_LOCAL_MEMVAR;
                }
@@ -902,6 +914,9 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
 
    if( pVar && fGlobal )
       *piScope |= HB_VS_FILEWIDE;
+
+   if( fObserve )
+      return pVar;
 
 #ifdef HB_COMP_BINDING_TEST
    if( piPos != &iPos )
@@ -933,6 +948,27 @@ PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos,
 #endif
    return pVar;
 }
+
+PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope )
+{
+   return hb_compVariableFindInternal( HB_COMP_PARAM, szVarName, piPos, piScope, HB_FALSE );
+}
+
+#ifdef HB_AST_HOOK_TEST
+void hb_compAstDiscardedVariable( HB_COMP_DECL, PHB_EXPR expr )
+{
+   if( expr && ( expr->ExprType == HB_ET_VARIABLE || expr->ExprType == HB_ET_VARREF ) )
+   {
+      int scope;
+      PHB_HVAR var = hb_compVariableFindInternal( HB_COMP_PARAM, expr->value.asSymbol.name,
+                                                 NULL, &scope, HB_TRUE );
+      /* Only declaration kinds with observer IDs may supply a symbol. */
+      HB_SIZE symbol = var && ( scope & ( HB_VS_LOCAL_VAR | HB_VS_CBLOCAL_VAR | HB_VS_STATIC_VAR ) )
+                       ? var->astSymbol : 0;
+      hb_compAstDiscardedBinding( expr, symbol, scope );
+   }
+}
+#endif
 
 /* return local variable name using its order after final fixing */
 const char * hb_compLocalVariableName( PHB_HFUNC pFunc, HB_USHORT wVar )
