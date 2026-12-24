@@ -1,0 +1,5 @@
+Diego autoriza publicar apenas o novo laboratório experiment/upstream-01-tools no fork diegopego/harbour-core. Use o worktree do laboratório criado no primeiro spike da série upstream. Se o nome precisou de sufixo, confirme que a branch corresponde à registrada em BASE.md e use o nome exato.
+
+Confira estado Git, histórico, SHA base e diff completo contra a revisão oficial registrada. Verifique que o delta versionado está inteiramente em experiments/upstream-intelligence/01-tools/, sem código da AST experimental, binários, caches, credenciais, dados privados ou caminhos pessoais desnecessários. Confira também os commits intermediários a publicar. Verifique o destino efetivo do push e use uma referência explícita de branch local para a mesma branch no fork, sem force e sem envio de tags. Se já publicada no mesmo SHA, apenas confirme. Se a publicação exigir sobrescrever trabalho, interrompa e informe a divergência.
+
+Não publique master, outras branches ou tags. Não abra PR e não envie nada a harbour/core. Verifique o SHA no remoto após o push e devolva os links para a branch, BASE.md, REPORT.md e os resultados.

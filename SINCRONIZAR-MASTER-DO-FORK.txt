@@ -1,0 +1,7 @@
+Diego autoriza sincronizar apenas a branch master remota de diegopego/harbour-core com master de harbour/core por avanço direto. Esta tarefa não publica os spikes.
+
+Confira a identidade de ambos os remotos, incluindo o destino de push. Verifique a branch padrão e obtenha os dois SHAs atuais com git ls-remote e git fetch, sem prune ou force. Trabalhe com os objetos Git, sem trocar de branch, alterar o índice ou tocar no checkout. Não use HEAD do laboratório como fonte.
+
+Se os SHAs já coincidirem, apenas confirme. Caso contrário, exija que a ponta atual do fork seja ancestral do SHA oficial e confira os commits que entrarão. Se a história divergir, se houver commits exclusivos no fork, se algum destino estiver incerto ou se a verificação de ancestralidade for inconclusiva, preserve tudo e informe o bloqueio.
+
+Use um push normal com --no-follow-tags, sem force, com um único refspec explícito <SHA-oficial-verificado>:refs/heads/master para o fork diegopego/harbour-core. Nunca envie ao upstream, não abra PR e não modifique branches experimentais. Confira com git ls-remote que o fork recebeu o SHA esperado e informe antes, depois e a contagem de commits.
