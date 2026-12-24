@@ -29,6 +29,7 @@ obj
 /addons/
 
 # misc junk
+.history/
 .DS_Store
 *.bak
 
