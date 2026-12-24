@@ -1,0 +1,1284 @@
+{
+  "environment": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "bison": "bison (GNU Bison) 3.8.2"
+  },
+  "comparison": {
+    "rows": [
+      {
+        "case": "E1",
+        "oracle": {
+          "case": "E1",
+          "file": "app.prg",
+          "needle": "Worker",
+          "module": "app.prg",
+          "target": "service.prg",
+          "scope": "public",
+          "marker": "RETURN IIF",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E3a",
+        "oracle": {
+          "case": "E3a",
+          "file": "leaf.ch",
+          "needle": "Worker",
+          "module": "app.prg",
+          "target": "service.prg",
+          "scope": "public",
+          "marker": null,
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E3b",
+        "oracle": {
+          "case": "E3b",
+          "file": "leaf.ch",
+          "needle": "Worker",
+          "module": "other.prg",
+          "target": "other.prg",
+          "scope": "static",
+          "marker": null,
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E4",
+        "oracle": {
+          "case": "E4",
+          "file": "app.prg",
+          "needle": "Worker",
+          "module": "app.prg",
+          "target": "service.prg",
+          "scope": "public",
+          "marker": "TWICE",
+          "multiplicity": 2,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 2,
+          "found": 2,
+          "absent": 0,
+          "extra": 0,
+          "correct": 2,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 2,
+          "found": 2,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 2,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 2,
+          "found": 2,
+          "absent": 0,
+          "extra": 0,
+          "correct": 2,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 2,
+          "found": 2,
+          "absent": 0,
+          "extra": 0,
+          "correct": 2,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E11default",
+        "oracle": {
+          "case": "E11default",
+          "file": "profile.ch",
+          "needle": "Worker",
+          "module": "variant.prg",
+          "target": "service.prg",
+          "scope": "public",
+          "marker": null,
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E11own",
+        "oracle": {
+          "case": "E11own",
+          "file": "profile.ch",
+          "needle": "Worker",
+          "module": "variant.prg",
+          "target": "variant.prg",
+          "scope": "static",
+          "marker": null,
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N1folded",
+        "oracle": {
+          "case": "N1folded",
+          "file": "local.prg",
+          "needle": "Worker",
+          "module": "local.prg",
+          "target": "local.prg",
+          "scope": "static",
+          "marker": "\"folded\"",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N1local",
+        "oracle": {
+          "case": "N1local",
+          "file": "local.prg",
+          "needle": "Worker",
+          "module": "local.prg",
+          "target": "local.prg",
+          "scope": "static",
+          "marker": "OutStd( Worker()",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N1public",
+        "oracle": {
+          "case": "N1public",
+          "file": "public.prg",
+          "needle": "Worker",
+          "module": "public.prg",
+          "target": "public.prg",
+          "scope": "public",
+          "marker": "RETURN Worker",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N2",
+        "oracle": {
+          "case": "N2",
+          "file": "local.prg",
+          "needle": "Worker",
+          "module": "local.prg",
+          "target": "local.prg",
+          "scope": "static",
+          "marker": "{||",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N3",
+        "oracle": {
+          "case": "N3",
+          "file": "local.prg",
+          "needle": "Work",
+          "module": "local.prg",
+          "target": "local.prg",
+          "scope": "static",
+          "marker": "JOINCALL",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "N3dead",
+        "oracle": {
+          "case": "N3dead",
+          "file": "local.prg",
+          "needle": "Work",
+          "module": "local.prg",
+          "target": "local.prg",
+          "scope": "static",
+          "marker": "JOINFN",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 0,
+          "absent": 1,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "E9direct",
+        "oracle": {
+          "case": "E9direct",
+          "file": "dynamic.prg",
+          "needle": "Worker",
+          "module": "dynamic.prg",
+          "target": "dynamic.prg",
+          "scope": "public",
+          "marker": "hb_ntos",
+          "multiplicity": 1,
+          "name": "WORKER"
+        },
+        "A_session": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "A_project": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 0,
+          "wrong": 0,
+          "candidate": 1,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "B": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        },
+        "C": {
+          "expected": 1,
+          "found": 1,
+          "absent": 0,
+          "extra": 0,
+          "correct": 1,
+          "wrong": 0,
+          "candidate": 0,
+          "ambiguous": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "totals": {
+      "A_session": {
+        "expected": 14,
+        "found": 9,
+        "absent": 5,
+        "extra": 0,
+        "correct": 9,
+        "wrong": 0,
+        "candidate": 0,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "A_project": {
+        "expected": 14,
+        "found": 12,
+        "absent": 2,
+        "extra": 0,
+        "correct": 0,
+        "wrong": 0,
+        "candidate": 12,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "B": {
+        "expected": 14,
+        "found": 14,
+        "absent": 0,
+        "extra": 0,
+        "correct": 9,
+        "wrong": 0,
+        "candidate": 5,
+        "ambiguous": 0,
+        "unresolved": 0
+      },
+      "C": {
+        "expected": 14,
+        "found": 14,
+        "absent": 0,
+        "extra": 0,
+        "correct": 10,
+        "wrong": 0,
+        "candidate": 4,
+        "ambiguous": 0,
+        "unresolved": 0
+      }
+    },
+    "metrics": {
+      "A_session_prepare": {
+        "n": 5,
+        "median_ms": 10.114
+      },
+      "A_project_prepare": {
+        "n": 5,
+        "median_ms": 5.619
+      },
+      "A_sqlite_prepare": {
+        "n": 1,
+        "median_ms": 17.404
+      },
+      "A_sqlite_warm": {
+        "n": 25,
+        "median_ms": 1.625
+      },
+      "A_session_warm": {
+        "n": 25,
+        "median_ms": 0.002
+      },
+      "A_project_warm": {
+        "n": 25,
+        "median_ms": 0.017
+      }
+    },
+    "volume": {
+      "sqlite_db_bytes": 24576,
+      "sqlite_json_bytes": 1584,
+      "session_json_bytes": 890,
+      "project_json_bytes": 1584
+    }
+  },
+  "native": {
+    "demo-app.prg": {
+      "parity": true,
+      "original_bytes": 13017,
+      "p1_bytes": 13852,
+      "extended_bytes": 15446,
+      "observed": [
+        {
+          "name": "WORKER",
+          "line": 8,
+          "join": 0,
+          "expansion": 1,
+          "native_node": true
+        },
+        {
+          "name": "WORKER",
+          "line": 8,
+          "join": 0,
+          "expansion": 1,
+          "native_node": true
+        },
+        {
+          "name": "WORKER",
+          "line": 23,
+          "join": 0,
+          "expansion": 0,
+          "native_node": false
+        },
+        {
+          "name": "WORKER",
+          "line": 1,
+          "join": 0,
+          "expansion": 2,
+          "native_node": true
+        }
+      ],
+      "ppo": [
+        "   OutStd( Worker(), Worker() )",
+        "   RETURN IIF( .T., 1, Worker() )",
+        "   Worker()"
+      ],
+      "ppt": [
+        "app.prg(8) >TWICE Worker<"
+      ],
+      "warnings": [],
+      "hrb_sha256": "7dbe3e29888bd341cee82927104824387a50d0c2f4c16225be3d94803cfeee72"
+    },
+    "demo-other.prg": {
+      "parity": true,
+      "original_bytes": 3130,
+      "p1_bytes": 3215,
+      "extended_bytes": 3378,
+      "observed": [
+        {
+          "name": "WORKER",
+          "line": 1,
+          "join": 0,
+          "expansion": 1,
+          "native_node": true
+        }
+      ],
+      "ppo": [
+        "   Worker()",
+        "STATIC PROCEDURE Worker()"
+      ],
+      "ppt": [],
+      "warnings": [],
+      "hrb_sha256": "ccf0c3cd31b040515d4f8de35dd29d3a256383a25937f0718ad568fd41ffe54c"
+    },
+    "demo-service.prg": {
+      "parity": true,
+      "original_bytes": 1483,
+      "p1_bytes": 1567,
+      "extended_bytes": 1729,
+      "observed": [],
+      "ppo": [
+        "PROCEDURE Worker()"
+      ],
+      "ppt": [],
+      "warnings": [],
+      "hrb_sha256": "a287461cd71e6fa14d4327598f0a103132a5975da2580cec98d0663febe1280f"
+    },
+    "new-local.prg": {
+      "parity": true,
+      "original_bytes": 10057,
+      "p1_bytes": 10539,
+      "extended_bytes": 11453,
+      "observed": [
+        {
+          "name": "WORKER",
+          "line": 10,
+          "join": 0,
+          "expansion": 0,
+          "native_node": false
+        },
+        {
+          "name": "WORKER",
+          "line": 11,
+          "join": 0,
+          "expansion": 0,
+          "native_node": true
+        },
+        {
+          "name": "WORKER",
+          "line": 12,
+          "join": 0,
+          "expansion": 0,
+          "native_node": false
+        },
+        {
+          "name": "WORKER",
+          "line": null,
+          "join": 1,
+          "expansion": 0,
+          "native_node": false
+        },
+        {
+          "name": "WORKER",
+          "line": null,
+          "join": 2,
+          "expansion": 0,
+          "native_node": true
+        }
+      ],
+      "ppo": [
+        "   LOCAL Worker := \"Worker()\"",
+        "   OutStd( IIF( .T., \"folded\", Worker() ), \"|\" )",
+        "   OutStd( Worker(), \"|\", PublicUse(), \"|\" )",
+        "   OutStd( IIF( .T., 2, {|| Worker() + n } ), IIF( .T., \"\", Worker() ), \"|\" )",
+        "   OutStd( Worker() )",
+        "   OutStd( Worker )",
+        "STATIC FUNCTION Worker()"
+      ],
+      "ppt": [
+        "(concatenate) >Worker<",
+        "local.prg(13) >JOINCALL Work, er<",
+        "(concatenate) >Worker<"
+      ],
+      "warnings": [
+        "local.prg(17) Warning W0032  Variable 'N' is assigned but not used in function 'MAIN(4)'"
+      ],
+      "hrb_sha256": "a86c06f321701101c1f31f5fbf284d6569a60701f110828bd5ca1034f40a322b"
+    },
+    "new-public.prg": {
+      "parity": true,
+      "original_bytes": 1105,
+      "p1_bytes": 1147,
+      "extended_bytes": 1228,
+      "observed": [
+        {
+          "name": "WORKER",
+          "line": 5,
+          "join": 0,
+          "expansion": 0,
+          "native_node": true
+        }
+      ],
+      "ppo": [
+        "FUNCTION Worker()",
+        "FUNCTION PublicUse()",
+        "   RETURN Worker()"
+      ],
+      "ppt": [],
+      "warnings": [],
+      "hrb_sha256": "1d270a08c5d094660fff6a165cec5cbc848b0fc7433ec0780f1f439d721a9343"
+    },
+    "removed_operands": {
+      "hrb_equal": true,
+      "functions": [
+        "MAIN",
+        "WORKER"
+      ],
+      "symbol_count": 4
+    },
+    "runtime_exact_hrb": {
+      "tools": "folded |        11 |         22 |         2  |        11Worker()",
+      "p1": "folded |        11 |         22 |         2  |        11Worker()",
+      "observed": "folded |        11 |         22 |         2  |        11Worker()"
+    },
+    "per_module_probe": {
+      "tools": {
+        "n": 9,
+        "median_ms": 1.23
+      },
+      "p1": {
+        "n": 9,
+        "median_ms": 1.166
+      },
+      "observed": {
+        "n": 9,
+        "median_ms": 1.138
+      }
+    },
+    "demo_runtime": {
+      "removed_iif_hrb_equal": true,
+      "before": "8|1|wwNIL NIL|ws|w",
+      "overlay": "8|1|ppNIL NIL|ws|w"
+    },
+    "profile_runtime": {
+      "default": "w",
+      "own_worker": "s"
+    }
+  },
+  "E9": {
+    "names": [
+      "Worker",
+      "NextWorker"
+    ],
+    "before": [
+      "42|42",
+      "42|missing"
+    ],
+    "after": [
+      "42|missing",
+      "42|42"
+    ],
+    "undo": [
+      "42|42",
+      "42|missing"
+    ],
+    "closed_before": [
+      "42|42",
+      "42|42"
+    ],
+    "closed_after": [
+      "42|42",
+      "42|42"
+    ],
+    "diff": "--- a/dynamic.prg\n+++ b/dynamic.prg\n@@ -1,5 +1,5 @@\n PROCEDURE Main( cName )\n-   OutStd( hb_ntos( Worker() ) + \"|\" )\n+   OutStd( hb_ntos( NextWorker() ) + \"|\" )\n    IF hb_IsFunction( cName )\n       OutStd( hb_ntos( hb_ExecFromArray( cName, {} ) ) )\n    ELSE\n@@ -7,5 +7,5 @@\n    ENDIF\n    RETURN\n \n-FUNCTION Worker()\n+FUNCTION NextWorker()\n    RETURN 42\n",
+    "project_preview_incomplete": true
+  },
+  "cost": {
+    "timings": {
+      "B_prepare": {
+        "n": 9,
+        "median_ms": 21.48
+      },
+      "B_warm": {
+        "n": 90,
+        "median_ms": 0.034
+      },
+      "B_update_prg": {
+        "n": 9,
+        "median_ms": 11.42
+      },
+      "B_cold_prg": {
+        "n": 9,
+        "median_ms": 18.078
+      },
+      "B_update_transitive_ch": {
+        "n": 9,
+        "median_ms": 15.316
+      },
+      "B_cold_transitive_ch": {
+        "n": 9,
+        "median_ms": 17.89
+      },
+      "C_prepare": {
+        "n": 9,
+        "median_ms": 21.861
+      },
+      "C_warm": {
+        "n": 90,
+        "median_ms": 0.033
+      },
+      "C_update_prg": {
+        "n": 9,
+        "median_ms": 11.395
+      },
+      "C_cold_prg": {
+        "n": 9,
+        "median_ms": 18.177
+      },
+      "C_update_transitive_ch": {
+        "n": 9,
+        "median_ms": 15.401
+      },
+      "C_cold_transitive_ch": {
+        "n": 9,
+        "median_ms": 18.2
+      }
+    },
+    "warm_response_bytes": {
+      "B": 2573,
+      "C": 2573
+    },
+    "E10": {
+      "B": [
+        {
+          "symbol": 2,
+          "capture_slot": -1
+        },
+        {
+          "symbol": 3,
+          "capture_slot": -1
+        }
+      ],
+      "C": [
+        {
+          "symbol": 2,
+          "capture_slot": -1
+        },
+        {
+          "symbol": 3,
+          "capture_slot": -1
+        }
+      ]
+    }
+  },
+  "interaction": {
+    "uses": {
+      "shell": {
+        "commands": 5,
+        "bytes": 1212,
+        "source_only": {
+          "commands": 1,
+          "bytes": 818,
+          "wall_ms": 4.296
+        },
+        "wall_ms": 13.951,
+        "transcript": [
+          "rg -ni -C 1 'worker|twice|header_target' cases/demo"
+        ]
+      },
+      "jsonl": {
+        "requests": 3,
+        "bytes": 4848,
+        "request_bytes": 292,
+        "wall_ms": 75.395
+      }
+    },
+    "profile": {
+      "jsonl": {
+        "requests": 4,
+        "bytes": 3328,
+        "request_bytes": 371,
+        "wall_ms": 74.656
+      },
+      "shell": {
+        "commands": 6,
+        "bytes": 278,
+        "source_only": {
+          "commands": 2,
+          "bytes": 276,
+          "wall_ms": 7.075
+        },
+        "wall_ms": 542.18,
+        "transcript": [
+          "rg -n 'PROFILE_TARGET|Worker|OWN_WORKER' cases/profile",
+          "cat cases/profile/variant.hbp"
+        ]
+      }
+    },
+    "edit": {
+      "shell": {
+        "commands": 8,
+        "bytes": 351,
+        "source_only": {
+          "commands": 2,
+          "bytes": 315,
+          "wall_ms": 5.615
+        },
+        "wall_ms": 579.94,
+        "transcript": [
+          "rg -n 'TWICE|PROCEDURE (Worker|Spare)' cases/demo",
+          "sed -n '7,9p' cases/demo/app.prg"
+        ]
+      },
+      "jsonl": {
+        "requests": 4,
+        "bytes": 4392,
+        "request_bytes": 426,
+        "wall_ms": 86.566
+      }
+    },
+    "public_name": {
+      "jsonl": {
+        "requests": 3,
+        "bytes": 2721,
+        "request_bytes": 292,
+        "wall_ms": 62.715
+      },
+      "shell": {
+        "commands": 2,
+        "bytes": 2674,
+        "source_only": {
+          "commands": 2,
+          "bytes": 2674,
+          "wall_ms": 5.377
+        },
+        "wall_ms": 6.389,
+        "transcript": [
+          "rg -n 'Worker|hb_IsFunction|hb_ExecFromArray' cases/dynamic",
+          "sed -n '39,86p' ../../../tests/ast/rename_transaction.py"
+        ]
+      }
+    }
+  },
+  "live_memory_KiB": {
+    "B": {
+      "empty": {
+        "VmHWM": 23872,
+        "VmRSS": 23824
+      },
+      "one_snapshot": {
+        "VmHWM": 23968,
+        "VmRSS": 23968
+      },
+      "two_snapshots": {
+        "VmHWM": 24080,
+        "VmRSS": 24080
+      },
+      "both_released": {
+        "VmHWM": 24080,
+        "VmRSS": 24080
+      }
+    },
+    "C": {
+      "empty": {
+        "VmHWM": 23672,
+        "VmRSS": 23672
+      },
+      "one_snapshot": {
+        "VmHWM": 23816,
+        "VmRSS": 23816
+      },
+      "two_snapshots": {
+        "VmHWM": 23976,
+        "VmRSS": 23976
+      },
+      "both_released": {
+        "VmHWM": 23976,
+        "VmRSS": 23976
+      }
+    }
+  },
+  "memory_KiB": {
+    "python": 29040,
+    "children_max": 29040
+  }
+}
