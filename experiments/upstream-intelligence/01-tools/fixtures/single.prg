@@ -1,0 +1,5 @@
+FUNCTION Single()
+RETURN Number()
+
+STATIC FUNCTION Number()
+RETURN 3
