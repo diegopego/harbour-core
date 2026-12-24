@@ -257,7 +257,7 @@ Não invente métricas de tokens ou tempo quando elas não estiverem disponívei
 
 Caso consiga medir o volume de caracteres ou bytes recuperados, utilize isso como uma métrica independente.
 
-## Investigação C1 — Caminho de execução de SEEK
+## 6.1. Investigação C1 — Caminho de execução de SEEK
 
 Investigue o caminho completo entre um comando SEEK escrito em Harbour e sua implementação em um RDD DBFCDX.
 
@@ -275,7 +275,7 @@ Identifique:
 - Outros RDDs potencialmente afetados.
 - Testes relacionados.
 
-## Investigação C2 — Gerenciamento de HB_ITEM
+## 6.2. Investigação C2 — Gerenciamento de HB_ITEM
 
 Investigue a função hb_itemCopy.
 
@@ -294,7 +294,7 @@ Identifique:
 
 Não modifique a função.
 
-## Investigação C3 — Compilador até a VM
+## 6.3. Investigação C3 — Compilador até a VM
 
 Escolha uma operação simples da linguagem Harbour, como uma operação de adição.
 
@@ -314,7 +314,7 @@ Investigue:
 
 Use um programa mínimo e os recursos do compilador para confirmar o caminho, quando possível.
 
-## Investigação C4 — Garbage Collector
+## 6.4. Investigação C4 — Garbage Collector
 
 Investigue como o Harbour identifica e libera estruturas envolvidas em referências circulares.
 
@@ -329,7 +329,7 @@ Localize:
 - Integração com a VM.
 - Testes relacionados.
 
-## Investigação C5 — Impacto de alteração de uma estrutura
+## 6.5. Investigação C5 — Impacto de alteração de uma estrutura
 
 Escolha uma estrutura relevante da VM ou dos RDDs.
 
@@ -391,7 +391,7 @@ Se necessário, utilize uma cópia de trabalho temporária que represente corret
 
 Não execute uma limpeza destrutiva no checkout original.
 
-## Validação obrigatória
+## 7.1. Validação obrigatória
 
 A mera existência de compile_commands.json não constitui sucesso.
 
@@ -466,7 +466,7 @@ Não considere o experimento bem-sucedido apenas porque o processo clangd foi in
 
 Estamos interessados na navegação efetiva entre símbolos e arquivos.
 
-## Casos específicos a investigar
+## 8.1. Casos específicos a investigar
 
 Teste a capacidade de compreender:
 
@@ -588,7 +588,7 @@ Avalie:
 - Complexidade operacional.
 - Manutenção necessária.
 
-## Rigor experimental
+## 10.1. Rigor experimental
 
 Considere que, após realizar a baseline, você já conhecerá parte das respostas.
 
@@ -773,95 +773,95 @@ O relatório deve ser autossuficiente, pois será analisado por outro agente de 
 
 Inclua as seguintes seções:
 
-## 1. Resumo executivo
+## 14.1. Resumo executivo
 
 Principais descobertas, conclusões e recomendação.
 
-## 2. Ambiente experimental
+## 14.2. Ambiente experimental
 
 Versões, sistema, permissões e limitações.
 
-## 3. Caracterização do repositório
+## 14.3. Caracterização do repositório
 
 Commit, estatísticas, arquitetura e particularidades.
 
-## 4. Capacidades originais do Codex
+## 14.4. Capacidades originais do Codex
 
 Ferramentas disponíveis antes do experimento.
 
-## 5. Baseline
+## 14.5. Baseline
 
 Resultados detalhados das investigações iniciais.
 
-## 6. Sistema de compilação
+## 14.6. Sistema de compilação
 
 Como o Harbour foi compilado e como a Compilation Database foi obtida.
 
-## 7. Experimento com clangd
+## 14.7. Experimento com clangd
 
 Configuração, resultados reais e limitações.
 
-## 8. Experimento com Serena
+## 14.8. Experimento com Serena
 
 Configuração, resultados reais e limitações.
 
-## 9. Benchmark comparativo
+## 14.9. Benchmark comparativo
 
 Tabelas, métricas, exemplos, evidências e limitações metodológicas.
 
-## 10. Casos de sucesso
+## 14.10. Casos de sucesso
 
 Consultas em que as ferramentas trouxeram benefícios claros.
 
-## 11. Casos de falha
+## 14.11. Casos de falha
 
 Consultas em que as ferramentas falharam ou produziram resultados incompletos.
 
-## 12. Alternativas identificadas
+## 14.12. Alternativas identificadas
 
 Projetos, fontes consultadas e avaliação crítica.
 
-## 13. Inteligência especializada em Harbour
+## 14.13. Inteligência especializada em Harbour
 
 Oportunidades identificadas no próprio código-fonte.
 
-## 14. Autoavaliação do agente
+## 14.14. Autoavaliação do agente
 
 Respostas às perguntas da Fase J.
 
-## 15. Arquitetura recomendada
+## 14.15. Arquitetura recomendada
 
 Arquitetura proposta com diagrama Mermaid, se apropriado.
 
-## 16. Procedimento reproduzível
+## 14.16. Procedimento reproduzível
 
 Todos os comandos e configurações necessários para reproduzir os melhores resultados.
 
 Quando houver scripts necessários, forneça seus conteúdos completos ou seus respectivos arquivos.
 
-## 17. Custos e benefícios
+## 14.17. Custos e benefícios
 
 Complexidade, manutenção, recursos computacionais e benefícios observados.
 
-## 18. Alterações realizadas no ambiente
+## 14.18. Alterações realizadas no ambiente
 
 Arquivos criados, ferramentas instaladas, configurações modificadas, processos iniciados e procedimento de remoção.
 
-## 19. Questões em aberto
+## 14.19. Questões em aberto
 
 Dúvidas técnicas que ainda precisam de investigação.
 
-## 20. Recomendação para o SPIKE 02
+## 14.20. Recomendação para o SPIKE 02
 
 Proponha o próximo experimento com maior valor esperado, com base nos resultados reais deste spike.
 
 Não presuma antecipadamente que o próximo spike deverá ser sobre embeddings ou um indexador próprio.
 
-## 21. Registro de evidências
+## 14.21. Registro de evidências
 
 Inclua referências ao código-fonte com caminhos e linhas, comandos executados, resultados relevantes e referências externas consultadas.
 
-## 22. Handoff para o próximo agente
+## 14.22. Handoff para o próximo agente
 
 Produza uma seção final destinada especificamente a outro agente de IA que receberá este relatório.
 
@@ -935,7 +935,7 @@ Execute o spike de ponta a ponta.
 
 A qualidade das evidências e das conclusões é mais importante que a confirmação das hipóteses iniciais.
 
-# DIRETRIZ ADICIONAL — EFICIÊNCIA ECONÔMICA E CONSUMO DE CONTEXTO
+# 17. DIRETRIZ ADICIONAL — EFICIÊNCIA ECONÔMICA E CONSUMO DE CONTEXTO
 
 Este projeto também tem como objetivo descobrir a melhor relação
 entre custo, qualidade e produtividade no uso de agentes de IA.
@@ -957,7 +957,7 @@ Execute este spike com eficiência no consumo de tokens e contexto.
 
 Inclua no relatório final uma seção adicional:
 
-## 23. Eficiência econômica e consumo de contexto
+## 17.1. Eficiência econômica e consumo de contexto
 
 Informe, quando mensurável:
 
