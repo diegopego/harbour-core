@@ -5,6 +5,51 @@ fonte original de aplicações com vários .prg e .ch. Usar o PP, o parser e
 a resolução de símbolos do Harbour. Preservar as decisões do programador
 sobre traduções, configurações e isolamento de código dinâmico.
 
+## Trilha de continuidade
+
+O objetivo continua sendo a refatoração de fontes físicos de aplicações
+Harbour. Este mapa resume o percurso e aponta para as evidências. Para
+retomar depois de uma conversa paralela, leia a última linha da trilha e
+o [STATUS](STATUS.md). O diário conserva as reproduções completas.
+
+| Marco, em ordem de pesquisa | Resultado e ligação com o plano |
+|---|---|
+| [25–50 — identidade, contratos e estado do PP](identity.md#experimento-25--identidade-entre-módulos) | Hashes, regras compartilhadas, registros e MATCH mostraram a necessidade de identidade explícita, proveniência e dependências. Propostas de linguagem ficaram no backlog. |
+| [51–69 — despacho, tipos e índice de projeto](identity.md#51-mesmo-resultado-outro-método) | Uma renomeação pode alterar o método executado mesmo compilando. Ensaios de receptores, tipos nominais, exportações, prévia conjunta e perfis do hbmk2. |
+| [70–81 — autoridade do compilador](identity.md#70--quem-decide-a-forma-do-for-each) | Expressões, reduções, vínculos de variáveis, rotinas e origens do PP. Prévia em cópia, recusa de origem compartilhada com texto ou seletor. |
+| [82–90 — consolidação inicial](identity.md#82--sessão-do-índice-e-vida-útil-do-estado-do-pp) | Sessões, invalidação, transações recuperáveis, escala, regeneração do parser e preservação de NEXT. Ponto de transferência 61191fa. |
+| [91–92 — linha de base e argumentos por referência](identity.md#91--quais-reduções-ausentes-podem-carregar-referências) | Base reproduzida, 460 para 528 reduções na união de perfis. Renomeações de array e rotina por CH verificadas em execução. |
+| [93 — desvio: contador e diretivas indiretas](identity.md#93--diretivas-que-instalam-diretivas-e-o-instante-da-expansão) | DYNVAL, expansão exaustiva, marcadores e regras em vários níveis. Spike com alterações do core guardadas como [patch e testes](../../experiments/pp/counter/README.md). API genérica ainda em aberto, fora da consolidação. |
+| [94–96 — retorno: custo e recuperação](identity.md#94--custos-da-prévia-http-com-sessão-aquecida) | Prévia comparada à análise completa. Decodificação medida. Atualização após escrita, revisão de perfil e undo interrompido exercitados. |
+| [97–98 — nomes contextuais e indexação](identity.md#97--step-e-to-como-delimitadores-e-nomes-no-mesmo-for) | STEP e TO preservam delimitadores e referências. Indexação de literais com -ks comprovou dependência de perfil e despacho da VM. |
+| [99–100 — desvio encerrado: flags e compatibilidade](identity.md#99--critério-de-escolha-do-perfil-e-o-caso-de--ks) | Priorizar diagnósticos e intenção explícita em modo Harbour. -ks desligado no perfil recomendado e disponível para sobrecarga deliberada. Preservar opções reais de projetos existentes. |
+| [100 — ponto atual: voltar à refatoração](identity.md#100--retomar-o-plano-pelo-vínculo-eliminado-na-redução) | 548/656 observadas na união histórica. Restam oito casos de aceitação em aberto. A perda de vínculo físico antes da emissão de p-code em array literal e IIF constante passa à frente da contagem de regras. |
+
+### Onde estamos nas etapas
+
+| Etapa | Situação | Marco de saída |
+|---|---|---|
+| 0. Linha de base | Reproduzida | 5.033 verificações hbtest e suítes de consolidação aprovadas. |
+| 1. Reduções | Classificação inicial feita, oito casos de aceitação em aberto | Justificar as lacunas relevantes no perfil recomendado. |
+| 2. Referências difíceis | Em curso | Tratar os usos descartados na redução, validar origens, escopos e conflitos. |
+| 3. Prévia HTTP | Medição e primeiro ajuste concluídos | Repetir equivalência e escala depois de mudar a coleta de vínculos. |
+| 4. Transações | Recuperação e desfazimento exercitados | Revalidar prévia, escrita, recuperação e índice com os novos vínculos. |
+| 5. Revisão final | Pendente | Confrontar as três fases com seus critérios de conclusão e declarar os limites restantes. |
+
+### Próxima retomada
+
+1. Resolver o caso da seção 100, começando pelo vínculo anterior ao
+   descarte em `{a,b}[1]` e `iif(.T.,a,b)`. Conferir captura, sombreamento
+   e referências oriundas de CH. Manter HRBs iguais aos do controle.
+2. Voltar às oito pendências de aceitação, priorizando risco de perder
+   referências. Evitar ampliar a linguagem apenas para aumentar cobertura.
+3. Reexecutar as suítes de índice e transações e fazer a revisão das três
+   fases. Só então retomar herança, diagnósticos e propostas de linguagem.
+
+Ao mudar de frente, atualizar a trilha com o novo marco, apontando para o
+diário. Registrar o ponto de retorno em STATUS. A trilha é um índice dos
+resultados, sem repetir os experimentos.
+
 ## Política para aplicações novas e para a pesquisa
 
 Priorizar recursos e opções que tornem a intenção explícita e permitam
