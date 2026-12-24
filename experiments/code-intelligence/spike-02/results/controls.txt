@@ -1,0 +1,149 @@
+Spike 02 — controles da execução de referência
+A c3ab0b9d45ddeadb1cea90dcd2f299bc4e622d64
+B 4b1fbdf964b8520ccd3a03d710512e50df682f53
+C d91a5b913ce46a6aa37274e9e31f2e374cfb1f02
+Linux x86_64, GCC 13.3.0, Bison 3.8.2, M4 1.4.19, Make 4.3, Python 3.12.3
+HB_REBUILD_PARSER=yes HB_BUILD_CONTRIBS=no HB_BUILD_DYN=no make -j6
+
+A
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.32
+	Maximum resident set size (kbytes): 268412
+	Exit status: 0
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+
+B
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:16.93
+	Maximum resident set size (kbytes): 268580
+	Exit status: 0
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+
+C
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:20.58
+	Maximum resident set size (kbytes): 268316
+	Exit status: 0
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+
+Suítes em C, Bison regenerado
+check_hooks  10.98 s 292984 KiB
+check_transactions  14.68 s 47148 KiB
+check_session  3.55 s 46268 KiB
+check_index_scale  31.90 s 292976 KiB
+check_disk_index  6.72 s 100528 KiB
+check_dependencies  19.98 s 77868 KiB
+check_recovery  3.83 s 46816 KiB
+check_native_syntax  10.29 s 47136 KiB
+classify_reductions  10.65 s 53488 KiB
+
+Perfis observadores versionado/regenerado
+check_transactions: mesma saída, excluindo linha do GNU time
+classify_reductions: mesma saída, excluindo linha do GNU time
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+
+Cobertura e atualização
+Including hbtest: 380 rules
+Standalone examples: 231 accepted, both rejected ['dupvars.prg', 'hbinline.prg', 'keywords.prg', 'linecont.prg', 'lnlenli1.prg', 'pragma.prg']
+Observed 460 distinct Bison reductions of 656 numbered rules
+Baseline gaps: 196 {'internal': 2, 'accepted': 79, 'recovery': 60, 'line-directive': 3, 'contextual-name': 3, 'diagnostic': 25, 'alias-intermediate': 13, 'profile': 9, 'variadic': 2}
+40 refreshes, RSS KiB 22784
+80 refreshes, RSS KiB 22792
+120 refreshes, RSS KiB 22796
+160 refreshes, RSS KiB 22796
+200 refreshes, RSS KiB 22800
+200 median ms 11.36 peak KiB 22536
+OK clock and environment
+XHB 42 modules, rebuilt 42 ms 1281.3 RSS KiB 71068
+XHB 42 modules, rebuilt 1 ms 40.2 RSS KiB 72076
+XHB 42 modules, rebuilt 1 ms 23.3 RSS KiB 64816
+XHB 42 modules, rebuilt 1 ms 22.5 RSS KiB 78968
+XHB revision 40 RSS KiB 93376
+XHB revision 80 RSS KiB 93376
+XHB revision 120 RSS KiB 93376
+XHB revision 160 RSS KiB 93376
+XHB revision 200 RSS KiB 93376
+XHB 200 median ms 44.53
+OK isolated PP rules, active CH, profile changes, failed refresh, generations and trial edits
+HTTP initial refresh ms 196.58
+find 1000 median ms 0.0029
+refresh 6 median ms 12.6865
+preview 6 median ms 111.754
+
+Transações e recuperação
+OK discarded variable identities, CH captures, closure shadowing and undo
+OK -ks string indexes, captured parameter, scalar operator dispatch and undo
+OK contextual STEP and TO, FOR delimiters, NEXT, executable and undo in both profiles
+OK active profile rejects shared class selector, literal selector preserved
+OK FOR EACH @array, shared CH by-reference calls, cold index, executable and undo
+OK nInput 2 edits, executable and undo
+OK nStart 2 edits, executable and undo
+OK nBlock 2 edits, executable and undo
+OK nDelta 2 edits, executable and undo
+OK FormatResult 2 edits, executable and undo
+OK FinishOrder 2 edits, executable and undo
+OK Calculate 3 edits, executable and undo
+OK stale plan, injected failure, newer edits and recovery
+OK interrupted writer recovery and refreshed index after apply and undo
+OK failed refresh after successful apply and undo, suspended reads and cold index
+OK interrupted undo resumed from the same journal
+OK CH variable, folded reference, repeated command ambiguity
+OK matching NEXT, mismatched inner NEXT and FOR EACH with and without std.ch
+OK HTTP two-file apply and undo
+OK compact record, CLI, stale plan, serialization, permissions and manual edits
+OK automatic rollback
+OK process death after file one, recovery and execution
+
+Snapshots SQLite
+{
+  "hbtip": {
+    "modules": 18,
+    "bytes": 598016,
+    "build_ms": 1666.03,
+    "new_process_ms": 44.28,
+    "samples_ms": [
+      2.371,
+      2.092,
+      1.985,
+      1.961,
+      1.978,
+      1.966,
+      2.259,
+      2.01,
+      2.01
+    ],
+    "median_ms": 2.01,
+    "sites": 5
+  },
+  "xhb": {
+    "modules": 42,
+    "bytes": 1224704,
+    "build_ms": 3279.81,
+    "new_process_ms": 46.46,
+    "samples_ms": [
+      3.028,
+      2.644,
+      2.721,
+      2.863,
+      2.559,
+      2.557,
+      2.565,
+      2.506,
+      2.609
+    ],
+    "median_ms": 2.609,
+    "sites": 1
+  }
+}
+
+Cache de dependências: resumo das comparações com análise completa
+initial {'changed_rows': 1838, 'ms': 2392.42, 'bytes': 1683456, 'peak_mib': 73.95, 'elapsed_ms': 2474.17}
+body {'full_ms': 2612.67, 'full_peak_mib': 73.25, 'compared': 1838}
+signature {'full_ms': 2524.43, 'full_peak_mib': 73.22, 'compared': 1839}
+removed {'full_ms': 2499.12, 'full_peak_mib': 73.5, 'compared': 1839}
+introduced {'full_ms': 2497.72, 'full_peak_mib': 73.85, 'compared': 1838}
+shared {'full_ms': 2688.0, 'full_peak_mib': 76.49, 'compared': 1838}
+selector {'full_ms': 141.83, 'full_peak_mib': 26.39, 'compared': 65}
+parent {'full_ms': 146.07, 'full_peak_mib': 26.42, 'compared': 64}
+nominal {'full_ms': 95.27, 'full_peak_mib': 24.72, 'compared': 22}

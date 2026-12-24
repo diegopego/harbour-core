@@ -1,0 +1,1871 @@
+{
+  "E2": {
+    "declaration": {
+      "event": "declaration",
+      "symbol": 2,
+      "origin": 24,
+      "slot": 2,
+      "kind": "local",
+      "owner": "MAIN",
+      "name": "N"
+    },
+    "capture": {
+      "event": "binding",
+      "symbol": 2,
+      "node": 5,
+      "origin": 29,
+      "scope": 1,
+      "slot": -1,
+      "captured": true,
+      "folded": false,
+      "name": "N"
+    }
+  },
+  "controls": {
+    "A": {
+      "same_HRB": true,
+      "diagnostics": "",
+      "output": [
+        "8|1|wwNIL NIL|ws|w",
+        "8|1|wwNIL NIL|ws|p"
+      ],
+      "ppo": [
+        "   OutStd( Worker(), Worker() )",
+        "   RETURN IIF( .T., 1, Worker() )",
+        "   Worker()"
+      ],
+      "ppt": [
+        "app.prg(8) >TWICE Worker<"
+      ]
+    },
+    "B": {
+      "same_HRB": true,
+      "diagnostics": "",
+      "output": [
+        "8|1|wwNIL NIL|ws|w",
+        "8|1|wwNIL NIL|ws|p"
+      ],
+      "ppo": [
+        "   OutStd( Worker(), Worker() )",
+        "   RETURN IIF( .T., 1, Worker() )",
+        "   Worker()"
+      ],
+      "ppt": [
+        "app.prg(8) >TWICE Worker<"
+      ]
+    },
+    "C": {
+      "same_HRB": true,
+      "diagnostics": "",
+      "output": [
+        "8|1|wwNIL NIL|ws|w",
+        "8|1|wwNIL NIL|ws|p"
+      ],
+      "ppo": [
+        "   OutStd( Worker(), Worker() )",
+        "   RETURN IIF( .T., 1, Worker() )",
+        "   Worker()"
+      ],
+      "ppt": [
+        "app.prg(8) >TWICE Worker<"
+      ]
+    }
+  },
+  "E3": {
+    "shared": [
+      {
+        "site": [
+          "leaf.ch",
+          1,
+          22,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "leaf.ch",
+          1,
+          22,
+          6
+        ],
+        "module": "other.prg",
+        "role": "call",
+        "status": "static",
+        "targets": [
+          [
+            "other.prg",
+            "static",
+            "WORKER"
+          ]
+        ]
+      }
+    ],
+    "preview": {
+      "status": "shared-origin",
+      "conflicts": [
+        {
+          "site": [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "uses": [
+            [
+              "app.prg",
+              "call",
+              "project",
+              [
+                [
+                  "service.prg",
+                  "public",
+                  "WORKER"
+                ]
+              ]
+            ],
+            [
+              "other.prg",
+              "call",
+              "static",
+              [
+                [
+                  "other.prg",
+                  "static",
+                  "WORKER"
+                ]
+              ]
+            ]
+          ],
+          "roles": [],
+          "variables": []
+        }
+      ]
+    }
+  },
+  "E4": {
+    "calls": [
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      }
+    ],
+    "observed_expansions": [
+      {
+        "event": "expand",
+        "id": 1,
+        "type": "command",
+        "rule": 7,
+        "use": 40,
+        "parent": 0,
+        "caller": 40
+      },
+      {
+        "event": "expand",
+        "id": 2,
+        "type": "define",
+        "rule": 4,
+        "use": 67,
+        "parent": 0,
+        "caller": 67
+      }
+    ]
+  },
+  "E7": [
+    {
+      "site": [
+        "leaf.ch",
+        1,
+        22,
+        6
+      ],
+      "module": "app.prg",
+      "role": "call",
+      "status": "project",
+      "targets": [
+        [
+          "service.prg",
+          "public",
+          "WORKER"
+        ]
+      ]
+    },
+    {
+      "site": [
+        "leaf.ch",
+        1,
+        22,
+        6
+      ],
+      "module": "other.prg",
+      "role": "call",
+      "status": "static",
+      "targets": [
+        [
+          "other.prg",
+          "static",
+          "WORKER"
+        ]
+      ]
+    }
+  ],
+  "E8": {
+    "runtime": [
+      "8|1|wwNIL NIL|ws|w",
+      "8|1|wwNIL NIL|ws|p"
+    ],
+    "occurrences": [
+      {
+        "site": [
+          "other.prg",
+          7,
+          17,
+          6
+        ],
+        "module": "other.prg",
+        "role": "definition",
+        "status": "static",
+        "targets": [
+          [
+            "other.prg",
+            "static",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "service.prg",
+          1,
+          10,
+          6
+        ],
+        "module": "service.prg",
+        "role": "definition",
+        "status": "public",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "leaf.ch",
+          1,
+          22,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "leaf.ch",
+          1,
+          22,
+          6
+        ],
+        "module": "other.prg",
+        "role": "call",
+        "status": "static",
+        "targets": [
+          [
+            "other.prg",
+            "static",
+            "WORKER"
+          ]
+        ]
+      }
+    ]
+  },
+  "E1": {
+    "line": 23,
+    "source_events": [
+      {
+        "event": "source",
+        "id": 62,
+        "file": "app.prg",
+        "line": 23,
+        "column": 3,
+        "length": 6
+      },
+      {
+        "event": "source",
+        "id": 63,
+        "file": "app.prg",
+        "line": 23,
+        "column": 10,
+        "length": 3
+      },
+      {
+        "event": "source",
+        "id": 64,
+        "file": "app.prg",
+        "line": 23,
+        "column": 23,
+        "length": 6
+      }
+    ],
+    "indexed_calls": [
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      },
+      {
+        "site": [
+          "app.prg",
+          8,
+          9,
+          6
+        ],
+        "module": "app.prg",
+        "role": "call",
+        "status": "project",
+        "targets": [
+          [
+            "service.prg",
+            "public",
+            "WORKER"
+          ]
+        ]
+      }
+    ]
+  },
+  "P1": {
+    "early": [
+      {
+        "event": "earlyCall",
+        "origin": 33,
+        "node": 12
+      },
+      {
+        "event": "earlyCall",
+        "origin": 32,
+        "node": 16
+      },
+      {
+        "event": "earlyCall",
+        "origin": 31,
+        "node": 21
+      },
+      {
+        "event": "earlyCall",
+        "origin": 38,
+        "node": 25
+      },
+      {
+        "event": "earlyCall",
+        "origin": 37,
+        "node": 28
+      },
+      {
+        "event": "earlyCall",
+        "origin": 36,
+        "node": 33
+      },
+      {
+        "event": "earlyCall",
+        "origin": 41,
+        "node": 37
+      },
+      {
+        "event": "earlyCall",
+        "origin": 41,
+        "node": 42
+      },
+      {
+        "event": "earlyCall",
+        "origin": 13,
+        "node": 44
+      },
+      {
+        "event": "earlyCall",
+        "origin": 42,
+        "node": 48
+      },
+      {
+        "event": "earlyCall",
+        "origin": 43,
+        "node": 52
+      },
+      {
+        "event": "earlyCall",
+        "origin": 44,
+        "node": 56
+      },
+      {
+        "event": "earlyCall",
+        "origin": 45,
+        "node": 60
+      },
+      {
+        "event": "earlyCall",
+        "origin": 48,
+        "node": 64
+      },
+      {
+        "event": "earlyCall",
+        "origin": 51,
+        "node": 70
+      },
+      {
+        "event": "earlyCall",
+        "origin": 53,
+        "node": 77
+      },
+      {
+        "event": "earlyCall",
+        "origin": 56,
+        "node": 81
+      },
+      {
+        "event": "earlyCall",
+        "origin": 64,
+        "node": 87
+      },
+      {
+        "event": "earlyCall",
+        "origin": 5,
+        "node": 92
+      }
+    ],
+    "same_HRB": true,
+    "same_diagnostics": true,
+    "same_original_events": true
+  },
+  "E6": [
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "app.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            5
+          ],
+          "other.prg",
+          "call",
+          "SPARE",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "SPARE"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "ch",
+      "rebuilt": [
+        "app.prg",
+        "other.prg"
+      ],
+      "rebound": [
+        "app.prg",
+        "other.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "edit": "prg",
+      "rebuilt": [
+        "app.prg"
+      ],
+      "rebound": [
+        "app.prg"
+      ],
+      "leaf_calls": [
+        [
+          [
+            "leaf.ch",
+            2,
+            24,
+            6
+          ],
+          "app.prg",
+          "call",
+          "OUTSTD",
+          "external",
+          []
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "app.prg",
+          "call",
+          "WORKER",
+          "project",
+          [
+            [
+              "service.prg",
+              "public",
+              "WORKER"
+            ]
+          ]
+        ],
+        [
+          [
+            "leaf.ch",
+            1,
+            22,
+            6
+          ],
+          "other.prg",
+          "call",
+          "WORKER",
+          "static",
+          [
+            [
+              "other.prg",
+              "static",
+              "WORKER"
+            ]
+          ]
+        ]
+      ]
+    }
+  ],
+  "E9": {
+    "runtime_before": [
+      "42|42"
+    ],
+    "runtime_after": [
+      "42|missing"
+    ],
+    "runtime_undo": [
+      "42|42"
+    ],
+    "preview": {
+      "status": "preview",
+      "target": [
+        "dynamic.prg",
+        "public",
+        "WORKER"
+      ],
+      "edits": [
+        {
+          "site": [
+            "dynamic.prg",
+            2,
+            20,
+            6
+          ],
+          "old": "Worker",
+          "new": "NextWorker",
+          "occurrences": 1
+        },
+        {
+          "site": [
+            "dynamic.prg",
+            10,
+            9,
+            6
+          ],
+          "old": "Worker",
+          "new": "NextWorker",
+          "occurrences": 1
+        }
+      ],
+      "routineEvents": 10
+    },
+    "validation_diff": "--- a/dynamic.prg\n+++ b/dynamic.prg\n@@ -1,5 +1,5 @@\n PROCEDURE Main( cName )\n-   OutStd( hb_ntos( Worker() ) + \"|\" )\n+   OutStd( hb_ntos( NextWorker() ) + \"|\" )\n    IF hb_IsFunction( cName )\n       OutStd( hb_ntos( hb_ExecFromArray( cName, {} ) ) )\n    ELSE\n@@ -7,5 +7,5 @@\n    ENDIF\n    RETURN\n \n-FUNCTION Worker()\n+FUNCTION NextWorker()\n    RETURN 42\n"
+  },
+  "E10": {
+    "before": {
+      "event": "declaration",
+      "symbol": 2,
+      "origin": 24,
+      "slot": 2,
+      "kind": "local",
+      "owner": "MAIN",
+      "name": "N"
+    },
+    "after": {
+      "event": "declaration",
+      "symbol": 3,
+      "origin": 30,
+      "slot": 2,
+      "kind": "local",
+      "owner": "MAIN",
+      "name": "N"
+    },
+    "capture_after": {
+      "event": "binding",
+      "symbol": 3,
+      "node": 8,
+      "origin": 35,
+      "scope": 1,
+      "slot": -1,
+      "captured": true,
+      "folded": false,
+      "name": "N"
+    }
+  },
+  "E11": {
+    "public": [
+      [
+        "profile.ch",
+        1,
+        23,
+        6
+      ],
+      "variant.prg",
+      "call",
+      "WORKER",
+      "project",
+      [
+        [
+          "service.prg",
+          "public",
+          "WORKER"
+        ]
+      ]
+    ],
+    "static": [
+      [
+        "profile.ch",
+        1,
+        23,
+        6
+      ],
+      "variant.prg",
+      "call",
+      "WORKER",
+      "static",
+      [
+        [
+          "variant.prg",
+          "static",
+          "WORKER"
+        ]
+      ]
+    ],
+    "rebuilt": [
+      "variant.prg",
+      "service.prg"
+    ]
+  },
+  "E5": {
+    "function": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 10,
+        "expression": 1,
+        "routineUse": 1
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(4) Error E0020  Incomplete statement or unbalanced delimiters"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "if": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 11,
+        "expression": 2,
+        "routineUse": 1
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(9) Error E0017  Unclosed control structure 'IF'"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "paren": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 10
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(5) Error E0020  Incomplete statement or unbalanced delimiters"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "argument": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 11
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(5) Error E0030  Syntax error \"syntax error at ')'\""
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "include": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 3
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(1) Error F0029  Can't open #include file 'absent.ch'"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "macro": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 1,
+        "source": 13,
+        "expression": 1,
+        "routineUse": 1
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(1) Error E0006  Comma or right parenthesis missing in #define"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    },
+    "class": {
+      "accepted": false,
+      "events": {
+        "begin": 1,
+        "input": 3,
+        "source": 5389,
+        "expand": 8,
+        "role": 2,
+        "declaration": 4,
+        "expression": 5,
+        "binding": 5,
+        "routineUse": 5
+      },
+      "partial_routines": [],
+      "diagnostics": [
+        "edit.prg(7) Error E0025  Invalid RETURN from within of SEQUENCE code",
+        "edit.prg(9) Error E0017  Unclosed control structure 'BEGIN SEQUENCE'",
+        "edit.prg(9) Error E0017  Unclosed control structure 'IF'"
+      ],
+      "previous_generation": "refresh required or generation mismatch"
+    }
+  },
+  "E12": {
+    "A": {
+      "ppo": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "PROCEDURE Main()",
+        "   OutStd( 2 + 2 )",
+        "   OutStd( 3 )",
+        "   EXAC( 5 )",
+        "   OutStd( 4, \"EXAC\", EXAC )",
+        "   RETURN"
+      ],
+      "ppt": [
+        "ppmatrix.prg(9) >APPLY( 2 )<",
+        "#define >WRAP( 2 )<",
+        "ppmatrix.prg(9) >WRAP( 2 )<",
+        "#define >2 + 2<",
+        "ppmatrix.prg(9) >SHOW 2 + 2<",
+        "#command >OutStd( 2 + 2 )<",
+        "ppmatrix.prg(10) >LONG<",
+        "#translate >3<",
+        "ppmatrix.prg(10) >EXACTSHOW 3<",
+        "#xcommand >OutStd( 3 )<",
+        "ppmatrix.prg(12) >EXACTVALUE<",
+        "#xtranslate >4<"
+      ]
+    },
+    "B": {
+      "ppo": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "PROCEDURE Main()",
+        "   OutStd( 2 + 2 )",
+        "   OutStd( 3 )",
+        "   EXAC( 5 )",
+        "   OutStd( 4, \"EXAC\", EXAC )",
+        "   RETURN"
+      ],
+      "ppt": [
+        "ppmatrix.prg(9) >APPLY( 2 )<",
+        "#define >WRAP( 2 )<",
+        "ppmatrix.prg(9) >WRAP( 2 )<",
+        "#define >2 + 2<",
+        "ppmatrix.prg(9) >SHOW 2 + 2<",
+        "#command >OutStd( 2 + 2 )<",
+        "ppmatrix.prg(10) >LONG<",
+        "#translate >3<",
+        "ppmatrix.prg(10) >EXACTSHOW 3<",
+        "#xcommand >OutStd( 3 )<",
+        "ppmatrix.prg(12) >EXACTVALUE<",
+        "#xtranslate >4<"
+      ]
+    },
+    "C": {
+      "ppo": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "PROCEDURE Main()",
+        "   OutStd( 2 + 2 )",
+        "   OutStd( 3 )",
+        "   EXAC( 5 )",
+        "   OutStd( 4, \"EXAC\", EXAC )",
+        "   RETURN"
+      ],
+      "ppt": [
+        "ppmatrix.prg(9) >APPLY( 2 )<",
+        "#define >WRAP( 2 )<",
+        "ppmatrix.prg(9) >WRAP( 2 )<",
+        "#define >2 + 2<",
+        "ppmatrix.prg(9) >SHOW 2 + 2<",
+        "#command >OutStd( 2 + 2 )<",
+        "ppmatrix.prg(10) >LONG<",
+        "#translate >3<",
+        "ppmatrix.prg(10) >EXACTSHOW 3<",
+        "#xcommand >OutStd( 3 )<",
+        "ppmatrix.prg(12) >EXACTVALUE<",
+        "#xtranslate >4<"
+      ]
+    },
+    "expand": [
+      {
+        "event": "expand",
+        "id": 1,
+        "type": "define",
+        "rule": 2,
+        "use": 45,
+        "parent": 0,
+        "caller": 45
+      },
+      {
+        "event": "expand",
+        "id": 2,
+        "type": "define",
+        "rule": 7,
+        "use": 4,
+        "parent": 1,
+        "caller": 45
+      },
+      {
+        "event": "expand",
+        "id": 3,
+        "type": "command",
+        "rule": 13,
+        "use": 44,
+        "parent": 0,
+        "caller": 44
+      },
+      {
+        "event": "expand",
+        "id": 4,
+        "type": "translate",
+        "rule": 35,
+        "use": 47,
+        "parent": 0,
+        "caller": 47
+      },
+      {
+        "event": "expand",
+        "id": 5,
+        "type": "command",
+        "rule": 24,
+        "use": 46,
+        "parent": 0,
+        "caller": 46
+      },
+      {
+        "event": "expand",
+        "id": 6,
+        "type": "translate",
+        "rule": 39,
+        "use": 50,
+        "parent": 0,
+        "caller": 50
+      }
+    ]
+  },
+  "metrics": {
+    "observer": {
+      "n": 1,
+      "median_ms": 2067.29412,
+      "q1_ms": 2067.29412,
+      "q3_ms": 2067.29412
+    },
+    "initial": {
+      "n": 9,
+      "median_ms": 12.94752,
+      "q1_ms": 12.44174,
+      "q3_ms": 13.41807
+    },
+    "analysis_cold": {
+      "n": 12,
+      "median_ms": 12.09927,
+      "q1_ms": 11.1288,
+      "q3_ms": 12.76413
+    },
+    "prg": {
+      "n": 6,
+      "median_ms": 13.1078,
+      "q1_ms": 12.92623,
+      "q3_ms": 13.26099
+    },
+    "ch": {
+      "n": 6,
+      "median_ms": 13.16191,
+      "q1_ms": 11.99237,
+      "q3_ms": 15.73112
+    },
+    "find": {
+      "n": 100,
+      "median_ms": 0.00029,
+      "q1_ms": 0.00029,
+      "q3_ms": 0.00031
+    },
+    "preview": {
+      "n": 8,
+      "median_ms": 15.04039,
+      "q1_ms": 14.01623,
+      "q3_ms": 17.87257
+    },
+    "python_peak_rss_KiB": 33624,
+    "cached_stream_bytes": 5407,
+    "sqlite_bytes": 20480,
+    "sqlite_rows": {
+      "symbol": [
+        "service.prg",
+        "WORKER"
+      ],
+      "exports": [],
+      "references": [
+        {
+          "module": "app.prg",
+          "defines": [],
+          "role": "call",
+          "source": {
+            "file": "app.prg",
+            "start": 186,
+            "end": 192,
+            "line": 8,
+            "byteColumn": 10
+          }
+        },
+        {
+          "module": "app.prg",
+          "defines": [],
+          "role": "call",
+          "source": {
+            "file": "app.prg",
+            "start": 186,
+            "end": 192,
+            "line": 8,
+            "byteColumn": 10
+          }
+        },
+        {
+          "module": "app.prg",
+          "defines": [],
+          "role": "call",
+          "source": {
+            "file": "app.prg",
+            "start": 466,
+            "end": 472,
+            "line": 23,
+            "byteColumn": 24
+          }
+        },
+        {
+          "module": "app.prg",
+          "defines": [],
+          "role": "call",
+          "source": {
+            "file": "leaf.ch",
+            "start": 22,
+            "end": 28,
+            "line": 1,
+            "byteColumn": 23
+          }
+        },
+        {
+          "module": "service.prg",
+          "defines": [],
+          "role": "definition",
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          }
+        }
+      ],
+      "definitions": 1,
+      "incomplete": true,
+      "physicalOrigins": 4,
+      "sharedOrigins": [
+        {
+          "file": "leaf.ch",
+          "start": 22,
+          "end": 28
+        }
+      ],
+      "bySource": [
+        {
+          "source": {
+            "file": "app.prg",
+            "start": 186,
+            "end": 192,
+            "line": 8,
+            "byteColumn": 10
+          },
+          "uses": [
+            {
+              "module": "app.prg",
+              "defines": [],
+              "role": "call",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "source": {
+            "file": "app.prg",
+            "start": 466,
+            "end": 472,
+            "line": 23,
+            "byteColumn": 24
+          },
+          "uses": [
+            {
+              "module": "app.prg",
+              "defines": [],
+              "role": "call",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "file": "leaf.ch",
+            "start": 22,
+            "end": 28,
+            "line": 1,
+            "byteColumn": 23
+          },
+          "uses": [
+            {
+              "module": "app.prg",
+              "defines": [],
+              "role": "call",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "source": {
+            "file": "service.prg",
+            "start": 10,
+            "end": 16,
+            "line": 1,
+            "byteColumn": 11
+          },
+          "uses": [
+            {
+              "module": "service.prg",
+              "defines": [],
+              "role": "definition",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "sqlite_lookup_with_validation_ms": 2.0942
+  }
+}
