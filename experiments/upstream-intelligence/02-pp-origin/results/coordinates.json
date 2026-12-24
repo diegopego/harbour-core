@@ -1,0 +1,410 @@
+{
+  "one": {
+    "file": "one.prg",
+    "line": 4,
+    "byte_range": [
+      49,
+      53
+    ],
+    "byte_columns": [
+      9,
+      13
+    ],
+    "character_columns": [
+      9,
+      13
+    ],
+    "text": "Tick"
+  },
+  "direct-first": {
+    "file": "direct.prg",
+    "line": 5,
+    "byte_range": [
+      74,
+      78
+    ],
+    "byte_columns": [
+      13,
+      17
+    ],
+    "character_columns": [
+      13,
+      17
+    ],
+    "text": "Tick"
+  },
+  "direct-second": {
+    "file": "direct.prg",
+    "line": 5,
+    "byte_range": [
+      87,
+      91
+    ],
+    "byte_columns": [
+      26,
+      30
+    ],
+    "character_columns": [
+      26,
+      30
+    ],
+    "text": "Tick"
+  },
+  "duplicate": {
+    "file": "duplicate.prg",
+    "line": 5,
+    "byte_range": [
+      78,
+      82
+    ],
+    "byte_columns": [
+      17,
+      21
+    ],
+    "character_columns": [
+      17,
+      21
+    ],
+    "text": "Tick"
+  },
+  "pair-first": {
+    "file": "pair.prg",
+    "line": 5,
+    "byte_range": [
+      74,
+      78
+    ],
+    "byte_columns": [
+      15,
+      19
+    ],
+    "character_columns": [
+      15,
+      19
+    ],
+    "text": "Tick"
+  },
+  "pair-second": {
+    "file": "pair.prg",
+    "line": 5,
+    "byte_range": [
+      82,
+      86
+    ],
+    "byte_columns": [
+      23,
+      27
+    ],
+    "character_columns": [
+      23,
+      27
+    ],
+    "text": "Tick"
+  },
+  "pair-marker-first": {
+    "file": "pair.ch",
+    "line": 1,
+    "byte_range": [
+      35,
+      36
+    ],
+    "byte_columns": [
+      35,
+      36
+    ],
+    "character_columns": [
+      35,
+      36
+    ],
+    "text": "a"
+  },
+  "pair-marker-second": {
+    "file": "pair.ch",
+    "line": 1,
+    "byte_range": [
+      41,
+      42
+    ],
+    "byte_columns": [
+      41,
+      42
+    ],
+    "character_columns": [
+      41,
+      42
+    ],
+    "text": "b"
+  },
+  "unit-a": {
+    "file": "unit_a.prg",
+    "line": 5,
+    "byte_range": [
+      77,
+      81
+    ],
+    "byte_columns": [
+      16,
+      20
+    ],
+    "character_columns": [
+      16,
+      20
+    ],
+    "text": "Tick"
+  },
+  "unit-b": {
+    "file": "unit_b.prg",
+    "line": 5,
+    "byte_range": [
+      77,
+      81
+    ],
+    "byte_columns": [
+      16,
+      20
+    ],
+    "character_columns": [
+      16,
+      20
+    ],
+    "text": "Tick"
+  },
+  "profile-repeat": {
+    "file": "profile.ch",
+    "line": 2,
+    "byte_range": [
+      73,
+      80
+    ],
+    "byte_columns": [
+      59,
+      66
+    ],
+    "character_columns": [
+      59,
+      66
+    ],
+    "text": "LeftHit"
+  },
+  "profile-single": {
+    "file": "profile.ch",
+    "line": 4,
+    "byte_range": [
+      138,
+      146
+    ],
+    "byte_columns": [
+      47,
+      55
+    ],
+    "character_columns": [
+      47,
+      55
+    ],
+    "text": "RightHit"
+  },
+  "nested-left": {
+    "file": "nested.prg",
+    "line": 5,
+    "byte_range": [
+      77,
+      81
+    ],
+    "byte_columns": [
+      16,
+      20
+    ],
+    "character_columns": [
+      16,
+      20
+    ],
+    "text": "Left"
+  },
+  "nested-right": {
+    "file": "nested.prg",
+    "line": 5,
+    "byte_range": [
+      83,
+      86
+    ],
+    "byte_columns": [
+      22,
+      25
+    ],
+    "character_columns": [
+      22,
+      25
+    ],
+    "text": "Hit"
+  },
+  "nested-invocation": {
+    "file": "nested.prg",
+    "line": 6,
+    "byte_range": [
+      100,
+      110
+    ],
+    "byte_columns": [
+      9,
+      19
+    ],
+    "character_columns": [
+      9,
+      19
+    ],
+    "text": "INTRODUCED"
+  },
+  "nested-literal": {
+    "file": "nested.ch",
+    "line": 3,
+    "byte_range": [
+      117,
+      121
+    ],
+    "byte_columns": [
+      26,
+      30
+    ],
+    "character_columns": [
+      26,
+      30
+    ],
+    "text": "Tick"
+  },
+  "layout-string": {
+    "file": "layout.prg",
+    "line": 4,
+    "byte_range": [
+      54,
+      58
+    ],
+    "byte_columns": [
+      11,
+      15
+    ],
+    "character_columns": [
+      10,
+      14
+    ],
+    "text": "Tick"
+  },
+  "layout-first": {
+    "file": "layout.prg",
+    "line": 4,
+    "byte_range": [
+      63,
+      67
+    ],
+    "byte_columns": [
+      20,
+      24
+    ],
+    "character_columns": [
+      19,
+      23
+    ],
+    "text": "Tick"
+  },
+  "layout-second": {
+    "file": "layout.prg",
+    "line": 4,
+    "byte_range": [
+      71,
+      75
+    ],
+    "byte_columns": [
+      28,
+      32
+    ],
+    "character_columns": [
+      27,
+      31
+    ],
+    "text": "Tick"
+  },
+  "layout-comment": {
+    "file": "layout.prg",
+    "line": 4,
+    "byte_range": [
+      83,
+      87
+    ],
+    "byte_columns": [
+      40,
+      44
+    ],
+    "character_columns": [
+      39,
+      43
+    ],
+    "text": "Tick"
+  },
+  "fold-variable-live": {
+    "file": "fold.prg",
+    "line": 6,
+    "byte_range": [
+      119,
+      123
+    ],
+    "byte_columns": [
+      21,
+      25
+    ],
+    "character_columns": [
+      21,
+      25
+    ],
+    "text": "Tick"
+  },
+  "fold-variable-other": {
+    "file": "fold.prg",
+    "line": 6,
+    "byte_range": [
+      127,
+      135
+    ],
+    "byte_columns": [
+      29,
+      37
+    ],
+    "character_columns": [
+      29,
+      37
+    ],
+    "text": "RightHit"
+  },
+  "fold-constant-live": {
+    "file": "fold.prg",
+    "line": 8,
+    "byte_range": [
+      167,
+      171
+    ],
+    "byte_columns": [
+      19,
+      23
+    ],
+    "character_columns": [
+      19,
+      23
+    ],
+    "text": "Tick"
+  },
+  "fold-constant-dead": {
+    "file": "fold.prg",
+    "line": 8,
+    "byte_range": [
+      175,
+      183
+    ],
+    "byte_columns": [
+      27,
+      35
+    ],
+    "character_columns": [
+      27,
+      35
+    ],
+    "text": "RightHit"
+  }
+}

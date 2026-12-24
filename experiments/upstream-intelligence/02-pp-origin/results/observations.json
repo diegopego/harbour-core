@@ -1,0 +1,2181 @@
+{
+  "cases": {
+    "one": {
+      "unit": "one.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          14
+        ]
+      ],
+      "emitted": [
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "T"
+        ]
+      ],
+      "ppt": [],
+      "dependencies": [
+        "one.c: one.prg functions.ch"
+      ]
+    },
+    "direct": {
+      "unit": "comparison.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TT"
+        ]
+      ],
+      "ppt": [],
+      "dependencies": [
+        "comparison.c: comparison.prg double.ch functions.ch"
+      ]
+    },
+    "duplicate": {
+      "unit": "comparison.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TT"
+        ]
+      ],
+      "ppt": [
+        "comparison.prg(5) >DOUBLE( Tick() )<",
+        "#xtranslate >( ( Tick() ) + ( Tick() ) )<"
+      ],
+      "dependencies": [
+        "comparison.c: comparison.prg double.ch functions.ch"
+      ]
+    },
+    "pair": {
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          20
+        ],
+        [
+          "T",
+          24
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TT"
+        ]
+      ],
+      "ppt": [
+        "pair.prg(5) >PAIR( Tick(), Tick() )<",
+        "#xtranslate >( Tick() + Tick() )<"
+      ],
+      "dependencies": [
+        "pair.c: pair.prg pair.ch functions.ch"
+      ]
+    },
+    "pair-swapped": {
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          20
+        ],
+        [
+          "T",
+          24
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TT"
+        ]
+      ],
+      "ppt": [
+        "pair.prg(5) >PAIR( Tick(), Tick() )<",
+        "#xtranslate >( Tick() + Tick() )<"
+      ],
+      "dependencies": [
+        "pair.c: pair.prg pair.ch functions.ch"
+      ]
+    },
+    "unit-a-single": {
+      "unit": "unit_a.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ],
+      "ppt": [
+        "unit_a.prg(5) >APPLY( Tick() )<",
+        "#xtranslate >( ( Tick() ) + RightHit() )<"
+      ],
+      "dependencies": [
+        "unit_a.c: unit_a.prg shared.ch profile.ch functions.ch"
+      ]
+    },
+    "unit-b-single": {
+      "unit": "unit_b.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ],
+      "ppt": [
+        "unit_b.prg(5) >APPLY( Tick() )<",
+        "#xtranslate >( ( Tick() ) + RightHit() )<"
+      ],
+      "dependencies": [
+        "unit_b.c: unit_b.prg shared.ch profile.ch functions.ch"
+      ]
+    },
+    "unit-a-repeat": {
+      "unit": "unit_a.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ],
+      "ppt": [
+        "unit_a.prg(5) >APPLY( Tick() )<",
+        "#xtranslate >( ( Tick() ) + ( Tick() ) + LeftHit() )<"
+      ],
+      "dependencies": [
+        "unit_a.c: unit_a.prg shared.ch profile.ch functions.ch"
+      ]
+    },
+    "unit-b-repeat": {
+      "unit": "unit_b.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ],
+      "ppt": [
+        "unit_b.prg(5) >APPLY( Tick() )<",
+        "#xtranslate >( ( Tick() ) + ( Tick() ) + LeftHit() )<"
+      ],
+      "dependencies": [
+        "unit_b.c: unit_b.prg shared.ch profile.ch functions.ch"
+      ]
+    },
+    "nested": {
+      "unit": "nested.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          19
+        ],
+        [
+          "T",
+          26
+        ]
+      ],
+      "emitted": [
+        "L",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "2",
+          "LT"
+        ]
+      ],
+      "ppt": [
+        "nested.prg(5) >OUTER( Left, Hit )<",
+        "#xtranslate >JOIN( Left, Hit )()<",
+        "nested.prg(5) >JOIN( Left, Hit )<",
+        "#xtranslate >LeftHit<",
+        "nested.prg(5) >Left Hit<",
+        "(concatenate) >LeftHit<",
+        "nested.prg(6) >INTRODUCED<",
+        "#xtranslate >Tick()<"
+      ],
+      "dependencies": [
+        "nested.c: nested.prg nested.ch functions.ch"
+      ]
+    },
+    "layout": {
+      "unit": "layout.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          16
+        ],
+        [
+          "T",
+          20
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "é Tick() 1 2",
+          "TT"
+        ]
+      ],
+      "ppt": [],
+      "dependencies": [
+        "layout.c: layout.prg functions.ch"
+      ]
+    },
+    "fold-constant": {
+      "unit": "fold.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          29
+        ],
+        [
+          "R",
+          33
+        ]
+      ],
+      "emitted": [
+        "T"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "T"
+        ],
+        [
+          "1",
+          "T"
+        ]
+      ],
+      "ppt": [],
+      "dependencies": [
+        "fold.c: fold.prg functions.ch"
+      ]
+    },
+    "fold-variable": {
+      "unit": "fold.prg",
+      "defines": [
+        "VARIABLE"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          27
+        ],
+        [
+          "R",
+          31
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "T"
+        ],
+        [
+          "1",
+          "R"
+        ]
+      ],
+      "ppt": [],
+      "dependencies": [
+        "fold.c: fold.prg functions.ch"
+      ]
+    },
+    "seek-builtin": {
+      "unit": "seek.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "DBSEEK",
+          95
+        ],
+        [
+          "DBSEEK",
+          176
+        ]
+      ],
+      "emitted": [
+        "DBSEEK",
+        "DBSEEK"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "DBFNTX found",
+          "DBF error 30"
+        ]
+      ],
+      "ppt": [
+        "seek.prg(1) >REQUEST DBF, DBFNTX<",
+        "#command >EXTERNAL DBF, DBFNTX<",
+        "seek.prg(7) >USE probe VIA \"DBFNTX\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBFNTX\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(8) >APPEND BLANK<",
+        "#command >dbAppend()<",
+        "seek.prg(9) >REPLACE FIELD->KEY WITH \"AB\"<",
+        "#command >_FIELD->FIELD->KEY := \"AB\"<",
+        "seek.prg(10) >INDEX ON FIELD->KEY TO probe<",
+        "#command >dbCreateIndex( \"probe\", \"FIELD->KEY\", {|| FIELD->KEY}, iif( .F., .T., NIL ) )<",
+        "seek.prg(11) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )<",
+        "seek.prg(12) >? \"DBFNTX \" + iif( Found(), \"found\", \"missing\" )<",
+        "#command >QOut( \"DBFNTX \" + iif( Found(), \"found\", \"missing\" ) )<",
+        "seek.prg(13) >USE<",
+        "#command >dbCloseArea()<",
+        "seek.prg(15) >USE probe VIA \"DBF\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBF\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(17) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )<",
+        "seek.prg(18) >? \"DBF seek returned\"<",
+        "#command >QOut( \"DBF seek returned\" )<",
+        "seek.prg(20) >? \"DBF error \" + LTrim( Str( oError:GenCode ) )<",
+        "#command >QOut( \"DBF error \" + LTrim( Str( oError:GenCode ) ) )<",
+        "seek.prg(21) >END SEQUENCE<",
+        "#command >end<",
+        "seek.prg(22) >USE<",
+        "#command >dbCloseArea()<"
+      ],
+      "dependencies": [
+        "seek.c: seek.prg"
+      ],
+      "seek_expansions": [
+        "dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )",
+        "dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )"
+      ]
+    },
+    "seek-std": {
+      "unit": "seek.prg",
+      "defines": [],
+      "rules": "std.ch",
+      "pp_calls": [
+        [
+          "DBSEEK",
+          95
+        ],
+        [
+          "DBSEEK",
+          167
+        ]
+      ],
+      "emitted": [
+        "DBSEEK",
+        "DBSEEK"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "DBFNTX found",
+          "DBF error 30"
+        ]
+      ],
+      "ppt": [
+        "seek.prg(1) >REQUEST DBF, DBFNTX<",
+        "#command >EXTERNAL DBF, DBFNTX<",
+        "seek.prg(7) >USE probe VIA \"DBFNTX\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBFNTX\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(8) >APPEND BLANK<",
+        "#command >dbAppend()<",
+        "seek.prg(9) >REPLACE FIELD->KEY WITH \"AB\"<",
+        "#command >_FIELD->FIELD->KEY := \"AB\"<",
+        "seek.prg(10) >INDEX ON FIELD->KEY TO probe<",
+        "#command >dbCreateIndex( \"probe\", \"FIELD->KEY\", {|| FIELD->KEY}, iif( .F., .T., NIL ) )<",
+        "seek.prg(11) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ) )<",
+        "seek.prg(12) >? \"DBFNTX \" + iif( Found(), \"found\", \"missing\" )<",
+        "#command >QOut( \"DBFNTX \" + iif( Found(), \"found\", \"missing\" ) )<",
+        "seek.prg(13) >USE<",
+        "#command >dbCloseArea()<",
+        "seek.prg(15) >USE probe VIA \"DBF\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBF\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(17) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ) )<",
+        "seek.prg(18) >? \"DBF seek returned\"<",
+        "#command >QOut( \"DBF seek returned\" )<",
+        "seek.prg(20) >? \"DBF error \" + LTrim( Str( oError:GenCode ) )<",
+        "#command >QOut( \"DBF error \" + LTrim( Str( oError:GenCode ) ) )<",
+        "seek.prg(21) >END SEQUENCE<",
+        "#command >end<",
+        "seek.prg(22) >USE<",
+        "#command >dbCloseArea()<"
+      ],
+      "dependencies": [
+        "seek.c: <include>/std.ch <include>/set.ch seek.prg"
+      ],
+      "seek_expansions": [
+        "dbSeek( \"AB\", iif( .F., .T., NIL ) )",
+        "dbSeek( \"AB\", iif( .F., .T., NIL ) )"
+      ]
+    },
+    "seek-c53": {
+      "unit": "seek.prg",
+      "defines": [],
+      "rules": "std-c53.ch",
+      "pp_calls": [
+        [
+          "DBSEEK",
+          95
+        ],
+        [
+          "DBSEEK",
+          176
+        ]
+      ],
+      "emitted": [
+        "DBSEEK",
+        "DBSEEK"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "DBFNTX found",
+          "DBF error 30"
+        ]
+      ],
+      "ppt": [
+        "seek.prg(1) >REQUEST DBF, DBFNTX<",
+        "#command >EXTERNAL DBF, DBFNTX<",
+        "seek.prg(7) >USE probe VIA \"DBFNTX\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBFNTX\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(8) >APPEND BLANK<",
+        "#command >dbAppend()<",
+        "seek.prg(9) >REPLACE FIELD->KEY WITH \"AB\"<",
+        "#command >_FIELD->FIELD->KEY := \"AB\"<",
+        "seek.prg(10) >INDEX ON FIELD->KEY TO probe<",
+        "#command >dbCreateIndex( \"probe\", \"FIELD->KEY\", {|| FIELD->KEY}, iif( .F., .T., NIL ) )<",
+        "seek.prg(11) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )<",
+        "seek.prg(12) >? \"DBFNTX \" + iif( Found(), \"found\", \"missing\" )<",
+        "#command >QOut( \"DBFNTX \" + iif( Found(), \"found\", \"missing\" ) )<",
+        "seek.prg(13) >USE<",
+        "#command >dbCloseArea()<",
+        "seek.prg(15) >USE probe VIA \"DBF\" EXCLUSIVE<",
+        "#command >dbUseArea( .F., \"DBF\", \"probe\",, iif( .F. .OR. .T., ! .T., NIL ), .F. )<",
+        "seek.prg(17) >SEEK \"AB\"<",
+        "#command >dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )<",
+        "seek.prg(18) >? \"DBF seek returned\"<",
+        "#command >QOut( \"DBF seek returned\" )<",
+        "seek.prg(20) >? \"DBF error \" + LTrim( Str( oError:GenCode ) )<",
+        "#command >QOut( \"DBF error \" + LTrim( Str( oError:GenCode ) ) )<",
+        "seek.prg(21) >END SEQUENCE<",
+        "#command >end<",
+        "seek.prg(22) >USE<",
+        "#command >dbCloseArea()<"
+      ],
+      "dependencies": [
+        "seek.c: std-c53.ch <include>/std.ch <include>/set.ch seek.prg"
+      ],
+      "seek_expansions": [
+        "dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )",
+        "dbSeek( \"AB\", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )"
+      ]
+    },
+    "double-upstream-01": {
+      "unit": "main.prg",
+      "defines": [
+        "LOCAL_CHOICE"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "REMOVED",
+          49
+        ],
+        [
+          "NUMBER",
+          65
+        ],
+        [
+          "NUMBER",
+          71
+        ]
+      ],
+      "emitted": [
+        "NUMBER",
+        "NUMBER"
+      ],
+      "runtime_args": [
+        [
+          "RuntimeOld"
+        ]
+      ],
+      "output": [
+        [
+          "choice=static",
+          "shared=static",
+          "public=public",
+          "constant=kept",
+          "duplicate=6",
+          "runtime=found"
+        ]
+      ],
+      "ppt": [
+        "main.prg(4) >? \"choice=\" + Choice()<",
+        "#command >QOut( \"choice=\" + Choice() )<",
+        "main.prg(5) >PICK LOCAL<",
+        "#xtranslate >Choice()<",
+        "main.prg(5) >? \"shared=\" + Choice()<",
+        "#command >QOut( \"shared=\" + Choice() )<",
+        "main.prg(6) >? \"public=\" + PublicChoice()<",
+        "#command >QOut( \"public=\" + PublicChoice() )<",
+        "main.prg(7) >? \"constant=\" + IIF( .T., \"kept\", Removed() )<",
+        "#command >QOut( \"constant=\" + IIF( .T., \"kept\", Removed() ) )<",
+        "main.prg(8) >DOUBLE( Number() )<",
+        "#xtranslate >( ( Number() ) + ( Number() ) )<",
+        "main.prg(8) >? \"duplicate=\" + LTrim( Str( ( ( Number() ) + ( Number() ) ) ) )<",
+        "#command >QOut( \"duplicate=\" + LTrim( Str( ( ( Number() ) + ( Number() ) ) ) ) )<",
+        "main.prg(9) >? \"runtime=\" + iif( hb_IsFunction( cName ), hb_ExecFromArray( cName ), \"missing\" )<",
+        "#command >QOut( \"runtime=\" + iif( hb_IsFunction( cName ), hb_ExecFromArray( cName ), \"missing\" ) )<"
+      ],
+      "dependencies": [
+        "main.c: main.prg shared.ch"
+      ]
+    }
+  },
+  "mutations": {
+    "one-left": {
+      "edits": [
+        [
+          "one",
+          "LeftHit"
+        ]
+      ],
+      "unit": "one.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          14
+        ]
+      ],
+      "emitted": [
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "L"
+        ]
+      ]
+    },
+    "direct-first": {
+      "edits": [
+        [
+          "direct-first",
+          "LeftHit"
+        ]
+      ],
+      "unit": "comparison.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "T",
+          27
+        ]
+      ],
+      "emitted": [
+        "L",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "LT"
+        ]
+      ]
+    },
+    "direct-second": {
+      "edits": [
+        [
+          "direct-second",
+          "LeftHit"
+        ]
+      ],
+      "unit": "comparison.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "L",
+          27
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TL"
+        ]
+      ]
+    },
+    "duplicate": {
+      "edits": [
+        [
+          "duplicate",
+          "LeftHit"
+        ]
+      ],
+      "unit": "comparison.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "L",
+          27
+        ]
+      ],
+      "emitted": [
+        "L",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "LL"
+        ]
+      ]
+    },
+    "pair-first": {
+      "edits": [
+        [
+          "pair-first",
+          "LeftHit"
+        ]
+      ],
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          20
+        ],
+        [
+          "T",
+          24
+        ]
+      ],
+      "emitted": [
+        "L",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "LT"
+        ]
+      ]
+    },
+    "pair-first-swapped": {
+      "edits": [
+        [
+          "pair-marker-first",
+          "b"
+        ],
+        [
+          "pair-marker-second",
+          "a"
+        ],
+        [
+          "pair-first",
+          "LeftHit"
+        ]
+      ],
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          20
+        ],
+        [
+          "L",
+          24
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TL"
+        ]
+      ]
+    },
+    "pair-second": {
+      "edits": [
+        [
+          "pair-second",
+          "RightHit"
+        ]
+      ],
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          20
+        ],
+        [
+          "R",
+          24
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ]
+    },
+    "pair-second-swapped": {
+      "edits": [
+        [
+          "pair-marker-first",
+          "b"
+        ],
+        [
+          "pair-marker-second",
+          "a"
+        ],
+        [
+          "pair-second",
+          "RightHit"
+        ]
+      ],
+      "unit": "pair.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "R",
+          20
+        ],
+        [
+          "T",
+          24
+        ]
+      ],
+      "emitted": [
+        "R",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "RT"
+        ]
+      ]
+    },
+    "unit-a-single-arg-a": {
+      "edits": [
+        [
+          "unit-a",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "L",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "LR"
+        ]
+      ]
+    },
+    "unit-a-single-arg-b": {
+      "edits": [
+        [
+          "unit-b",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ]
+    },
+    "unit-a-single-rule-single": {
+      "edits": [
+        [
+          "profile-single",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "L",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TL"
+        ]
+      ]
+    },
+    "unit-a-single-rule-repeat": {
+      "edits": [
+        [
+          "profile-repeat",
+          "RightHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ]
+    },
+    "unit-b-single-arg-a": {
+      "edits": [
+        [
+          "unit-a",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ]
+    },
+    "unit-b-single-arg-b": {
+      "edits": [
+        [
+          "unit-b",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "L",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "LR"
+        ]
+      ]
+    },
+    "unit-b-single-rule-single": {
+      "edits": [
+        [
+          "profile-single",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "L",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TL"
+        ]
+      ]
+    },
+    "unit-b-single-rule-repeat": {
+      "edits": [
+        [
+          "profile-repeat",
+          "RightHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "3",
+          "TR"
+        ]
+      ]
+    },
+    "unit-a-repeat-arg-a": {
+      "edits": [
+        [
+          "unit-a",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "L",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "L",
+        "L",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "LLL"
+        ]
+      ]
+    },
+    "unit-a-repeat-arg-b": {
+      "edits": [
+        [
+          "unit-b",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ]
+    },
+    "unit-a-repeat-rule-single": {
+      "edits": [
+        [
+          "profile-single",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ]
+    },
+    "unit-a-repeat-rule-repeat": {
+      "edits": [
+        [
+          "profile-repeat",
+          "RightHit"
+        ]
+      ],
+      "unit": "unit_a.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "R",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTR"
+        ]
+      ]
+    },
+    "unit-b-repeat-arg-a": {
+      "edits": [
+        [
+          "unit-a",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ]
+    },
+    "unit-b-repeat-arg-b": {
+      "edits": [
+        [
+          "unit-b",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          21
+        ],
+        [
+          "L",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "L",
+        "L",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "LLL"
+        ]
+      ]
+    },
+    "unit-b-repeat-rule-single": {
+      "edits": [
+        [
+          "profile-single",
+          "LeftHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTL"
+        ]
+      ]
+    },
+    "unit-b-repeat-rule-repeat": {
+      "edits": [
+        [
+          "profile-repeat",
+          "RightHit"
+        ]
+      ],
+      "unit": "unit_b.prg",
+      "defines": [
+        "REPEAT"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          21
+        ],
+        [
+          "T",
+          27
+        ],
+        [
+          "R",
+          32
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "6",
+          "TTR"
+        ]
+      ]
+    },
+    "nested-left": {
+      "edits": [
+        [
+          "nested-left",
+          "Right"
+        ]
+      ],
+      "unit": "nested.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "R",
+          19
+        ],
+        [
+          "T",
+          26
+        ]
+      ],
+      "emitted": [
+        "R",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "2",
+          "RT"
+        ]
+      ]
+    },
+    "nested-right": {
+      "edits": [
+        [
+          "nested-right",
+          "Alt"
+        ]
+      ],
+      "unit": "nested.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "A",
+          19
+        ],
+        [
+          "T",
+          26
+        ]
+      ],
+      "emitted": [
+        "A",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "2",
+          "AT"
+        ]
+      ]
+    },
+    "nested-literal": {
+      "edits": [
+        [
+          "nested-literal",
+          "RightHit"
+        ]
+      ],
+      "unit": "nested.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          19
+        ],
+        [
+          "R",
+          26
+        ]
+      ],
+      "emitted": [
+        "L",
+        "R"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "1",
+          "2",
+          "LR"
+        ]
+      ]
+    },
+    "layout-first": {
+      "edits": [
+        [
+          "layout-first",
+          "LeftHit"
+        ]
+      ],
+      "unit": "layout.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          16
+        ],
+        [
+          "T",
+          20
+        ]
+      ],
+      "emitted": [
+        "L",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "é Tick() 1 2",
+          "LT"
+        ]
+      ]
+    },
+    "layout-second": {
+      "edits": [
+        [
+          "layout-second",
+          "LeftHit"
+        ]
+      ],
+      "unit": "layout.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          16
+        ],
+        [
+          "L",
+          20
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "é Tick() 1 2",
+          "TL"
+        ]
+      ]
+    },
+    "layout-string": {
+      "edits": [
+        [
+          "layout-string",
+          "LeftHit"
+        ]
+      ],
+      "unit": "layout.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          16
+        ],
+        [
+          "T",
+          20
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "é LeftHit() 1 2",
+          "TT"
+        ]
+      ]
+    },
+    "layout-comment": {
+      "edits": [
+        [
+          "layout-comment",
+          "LeftHit"
+        ]
+      ],
+      "unit": "layout.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          16
+        ],
+        [
+          "T",
+          20
+        ]
+      ],
+      "emitted": [
+        "T",
+        "T"
+      ],
+      "runtime_args": [
+        []
+      ],
+      "output": [
+        [
+          "é Tick() 1 2",
+          "TT"
+        ]
+      ]
+    },
+    "fold-constant-dead": {
+      "edits": [
+        [
+          "fold-constant-dead",
+          "LeftHit"
+        ]
+      ],
+      "unit": "fold.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          29
+        ],
+        [
+          "L",
+          33
+        ]
+      ],
+      "emitted": [
+        "T"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "T"
+        ],
+        [
+          "1",
+          "T"
+        ]
+      ]
+    },
+    "fold-constant-live": {
+      "edits": [
+        [
+          "fold-constant-live",
+          "LeftHit"
+        ]
+      ],
+      "unit": "fold.prg",
+      "defines": [],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          29
+        ],
+        [
+          "R",
+          33
+        ]
+      ],
+      "emitted": [
+        "L"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "L"
+        ],
+        [
+          "1",
+          "L"
+        ]
+      ]
+    },
+    "fold-variable-other": {
+      "edits": [
+        [
+          "fold-variable-other",
+          "LeftHit"
+        ]
+      ],
+      "unit": "fold.prg",
+      "defines": [
+        "VARIABLE"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "T",
+          27
+        ],
+        [
+          "L",
+          31
+        ]
+      ],
+      "emitted": [
+        "T",
+        "L"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "T"
+        ],
+        [
+          "1",
+          "L"
+        ]
+      ]
+    },
+    "fold-variable-live": {
+      "edits": [
+        [
+          "fold-variable-live",
+          "LeftHit"
+        ]
+      ],
+      "unit": "fold.prg",
+      "defines": [
+        "VARIABLE"
+      ],
+      "rules": "-",
+      "pp_calls": [
+        [
+          "L",
+          27
+        ],
+        [
+          "R",
+          31
+        ]
+      ],
+      "emitted": [
+        "L",
+        "R"
+      ],
+      "runtime_args": [
+        [],
+        [
+          "false"
+        ]
+      ],
+      "output": [
+        [
+          "1",
+          "L"
+        ],
+        [
+          "1",
+          "R"
+        ]
+      ]
+    }
+  },
+  "physical_origins_by_reexecution": {
+    "one": [
+      [
+        "one"
+      ]
+    ],
+    "direct": [
+      [
+        "direct-first"
+      ],
+      [
+        "direct-second"
+      ]
+    ],
+    "duplicate": [
+      [
+        "duplicate"
+      ],
+      [
+        "duplicate"
+      ]
+    ],
+    "pair": [
+      [
+        "pair-first"
+      ],
+      [
+        "pair-second"
+      ]
+    ],
+    "pair-swapped": [
+      [
+        "pair-second"
+      ],
+      [
+        "pair-first"
+      ]
+    ],
+    "nested": [
+      [
+        "nested-left",
+        "nested-right"
+      ],
+      [
+        "nested-literal"
+      ]
+    ],
+    "layout": [
+      [
+        "layout-first"
+      ],
+      [
+        "layout-second"
+      ]
+    ],
+    "fold-constant": [
+      [
+        "fold-constant-live"
+      ],
+      [
+        "fold-constant-dead"
+      ]
+    ],
+    "fold-variable": [
+      [
+        "fold-variable-live"
+      ],
+      [
+        "fold-variable-other"
+      ]
+    ],
+    "unit-a-single": [
+      [
+        "unit-a"
+      ],
+      [
+        "profile-single"
+      ]
+    ],
+    "unit-a-repeat": [
+      [
+        "unit-a"
+      ],
+      [
+        "unit-a"
+      ],
+      [
+        "profile-repeat"
+      ]
+    ],
+    "unit-b-single": [
+      [
+        "unit-b"
+      ],
+      [
+        "profile-single"
+      ]
+    ],
+    "unit-b-repeat": [
+      [
+        "unit-b"
+      ],
+      [
+        "unit-b"
+      ],
+      [
+        "profile-repeat"
+      ]
+    ]
+  },
+  "direct_vs_duplicate_bytes": {
+    "ppo": true,
+    "ppt": false,
+    "d": true,
+    "c": true,
+    "probe.tsv": true
+  },
+  "pair_vs_swapped_bytes": {
+    "ppo": true,
+    "ppt": true,
+    "d": true,
+    "c": true,
+    "probe.tsv": true
+  },
+  "comparison_sha256": {
+    "direct": {
+      "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+      "ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "d": "b9142b2510f4f84d9541bd3cf2340f20cbe92818bc6cb6a7cd1c4902421f92cd",
+      "c": "78d1c3ef33b3219bfa6c39c9464ffc4b010b17a8988a619246968252c66d8e90",
+      "probe.tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df"
+    },
+    "duplicate": {
+      "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+      "ppt": "d8ffa9f61ca5a3c3529a85724dc2583cef7cb54fea7064116694ba5fcfa101cb",
+      "d": "b9142b2510f4f84d9541bd3cf2340f20cbe92818bc6cb6a7cd1c4902421f92cd",
+      "c": "78d1c3ef33b3219bfa6c39c9464ffc4b010b17a8988a619246968252c66d8e90",
+      "probe.tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df"
+    },
+    "pair": {
+      "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+      "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+      "d": "bec608131fbcdbfebc601549bb22a4b2891fd0b67c846641a8c53d4e9f13bc4e",
+      "c": "d6ab69872bd7838ee469e7f0fffdb3e691117e62ca9aed78fe0e8b7b931a906d",
+      "probe.tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff"
+    },
+    "pair-swapped": {
+      "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+      "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+      "d": "bec608131fbcdbfebc601549bb22a4b2891fd0b67c846641a8c53d4e9f13bc4e",
+      "c": "d6ab69872bd7838ee469e7f0fffdb3e691117e62ca9aed78fe0e8b7b931a906d",
+      "probe.tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff"
+    }
+  },
+  "standalone_seek": [
+    "dbSeek( \"AB\", iif( .F., .T., NIL ) )",
+    "dbSeek( \"AB\", iif( .F., .T., NIL ) )"
+  ]
+}

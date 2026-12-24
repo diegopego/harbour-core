@@ -1,0 +1,11 @@
+{
+  "hbtest": [
+    "Test calls passed: 5033 ( 100.00 % )",
+    "Test calls failed: 0 ( 0.00 % )"
+  ],
+  "source_blobs_verified_after_build_and_tests": 1600,
+  "harbour": [
+    "Harbour 3.2.1dev (r2612232314)",
+    "Copyright (c) 1999-2025, https://harbour.github.io/"
+  ]
+}
