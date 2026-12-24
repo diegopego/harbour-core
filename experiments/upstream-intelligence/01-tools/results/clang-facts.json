@@ -1,0 +1,68 @@
+{
+  "seek_field": {
+    "index_0": 7,
+    "fields": 100,
+    "bytes": 92336,
+    "ms": 62.49
+  },
+  "tables": {
+    "ntxTable": {
+      "source": "src/rdd/dbfntx/dbfntx1.c",
+      "line": 7808,
+      "refs": [
+        "hb_ntxSeek"
+      ],
+      "casts": [
+        "BitCast",
+        "FunctionToPointerDecay"
+      ],
+      "bytes": 629210,
+      "ms": 64.62
+    },
+    "dbfTable": {
+      "source": "src/rdd/dbf1.c",
+      "line": 6861,
+      "refs": [],
+      "casts": [
+        "BitCast",
+        "NullToPointer"
+      ],
+      "bytes": 1116108,
+      "ms": 57.58
+    },
+    "waTable": {
+      "source": "src/rdd/workarea.c",
+      "line": 2110,
+      "refs": [
+        "hb_waUnsupported_BVB"
+      ],
+      "casts": [
+        "NoOp",
+        "FunctionToPointerDecay"
+      ],
+      "bytes": 207296,
+      "ms": 37.13
+    }
+  },
+  "preprocessed": {
+    "st": {
+      "mt_call": false,
+      "bytes": 1725388
+    },
+    "mt": {
+      "mt_call": true,
+      "bytes": 1822292
+    },
+    "HB_FUN_DBSEEK": {
+      "definition": 708,
+      "bytes": 329683,
+      "ms": 36.7
+    },
+    "HB_FUN_DBSKIP": {
+      "definition": 847,
+      "bytes": 85460,
+      "ms": 38.0
+    }
+  },
+  "hbproces_active_calls": 1
+}

@@ -1,0 +1,75 @@
+{
+  "version": "2.1.1.dev0",
+  "protocol": "2025-11-25",
+  "transport": "loopback HTTP",
+  "setup_ms": 841,
+  "queries": {
+    "item": {
+      "ms": 236.52,
+      "sdk_bytes": 482,
+      "tool_text_bytes": 144,
+      "value": [
+        {
+          "name_path": "hb_itemCopy",
+          "kind": "Function",
+          "relative_path": "src/vm/itemapi.c",
+          "body_location": {
+            "start_line": 1662,
+            "end_line": 1718
+          }
+        }
+      ]
+    },
+    "seek": {
+      "ms": 96.17,
+      "sdk_bytes": 504,
+      "tool_text_bytes": 155,
+      "value": [
+        {
+          "name_path": "HB_FUNC[25]/HB_FUN_DBSEEK",
+          "kind": "Function",
+          "relative_path": "src/rdd/dbcmd.c",
+          "body_location": {
+            "start_line": 707,
+            "end_line": 730
+          }
+        }
+      ]
+    },
+    "skip": {
+      "ms": 101.53,
+      "sdk_bytes": 504,
+      "tool_text_bytes": 155,
+      "value": [
+        {
+          "name_path": "HB_FUNC[32]/HB_FUN_DBSKIP",
+          "kind": "Function",
+          "relative_path": "src/rdd/dbcmd.c",
+          "body_location": {
+            "start_line": 846,
+            "end_line": 854
+          }
+        }
+      ]
+    },
+    "refs": {
+      "ms": 4690.84,
+      "sdk_bytes": 85142,
+      "tool_text_bytes": 40124,
+      "value": {
+        "files": 20,
+        "positions": 143,
+        "thread_c_present": false,
+        "sample": {
+          "file": "src/vm/itemapi.c",
+          "name_path": "hb_itemReturn",
+          "body_location": {
+            "start_line": 791,
+            "end_line": 802
+          },
+          "content_around_reference": "... 797:      HB_STACK_TLS_PRELOAD\n  > 798:      hb_itemCopy( hb_stackReturnItem(), pItem );\n... 799:   }"
+        }
+      }
+    }
+  }
+}

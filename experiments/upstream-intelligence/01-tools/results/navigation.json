@@ -1,0 +1,1046 @@
+{
+  "text_search": {
+    "copy": {
+      "lines": 151,
+      "bytes": 12400,
+      "ms": 5.58
+    },
+    "seek": {
+      "lines": 44,
+      "bytes": 3664,
+      "ms": 3.84
+    },
+    "generated": {
+      "lines": 1,
+      "bytes": 34,
+      "ms": 5.21
+    },
+    "close": {
+      "lines": 5,
+      "bytes": 359,
+      "ms": 4.46
+    }
+  },
+  "clangd": {
+    "st": {
+      "setup_ms": 5768,
+      "polling": [
+        {
+          "ms": 109.28,
+          "bytes": 1053,
+          "count": 5
+        },
+        {
+          "ms": 2.08,
+          "bytes": 16599,
+          "count": 82
+        },
+        {
+          "ms": 2.75,
+          "bytes": 19279,
+          "count": 95
+        },
+        {
+          "ms": 1.84,
+          "bytes": 21544,
+          "count": 106
+        },
+        {
+          "ms": 2.1,
+          "bytes": 21544,
+          "count": 106
+        },
+        {
+          "ms": 7.51,
+          "bytes": 29284,
+          "count": 143
+        },
+        {
+          "ms": 4.51,
+          "bytes": 29284,
+          "count": 143
+        },
+        {
+          "ms": 4.74,
+          "bytes": 29284,
+          "count": 143
+        },
+        {
+          "ms": 2.42,
+          "bytes": 29285,
+          "count": 143
+        }
+      ],
+      "copy": {
+        "ms": 0.32,
+        "bytes": 241,
+        "value": [
+          "include/hbapiitm.h:161:31"
+        ],
+        "refs": 143,
+        "refs_ms": 1.83,
+        "refs_bytes": 29285,
+        "incoming_calls": 98,
+        "outgoing_calls": {
+          "code": -32601,
+          "message": "method not found"
+        }
+      },
+      "queries": {
+        "trace-string": {
+          "textDocument/definition": {
+            "ms": 0.28,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.69,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "thread": {
+          "textDocument/definition": {
+            "ms": 13.76,
+            "bytes": 240,
+            "value": [
+              "src/vm/itemapi.c:1663:6"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 0.46,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "seek": {
+          "textDocument/definition": {
+            "ms": 0.72,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.66,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/prepareCallHierarchy": {
+            "ms": 0.18,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "seek-nub": {
+          "textDocument/definition": {
+            "ms": 3.62,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.34,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "skip": {
+          "textDocument/definition": {
+            "ms": 0.64,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.86,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "slot": {
+          "textDocument/definition": {
+            "ms": 0.23,
+            "bytes": 240,
+            "value": [
+              "include/hbapirdd.h:826:9"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 0.2,
+            "bytes": 653,
+            "value": [
+              "src/rdd/dbcmd.c:719:14",
+              "src/rdd/hbsix/sxord.c:652:11",
+              "src/rdd/workarea.c:1531:32"
+            ]
+          }
+        },
+        "close": {
+          "textDocument/definition": {
+            "ms": 9.78,
+            "bytes": 240,
+            "value": [
+              "include/hbapifs.h:198:29"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 0.47,
+            "bytes": 446,
+            "value": [
+              "src/rtl/hbproces.c:867:10",
+              "src/rtl/filesys.c:1118:16"
+            ]
+          },
+          "textDocument/prepareCallHierarchy": {
+            "ms": 0.21,
+            "bytes": 396,
+            "value": [
+              "src/rtl/hbproces.c:353:1"
+            ]
+          },
+          "incomingCalls": {
+            "ms": 0.31,
+            "bytes": 938,
+            "value": [
+              {
+                "from": {
+                  "kind": 12,
+                  "name": "hb_fsPOpen",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 1025
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 1025
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 1025
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 1025
+                    }
+                  },
+                  "uri": "src/rtl/filesys.c"
+                },
+                "fromRanges": [
+                  {
+                    "end": {
+                      "character": 38,
+                      "line": 1117
+                    },
+                    "start": {
+                      "character": 15,
+                      "line": 1117
+                    }
+                  }
+                ]
+              },
+              {
+                "from": {
+                  "kind": 12,
+                  "name": "hb_fsProcessOpen",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 526
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 526
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 27,
+                      "line": 526
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 526
+                    }
+                  },
+                  "uri": "src/rtl/hbproces.c"
+                },
+                "fromRanges": [
+                  {
+                    "end": {
+                      "character": 32,
+                      "line": 866
+                    },
+                    "start": {
+                      "character": 9,
+                      "line": 866
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "outgoingCalls": {
+            "ms": 0.13,
+            "bytes": 78,
+            "value": {
+              "code": -32601,
+              "message": "method not found"
+            }
+          }
+        }
+      },
+      "workspace_symbols": {
+        "HB_FUN_DBSEEK": {
+          "value": [
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 707
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 707
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN_DBSEEK",
+              "score": 0.11229660362005234
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 50
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 50
+                  }
+                },
+                "uri": "src/rdd/dbnubs.c"
+              },
+              "name": "HB_FUN___DBSEEK",
+              "score": 0.11000000685453415
+            }
+          ],
+          "ms": 0.34,
+          "bytes": 624
+        },
+        "HB_FUN_DBSKIP": {
+          "value": [
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 846
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 846
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN_DBSKIP",
+              "score": 0.12304873019456863
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 51
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 51
+                  }
+                },
+                "uri": "src/rdd/dbnubs.c"
+              },
+              "name": "HB_FUN___DBSKIP",
+              "score": 0.11000000685453415
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 2354
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2354
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN___DBSKIPPER",
+              "score": 0.11000000685453415
+            }
+          ],
+          "ms": 0.3,
+          "bytes": 924
+        }
+      }
+    },
+    "mt": {
+      "setup_ms": 5775,
+      "polling": [
+        {
+          "ms": 119.36,
+          "bytes": 1257,
+          "count": 6
+        },
+        {
+          "ms": 2.27,
+          "bytes": 1257,
+          "count": 6
+        },
+        {
+          "ms": 2.6,
+          "bytes": 19658,
+          "count": 97
+        },
+        {
+          "ms": 2.57,
+          "bytes": 21122,
+          "count": 104
+        },
+        {
+          "ms": 1.85,
+          "bytes": 21122,
+          "count": 104
+        },
+        {
+          "ms": 6.44,
+          "bytes": 29686,
+          "count": 145
+        },
+        {
+          "ms": 4.17,
+          "bytes": 29686,
+          "count": 145
+        },
+        {
+          "ms": 4.48,
+          "bytes": 29686,
+          "count": 145
+        },
+        {
+          "ms": 2.73,
+          "bytes": 29687,
+          "count": 145
+        }
+      ],
+      "copy": {
+        "ms": 0.34,
+        "bytes": 241,
+        "value": [
+          "include/hbapiitm.h:161:31"
+        ],
+        "refs": 145,
+        "refs_ms": 1.78,
+        "refs_bytes": 29687,
+        "incoming_calls": 100,
+        "outgoing_calls": {
+          "code": -32601,
+          "message": "method not found"
+        }
+      },
+      "queries": {
+        "trace-string": {
+          "textDocument/definition": {
+            "ms": 0.24,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.74,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "thread": {
+          "textDocument/definition": {
+            "ms": 0.31,
+            "bytes": 240,
+            "value": [
+              "src/vm/itemapi.c:1663:6"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 3.05,
+            "bytes": 29687,
+            "count": 145
+          }
+        },
+        "seek": {
+          "textDocument/definition": {
+            "ms": 26.53,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.73,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/prepareCallHierarchy": {
+            "ms": 0.28,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "seek-nub": {
+          "textDocument/definition": {
+            "ms": 3.51,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.34,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "skip": {
+          "textDocument/definition": {
+            "ms": 0.59,
+            "bytes": 37,
+            "value": []
+          },
+          "textDocument/references": {
+            "ms": 0.6,
+            "bytes": 37,
+            "value": []
+          }
+        },
+        "slot": {
+          "textDocument/definition": {
+            "ms": 0.21,
+            "bytes": 240,
+            "value": [
+              "include/hbapirdd.h:826:9"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 0.2,
+            "bytes": 653,
+            "value": [
+              "src/rdd/dbcmd.c:719:14",
+              "src/rdd/hbsix/sxord.c:652:11",
+              "src/rdd/workarea.c:1531:32"
+            ]
+          }
+        },
+        "close": {
+          "textDocument/definition": {
+            "ms": 9.76,
+            "bytes": 240,
+            "value": [
+              "include/hbapifs.h:198:29"
+            ]
+          },
+          "textDocument/references": {
+            "ms": 0.49,
+            "bytes": 446,
+            "value": [
+              "src/rtl/hbproces.c:867:10",
+              "src/rtl/filesys.c:1118:16"
+            ]
+          },
+          "textDocument/prepareCallHierarchy": {
+            "ms": 0.25,
+            "bytes": 396,
+            "value": [
+              "src/rtl/hbproces.c:353:1"
+            ]
+          },
+          "incomingCalls": {
+            "ms": 0.4,
+            "bytes": 938,
+            "value": [
+              {
+                "from": {
+                  "kind": 12,
+                  "name": "hb_fsPOpen",
+                  "range": {
+                    "end": {
+                      "character": 21,
+                      "line": 1025
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 1025
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 21,
+                      "line": 1025
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 1025
+                    }
+                  },
+                  "uri": "src/rtl/filesys.c"
+                },
+                "fromRanges": [
+                  {
+                    "end": {
+                      "character": 38,
+                      "line": 1117
+                    },
+                    "start": {
+                      "character": 15,
+                      "line": 1117
+                    }
+                  }
+                ]
+              },
+              {
+                "from": {
+                  "kind": 12,
+                  "name": "hb_fsProcessOpen",
+                  "range": {
+                    "end": {
+                      "character": 27,
+                      "line": 526
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 526
+                    }
+                  },
+                  "selectionRange": {
+                    "end": {
+                      "character": 27,
+                      "line": 526
+                    },
+                    "start": {
+                      "character": 11,
+                      "line": 526
+                    }
+                  },
+                  "uri": "src/rtl/hbproces.c"
+                },
+                "fromRanges": [
+                  {
+                    "end": {
+                      "character": 32,
+                      "line": 866
+                    },
+                    "start": {
+                      "character": 9,
+                      "line": 866
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "outgoingCalls": {
+            "ms": 0.16,
+            "bytes": 78,
+            "value": {
+              "code": -32601,
+              "message": "method not found"
+            }
+          }
+        }
+      },
+      "workspace_symbols": {
+        "HB_FUN_DBSEEK": {
+          "value": [
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 707
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 707
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN_DBSEEK",
+              "score": 0.11229660362005234
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 50
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 50
+                  }
+                },
+                "uri": "src/rdd/dbnubs.c"
+              },
+              "name": "HB_FUN___DBSEEK",
+              "score": 0.11000000685453415
+            }
+          ],
+          "ms": 0.4,
+          "bytes": 624
+        },
+        "HB_FUN_DBSKIP": {
+          "value": [
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 846
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 846
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN_DBSKIP",
+              "score": 0.12304873019456863
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 17,
+                    "line": 51
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 51
+                  }
+                },
+                "uri": "src/rdd/dbnubs.c"
+              },
+              "name": "HB_FUN___DBSKIP",
+              "score": 0.11000000685453415
+            },
+            {
+              "containerName": "",
+              "kind": 12,
+              "location": {
+                "range": {
+                  "end": {
+                    "character": 7,
+                    "line": 2354
+                  },
+                  "start": {
+                    "character": 0,
+                    "line": 2354
+                  }
+                },
+                "uri": "src/rdd/dbcmd.c"
+              },
+              "name": "HB_FUN___DBSKIPPER",
+              "score": 0.11000000685453415
+            }
+          ],
+          "ms": 0.36,
+          "bytes": 924
+        }
+      }
+    },
+    "mt_only": [
+      "src/vm/hvm.c:955:10",
+      "src/vm/thread.c:1253:13"
+    ],
+    "callers": {
+      "both_profiles": [
+        "src/debug/dbgentry.c:1825 hb_dbgVarSet",
+        "src/rdd/dbfcdx/dbfcdx1.c:785 hb_cdxTagSetScope",
+        "src/rdd/dbfcdx/dbfcdx1.c:833 hb_cdxTagGetScope",
+        "src/rdd/dbfnsx/dbfnsx1.c:1037 hb_nsxTagGetScope",
+        "src/rdd/dbfnsx/dbfnsx1.c:996 hb_nsxTagSetScope",
+        "src/rdd/dbfntx/dbfntx1.c:804 hb_ntxTagSetScope",
+        "src/rdd/dbfntx/dbfntx1.c:845 hb_ntxTagGetScope",
+        "src/rdd/usrrdd/usrrdd.c:1966 hb_usrOrderListAdd",
+        "src/rdd/usrrdd/usrrdd.c:2007 hb_usrOrderListDelete",
+        "src/rdd/usrrdd/usrrdd.c:2035 hb_usrOrderListFocus",
+        "src/rdd/usrrdd/usrrdd.c:2120 hb_usrOrderDestroy",
+        "src/rdd/usrrdd/usrrdd.c:2148 hb_usrOrderInfo",
+        "src/rdd/usrrdd/usrrdd.c:254 hb_usrFilterInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:284 hb_usrRelInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:2925 HB_FUN_USRRDD_RDDDATA",
+        "src/rdd/usrrdd/usrrdd.c:2963 HB_FUN_USRRDD_AREADATA",
+        "src/rdd/usrrdd/usrrdd.c:2982 HB_FUN_USRRDD_AREARESULT",
+        "src/rdd/usrrdd/usrrdd.c:318 hb_usrLockInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:343 hb_usrScopeInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:394 hb_usrEvalInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:569 hb_usrOrderInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:604 hb_usrOrderCondInfoToItem",
+        "src/rdd/usrrdd/usrrdd.c:713 hb_usrOrderCreateInfoToItem",
+        "src/rdd/workarea.c:1568 hb_waRelText",
+        "src/rdd/workarea.c:1697 hb_waFilterText",
+        "src/rdd/workarea.c:779 hb_waInfo",
+        "src/rtl/errapi.c:430 HB_FUN_ERRORBLOCK",
+        "src/rtl/hbgtcore.c:1786 hb_gt_def_SetBlock",
+        "src/rtl/hbgtcore.c:1810 hb_gt_def_Info",
+        "src/rtl/hbi18n1.c:555 hb_i18n_getpluralform",
+        "src/rtl/hbi18n1.c:590 hb_i18n_setpluralform",
+        "src/rtl/hbi18n1.c:739 hb_i18n_description",
+        "src/rtl/hbi18n1.c:784 hb_i18n_gettext",
+        "src/rtl/hbi18n1.c:838 hb_i18n_ngettext",
+        "src/rtl/hbsocket.c:3148 hb_socketSelect",
+        "src/rtl/itemseri.c:440 hb_itemSerialOffsetGet",
+        "src/rtl/itemseri.c:469 hb_itemSerialTypedGet",
+        "src/rtl/math.c:580 HB_FUN_HB_MATHERBLOCK",
+        "src/vm/arrays.c:1422 hb_arrayCopy",
+        "src/vm/arrays.c:1530 hb_nestedCloneFind",
+        "src/vm/arrays.c:1577 hb_nestedCloneDo",
+        "src/vm/arrays.c:325 hb_arrayAdd",
+        "src/vm/arrays.c:427 hb_arraySet",
+        "src/vm/arrays.c:456 hb_arrayGet",
+        "src/vm/arrays.c:960 hb_arrayLast",
+        "src/vm/arrays.c:980 hb_arrayFill",
+        "src/vm/classes.c:1802 hb_objGetMethod",
+        "src/vm/classes.c:2614 hb_objCloneBody",
+        "src/vm/garbage.c:362 hb_gcGripGet",
+        "src/vm/hashes.c:1093 hb_hashGetKeys",
+        "src/vm/hashes.c:1115 hb_hashGetValues",
+        "src/vm/hashes.c:383 hb_hashValuePtr",
+        "src/vm/hashes.c:418 hb_hashNewValue",
+        "src/vm/hashes.c:958 hb_hashCloneBody",
+        "src/vm/hashfunc.c:149 HB_FUN_HB_HSETDEF",
+        "src/vm/hashfunc.c:239 HB_FUN_HB_HVALUEAT",
+        "src/vm/hashfunc.c:263 HB_FUN_HB_HPAIRAT",
+        "src/vm/hashfunc.c:346 HB_FUN_HB_HFILL",
+        "src/vm/hvm.c:10218 hb_xvmLocalIncPush",
+        "src/vm/hvm.c:11167 hb_xvmPlusEq",
+        "src/vm/hvm.c:11212 hb_xvmMinusEq",
+        "src/vm/hvm.c:11302 hb_xvmMultEq",
+        "src/vm/hvm.c:11460 hb_xvmDivEq",
+        "src/vm/hvm.c:11504 hb_xvmModEq",
+        "src/vm/hvm.c:11547 hb_xvmExpEq",
+        "src/vm/hvm.c:11589 hb_xvmIncEq",
+        "src/vm/hvm.c:11630 hb_xvmDecEq",
+        "src/vm/hvm.c:11681 hb_vmArrayItemPush",
+        "src/vm/hvm.c:1325 hb_vmExecute",
+        "src/vm/hvm.c:3285 hb_vmPlus",
+        "src/vm/hvm.c:3401 hb_vmMinus",
+        "src/vm/hvm.c:4830 hb_vmEnumStart",
+        "src/vm/hvm.c:5310 hb_vmArrayPush",
+        "src/vm/hvm.c:5392 hb_vmArrayPushRef",
+        "src/vm/hvm.c:5880 hb_vmPushAParams",
+        "src/vm/hvm.c:6835 hb_vmPush",
+        "src/vm/hvm.c:7325 hb_vmPushLocal",
+        "src/vm/hvm.c:7349 hb_vmPushLocalByRef",
+        "src/vm/hvm.c:7381 hb_vmPushStatic",
+        "src/vm/hvm.c:7393 hb_vmPushStaticByRef",
+        "src/vm/hvm.c:7451 hb_vmDuplicate",
+        "src/vm/hvm.c:7462 hb_vmDuplUnRef",
+        "src/vm/hvm.c:7475 hb_vmPushUnRef",
+        "src/vm/hvm.c:8507 hb_vmItemRawRefCopy",
+        "src/vm/hvm.c:8542 hb_vmItemRefCopy",
+        "src/vm/hvm.c:8667 hb_vmMsgRefWrite",
+        "src/vm/hvm.c:8914 hb_vmMsgIndexReference",
+        "src/vm/hvm.c:8969 hb_vmRequestBreak",
+        "src/vm/itemapi.c:1723 hb_itemCopyToRef",
+        "src/vm/itemapi.c:1756 hb_itemCopyFromRef",
+        "src/vm/itemapi.c:1872 hb_itemMoveFromRef",
+        "src/vm/itemapi.c:2220 hb_itemCloneTo",
+        "src/vm/itemapi.c:792 hb_itemReturn",
+        "src/vm/memvars.c:1003 hb_memvarSaveInArray",
+        "src/vm/memvars.c:206 hb_memvarAddPrivate",
+        "src/vm/memvars.c:386 hb_memvarGet",
+        "src/vm/memvars.c:444 hb_memvarGetRefer",
+        "src/vm/memvars.c:662 hb_memvarCreateFromDynSymbol"
+      ],
+      "st_only": [],
+      "mt_only": [
+        "src/vm/hvm.c:932 hb_vmThreadQuit",
+        "src/vm/thread.c:1180 HB_FUN_HB_THREADSTART"
+      ]
+    }
+  },
+  "harbour_lsp": {
+    "capabilities": {
+      "definitionProvider": true,
+      "referencesProvider": true,
+      "callHierarchyProvider": null,
+      "workspaceSymbolProvider": true,
+      "renameProvider": null
+    },
+    "initialize": {
+      "ms": 61.85,
+      "bytes": 564
+    },
+    "setup_ms": 2186,
+    "indexed_progress": {},
+    "stable": 3,
+    "polling": [
+      {
+        "ms": 12.96,
+        "bytes": 231,
+        "count": 1
+      },
+      {
+        "ms": 2.02,
+        "bytes": 231,
+        "count": 1
+      },
+      {
+        "ms": 1.97,
+        "bytes": 231,
+        "count": 1
+      },
+      {
+        "ms": 0.75,
+        "bytes": 231,
+        "count": 1
+      }
+    ],
+    "results": {
+      "choice": {
+        "textDocument/definition": {
+          "ms": 0.84,
+          "bytes": 432,
+          "value": [
+            "main.prg:13:1",
+            "other.prg:1:1"
+          ]
+        },
+        "textDocument/references": {
+          "ms": 0.34,
+          "bytes": 231,
+          "value": [
+            "main.prg:4:18"
+          ]
+        }
+      },
+      "public-choice": {
+        "textDocument/definition": {
+          "ms": 0.5,
+          "bytes": 233,
+          "value": [
+            "other.prg:1:1"
+          ]
+        },
+        "textDocument/references": {
+          "ms": 0.44,
+          "bytes": 820,
+          "value": [
+            "other.prg:1:10",
+            "other.prg:5:8",
+            "main.prg:4:18",
+            "shared.ch:1:27"
+          ]
+        }
+      },
+      "shared": {
+        "textDocument/definition": {
+          "ms": 0.39,
+          "bytes": 37,
+          "value": []
+        },
+        "textDocument/references": {
+          "ms": 0.29,
+          "bytes": 429,
+          "value": [
+            "main.prg:5:18",
+            "shared.ch:1:13"
+          ]
+        }
+      },
+      "removed": {
+        "textDocument/definition": {
+          "ms": 0.35,
+          "bytes": 234,
+          "value": [
+            "other.prg:7:1"
+          ]
+        },
+        "textDocument/references": {
+          "ms": 0.33,
+          "bytes": 833,
+          "value": [
+            "main.prg:7:38",
+            "other.prg:7:10",
+            "rejected-call.prg:2:26",
+            "variable.prg:2:28"
+          ]
+        }
+      },
+      "duplicate": {
+        "textDocument/definition": {
+          "ms": 0.29,
+          "bytes": 235,
+          "value": [
+            "main.prg:17:1"
+          ]
+        },
+        "textDocument/references": {
+          "ms": 0.3,
+          "bytes": 430,
+          "value": [
+            "main.prg:8:41",
+            "main.prg:17:17"
+          ]
+        }
+      },
+      "runtime": {
+        "textDocument/definition": {
+          "ms": 0.32,
+          "bytes": 232,
+          "value": [
+            "main.prg:3:17"
+          ]
+        },
+        "textDocument/references": {
+          "ms": 0.27,
+          "bytes": 37,
+          "value": []
+        }
+      },
+      "profile": {
+        "textDocument/definition": {
+          "ms": 0.25,
+          "bytes": 37,
+          "value": []
+        },
+        "textDocument/references": {
+          "ms": 0.26,
+          "bytes": 235,
+          "value": [
+            "profile.prg:2:11"
+          ]
+        }
+      }
+    }
+  }
+}

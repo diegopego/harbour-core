@@ -1,0 +1,63 @@
+=== Controle reproduzido ===
+Blobs oficiais verificados: 1600
+build_seconds=18
+st 665
+mt 664
+Test calls passed:       5033 ( 100.00 % )
+Test calls failed:          0 ( 0.00 % )
+            Total:       5033 ( Time elapsed: 0.08 seconds )
+   dbSeek( "AB", iif( .F., .T., NIL ) )
+      dbSeek( "AB", iif( .F., .T., NIL ) )
+diagnostic.prg:2: error E0020  Incomplete statement or unbalanced delimiters
+rejected-call.prg:2: error E0030  Syntax error "syntax error at ')'"
+   QOut( "constant=" + IIF( .T., "kept", Removed() ) )
+HB_FUNC_STATIC( CHOICE );
+HB_FUNC_STATIC( CHOICE )
+HB_FUNC_EXTERN( CHOICE );
+HB_FUNC_EXTERN( DBSEEK );
+main.c: main.prg shared.ch
+   dbSeek( "AB", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )
+      dbSeek( "AB", iif( .F., .T., NIL ), iif( .F., .T., NIL ) )
+main.prg(8) >DOUBLE( Number() )<
+   QOut( "duplicate=" + LTrim( Str( ( ( Number() ) + ( Number() ) ) ) ) )
+STATIC FUNCTION Number()
+HB_FUNC_EXTERN( REMOVED );
+{ "REMOVED", {HB_FS_PUBLIC}, {HB_FUNCNAME( REMOVED )}, NULL }
+ c0 48 52 42 02 00
+choice=static
+shared=static
+public=public
+constant=kept
+duplicate=6
+runtime=found
+choice=public
+shared=public
+public=public
+constant=kept
+duplicate=6
+runtime=found
+runtime=missing
+runtime=missing
+runtime=found
+DBFNTX found
+DBF error 30
+st
+mt
+st
+
+=== Ponte PRG/C/RDD observada em GDB ===
+Breakpoint 1 at ADDR
+Breakpoint 2 at ADDR
+
+Breakpoint 1, ADDR in hb_ntxSeek ()
+#0  ADDR in hb_ntxSeek ()
+#1  ADDR in HB_FUN_DBSEEK ()
+#2  ADDR in hb_vmProc ()
+
+DBFNTX found
+Breakpoint 2, ADDR in hb_waUnsupported_BVB ()
+#0  ADDR in hb_waUnsupported_BVB ()
+#1  ADDR in HB_FUN_DBSEEK ()
+#2  ADDR in hb_vmProc ()
+
+DBF error 30
