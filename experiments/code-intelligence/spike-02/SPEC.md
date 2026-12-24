@@ -839,3 +839,4 @@ Apresente no chat:
 A qualidade da investigação e a capacidade de refutar hipóteses
 são os principais critérios de sucesso.
 
+Pode iniciar.
