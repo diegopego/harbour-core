@@ -1,0 +1,43 @@
+{
+  "old_inverse": {
+    "physical_key": {
+      "path": "survivor.prg",
+      "sha256": "4520bfabc7e8025e2955bb3fa3cda03ea6f3a74c955464a0bfd547fa756f6f16",
+      "range": [
+        66,
+        70
+      ]
+    },
+    "covered": {
+      "survivor": {
+        "unit": "survivor.prg",
+        "profile": [],
+        "count": 0,
+        "sequences": []
+      }
+    },
+    "outside_coverage": [
+      "cr-interno",
+      "diretas",
+      "double",
+      "layout",
+      "memory",
+      "nested",
+      "pair",
+      "pair-invertido",
+      "serie",
+      "serie-invertida",
+      "twice",
+      "unit-a-repeat",
+      "unit-a-single",
+      "unit-b-repeat",
+      "unit-b-single"
+    ],
+    "other_configurations": "Unidades, perfis ou revisões ausentes dos dados não foram medidos."
+  },
+  "bytes": "QOut",
+  "native_sequences": [
+    17,
+    30
+  ]
+}

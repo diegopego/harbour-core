@@ -1,0 +1,16 @@
+{
+  "pair": {"unit": "pair.prg"},
+  "pair-invertido": {"unit": "pair.prg", "edits": [["pair.ch",35,"a","b"], ["pair.ch",41,"b","a"]]},
+  "diretas": {"unit": "comparison.prg", "source": "direct.prg"},
+  "double": {"unit": "comparison.prg", "source": "duplicate.prg"},
+  "serie": {"unit": "series.prg"},
+  "serie-invertida": {"unit": "series.prg", "edits": [["series.prg",94,"SAME","FLIP"]]},
+  "unit-a-single": {"unit": "unit_a.prg"},
+  "unit-b-single": {"unit": "unit_b.prg"},
+  "unit-a-repeat": {"unit": "unit_a.prg", "defines": ["REPEAT"]},
+  "unit-b-repeat": {"unit": "unit_b.prg", "defines": ["REPEAT"]},
+  "layout": {"unit": "layout.prg", "crlf": true},
+  "nested": {"unit": "nested.prg"},
+  "survivor": {"unit": "survivor.prg"},
+  "cr-interno": {"unit": "layout.prg", "crlf": true, "edits": [["layout.prg",86,"Tick","Ti\rck"]]}
+}

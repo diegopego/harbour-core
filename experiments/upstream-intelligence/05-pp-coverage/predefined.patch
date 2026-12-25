@@ -1,0 +1,10 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -4446,5 +4446,7 @@
+             fprintf( up03_events(), "literal\t%lu\t%lu\t%lu\n",
+                      up03_expansion, source, clone );
++            if( HB_PP_TOKEN_ISPREDEF( pResultPattern ) )
++               fprintf( up03_events(), "predefined\t%lu\n", source );
+          }
+          pResultPtr = &( *pResultPtr )->pNext;
+       }
