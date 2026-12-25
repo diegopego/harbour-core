@@ -1,0 +1,2109 @@
+{
+  "build": {
+    "inputs_sha256": {
+      "bin/linux/gcc/harbour": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "src/main/obj/linux/gcc/harbour.o": "091cd8e7b42272d128c0496baa4025168ccbee713ea68a5de45cf780163d18e4",
+      "include/hbverbld.h": "27b6e513352f28b9f3818fad6582ce81b47b75127ae233467760677e2afb9fdf",
+      "src/pp/ppcore.c": "c3934c7ad97217b4f9dbf9c1eb689ac9b58317c7825e7c49e0c3464029591289",
+      "src/compiler/ppcomp.c": "a3cb0417f01cb47f56ad4c1272d7bc7dc18f10395b31a856705bc910eb938ac1",
+      "lib/linux/gcc/libhbcplr.a": "397f93f719cab0852122e198ec05f364d65c210faeed29c8c25c001ffea427ac",
+      "lib/linux/gcc/libhbpp.a": "101e22208f26fc077d5a8c7ae42858a92501e3c08edac53a6586ee0321f2d05b",
+      "lib/linux/gcc/libhbnortl.a": "c733b983970f0eafc67dcb176945e444e1640cb1ea93be0fd7adfb01603699b0",
+      "lib/linux/gcc/libhbcommon.a": "ec42dfdb8870953a314873353dde3e4a5436dd3713ba52571aafc31ce12aa3f0",
+      "src/pp/obj/linux/gcc/ppcore.o": "a3aed15da1387474a1bd77115011b59a3bd71d710c22d56f8294535c60582428",
+      "src/pp/obj/linux/gcc/pptable.o": "9c21f3060011fd97b3f221b8681d352de0d44ddd454d1af9d572e3e03af38b73",
+      "src/compiler/obj/linux/gcc/ppcomp.o": "6e286258503257a398743669a152df45ec05296223e4abcc2aa7552940152a3d",
+      "src/compiler/obj/linux/gcc/complex.o": "d6bb304ae9a019fe733c7859440a39985d6ff6a6a423ae9a5da1d26b724fc0d4",
+      "src/compiler/obj/linux/gcc/harboury.o": "fa87eeba2c7e90ad2916e91bb49f39ab9352fb47b05376b4c508d687b7d18fa4"
+    },
+    "providers": {
+      "original": {
+        "hb_pp_tokenGet": "libhbpp.a(ppcore.o)",
+        "hb_compInitPP": "libhbcplr.a(ppcomp.o)",
+        "hb_pp_CompilerSwitch": "local a ppcomp.o",
+        "lexer": "libhbcplr.a(complex.o)",
+        "binary": {
+          "bytes": 1223592,
+          "sha256": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0"
+        }
+      },
+      "B": {
+        "hb_pp_tokenGet": "B.o",
+        "hb_compInitPP": "libhbcplr.a(ppcomp.o)",
+        "hb_pp_CompilerSwitch": "local a ppcomp.o",
+        "lexer": "libhbcplr.a(complex.o)",
+        "binary": {
+          "bytes": 1207624,
+          "sha256": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff"
+        }
+      },
+      "C": {
+        "hb_pp_tokenGet": "C.o",
+        "hb_compInitPP": "libhbcplr.a(ppcomp.o)",
+        "hb_pp_CompilerSwitch": "local a ppcomp.o",
+        "lexer": "libhbcplr.a(complex.o)",
+        "binary": {
+          "bytes": 1208016,
+          "sha256": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+        }
+      }
+    },
+    "relinked_identical": true,
+    "gcc": "13.3.0",
+    "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+    "python": "3.12.3",
+    "pp_flags": [
+      "-std=gnu99",
+      "-O2",
+      "-g0",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "core_blob": "5b1f289969edac54abda5c79405cea4c806b25e7",
+    "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "keyword_type": 21,
+    "warnings_help": [
+      "-w[<level>]      set warning level number (0..3, default 1)"
+    ],
+    "version": "Harbour 3.2.1dev (r2612110204)",
+    "original_main": "src/main/obj/linux/gcc/harbour.o"
+  },
+  "profiles": {
+    "original": {
+      "unit": "src/rtl/tgetlist.prg",
+      "profile": "original",
+      "working_directory": "checkout",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-iinclude",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [
+        {
+          "phase": "unit",
+          "path": "include/hbclass.ch",
+          "line": 118,
+          "option": "w",
+          "error": 0,
+          "value": 0
+        }
+      ],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+      "equivalence": true,
+      "runs": {
+        "A": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "B": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "C": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 165602,
+        "C": 165602
+      },
+      "coverage": {
+        "native": 3150,
+        "indexed": 3150,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 3075,
+      "unknown": {
+        "sem_identidade_no_retorno": 32,
+        "raiz_sem_coordenada_fisica": 43
+      },
+      "predefined_roots": [
+        7578,
+        7753
+      ],
+      "trace": {
+        "bytes": 806339,
+        "sha256": "d354d12e1ac24d45c79f4c71d1c573264500c6fe88eb89dfd6f899cba20f7e16"
+      },
+      "trace_error": null,
+      "index_records_bytes": 952692,
+      "files": {
+        "src/rtl/tgetlist.prg": {
+          "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+          "bytes": 38593
+        },
+        "include/hbclass.ch": {
+          "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+          "bytes": 37492
+        },
+        "include/hboo.ch": {
+          "sha256": "8701cf35623e555f11dd5420611800eb532d826ec9b6573b40cb46a78b085170",
+          "bytes": 5589
+        },
+        "include/button.ch": {
+          "sha256": "9256fcb204b196d51b2c344751bc76c9dfe90493978c16551b18413d2823b836",
+          "bytes": 4645
+        },
+        "include/getexit.ch": {
+          "sha256": "0cf86fd7f2ce200375e30339544ef4991c3bffe6de2e4b38247e6d0561633ba5",
+          "bytes": 2675
+        },
+        "include/inkey.ch": {
+          "sha256": "e14db43b3dc9c15e004d82014cd625ef29a21e5868531e512e7098ca7b13e2c8",
+          "bytes": 16660
+        },
+        "include/setcurs.ch": {
+          "sha256": "3be96ae47608ed6ded0a811eef6d99f6519252756e3b3dae167f26f554212ab7",
+          "bytes": 2478
+        },
+        "include/tbrowse.ch": {
+          "sha256": "6b768a9ccb8681eca73e47d10d1b283648e21dc1776ee1aa7b63c4bf986c3033",
+          "bytes": 2654
+        }
+      },
+      "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+      "warning_level_at_site": [
+        0
+      ]
+    },
+    "w2": {
+      "unit": "src/rtl/tgetlist.prg",
+      "profile": "w2",
+      "working_directory": "checkout",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-iinclude",
+        "-w2",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [
+        {
+          "phase": "unit",
+          "path": "include/hbclass.ch",
+          "line": 118,
+          "option": "w",
+          "error": 0,
+          "value": 2
+        }
+      ],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "653e9f1f6c0fc0aec50b3008ddfba8316d290caf0965f8683abaa2ea5529a84c",
+      "equivalence": true,
+      "runs": {
+        "A": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "B": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "C": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 39005,
+              "sha256": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3"
+            },
+            "ppt": {
+              "bytes": 131674,
+              "sha256": "28a71d38bdb60d35cd245403fc022e42c83f41965e49c88b853c5ae45960db28"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 165602,
+        "C": 165602
+      },
+      "coverage": {
+        "native": 3150,
+        "indexed": 3150,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 3075,
+      "unknown": {
+        "sem_identidade_no_retorno": 32,
+        "raiz_sem_coordenada_fisica": 43
+      },
+      "predefined_roots": [
+        7578,
+        7753
+      ],
+      "trace": {
+        "bytes": 806339,
+        "sha256": "d354d12e1ac24d45c79f4c71d1c573264500c6fe88eb89dfd6f899cba20f7e16"
+      },
+      "trace_error": null,
+      "index_records_bytes": 952692,
+      "files": {
+        "src/rtl/tgetlist.prg": {
+          "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+          "bytes": 38593
+        },
+        "include/hbclass.ch": {
+          "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+          "bytes": 37492
+        },
+        "include/hboo.ch": {
+          "sha256": "8701cf35623e555f11dd5420611800eb532d826ec9b6573b40cb46a78b085170",
+          "bytes": 5589
+        },
+        "include/button.ch": {
+          "sha256": "9256fcb204b196d51b2c344751bc76c9dfe90493978c16551b18413d2823b836",
+          "bytes": 4645
+        },
+        "include/getexit.ch": {
+          "sha256": "0cf86fd7f2ce200375e30339544ef4991c3bffe6de2e4b38247e6d0561633ba5",
+          "bytes": 2675
+        },
+        "include/inkey.ch": {
+          "sha256": "e14db43b3dc9c15e004d82014cd625ef29a21e5868531e512e7098ca7b13e2c8",
+          "bytes": 16660
+        },
+        "include/setcurs.ch": {
+          "sha256": "3be96ae47608ed6ded0a811eef6d99f6519252756e3b3dae167f26f554212ab7",
+          "bytes": 2478
+        },
+        "include/tbrowse.ch": {
+          "sha256": "6b768a9ccb8681eca73e47d10d1b283648e21dc1776ee1aa7b63c4bf986c3033",
+          "bytes": 2654
+        }
+      },
+      "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+      "warning_level_at_site": [
+        2
+      ]
+    },
+    "w3": {
+      "unit": "src/rtl/tgetlist.prg",
+      "profile": "w3",
+      "working_directory": "checkout",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-iinclude",
+        "-w3",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [
+        {
+          "phase": "unit",
+          "path": "include/hbclass.ch",
+          "line": 118,
+          "option": "w",
+          "error": 0,
+          "value": 3
+        }
+      ],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "60cfdd9312a07d9c4f50a6cc75dde9801eb07e8fc2f0a2e0d313700292c472c9",
+      "equivalence": true,
+      "runs": {
+        "A": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 38998,
+              "sha256": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471"
+            },
+            "ppt": {
+              "bytes": 123997,
+              "sha256": "c354f8bb3ad67b9bc93282317c909929361a2aab0d25d28f2155522eccfb3ae0"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "B": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 38998,
+              "sha256": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471"
+            },
+            "ppt": {
+              "bytes": 123997,
+              "sha256": "c354f8bb3ad67b9bc93282317c909929361a2aab0d25d28f2155522eccfb3ae0"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        },
+        "C": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 38998,
+              "sha256": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471"
+            },
+            "ppt": {
+              "bytes": 123997,
+              "sha256": "c354f8bb3ad67b9bc93282317c909929361a2aab0d25d28f2155522eccfb3ae0"
+            },
+            "c": {
+              "bytes": 173864,
+              "sha256": "6fee164f567b0a0f75f86d962fc6577b5f1fb2b4b26e63e537495c06e59bcb37"
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 135545,
+            "sha256": "f531bc71db0b3a8ea99cdf8bc8e257655acf13fdfaf6afc507e41425b8dbad89",
+            "calls": 9879,
+            "null": 1
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 165602,
+        "C": 165602
+      },
+      "coverage": {
+        "native": 3150,
+        "indexed": 3150,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 3075,
+      "unknown": {
+        "sem_identidade_no_retorno": 32,
+        "raiz_sem_coordenada_fisica": 43
+      },
+      "predefined_roots": [
+        7297,
+        7472
+      ],
+      "trace": {
+        "bytes": 796710,
+        "sha256": "829d4c54d51ef88865ff2522c36e9c2a8029c63242bd6158103f9bbd25a07f4e"
+      },
+      "trace_error": null,
+      "index_records_bytes": 965719,
+      "files": {
+        "src/rtl/tgetlist.prg": {
+          "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+          "bytes": 38593
+        },
+        "include/hbclass.ch": {
+          "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+          "bytes": 37492
+        },
+        "include/hboo.ch": {
+          "sha256": "8701cf35623e555f11dd5420611800eb532d826ec9b6573b40cb46a78b085170",
+          "bytes": 5589
+        },
+        "include/button.ch": {
+          "sha256": "9256fcb204b196d51b2c344751bc76c9dfe90493978c16551b18413d2823b836",
+          "bytes": 4645
+        },
+        "include/getexit.ch": {
+          "sha256": "0cf86fd7f2ce200375e30339544ef4991c3bffe6de2e4b38247e6d0561633ba5",
+          "bytes": 2675
+        },
+        "include/inkey.ch": {
+          "sha256": "e14db43b3dc9c15e004d82014cd625ef29a21e5868531e512e7098ca7b13e2c8",
+          "bytes": 16660
+        },
+        "include/setcurs.ch": {
+          "sha256": "3be96ae47608ed6ded0a811eef6d99f6519252756e3b3dae167f26f554212ab7",
+          "bytes": 2478
+        },
+        "include/tbrowse.ch": {
+          "sha256": "6b768a9ccb8681eca73e47d10d1b283648e21dc1776ee1aa7b63c4bf986c3033",
+          "bytes": 2654
+        }
+      },
+      "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+      "warning_level_at_site": [
+        3
+      ]
+    },
+    "threshold-w2": {
+      "unit": "threshold.prg",
+      "profile": "threshold-w2",
+      "working_directory": "controle temporário",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-w2",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [
+        {
+          "phase": "unit",
+          "path": "threshold.prg",
+          "line": 1,
+          "option": "w",
+          "error": 0,
+          "value": 2
+        }
+      ],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "d93638908b1b8f3d5b9eda19d9112354f0a78a93418b11cb85d163487f94a056",
+      "equivalence": true,
+      "runs": {
+        "A": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 41,
+              "sha256": "4afa7f70bb40cf5da90dd4d2dbf9575f698bae8770c6318fbcbf9def4fda9299"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "188aa0886214fd879ab3df9215c4c6045c17aad7da8ea83e2d85e85b70b2ab21"
+            }
+          },
+          "stderr": ""
+        },
+        "B": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 41,
+              "sha256": "4afa7f70bb40cf5da90dd4d2dbf9575f698bae8770c6318fbcbf9def4fda9299"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "188aa0886214fd879ab3df9215c4c6045c17aad7da8ea83e2d85e85b70b2ab21"
+            }
+          },
+          "stderr": ""
+        },
+        "C": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 41,
+              "sha256": "4afa7f70bb40cf5da90dd4d2dbf9575f698bae8770c6318fbcbf9def4fda9299"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "188aa0886214fd879ab3df9215c4c6045c17aad7da8ea83e2d85e85b70b2ab21"
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 147,
+            "sha256": "a1d43e693352ed0903f0037df6430da1ce00a04373bd4ee9358bce122469f420",
+            "calls": 10,
+            "null": 1
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 147,
+            "sha256": "a1d43e693352ed0903f0037df6430da1ce00a04373bd4ee9358bce122469f420",
+            "calls": 10,
+            "null": 1
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 266,
+        "C": 266
+      },
+      "coverage": {
+        "native": 3,
+        "indexed": 3,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 3,
+      "unknown": {},
+      "predefined_roots": [],
+      "trace": {
+        "bytes": 533,
+        "sha256": "4f3580e2d1161a339ec5b226d218112ac24fdb03150366ecbb8ba892a648431d"
+      },
+      "trace_error": null,
+      "index_records_bytes": 743,
+      "files": {
+        "threshold.prg": {
+          "sha256": "c362b142efc8a15b186afba722b9916b11e19e062d408e45ee0a7ea7a989e2cc",
+          "bytes": 126
+        }
+      },
+      "revision": "dfd92c446b773fd0c9e2c4c2dc3cabc6dd000f00a786d881848b549816ba38f5",
+      "warning_level_at_site": [
+        2
+      ]
+    },
+    "threshold-w3": {
+      "unit": "threshold.prg",
+      "profile": "threshold-w3",
+      "working_directory": "controle temporário",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-w3",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [
+        {
+          "phase": "unit",
+          "path": "threshold.prg",
+          "line": 1,
+          "option": "w",
+          "error": 0,
+          "value": 3
+        }
+      ],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "3ad3e39489bcc533061ccc4f7c655c713705224e0e0f215b1da27e123194ce12",
+      "equivalence": true,
+      "runs": {
+        "A": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 44,
+              "sha256": "9f833ed9562ce83f497a327334493fc1f60bedc1b8c89ca049f56ca1314f8cf4"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "51ed93634bd04a4ca4758eb479ea1378b3fcdba296c32735de90305777b7df9a"
+            }
+          },
+          "stderr": ""
+        },
+        "B": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 44,
+              "sha256": "9f833ed9562ce83f497a327334493fc1f60bedc1b8c89ca049f56ca1314f8cf4"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "51ed93634bd04a4ca4758eb479ea1378b3fcdba296c32735de90305777b7df9a"
+            }
+          },
+          "stderr": ""
+        },
+        "C": {
+          "status": 0,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "ppo": {
+              "bytes": 44,
+              "sha256": "9f833ed9562ce83f497a327334493fc1f60bedc1b8c89ca049f56ca1314f8cf4"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": {
+              "bytes": 823,
+              "sha256": "51ed93634bd04a4ca4758eb479ea1378b3fcdba296c32735de90305777b7df9a"
+            }
+          },
+          "stderr": ""
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 177,
+            "sha256": "68b1ea24d4cd613fb01ffc4bca04ae8acc4be5964d784f3d46b467ee295a4885",
+            "calls": 13,
+            "null": 1
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 177,
+            "sha256": "68b1ea24d4cd613fb01ffc4bca04ae8acc4be5964d784f3d46b467ee295a4885",
+            "calls": 13,
+            "null": 1
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 305,
+        "C": 305
+      },
+      "coverage": {
+        "native": 3,
+        "indexed": 3,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 3,
+      "unknown": {},
+      "predefined_roots": [],
+      "trace": {
+        "bytes": 570,
+        "sha256": "70f7e74bc2462aad025fe34cfca390d3cd022d2f8791a0d28b335e6fe688af80"
+      },
+      "trace_error": null,
+      "index_records_bytes": 748,
+      "files": {
+        "threshold.prg": {
+          "sha256": "c362b142efc8a15b186afba722b9916b11e19e062d408e45ee0a7ea7a989e2cc",
+          "bytes": 126
+        }
+      },
+      "revision": "dfd92c446b773fd0c9e2c4c2dc3cabc6dd000f00a786d881848b549816ba38f5",
+      "warning_level_at_site": [
+        3
+      ]
+    },
+    "missing-include": {
+      "unit": "failed.prg",
+      "profile": "missing-include",
+      "working_directory": "controle temporário",
+      "options": [
+        "-q0",
+        "-n",
+        "-p<output>/",
+        "-p+",
+        "-gc3",
+        "-o<output>/"
+      ],
+      "rules": "embutidas",
+      "command_line_defines": [],
+      "dynamic_defines": true,
+      "queries": [],
+      "upstream": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "build": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "instrumented_builds": {
+        "B": "3f8f652fd11f54474987248b1596963b41c3d87af8814e9252435dca8b493aff",
+        "C": "d64565a08df5d60dec73cb52d922b294ab779797cc194cc10ec996e0e14146b7"
+      },
+      "configuration_id": "b35525f41f591d6a6a670bb2513f69a0fb209196bb883a01a36cff8a1cb4aa0e",
+      "equivalence": false,
+      "runs": {
+        "A": {
+          "status": 1,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 79,
+              "sha256": "6e98506fc31e9d67cd55222af2292bb020becc7fc211d9e99da183e12095bf8e"
+            },
+            "ppo": {
+              "bytes": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": null
+          },
+          "stderr": "\rfailed.prg(1) Error F0029  Can't open #include file 'up06-missing-include.ch'\n"
+        },
+        "B": {
+          "status": 1,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 79,
+              "sha256": "6e98506fc31e9d67cd55222af2292bb020becc7fc211d9e99da183e12095bf8e"
+            },
+            "ppo": {
+              "bytes": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": null
+          },
+          "stderr": "\rfailed.prg(1) Error F0029  Can't open #include file 'up06-missing-include.ch'\n"
+        },
+        "C": {
+          "status": 1,
+          "channels": {
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stderr": {
+              "bytes": 79,
+              "sha256": "6e98506fc31e9d67cd55222af2292bb020becc7fc211d9e99da183e12095bf8e"
+            },
+            "ppo": {
+              "bytes": 1,
+              "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+            },
+            "ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "c": null
+          },
+          "stderr": "\rfailed.prg(1) Error F0029  Can't open #include file 'up06-missing-include.ch'\n"
+        }
+      },
+      "against_A": {
+        "B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": false
+        },
+        "C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": false
+        }
+      },
+      "same_BC_events": true,
+      "returns": {
+        "B": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 12,
+            "sha256": "fc546769f9262dec97b1b62f2cfe033183282afab99076e0ae5e06742e2ab14a",
+            "calls": 1,
+            "null": 0
+          }
+        },
+        "C": {
+          "initialization": {
+            "bytes": 3,
+            "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+            "calls": 0,
+            "null": 0
+          },
+          "unit": {
+            "bytes": 12,
+            "sha256": "fc546769f9262dec97b1b62f2cfe033183282afab99076e0ae5e06742e2ab14a",
+            "calls": 1,
+            "null": 0
+          }
+        }
+      },
+      "captured_bytes": {
+        "A": 0,
+        "B": 67,
+        "C": 67
+      },
+      "coverage": {
+        "native": 0,
+        "indexed": 0,
+        "missing": 0,
+        "extra": 0,
+        "duplicate_sequences": 0,
+        "same_sequence": true
+      },
+      "origin_exact": 0,
+      "unknown": {},
+      "predefined_roots": [],
+      "trace": {
+        "bytes": 114,
+        "sha256": "5ea145694655ca691f9833a386e1aa011f469d7fe05c15040b55624152fe464b"
+      },
+      "trace_error": null,
+      "index_records_bytes": 3,
+      "files": {
+        "failed.prg": {
+          "sha256": "a2bf78d23fe1743c6bd11f78eebb2dae0c5346b247816e6ce6efd9e962827e38",
+          "bytes": 68
+        }
+      },
+      "revision": "09dcce999995eeb988166d8456aeaf9811a243b7a1e97127a1aa7fc16e8f66a2",
+      "warning_level_at_site": []
+    }
+  },
+  "contrast": {
+    "original": {
+      "status": 1,
+      "diagnostics": [
+        "(118) Error: Error in #if expression"
+      ],
+      "files": {
+        "src/rtl/tgetlist.prg": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+        "include/hbclass.ch": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+        "include/hboo.ch": "8701cf35623e555f11dd5420611800eb532d826ec9b6573b40cb46a78b085170",
+        "include/button.ch": "9256fcb204b196d51b2c344751bc76c9dfe90493978c16551b18413d2823b836",
+        "include/getexit.ch": "0cf86fd7f2ce200375e30339544ef4991c3bffe6de2e4b38247e6d0561633ba5",
+        "include/inkey.ch": "e14db43b3dc9c15e004d82014cd625ef29a21e5868531e512e7098ca7b13e2c8",
+        "include/setcurs.ch": "3be96ae47608ed6ded0a811eef6d99f6519252756e3b3dae167f26f554212ab7",
+        "include/tbrowse.ch": "6b768a9ccb8681eca73e47d10d1b283648e21dc1776ee1aa7b63c4bf986c3033"
+      },
+      "channels": {
+        "tsv": {
+          "bytes": 759367,
+          "sha256": "0aa54cb0779b33ff1d903bcd1fe5a197363f09e2cbe3315ac6ca252e43e03701"
+        },
+        "diagnostics": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ppo": {
+          "bytes": 38998,
+          "sha256": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471"
+        },
+        "ppt": {
+          "bytes": 123997,
+          "sha256": "c354f8bb3ad67b9bc93282317c909929361a2aab0d25d28f2155522eccfb3ae0"
+        }
+      },
+      "same_as_A": {
+        "ppo": false,
+        "ppt": false
+      }
+    },
+    "threshold": {
+      "status": 1,
+      "diagnostics": [
+        "(1) Error: Error in #if expression"
+      ],
+      "files": {
+        "threshold.prg": "c362b142efc8a15b186afba722b9916b11e19e062d408e45ee0a7ea7a989e2cc"
+      },
+      "channels": {
+        "tsv": {
+          "bytes": 771,
+          "sha256": "e59f66ea1a2738c58e723df1b609a77a2bfa8b64a06a22c5c65f8632baac10b5"
+        },
+        "diagnostics": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ppo": {
+          "bytes": 44,
+          "sha256": "9f833ed9562ce83f497a327334493fc1f60bedc1b8c89ca049f56ca1314f8cf4"
+        },
+        "ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "same_as_A": {
+        "ppo": false,
+        "ppt": true
+      }
+    },
+    "up05": {
+      "same_probe_status": true,
+      "same_probe_diagnostics": true,
+      "same_probe_channels": {
+        "tsv": true,
+        "diagnostics": true,
+        "ppo": true,
+        "ppt": true
+      },
+      "same_official_channels": {
+        "ppo": true,
+        "ppt": true
+      }
+    },
+    "threshold_branches": {
+      "threshold-w2": [
+        "abaixo"
+      ],
+      "threshold-w3": [
+        "limiar"
+      ]
+    },
+    "threshold_isolated": true,
+    "real_raw_variation": {
+      "stdout": false,
+      "stderr": false,
+      "ppo": true,
+      "ppt": true,
+      "c": false
+    },
+    "real_w2_w3_first_difference": {
+      "ppo": 10436,
+      "ppt": 3536
+    },
+    "legacy_bytes_match_w3": {
+      "ppo": true,
+      "ppt": true
+    }
+  },
+  "queries": {
+    "examples": {
+      "original": {
+        "prg": {
+          "direct": {
+            "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+            "case": "original",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "original",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 7,
+            "type": 21,
+            "hex": "48424765744c697374",
+            "value": "HBGetList",
+            "origin": {
+              "path": "src/rtl/tgetlist.prg",
+              "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+              "range": [
+                2652,
+                2661
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3536,
+              "root": 3532,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 3532,
+                  "to": 3534,
+                  "expansion": 1,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                },
+                {
+                  "kind": "copy",
+                  "from": 3534,
+                  "to": 3536,
+                  "expansion": 2,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "original",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              7,
+              10,
+              80,
+              2724,
+              2752,
+              2759,
+              3081,
+              3088,
+              3106,
+              3113,
+              3131,
+              3138,
+              3182,
+              3189,
+              3506,
+              3513,
+              4390,
+              4397,
+              4545,
+              4552,
+              4808,
+              4815,
+              4947,
+              4954,
+              5318,
+              5325,
+              5369,
+              5376,
+              5398,
+              5405,
+              5446,
+              5453,
+              5495,
+              5502,
+              5543,
+              5550,
+              5637,
+              5644,
+              5728,
+              5735,
+              5776,
+              5783,
+              5831,
+              5838,
+              6255,
+              6262,
+              7147,
+              7154,
+              7301,
+              7308,
+              7567,
+              7574,
+              8002,
+              8009,
+              8377,
+              8384,
+              8823,
+              8830,
+              9147,
+              9154,
+              9580,
+              9587,
+              9723,
+              9730,
+              9834,
+              9841
+            ],
+            "count": 66,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        },
+        "ch": {
+          "direct": {
+            "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+            "case": "original",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "original",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 6,
+            "type": 21,
+            "hex": "5f48425f434c415353",
+            "value": "_HB_CLASS",
+            "origin": {
+              "path": "include/hbclass.ch",
+              "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+              "range": [
+                10215,
+                10224
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3535,
+              "root": 457,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 457,
+                  "to": 3535,
+                  "expansion": 2
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "original",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              6
+            ],
+            "count": 1,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        }
+      },
+      "w2": {
+        "prg": {
+          "direct": {
+            "configuration_id": "653e9f1f6c0fc0aec50b3008ddfba8316d290caf0965f8683abaa2ea5529a84c",
+            "case": "w2",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w2",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 7,
+            "type": 21,
+            "hex": "48424765744c697374",
+            "value": "HBGetList",
+            "origin": {
+              "path": "src/rtl/tgetlist.prg",
+              "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+              "range": [
+                2652,
+                2661
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3536,
+              "root": 3532,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 3532,
+                  "to": 3534,
+                  "expansion": 1,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                },
+                {
+                  "kind": "copy",
+                  "from": 3534,
+                  "to": 3536,
+                  "expansion": 2,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "653e9f1f6c0fc0aec50b3008ddfba8316d290caf0965f8683abaa2ea5529a84c",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w2",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              7,
+              10,
+              80,
+              2724,
+              2752,
+              2759,
+              3081,
+              3088,
+              3106,
+              3113,
+              3131,
+              3138,
+              3182,
+              3189,
+              3506,
+              3513,
+              4390,
+              4397,
+              4545,
+              4552,
+              4808,
+              4815,
+              4947,
+              4954,
+              5318,
+              5325,
+              5369,
+              5376,
+              5398,
+              5405,
+              5446,
+              5453,
+              5495,
+              5502,
+              5543,
+              5550,
+              5637,
+              5644,
+              5728,
+              5735,
+              5776,
+              5783,
+              5831,
+              5838,
+              6255,
+              6262,
+              7147,
+              7154,
+              7301,
+              7308,
+              7567,
+              7574,
+              8002,
+              8009,
+              8377,
+              8384,
+              8823,
+              8830,
+              9147,
+              9154,
+              9580,
+              9587,
+              9723,
+              9730,
+              9834,
+              9841
+            ],
+            "count": 66,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        },
+        "ch": {
+          "direct": {
+            "configuration_id": "653e9f1f6c0fc0aec50b3008ddfba8316d290caf0965f8683abaa2ea5529a84c",
+            "case": "w2",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w2",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 6,
+            "type": 21,
+            "hex": "5f48425f434c415353",
+            "value": "_HB_CLASS",
+            "origin": {
+              "path": "include/hbclass.ch",
+              "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+              "range": [
+                10215,
+                10224
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3535,
+              "root": 457,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 457,
+                  "to": 3535,
+                  "expansion": 2
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "653e9f1f6c0fc0aec50b3008ddfba8316d290caf0965f8683abaa2ea5529a84c",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w2",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              6
+            ],
+            "count": 1,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        }
+      },
+      "w3": {
+        "prg": {
+          "direct": {
+            "configuration_id": "60cfdd9312a07d9c4f50a6cc75dde9801eb07e8fc2f0a2e0d313700292c472c9",
+            "case": "w3",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w3",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 7,
+            "type": 21,
+            "hex": "48424765744c697374",
+            "value": "HBGetList",
+            "origin": {
+              "path": "src/rtl/tgetlist.prg",
+              "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+              "range": [
+                2652,
+                2661
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3536,
+              "root": 3532,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 3532,
+                  "to": 3534,
+                  "expansion": 1,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                },
+                {
+                  "kind": "copy",
+                  "from": 3534,
+                  "to": 3536,
+                  "expansion": 2,
+                  "marker": "ClassName",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "60cfdd9312a07d9c4f50a6cc75dde9801eb07e8fc2f0a2e0d313700292c472c9",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w3",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              7,
+              10,
+              80,
+              2724,
+              2752,
+              2759,
+              3081,
+              3088,
+              3106,
+              3113,
+              3131,
+              3138,
+              3182,
+              3189,
+              3506,
+              3513,
+              4390,
+              4397,
+              4545,
+              4552,
+              4808,
+              4815,
+              4947,
+              4954,
+              5318,
+              5325,
+              5369,
+              5376,
+              5398,
+              5405,
+              5446,
+              5453,
+              5495,
+              5502,
+              5543,
+              5550,
+              5637,
+              5644,
+              5728,
+              5735,
+              5776,
+              5783,
+              5831,
+              5838,
+              6255,
+              6262,
+              7147,
+              7154,
+              7301,
+              7308,
+              7567,
+              7574,
+              8002,
+              8009,
+              8377,
+              8384,
+              8823,
+              8830,
+              9147,
+              9154,
+              9580,
+              9587,
+              9723,
+              9730,
+              9834,
+              9841
+            ],
+            "count": 66,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        },
+        "ch": {
+          "direct": {
+            "configuration_id": "60cfdd9312a07d9c4f50a6cc75dde9801eb07e8fc2f0a2e0d313700292c472c9",
+            "case": "w3",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w3",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "seq": 6,
+            "type": 21,
+            "hex": "5f48425f434c415353",
+            "value": "_HB_CLASS",
+            "origin": {
+              "path": "include/hbclass.ch",
+              "sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+              "range": [
+                10215,
+                10224
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 3535,
+              "root": 457,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 457,
+                  "to": 3535,
+                  "expansion": 2
+                }
+              ]
+            }
+          },
+          "inverse": {
+            "configuration_id": "60cfdd9312a07d9c4f50a6cc75dde9801eb07e8fc2f0a2e0d313700292c472c9",
+            "unit": "src/rtl/tgetlist.prg",
+            "profile": "w3",
+            "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+            "status": "vinculos",
+            "sequences": [
+              6
+            ],
+            "count": 1,
+            "may_miss_links": true,
+            "unassigned_keywords": 75,
+            "native_keywords": 3150,
+            "interval_evidence": [
+              "intervalo_nativo_de_entrada"
+            ],
+            "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+          }
+        }
+      }
+    },
+    "negative_and_regression": {
+      "absent": {
+        "status": "insuficiente",
+        "reason": "unidade_ou_perfil_ausente"
+      },
+      "failed": {
+        "status": "insuficiente",
+        "reason": "falha_de_processamento",
+        "process_status": 1
+      },
+      "wrong_revision": {
+        "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+        "unit": "src/rtl/tgetlist.prg",
+        "profile": "original",
+        "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+        "status": "insuficiente",
+        "sequences": [],
+        "count": 0,
+        "may_miss_links": true,
+        "unassigned_keywords": 75,
+        "native_keywords": 3150,
+        "reason": "revisao_errada",
+        "observed_sha256": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968"
+      },
+      "sem_identidade_no_retorno": {
+        "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+        "case": "original",
+        "unit": "src/rtl/tgetlist.prg",
+        "profile": "original",
+        "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+        "status": "insuficiente",
+        "seq": 2,
+        "type": 21,
+        "hex": "6c696e65",
+        "value": "line",
+        "origin": null,
+        "reason": "sem_identidade_no_retorno",
+        "identity": {
+          "output": 0,
+          "root": 0,
+          "edges": []
+        }
+      },
+      "raiz_sem_coordenada_fisica": {
+        "configuration_id": "790a655e19b1215a8fad7d4c0b3ecb11fdea0f5da145238b5ed6b232d44f1b5d",
+        "case": "original",
+        "unit": "src/rtl/tgetlist.prg",
+        "profile": "original",
+        "revision": "81fc29e1a02da55854ba77489b922e73a5b2d4ab6c0702c32d1f555dde86aae1",
+        "status": "insuficiente",
+        "seq": 176,
+        "type": 21,
+        "hex": "48424765744c6973745f526561644d6f64616c",
+        "value": "HBGetList_ReadModal",
+        "origin": null,
+        "reason": "raiz_sem_coordenada_fisica",
+        "identity": {
+          "output": 3764,
+          "root": 3763,
+          "edges": [
+            {
+              "kind": "copy",
+              "from": 3763,
+              "to": 3764,
+              "expansion": 32,
+              "marker": "FuncName",
+              "occurrence": 1
+            }
+          ]
+        }
+      },
+      "omission": {
+        "status": "insuficiente",
+        "reason": "paridade_insuficiente"
+      },
+      "missing_parity": {
+        "status": "insuficiente",
+        "reason": "paridade_insuficiente"
+      },
+      "QOut-17": {
+        "unit": "survivor.prg",
+        "profile": [],
+        "revision": "417b9c15aec47931ca9b308718fa081ff551a421409b4bdba9e0dcf786f9680c",
+        "status": "vinculos",
+        "sequences": [
+          17
+        ],
+        "count": 1,
+        "may_miss_links": true,
+        "unassigned_keywords": 2,
+        "native_keywords": 40,
+        "interval_evidence": [
+          "intervalo_nativo_de_entrada"
+        ],
+        "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+      },
+      "QOut-30": {
+        "unit": "survivor.prg",
+        "profile": [],
+        "revision": "417b9c15aec47931ca9b308718fa081ff551a421409b4bdba9e0dcf786f9680c",
+        "status": "vinculos",
+        "sequences": [
+          30
+        ],
+        "count": 1,
+        "may_miss_links": true,
+        "unassigned_keywords": 2,
+        "native_keywords": 40,
+        "interval_evidence": [
+          "intervalo_nativo_de_entrada"
+        ],
+        "universe": "HB_PP_TOKEN_KEYWORD entregues nesta execução da configuração"
+      }
+    }
+  }
+}

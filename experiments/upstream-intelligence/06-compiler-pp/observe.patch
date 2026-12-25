@@ -1,0 +1,40 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -1940,4 +1940,6 @@
+ }
+
++#include "observe.inc"
++
+ static PHB_PP_FILE hb_pp_FileNew( PHB_PP_STATE pState, const char * szFileName,
+                                   HB_BOOL fSysFile, HB_BOOL * pfNested,
+@@ -2056,4 +2058,5 @@
+    pFile = ( PHB_PP_FILE ) hb_xgrabz( sizeof( HB_PP_FILE ) );
+
++   up06_file( "opened", szFileName );
+    pFile->szFileName = hb_strdup( szFileName );
+    pFile->file_in = file_in;
+@@ -2441,5 +2444,13 @@
+
+    if( pState->pSwitchFunc )
++   {
+       fError = ( pState->pSwitchFunc )( pState->cargo, szSwitch, piValue, HB_FALSE );
++      fprintf( up06_stream(), "query\t%s\t%d\t%s\t%d",
++               pState->pFile ? pState->pFile->szFileName : "-",
++               pState->pFile ? pState->pFile->iCurrentLine : 0, szSwitch, fError );
++      if( ! fError )
++         fprintf( up06_stream(), "\t%d", *piValue );
++      fputc( '\n', up06_stream() );
++   }
+
+    if( fError )
+@@ -5564,2 +5575,3 @@
+-   return pState->pTokenOut;
++   up06_return( pState->pTokenOut );
++   return pState->pTokenOut;
+ }
+@@ -5846,4 +5858,5 @@
+    pState->fError = HB_FALSE;
+
++   up06_file( "unit", szFileName );
+    pState->pFile = hb_pp_FileNew( pState, szFileName, HB_FALSE, NULL,
+                                   file_in, fSearchPath, NULL, HB_FALSE );

@@ -1,0 +1,14 @@
+{
+  "runs": 2,
+  "identical": true,
+  "sha256": [
+    "bb8410d27ed073d8ee247b9f029f003ec63b0df36117927a1d3610ee6172ca78",
+    "bb8410d27ed073d8ee247b9f029f003ec63b0df36117927a1d3610ee6172ca78"
+  ],
+  "index": {
+    "bytes": 3386975,
+    "sha256": "1555069167c1ba6def68d7a781960d5b5177e3fbfdf5061e2c3b0564ebfdf8bf"
+  },
+  "materialized_bytes": 3426255,
+  "ignored_files_checked": 869
+}
