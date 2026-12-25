@@ -1,0 +1,5 @@
+FUNCTION RepeatName()
+   RETURN 1
+
+PROCEDURE RepeatName
+   RETURN

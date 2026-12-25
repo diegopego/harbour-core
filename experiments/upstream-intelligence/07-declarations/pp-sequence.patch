@@ -1,0 +1,33 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -5582,7 +5582,7 @@
+ /*
+  * get preprocessed token
+  */
+-PHB_PP_TOKEN hb_pp_tokenGet( PHB_PP_STATE pState )
++PHB_PP_TOKEN up07_pp_get( PHB_PP_STATE pState, unsigned long * sequence )
+ {
+    pState->fError = HB_FALSE;
+
+@@ -5629,9 +5629,21 @@
+
+    if( pState->pTokenOut )
+       up03_output( pState->pTokenOut );
++   {
++      static unsigned long returned;
++      if( pState->pTokenOut )
++         ++returned;
++      if( sequence )
++         *sequence = pState->pTokenOut ? returned : 0;
++   }
+    up06_return( pState->pTokenOut );
+    return pState->pTokenOut;
++}
++
++PHB_PP_TOKEN hb_pp_tokenGet( PHB_PP_STATE pState )
++{
++   return up07_pp_get( pState, NULL );
+ }
+
+
+ /*

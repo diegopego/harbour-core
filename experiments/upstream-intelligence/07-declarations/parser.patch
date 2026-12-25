@@ -1,0 +1,48 @@
+--- a/harbour.y
++++ b/harbour.y
+@@ -1,4 +1,7 @@
+ %define api.pure
++%locations
++%define api.location.type {UP07_LOCATION}
++%code requires { #include "native.h" }
+ %parse-param { PHB_COMP pComp }
+ %lex-param   { PHB_COMP pComp }
+ %define api.prefix {hb_comp_yy}
+@@ -166,8 +169,8 @@
+ /* This must be placed after the above union - the union is
+  * typedef-ined to YYSTYPE
+  */
+-extern int  yylex( YYSTYPE *, HB_COMP_DECL );    /* main lex token function, called by yyparse() */
+-extern void yyerror( HB_COMP_DECL, const char * );     /* parsing error management function */
++extern int  yylex( YYSTYPE *, YYLTYPE *, HB_COMP_DECL );    /* main lex token function, called by yyparse() */
++extern void yyerror( YYLTYPE *, HB_COMP_DECL, const char * );     /* parsing error management function */
+ %}
+
+
+@@ -326,10 +329,10 @@
+                     $5.dealloc = HB_FALSE; }
+            ;
+
+-Function   : FUNCTION  IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ); } Crlf
+-           | PROCEDURE IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ); } Crlf
+-           | FUNCTION  IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0 ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; } '(' Params ')' Crlf
+-           | PROCEDURE IdentName { hb_compFunctionAdd( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;} '(' Params ')' Crlf
++Function   : FUNCTION  IdentName { up07_function( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0, @2.first == @2.last ? @2.first : 0 ); } Crlf
++           | PROCEDURE IdentName { up07_function( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE, @2.first == @2.last ? @2.first : 0 ); } Crlf
++           | FUNCTION  IdentName { up07_function( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, 0, @2.first == @2.last ? @2.first : 0 ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER; } '(' Params ')' Crlf
++           | PROCEDURE IdentName { up07_function( HB_COMP_PARAM, $2, ( HB_SYMBOLSCOPE ) $1, HB_FUNF_PROCEDURE, @2.first == @2.last ? @2.first : 0 ); HB_COMP_PARAM->iVarScope = HB_VSCOMP_PARAMETER;} '(' Params ')' Crlf
+            ;
+
+ Params     : /*no parameters */ { $$ = 0; }
+@@ -2980,8 +2983,9 @@
+    return fUnclosed;
+ }
+
+-void yyerror( HB_COMP_DECL, const char * s )
+-{
++void yyerror( YYLTYPE * location, HB_COMP_DECL, const char * s )
++{
++   HB_SYMBOL_UNUSED( location );
+    if( ! HB_COMP_PARAM->pLex->lasttok || HB_COMP_PARAM->pLex->lasttok[ 0 ] == '\n' )
+    {
+       if( HB_COMP_PARAM->iErrorCount == 0 || ! hb_pp_eof( HB_COMP_PARAM->pLex->pPP ) )

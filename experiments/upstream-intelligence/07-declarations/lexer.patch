@@ -1,0 +1,108 @@
+--- a/complex.c
++++ b/complex.c
+@@ -508,9 +508,8 @@
+    return HB_COMP_PARAM->pLex->iState;
+ }
+
+-extern int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL );
+-
+-int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
++static int up07_lex_native( YYSTYPE * yylval_ptr, HB_COMP_DECL,
++                             unsigned long * sequence, const char ** name )
+ {
+    PHB_COMP_LEX pLex = HB_COMP_PARAM->pLex;
+    PHB_PP_TOKEN pToken;
+@@ -539,7 +538,7 @@
+       }
+    }
+
+-   pToken = hb_pp_tokenGet( pLex->pPP );
++   pToken = up07_pp_get( pLex->pPP, sequence );
+
+    if( pLex->fEol )
+    {
+@@ -853,6 +852,7 @@
+          iType = hb_comp_keywordType( pToken );
+          pLex->lasttok = yylval_ptr->string =
+                               hb_comp_tokenIdentifer( HB_COMP_PARAM, pToken );
++         *name = yylval_ptr->string;
+          switch( iType )
+          {
+             case FUNCTION:
+@@ -1169,13 +1169,14 @@
+                         return WHILE;
+                      }
+                      /* DO identifier [WITH <args>] */
+-                     pToken = hb_pp_tokenGet( pLex->pPP );
++                     pToken = up07_pp_get( pLex->pPP, sequence );
+                      /* do not upper next token for case sensitive file systems */
+                      #if 0
+                      hb_pp_tokenUpper( pToken );
+                      #endif
+                      pLex->lasttok = yylval_ptr->string =
+                               hb_comp_tokenIdentifer( HB_COMP_PARAM, pToken );
++                     *name = yylval_ptr->string;
+                      pLex->iState = IDENTIFIER;
+                      return DOIDENT;
+                   }
+@@ -1398,6 +1399,21 @@
+    }
+ }
+
++int hb_comp_yylex( YYSTYPE * value, HB_COMP_YYLTYPE * location, HB_COMP_DECL )
++{
++   unsigned long sequence = 0;
++   const char * name = NULL;
++   int token = up07_lex_native( value, HB_COMP_PARAM, &sequence, &name );
++
++   /* ParserRun has no Bison location and emits no parser delivery. */
++   if( location )
++   {
++      location->first = location->last = sequence;
++      up07_lex( sequence, token, name, token == IDENTIFIER );
++   }
++   return token;
++}
++
+ void hb_compParserRun( HB_COMP_DECL )
+ {
+    YYSTYPE yylval;
+@@ -1413,14 +1429,14 @@
+       }
+       else
+       {
+-         iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++         iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+          if( iToken == 0 )
+             break;
+          if( iToken == DOIDENT )
+             hb_compModuleAdd( HB_COMP_PARAM, yylval.string, HB_FALSE );
+          else if( iToken == PROCREQ )
+          {
+-            iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++            iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+             if( iToken == LITERAL )
+             {
+                const char * szFile, * szExt = NULL;
+@@ -1429,10 +1445,10 @@
+                   szFile = hb_compIdentifierNew( HB_COMP_PARAM, yylval.valChar.string, HB_IDENT_FREE );
+                else
+                   szFile = yylval.valChar.string;
+-               iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++               iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+                if( iToken == '+' )
+                {
+-                  iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++                  iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+                   if( iToken == LITERAL )
+                   {
+                      if( yylval.valChar.dealloc )
+@@ -1440,7 +1456,7 @@
+                      else
+                         szExt = yylval.valChar.string;
+                   }
+-                  iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++                  iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+                }
+                if( iToken == ')' )
+                {

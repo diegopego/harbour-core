@@ -1,0 +1,31 @@
+{
+  "direct.prg/direto": [
+    ["BEFORE", "BEFORE", "PROCEDURE", 1, "direct.prg", 1, 11, "Before", "direta"],
+    ["MIXED", "MIXED", "FUNCTION", 1, "direct.prg", 5, 10, "MiXeD", "direta"],
+    ["AFTER", "AFTER", "PROCEDURE", 2, "direct.prg", 11, 18, "After", "direta"],
+    ["STEP", "STEP", "FUNCTION", 2, "direct.prg", 15, 17, "sTeP", "direta"],
+    ["STARTUP", "STARTUP$", "PROCEDURE", 8, "direct.prg", 18, 16, "StartUp", "direta"]
+  ],
+  "translated.prg/traduzido": [
+    ["ARGNAME", "ARGNAME", "FUNCTION", 1, "translated.prg", 3, 6, "ArgName", "argumento"],
+    ["LITNAME", "LITNAME", "PROCEDURE", 1, "names.ch", 2, 39, "LitName", "literal"]
+  ],
+  "translated.prg/edita-prg": [
+    ["NEWNAME", "NEWNAME", "FUNCTION", 1, "translated.prg", 3, 6, "NewName", "argumento"],
+    ["LITNAME", "LITNAME", "PROCEDURE", 1, "names.ch", 2, 39, "LitName", "literal"]
+  ],
+  "translated.prg/edita-ch": [
+    ["ARGNAME", "ARGNAME", "FUNCTION", 1, "translated.prg", 3, 6, "ArgName", "argumento"],
+    ["ALTNAME", "ALTNAME", "PROCEDURE", 1, "names.ch", 2, 39, "AltName", "literal"]
+  ],
+  "src/rtl/alert.prg/original": [
+    ["ALERT", "ALERT", "FUNCTION", 1, "src/rtl/alert.prg", 28, 10, "Alert", "direta"],
+    ["HB_ALERT", "HB_ALERT", "FUNCTION", 1, "src/rtl/alert.prg", 85, 10, "hb_Alert", "direta"],
+    ["__NONOALERT", "__NONOALERT", "PROCEDURE", 1, "src/rtl/alert.prg", 157, 11, "__NoNoAlert", "direta"]
+  ],
+  "src/rtl/alert.prg/clp-undoc": "src/rtl/alert.prg/original",
+  "src/rtl/alert.prg/sem-clp-undoc": [
+    ["ALERT", "ALERT", "FUNCTION", 1, "src/rtl/alert.prg", 28, 10, "Alert", "direta"],
+    ["HB_ALERT", "HB_ALERT", "FUNCTION", 1, "src/rtl/alert.prg", 85, 10, "hb_Alert", "direta"]
+  ]
+}
