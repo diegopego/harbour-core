@@ -1,0 +1,234 @@
+{
+  "vinculos": {
+    "ALERT cMessage": [
+      [
+        47,
+        22,
+        "R"
+      ],
+      [
+        51,
+        4,
+        "W"
+      ],
+      [
+        51,
+        25,
+        "R"
+      ],
+      [
+        80,
+        23,
+        "R"
+      ]
+    ],
+    "HB_ALERT cMessage": [
+      [
+        111,
+        7,
+        "W"
+      ],
+      [
+        113,
+        10,
+        "?"
+      ],
+      [
+        116,
+        7,
+        "W"
+      ],
+      [
+        118,
+        7,
+        "W"
+      ],
+      [
+        123,
+        7,
+        "W"
+      ],
+      [
+        153,
+        23,
+        "R"
+      ]
+    ],
+    "ALERT cColorHigh": [
+      [
+        55,
+        7,
+        "W"
+      ],
+      [
+        58,
+        7,
+        "W"
+      ],
+      [
+        80,
+        57,
+        "R"
+      ]
+    ],
+    "HB_ALERT cColorHigh": [
+      [
+        128,
+        7,
+        "W"
+      ],
+      [
+        131,
+        7,
+        "W"
+      ],
+      [
+        153,
+        57,
+        "R"
+      ]
+    ],
+    "ALERT nPos": [
+      [
+        59,
+        17,
+        "W"
+      ],
+      [
+        60,
+        33,
+        "R"
+      ],
+      [
+        60,
+        70,
+        "R"
+      ]
+    ]
+  },
+  "funcoes": {
+    "original": {
+      "ReadModal": [
+        {
+          "arquivo": "src/rtl/tgetlist.prg",
+          "bytes": [
+            2652,
+            2661
+          ],
+          "linha": 71,
+          "coluna": 14
+        },
+        {
+          "arquivo": "include/hbclass.ch",
+          "bytes": [
+            5563,
+            5564
+          ],
+          "linha": 128,
+          "coluna": 74
+        },
+        {
+          "arquivo": "src/rtl/tgetlist.prg",
+          "bytes": [
+            2754,
+            2763
+          ],
+          "linha": 78,
+          "coluna": 11
+        }
+      ],
+      "inversa_CH": 31,
+      "inversa_implementacao": "sem_registro_observado"
+    },
+    "sem-c53": {
+      "ReadModal": [
+        {
+          "arquivo": "src/rtl/tgetlist.prg",
+          "bytes": [
+            2652,
+            2661
+          ],
+          "linha": 71,
+          "coluna": 14
+        },
+        {
+          "arquivo": "include/hbclass.ch",
+          "bytes": [
+            5563,
+            5564
+          ],
+          "linha": 128,
+          "coluna": 74
+        },
+        {
+          "arquivo": "src/rtl/tgetlist.prg",
+          "bytes": [
+            2836,
+            2845
+          ],
+          "linha": 80,
+          "coluna": 11
+        }
+      ],
+      "inversa_CH": 23,
+      "inversa_implementacao": "sem_registro_observado"
+    }
+  },
+  "controles": {
+    "fora_dos_dados": [
+      "insuficiente",
+      "arquivo_fora_dos_dados"
+    ],
+    "sem_perfil": [
+      "insuficiente",
+      "perfil_ausente"
+    ],
+    "fora_do_alvo": [
+      "insuficiente",
+      "sem_ocorrencia_observada"
+    ],
+    "fora_do_intervalo": [
+      "insuficiente",
+      "posicao_invalida"
+    ],
+    "unidade_invalida": [
+      "insuficiente",
+      "unidade_invalida_ou_sem_paridade"
+    ],
+    "prg_alterado": [
+      "insuficiente",
+      "checkout_divergente_ou_indisponivel"
+    ],
+    "include_alterado": [
+      "insuficiente",
+      "checkout_divergente_ou_indisponivel"
+    ],
+    "include_ausente": [
+      "insuficiente",
+      "checkout_divergente_ou_indisponivel"
+    ],
+    "registro_removido": [
+      "insuficiente",
+      "integridade_dos_dados"
+    ]
+  },
+  "bordas": {
+    "duas_expansoes": [
+      2,
+      1,
+      2
+    ],
+    "fusao": [
+      3,
+      3,
+      2
+    ],
+    "origem_parcial_com_vinculo": true,
+    "modo_historico": "historico",
+    "perfis_isolados": [
+      "original",
+      "renomeado"
+    ],
+    "utf8_tab_crlf": true
+  }
+}

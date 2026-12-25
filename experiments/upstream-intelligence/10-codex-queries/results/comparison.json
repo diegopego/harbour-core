@@ -1,0 +1,665 @@
+[
+  {
+    "pergunta": "Em src/rtl/alert.prg original, liste a declaração e os usos com papéis de cMessage em ALERT, a partir de 28:17.",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "usos observados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-iw",
+        "cMessage",
+        "src/rtl/alert.prg"
+      ],
+      "exit": 0,
+      "bytes_stdout": 397,
+      "candidatos": 12,
+      "pertinentes": 4,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 9,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 9,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/alert.prg:28:17:cMessage",
+        "src/rtl/alert.prg:47:22:cMessage",
+        "src/rtl/alert.prg:51:4:cMessage"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "uses",
+        "src/rtl/alert.prg",
+        "--at",
+        "28",
+        "17",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 736,
+      "candidatos": 4,
+      "pertinentes": 4,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 9,
+      "fatos_comprovados": 9,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/alert.prg / original [09] sha256_conferido",
+        "  declaracao PARAMETER ALERT | cMessage src/rtl/alert.prg:28:17 [765,773) → 1"
+      ]
+    }
+  },
+  {
+    "pergunta": "Em src/rtl/alert.prg original, liste a declaração e os usos com papéis de cMessage em HB_ALERT, a partir de 87:10.",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "usos observados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-iw",
+        "cMessage",
+        "src/rtl/alert.prg"
+      ],
+      "exit": 0,
+      "bytes_stdout": 397,
+      "candidatos": 12,
+      "pertinentes": 6,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 12,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 12,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 1,
+      "amostra_stdout": [
+        "src/rtl/alert.prg:28:17:cMessage",
+        "src/rtl/alert.prg:47:22:cMessage",
+        "src/rtl/alert.prg:51:4:cMessage"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "uses",
+        "src/rtl/alert.prg",
+        "--at",
+        "87",
+        "10",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 849,
+      "candidatos": 6,
+      "pertinentes": 6,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 12,
+      "fatos_comprovados": 12,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 1,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/alert.prg / original [09] sha256_conferido",
+        "  declaracao LOCAL HB_ALERT | cMessage src/rtl/alert.prg:87:10 [2330,2338) → 1"
+      ]
+    }
+  },
+  {
+    "pergunta": "Em src/rtl/alert.prg original, liste a declaração e os usos com papéis de nPos em ALERT, a partir de 60:70.",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "usos observados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-iw",
+        "nPos",
+        "src/rtl/alert.prg"
+      ],
+      "exit": 0,
+      "bytes_stdout": 235,
+      "candidatos": 8,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 7,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 7,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/alert.prg:33:10:nPos",
+        "src/rtl/alert.prg:59:17:nPos",
+        "src/rtl/alert.prg:60:33:nPos"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "uses",
+        "src/rtl/alert.prg",
+        "--at",
+        "60",
+        "70",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 646,
+      "candidatos": 3,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 7,
+      "fatos_comprovados": 7,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/alert.prg / original [09] sha256_conferido",
+        "  uso R ALERT | nPos src/rtl/alert.prg:60:70 [1559,1563) → 1"
+      ]
+    }
+  },
+  {
+    "pergunta": "Quais fragmentos compõem HBGETLIST_READMODAL em src/rtl/tgetlist.prg no perfil original?",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "fragmentos ordenados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-i",
+        "-e",
+        "\\b(?:HBGetList_ReadModal|HBGetList|ReadModal)\\b",
+        "-e",
+        "#xtranslate __HB_CLS_MTHNAME.*<ClassName>_<MethodName>",
+        "src/rtl/tgetlist.prg",
+        "include/hbclass.ch"
+      ],
+      "exit": 0,
+      "bytes_stdout": 1594,
+      "candidatos": 40,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 4,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 4,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/tgetlist.prg:2:4:HBGetList",
+        "src/rtl/tgetlist.prg:71:14:HBGetList",
+        "src/rtl/tgetlist.prg:78:11:ReadModal"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "fun",
+        "src/rtl/tgetlist.prg",
+        "HBGETLIST_READMODAL",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 425,
+      "candidatos": 3,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 4,
+      "fatos_comprovados": 4,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/tgetlist.prg / original [08] sha256_conferido",
+        "  HBGETLIST_READMODAL FUNCTION (composta_completa) | HBGetList src/rtl/tgetlist.prg:71:14 [2652,2661) + _ include/hbclass.ch:128:74 [5563,5564) + ReadModal src/rtl/tgetlist.prg:78:11 [2754,2763)"
+      ]
+    }
+  },
+  {
+    "pergunta": "Quais registros usam o sublinhado de include/hbclass.ch:128:74 em src/rtl/tgetlist.prg no perfil original?",
+    "unidade_candidatos": [
+      "candidatos METHOD e regra",
+      "registros observados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-i",
+        "-e",
+        "^\\s*METHOD\\s+\\w+",
+        "-e",
+        "#xtranslate __HB_CLS_MTHNAME.*<ClassName>_<MethodName>",
+        "src/rtl/tgetlist.prg",
+        "include/hbclass.ch"
+      ],
+      "exit": 0,
+      "bytes_stdout": 3173,
+      "candidatos": 68,
+      "pertinentes": 32,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 31,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 31,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/tgetlist.prg:78:1:   METHOD ReadModal",
+        "src/rtl/tgetlist.prg:80:1:   METHOD ReadModal",
+        "src/rtl/tgetlist.prg:82:1:   METHOD Settle"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "origin",
+        "include/hbclass.ch",
+        "--at",
+        "128",
+        "74",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 3131,
+      "candidatos": 31,
+      "pertinentes": 31,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 31,
+      "fatos_comprovados": 31,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/tgetlist.prg / original [08] sha256_conferido",
+        "  HBGETLIST_READMODAL FUNCTION (composta_completa) | _ include/hbclass.ch:128:74 [5563,5564)"
+      ]
+    }
+  },
+  {
+    "pergunta": "Quais fragmentos compõem HBGETLIST_READMODAL em src/rtl/tgetlist.prg no perfil sem-c53?",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "fragmentos ordenados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-i",
+        "-e",
+        "\\b(?:HBGetList_ReadModal|HBGetList|ReadModal)\\b",
+        "-e",
+        "#xtranslate __HB_CLS_MTHNAME.*<ClassName>_<MethodName>",
+        "src/rtl/tgetlist.prg",
+        "include/hbclass.ch"
+      ],
+      "exit": 0,
+      "bytes_stdout": 1594,
+      "candidatos": 40,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 4,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 4,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/tgetlist.prg:2:4:HBGetList",
+        "src/rtl/tgetlist.prg:71:14:HBGetList",
+        "src/rtl/tgetlist.prg:78:11:ReadModal"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "fun",
+        "src/rtl/tgetlist.prg",
+        "HBGETLIST_READMODAL",
+        "--profile",
+        "sem-c53"
+      ],
+      "exit": 0,
+      "bytes_stdout": 424,
+      "candidatos": 3,
+      "pertinentes": 3,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 4,
+      "fatos_comprovados": 4,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/tgetlist.prg / sem-c53 [08] sha256_conferido",
+        "  HBGETLIST_READMODAL FUNCTION (composta_completa) | HBGetList src/rtl/tgetlist.prg:71:14 [2652,2661) + _ include/hbclass.ch:128:74 [5563,5564) + ReadModal src/rtl/tgetlist.prg:80:11 [2836,2845)"
+      ]
+    }
+  },
+  {
+    "pergunta": "Quais registros usam o sublinhado de include/hbclass.ch:128:74 em src/rtl/tgetlist.prg no perfil sem-c53?",
+    "unidade_candidatos": [
+      "candidatos METHOD e regra",
+      "registros observados"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-i",
+        "-e",
+        "^\\s*METHOD\\s+\\w+",
+        "-e",
+        "#xtranslate __HB_CLS_MTHNAME.*<ClassName>_<MethodName>",
+        "src/rtl/tgetlist.prg",
+        "include/hbclass.ch"
+      ],
+      "exit": 0,
+      "bytes_stdout": 3173,
+      "candidatos": 68,
+      "pertinentes": 24,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 23,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 23,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "src/rtl/tgetlist.prg:78:1:   METHOD ReadModal",
+        "src/rtl/tgetlist.prg:80:1:   METHOD ReadModal",
+        "src/rtl/tgetlist.prg:82:1:   METHOD Settle"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "origin",
+        "include/hbclass.ch",
+        "--at",
+        "128",
+        "74",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--profile",
+        "sem-c53"
+      ],
+      "exit": 0,
+      "bytes_stdout": 2373,
+      "candidatos": 23,
+      "pertinentes": 23,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 23,
+      "fatos_comprovados": 23,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/tgetlist.prg / sem-c53 [08] sha256_conferido",
+        "  HBGETLIST_READMODAL FUNCTION (composta_completa) | _ include/hbclass.ch:128:74 [5563,5564)"
+      ]
+    }
+  },
+  {
+    "pergunta": "Em src/rtl/alert.prg original, o que se comprova sobre acesso e vínculo de s_lNoAlert em 37:7?",
+    "unidade_candidatos": [
+      "ocorrências textuais",
+      "uso observado"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "-iw",
+        "s_lNoAlert",
+        "src/rtl/alert.prg"
+      ],
+      "exit": 0,
+      "bytes_stdout": 273,
+      "candidatos": 8,
+      "pertinentes": 1,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 1,
+      "fatos_comprovados": 0,
+      "provas_faltantes": 1,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 1,
+      "amostra_stdout": [
+        "src/rtl/alert.prg:25:8:s_lNoAlert",
+        "src/rtl/alert.prg:37:7:s_lNoAlert",
+        "src/rtl/alert.prg:38:7:s_lNoAlert"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "bind",
+        "src/rtl/alert.prg",
+        "--at",
+        "37",
+        "7",
+        "--profile",
+        "original"
+      ],
+      "exit": 2,
+      "bytes_stdout": 404,
+      "candidatos": 1,
+      "pertinentes": 1,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 1,
+      "fatos_comprovados": 1,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 1,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "insuficiente | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/alert.prg / original [09] sha256_conferido vinculo_nao_comprovado",
+        "  uso R ALERT | s_lNoAlert src/rtl/alert.prg:37:7 [898,908) → sem vínculo"
+      ]
+    }
+  },
+  {
+    "pergunta": "Qual é o caractere físico entre <ClassName> e <MethodName> em include/hbclass.ch:128:74?",
+    "unidade_candidatos": [
+      "correspondências textuais",
+      "registros observados com a mesma contribuição"
+    ],
+    "A": {
+      "argv": [
+        "rg",
+        "--no-config",
+        "--sort",
+        "path",
+        "--color",
+        "never",
+        "--with-filename",
+        "--line-number",
+        "--column",
+        "--only-matching",
+        "<ClassName>_<MethodName>",
+        "include/hbclass.ch"
+      ],
+      "exit": 0,
+      "bytes_stdout": 51,
+      "candidatos": 1,
+      "pertinentes": 1,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 1,
+      "fatos_comprovados": 1,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "include/hbclass.ch:128:63:<ClassName>_<MethodName>"
+      ]
+    },
+    "B": {
+      "argv": [
+        "python3",
+        "-B",
+        "experiments/upstream-intelligence/10-codex-queries/hbq.py",
+        "origin",
+        "include/hbclass.ch",
+        "--at",
+        "128",
+        "74",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--profile",
+        "original"
+      ],
+      "exit": 0,
+      "bytes_stdout": 3131,
+      "candidatos": 31,
+      "pertinentes": 31,
+      "candidatos_faltantes": 0,
+      "fatos_solicitados": 1,
+      "fatos_comprovados": 1,
+      "provas_faltantes": 0,
+      "vinculos_errados_explicitos": 0,
+      "abstencoes_corretas": 0,
+      "abstencoes_incorretas": 0,
+      "abstencoes_faltantes": 0,
+      "amostra_stdout": [
+        "observado | instantaneo_publicado_08_09 | arquivos_do_checkout | configuracao_atual_nao_comprovada_perfil_historico",
+        "src/rtl/tgetlist.prg / original [08] sha256_conferido",
+        "  HBGETLIST_READMODAL FUNCTION (composta_completa) | _ include/hbclass.ch:128:74 [5563,5564)"
+      ]
+    }
+  }
+]
