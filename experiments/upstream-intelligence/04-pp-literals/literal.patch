@@ -1,0 +1,17 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -4438,6 +4438,14 @@
+       else
+       {
+          *pResultPtr = hb_pp_tokenClone( pResultPattern );
++         if( HB_PP_TOKEN_TYPE( pResultPattern->type ) == HB_PP_TOKEN_KEYWORD )
++         {
++            unsigned long source = up03_id( pResultPattern );
++            unsigned long clone = up03_id( *pResultPtr );
++
++            fprintf( up03_events(), "literal\t%lu\t%lu\t%lu\n",
++                     up03_expansion, source, clone );
++         }
+          pResultPtr = &( *pResultPtr )->pNext;
+       }
+       pResultPattern = pResultPattern->pNext;

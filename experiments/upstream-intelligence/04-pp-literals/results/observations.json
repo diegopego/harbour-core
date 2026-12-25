@@ -1,0 +1,4529 @@
+{
+  "provenance": {
+    "official_commit": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "ppcore_git_blob": "5b1f289969edac54abda5c79405cea4c806b25e7",
+    "ppcore_sha256": "c3934c7ad97217b4f9dbf9c1eb689ac9b58317c7825e7c49e0c3464029591289",
+    "gcc": "13.3.0",
+    "build_flags": [
+      "-std=gnu99",
+      "-O2",
+      "-g0",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "harbour_build": [
+      "Harbour 3.2.1dev (r2612110204)",
+      "Copyright (c) 1999-2025, https://harbour.github.io/",
+      ""
+    ],
+    "hbmk2_version": [
+      "Harbour Make (hbmk2) 3.2.1dev (r2026-12-11 02:04)",
+      "Copyright (c) 1999-present, Viktor Szakats",
+      "https://github.com/harbour/core/",
+      ""
+    ],
+    "gdb_info_line": [
+      "Function \"hb_pp_matchResultAdd\" not defined."
+    ],
+    "available_inputs_sha256": {
+      "lib/linux/gcc/libhbpp.a": "101e22208f26fc077d5a8c7ae42858a92501e3c08edac53a6586ee0321f2d05b",
+      "lib/linux/gcc/libhbcommon.a": "ec42dfdb8870953a314873353dde3e4a5436dd3713ba52571aafc31ce12aa3f0",
+      "lib/linux/gcc/libhbnortl.a": "c733b983970f0eafc67dcb176945e444e1640cb1ea93be0fd7adfb01603699b0",
+      "bin/linux/gcc/harbour": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "bin/linux/gcc/hbmk2": "071f11dbf6c8eb1b0508f884135eb9b3052e8a53b7bd300b4fc2f679e1599a81",
+      "include/hbverbld.h": "27b6e513352f28b9f3818fad6582ce81b47b75127ae233467760677e2afb9fdf",
+      "lib/linux/gcc/libgtcgi.a": "0428c74906451013da0ba61fa90001e0729272d28946a3214d484b834b347beb",
+      "lib/linux/gcc/libgtcrs.a": "da8f70651cbb9fe039d89b640b53779060d68f120af5b4eabb0f0a7169ac2889",
+      "lib/linux/gcc/libgtpca.a": "8cea285c9c65c58c75dd91cfd079cbd774506c02e278c147e57abf029aa71020",
+      "lib/linux/gcc/libgtsln.a": "829aa48ce29e19aafb9fd0d594a34e3a09bd704ec69f6c248b81d387ec3a8078",
+      "lib/linux/gcc/libgtstd.a": "97526deca186f41f5f04a016c2075c03747c072e164aaef644831497dbdcdaba",
+      "lib/linux/gcc/libgttrm.a": "9f39ee30aa7ae2c6144ff0c0d7cf84ea0daf17395f2378e198168d1931543ab6",
+      "lib/linux/gcc/libgtxwc.a": "3cbe3a3a51dfd5d7de3e0c37767f9360262d7512111648300efaeb9bcfe5f5a0",
+      "lib/linux/gcc/libhbcpage.a": "5d6c7252e8559ddf0f30b56e3a67bf9f6aff618c9579507da9f937cea37b232d",
+      "lib/linux/gcc/libhbcplr.a": "397f93f719cab0852122e198ec05f364d65c210faeed29c8c25c001ffea427ac",
+      "lib/linux/gcc/libhbdebug.a": "757f416efe52527bdc68edff600dbb8d274954a0c1afa194df22897ec2fd48e5",
+      "lib/linux/gcc/libhbextern.a": "5773621b6598feb5ec1f22511ec98d0b186de3801a9027efa667234dd1b17f5a",
+      "lib/linux/gcc/libhbhsx.a": "c1790fb4625eccad9356c4ab579c38e1c601c288dd288fc36d9e56636e193352",
+      "lib/linux/gcc/libhblang.a": "59be015422a7d9b24eae993f88a224884e8ee6e10e61cab65b85a4b370226e03",
+      "lib/linux/gcc/libhbmacro.a": "a11d7a3dca011c3a13f782a82d37f665fcfdd928161d016306253898c61564b6",
+      "lib/linux/gcc/libhbnulrdd.a": "c7c9fa89f5076d6e76152f172b9cbfc814fba1bb4bc274d6b71bacaee8eb52d3",
+      "lib/linux/gcc/libhbrdd.a": "2826fc0e252e0d0cce4b1fc77e799a24ca2795df76dbdace0886c6028a893f38",
+      "lib/linux/gcc/libhbrtl.a": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+      "lib/linux/gcc/libhbsix.a": "169bd89af4a0e59f3e61327653a6051411531f52dcaf877a0252d9204c1eeeff",
+      "lib/linux/gcc/libhbuddall.a": "e3bba8c436a69a905e7e2ff503ef1f9c8fbf184df24e8ba2d73c8577b85e5b07",
+      "lib/linux/gcc/libhbusrrdd.a": "7d60cd964be2956a1bb43bb00ce55d399c651697319fae517384956575aae1f4",
+      "lib/linux/gcc/libhbvm.a": "14227e6e0c26d345c0418fac94b92e388e6563501a15e5777ab933d59ac43818",
+      "lib/linux/gcc/libhbvmmt.a": "d3cf09133f193b3a334e5d8e0907eea0bed49c9b674bddabdb24b944cd26ec1e",
+      "lib/linux/gcc/librddcdx.a": "f244fe369e2659f477937c5c04d993fec62481d2cd14eebd88564f1a1b72f8ee",
+      "lib/linux/gcc/librddfpt.a": "8d4ba6c29f49e5bcc1a63276ba2636fcc36edebd5255e9883fc80a9803e6d488",
+      "lib/linux/gcc/librddnsx.a": "ce97dfc04cb3daf6cfc21b0cd0c3f190c234956745756fea2bf1e0f7e45c14f7",
+      "lib/linux/gcc/librddntx.a": "54997856f5716bd75ba489092532cf9e3c081bd6054e99667e83116f5c620566"
+    },
+    "link_ppcore": {
+      "official": "official.o",
+      "official-memory": "official.o",
+      "physical": "physical.o",
+      "physical-memory": "physical.o",
+      "literal": "literal.o",
+      "literal-memory": "literal.o"
+    },
+    "python": "3.12.3",
+    "reference_sha256": "9d3bf317e1b91ec2619a7cb75d2ec2709bfe16647846f5743b4e4a5af3e58368",
+    "gabarito_sha256": "a1a5ccb23bf20cebe45d79f8494ec27466cedecbf1d06f9a6b8b4445db8e020d",
+    "patch_sha256": {
+      "copy.patch": "622d034205874f0701a66a30c2b26a3db1556a752639551b02bc1debcce3c929",
+      "output.patch": "836329230f2c9244836979dc34416e406c6228835dde1ba21a12a8245514edb9",
+      "physical.patch": "eda3b660ef4d0d5e6cb5cf56222e39b35e9382c8d64a746afb37cc4cbad214e5",
+      "literal.patch": "49891552327d1630413fa0f788cd522d2e7cb6db239e40511632a56f7da82706"
+    }
+  },
+  "matrix": {
+    "pair": {
+      "unit": "pair.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "pair.ch": "283cc573558af7a586ccb306359f975269a967b2188ac7a672addfd2d6eda341",
+        "pair.prg": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b"
+      },
+      "public_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  82,
+                  86
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 108,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3439,
+          "event_sha256": "4803c3ce722abca09b392c0752d5353214b28cb5a29941adb9679cb69b314d6f",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  82,
+                  86
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 108,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3439,
+          "event_sha256": "4803c3ce722abca09b392c0752d5353214b28cb5a29941adb9679cb69b314d6f",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "pair.prg",
+            74,
+            78
+          ],
+          "argument"
+        ],
+        [
+          [
+            "pair.prg",
+            82,
+            86
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "pair.prg",
+          74,
+          78
+        ],
+        [
+          "pair.prg",
+          82,
+          86
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "c": "5523538dd8f3aa528d5661fd7b98b2742cbb7cde2d13d27eae7cf9e76f208099",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "pair-invertido": {
+      "unit": "pair.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "pair.ch": "860048484abe2da63b6cc3786ca01a5aafe30503c67a3e4cb986489df4366a4a",
+        "pair.prg": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b"
+      },
+      "public_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  82,
+                  86
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 108,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3439,
+          "event_sha256": "50dfc6c0208bfe5867f6807eb4c9da84e906a985fd5ea48e5de2d287dc6c49b2",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  82,
+                  86
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "pair.prg",
+                "sha256": "782fd3917e2e629a19e5f12e6ad3686a1e42871d08d8567f9ca113a1cc72737b",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 108,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3439,
+          "event_sha256": "50dfc6c0208bfe5867f6807eb4c9da84e906a985fd5ea48e5de2d287dc6c49b2",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "pair.prg",
+            82,
+            86
+          ],
+          "argument"
+        ],
+        [
+          [
+            "pair.prg",
+            74,
+            78
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "pair.prg",
+          82,
+          86
+        ],
+        [
+          "pair.prg",
+          74,
+          78
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "c": "5523538dd8f3aa528d5661fd7b98b2742cbb7cde2d13d27eae7cf9e76f208099",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "diretas": {
+      "unit": "comparison.prg",
+      "profile": [],
+      "files_read": {
+        "comparison.prg": "800cfa844362a0eaefbe078249b6d555609f1bc48dfb2e6f1cd11c04340d96f0",
+        "double.ch": "1b605d1d2bc61674b97043ca939bd58f35d1a2877faa41fe8c314875316b8425",
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c"
+      },
+      "public_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "direct",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "800cfa844362a0eaefbe078249b6d555609f1bc48dfb2e6f1cd11c04340d96f0",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 12,
+                "root": 12,
+                "edges": []
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "direct",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "800cfa844362a0eaefbe078249b6d555609f1bc48dfb2e6f1cd11c04340d96f0",
+                "range": [
+                  87,
+                  91
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 13,
+                "root": 13,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 45,
+            "free": 45,
+            "reuse": 12,
+            "output": 112
+          },
+          "event_bytes": 3271,
+          "event_sha256": "a1ad6326a341727b68b1d2c28156b22baf4d9198e805e165bc0d7417e826d7b3",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "direct",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "800cfa844362a0eaefbe078249b6d555609f1bc48dfb2e6f1cd11c04340d96f0",
+                "range": [
+                  74,
+                  78
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 12,
+                "root": 12,
+                "edges": []
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "direct",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "800cfa844362a0eaefbe078249b6d555609f1bc48dfb2e6f1cd11c04340d96f0",
+                "range": [
+                  87,
+                  91
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 13,
+                "root": 13,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 45,
+            "free": 45,
+            "reuse": 12,
+            "output": 112
+          },
+          "event_bytes": 3271,
+          "event_sha256": "a1ad6326a341727b68b1d2c28156b22baf4d9198e805e165bc0d7417e826d7b3",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "comparison.prg",
+            74,
+            78
+          ],
+          "direct"
+        ],
+        [
+          [
+            "comparison.prg",
+            87,
+            91
+          ],
+          "direct"
+        ]
+      ],
+      "reference": [
+        [
+          "comparison.prg",
+          74,
+          78
+        ],
+        [
+          "comparison.prg",
+          87,
+          91
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "0607a07f0a231693b1936f53a07ee778f12e52ce55c7228275f3e992d89c7d09",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "double": {
+      "unit": "comparison.prg",
+      "profile": [],
+      "files_read": {
+        "comparison.prg": "ac3f3cd21e9347d6502555fbb45c3bfb1e1fbbc6252ab7b5ddd897c2f058bb64",
+        "double.ch": "1b605d1d2bc61674b97043ca939bd58f35d1a2877faa41fe8c314875316b8425",
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c"
+      },
+      "public_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "d8ffa9f61ca5a3c3529a85724dc2583cef7cb54fea7064116694ba5fcfa101cb",
+        "tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "ac3f3cd21e9347d6502555fbb45c3bfb1e1fbbc6252ab7b5ddd897c2f058bb64",
+                "range": [
+                  78,
+                  82
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 14,
+                "root": 13,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 13,
+                    "to": 14,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "ac3f3cd21e9347d6502555fbb45c3bfb1e1fbbc6252ab7b5ddd897c2f058bb64",
+                "range": [
+                  78,
+                  82
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 19,
+                "root": 13,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 13,
+                    "to": 19,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 45,
+            "free": 53,
+            "reuse": 12,
+            "output": 112,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3531,
+          "event_sha256": "d5f377b6f233359061bfca1d3fa69e17f63fe871e98db46db3e7fe477a88c5f7",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "ac3f3cd21e9347d6502555fbb45c3bfb1e1fbbc6252ab7b5ddd897c2f058bb64",
+                "range": [
+                  78,
+                  82
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 14,
+                "root": 13,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 13,
+                    "to": 14,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "comparison.prg",
+                "sha256": "ac3f3cd21e9347d6502555fbb45c3bfb1e1fbbc6252ab7b5ddd897c2f058bb64",
+                "range": [
+                  78,
+                  82
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 19,
+                "root": 13,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 13,
+                    "to": 19,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 45,
+            "free": 53,
+            "reuse": 12,
+            "output": 112,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3531,
+          "event_sha256": "d5f377b6f233359061bfca1d3fa69e17f63fe871e98db46db3e7fe477a88c5f7",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "comparison.prg",
+            78,
+            82
+          ],
+          "argument"
+        ],
+        [
+          [
+            "comparison.prg",
+            78,
+            82
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "comparison.prg",
+          78,
+          82
+        ],
+        [
+          "comparison.prg",
+          78,
+          82
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "d8ffa9f61ca5a3c3529a85724dc2583cef7cb54fea7064116694ba5fcfa101cb",
+        "c": "0607a07f0a231693b1936f53a07ee778f12e52ce55c7228275f3e992d89c7d09",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "serie": {
+      "unit": "series.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "series.ch": "d4b233ee6a290fbd0b39cc8cfb0604b758f0ad789ebbaa2dd9290f17bca16f61",
+        "series.prg": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65"
+      },
+      "public_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "883c428c97cc5db058f17a776048d7df2c4814ac0db6939ad8a7de6bd7242d88",
+        "tsv": "6c1055a14749fc470a10bb6486c8ddc4ae78d437c097b53cea7213de2c3267b1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  76,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 20,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 20,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  84,
+                  88
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 21,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 21,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 30,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  100,
+                  104
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 35,
+                "root": 23,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 23,
+                    "to": 35,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 34,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  108,
+                  112
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 40,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 40,
+                    "expansion": 2,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 76,
+            "reuse": 11,
+            "output": 118,
+            "expansion": 2,
+            "copy": 12
+          },
+          "event_bytes": 4205,
+          "event_sha256": "a16175411ff81983f5ff367358282479aedf6ed6aa5960f1d8856d93121ee9f0",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  76,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 20,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 20,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  84,
+                  88
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 21,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 21,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 30,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  100,
+                  104
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 35,
+                "root": 23,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 23,
+                    "to": 35,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 34,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "5b77a62e97863467fb23f85fbdd53816126d98a3054bc56ea97d617b93c0be65",
+                "range": [
+                  108,
+                  112
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 40,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 40,
+                    "expansion": 2,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 76,
+            "reuse": 11,
+            "output": 118,
+            "expansion": 2,
+            "copy": 12
+          },
+          "event_bytes": 4205,
+          "event_sha256": "a16175411ff81983f5ff367358282479aedf6ed6aa5960f1d8856d93121ee9f0",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "series.prg",
+            76,
+            80
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            84,
+            88
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            100,
+            104
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            108,
+            112
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "series.prg",
+          76,
+          80
+        ],
+        [
+          "series.prg",
+          84,
+          88
+        ],
+        [
+          "series.prg",
+          100,
+          104
+        ],
+        [
+          "series.prg",
+          108,
+          112
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "883c428c97cc5db058f17a776048d7df2c4814ac0db6939ad8a7de6bd7242d88",
+        "c": "a91f8dbca22e4d3c48671f605b7191a515ca28f0e2042a51395c8b4c0456eda5",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "607ab1d75c6479f6d6c5e4f9b12eda0839f6edc20df88d04509e83bafb62263c"
+      },
+      "compiler_sequence": "TTTT",
+      "hash_differences_from_up03": []
+    },
+    "serie-invertida": {
+      "unit": "series.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "series.ch": "d4b233ee6a290fbd0b39cc8cfb0604b758f0ad789ebbaa2dd9290f17bca16f61",
+        "series.prg": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d"
+      },
+      "public_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "d49850bd1063cb998b5e837a9a7adbb224cc9bc1baff125228653af98dd9b413",
+        "tsv": "6c1055a14749fc470a10bb6486c8ddc4ae78d437c097b53cea7213de2c3267b1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  76,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 20,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 20,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  84,
+                  88
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 21,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 21,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 30,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  108,
+                  112
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 35,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 35,
+                    "expansion": 2,
+                    "marker": "b",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 34,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  100,
+                  104
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 40,
+                "root": 23,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 23,
+                    "to": 40,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 76,
+            "reuse": 11,
+            "output": 118,
+            "expansion": 2,
+            "copy": 12
+          },
+          "event_bytes": 4205,
+          "event_sha256": "aa64b666f2c8f4b37e8cdafe07cd029bc624641404cb319b894c86c04fec8f5e",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  76,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 20,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 20,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  84,
+                  88
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 21,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 21,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 30,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  108,
+                  112
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 35,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 35,
+                    "expansion": 2,
+                    "marker": "b",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 34,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "series.prg",
+                "sha256": "7db31cd6784c0ef5e50ce77165deb306beff05313f4eab07c065ca64039cb23d",
+                "range": [
+                  100,
+                  104
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 40,
+                "root": 23,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 23,
+                    "to": 40,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 76,
+            "reuse": 11,
+            "output": 118,
+            "expansion": 2,
+            "copy": 12
+          },
+          "event_bytes": 4205,
+          "event_sha256": "aa64b666f2c8f4b37e8cdafe07cd029bc624641404cb319b894c86c04fec8f5e",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "series.prg",
+            76,
+            80
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            84,
+            88
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            108,
+            112
+          ],
+          "argument"
+        ],
+        [
+          [
+            "series.prg",
+            100,
+            104
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "series.prg",
+          76,
+          80
+        ],
+        [
+          "series.prg",
+          84,
+          88
+        ],
+        [
+          "series.prg",
+          108,
+          112
+        ],
+        [
+          "series.prg",
+          100,
+          104
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "d49850bd1063cb998b5e837a9a7adbb224cc9bc1baff125228653af98dd9b413",
+        "c": "a91f8dbca22e4d3c48671f605b7191a515ca28f0e2042a51395c8b4c0456eda5",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "607ab1d75c6479f6d6c5e4f9b12eda0839f6edc20df88d04509e83bafb62263c"
+      },
+      "compiler_sequence": "TTTT",
+      "hash_differences_from_up03": []
+    },
+    "unit-a-single": {
+      "unit": "unit_a.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "profile.ch": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "shared.ch": "a8e1a5a897b69516f632454cf3b1fd6a13e0e5d9f604583cd1f4398fd120017f",
+        "unit_a.prg": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1"
+      },
+      "public_sha256": {
+        "ppo": "a4469d6716faef88b24916819180b3afc255bf07235e782e8d3a38f5be0d26da",
+        "ppt": "97f9fc9cbfb240963aca76c4fc7cbb45205d57ad7a05e1933d75863db8b7449f",
+        "tsv": "2cd37dadfe050cf99d8563958226340e5e6ba0285230f99a5c84b71a4e00203e",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "RightHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 61,
+            "reuse": 14,
+            "output": 110,
+            "expansion": 1,
+            "copy": 3
+          },
+          "event_bytes": 3788,
+          "event_sha256": "ae9b7e87e0ea463b403103b79e58eb83bc5218b05f326ed34edc8ce440cbd653",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "RightHit",
+              "class": "literal",
+              "origin": {
+                "path": "profile.ch",
+                "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+                "range": [
+                  138,
+                  146
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 16,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 16,
+                    "to": 30,
+                    "expansion": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 62,
+            "reuse": 14,
+            "output": 110,
+            "expansion": 1,
+            "copy": 3,
+            "literal": 1
+          },
+          "event_bytes": 3813,
+          "event_sha256": "8a2df95487a1329cd64856a78fb01b3013ca08198192980919d850a4a0b1e35e",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "profile.ch",
+            138,
+            146
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "a4469d6716faef88b24916819180b3afc255bf07235e782e8d3a38f5be0d26da",
+        "ppt": "97f9fc9cbfb240963aca76c4fc7cbb45205d57ad7a05e1933d75863db8b7449f",
+        "c": "d4dd2ce1183a6062aece7aa9811649b379586d9679ab13ba4a6a526951647efc",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557"
+      },
+      "compiler_sequence": "TR",
+      "hash_differences_from_up03": []
+    },
+    "unit-b-single": {
+      "unit": "unit_b.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "profile.ch": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "shared.ch": "a8e1a5a897b69516f632454cf3b1fd6a13e0e5d9f604583cd1f4398fd120017f",
+        "unit_b.prg": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1"
+      },
+      "public_sha256": {
+        "ppo": "8faea154a4f911e6a4e6f91a3b2ac07bcfe2b596cf029cb552b55104d44aff68",
+        "ppt": "1181a6c00727230b3bf5ce05e9bdd8f2104f53133a812e5582cd1fc4a884a79e",
+        "tsv": "1f53c30c538ba2ee77572382787858bf976bee1274234fa21cb68b32b6024ac4",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "RightHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 61,
+            "reuse": 14,
+            "output": 110,
+            "expansion": 1,
+            "copy": 3
+          },
+          "event_bytes": 3788,
+          "event_sha256": "af637ab840f3dcdf4b9f723f3a41ef38f8497abb719dd9ee5935e68ba2d196e8",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "RightHit",
+              "class": "literal",
+              "origin": {
+                "path": "profile.ch",
+                "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+                "range": [
+                  138,
+                  146
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 16,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 16,
+                    "to": 30,
+                    "expansion": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 62,
+            "reuse": 14,
+            "output": 110,
+            "expansion": 1,
+            "copy": 3,
+            "literal": 1
+          },
+          "event_bytes": 3813,
+          "event_sha256": "1a2cdc458b6ce8c90659387afc195814817d5ae41bf5a01a5855fc43ae75ab44",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "profile.ch",
+            138,
+            146
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "8faea154a4f911e6a4e6f91a3b2ac07bcfe2b596cf029cb552b55104d44aff68",
+        "ppt": "1181a6c00727230b3bf5ce05e9bdd8f2104f53133a812e5582cd1fc4a884a79e",
+        "c": "229ca1d660d1c306efdc674d1a0806353143c284f23301e9a425be1b93515f1a",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557"
+      },
+      "compiler_sequence": "TR",
+      "hash_differences_from_up03": []
+    },
+    "unit-a-repeat": {
+      "unit": "unit_a.prg",
+      "profile": [
+        "REPEAT"
+      ],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "profile.ch": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "shared.ch": "a8e1a5a897b69516f632454cf3b1fd6a13e0e5d9f604583cd1f4398fd120017f",
+        "unit_a.prg": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1"
+      },
+      "public_sha256": {
+        "ppo": "569bc3edf37ad6a79518df91c3fecd21a7a56f5cafdc5aecba64081c67184b14",
+        "ppt": "c02cbc01393884104171db2924db5737ced9fbd391876eff82bc522a96be7240",
+        "tsv": "0a62aaf8c69a472a94ba7c27f7acfa4b21a5dbb028816846d12af39066d254a8",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 32,
+              "value": "LeftHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 64,
+            "reuse": 13,
+            "output": 116,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3962,
+          "event_sha256": "32b18ca606e84d46dfe7c81ad93ba585919ac140b2d68d788bcdd7aa7421a65a",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_a.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 32,
+              "value": "LeftHit",
+              "class": "literal",
+              "origin": {
+                "path": "profile.ch",
+                "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+                "range": [
+                  73,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 33,
+                "root": 10,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 10,
+                    "to": 33,
+                    "expansion": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 65,
+            "reuse": 13,
+            "output": 116,
+            "expansion": 1,
+            "copy": 6,
+            "literal": 1
+          },
+          "event_bytes": 3987,
+          "event_sha256": "f875ac860b1da84e6efdcd7d22f0132b4e62ebf52e925b34160392d7c6295a92",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "profile.ch",
+            73,
+            80
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "569bc3edf37ad6a79518df91c3fecd21a7a56f5cafdc5aecba64081c67184b14",
+        "ppt": "c02cbc01393884104171db2924db5737ced9fbd391876eff82bc522a96be7240",
+        "c": "f6aca1f6a1f110d49e50173a886039e7fcfbabaa3f7c2b19807fc0d6b920f069",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e"
+      },
+      "compiler_sequence": "TTL",
+      "hash_differences_from_up03": []
+    },
+    "unit-b-repeat": {
+      "unit": "unit_b.prg",
+      "profile": [
+        "REPEAT"
+      ],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "profile.ch": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "shared.ch": "a8e1a5a897b69516f632454cf3b1fd6a13e0e5d9f604583cd1f4398fd120017f",
+        "unit_b.prg": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1"
+      },
+      "public_sha256": {
+        "ppo": "40a7ec02ffad2719ddb2ba1304c93ff4143c1e27a0c48d40c9c4d26b9b538a78",
+        "ppt": "9f6baf7daf91049973a34284c89f2595fa2b1181924e39793f73f7aca0e7c26f",
+        "tsv": "9c1ef8179c81392669525626b4fa763d1f05b0859d12978412756817de730c06",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 32,
+              "value": "LeftHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 64,
+            "reuse": 13,
+            "output": 116,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3962,
+          "event_sha256": "80fb7a43df7624ff8e62f47ee70807e56e460e57752576c571546e7dd9d16362",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 21,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 25,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 27,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "unit_b.prg",
+                "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 30,
+                "root": 24,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 24,
+                    "to": 30,
+                    "expansion": 1,
+                    "marker": "arg",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 32,
+              "value": "LeftHit",
+              "class": "literal",
+              "origin": {
+                "path": "profile.ch",
+                "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+                "range": [
+                  73,
+                  80
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 33,
+                "root": 10,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 10,
+                    "to": 33,
+                    "expansion": 1
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 56,
+            "free": 65,
+            "reuse": 13,
+            "output": 116,
+            "expansion": 1,
+            "copy": 6,
+            "literal": 1
+          },
+          "event_bytes": 3987,
+          "event_sha256": "495af04f6209a5a9d80eb1e9d09b585d6866042215ff8616a1d0cc7809fe6e07",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 3,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "profile.ch",
+            73,
+            80
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "40a7ec02ffad2719ddb2ba1304c93ff4143c1e27a0c48d40c9c4d26b9b538a78",
+        "ppt": "9f6baf7daf91049973a34284c89f2595fa2b1181924e39793f73f7aca0e7c26f",
+        "c": "b16eeb62d2e59f2efcd58d5bbe9b4419c43c56d57632837d0d8577f0d8f01d4b",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e"
+      },
+      "compiler_sequence": "TTL",
+      "hash_differences_from_up03": []
+    },
+    "layout": {
+      "unit": "layout.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "layout.prg": "b1a87b4024361f64ff630f5b3bfb5cc089080142cbec1024a03180ff396eaedc",
+        "pair.ch": "283cc573558af7a586ccb306359f975269a967b2188ac7a672addfd2d6eda341"
+      },
+      "public_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "tsv": "034a0cf6b62b47393e8f7faef7442dc815a3862e7d28e88f2f0d4b1871e0e867",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 22,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "layout.prg",
+                "sha256": "b1a87b4024361f64ff630f5b3bfb5cc089080142cbec1024a03180ff396eaedc",
+                "range": [
+                  86,
+                  90
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "layout.prg",
+                "sha256": "b1a87b4024361f64ff630f5b3bfb5cc089080142cbec1024a03180ff396eaedc",
+                "range": [
+                  94,
+                  98
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 110,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3494,
+          "event_sha256": "75823df38e3fc01b77a475629a99b3df25bffd0cba4663f398722a3d8dbe0079",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 22,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "layout.prg",
+                "sha256": "b1a87b4024361f64ff630f5b3bfb5cc089080142cbec1024a03180ff396eaedc",
+                "range": [
+                  86,
+                  90
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 16,
+                "root": 14,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 14,
+                    "to": 16,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "layout.prg",
+                "sha256": "b1a87b4024361f64ff630f5b3bfb5cc089080142cbec1024a03180ff396eaedc",
+                "range": [
+                  94,
+                  98
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 21,
+                "root": 15,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 15,
+                    "to": 21,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 47,
+            "free": 57,
+            "reuse": 10,
+            "output": 110,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3494,
+          "event_sha256": "75823df38e3fc01b77a475629a99b3df25bffd0cba4663f398722a3d8dbe0079",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "layout.prg",
+            86,
+            90
+          ],
+          "argument"
+        ],
+        [
+          [
+            "layout.prg",
+            94,
+            98
+          ],
+          "argument"
+        ]
+      ],
+      "reference": [
+        [
+          "layout.prg",
+          86,
+          90
+        ],
+        [
+          "layout.prg",
+          94,
+          98
+        ]
+      ],
+      "compiler_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "c": "5102fc424b0ca91db5d01f72926c6ad6aaff900daf35f1ac99404ddb69abd6d0",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "4ad3b64c4ab2f7322cac121bb49e300356ea0cfe216067da310b37ddbc7cd838"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "nested": {
+      "unit": "nested.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "nested.ch": "8092bb8f7bb41c358752351b3f4039d2ddbbe5c3c452eac3b086a1e854886256",
+        "nested.prg": "9914c8097910ca2165212463d883fa794dbee60e4581534f13bbf3c3091eaa1d"
+      },
+      "public_sha256": {
+        "ppo": "a554150da838c90ed0fa6612dc1ab0a5f45e9a4f943476319c652056ff842c51",
+        "ppt": "49522b46288828acd929fd89b5e636d3ed900707548154732b3f2fbded970831",
+        "tsv": "66b6c4020cc3c014ffb17428bde6b3d69efc074b0b22132d8ebc3863d5dbc509",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 19,
+              "value": "LeftHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 59,
+            "free": 62,
+            "reuse": 13,
+            "output": 109,
+            "expansion": 3,
+            "copy": 4,
+            "rewrite": 1
+          },
+          "event_bytes": 3939,
+          "event_sha256": "c94b67b65a7d915eef34c5ecd1a91627ed50605a981a0093674ba09b62cabce1",
+          "rewritten_ids": [
+            28
+          ],
+          "score": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 19,
+              "value": "LeftHit",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "literal",
+              "origin": {
+                "path": "nested.ch",
+                "sha256": "8092bb8f7bb41c358752351b3f4039d2ddbbe5c3c452eac3b086a1e854886256",
+                "range": [
+                  117,
+                  121
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 33,
+                "root": 17,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 17,
+                    "to": 33,
+                    "expansion": 3
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 59,
+            "free": 64,
+            "reuse": 13,
+            "output": 109,
+            "expansion": 3,
+            "literal": 2,
+            "copy": 4,
+            "rewrite": 1
+          },
+          "event_bytes": 3987,
+          "event_sha256": "2be300edea1dc568db44b6f908bbccff038ad3ec49656534734460fdde08ae75",
+          "rewritten_ids": [
+            29
+          ],
+          "score": {
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          null,
+          "unknown"
+        ],
+        [
+          [
+            "nested.ch",
+            117,
+            121
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        null,
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "a554150da838c90ed0fa6612dc1ab0a5f45e9a4f943476319c652056ff842c51",
+        "ppt": "49522b46288828acd929fd89b5e636d3ed900707548154732b3f2fbded970831",
+        "c": "f4d2416dd7e87f5a913cf404aa18598a76d8a87f243741c4ed37a07fb5b45201",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "62f9d186457ba84f4721e93af055fa4716b1bc8aa9fa4fb1905e5aa253e0c8c8"
+      },
+      "compiler_sequence": "LT",
+      "hash_differences_from_up03": []
+    },
+    "survivor": {
+      "unit": "survivor.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "survivor.ch": "39f4865212dbbdea8767bbcc2a530b280ce6556553bfceced7c7a800baa8ad60",
+        "survivor.prg": "4520bfabc7e8025e2955bb3fa3cda03ea6f3a74c955464a0bfd547fa756f6f16"
+      },
+      "public_sha256": {
+        "ppo": "6949fc9310b73bc0734ed44df9e6e918b21cd43a04da1de70620561aab43ae37",
+        "ppt": "435d3360b7437353b03966e8d846ee89780750966e0c4cde8ece4a3acc79739f",
+        "tsv": "aace5ecb4ed5e6ee89746d81bf946c531dc498826c38095896fec0ffe65b06c1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "survivor.prg",
+                "sha256": "4520bfabc7e8025e2955bb3fa3cda03ea6f3a74c955464a0bfd547fa756f6f16",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 24,
+                "root": 18,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 18,
+                    "to": 19,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  },
+                  {
+                    "kind": "copy",
+                    "from": 19,
+                    "to": 24,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "sem_identidade_no_retorno",
+              "identity": {
+                "output": 0,
+                "root": 0,
+                "edges": []
+              }
+            }
+          ],
+          "events": {
+            "physical": 50,
+            "free": 58,
+            "reuse": 13,
+            "output": 108,
+            "expansion": 2,
+            "copy": 6
+          },
+          "event_bytes": 3676,
+          "event_sha256": "247319be4441600d5d6ff2712449dc5adaf642f49a69615de0ee561bd83f4502",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 20,
+              "value": "Tick",
+              "class": "argument",
+              "origin": {
+                "path": "survivor.prg",
+                "sha256": "4520bfabc7e8025e2955bb3fa3cda03ea6f3a74c955464a0bfd547fa756f6f16",
+                "range": [
+                  77,
+                  81
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 25,
+                "root": 18,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 18,
+                    "to": 20,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  },
+                  {
+                    "kind": "copy",
+                    "from": 20,
+                    "to": 25,
+                    "expansion": 2,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 24,
+              "value": "Tick",
+              "class": "literal",
+              "origin": {
+                "path": "survivor.ch",
+                "sha256": "39f4865212dbbdea8767bbcc2a530b280ce6556553bfceced7c7a800baa8ad60",
+                "range": [
+                  75,
+                  79
+                ]
+              },
+              "reason": null,
+              "identity": {
+                "output": 28,
+                "root": 11,
+                "edges": [
+                  {
+                    "kind": "literal",
+                    "from": 11,
+                    "to": 28,
+                    "expansion": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 50,
+            "free": 60,
+            "reuse": 13,
+            "output": 108,
+            "expansion": 2,
+            "literal": 2,
+            "copy": 6
+          },
+          "event_bytes": 3724,
+          "event_sha256": "e321fa69395f25c24d169ae11bb8a465d86d4b3246ab13c13a21234f328b8fce",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          [
+            "survivor.prg",
+            77,
+            81
+          ],
+          "argument"
+        ],
+        [
+          [
+            "survivor.ch",
+            75,
+            79
+          ],
+          "literal"
+        ]
+      ],
+      "reference": [
+        [
+          "survivor.prg",
+          77,
+          81
+        ],
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "6949fc9310b73bc0734ed44df9e6e918b21cd43a04da1de70620561aab43ae37",
+        "ppt": "435d3360b7437353b03966e8d846ee89780750966e0c4cde8ece4a3acc79739f",
+        "c": "9a7d64dc77353d327d41da372b82bf4ff29b30beef98cca4d8801914966e769b",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    },
+    "cr-interno": {
+      "unit": "layout.prg",
+      "profile": [],
+      "files_read": {
+        "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+        "layout.prg": "a6c65251d39cd7adb5b2941de87b8f28a89e6f01ac8665682dc3b7d03d21dccf",
+        "pair.ch": "283cc573558af7a586ccb306359f975269a967b2188ac7a672addfd2d6eda341"
+      },
+      "public_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "tsv": "034a0cf6b62b47393e8f7faef7442dc815a3862e7d28e88f2f0d4b1871e0e867",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "modes": {
+        "physical": {
+          "occurrences": [
+            {
+              "seq": 22,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "raiz_sem_coordenada_fisica",
+              "identity": {
+                "output": 13,
+                "root": 12,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 12,
+                    "to": 13,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "raiz_sem_coordenada_fisica",
+              "identity": {
+                "output": 19,
+                "root": 18,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 18,
+                    "to": 19,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 43,
+            "free": 55,
+            "reuse": 10,
+            "output": 110,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3361,
+          "event_sha256": "115179a31d0967da6ad797ec79c82683cdcab496fd32ef7a5e4b054c58926a29",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "literal": {
+          "occurrences": [
+            {
+              "seq": 22,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "raiz_sem_coordenada_fisica",
+              "identity": {
+                "output": 13,
+                "root": 12,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 12,
+                    "to": 13,
+                    "expansion": 1,
+                    "marker": "a",
+                    "occurrence": 1
+                  }
+                ]
+              }
+            },
+            {
+              "seq": 26,
+              "value": "Tick",
+              "class": "unknown",
+              "origin": null,
+              "reason": "raiz_sem_coordenada_fisica",
+              "identity": {
+                "output": 19,
+                "root": 18,
+                "edges": [
+                  {
+                    "kind": "copy",
+                    "from": 18,
+                    "to": 19,
+                    "expansion": 1,
+                    "marker": "b",
+                    "occurrence": 2
+                  }
+                ]
+              }
+            }
+          ],
+          "events": {
+            "physical": 43,
+            "free": 55,
+            "reuse": 10,
+            "output": 110,
+            "expansion": 1,
+            "copy": 6
+          },
+          "event_bytes": 3361,
+          "event_sha256": "115179a31d0967da6ad797ec79c82683cdcab496fd32ef7a5e4b054c58926a29",
+          "rewritten_ids": [],
+          "score": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        }
+      },
+      "expected": [
+        [
+          null,
+          "unknown"
+        ],
+        [
+          null,
+          "unknown"
+        ]
+      ],
+      "reference": [
+        null,
+        null
+      ],
+      "compiler_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "c": "5102fc424b0ca91db5d01f72926c6ad6aaff900daf35f1ac99404ddb69abd6d0",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "4ad3b64c4ab2f7322cac121bb49e300356ea0cfe216067da310b37ddbc7cd838"
+      },
+      "compiler_sequence": "TT",
+      "hash_differences_from_up03": []
+    }
+  },
+  "matrix_score": {
+    "physical": {
+      "correct": 25,
+      "wrong": 0,
+      "unknown": 9,
+      "extra": 0
+    },
+    "literal": {
+      "correct": 31,
+      "wrong": 0,
+      "unknown": 3,
+      "extra": 0
+    }
+  },
+  "negative_survivor": {
+    "correct": 0,
+    "wrong": 2,
+    "unknown": 0,
+    "extra": 0
+  },
+  "regression_count": 41,
+  "regression": {
+    "pair": {
+      "a": {
+        "expected": "LT",
+        "pp": "LT",
+        "c": "LT",
+        "execution": "LT",
+        "c_sha256": "0abeeb383cc6e4eb61c71dbdc4cba639ca7ae0d4d9cd13a96038c049434f2c53",
+        "execution_sha256": "055b0949306cfb53ef22b9ea8c8d0a53f7ce48795efca3070c87883541773492",
+        "ppo_sha256": "d97826988e5cc399e0ef23e85823947c6dffde79f87832a78c15cff5a8fb68b0",
+        "ppt_sha256": "c2a17aadd8a843037d8917cccd44878b0c066b511b28d69271647899b1095e99",
+        "interval": [
+          "pair.prg",
+          74,
+          78
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TR",
+        "pp": "TR",
+        "c": "TR",
+        "execution": "TR",
+        "c_sha256": "e7302d57fde9490d1f96cd4fbf7771eb837c408e05b300576c0fc1aaa66fc490",
+        "execution_sha256": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557",
+        "ppo_sha256": "328a32591ed12562a05008e368f0a780c1bcfed4f2c80c057ed6f3d0f86fd86a",
+        "ppt_sha256": "6d24e074aa65b0f62c5513252e747bab7642206d11da0ad9f0abb0471c9f8bdc",
+        "interval": [
+          "pair.prg",
+          82,
+          86
+        ],
+        "replacement": "RightHit"
+      }
+    },
+    "pair-invertido": {
+      "a": {
+        "expected": "TL",
+        "pp": "TL",
+        "c": "TL",
+        "execution": "TL",
+        "c_sha256": "2f246254f4873170296a6cd6da3d8b6f69289e9c31479c49d690b39699b9e979",
+        "execution_sha256": "518d9d72734322642d979b5acc948e24285fa4e96b14fda98ec93c29cc5a2110",
+        "ppo_sha256": "9e6fa28f5eb4e136fbb6b78efd5a1914f825b7dffab335ae74f0cb2ce774e50d",
+        "ppt_sha256": "5ef6b966df532b0263dcbcd67f46998c9a62ca5cb8f068b040b46e8157e52ca0",
+        "interval": [
+          "pair.prg",
+          74,
+          78
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "RT",
+        "pp": "RT",
+        "c": "RT",
+        "execution": "RT",
+        "c_sha256": "22ac8b94611d552e19ad984fe81193bf97ee2a2ceefc37a9695d943d8c2f4b21",
+        "execution_sha256": "b86b972254b90a6f03a9044c48b9e725e4448a777a9bacbb8ee5827020daac7b",
+        "ppo_sha256": "54140cf36375de138e35ab220f444b7fa7bd24ecfda93354d722312feb0dc2b8",
+        "ppt_sha256": "faf93add2761f6af2d54ae180f5a7c42b2056bf1cce613deded35f33cdb3293d",
+        "interval": [
+          "pair.prg",
+          82,
+          86
+        ],
+        "replacement": "RightHit"
+      }
+    },
+    "diretas": {
+      "a": {
+        "expected": "LT",
+        "pp": "LT",
+        "c": "LT",
+        "execution": "LT",
+        "c_sha256": "bdd9ab4f9c9b111722788bef6ce7ee0cbef18787c41f9f3b001536100d84af93",
+        "execution_sha256": "055b0949306cfb53ef22b9ea8c8d0a53f7ce48795efca3070c87883541773492",
+        "ppo_sha256": "6fc46e901cc83e4da9d0fdb4fb9f710101b26b18a2ceec895914670117a94a60",
+        "ppt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "interval": [
+          "comparison.prg",
+          74,
+          78
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TL",
+        "pp": "TL",
+        "c": "TL",
+        "execution": "TL",
+        "c_sha256": "d6a05a2cf81561ea2660f7d875b64c2d520e8e598f1e66be952b65f779182e15",
+        "execution_sha256": "518d9d72734322642d979b5acc948e24285fa4e96b14fda98ec93c29cc5a2110",
+        "ppo_sha256": "54d939874dbd6f920229d1b31a650b83738b42e12c3c0f20a9e5bb8896f3a295",
+        "ppt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "interval": [
+          "comparison.prg",
+          87,
+          91
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "double": {
+      "a": {
+        "expected": "LL",
+        "pp": "LL",
+        "c": "LL",
+        "execution": "LL",
+        "c_sha256": "f3a29bcbf1e88ca7782cb901b72de6c89a75e46538e440aa2b07f8b1e03d13fc",
+        "execution_sha256": "fbf61a29a3fcdc8110a23708b25ed712d63a22a4b5ec39b8275582ec0fcf7e98",
+        "ppo_sha256": "b7dbe539770590ace8555a28cf10050cacd47d432ac9578bc350348a14598fe6",
+        "ppt_sha256": "b12ffc1572bd9f60338bcb9a1a3f6f9586c020c5da3ef2fd9a4920d3dfb9e523",
+        "interval": [
+          "comparison.prg",
+          78,
+          82
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "serie": {
+      "a": {
+        "expected": "LTTT",
+        "pp": "LTTT",
+        "c": "LTTT",
+        "execution": "LTTT",
+        "c_sha256": "d6b27fcd84792f8adff71f390b9ff5cf31cf2536dab7cb6869642ea7989b47bb",
+        "execution_sha256": "ddfab0a5c65f7dddc91bb7a52703c7f04cc71191dba4c7a103ee228fa5ecb595",
+        "ppo_sha256": "81feb849916882778bef193cf828fec094b9efd9d4d67eda74a22e5ca9df8c52",
+        "ppt_sha256": "bdc702c943b84cae766fa1197dcfe7b6302ce13cb488f154dc30d76a7ec619f6",
+        "interval": [
+          "series.prg",
+          76,
+          80
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TLTT",
+        "pp": "TLTT",
+        "c": "TLTT",
+        "execution": "TLTT",
+        "c_sha256": "1c78fba477c4162c7c97e1f27d7d4779aefe778c3714433637e841e38e535a7e",
+        "execution_sha256": "7db9e6e32eee0c8dd118cdbc2e4db271d0c8bacc17ce51abf003d9503243c52b",
+        "ppo_sha256": "1a3dfff4968f9a93e3976c680bc500fa750dae000a3d23516b12d2a68794f0fd",
+        "ppt_sha256": "46a5e0d3777e0026b31a463b1b1bce7a137b2e4ef2160867359030670bbaa9a1",
+        "interval": [
+          "series.prg",
+          84,
+          88
+        ],
+        "replacement": "LeftHit"
+      },
+      "c": {
+        "expected": "TTLT",
+        "pp": "TTLT",
+        "c": "TTLT",
+        "execution": "TTLT",
+        "c_sha256": "aaaa316f3df72a3da673d931a50129e0689748368056f496e5accb6605bf0648",
+        "execution_sha256": "96a7e1594eb6fafa7dd857cc125fbbccbd4ddf01c5a424d98c672e13e5041123",
+        "ppo_sha256": "961dcbd1e264a9943f817465a92bb7321156605d06393d5507b4155da8f36ab1",
+        "ppt_sha256": "5b387cb356ca4e585ce26c6ef19aa7c3bd0ba873e3ffb48622bad904ee221d70",
+        "interval": [
+          "series.prg",
+          100,
+          104
+        ],
+        "replacement": "LeftHit"
+      },
+      "d": {
+        "expected": "TTTL",
+        "pp": "TTTL",
+        "c": "TTTL",
+        "execution": "TTTL",
+        "c_sha256": "1e508fbd8343d6791b9f5533bed1cd4b422630e3894f771cb0ce170857b222aa",
+        "execution_sha256": "84515edd7223a8e29f952bd746ea8e1af3fd8a91f6cd4c46034e670a9c015da1",
+        "ppo_sha256": "ee52721487f43e213f7a9eb72d9421cda072b0c54cd84cff8a23ad642d90580d",
+        "ppt_sha256": "56f5142082d9d18c6f79bcae1f2828c5f837cab7165dc92d8d65fdf09258ce18",
+        "interval": [
+          "series.prg",
+          108,
+          112
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "serie-invertida": {
+      "a": {
+        "expected": "LTTT",
+        "pp": "LTTT",
+        "c": "LTTT",
+        "execution": "LTTT",
+        "c_sha256": "d6b27fcd84792f8adff71f390b9ff5cf31cf2536dab7cb6869642ea7989b47bb",
+        "execution_sha256": "ddfab0a5c65f7dddc91bb7a52703c7f04cc71191dba4c7a103ee228fa5ecb595",
+        "ppo_sha256": "81feb849916882778bef193cf828fec094b9efd9d4d67eda74a22e5ca9df8c52",
+        "ppt_sha256": "c2a336c342e19c64d2c95061bb2b0f96472d157f076cd9fea32c146d01631ad8",
+        "interval": [
+          "series.prg",
+          76,
+          80
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TLTT",
+        "pp": "TLTT",
+        "c": "TLTT",
+        "execution": "TLTT",
+        "c_sha256": "1c78fba477c4162c7c97e1f27d7d4779aefe778c3714433637e841e38e535a7e",
+        "execution_sha256": "7db9e6e32eee0c8dd118cdbc2e4db271d0c8bacc17ce51abf003d9503243c52b",
+        "ppo_sha256": "1a3dfff4968f9a93e3976c680bc500fa750dae000a3d23516b12d2a68794f0fd",
+        "ppt_sha256": "215ae7658de3493db2dde15ca29b28d761bd08be3e0992f47683efabbd5fa998",
+        "interval": [
+          "series.prg",
+          84,
+          88
+        ],
+        "replacement": "LeftHit"
+      },
+      "c": {
+        "expected": "TTTL",
+        "pp": "TTTL",
+        "c": "TTTL",
+        "execution": "TTTL",
+        "c_sha256": "1e508fbd8343d6791b9f5533bed1cd4b422630e3894f771cb0ce170857b222aa",
+        "execution_sha256": "84515edd7223a8e29f952bd746ea8e1af3fd8a91f6cd4c46034e670a9c015da1",
+        "ppo_sha256": "ee52721487f43e213f7a9eb72d9421cda072b0c54cd84cff8a23ad642d90580d",
+        "ppt_sha256": "8ef48752f03a9a8cc2f54662df5f344f9656ed7205965b2ce5cf29e8e62316fd",
+        "interval": [
+          "series.prg",
+          100,
+          104
+        ],
+        "replacement": "LeftHit"
+      },
+      "d": {
+        "expected": "TTLT",
+        "pp": "TTLT",
+        "c": "TTLT",
+        "execution": "TTLT",
+        "c_sha256": "aaaa316f3df72a3da673d931a50129e0689748368056f496e5accb6605bf0648",
+        "execution_sha256": "96a7e1594eb6fafa7dd857cc125fbbccbd4ddf01c5a424d98c672e13e5041123",
+        "ppo_sha256": "961dcbd1e264a9943f817465a92bb7321156605d06393d5507b4155da8f36ab1",
+        "ppt_sha256": "f1bf334ffa0e61dc05c065d3fc5ed6878740d0db450109e1ff92e21666ee1a5e",
+        "interval": [
+          "series.prg",
+          108,
+          112
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "layout": {
+      "a": {
+        "expected": "LT",
+        "pp": "LT",
+        "c": "LT",
+        "execution": "LT",
+        "c_sha256": "5ab356725a16841b4cdfd73b22a48dac131050c84a1c5cfbf9b17a83bbeabf32",
+        "execution_sha256": "a4b470f531ed36872f1c42695da2164b333d2fe050ef6f4c166684c930a1578b",
+        "ppo_sha256": "740fa919501a61587bdd87d8b315791b5dcda6459463627cd8565c75e8f7cb06",
+        "ppt_sha256": "38a0cf7df848b6c890734de6699fe873013b391be5ee578395180e3bb6f3a7e3",
+        "interval": [
+          "layout.prg",
+          86,
+          90
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TL",
+        "pp": "TL",
+        "c": "TL",
+        "execution": "TL",
+        "c_sha256": "de0437b342b8cdf70e7c479a2e3e28a1be79c0afb85fc3bbfbdfcc6fd53dd50c",
+        "execution_sha256": "3f04976e37a51b24e476e0618cd461aa17191dffdfcd8ca5ea8ca7ac5fef5200",
+        "ppo_sha256": "088259c98a2d1546261661b2652d5685e6223c2f0e33baebbe9503360496e8f6",
+        "ppt_sha256": "2b9907c8b00e9bb28d095dfb2e75bcfb7cd04de0825e3de850c26f3fcad40f41",
+        "interval": [
+          "layout.prg",
+          94,
+          98
+        ],
+        "replacement": "LeftHit"
+      },
+      "comment": {
+        "expected": "TT",
+        "pp": "TT",
+        "c": "TT",
+        "execution": "TT",
+        "c_sha256": "5102fc424b0ca91db5d01f72926c6ad6aaff900daf35f1ac99404ddb69abd6d0",
+        "execution_sha256": "4ad3b64c4ab2f7322cac121bb49e300356ea0cfe216067da310b37ddbc7cd838",
+        "ppo_sha256": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt_sha256": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "interval": [
+          "layout.prg",
+          108,
+          112
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "nested": {
+      "left": {
+        "expected": "RT",
+        "pp": "RT",
+        "c": "RT",
+        "execution": "RT",
+        "c_sha256": "dce3add55ae24b38604d4664a47b5d84b6faa5fdda0ed8953c99eae47f08a798",
+        "execution_sha256": "1a0852de14f163925c68a2939507cec7876cdd304006d7746fc79402e8bedead",
+        "ppo_sha256": "2b97c5933b5c87235526c84815211a70a7f684b1c4e091c6fbfd37a253f68a97",
+        "ppt_sha256": "a06cf23cb6dc7daa01d900790c93a44a8e0bab2dd637f4e53eed55941aedccb6",
+        "interval": [
+          "nested.prg",
+          77,
+          81
+        ],
+        "replacement": "Right"
+      },
+      "right": {
+        "expected": "AT",
+        "pp": "AT",
+        "c": "AT",
+        "execution": "AT",
+        "c_sha256": "811d36bf80908f985d10722883e2ff6ef7b8b3e8f000431748986a13ac571fde",
+        "execution_sha256": "8aa11a2e108b121cff77f7c8dcb9cc3b6c7abcafeb460eb54edabdbb4fcb09ce",
+        "ppo_sha256": "0373fea7b7cb3a6b47c42ffde0269c1205ee5611e27387d75750999c298b7283",
+        "ppt_sha256": "70dfa727931a34709a527da254818122eb7f629975d5e7cf9c2a940a70098327",
+        "interval": [
+          "nested.prg",
+          83,
+          86
+        ],
+        "replacement": "Alt"
+      },
+      "literal": {
+        "expected": "LL",
+        "pp": "LL",
+        "c": "LL",
+        "execution": "LL",
+        "c_sha256": "083b821d76da41b7016b09fddcdcc15874d0ba872d9d899b2fbbf5900091b7e9",
+        "execution_sha256": "deb23d485cba56b7cb448002cd96ae1abf2649a1616e98ac04bb036a7f915119",
+        "ppo_sha256": "acd2668e4882a867a841ef8560a053f3e6ee258a377abd5e4ec2875b8d9503ea",
+        "ppt_sha256": "5da333852cec4ec2004afb7f42ebc34306b02c3439102ba88d0221bc9ac043fe",
+        "interval": [
+          "nested.ch",
+          117,
+          121
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "survivor": {
+      "a": {
+        "expected": "LT",
+        "pp": "LT",
+        "c": "LT",
+        "execution": "LT",
+        "c_sha256": "0e0a9204fe766c08ba6f3065e2f6d95f04f3abe307eaba0cea0d2ec5b97f5e2e",
+        "execution_sha256": "055b0949306cfb53ef22b9ea8c8d0a53f7ce48795efca3070c87883541773492",
+        "ppo_sha256": "1bbc73fe363aadd4199137be86d5a58ea25c8ce0c9dd2275411eba2bf7b23cc2",
+        "ppt_sha256": "784e73857f3f46d9b005ecd48f38f9abeeb1d8dba132010ca1672399b86306e5",
+        "interval": [
+          "survivor.prg",
+          77,
+          81
+        ],
+        "replacement": "LeftHit"
+      },
+      "literal": {
+        "expected": "TL",
+        "pp": "TL",
+        "c": "TL",
+        "execution": "TL",
+        "c_sha256": "9ade8c357c0a725217497ebc5999b632b1e20b609cf373c2b1d28db82a2f4d0b",
+        "execution_sha256": "518d9d72734322642d979b5acc948e24285fa4e96b14fda98ec93c29cc5a2110",
+        "ppo_sha256": "603b0f3d4ee5ae58bdeca8bc3eddd39d0b8e980bf5d3abc2aa2e8d1fc579ec54",
+        "ppt_sha256": "34bc1a2a9b3d259a53a142393fbf7da14af35f6d9368b4a652e1395d142e4747",
+        "interval": [
+          "survivor.ch",
+          75,
+          79
+        ],
+        "replacement": "LeftHit"
+      }
+    },
+    "cr-interno": {
+      "a": {
+        "expected": "LT",
+        "pp": "LT",
+        "c": "LT",
+        "execution": "LT",
+        "c_sha256": "5ab356725a16841b4cdfd73b22a48dac131050c84a1c5cfbf9b17a83bbeabf32",
+        "execution_sha256": "a4b470f531ed36872f1c42695da2164b333d2fe050ef6f4c166684c930a1578b",
+        "ppo_sha256": "740fa919501a61587bdd87d8b315791b5dcda6459463627cd8565c75e8f7cb06",
+        "ppt_sha256": "38a0cf7df848b6c890734de6699fe873013b391be5ee578395180e3bb6f3a7e3",
+        "interval": [
+          "layout.prg",
+          86,
+          91
+        ],
+        "replacement": "LeftHit"
+      },
+      "b": {
+        "expected": "TL",
+        "pp": "TL",
+        "c": "TL",
+        "execution": "TL",
+        "c_sha256": "de0437b342b8cdf70e7c479a2e3e28a1be79c0afb85fc3bbfbdfcc6fd53dd50c",
+        "execution_sha256": "3f04976e37a51b24e476e0618cd461aa17191dffdfcd8ca5ea8ca7ac5fef5200",
+        "ppo_sha256": "088259c98a2d1546261661b2652d5685e6223c2f0e33baebbe9503360496e8f6",
+        "ppt_sha256": "2b9907c8b00e9bb28d095dfb2e75bcfb7cd04de0825e3de850c26f3fcad40f41",
+        "interval": [
+          "layout.prg",
+          95,
+          99
+        ],
+        "replacement": "LeftHit"
+      }
+    }
+  },
+  "shared_edits": {
+    "profile-single": {
+      "interval": [
+        "profile.ch",
+        138,
+        146
+      ],
+      "replacement": "LeftHit",
+      "cases": {
+        "unit-a-single": {
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL",
+          "c_sha256": "f2d7841fdfda2109e296e8f25714f823fe54c1b2b143d7c3ad3bf2a731b5d4e1",
+          "execution_sha256": "518d9d72734322642d979b5acc948e24285fa4e96b14fda98ec93c29cc5a2110",
+          "ppo_sha256": "ccbc5aa62db9a89a66bc07476c73135fc13583c1b67613fdf63e1c8e83d3d8c6",
+          "ppt_sha256": "a42a52693231cb68dafd639831631c205388f523e3d571a7869c2df24a6409de"
+        },
+        "unit-b-single": {
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL",
+          "c_sha256": "4e21a62624353f51020f0cf1a1ad8ceafb6c038fb8c0db0c5f42f7a9eb406d99",
+          "execution_sha256": "518d9d72734322642d979b5acc948e24285fa4e96b14fda98ec93c29cc5a2110",
+          "ppo_sha256": "1b583e1a6ca093d80cc24dc42042f634c58b506de4c5092040fedb529364a3ec",
+          "ppt_sha256": "efa85e7d409345d2bfcbeaed386d3d447b85266f95e1c640db377371b91c225c"
+        },
+        "unit-a-repeat": {
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL",
+          "c_sha256": "f6aca1f6a1f110d49e50173a886039e7fcfbabaa3f7c2b19807fc0d6b920f069",
+          "execution_sha256": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e",
+          "ppo_sha256": "569bc3edf37ad6a79518df91c3fecd21a7a56f5cafdc5aecba64081c67184b14",
+          "ppt_sha256": "c02cbc01393884104171db2924db5737ced9fbd391876eff82bc522a96be7240"
+        },
+        "unit-b-repeat": {
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL",
+          "c_sha256": "b16eeb62d2e59f2efcd58d5bbe9b4419c43c56d57632837d0d8577f0d8f01d4b",
+          "execution_sha256": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e",
+          "ppo_sha256": "40a7ec02ffad2719ddb2ba1304c93ff4143c1e27a0c48d40c9c4d26b9b538a78",
+          "ppt_sha256": "9f6baf7daf91049973a34284c89f2595fa2b1181924e39793f73f7aca0e7c26f"
+        }
+      }
+    },
+    "profile-repeat": {
+      "interval": [
+        "profile.ch",
+        73,
+        80
+      ],
+      "replacement": "RightHit",
+      "cases": {
+        "unit-a-single": {
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR",
+          "c_sha256": "d4dd2ce1183a6062aece7aa9811649b379586d9679ab13ba4a6a526951647efc",
+          "execution_sha256": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557",
+          "ppo_sha256": "a4469d6716faef88b24916819180b3afc255bf07235e782e8d3a38f5be0d26da",
+          "ppt_sha256": "97f9fc9cbfb240963aca76c4fc7cbb45205d57ad7a05e1933d75863db8b7449f"
+        },
+        "unit-b-single": {
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR",
+          "c_sha256": "229ca1d660d1c306efdc674d1a0806353143c284f23301e9a425be1b93515f1a",
+          "execution_sha256": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557",
+          "ppo_sha256": "8faea154a4f911e6a4e6f91a3b2ac07bcfe2b596cf029cb552b55104d44aff68",
+          "ppt_sha256": "1181a6c00727230b3bf5ce05e9bdd8f2104f53133a812e5582cd1fc4a884a79e"
+        },
+        "unit-a-repeat": {
+          "expected": "TTR",
+          "pp": "TTR",
+          "c": "TTR",
+          "execution": "TTR",
+          "c_sha256": "a78f3143f330bd9e31c1bd2c76f22daf5d6ad80029bf3c000254b311733f873c",
+          "execution_sha256": "5ad20dbb6be20d30a708223685de36c58feaa263e388680cc6f667086592cd36",
+          "ppo_sha256": "397651600ce0f636b0441fd97949c66c091edab27cce3d739bc6776810205d1f",
+          "ppt_sha256": "ab6e61d2d84b2f513cf15fb73ac71c313b9104fabd61e8e6e7a2ecb324a8dadb"
+        },
+        "unit-b-repeat": {
+          "expected": "TTR",
+          "pp": "TTR",
+          "c": "TTR",
+          "execution": "TTR",
+          "c_sha256": "f1bd340d09f0ef21520bc010dcac6a50cd66f23dfa30c7b1b0c66a65ca740e78",
+          "execution_sha256": "5ad20dbb6be20d30a708223685de36c58feaa263e388680cc6f667086592cd36",
+          "ppo_sha256": "99c2bccda21664620e7c0374d514afca99af304acd8db75fdb6b2d84015a4f64",
+          "ppt_sha256": "0df18761770b5abfb49bf08845737d6955916526fa5a2b8f221a1cb31a8c4a86"
+        }
+      }
+    },
+    "argument-a": {
+      "interval": [
+        "unit_a.prg",
+        77,
+        81
+      ],
+      "replacement": "LeftHit",
+      "cases": {
+        "unit-a-single": {
+          "expected": "LR",
+          "pp": "LR",
+          "c": "LR",
+          "execution": "LR",
+          "c_sha256": "8006185d5eed7a7e88a9587a984898bc779230473639ddf19f3885cc378f10b2",
+          "execution_sha256": "f6eb078285324844f8b468cb56925a4aefd3bc604c1bf42f95d04069a6c72c10",
+          "ppo_sha256": "b834e637383c4f485a04459e20c2c0da83a55e8a36b0f8162678c6a2f8173a27",
+          "ppt_sha256": "94dc1a61624f89de3836d5805e09c4abc14da3d5177230b7c6c7036321b683d4"
+        },
+        "unit-b-single": {
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR",
+          "c_sha256": "229ca1d660d1c306efdc674d1a0806353143c284f23301e9a425be1b93515f1a",
+          "execution_sha256": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557",
+          "ppo_sha256": "8faea154a4f911e6a4e6f91a3b2ac07bcfe2b596cf029cb552b55104d44aff68",
+          "ppt_sha256": "1181a6c00727230b3bf5ce05e9bdd8f2104f53133a812e5582cd1fc4a884a79e"
+        },
+        "unit-a-repeat": {
+          "expected": "LLL",
+          "pp": "LLL",
+          "c": "LLL",
+          "execution": "LLL",
+          "c_sha256": "3ce0b3a30ea0190484df4b8e6d13cc98bdd9bf1ed383db10f1ce6b4c2c78f19d",
+          "execution_sha256": "1d8f0b3dac89b73874fbb53fe96031f8360f9a89a135af6f8e9957c30b319994",
+          "ppo_sha256": "aab195937c1ae8733d44a018e939cef04c52e897dc36b7b7a86352964fbfdf40",
+          "ppt_sha256": "fcf0762fe3b7218c9532336a0fa21c0ba872b8af727bcea00f44c7e580929a65"
+        },
+        "unit-b-repeat": {
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL",
+          "c_sha256": "b16eeb62d2e59f2efcd58d5bbe9b4419c43c56d57632837d0d8577f0d8f01d4b",
+          "execution_sha256": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e",
+          "ppo_sha256": "40a7ec02ffad2719ddb2ba1304c93ff4143c1e27a0c48d40c9c4d26b9b538a78",
+          "ppt_sha256": "9f6baf7daf91049973a34284c89f2595fa2b1181924e39793f73f7aca0e7c26f"
+        }
+      }
+    },
+    "argument-b": {
+      "interval": [
+        "unit_b.prg",
+        77,
+        81
+      ],
+      "replacement": "LeftHit",
+      "cases": {
+        "unit-a-single": {
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR",
+          "c_sha256": "d4dd2ce1183a6062aece7aa9811649b379586d9679ab13ba4a6a526951647efc",
+          "execution_sha256": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557",
+          "ppo_sha256": "a4469d6716faef88b24916819180b3afc255bf07235e782e8d3a38f5be0d26da",
+          "ppt_sha256": "97f9fc9cbfb240963aca76c4fc7cbb45205d57ad7a05e1933d75863db8b7449f"
+        },
+        "unit-b-single": {
+          "expected": "LR",
+          "pp": "LR",
+          "c": "LR",
+          "execution": "LR",
+          "c_sha256": "5b4b82cc8c98856c3f60dcf8e6214ff11f94e190eb3b60d56ce0de04c5b75912",
+          "execution_sha256": "f6eb078285324844f8b468cb56925a4aefd3bc604c1bf42f95d04069a6c72c10",
+          "ppo_sha256": "753eb07535d14f19326d1a4add4496b34bf9a1dbd536354ce8e3ec13edf310d5",
+          "ppt_sha256": "fb0197f93cdf842c5148fb7b8dc2e1f48133e6c0ed19d23a96aec898ef8f8d0b"
+        },
+        "unit-a-repeat": {
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL",
+          "c_sha256": "f6aca1f6a1f110d49e50173a886039e7fcfbabaa3f7c2b19807fc0d6b920f069",
+          "execution_sha256": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e",
+          "ppo_sha256": "569bc3edf37ad6a79518df91c3fecd21a7a56f5cafdc5aecba64081c67184b14",
+          "ppt_sha256": "c02cbc01393884104171db2924db5737ced9fbd391876eff82bc522a96be7240"
+        },
+        "unit-b-repeat": {
+          "expected": "LLL",
+          "pp": "LLL",
+          "c": "LLL",
+          "execution": "LLL",
+          "c_sha256": "6e83915a6abeee3ce0a6c4d28b2e0d7a5b593a417771951a65535f263e59dacf",
+          "execution_sha256": "1d8f0b3dac89b73874fbb53fe96031f8360f9a89a135af6f8e9957c30b319994",
+          "ppo_sha256": "0b133f0ec4d3df0efbe30a6aa0ef84cd101884110c1379b6617b3f2d94cecfea",
+          "ppt_sha256": "41bac96444f05d844abc70874f5ba4f8984cdf9431c1e442d3b4420043a28180"
+        }
+      }
+    }
+  },
+  "twice": {
+    "unit": "twice.prg",
+    "profile": [],
+    "files_read": {
+      "functions.ch": "67a12dcf58144775274c93bd7ee93e58d76a627495a918cbc1d1f093dc80da7c",
+      "twice.ch": "83742a99e00d4e061d8957014ca5a1238c25c15fe302b7e33c4904a9679dc2d6",
+      "twice.prg": "a08f405a57d100038f0991908631b21845051e76620a05d7f88fb5a136998d42"
+    },
+    "public_sha256": {
+      "ppo": "85d2f7510e50ee6f79c4ea2f5c60d45e5759771ee2fe00c343f8593e55edbf60",
+      "ppt": "04b97f4791bf8f0c1e4ed62ec4f1231a31ad3000542dc4a10934df763e5c0ab8",
+      "tsv": "22e72e59388b136405cab1eb8a8080af2d6b94aaafeada7084ae390de5db4170",
+      "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status": 0,
+    "modes": {
+      "physical": {
+        "occurrences": [
+          {
+            "seq": 20,
+            "value": "Tick",
+            "class": "argument",
+            "origin": {
+              "path": "twice.prg",
+              "sha256": "a08f405a57d100038f0991908631b21845051e76620a05d7f88fb5a136998d42",
+              "range": [
+                75,
+                79
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 16,
+              "root": 13,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 13,
+                  "to": 16,
+                  "expansion": 1,
+                  "marker": "arg",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          {
+            "seq": 24,
+            "value": "Tick",
+            "class": "unknown",
+            "origin": null,
+            "reason": "sem_identidade_no_retorno",
+            "identity": {
+              "output": 0,
+              "root": 0,
+              "edges": []
+            }
+          },
+          {
+            "seq": 30,
+            "value": "Tick",
+            "class": "argument",
+            "origin": {
+              "path": "twice.prg",
+              "sha256": "a08f405a57d100038f0991908631b21845051e76620a05d7f88fb5a136998d42",
+              "range": [
+                91,
+                95
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 21,
+              "root": 15,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 15,
+                  "to": 21,
+                  "expansion": 2,
+                  "marker": "arg",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          {
+            "seq": 34,
+            "value": "Tick",
+            "class": "unknown",
+            "origin": null,
+            "reason": "sem_identidade_no_retorno",
+            "identity": {
+              "output": 0,
+              "root": 0,
+              "edges": []
+            }
+          }
+        ],
+        "events": {
+          "physical": 47,
+          "free": 57,
+          "reuse": 12,
+          "output": 118,
+          "expansion": 2,
+          "copy": 6
+        },
+        "event_bytes": 3665,
+        "event_sha256": "4d0530b817bb15622f373e27dfdee175f7ad9ef88bc97a85b846159e957fa574",
+        "rewritten_ids": []
+      },
+      "literal": {
+        "occurrences": [
+          {
+            "seq": 20,
+            "value": "Tick",
+            "class": "argument",
+            "origin": {
+              "path": "twice.prg",
+              "sha256": "a08f405a57d100038f0991908631b21845051e76620a05d7f88fb5a136998d42",
+              "range": [
+                75,
+                79
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 16,
+              "root": 13,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 13,
+                  "to": 16,
+                  "expansion": 1,
+                  "marker": "arg",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          {
+            "seq": 24,
+            "value": "Tick",
+            "class": "literal",
+            "origin": {
+              "path": "twice.ch",
+              "sha256": "83742a99e00d4e061d8957014ca5a1238c25c15fe302b7e33c4904a9679dc2d6",
+              "range": [
+                39,
+                43
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 21,
+              "root": 6,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 6,
+                  "to": 21,
+                  "expansion": 1
+                }
+              ]
+            }
+          },
+          {
+            "seq": 30,
+            "value": "Tick",
+            "class": "argument",
+            "origin": {
+              "path": "twice.prg",
+              "sha256": "a08f405a57d100038f0991908631b21845051e76620a05d7f88fb5a136998d42",
+              "range": [
+                91,
+                95
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 22,
+              "root": 15,
+              "edges": [
+                {
+                  "kind": "copy",
+                  "from": 15,
+                  "to": 22,
+                  "expansion": 2,
+                  "marker": "arg",
+                  "occurrence": 1
+                }
+              ]
+            }
+          },
+          {
+            "seq": 34,
+            "value": "Tick",
+            "class": "literal",
+            "origin": {
+              "path": "twice.ch",
+              "sha256": "83742a99e00d4e061d8957014ca5a1238c25c15fe302b7e33c4904a9679dc2d6",
+              "range": [
+                39,
+                43
+              ]
+            },
+            "reason": null,
+            "identity": {
+              "output": 27,
+              "root": 6,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 6,
+                  "to": 27,
+                  "expansion": 2
+                }
+              ]
+            }
+          }
+        ],
+        "events": {
+          "physical": 47,
+          "free": 59,
+          "reuse": 12,
+          "output": 118,
+          "expansion": 2,
+          "copy": 6,
+          "literal": 2
+        },
+        "event_bytes": 3713,
+        "event_sha256": "58ee8d9a66aefb5001c95b706bb3b6e5d7ab34a7abb7b949886cc057fb9ca04b",
+        "rewritten_ids": []
+      }
+    },
+    "expected": [
+      [
+        [
+          "twice.prg",
+          75,
+          79
+        ],
+        "argument"
+      ],
+      [
+        [
+          "twice.ch",
+          39,
+          43
+        ],
+        "literal"
+      ],
+      [
+        [
+          "twice.prg",
+          91,
+          95
+        ],
+        "argument"
+      ],
+      [
+        [
+          "twice.ch",
+          39,
+          43
+        ],
+        "literal"
+      ]
+    ],
+    "mutations": {
+      "first": {
+        "expected": "LTTT",
+        "pp": "LTTT",
+        "c": "LTTT",
+        "execution": "LTTT",
+        "c_sha256": "a5e57b73deb6b3576b17dcc2970eb88b8bccaa193460d8088987761a6b8c6203",
+        "execution_sha256": "ddfab0a5c65f7dddc91bb7a52703c7f04cc71191dba4c7a103ee228fa5ecb595",
+        "ppo_sha256": "6f926ef9b226e562f23ed7c1ddb1615902a761a36d51b19852f85fb16f78bf99",
+        "ppt_sha256": "4e665df266f62e5fc32c7109c7c0c1579b0bea4809a2ce63e85f926e00cdbcaf",
+        "interval": [
+          "twice.prg",
+          75,
+          79
+        ],
+        "replacement": "LeftHit"
+      },
+      "second": {
+        "expected": "TTLT",
+        "pp": "TTLT",
+        "c": "TTLT",
+        "execution": "TTLT",
+        "c_sha256": "ed4a49055bfddf3535ec1c6d5b51cf6d2c0ec6b8be6679b9deb48623e897d66d",
+        "execution_sha256": "96a7e1594eb6fafa7dd857cc125fbbccbd4ddf01c5a424d98c672e13e5041123",
+        "ppo_sha256": "e75683d70783d21a025285734e4f80206d9b24376f7a0704232f333d0d24b67f",
+        "ppt_sha256": "ac59a145c1dec968e6074e371aa756169274c932d5a30d3ba48d1e2e1cdcec17",
+        "interval": [
+          "twice.prg",
+          91,
+          95
+        ],
+        "replacement": "LeftHit"
+      },
+      "literal": {
+        "expected": "TLTL",
+        "pp": "TLTL",
+        "c": "TLTL",
+        "execution": "TLTL",
+        "c_sha256": "b57f630c7f6f720af0ac872c44ebb45640f59e98628d163c169692a29b32a906",
+        "execution_sha256": "03083f051bc25426ec381e029051f18a71f1661242e05a07e0992864783103fa",
+        "ppo_sha256": "12bbed06b98e8a4f5be208cfca0473eb3c3cbad4c6a6337090b50325578b861f",
+        "ppt_sha256": "22b65bcfca326cf506235891bc928465e542fc3f58e956c8523fcb111c8bf3fe",
+        "interval": [
+          "twice.ch",
+          39,
+          43
+        ],
+        "replacement": "LeftHit"
+      }
+    }
+  },
+  "memory": {
+    "unit": "<buffer>",
+    "profile": [],
+    "files_read": {},
+    "public_sha256": {
+      "ppo": "95bb443c4c301af0dc8df5d2d177fb2b4fccba600e81c0962b7de138af6108b3",
+      "ppt": "18308e569cad7b99796d37344cf03ec4a3a60da4f0c2857ade56710513a9acc6",
+      "tsv": "16f603498cdebebed1a9fc2718a18215c55bb8f7d1070f9f931c1d5f05d34a85",
+      "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status": 0,
+    "modes": {
+      "physical": {
+        "occurrences": [
+          {
+            "seq": 4,
+            "value": "Tick",
+            "class": "unknown",
+            "origin": null,
+            "reason": "sem_identidade_no_retorno",
+            "identity": {
+              "output": 0,
+              "root": 0,
+              "edges": []
+            }
+          }
+        ],
+        "events": {
+          "expansion": 1,
+          "output": 8
+        },
+        "event_bytes": 113,
+        "event_sha256": "854731afd1bb0267f0e31ed6f50e96644a0fd064bc0bcce855274e075b7589c2",
+        "rewritten_ids": []
+      },
+      "literal": {
+        "occurrences": [
+          {
+            "seq": 4,
+            "value": "Tick",
+            "class": "unknown",
+            "origin": null,
+            "reason": "raiz_sem_coordenada_fisica",
+            "identity": {
+              "output": 2,
+              "root": 1,
+              "edges": [
+                {
+                  "kind": "literal",
+                  "from": 1,
+                  "to": 2,
+                  "expansion": 1
+                }
+              ]
+            }
+          }
+        ],
+        "events": {
+          "expansion": 1,
+          "literal": 1,
+          "output": 8,
+          "free": 2
+        },
+        "event_bytes": 141,
+        "event_sha256": "73238df95e75461436f5b2b30f446428dfa5a6112b88d3071e3f4aa1dd51be64",
+        "rewritten_ids": []
+      }
+    }
+  },
+  "diagnostic": {
+    "unit": "bad.prg",
+    "profile": [],
+    "files_read": {
+      "bad.prg": "dc7516b62c85165e202c71f6ce7c5d0c8d87a9768e28554f26dd8f8479608087"
+    },
+    "public_sha256": {
+      "ppo": "7eba5d4c4c311fc7e2078a3ccb5445f8c31aeb738f57c225caacab4cb37f362c",
+      "ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tsv": "fa08e1712b5414bae6699f8a15a83ca0eb5553d846ad33114330683d5fa1a7e2",
+      "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "status": 1,
+    "modes": {
+      "physical": {
+        "occurrences": [],
+        "events": {
+          "physical": 4,
+          "free": 4,
+          "output": 8
+        },
+        "event_bytes": 214,
+        "event_sha256": "48075567756b53d2415e78ee0c90b1027326f989498253e2c420908f7d731915",
+        "rewritten_ids": []
+      },
+      "literal": {
+        "occurrences": [],
+        "events": {
+          "physical": 4,
+          "free": 4,
+          "output": 8
+        },
+        "event_bytes": 214,
+        "event_sha256": "48075567756b53d2415e78ee0c90b1027326f989498253e2c420908f7d731915",
+        "rewritten_ids": []
+      }
+    },
+    "include_diagnostic": [
+      "(1) Fatal: Can't open #include file 'up03-absent.ch'"
+    ]
+  },
+  "inverse": {
+    "single": {
+      "physical_key": {
+        "path": "profile.ch",
+        "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "range": [
+          138,
+          146
+        ]
+      },
+      "covered": {
+        "unit-a-single": {
+          "unit": "unit_a.prg",
+          "profile": [],
+          "count": 1,
+          "sequences": [
+            26
+          ]
+        },
+        "unit-b-single": {
+          "unit": "unit_b.prg",
+          "profile": [],
+          "count": 1,
+          "sequences": [
+            26
+          ]
+        },
+        "unit-a-repeat": {
+          "unit": "unit_a.prg",
+          "profile": [
+            "REPEAT"
+          ],
+          "count": 0,
+          "sequences": []
+        },
+        "unit-b-repeat": {
+          "unit": "unit_b.prg",
+          "profile": [
+            "REPEAT"
+          ],
+          "count": 0,
+          "sequences": []
+        }
+      },
+      "outside_coverage": [
+        "cr-interno",
+        "diretas",
+        "double",
+        "layout",
+        "memory",
+        "nested",
+        "pair",
+        "pair-invertido",
+        "serie",
+        "serie-invertida",
+        "survivor",
+        "twice"
+      ],
+      "other_configurations": "Unidades, perfis ou revisões ausentes dos dados não foram medidos."
+    },
+    "repeat": {
+      "physical_key": {
+        "path": "profile.ch",
+        "sha256": "331a713e0f7ff56d5d7cf3ad386f6de5a34aa9eeab1271ec2ba5b44e3baa3df7",
+        "range": [
+          73,
+          80
+        ]
+      },
+      "covered": {
+        "unit-a-single": {
+          "unit": "unit_a.prg",
+          "profile": [],
+          "count": 0,
+          "sequences": []
+        },
+        "unit-b-single": {
+          "unit": "unit_b.prg",
+          "profile": [],
+          "count": 0,
+          "sequences": []
+        },
+        "unit-a-repeat": {
+          "unit": "unit_a.prg",
+          "profile": [
+            "REPEAT"
+          ],
+          "count": 1,
+          "sequences": [
+            32
+          ]
+        },
+        "unit-b-repeat": {
+          "unit": "unit_b.prg",
+          "profile": [
+            "REPEAT"
+          ],
+          "count": 1,
+          "sequences": [
+            32
+          ]
+        }
+      },
+      "outside_coverage": [
+        "cr-interno",
+        "diretas",
+        "double",
+        "layout",
+        "memory",
+        "nested",
+        "pair",
+        "pair-invertido",
+        "serie",
+        "serie-invertida",
+        "survivor",
+        "twice"
+      ],
+      "other_configurations": "Unidades, perfis ou revisões ausentes dos dados não foram medidos."
+    },
+    "argument_a": {
+      "physical_key": {
+        "path": "unit_a.prg",
+        "sha256": "1de2789639af0ad88d6e2546aa8b86b3f954a9915840c6c1a1a94539bfa4d2a1",
+        "range": [
+          77,
+          81
+        ]
+      },
+      "covered": {
+        "unit-a-single": {
+          "unit": "unit_a.prg",
+          "profile": [],
+          "count": 1,
+          "sequences": [
+            21
+          ]
+        },
+        "unit-a-repeat": {
+          "unit": "unit_a.prg",
+          "profile": [
+            "REPEAT"
+          ],
+          "count": 2,
+          "sequences": [
+            21,
+            27
+          ]
+        }
+      },
+      "outside_coverage": [
+        "cr-interno",
+        "diretas",
+        "double",
+        "layout",
+        "memory",
+        "nested",
+        "pair",
+        "pair-invertido",
+        "serie",
+        "serie-invertida",
+        "survivor",
+        "twice",
+        "unit-b-repeat",
+        "unit-b-single"
+      ],
+      "other_configurations": "Unidades, perfis ou revisões ausentes dos dados não foram medidos."
+    },
+    "twice": {
+      "physical_key": {
+        "path": "twice.ch",
+        "sha256": "83742a99e00d4e061d8957014ca5a1238c25c15fe302b7e33c4904a9679dc2d6",
+        "range": [
+          39,
+          43
+        ]
+      },
+      "covered": {
+        "twice": {
+          "unit": "twice.prg",
+          "profile": [],
+          "count": 2,
+          "sequences": [
+            24,
+            34
+          ]
+        }
+      },
+      "outside_coverage": [
+        "cr-interno",
+        "diretas",
+        "double",
+        "layout",
+        "memory",
+        "nested",
+        "pair",
+        "pair-invertido",
+        "serie",
+        "serie-invertida",
+        "survivor",
+        "unit-a-repeat",
+        "unit-a-single",
+        "unit-b-repeat",
+        "unit-b-single"
+      ],
+      "other_configurations": "Unidades, perfis ou revisões ausentes dos dados não foram medidos."
+    }
+  },
+  "ignored_files_verified": 869
+}
