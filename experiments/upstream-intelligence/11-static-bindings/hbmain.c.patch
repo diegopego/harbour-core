@@ -1,0 +1,40 @@
+--- a/hbmain.c
++++ b/hbmain.c
+@@ -608,9 +608,13 @@
+             pVar->uiFlags = HB_VSCOMP_THREAD;
+             /* fallthrough */
+          case HB_VSCOMP_STATIC:
++         {
++            HB_USHORT position;
+             ++HB_COMP_PARAM->iStaticCnt;
+-            hb_compVarListAdd( &pFunc->pStatics, pVar );
++            position = hb_compVarListAdd( &pFunc->pStatics, pVar );
++            up11_insert( HB_COMP_PARAM, pFunc, pVar, sequence, position );
+             break;
++         }
+ 
+          case HB_VSCOMP_FIELD:
+             hb_compVarListAdd( &pFunc->pFields, pVar );
+@@ -2021,6 +2025,7 @@
+    {
+       pVar = pFunc->pStatics;
+       pFunc->pStatics = pVar->pNext;
++      up11_retire( pVar );
+       hb_xfree( pVar );
+    }
+ 
+@@ -2958,12 +2963,14 @@
+          case HB_VS_CBLOCAL_VAR:
+             /* local variable */
+             hb_compGenPCode3( HB_P_PUSHLOCALREF, HB_LOBYTE( iVar ), HB_HIBYTE( iVar ), HB_COMP_PARAM );
++            up11_emit_reference( HB_COMP_PARAM, expr, HB_P_PUSHLOCALREF );
+             break;
+ 
+          case HB_VS_STATIC_VAR:
+          case HB_VS_GLOBAL_STATIC:
+             /* Static variable */
+             hb_compGenPCode3( HB_P_PUSHSTATICREF, HB_LOBYTE( iVar ), HB_HIBYTE( iVar ), HB_COMP_PARAM );
++            up11_emit_reference( HB_COMP_PARAM, expr, HB_P_PUSHSTATICREF );
+             HB_COMP_PARAM->functions.pLast->funFlags |= HB_FUNF_USES_STATICS;
+             break;
+ 

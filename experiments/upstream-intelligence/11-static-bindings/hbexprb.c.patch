@@ -1,0 +1,34 @@
+--- a/hbexprb.c
++++ b/hbexprb.c
+@@ -131,6 +131,9 @@
+ static void hb_compExprPushSendPop( PHB_EXPR pSelf, HB_COMP_DECL );
+ static void hb_compExprPushSendPush( PHB_EXPR pSelf, HB_COMP_DECL );
+ static void hb_compExprPushOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL );
++#if ! defined( HB_MACRO_SUPPORT )
++#include "observer.h"
++#endif
+ static void hb_compExprUseOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL );
+ static void hb_compExprPushPreOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL );
+ static void hb_compExprPushPostOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL );
+@@ -5123,11 +5126,21 @@
+                }
+             }
+ #endif
++#if ! defined( HB_MACRO_SUPPORT )
++            HB_SIZE reference_start = HB_COMP_PARAM->functions.pLast->nPCodePos;
++            unsigned long receipt;
++#endif
+             /* NOTE: direct type change */
+             pSelf->value.asOperator.pLeft->ExprType = HB_ET_VARREF;
+             HB_EXPR_USE( pSelf->value.asOperator.pLeft, HB_EA_PUSH_PCODE );
++#if ! defined( HB_MACRO_SUPPORT )
++            receipt = up11_left_reference( HB_COMP_PARAM, pSelf->value.asOperator.pLeft, reference_start );
++#endif
+             HB_EXPR_USE( pSelf->value.asOperator.pRight, HB_EA_PUSH_PCODE );
+             HB_GEN_FUNC1( PCode1, bNewOp );
++#if ! defined( HB_MACRO_SUPPORT )
++            up11_consume( HB_COMP_PARAM, pSelf->value.asOperator.pLeft, receipt, bNewOp );
++#endif
+             /* NOTE: restore original expression type */
+             pSelf->value.asOperator.pLeft->ExprType = HB_ET_VARIABLE;
+             return;
