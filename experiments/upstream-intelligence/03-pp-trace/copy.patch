@@ -1,0 +1,16 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -362,0 +363,2 @@
++#include "trace.inc"
++
+@@ -364,0 +367 @@
++   up03_end( pToken, "free" );
+@@ -4258,0 +4262 @@
++         ++up03_occurrence;
+@@ -4265,0 +4270 @@
++               up03_copy( pToken, *pResultPtr, pMatch, usMatch );
+@@ -4434,0 +4440,4 @@
++   fprintf( up03_events(), "expansion\t%lu\t%s\t%d\t%s\n",
++            ++up03_expansion, pState->pFile && pState->pFile->szFileName ?
++            pState->pFile->szFileName : "", pState->pFile ? pState->pFile->iCurrentLine : 0, szType );
++   up03_occurrence = 0;

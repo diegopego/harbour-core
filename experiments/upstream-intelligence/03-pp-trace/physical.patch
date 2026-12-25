@@ -1,0 +1,44 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -666,0 +667,6 @@
++#ifdef UP03_PHYSICAL
++   HB_BOOL fSawCR = HB_FALSE;
++   up03_line_start = pState->pFile->file_in && ! pState->pFile->pLineBuf &&
++                     hb_membufLen( pState->pBuffer ) == 0 ?
++                     ftell( pState->pFile->file_in ) : -1;
++#endif
+@@ -698,0 +705,4 @@
++#ifdef UP03_PHYSICAL
++         if( fSawCR )
++            up03_line_start = -1;
++#endif
+@@ -706,0 +717,4 @@
++            {
++#ifdef UP03_PHYSICAL
++               up03_line_start = -1;
++#endif
+@@ -707,0 +722 @@
++            }
+@@ -709,0 +725,4 @@
++#ifdef UP03_PHYSICAL
++      else
++         fSawCR = HB_TRUE;
++#endif
+@@ -1361,0 +1381,4 @@
++               {
++#ifdef UP03_PHYSICAL
++                  PHB_PP_TOKEN *pSlot = pState->pNextTokenPtr;
++#endif
+@@ -1362,0 +1386,12 @@
++#ifdef UP03_PHYSICAL
++                  if( up03_line_start >= 0 && pState->pFile->szFileName )
++                  {
++                     long start = up03_line_start +
++                                  ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) );
++                     PHB_PP_TOKEN pKeyword = *pSlot;
++                     if( HB_PP_TOKEN_ISEOC( pKeyword ) )
++                        pKeyword = pKeyword->pNext;
++                     up03_physical( pKeyword, pState->pFile->szFileName, start, n );
++                  }
++#endif
++               }

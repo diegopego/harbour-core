@@ -1,0 +1,59 @@
+{
+  "fresh_runs": 2,
+  "identical_non_timing_evidence": true,
+  "identical_event_sizes": true,
+  "stable_evidence_sha256": "d502045bbd3b54eaaed8dde9420fb5d77bbfcdd96e4e84c05c979a2056730652",
+  "benchmark_repeat": {
+    "expansions": [
+      0,
+      128
+    ],
+    "samples": 9,
+    "modes": {
+      "official": {
+        "median_ms": [
+          1.597,
+          4.299
+        ],
+        "incremental_us_per_expansion": 21.11,
+        "event_bytes": [
+          0,
+          0
+        ]
+      },
+      "copy": {
+        "median_ms": [
+          2.232,
+          4.087
+        ],
+        "incremental_us_per_expansion": 14.49,
+        "event_bytes": [
+          0,
+          38658
+        ]
+      },
+      "output": {
+        "median_ms": [
+          1.924,
+          4.443
+        ],
+        "incremental_us_per_expansion": 19.68,
+        "event_bytes": [
+          1071,
+          63859
+        ]
+      },
+      "physical": {
+        "median_ms": [
+          1.814,
+          4.49
+        ],
+        "incremental_us_per_expansion": 20.91,
+        "event_bytes": [
+          2750,
+          85785
+        ]
+      }
+    }
+  }
+}

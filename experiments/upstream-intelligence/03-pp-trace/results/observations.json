@@ -1,0 +1,3537 @@
+{
+  "provenance": {
+    "official_commit": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "ppcore_git_blob": "5b1f289969edac54abda5c79405cea4c806b25e7",
+    "ppcore_sha256": "c3934c7ad97217b4f9dbf9c1eb689ac9b58317c7825e7c49e0c3464029591289",
+    "gcc": "13.3.0",
+    "build_flags": [
+      "-std=gnu99",
+      "-O2",
+      "-g0",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "harbour_build": [
+      "Harbour 3.2.1dev (r2612110204)",
+      "Copyright (c) 1999-2025, https://harbour.github.io/",
+      ""
+    ],
+    "hbmk2_version": [
+      "Harbour Make (hbmk2) 3.2.1dev (r2026-12-11 02:04)",
+      "Copyright (c) 1999-present, Viktor Szakats",
+      "https://github.com/harbour/core/",
+      ""
+    ],
+    "gdb_info_line": [
+      "Function \"hb_pp_matchResultAdd\" not defined."
+    ],
+    "available_inputs_sha256": {
+      "lib/linux/gcc/libhbpp.a": "101e22208f26fc077d5a8c7ae42858a92501e3c08edac53a6586ee0321f2d05b",
+      "lib/linux/gcc/libhbcommon.a": "ec42dfdb8870953a314873353dde3e4a5436dd3713ba52571aafc31ce12aa3f0",
+      "lib/linux/gcc/libhbnortl.a": "c733b983970f0eafc67dcb176945e444e1640cb1ea93be0fd7adfb01603699b0",
+      "bin/linux/gcc/harbour": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+      "bin/linux/gcc/hbmk2": "071f11dbf6c8eb1b0508f884135eb9b3052e8a53b7bd300b4fc2f679e1599a81",
+      "include/hbverbld.h": "27b6e513352f28b9f3818fad6582ce81b47b75127ae233467760677e2afb9fdf",
+      "lib/linux/gcc/libgtcgi.a": "0428c74906451013da0ba61fa90001e0729272d28946a3214d484b834b347beb",
+      "lib/linux/gcc/libgtcrs.a": "da8f70651cbb9fe039d89b640b53779060d68f120af5b4eabb0f0a7169ac2889",
+      "lib/linux/gcc/libgtpca.a": "8cea285c9c65c58c75dd91cfd079cbd774506c02e278c147e57abf029aa71020",
+      "lib/linux/gcc/libgtsln.a": "829aa48ce29e19aafb9fd0d594a34e3a09bd704ec69f6c248b81d387ec3a8078",
+      "lib/linux/gcc/libgtstd.a": "97526deca186f41f5f04a016c2075c03747c072e164aaef644831497dbdcdaba",
+      "lib/linux/gcc/libgttrm.a": "9f39ee30aa7ae2c6144ff0c0d7cf84ea0daf17395f2378e198168d1931543ab6",
+      "lib/linux/gcc/libgtxwc.a": "3cbe3a3a51dfd5d7de3e0c37767f9360262d7512111648300efaeb9bcfe5f5a0",
+      "lib/linux/gcc/libhbcpage.a": "5d6c7252e8559ddf0f30b56e3a67bf9f6aff618c9579507da9f937cea37b232d",
+      "lib/linux/gcc/libhbcplr.a": "397f93f719cab0852122e198ec05f364d65c210faeed29c8c25c001ffea427ac",
+      "lib/linux/gcc/libhbdebug.a": "757f416efe52527bdc68edff600dbb8d274954a0c1afa194df22897ec2fd48e5",
+      "lib/linux/gcc/libhbextern.a": "5773621b6598feb5ec1f22511ec98d0b186de3801a9027efa667234dd1b17f5a",
+      "lib/linux/gcc/libhbhsx.a": "c1790fb4625eccad9356c4ab579c38e1c601c288dd288fc36d9e56636e193352",
+      "lib/linux/gcc/libhblang.a": "59be015422a7d9b24eae993f88a224884e8ee6e10e61cab65b85a4b370226e03",
+      "lib/linux/gcc/libhbmacro.a": "a11d7a3dca011c3a13f782a82d37f665fcfdd928161d016306253898c61564b6",
+      "lib/linux/gcc/libhbnulrdd.a": "c7c9fa89f5076d6e76152f172b9cbfc814fba1bb4bc274d6b71bacaee8eb52d3",
+      "lib/linux/gcc/libhbrdd.a": "2826fc0e252e0d0cce4b1fc77e799a24ca2795df76dbdace0886c6028a893f38",
+      "lib/linux/gcc/libhbrtl.a": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+      "lib/linux/gcc/libhbsix.a": "169bd89af4a0e59f3e61327653a6051411531f52dcaf877a0252d9204c1eeeff",
+      "lib/linux/gcc/libhbuddall.a": "e3bba8c436a69a905e7e2ff503ef1f9c8fbf184df24e8ba2d73c8577b85e5b07",
+      "lib/linux/gcc/libhbusrrdd.a": "7d60cd964be2956a1bb43bb00ce55d399c651697319fae517384956575aae1f4",
+      "lib/linux/gcc/libhbvm.a": "14227e6e0c26d345c0418fac94b92e388e6563501a15e5777ab933d59ac43818",
+      "lib/linux/gcc/libhbvmmt.a": "d3cf09133f193b3a334e5d8e0907eea0bed49c9b674bddabdb24b944cd26ec1e",
+      "lib/linux/gcc/librddcdx.a": "f244fe369e2659f477937c5c04d993fec62481d2cd14eebd88564f1a1b72f8ee",
+      "lib/linux/gcc/librddfpt.a": "8d4ba6c29f49e5bcc1a63276ba2636fcc36edebd5255e9883fc80a9803e6d488",
+      "lib/linux/gcc/librddnsx.a": "ce97dfc04cb3daf6cfc21b0cd0c3f190c234956745756fea2bf1e0f7e45c14f7",
+      "lib/linux/gcc/librddntx.a": "54997856f5716bd75ba489092532cf9e3c081bd6054e99667e83116f5c620566"
+    },
+    "link_ppcore": {
+      "official": "official.o",
+      "copy": "copy.o",
+      "output": "output.o",
+      "physical": "physical.o",
+      "archive": "libhbpp.a(ppcore.o)"
+    }
+  },
+  "cases": {
+    "pair": {
+      "gabarito": [
+        [
+          "pair.prg",
+          74,
+          78
+        ],
+        [
+          "pair.prg",
+          82,
+          86
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 243,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1541,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "example": {
+            "targets": [
+              {
+                "public_seq": 20,
+                "value": "T",
+                "output_id": 2,
+                "root_id": 1,
+                "chain": [
+                  [
+                    1,
+                    "a"
+                  ]
+                ]
+              },
+              {
+                "public_seq": 24,
+                "value": "T",
+                "output_id": 8,
+                "root_id": 7,
+                "chain": [
+                  [
+                    1,
+                    "b"
+                  ]
+                ]
+              }
+            ],
+            "copy_edges": [
+              "expansion\t1\tpair.prg\t5\ttranslate",
+              "copy\t1\t1\t1\t0\t1\t2\t61",
+              "copy\t1\t1\t1\t0\t3\t4\t61",
+              "copy\t1\t1\t1\t0\t5\t6\t61",
+              "copy\t1\t2\t2\t0\t7\t8\t62",
+              "copy\t1\t2\t2\t0\t9\t10\t62",
+              "copy\t1\t2\t2\t0\t11\t12\t62"
+            ]
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            14,
+            15
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "pair.prg",
+              74,
+              78
+            ],
+            [
+              "pair.prg",
+              82,
+              86
+            ]
+          ],
+          "event_bytes": 3439,
+          "copy_edges": 6,
+          "reuse_observed": 10,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "swapped_destinations_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 2,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "pair.prg",
+            74,
+            78
+          ],
+          "replacement": "LeftHit",
+          "expected": "LT",
+          "pp": "LT",
+          "c": "LT",
+          "execution": "LT"
+        },
+        "b": {
+          "interval": [
+            "pair.prg",
+            82,
+            86
+          ],
+          "replacement": "RightHit",
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "5523538dd8f3aa528d5661fd7b98b2742cbb7cde2d13d27eae7cf9e76f208099",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "copy_only_counterexample": null
+    },
+    "pair-invertido": {
+      "gabarito": [
+        [
+          "pair.prg",
+          82,
+          86
+        ],
+        [
+          "pair.prg",
+          74,
+          78
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 243,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                1,
+                "a"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1541,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "example": {
+            "targets": [
+              {
+                "public_seq": 20,
+                "value": "T",
+                "output_id": 2,
+                "root_id": 1,
+                "chain": [
+                  [
+                    1,
+                    "b"
+                  ]
+                ]
+              },
+              {
+                "public_seq": 24,
+                "value": "T",
+                "output_id": 8,
+                "root_id": 7,
+                "chain": [
+                  [
+                    1,
+                    "a"
+                  ]
+                ]
+              }
+            ],
+            "copy_edges": [
+              "expansion\t1\tpair.prg\t5\ttranslate",
+              "copy\t1\t1\t1\t0\t1\t2\t62",
+              "copy\t1\t1\t1\t0\t3\t4\t62",
+              "copy\t1\t1\t1\t0\t5\t6\t62",
+              "copy\t1\t2\t2\t0\t7\t8\t61",
+              "copy\t1\t2\t2\t0\t9\t10\t61",
+              "copy\t1\t2\t2\t0\t11\t12\t61"
+            ]
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            15,
+            14
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                1,
+                "a"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "pair.prg",
+              82,
+              86
+            ],
+            [
+              "pair.prg",
+              74,
+              78
+            ]
+          ],
+          "event_bytes": 3439,
+          "copy_edges": 6,
+          "reuse_observed": 10,
+          "rewrites": [],
+          "markers": [
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "pair.prg",
+            74,
+            78
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        },
+        "b": {
+          "interval": [
+            "pair.prg",
+            82,
+            86
+          ],
+          "replacement": "RightHit",
+          "expected": "RT",
+          "pp": "RT",
+          "c": "RT",
+          "execution": "RT"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "129adffbdeed9120f790b8cb0b52aaca40c4a79680fd2f7b181a70945648d8e4",
+        "ppt": "5e03eb3d4456dcebcf87dcd8f2df33e1876013d07838fb5a9686c189f38e9953",
+        "tsv": "47d678b99dc4d0fd1435964de7b87f9613f660dc0cf103321df71b21edffbaff",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "5523538dd8f3aa528d5661fd7b98b2742cbb7cde2d13d27eae7cf9e76f208099",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "copy_only_counterexample": null
+    },
+    "diretas": {
+      "gabarito": [
+        [
+          "comparison.prg",
+          74,
+          78
+        ],
+        [
+          "comparison.prg",
+          87,
+          91
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 0,
+          "copy_edges": 0,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [],
+          "native_indices": [],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1348,
+          "copy_edges": 0,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [],
+          "native_indices": [],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            12,
+            13
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            [
+              "comparison.prg",
+              74,
+              78
+            ],
+            [
+              "comparison.prg",
+              87,
+              91
+            ]
+          ],
+          "event_bytes": 3271,
+          "copy_edges": 0,
+          "reuse_observed": 12,
+          "rewrites": [],
+          "markers": [],
+          "native_indices": [],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "comparison.prg",
+            74,
+            78
+          ],
+          "replacement": "LeftHit",
+          "expected": "LT",
+          "pp": "LT",
+          "c": "LT",
+          "execution": "LT"
+        },
+        "b": {
+          "interval": [
+            "comparison.prg",
+            87,
+            91
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "0607a07f0a231693b1936f53a07ee778f12e52ce55c7228275f3e992d89c7d09",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "copy_only_counterexample": null
+    },
+    "double": {
+      "gabarito": [
+        [
+          "comparison.prg",
+          78,
+          82
+        ],
+        [
+          "comparison.prg",
+          78,
+          82
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 246,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            1
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1594,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            13,
+            13
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "comparison.prg",
+              78,
+              82
+            ],
+            [
+              "comparison.prg",
+              78,
+              82
+            ]
+          ],
+          "event_bytes": 3531,
+          "copy_edges": 6,
+          "reuse_observed": 12,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "comparison.prg",
+            78,
+            82
+          ],
+          "replacement": "LeftHit",
+          "expected": "LL",
+          "pp": "LL",
+          "c": "LL",
+          "execution": "LL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "c59c37483c4c4cd410aa03252fec1eaeac0e21172ed6f22495c0a41433b1f792",
+        "ppt": "d8ffa9f61ca5a3c3529a85724dc2583cef7cb54fea7064116694ba5fcfa101cb",
+        "tsv": "1dd6fd4f5a8da77d49fccd635d701c23f59f63013afedfc3b09c8c7bbb8bd6df",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "0607a07f0a231693b1936f53a07ee778f12e52ce55c7228275f3e992d89c7d09",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "copy_only_counterexample": null
+    },
+    "serie": {
+      "gabarito": [
+        [
+          "series.prg",
+          76,
+          80
+        ],
+        [
+          "series.prg",
+          84,
+          88
+        ],
+        [
+          "series.prg",
+          100,
+          104
+        ],
+        [
+          "series.prg",
+          108,
+          112
+        ]
+      ],
+      "base": "TTTT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 508,
+          "copy_edges": 12,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "a"
+              ]
+            ],
+            [
+              [
+                2,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 1942,
+          "copy_edges": 12,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            20,
+            21,
+            23,
+            24
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "a"
+              ]
+            ],
+            [
+              [
+                2,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "series.prg",
+              76,
+              80
+            ],
+            [
+              "series.prg",
+              84,
+              88
+            ],
+            [
+              "series.prg",
+              100,
+              104
+            ],
+            [
+              "series.prg",
+              108,
+              112
+            ]
+          ],
+          "event_bytes": 4205,
+          "copy_edges": 12,
+          "reuse_observed": 11,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "series.prg",
+            76,
+            80
+          ],
+          "replacement": "LeftHit",
+          "expected": "LTTT",
+          "pp": "LTTT",
+          "c": "LTTT",
+          "execution": "LTTT"
+        },
+        "b": {
+          "interval": [
+            "series.prg",
+            84,
+            88
+          ],
+          "replacement": "LeftHit",
+          "expected": "TLTT",
+          "pp": "TLTT",
+          "c": "TLTT",
+          "execution": "TLTT"
+        },
+        "c": {
+          "interval": [
+            "series.prg",
+            100,
+            104
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTLT",
+          "pp": "TTLT",
+          "c": "TTLT",
+          "execution": "TTLT"
+        },
+        "d": {
+          "interval": [
+            "series.prg",
+            108,
+            112
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTTL",
+          "pp": "TTTL",
+          "c": "TTTL",
+          "execution": "TTTL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "883c428c97cc5db058f17a776048d7df2c4814ac0db6939ad8a7de6bd7242d88",
+        "tsv": "6c1055a14749fc470a10bb6486c8ddc4ae78d437c097b53cea7213de2c3267b1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "a91f8dbca22e4d3c48671f605b7191a515ca28f0e2042a51395c8b4c0456eda5",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "607ab1d75c6479f6d6c5e4f9b12eda0839f6edc20df88d04509e83bafb62263c"
+      },
+      "copy_only_counterexample": null
+    },
+    "serie-invertida": {
+      "gabarito": [
+        [
+          "series.prg",
+          76,
+          80
+        ],
+        [
+          "series.prg",
+          84,
+          88
+        ],
+        [
+          "series.prg",
+          108,
+          112
+        ],
+        [
+          "series.prg",
+          100,
+          104
+        ]
+      ],
+      "base": "TTTT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 508,
+          "copy_edges": 12,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7,
+            13,
+            19
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "a"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 1942,
+          "copy_edges": 12,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 4,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            20,
+            21,
+            24,
+            23
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "b"
+              ]
+            ],
+            [
+              [
+                2,
+                "a"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "series.prg",
+              76,
+              80
+            ],
+            [
+              "series.prg",
+              84,
+              88
+            ],
+            [
+              "series.prg",
+              108,
+              112
+            ],
+            [
+              "series.prg",
+              100,
+              104
+            ]
+          ],
+          "event_bytes": 4205,
+          "copy_edges": 12,
+          "reuse_observed": 11,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 4,
+            "correct": 4,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "series.prg",
+            76,
+            80
+          ],
+          "replacement": "LeftHit",
+          "expected": "LTTT",
+          "pp": "LTTT",
+          "c": "LTTT",
+          "execution": "LTTT"
+        },
+        "b": {
+          "interval": [
+            "series.prg",
+            84,
+            88
+          ],
+          "replacement": "LeftHit",
+          "expected": "TLTT",
+          "pp": "TLTT",
+          "c": "TLTT",
+          "execution": "TLTT"
+        },
+        "c": {
+          "interval": [
+            "series.prg",
+            100,
+            104
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTTL",
+          "pp": "TTTL",
+          "c": "TTTL",
+          "execution": "TTTL"
+        },
+        "d": {
+          "interval": [
+            "series.prg",
+            108,
+            112
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTLT",
+          "pp": "TTLT",
+          "c": "TTLT",
+          "execution": "TTLT"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "80f95d2f1a803196eadf629f4f803af631adef509f55fcb679710a975a7542fb",
+        "ppt": "d49850bd1063cb998b5e837a9a7adbb224cc9bc1baff125228653af98dd9b413",
+        "tsv": "6c1055a14749fc470a10bb6486c8ddc4ae78d437c097b53cea7213de2c3267b1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "a91f8dbca22e4d3c48671f605b7191a515ca28f0e2042a51395c8b4c0456eda5",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "607ab1d75c6479f6d6c5e4f9b12eda0839f6edc20df88d04509e83bafb62263c"
+      },
+      "copy_only_counterexample": null
+    },
+    "unit-a-single": {
+      "gabarito": [
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        [
+          "profile.ch",
+          138,
+          146
+        ]
+      ],
+      "base": "TR",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 149,
+          "copy_edges": 3,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1471,
+          "copy_edges": 3,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            24,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            [
+              "unit_a.prg",
+              77,
+              81
+            ],
+            null
+          ],
+          "event_bytes": 3788,
+          "copy_edges": 3,
+          "reuse_observed": 14,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "LR",
+          "pp": "LR",
+          "c": "LR",
+          "execution": "LR"
+        },
+        "literal": {
+          "interval": [
+            "profile.ch",
+            138,
+            146
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        },
+        "inactive": {
+          "interval": [
+            "profile.ch",
+            73,
+            80
+          ],
+          "replacement": "RightHit",
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR"
+        },
+        "other": {
+          "interval": [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "a4469d6716faef88b24916819180b3afc255bf07235e782e8d3a38f5be0d26da",
+        "ppt": "97f9fc9cbfb240963aca76c4fc7cbb45205d57ad7a05e1933d75863db8b7449f",
+        "tsv": "2cd37dadfe050cf99d8563958226340e5e6ba0285230f99a5c84b71a4e00203e",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "d4dd2ce1183a6062aece7aa9811649b379586d9679ab13ba4a6a526951647efc",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557"
+      },
+      "copy_only_counterexample": null
+    },
+    "unit-b-single": {
+      "gabarito": [
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        [
+          "profile.ch",
+          138,
+          146
+        ]
+      ],
+      "base": "TR",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 149,
+          "copy_edges": 3,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1471,
+          "copy_edges": 3,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            24,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            [
+              "unit_b.prg",
+              77,
+              81
+            ],
+            null
+          ],
+          "event_bytes": 3788,
+          "copy_edges": 3,
+          "reuse_observed": 14,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "LR",
+          "pp": "LR",
+          "c": "LR",
+          "execution": "LR"
+        },
+        "literal": {
+          "interval": [
+            "profile.ch",
+            138,
+            146
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        },
+        "inactive": {
+          "interval": [
+            "profile.ch",
+            73,
+            80
+          ],
+          "replacement": "RightHit",
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR"
+        },
+        "other": {
+          "interval": [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "TR",
+          "pp": "TR",
+          "c": "TR",
+          "execution": "TR"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "8faea154a4f911e6a4e6f91a3b2ac07bcfe2b596cf029cb552b55104d44aff68",
+        "ppt": "1181a6c00727230b3bf5ce05e9bdd8f2104f53133a812e5582cd1fc4a884a79e",
+        "tsv": "1f53c30c538ba2ee77572382787858bf976bee1274234fa21cb68b32b6024ac4",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "229ca1d660d1c306efdc674d1a0806353143c284f23301e9a425be1b93515f1a",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "1a761c196f98fcd7da5e90468c716c9a6b474faf2f833dedd8171e4318301557"
+      },
+      "copy_only_counterexample": null
+    },
+    "unit-a-repeat": {
+      "gabarito": [
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        [
+          "unit_a.prg",
+          77,
+          81
+        ],
+        [
+          "profile.ch",
+          73,
+          80
+        ]
+      ],
+      "base": "TTL",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 242,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            1,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 1642,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            24,
+            24,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            [
+              "unit_a.prg",
+              77,
+              81
+            ],
+            [
+              "unit_a.prg",
+              77,
+              81
+            ],
+            null
+          ],
+          "event_bytes": 3962,
+          "copy_edges": 6,
+          "reuse_observed": 13,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "LLL",
+          "pp": "LLL",
+          "c": "LLL",
+          "execution": "LLL"
+        },
+        "literal": {
+          "interval": [
+            "profile.ch",
+            73,
+            80
+          ],
+          "replacement": "RightHit",
+          "expected": "TTR",
+          "pp": "TTR",
+          "c": "TTR",
+          "execution": "TTR"
+        },
+        "inactive": {
+          "interval": [
+            "profile.ch",
+            138,
+            146
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL"
+        },
+        "other": {
+          "interval": [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "569bc3edf37ad6a79518df91c3fecd21a7a56f5cafdc5aecba64081c67184b14",
+        "ppt": "c02cbc01393884104171db2924db5737ced9fbd391876eff82bc522a96be7240",
+        "tsv": "0a62aaf8c69a472a94ba7c27f7acfa4b21a5dbb028816846d12af39066d254a8",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "f6aca1f6a1f110d49e50173a886039e7fcfbabaa3f7c2b19807fc0d6b920f069",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e"
+      },
+      "copy_only_counterexample": null
+    },
+    "unit-b-repeat": {
+      "gabarito": [
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        [
+          "unit_b.prg",
+          77,
+          81
+        ],
+        [
+          "profile.ch",
+          73,
+          80
+        ]
+      ],
+      "base": "TTL",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 242,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            1,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            null,
+            null,
+            null
+          ],
+          "event_bytes": 1642,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 3,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            24,
+            24,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            [
+              [
+                1,
+                "arg"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            [
+              "unit_b.prg",
+              77,
+              81
+            ],
+            [
+              "unit_b.prg",
+              77,
+              81
+            ],
+            null
+          ],
+          "event_bytes": 3962,
+          "copy_edges": 6,
+          "reuse_observed": 13,
+          "rewrites": [],
+          "markers": [
+            [
+              "arg",
+              "arg"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 3,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "unit_b.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "LLL",
+          "pp": "LLL",
+          "c": "LLL",
+          "execution": "LLL"
+        },
+        "literal": {
+          "interval": [
+            "profile.ch",
+            73,
+            80
+          ],
+          "replacement": "RightHit",
+          "expected": "TTR",
+          "pp": "TTR",
+          "c": "TTR",
+          "execution": "TTR"
+        },
+        "inactive": {
+          "interval": [
+            "profile.ch",
+            138,
+            146
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL"
+        },
+        "other": {
+          "interval": [
+            "unit_a.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "TTL",
+          "pp": "TTL",
+          "c": "TTL",
+          "execution": "TTL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "40a7ec02ffad2719ddb2ba1304c93ff4143c1e27a0c48d40c9c4d26b9b538a78",
+        "ppt": "9f6baf7daf91049973a34284c89f2595fa2b1181924e39793f73f7aca0e7c26f",
+        "tsv": "9c1ef8179c81392669525626b4fa763d1f05b0859d12978412756817de730c06",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "b16eeb62d2e59f2efcd58d5bbe9b4419c43c56d57632837d0d8577f0d8f01d4b",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "8a83403b533e99804c19bff003bfca3c9655daa9e634fb522ac6118cae8fbe5e"
+      },
+      "copy_only_counterexample": null
+    },
+    "layout": {
+      "gabarito": [
+        [
+          "layout.prg",
+          86,
+          90
+        ],
+        [
+          "layout.prg",
+          94,
+          98
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 245,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1569,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            14,
+            15
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            [
+              "layout.prg",
+              86,
+              90
+            ],
+            [
+              "layout.prg",
+              94,
+              98
+            ]
+          ],
+          "event_bytes": 3494,
+          "copy_edges": 6,
+          "reuse_observed": 10,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "layout.prg",
+            86,
+            90
+          ],
+          "replacement": "LeftHit",
+          "expected": "LT",
+          "pp": "LT",
+          "c": "LT",
+          "execution": "LT"
+        },
+        "b": {
+          "interval": [
+            "layout.prg",
+            94,
+            98
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        },
+        "comment": {
+          "interval": [
+            "layout.prg",
+            108,
+            112
+          ],
+          "replacement": "LeftHit",
+          "expected": "TT",
+          "pp": "TT",
+          "c": "TT",
+          "execution": "TT"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "tsv": "034a0cf6b62b47393e8f7faef7442dc815a3862e7d28e88f2f0d4b1871e0e867",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "5102fc424b0ca91db5d01f72926c6ad6aaff900daf35f1ac99404ddb69abd6d0",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "4ad3b64c4ab2f7322cac121bb49e300356ea0cfe216067da310b37ddbc7cd838"
+      },
+      "copy_only_counterexample": null
+    },
+    "nested": {
+      "gabarito": [
+        [
+          [
+            "nested.prg",
+            77,
+            81
+          ],
+          [
+            "nested.prg",
+            83,
+            86
+          ]
+        ],
+        [
+          "nested.ch",
+          117,
+          121
+        ]
+      ],
+      "base": "LT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 235,
+          "copy_edges": 4,
+          "reuse_observed": 1,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            []
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            []
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1547,
+          "copy_edges": 4,
+          "reuse_observed": 1,
+          "rewrites": [
+            5
+          ],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            []
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            []
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 3939,
+          "copy_edges": 4,
+          "reuse_observed": 13,
+          "rewrites": [
+            28
+          ],
+          "markers": [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "a",
+              "b"
+            ],
+            []
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            []
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "left": {
+          "interval": [
+            "nested.prg",
+            77,
+            81
+          ],
+          "replacement": "Right",
+          "expected": "RT",
+          "pp": "RT",
+          "c": "RT",
+          "execution": "RT"
+        },
+        "right": {
+          "interval": [
+            "nested.prg",
+            83,
+            86
+          ],
+          "replacement": "Alt",
+          "expected": "AT",
+          "pp": "AT",
+          "c": "AT",
+          "execution": "AT"
+        },
+        "literal": {
+          "interval": [
+            "nested.ch",
+            117,
+            121
+          ],
+          "replacement": "LeftHit",
+          "expected": "LL",
+          "pp": "LL",
+          "c": "LL",
+          "execution": "LL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "a554150da838c90ed0fa6612dc1ab0a5f45e9a4f943476319c652056ff842c51",
+        "ppt": "49522b46288828acd929fd89b5e636d3ed900707548154732b3f2fbded970831",
+        "tsv": "66b6c4020cc3c014ffb17428bde6b3d69efc074b0b22132d8ebc3863d5dbc509",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "f4d2416dd7e87f5a913cf404aa18598a76d8a87f243741c4ed37a07fb5b45201",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "62f9d186457ba84f4721e93af055fa4716b1bc8aa9fa4fb1905e5aa253e0c8c8"
+      },
+      "copy_only_counterexample": [
+        "expansion\t1\tnested.prg\t5\ttranslate",
+        "copy\t1\t1\t1\t0\t1\t2\t61",
+        "copy\t1\t2\t2\t0\t3\t4\t62",
+        "free\t1",
+        "free\t3",
+        "expansion\t2\tnested.prg\t5\ttranslate",
+        "copy\t2\t1\t1\t0\t2\t5\t61",
+        "reuse\t6",
+        "copy\t2\t2\t2\t0\t4\t6\t62",
+        "free\t2",
+        "free\t4",
+        "free\t6",
+        "free\t5",
+        "expansion\t3\tnested.prg\t6\ttranslate"
+      ]
+    },
+    "survivor": {
+      "gabarito": [
+        [
+          "survivor.prg",
+          77,
+          81
+        ],
+        [
+          "survivor.ch",
+          75,
+          79
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 265,
+          "copy_edges": 6,
+          "reuse_observed": 1,
+          "rewrites": [],
+          "markers": [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1561,
+          "copy_edges": 6,
+          "reuse_observed": 1,
+          "rewrites": [],
+          "markers": [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            18,
+            0
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ],
+              [
+                2,
+                "a"
+              ]
+            ],
+            null
+          ],
+          "physical": [
+            [
+              "survivor.prg",
+              77,
+              81
+            ],
+            null
+          ],
+          "event_bytes": 3676,
+          "copy_edges": 6,
+          "reuse_observed": 13,
+          "rewrites": [],
+          "markers": [
+            [
+              "a"
+            ],
+            [
+              "a"
+            ]
+          ],
+          "native_indices": [
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 1,
+            "wrong": 0,
+            "unknown": 1,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "survivor.prg",
+            77,
+            81
+          ],
+          "replacement": "LeftHit",
+          "expected": "LT",
+          "pp": "LT",
+          "c": "LT",
+          "execution": "LT"
+        },
+        "literal": {
+          "interval": [
+            "survivor.ch",
+            75,
+            79
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "6949fc9310b73bc0734ed44df9e6e918b21cd43a04da1de70620561aab43ae37",
+        "ppt": "435d3360b7437353b03966e8d846ee89780750966e0c4cde8ece4a3acc79739f",
+        "tsv": "aace5ecb4ed5e6ee89746d81bf946c531dc498826c38095896fec0ffe65b06c1",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "9a7d64dc77353d327d41da372b82bf4ff29b30beef98cca4d8801914966e769b",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "97cda5bb88a0b0e31d541f64e5e21e33671aa18e19ecb5e89908b84d7b8ae0b1"
+      },
+      "copy_only_counterexample": null
+    },
+    "cr-interno": {
+      "gabarito": [
+        [
+          "layout.prg",
+          86,
+          91
+        ],
+        [
+          "layout.prg",
+          95,
+          99
+        ]
+      ],
+      "base": "TT",
+      "B": {
+        "copy": {
+          "origin_ids": [
+            0,
+            0
+          ],
+          "marker_chains": [
+            null,
+            null
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 245,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          }
+        },
+        "output": {
+          "origin_ids": [
+            1,
+            7
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 1569,
+          "copy_edges": 6,
+          "reuse_observed": 0,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        },
+        "physical": {
+          "origin_ids": [
+            12,
+            18
+          ],
+          "marker_chains": [
+            [
+              [
+                1,
+                "a"
+              ]
+            ],
+            [
+              [
+                1,
+                "b"
+              ]
+            ]
+          ],
+          "physical": [
+            null,
+            null
+          ],
+          "event_bytes": 3361,
+          "copy_edges": 6,
+          "reuse_observed": 10,
+          "rewrites": [],
+          "markers": [
+            [
+              "a",
+              "b"
+            ]
+          ],
+          "native_indices": [
+            [
+              1,
+              2
+            ]
+          ],
+          "physical_score": {
+            "denominator": 2,
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 2,
+            "extra": 0
+          },
+          "output_score": {
+            "denominator": 2,
+            "correct": 2,
+            "wrong": 0,
+            "unknown": 0,
+            "extra": 0
+          }
+        }
+      },
+      "C": {
+        "a": {
+          "interval": [
+            "layout.prg",
+            86,
+            91
+          ],
+          "replacement": "LeftHit",
+          "expected": "LT",
+          "pp": "LT",
+          "c": "LT",
+          "execution": "LT"
+        },
+        "b": {
+          "interval": [
+            "layout.prg",
+            95,
+            99
+          ],
+          "replacement": "LeftHit",
+          "expected": "TL",
+          "pp": "TL",
+          "c": "TL",
+          "execution": "TL"
+        }
+      },
+      "public_status": 0,
+      "public_and_compiler_sha256": {
+        "ppo": "8b3f9fc4a98681b0a84ef41000dc615d2bb626f67e010789dd6f8743a83f1d41",
+        "ppt": "e7a113ea02a2559465a1ed86efd9e26d450778f14473c37d8de3df8c59ec998c",
+        "tsv": "034a0cf6b62b47393e8f7faef7442dc815a3862e7d28e88f2f0d4b1871e0e867",
+        "diagnostics": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "c": "5102fc424b0ca91db5d01f72926c6ad6aaff900daf35f1ac99404ddb69abd6d0",
+        "compiler_stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "compiler_stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "execution": "4ad3b64c4ab2f7322cac121bb49e300356ea0cfe216067da310b37ddbc7cd838"
+      },
+      "copy_only_counterexample": null
+    }
+  },
+  "comparisons": {
+    "pair x pair-invertido": {
+      "ppo": true,
+      "ppt": true,
+      "tsv": true,
+      "diagnostics": true,
+      "c": true,
+      "compiler_stdout": true,
+      "compiler_stderr": true,
+      "execution": true
+    },
+    "diretas x double": {
+      "ppo": true,
+      "ppt": false,
+      "tsv": true,
+      "diagnostics": true,
+      "c": true,
+      "compiler_stdout": true,
+      "compiler_stderr": true,
+      "execution": true
+    },
+    "serie x serie-invertida": {
+      "ppo": true,
+      "ppt": false,
+      "tsv": true,
+      "diagnostics": true,
+      "c": true,
+      "compiler_stdout": true,
+      "compiler_stderr": true,
+      "execution": true
+    }
+  },
+  "diagnostic_control": {
+    "status": 1,
+    "stdout": [
+      "(1) Fatal: Can't open #include file 'up03-absent.ch'"
+    ],
+    "stderr": []
+  },
+  "benchmark": {
+    "expansions": [
+      0,
+      128
+    ],
+    "samples": 9,
+    "modes": {
+      "official": {
+        "median_ms": [
+          1.951,
+          3.615
+        ],
+        "incremental_us_per_expansion": 13.0,
+        "event_bytes": [
+          0,
+          0
+        ]
+      },
+      "copy": {
+        "median_ms": [
+          1.527,
+          4.483
+        ],
+        "incremental_us_per_expansion": 23.09,
+        "event_bytes": [
+          0,
+          38658
+        ]
+      },
+      "output": {
+        "median_ms": [
+          1.58,
+          4.199
+        ],
+        "incremental_us_per_expansion": 20.46,
+        "event_bytes": [
+          1071,
+          63859
+        ]
+      },
+      "physical": {
+        "median_ms": [
+          1.616,
+          4.197
+        ],
+        "incremental_us_per_expansion": 20.16,
+        "event_bytes": [
+          2750,
+          85785
+        ]
+      }
+    }
+  },
+  "ignored_files_verified": 869
+}

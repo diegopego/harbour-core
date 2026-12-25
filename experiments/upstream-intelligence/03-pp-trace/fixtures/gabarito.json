@@ -1,0 +1,62 @@
+{
+  "pair": {
+    "unit": "pair.prg", "regions": {"a": [74, "Tick"], "b": [82, "Tick"]},
+    "origins": ["a", "b"], "chains": [[[1,"a"]],[[1,"b"]]], "markers": [["a","b"]], "base": "TT"
+  },
+  "pair-invertido": {
+    "unit": "pair.prg", "regions": {"a": [74, "Tick"], "b": [82, "Tick"]},
+    "edits": [["pair.ch",35,"a","b"], ["pair.ch",41,"b","a"]],
+    "origins": ["b", "a"], "chains": [[[1,"b"]],[[1,"a"]]], "markers": [["b","a"]], "base": "TT"
+  },
+  "diretas": {
+    "unit": "comparison.prg", "source": "direct.prg", "regions": {"a": [74, "Tick"], "b": [87, "Tick"]},
+    "origins": ["a", "b"], "chains": [[],[]], "markers": [], "base": "TT"
+  },
+  "double": {
+    "unit": "comparison.prg", "source": "duplicate.prg", "regions": {"a": [78, "Tick"]},
+    "origins": ["a", "a"], "chains": [[[1,"arg"]],[[1,"arg"]]], "markers": [["arg","arg"]], "base": "TT"
+  },
+  "serie": {
+    "unit": "series.prg", "regions": {"a": [76,"Tick"], "b": [84,"Tick"], "c": [100,"Tick"], "d": [108,"Tick"]},
+    "origins": ["a","b","c","d"], "chains": [[[1,"a"]],[[1,"b"]],[[2,"a"]],[[2,"b"]]], "markers": [["a","b"],["a","b"]], "base": "TTTT"
+  },
+  "serie-invertida": {
+    "unit": "series.prg", "edits": [["series.prg",94,"SAME","FLIP"]],
+    "regions": {"a": [76,"Tick"], "b": [84,"Tick"], "c": [100,"Tick"], "d": [108,"Tick"]},
+    "origins": ["a","b","d","c"], "chains": [[[1,"a"]],[[1,"b"]],[[2,"b"]],[[2,"a"]]], "markers": [["a","b"],["b","a"]], "base": "TTTT"
+  },
+  "unit-a-single": {
+    "unit": "unit_a.prg", "regions": {"a": [77,"Tick"], "literal": [138,"RightHit","profile.ch"], "inactive": [73,"LeftHit","profile.ch"], "other": [77,"Tick","unit_b.prg"]},
+    "origins": ["a","literal"], "chains": [[[1,"arg"]],null], "markers": [["arg"]], "base": "TR"
+  },
+  "unit-b-single": {
+    "unit": "unit_b.prg", "regions": {"a": [77,"Tick"], "literal": [138,"RightHit","profile.ch"], "inactive": [73,"LeftHit","profile.ch"], "other": [77,"Tick","unit_a.prg"]},
+    "origins": ["a","literal"], "chains": [[[1,"arg"]],null], "markers": [["arg"]], "base": "TR"
+  },
+  "unit-a-repeat": {
+    "unit": "unit_a.prg", "defines": ["REPEAT"], "regions": {"a": [77,"Tick"], "literal": [73,"LeftHit","profile.ch"], "inactive": [138,"RightHit","profile.ch"], "other": [77,"Tick","unit_b.prg"]},
+    "origins": ["a","a","literal"], "chains": [[[1,"arg"]],[[1,"arg"]],null], "markers": [["arg","arg"]], "base": "TTL"
+  },
+  "unit-b-repeat": {
+    "unit": "unit_b.prg", "defines": ["REPEAT"], "regions": {"a": [77,"Tick"], "literal": [73,"LeftHit","profile.ch"], "inactive": [138,"RightHit","profile.ch"], "other": [77,"Tick","unit_a.prg"]},
+    "origins": ["a","a","literal"], "chains": [[[1,"arg"]],[[1,"arg"]],null], "markers": [["arg","arg"]], "base": "TTL"
+  },
+  "layout": {
+    "unit": "layout.prg", "crlf": true, "regions": {"a": [86,"Tick"], "b": [94,"Tick"], "comment": [108,"Tick"]},
+    "origins": ["a","b"], "chains": [[[1,"a"]],[[1,"b"]]], "markers": [["a","b"]], "base": "TT"
+  },
+  "nested": {
+    "unit": "nested.prg", "regions": {"left": [77,"Left"], "right": [83,"Hit"], "literal": [117,"Tick","nested.ch"]},
+    "origins": [["left","right"],"literal"], "chains": [null,null], "markers": [["a","b"],["a","b"],[]], "base": "LT"
+  },
+  "survivor": {
+    "unit": "survivor.prg", "regions": {"a": [77,"Tick"], "literal": [75,"Tick","survivor.ch"]},
+    "origins": ["a","literal"], "chains": [[[1,"a"],[2,"a"]],null], "markers": [["a"],["a"]], "base": "TT"
+  },
+  "cr-interno": {
+    "unit": "layout.prg", "crlf": true, "edits": [["layout.prg",86,"Tick","Ti\rck"]],
+    "regions": {"a": [86,"Ti\rck"], "b": [95,"Tick"]},
+    "origins": ["a","b"], "chains": [[[1,"a"]],[[1,"b"]]], "markers": [["a","b"]], "base": "TT",
+    "physical_unknown": true
+  }
+}
