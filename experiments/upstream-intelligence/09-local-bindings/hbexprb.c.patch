@@ -1,0 +1,88 @@
+--- a/hbexprb.c
++++ b/hbexprb.c
+@@ -757,7 +757,11 @@
+          break;
+ 
+       case HB_EA_PUSH_PCODE:
++#if defined( HB_MACRO_SUPPORT )
+          HB_GEN_FUNC1( PushVarRef, pSelf->value.asSymbol.name );
++#else
++         up09_ref( pSelf, HB_COMP_PARAM );
++#endif
+          break;
+ 
+       case HB_EA_POP_PCODE:
+@@ -2578,7 +2582,7 @@
+          else
+             HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
+ #else
+-         HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
++         up09_push( pSelf, HB_COMP_PARAM );
+ #endif
+          break;
+ 
+@@ -2589,13 +2593,17 @@
+          else
+             HB_GEN_FUNC1( PopVar, pSelf->value.asSymbol.name );
+ #else
+-         HB_GEN_FUNC1( PopVar, pSelf->value.asSymbol.name );
++         up09_pop( pSelf, HB_COMP_PARAM );
+ #endif
+          break;
+ 
+       case HB_EA_PUSH_POP:
+       case HB_EA_STATEMENT:
++#if defined( HB_MACRO_SUPPORT )
+          HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
++#else
++         up09_push( pSelf, HB_COMP_PARAM );
++#endif
+          HB_GEN_FUNC1( PCode1, HB_P_POP );
+          break;
+ 
+@@ -2911,6 +2919,9 @@
+              strcmp( pSelf->value.asOperator.pLeft->value.asSymbol.name,
+                      pExpr->value.asOperator.pLeft->value.asSymbol.name ) == 0 )
+          {
++#if ! defined( HB_MACRO_SUPPORT )
++            up09_assign_fold( pSelf->value.asOperator.pLeft, pExpr->value.asOperator.pLeft );
++#endif
+             /* NOTE: direct type change */
+             switch( pExpr->ExprType )
+             {
+@@ -4924,7 +4935,8 @@
+ #else
+          int iVar, iScope;
+ 
+-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
++         PHB_HVAR pVar =
++            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
+              iScope != HB_VS_UNDECLARED )
+          {
+@@ -4943,6 +4955,7 @@
+                      if( bOpEq == HB_P_MINUS )
+                         iIncrement = -iIncrement;
+ 
++                     up09_local_addint( HB_COMP_PARAM, pSelf->value.asOperator.pLeft, pVar, iVar, iScope );
+                      buffer[ 0 ] = HB_P_LOCALADDINT;
+                      buffer[ 1 ] = HB_LOBYTE( iVar );
+                      buffer[ 2 ] = HB_HIBYTE( iVar );
+@@ -5078,7 +5091,8 @@
+ #else
+          int iVar, iScope;
+ 
+-         hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
++         PHB_HVAR pVar =
++            hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asOperator.pLeft->value.asSymbol.name, &iVar, &iScope );
+          if( iScope != HB_VS_LOCAL_FIELD && iScope != HB_VS_GLOBAL_FIELD &&
+              iScope != HB_VS_UNDECLARED )
+          {
+@@ -5097,6 +5111,7 @@
+                      if( bOpEq == HB_P_MINUS )
+                         iIncrement = -iIncrement;
+ 
++                     up09_local_addint( HB_COMP_PARAM, pSelf->value.asOperator.pLeft, pVar, iVar, iScope );
+                      buffer[ 0 ] = HB_P_LOCALADDINT;
+                      buffer[ 1 ] = HB_LOBYTE( iVar );
+                      buffer[ 2 ] = HB_HIBYTE( iVar );

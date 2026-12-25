@@ -1,0 +1,199 @@
+--- a/hbmain.c
++++ b/hbmain.c
+@@ -36,6 +36,7 @@
+ 
+ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuffer, int iStartLine );
+ #include "native.inc"
++#include "bindings.inc"
+ 
+ static HB_BOOL hb_compRegisterFunc( HB_COMP_DECL, PHB_HFUNC pFunc, HB_BOOL fError,
+                                     unsigned long add, const char * site );
+@@ -374,11 +375,22 @@
+    return uiVar;
+ }
+ 
+-void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType )
++static void up09_add_variable( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType,
++                               unsigned long sequence )
+ {
+    PHB_HFUNC pFunc = HB_COMP_PARAM->functions.pLast;
+    PHB_HVAR pVar;
+    HB_BOOL bFreeVar = HB_TRUE;
++   unsigned long id = 0;
++
++   if( sequence && ( HB_COMP_PARAM->iVarScope == HB_VSCOMP_LOCAL ||
++                     HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER ) )
++   {
++      id = ++up09_declaration_id;
++      fprintf( up09_stream(), "decl\t%lu\t%lu\t%s\t%d\t%d\n", id, sequence,
++               HB_COMP_PARAM->iVarScope == HB_VSCOMP_LOCAL ? "LOCAL" : "PARAMETER",
++               HB_COMP_PARAM->iVarScope, HB_COMP_PARAM->iErrorCount );
++   }
+ 
+    if( ( pFunc->funFlags & HB_FUNF_FILE_DECL ) != 0 &&
+        ( HB_COMP_PARAM->iVarScope == HB_VSCOMP_LOCAL ||
+@@ -392,6 +404,7 @@
+          /* Variable declaration is outside of function/procedure body.
+             In this case only STATICs, MEMVARs and FIELDs declarations are allowed. */
+          hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_OUTSIDE, NULL, NULL );
++         up09_decl_event( HB_COMP_PARAM, pFunc, id, NULL, 0 );
+          return;
+       }
+    }
+@@ -423,6 +436,7 @@
+       if( szVarScope )
+       {
+          hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_FOLLOWS_EXEC, szVarScope, NULL );
++         up09_decl_event( HB_COMP_PARAM, pFunc, id, NULL, 0 );
+          return;
+       }
+    }
+@@ -575,6 +589,7 @@
+          case HB_VSCOMP_PARAMETER:
+          {
+             HB_USHORT wLocal = hb_compVarListAdd( &pFunc->pLocals, pVar );
++            up09_decl_event( HB_COMP_PARAM, pFunc, id, pVar, wLocal );
+ 
+             if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER )
+             {
+@@ -641,6 +656,17 @@
+    return iFields;
+ }
+ 
++void hb_compVariableAdd( HB_COMP_DECL, const char * name, PHB_VARTYPE type )
++{
++   up09_add_variable( HB_COMP_PARAM, name, type, 0 );
++}
++
++void up09_variable_add( HB_COMP_DECL, const char * name, PHB_VARTYPE type,
++                        unsigned long sequence )
++{
++   up09_add_variable( HB_COMP_PARAM, name, type, sequence );
++}
++
+ static PHB_HVAR hb_compVariableGet( PHB_HVAR pVars, const char * szVarName, int * piPos )
+ {
+    int iVar = 1;
+@@ -1912,6 +1938,8 @@
+                                pFunc->szName, NULL );
+       }
+ 
++      /* The pcode optimizer can free unused locals and renumber slots. */
++      up09_retire_locals( pFunc );
+       if( ! pFunc->bError )
+       {
+          if( pFunc->wParamCount && ( pFunc->funFlags & HB_FUNF_USES_LOCAL_PARAMS ) == 0 )
+@@ -1975,6 +2003,7 @@
+    PHB_ENUMERATOR pEVar;
+    PHB_HVAR pVar;
+ 
++   up09_forget( &up09_functions, pFunc );
+    hb_compRTVariableKill( HB_COMP_PARAM, pFunc );
+    hb_compSwitchKill( HB_COMP_PARAM, pFunc );
+    hb_compElseIfKill( pFunc );
+@@ -1984,6 +2013,7 @@
+    {
+       pVar = pFunc->pLocals;
+       pFunc->pLocals = pVar->pNext;
++      up09_forget( &up09_locals, pVar );
+       hb_xfree( pVar );
+    }
+ 
+@@ -2211,6 +2241,8 @@
+          pSym = hb_compSymbolAdd( HB_COMP_PARAM, pFunc->szName, NULL, HB_SYM_FUNCNAME );
+       pSym->cScope |= pFunc->cScope | HB_FS_LOCAL;
+       pSym->pFunc = pFunc;
++      if( add )
++         up09_remember( &up09_functions, pFunc, attempt );
+       up07_result( attempt, pSym );
+       return HB_TRUE;
+    }
+@@ -2748,12 +2780,13 @@
+  *       global MEMVAR variable
+  * (if not found - it is an undeclared variable)
+  */
+-void hb_compGenPopVar( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to pop a value from the virtual machine stack onto a variable */
++static void up09_PopVar( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL ) /* generates the pcode to pop a value from the virtual machine stack onto a variable */
+ {
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+    pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "write" );
+    if( pVar )
+    {
+       if( HB_COMP_PARAM->functions.pLast->iEarlyEvalPass == 1 )
+@@ -2816,6 +2849,16 @@
+    }
+ }
+ 
++void hb_compGenPopVar( const char * name, HB_COMP_DECL )
++{
++   up09_PopVar( name, NULL, HB_COMP_PARAM );
++}
++
++void up09_pop( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up09_PopVar( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
++}
++
+ /* generates the pcode to pop a value from the virtual machine stack onto a memvar variable */
+ void hb_compGenPopMemvar( const char * szVarName, HB_COMP_DECL )
+ {
+@@ -2828,12 +2871,13 @@
+  * machine stack
+  * bMacroVar is HB_TRUE if macro &szVarName context
+  */
+-void hb_compGenPushVar( const char * szVarName, HB_COMP_DECL )
++static void up09_PushVar( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
+ {
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+    pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "read" );
+    if( pVar )
+    {
+       if( HB_COMP_PARAM->functions.pLast->iEarlyEvalPass == 1 )
+@@ -2886,12 +2930,23 @@
+    }
+ }
+ 
+-void hb_compGenPushVarRef( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to push a variable by reference to the virtual machine stack */
++void hb_compGenPushVar( const char * name, HB_COMP_DECL )
++{
++   up09_PushVar( name, NULL, HB_COMP_PARAM );
++}
++
++void up09_push( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up09_PushVar( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
++}
++
++static void up09_PushVarRef( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL ) /* generates the pcode to push a variable by reference to the virtual machine stack */
+ {
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+    pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "reference" );
+    if( pVar )
+    {
+       if( HB_COMP_PARAM->functions.pLast->iEarlyEvalPass == 1 )
+@@ -2937,6 +2992,16 @@
+    }
+ }
+ 
++void hb_compGenPushVarRef( const char * name, HB_COMP_DECL )
++{
++   up09_PushVarRef( name, NULL, HB_COMP_PARAM );
++}
++
++void up09_ref( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up09_PushVarRef( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
++}
++
+ void hb_compGenPushMemvarRef( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to push memvar variable by reference to the virtual machine stack */
+ {
+    hb_compGenVarPCode( HB_P_PUSHMEMVARREF, szVarName, HB_COMP_PARAM );
