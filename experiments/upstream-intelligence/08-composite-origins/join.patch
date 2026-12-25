@@ -1,0 +1,24 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -362,5 +362,6 @@
+ 
+ #include "trace.inc"
++#include "join.inc"
+ 
+ static void hb_pp_tokenFree( PHB_PP_TOKEN pToken )
+ {
+@@ -4710,5 +4711,6 @@
+           HB_PP_TOKEN_TYPE( pNext->type ) == HB_PP_TOKEN_KEYWORD )
+       {
++         up08_operands( pToken, pNext );
+          hb_membufFlush( pState->pBuffer );
+          hb_membufAddData( pState->pBuffer, pToken->value, pToken->len );
+          hb_membufAddData( pState->pBuffer, pNext->value, pNext->len );
+@@ -4729,6 +4731,7 @@
+                                       hb_membufLen( pState->pBuffer ) );
+          pToken->pNext = pNext->pNext;
+          hb_pp_tokenFree( pNext );
++         up08_joined( pToken );
+          fChanged = HB_TRUE;
+       }
+       else
