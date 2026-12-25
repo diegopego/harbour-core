@@ -1,0 +1,39 @@
+--- a/hbexprb.c
++++ b/hbexprb.c
+@@ -132,7 +132,7 @@
+ static void hb_compExprPushSendPush( PHB_EXPR pSelf, HB_COMP_DECL );
+ static void hb_compExprPushOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL );
+ #if ! defined( HB_MACRO_SUPPORT )
+-#include "observer.h"
++#include "captures.h"
+ #endif
+ static void hb_compExprUseOperEq( PHB_EXPR pSelf, HB_BYTE bOpEq, HB_COMP_DECL );
+ static void hb_compExprPushPreOp( PHB_EXPR pSelf, HB_BYTE bOper, HB_COMP_DECL );
+@@ -488,6 +488,9 @@
+       {
+          PHB_EXPR pExpr = pSelf->value.asCodeblock.pExprList;
+ 
++#if ! defined( HB_MACRO_SUPPORT )
++         up12_end_parameters( pSelf->value.asCodeblock.pLocals );
++#endif
+          hb_compExprCBVarDel( pSelf->value.asCodeblock.pLocals );
+ 
+          if( pSelf->value.asCodeblock.string )
+@@ -4536,7 +4539,7 @@
+    HB_PCODE_DATA->fVParams =
+                   ( pSelf->value.asCodeblock.flags & HB_BLOCK_VPARAMS ) != 0;
+ #else
+-   hb_compCodeBlockStart( HB_COMP_PARAM, iEarlyEvalPass );
++   up12_start( HB_COMP_PARAM, pSelf, iEarlyEvalPass );
+    HB_COMP_PARAM->functions.pLast->fVParams =
+                   ( pSelf->value.asCodeblock.flags & HB_BLOCK_VPARAMS ) != 0;
+ 
+@@ -4547,7 +4550,7 @@
+       pVar = pSelf->value.asCodeblock.pLocals;
+       while( pVar )
+       {
+-         hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, NULL ) );
++         up12_materialize( HB_COMP_PARAM, pVar );
+          pVar = pVar->pNext;
+       }
+    }

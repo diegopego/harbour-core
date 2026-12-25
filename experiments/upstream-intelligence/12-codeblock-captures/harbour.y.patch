@@ -1,0 +1,49 @@
+--- a/harbour.y
++++ b/harbour.y
+@@ -2,7 +2,7 @@
+ %locations
+ %define api.location.type {UP07_LOCATION}
+ %code requires { #include "native.h"
+-                 #include "observer.h" }
++                 #include "captures.h" }
+ %parse-param { PHB_COMP pComp }
+ %lex-param   { PHB_COMP pComp }
+ %define api.prefix {hb_comp_yy}
+@@ -1006,7 +1006,7 @@
+            | ElemList ',' ExtArgument  { $$ = hb_compExprAddListExpr( $1, $3 ); }
+            ;
+ 
+-BlockHead   : CBSTART         { $<asExpr>$ = hb_compExprNewCodeBlock( $1.string, $1.length, $1.flags, HB_COMP_PARAM ); $1.string = NULL; }
++BlockHead   : CBSTART         { $<asExpr>$ = up12_block( hb_compExprNewCodeBlock( $1.string, $1.length, $1.flags, HB_COMP_PARAM ), @1.first ); $1.string = NULL; }
+               BlockVars '|'   { $$ = $<asExpr>2; }
+             ;
+ 
+@@ -1018,8 +1018,8 @@
+            | BlockVarList ',' EPSILON  { $$ = $1;   $<asExpr>0->value.asCodeblock.flags |= HB_BLOCK_VPARAMS; }
+            ;
+ 
+-BlockVarList : IdentName AsType                    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; $$ = hb_compExprCBVarAdd( $<asExpr>0, $1, $2->cVarType, HB_COMP_PARAM ); }
+-             | BlockVarList ',' IdentName AsType   { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; $$ = hb_compExprCBVarAdd( $<asExpr>0, $3, $4->cVarType, HB_COMP_PARAM ); }
++BlockVarList : IdentName AsType                    { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; $$ = up12_parameter( HB_COMP_PARAM, $<asExpr>0, $1, $2->cVarType, @1.first == @1.last ? @1.first : 0 ); }
++             | BlockVarList ',' IdentName AsType   { HB_COMP_PARAM->iVarScope = HB_VSCOMP_LOCAL; $$ = up12_parameter( HB_COMP_PARAM, $<asExpr>0, $3, $4->cVarType, @3.first == @3.last ? @3.first : 0 ); }
+              ;
+ 
+ BlockExpList : Expression                    { $$ = hb_compExprAddCodeblockExpr( $<asExpr>-1, $1 ); }
+@@ -1037,7 +1037,7 @@
+                PHB_CBVAR pVar;
+                $<sNumber>$ = HB_COMP_PARAM->functions.pLast->nPCodePos;
+                $<sNumber>2 = HB_COMP_PARAM->lastLine;
+-               hb_compCodeBlockStart( HB_COMP_PARAM, 0 );
++               up12_start( HB_COMP_PARAM, $1, 0 );
+                HB_COMP_PARAM->functions.pLast->funFlags |= HB_FUNF_EXTBLOCK;
+                HB_COMP_PARAM->functions.pLast->fVParams =
+                   ( $1->value.asCodeblock.flags & HB_BLOCK_VPARAMS ) != 0;
+@@ -1054,7 +1054,7 @@
+                pVar = $1->value.asCodeblock.pLocals;
+                while( pVar )
+                {
+-                  hb_compVariableAdd( HB_COMP_PARAM, pVar->szName, hb_compVarTypeNew( HB_COMP_PARAM, pVar->bType, NULL ) );
++                  up12_materialize( HB_COMP_PARAM, pVar );
+                   pVar =pVar->pNext;
+                }
+             }

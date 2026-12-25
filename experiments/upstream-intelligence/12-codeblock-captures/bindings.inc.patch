@@ -1,0 +1,18 @@
+--- a/bindings.inc
++++ b/bindings.inc
+@@ -87,6 +87,7 @@
+ }
+ 
+ #include "observer.inc"
++#include "captures.inc"
+ 
+ PHB_EXPR up09_occurrence( HB_COMP_DECL, PHB_EXPR expr, unsigned long sequence )
+ {
+@@ -100,6 +101,7 @@
+ void up09_expr_end( PHB_EXPR expr, const char * site )
+ {
+    unsigned long id = up09_forget( &up09_expressions, expr );
++   up12_retire( &up12_blocks, expr, "end-block" );
+    up09_forget( &up11_initializers, expr );
+    if( id && id == up11_reference.expression )
+       up11_reference.expression = 0;

@@ -1,0 +1,198 @@
+--- a/hbmain.c
++++ b/hbmain.c
+@@ -376,7 +376,7 @@
+ }
+ 
+ static void up09_add_variable( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType,
+-                               unsigned long sequence )
++                               unsigned long sequence, PHB_CBVAR parameter )
+ {
+    PHB_HFUNC pFunc = HB_COMP_PARAM->functions.pLast;
+    PHB_HVAR pVar;
+@@ -590,6 +590,7 @@
+          {
+             HB_USHORT wLocal = hb_compVarListAdd( &pFunc->pLocals, pVar );
+             up09_decl_event( HB_COMP_PARAM, pFunc, id, pVar, wLocal );
++            up12_instance( pFunc, pVar, parameter, wLocal );
+ 
+             if( HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER )
+             {
+@@ -662,13 +663,19 @@
+ 
+ void hb_compVariableAdd( HB_COMP_DECL, const char * name, PHB_VARTYPE type )
+ {
+-   up09_add_variable( HB_COMP_PARAM, name, type, 0 );
++   up09_add_variable( HB_COMP_PARAM, name, type, 0, NULL );
+ }
+ 
+ void up09_variable_add( HB_COMP_DECL, const char * name, PHB_VARTYPE type,
+                         unsigned long sequence )
+ {
+-   up09_add_variable( HB_COMP_PARAM, name, type, sequence );
++   up09_add_variable( HB_COMP_PARAM, name, type, sequence, NULL );
++}
++
++void up12_materialize( HB_COMP_DECL, PHB_CBVAR parameter )
++{
++   up09_add_variable( HB_COMP_PARAM, parameter->szName,
++                     hb_compVarTypeNew( HB_COMP_PARAM, parameter->bType, NULL ), 0, parameter );
+ }
+ 
+ static PHB_HVAR hb_compVariableGet( PHB_HVAR pVars, const char * szVarName, int * piPos )
+@@ -715,11 +722,16 @@
+    return 0;
+ }
+ 
+-PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope )
++static PHB_HVAR up12_find( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope,
++                           PHB_EXPR expression, const char * operation )
+ {
+    PHB_HFUNC pFunc, pGlobal, pOutBlock = NULL;
+    HB_BOOL fStatic = HB_FALSE, fBlock = HB_FALSE, fGlobal = HB_FALSE;
+    PHB_HVAR pVar = NULL;
++   PHB_HVAR original = NULL, descriptor = NULL;
++   PHB_HFUNC holder = NULL;
++   int original_slot = 0, errors_before = HB_COMP_PARAM->iErrorCount;
++   HB_BOOL inserted = HB_FALSE;
+    int iPos = 0, iScope = 0, iLevel = 0;
+ 
+    if( piPos )
+@@ -785,6 +797,9 @@
+                 * outside of a function where it was defined when the local
+                 * variables are not accessible.
+                 */
++               original = pVar;
++               original_slot = *piPos;
++               holder = pOutBlock;
+                *piPos = - hb_compVariableGetPos( pOutBlock->pDetached, szVarName );
+                if( *piPos == 0 )
+                {
+@@ -806,7 +821,12 @@
+                    * variable from a codeblock
+                    */
+                   *piPos = - hb_compVarListAdd( &pOutBlock->pDetached, pVar );
++                  descriptor = pVar;
++                  inserted = HB_TRUE;
++                  up12_capture( holder, descriptor, original, *piPos );
+                }
++               else
++                  descriptor = hb_compVariableGetVar( pOutBlock->pDetached, ( HB_USHORT ) -*piPos );
+                *piScope = HB_VS_CBLOCAL_VAR;
+             }
+          }
+@@ -901,7 +921,15 @@
+    if( pVar && fGlobal )
+       *piScope |= HB_VS_FILEWIDE;
+ 
++   up12_selected( HB_COMP_PARAM, expression, pVar ? pFunc : NULL,
++                  original ? original : pVar, descriptor, holder,
++                  original ? original_slot : *piPos, *piPos, *piScope, inserted, errors_before, operation );
+    return pVar;
++}
++
++PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope )
++{
++   return up12_find( HB_COMP_PARAM, szVarName, piPos, piScope, NULL, "auxiliary" );
+ }
+ 
+ /* return local variable name using its order after final fixing */
+@@ -2008,6 +2036,7 @@
+    PHB_HVAR pVar;
+ 
+    up09_forget( &up09_functions, pFunc );
++   up12_retire( &up12_frames, pFunc, "end-frame" );
+    hb_compRTVariableKill( HB_COMP_PARAM, pFunc );
+    hb_compSwitchKill( HB_COMP_PARAM, pFunc );
+    hb_compElseIfKill( pFunc );
+@@ -2018,6 +2047,7 @@
+       pVar = pFunc->pLocals;
+       pFunc->pLocals = pVar->pNext;
+       up09_forget( &up09_locals, pVar );
++      up12_retire( &up12_instances, pVar, "end-instance" );
+       hb_xfree( pVar );
+    }
+ 
+@@ -2047,6 +2077,7 @@
+    {
+       pVar = pFunc->pDetached;
+       pFunc->pDetached = pVar->pNext;
++      up12_retire( &up12_detached, pVar, "end-capture" );
+       hb_xfree( pVar );
+    }
+ 
+@@ -2790,7 +2821,7 @@
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+-   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   pVar = up12_find( HB_COMP_PARAM, szVarName, &iVar, &iScope, expr, "write" );
+    up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "write" );
+    if( pVar )
+    {
+@@ -2881,7 +2912,7 @@
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+-   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   pVar = up12_find( HB_COMP_PARAM, szVarName, &iVar, &iScope, expr, "read" );
+    up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "read" );
+    if( pVar )
+    {
+@@ -2950,7 +2981,7 @@
+    int iVar, iScope;
+    PHB_HVAR pVar;
+ 
+-   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
++   pVar = up12_find( HB_COMP_PARAM, szVarName, &iVar, &iScope, expr, "reference" );
+    up09_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, "reference" );
+    if( pVar )
+    {
+@@ -3762,6 +3793,7 @@
+       ++wLocals;
+    }
+    wLocalsCnt = wLocals;
++   up12_disposition( pCodeblock, "emit", pCodeblock->wParamCount, wLocals );
+ 
+    nSize = pCodeblock->nPCodePos + 2;
+    if( HB_COMP_PARAM->fDebugInfo )
+@@ -3800,6 +3832,9 @@
+       {
+          HB_USHORT wPos = hb_compVariableGetPos( pFunc->pLocals, pVar->szName );
+          hb_compGenPCode2( HB_LOBYTE( wPos ), HB_HIBYTE( wPos ), HB_COMP_PARAM );
++         if( up09_id( up12_frames, pCodeblock ) )
++            fprintf( up12_stream(), "table\t%lu\t%lu\t%u\n",
++                     up09_id( up12_frames, pCodeblock ), up09_id( up12_detached, pVar ), ( unsigned ) wPos );
+          pVar = pVar->pNext;
+       }
+    }
+@@ -3872,6 +3907,7 @@
+    PHB_HFUNC pCodeblock;   /* pointer to the current codeblock */
+ 
+    pCodeblock = HB_COMP_PARAM->functions.pLast;
++   up12_disposition( pCodeblock, "stop", 0, 0 );
+ 
+    /* return to pcode buffer of function/codeblock in which the current
+     * codeblock was defined
+@@ -3902,6 +3938,7 @@
+    PHB_HFUNC pCodeblock;   /* pointer to the current codeblock */
+ 
+    pCodeblock = HB_COMP_PARAM->functions.pLast;
++   up12_disposition( pCodeblock, "rewind", 0, 0 );
+    pCodeblock->nPCodePos = 0;
+ 
+    /* Release the NOOP array. */
+@@ -3922,12 +3959,14 @@
+    {
+       PHB_HVAR pVar = pCodeblock->pDetached;
+       pCodeblock->pDetached = pVar->pNext;
++      up12_retire( &up12_detached, pVar, "end-capture" );
+       hb_xfree( pVar );
+    }
+    while( pCodeblock->pLocals )
+    {
+       PHB_HVAR pVar = pCodeblock->pLocals;
+       pCodeblock->pLocals = pVar->pNext;
++      up12_retire( &up12_instances, pVar, "end-instance" );
+       hb_xfree( pVar );
+    }
+ }

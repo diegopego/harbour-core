@@ -1,0 +1,52 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -362,9 +362,11 @@
+ 
+ #include "trace.inc"
+ #include "join.inc"
++#include "delimiter.inc"
+ 
+ static void hb_pp_tokenFree( PHB_PP_TOKEN pToken )
+ {
++   up12_brace_end( pToken );
+    up03_end( pToken, "free" );
+    if( HB_PP_TOKEN_ALLOC( pToken->type ) )
+       hb_xfree( HB_UNCONST( pToken->value ) );
+@@ -498,6 +500,7 @@
+ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
+                                  const char * value, HB_SIZE nLen )
+ {
++   up12_brace_end( pToken );
+    up03_end( pToken, "rewrite" );
+    if( HB_PP_TOKEN_ALLOC( pToken->type ) )
+       hb_xfree( HB_UNCONST( pToken->value ) );
+@@ -1528,10 +1531,20 @@
+ 
+             if( pOperator )
+             {
++               PHB_PP_TOKEN * pSlot = pState->pNextTokenPtr;
+                hb_pp_tokenAddNext( pState, pOperator->value,
+                                    strlen( pOperator->value ),
+                                    pOperator->type );
+                n = pOperator->len;
++               if( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_LEFT_CB &&
++                   n == 1 && *pBuffer == '{' && up03_line_start >= 0 && pState->pFile->szFileName )
++               {
++                  PHB_PP_TOKEN pBrace = *pSlot;
++                  if( HB_PP_TOKEN_ISEOC( pBrace ) )
++                     pBrace = pBrace->pNext;
++                  up12_brace_new( pBrace, pState->pFile->szFileName, up03_line_start +
++                                  ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ) );
++               }
+             }
+             else
+             {
+@@ -5635,7 +5648,7 @@
+    {
+       static unsigned long returned;
+       if( pState->pTokenOut )
+-         ++returned;
++         up12_brace_deliver( pState->pTokenOut, ++returned );
+       if( sequence )
+          *sequence = pState->pTokenOut ? returned : 0;
+    }
