@@ -1,0 +1,18 @@
+--- a/hbcomp.c
++++ b/hbcomp.c
+@@ -46,6 +46,7 @@
+
+ #include "hbcomp.h"
+ #include "bindings.h"
++#include "calls.h"
+
+ static PHB_EXPR hb_compExprAlloc( HB_COMP_DECL )
+ {
+@@ -67,6 +68,7 @@
+
+ static void hb_compExprDealloc( HB_COMP_DECL, PHB_EXPR pExpr )
+ {
++   up13_end_expr( pExpr );
+    if( HB_COMP_PARAM->pExprLst )
+    {
+       PHB_EXPRLST pExpItm = ( PHB_EXPRLST ) pExpr;

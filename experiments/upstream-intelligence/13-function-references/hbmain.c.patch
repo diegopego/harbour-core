@@ -1,0 +1,114 @@
+--- a/hbmain.c
++++ b/hbmain.c
+@@ -37,6 +37,7 @@
+ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuffer, int iStartLine );
+ #include "native.inc"
+ #include "bindings.inc"
++#include "calls.inc"
+
+ static HB_BOOL hb_compRegisterFunc( HB_COMP_DECL, PHB_HFUNC pFunc, HB_BOOL fError,
+                                     unsigned long add, const char * site );
+@@ -285,6 +286,7 @@
+    pSym->iFunc = bFunction ? HB_COMP_PARAM->iModulesCount : 0;
+    pSym->pFunc = NULL;
+    pSym->pNext = NULL;
++   up13_symbol( pSym );
+
+    if( ! HB_COMP_PARAM->symbols.iCount )
+    {
+@@ -2280,6 +2282,7 @@
+       if( add )
+          up09_remember( &up09_functions, pFunc, attempt );
+       up07_result( attempt, pSym );
++      up13_association( pSym, attempt, "register" );
+       return HB_TRUE;
+    }
+    up07_result( attempt, NULL );
+@@ -2387,6 +2390,7 @@
+          pSym = hb_compSymbolAdd( HB_COMP_PARAM, szFunName, NULL, HB_SYM_FUNCNAME );
+       pSym->cScope |= pFunc->cScope;
+       pSym->pFunc = pFunc;
++      up13_association( pSym, 0, "announce" );
+
+       hb_compAddFunc( HB_COMP_PARAM, pFunc );
+
+@@ -3170,7 +3174,7 @@
+    hb_compGenPCodeN( pBuffer, sizeof( pBuffer ), HB_COMP_PARAM );
+ }
+
+-void hb_compGenPushFunCall( const char * szFunName, int iFlags, HB_COMP_DECL )
++static void up13_gen_call( const char * szFunName, int iFlags, HB_COMP_DECL, PHB_EXPR expr )
+ {
+    PHB_HSYMBOL pSym;
+    HB_USHORT wSym;
+@@ -3182,8 +3186,20 @@
+       pSym = hb_compSymbolAdd( HB_COMP_PARAM, szFunName, &wSym, HB_SYM_FUNCNAME );
+
+    pSym->cScope |= HB_FS_USED;
++   up13_select( HB_COMP_PARAM, expr, pSym, wSym, iFlags, "call" );
+
+    hb_compGenPCode3( HB_P_PUSHFUNCSYM, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
++}
++
++void hb_compGenPushFunCall( const char * szFunName, int iFlags, HB_COMP_DECL )
++{
++   up13_gen_call( szFunName, iFlags, HB_COMP_PARAM, NULL );
++}
++
++void up13_push_call( HB_COMP_DECL, PHB_EXPR expr )
++{
++   PHB_EXPR name = expr->value.asFunCall.pFunName;
++   up13_gen_call( name->value.asSymbol.name, name->value.asSymbol.flags, HB_COMP_PARAM, expr );
+ }
+
+ void hb_compGenPushFunSym( const char * szFunName, int iFlags, HB_COMP_DECL )
+@@ -3198,7 +3214,7 @@
+ }
+
+ /* generates the pcode to push a symbol on the virtual machine stack */
+-void hb_compGenPushSymbol( const char * szSymbolName, HB_BOOL bFunction, HB_COMP_DECL )
++static void up13_gen_symbol( const char * szSymbolName, HB_BOOL bFunction, HB_COMP_DECL, PHB_EXPR expr )
+ {
+    PHB_HSYMBOL pSym;
+    HB_USHORT wSym;
+@@ -3210,10 +3226,22 @@
+    if( bFunction )
+       pSym->cScope |= HB_FS_USED;
+
++   up13_select( HB_COMP_PARAM, expr, pSym, wSym, expr ? expr->value.asSymbol.flags : 0, "ref" );
++
+    if( wSym > 255 )
+-      hb_compGenPCode3( HB_P_PUSHSYM, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
++      hb_compGenPCode3( up13_operation( HB_COMP_PARAM, expr, "HB_P_PUSHSYM", HB_P_PUSHSYM ), HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
+    else
+-      hb_compGenPCode2( HB_P_PUSHSYMNEAR, ( HB_BYTE ) wSym, HB_COMP_PARAM );
++      hb_compGenPCode2( up13_operation( HB_COMP_PARAM, expr, "HB_P_PUSHSYMNEAR", HB_P_PUSHSYMNEAR ), ( HB_BYTE ) wSym, HB_COMP_PARAM );
++}
++
++void hb_compGenPushSymbol( const char * szSymbolName, HB_BOOL bFunction, HB_COMP_DECL )
++{
++   up13_gen_symbol( szSymbolName, bFunction, HB_COMP_PARAM, NULL );
++}
++
++void up13_push_ref( HB_COMP_DECL, PHB_EXPR expr )
++{
++   up13_gen_symbol( expr->value.asSymbol.name, HB_SYM_FUNCNAME, HB_COMP_PARAM, expr );
+ }
+
+ /* generates the pcode to push a long number on the virtual machine stack */
+@@ -4074,6 +4102,7 @@
+    pFunc->funFlags |= HB_FUNF_ATTACHED;
+    hb_compAddFunc( HB_COMP_PARAM, pFunc );
+    up07_result( attempt, pSym );
++   up13_association( pSym, attempt, "init-helper" );
+    hb_compGenPCode1( HB_P_ENDPROC, HB_COMP_PARAM );
+ }
+
+@@ -4101,6 +4130,7 @@
+
+ void hb_compCompileEnd( HB_COMP_DECL )
+ {
++   up13_final( HB_COMP_PARAM );
+    if( HB_COMP_PARAM->pFileName )
+    {
+       hb_xfree( HB_COMP_PARAM->pFileName );

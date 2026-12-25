@@ -1,0 +1,8 @@
+FUNCTION Broken()
+   RETURN Target()
+
+STATIC FUNCTION Target()
+   RETURN 1
+
+STATIC FUNCTION Target()
+   RETURN 2

@@ -1,0 +1,135 @@
+--- a/hbexprb.c
++++ b/hbexprb.c
+@@ -803,7 +803,11 @@
+          break;
+
+       case HB_EA_PUSH_PCODE:
++#ifndef HB_MACRO_SUPPORT
++         up13_push_ref( HB_COMP_PARAM, pSelf );
++#else
+          HB_GEN_FUNC1( PushFunRef, pSelf->value.asSymbol.name );
++#endif
+          break;
+
+       case HB_EA_POP_PCODE:
+@@ -1747,6 +1751,11 @@
+    return pSelf;
+ }
+
++#ifdef HB_MACRO_SUPPORT
++#define UP13_OP( op ) ( op )
++#else
++#define UP13_OP( op ) up13_operation( HB_COMP_PARAM, pSelf, #op, op )
++#endif
+ static HB_EXPR_FUNC( hb_compExprUseFunCall )
+ {
+    switch( iMessage )
+@@ -2106,6 +2115,9 @@
+                }
+             }
+          }
++#ifndef HB_MACRO_SUPPORT
++         up13_reduced( pSelf );
++#endif
+          break;
+
+       case HB_EA_ARRAY_AT:
+@@ -2139,7 +2151,7 @@
+                    ( pSelf->value.asFunCall.pFunName->value.asSymbol.flags & HB_FN_MULTIARG ) != 0 )
+                {
+                   HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
+-                  HB_GEN_FUNC1( PCode1, HB_P_PUSHAPARAMS );
++                  HB_GEN_FUNC1( PCode1, UP13_OP( HB_P_PUSHAPARAMS ) );
+                   break;
+                }
+                else if( pSelf->value.asFunCall.pFunName->value.asSymbol.funcid == HB_F_ARRAY &&
+@@ -2147,12 +2159,12 @@
+                {
+                   if( usCount )
+                      HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
+-                  HB_GEN_FUNC3( PCode3, HB_P_ARRAYDIM, HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
++                  HB_GEN_FUNC3( PCode3, UP13_OP( HB_P_ARRAYDIM ), HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
+                   break;
+                }
+                else if( pSelf->value.asFunCall.pFunName->value.asSymbol.funcid == HB_F_SELECT && usCount == 0 )
+                {
+-                  HB_GEN_FUNC1( PCode1, HB_P_PUSHALIAS );
++                  HB_GEN_FUNC1( PCode1, UP13_OP( HB_P_PUSHALIAS ) );
+                   break;
+                }
+ #ifndef HB_MACRO_SUPPORT
+@@ -2176,8 +2188,12 @@
+                }
+ #endif
+             }
++#ifndef HB_MACRO_SUPPORT
++            up13_push_call( HB_COMP_PARAM, pSelf );
++#else
+             HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
+                                        pSelf->value.asFunCall.pFunName->value.asSymbol.flags );
++#endif
+          }
+          else
+          {
+@@ -2190,14 +2206,14 @@
+
+          if( fArgsList )
+          {
+-            HB_GEN_FUNC3( PCode3, HB_P_MACROFUNC, HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
++            HB_GEN_FUNC3( PCode3, UP13_OP( HB_P_MACROFUNC ), HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
+             /* restore original expression type */
+             pSelf->value.asFunCall.pParms->ExprType = HB_ET_ARGLIST;
+          }
+          else if( usCount > 255 )
+-            HB_GEN_FUNC3( PCode3, HB_P_FUNCTION, HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
++            HB_GEN_FUNC3( PCode3, UP13_OP( HB_P_FUNCTION ), HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
+          else
+-            HB_GEN_FUNC2( PCode2, HB_P_FUNCTIONSHORT, ( HB_BYTE ) usCount );
++            HB_GEN_FUNC2( PCode2, UP13_OP( HB_P_FUNCTIONSHORT ), ( HB_BYTE ) usCount );
+          break;
+       }
+       case HB_EA_POP_PCODE:
+@@ -2222,11 +2238,15 @@
+                   hb_compExprIsInteger( pSelf->value.asFunCall.pParms->value.asList.pExprList ) ) )
+             {
+                HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
+-               HB_GEN_FUNC1( PCode1, HB_P_POPALIAS );
++               HB_GEN_FUNC1( PCode1, UP13_OP( HB_P_POPALIAS ) );
+                break;
+             }
++#ifndef HB_MACRO_SUPPORT
++            up13_push_call( HB_COMP_PARAM, pSelf );
++#else
+             HB_GEN_FUNC2( PushFunCall, pSelf->value.asFunCall.pFunName->value.asSymbol.name,
+                                        pSelf->value.asFunCall.pFunName->value.asSymbol.flags );
++#endif
+          }
+          else
+          {
+@@ -2239,14 +2259,14 @@
+
+          if( fArgsList )
+          {
+-            HB_GEN_FUNC3( PCode3, HB_P_MACRODO, HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
++            HB_GEN_FUNC3( PCode3, UP13_OP( HB_P_MACRODO ), HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
+             /* restore original expression type */
+             pSelf->value.asFunCall.pParms->ExprType = HB_ET_ARGLIST;
+          }
+          else if( usCount > 255 )
+-            HB_GEN_FUNC3( PCode3, HB_P_DO, HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
++            HB_GEN_FUNC3( PCode3, UP13_OP( HB_P_DO ), HB_LOBYTE( usCount ), HB_HIBYTE( usCount ) );
+          else
+-            HB_GEN_FUNC2( PCode2, HB_P_DOSHORT, ( HB_BYTE ) usCount );
++            HB_GEN_FUNC2( PCode2, UP13_OP( HB_P_DOSHORT ), ( HB_BYTE ) usCount );
+          break;
+       }
+       case HB_EA_DELETE:
+@@ -2257,6 +2277,8 @@
+    }
+    return pSelf;
+ }
++
++#undef UP13_OP
+
+ /* handler for expression->identifier syntax
+  */

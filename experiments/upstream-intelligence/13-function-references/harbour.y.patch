@@ -1,0 +1,31 @@
+--- a/harbour.y
++++ b/harbour.y
+@@ -2,7 +2,8 @@
+ %locations
+ %define api.location.type {UP07_LOCATION}
+ %code requires { #include "native.h"
+-                 #include "captures.h" }
++                 #include "captures.h"
++                 #include "calls.h" }
+ %parse-param { PHB_COMP pComp }
+ %lex-param   { PHB_COMP pComp }
+ %define api.prefix {hb_comp_yy}
+@@ -764,7 +765,9 @@
+                 ;
+ /* function call
+  */
+-FunIdentCall: IdentName '(' ArgList ')'   { $$ = hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
++FunIdentCall: IdentName '(' ArgList ')'   { $$ = up13_syntax( HB_COMP_PARAM,
++                                                hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ),
++                                                @1.first == @1.last ? @1.first : 0 ); }
+             ;
+
+ FunCall     : FunIdentCall
+@@ -2865,6 +2868,7 @@
+          else
+          {
+             pExpr = hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM );
++            up13_reference( pDelExpr, pExpr );
+             HB_COMP_EXPR_FREE( pDelExpr );
+          }
+          return pExpr;
