@@ -1,0 +1,3529 @@
+{
+  "checkout_identical": true,
+  "inventory_files": {
+    "ignored": 869,
+    "visible": 4269
+  },
+  "projection_identical": true,
+  "projection_sha256": "c7b41069e927dd1da942127ec87b13d615c88d340178dc84fc3e1680ce867407",
+  "rounds": [
+    {
+      "build": {
+        "base": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+        "binaries": {
+          "observed": {
+            "path": "$AREA/build/observed/harbour",
+            "sha256": "aaff79a61ee0033bfd7cb384023ccbf4c855c26f45ca7a4521e3983b3d2c341d",
+            "version": "Harbour 3.2.1dev (r2612232314)"
+          },
+          "reference": {
+            "path": "$AREA/build/reference/harbour",
+            "sha256": "83c2ea24fa881b71c52068428dfffce072d5c957fab3134eb3d3cac73b470ac9",
+            "version": "Harbour 3.2.1dev (r2612232314)"
+          }
+        },
+        "build_ms": 14296.883436036296,
+        "flags": [
+          "-O2",
+          "-std=gnu99"
+        ],
+        "instrument_sha256": "05e3d23ce9e6e402a9042a6704e0ecf1369c97fa58db78f10414c17753b099a6",
+        "parser_tables": {
+          "yycheck": 8222,
+          "yydefact": 991,
+          "yydefgoto": 247,
+          "yypact": 991,
+          "yypgoto": 247,
+          "yyr1": 657,
+          "yyr2": 657,
+          "yystos": 991,
+          "yytable": 8222,
+          "yytranslate": 368
+        },
+        "parser_token_codes": 113,
+        "source_objects": {
+          "ChangeLog.txt": "6c52a684f558f2da100dcd10a4cb596ac7b52e21",
+          "include": "2a134b1b81e0b3d762f99a2f570c59355a0f50f7",
+          "src": "26a7f685c43692ed28e2514f4e3f0604ff3d5d51"
+        },
+        "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+        "tools": {
+          "bison": "bison (GNU Bison) 3.8.2",
+          "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+          "git": "git version 2.43.0",
+          "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+          "patch": "GNU patch 2.7.6",
+          "python3": "Python 3.12.3"
+        }
+      },
+      "controls": {
+        "atomicidade": {
+          "apos_interrupcao": {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "emission": "gc0",
+            "generation": 10,
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+            "reason": "revisão física alterada: $AREA/fixture/first/branch.ch",
+            "state": "desatualizado",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "apos_recuperacao": {
+            "binding": "comprovado",
+            "count": 4,
+            "coverage": "parcial",
+            "coverage_reasons": {
+              "unit": [
+                "observador de cobertura não exaustiva"
+              ]
+            },
+            "declaration": {
+              "category": "PARAMETER",
+              "column": 20,
+              "file": "$AREA/fixture/edit.prg",
+              "identity": "12:13",
+              "interval": [
+                65,
+                71
+              ],
+              "line": 5,
+              "name": "XVALUE",
+              "owner": "LIVEUNIT",
+              "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+            },
+            "emission": "gc0",
+            "generation": 12,
+            "lexical_owner": {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$AREA/fixture/edit.prg",
+              "identity": "12:11",
+              "interval": [
+                55,
+                63
+              ],
+              "line": 5,
+              "name": "LIVEUNIT",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9",
+              "static": false
+            },
+            "occurrence": {
+              "access": "R",
+              "access_status": "comprovado",
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "interval": [
+                200,
+                206
+              ],
+              "line": 13,
+              "role": "uso"
+            },
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+            "references": [
+              {
+                "access": "R",
+                "column": 13,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  140,
+                  146
+                ],
+                "line": 10,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "W",
+                "column": 4,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  159,
+                  165
+                ],
+                "line": 12,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "R",
+                "column": 26,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  181,
+                  187
+                ],
+                "line": 12,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "R",
+                "column": 11,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  200,
+                  206
+                ],
+                "line": 13,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              }
+            ],
+            "state": "atual",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "ausente": 11,
+          "foreign_key_check": [],
+          "integrity_check": "ok",
+          "saida": 75
+        },
+        "cobertura_obrigatoria": {
+          "acessos_incorretos": 0,
+          "ausentes": 0,
+          "declaracoes_por_perfil": {
+            "core_gc0": 4,
+            "edicao": 1,
+            "identity_gc0": 6,
+            "identity_gc3": 6,
+            "troca": 2
+          },
+          "duplicados": 0,
+          "falsos_vinculos": 0,
+          "inicializacoes": [
+            1,
+            1,
+            1
+          ],
+          "usos_por_perfil": {
+            "core_gc0": 16,
+            "edicao": 5,
+            "identity_gc0": 10,
+            "identity_gc3": 10,
+            "troca": 2
+          }
+        },
+        "deduplicacao_injetada": {
+          "count": 1,
+          "events": {
+            "R": 2
+          }
+        },
+        "falhas": {
+          "compilacao": {
+            "reason": "compilação inválida",
+            "state": "inválido"
+          },
+          "compilador": 1,
+          "consulta": {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "emission": "gc0",
+            "generation": 12,
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+            "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+            "state": "desatualizado",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "diagnostico": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+          "escrita": {
+            "compiler_status": 0,
+            "observador": {
+              "reason": "observador sem fluxo",
+              "state": "inválido"
+            },
+            "produtos": {
+              "edit.c": {
+                "bytes": 1258,
+                "sha256": "f9d6077096def2dee0b6ca35c6678bb932490e678b1b67f24e3c8a4515d05dff"
+              },
+              "edit.ppo": {
+                "bytes": 200,
+                "sha256": "65353611c10a2a8081d6501106e26bafa3913047859a73bc636159cdc7c8285c"
+              },
+              "edit.ppt": {
+                "bytes": 66,
+                "sha256": "a665c7be50c76add5a3caf82703b44e8685f7a7d1440886eaac57e8d8038244f"
+              }
+            }
+          },
+          "ids": {
+            "reason": "IDs pendentes no encerramento",
+            "state": "inválido"
+          },
+          "misturado": {
+            "reason": "versão, início ou execução incompatível",
+            "state": "inválido"
+          },
+          "origem": {
+            "reason": "bytes da origem incompatíveis com a revisão",
+            "state": "inválido"
+          },
+          "truncado": {
+            "reason": "fluxo truncado",
+            "state": "inválido"
+          }
+        },
+        "repeticao": {
+          "contagens": {
+            "active": 6,
+            "declaration": 41,
+            "dependency": 18,
+            "generation": 9,
+            "missing": 13,
+            "position_gap": 4,
+            "reference": 119
+          },
+          "idempotencia": true
+        },
+        "sqlite_final": {
+          "foreign_key_check": [],
+          "integrity_check": "ok"
+        },
+        "sqlite_v17": "versão de banco incompatível",
+        "sqlite_v18": "versão de banco incompatível",
+        "transporte_v1": {
+          "reason": "versão, início ou execução incompatível",
+          "state": "inválido"
+        },
+        "transporte_v2": {
+          "reason": "versão, início ou execução incompatível",
+          "state": "inválido"
+        }
+      },
+      "parity": {
+        "fixture-define-gc3": {
+          "compile_ms": [
+            1.125,
+            1.132,
+            1.016
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1424,
+              "sha256": "57ae35091c1caeb99191d6b4467982005c56de8897c890ab66978f9670c34ce9"
+            },
+            "edit.ppo": {
+              "bytes": 186,
+              "sha256": "d1c99179f28b695feda01ab3079a883db3960ad84a8c74db24016723b32951d3"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "c11bde1b4743d7400739d5afa6f7a81ed33fde628f0c86d570bcc5bea79d16ec"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-gc0": {
+          "compile_ms": [
+            1.267,
+            1.237,
+            0.961
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1124,
+              "sha256": "9eda2d8f8288a6e51fc85f25db8bf26b83d000ad5f3c4630128c02bf77f8708d"
+            },
+            "edit.ppo": {
+              "bytes": 166,
+              "sha256": "22258e87204d1fc801d57f3ddc1e27761003d271543720d322a8221921103f91"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "c11bde1b4743d7400739d5afa6f7a81ed33fde628f0c86d570bcc5bea79d16ec"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-gc3": {
+          "compile_ms": [
+            0.965,
+            1.119,
+            0.988
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1314,
+              "sha256": "c2e0b5df076e68aa5a4e6b58c455d5fe1d7ee28b17d3b9f6330395ab5d1a3947"
+            },
+            "edit.ppo": {
+              "bytes": 166,
+              "sha256": "22258e87204d1fc801d57f3ddc1e27761003d271543720d322a8221921103f91"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "c11bde1b4743d7400739d5afa6f7a81ed33fde628f0c86d570bcc5bea79d16ec"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-invalida": {
+          "compile_ms": [
+            1.073,
+            1.307,
+            1.29
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.ppo": {
+              "bytes": 195,
+              "sha256": "9bbd8be1e0c6f2505a4d8ebf55102e1f8776bcb833619ef0caf789062735d2a8"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "a665c7be50c76add5a3caf82703b44e8685f7a7d1440886eaac57e8d8038244f"
+            }
+          },
+          "status": 1,
+          "stderr": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+          "stdout": "\r1 error\n\nNo code generated.\n"
+        },
+        "identity-gc0": {
+          "compile_ms": [
+            1.082,
+            1.154,
+            1.24
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "identity.c": {
+              "bytes": 1115,
+              "sha256": "6579eed15a2de20fd0041a8e912addd6e9cc721fb1a3431be8178808e936b7fe"
+            },
+            "identity.ppo": {
+              "bytes": 183,
+              "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+            },
+            "identity.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "identity-gc3": {
+          "compile_ms": [
+            0.982,
+            1.089,
+            1.045
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "identity.c": {
+              "bytes": 1457,
+              "sha256": "85ce1d94af83cfe69b69fbf4717ab5a651b3986b8e677e3d4a4cb33794c1967a"
+            },
+            "identity.ppo": {
+              "bytes": 183,
+              "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+            },
+            "identity.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "intramodulo-gc0": {
+          "compile_ms": [
+            1.568,
+            1.224,
+            1.316
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "unit.c": {
+              "bytes": 2818,
+              "sha256": "9a300bde1aa00160c91d64a590aac785976ccf3f815267bd27203ea86defb8ae"
+            },
+            "unit.ppo": {
+              "bytes": 920,
+              "sha256": "8703235b76c9a8c96a8675c16a389552c8ffb47790b2fca8e570b22176a27c6e"
+            },
+            "unit.ppt": {
+              "bytes": 1177,
+              "sha256": "76dbd1e7759d2f0971e83eafd2ac176dc0b01aecfc7a33462d8a84ff25d66cee"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "intramodulo-gc3": {
+          "compile_ms": [
+            2.141,
+            2.001,
+            1.934
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "unit.c": {
+              "bytes": 4479,
+              "sha256": "e1fa21353bfcb699e3671382496aedc3544d26d8099666b2fcea6256a310c662"
+            },
+            "unit.ppo": {
+              "bytes": 920,
+              "sha256": "8703235b76c9a8c96a8675c16a389552c8ffb47790b2fca8e570b22176a27c6e"
+            },
+            "unit.ppt": {
+              "bytes": 1177,
+              "sha256": "76dbd1e7759d2f0971e83eafd2ac176dc0b01aecfc7a33462d8a84ff25d66cee"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "introspect": {
+          "compile_ms": [
+            1.202,
+            1.339,
+            1.328
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "introspect.c": {
+              "bytes": 1346,
+              "sha256": "6ec346a337fca1a4ceb35812dc5ba65cbc2e0f17e6c37f2bfeb672e70c8ac063"
+            },
+            "introspect.ppo": {
+              "bytes": 128,
+              "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+            },
+            "introspect.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "lexical-gap": {
+          "compile_ms": [
+            1.053,
+            0.998,
+            1.092
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "lexical-gap.c": {
+              "bytes": 1026,
+              "sha256": "fa88836053fbbc81cbf0d9fa9c924f7ebce2d1562543e99bff10b3db9607d454"
+            },
+            "lexical-gap.ppo": {
+              "bytes": 71,
+              "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+            },
+            "lexical-gap.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "limites-gc0": {
+          "compile_ms": [
+            1.408,
+            1.071,
+            1.84
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "limits.c": {
+              "bytes": 1257,
+              "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+            },
+            "limits.ppo": {
+              "bytes": 300,
+              "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+            },
+            "limits.ppt": {
+              "bytes": 161,
+              "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "limites-gc3": {
+          "compile_ms": [
+            1.392,
+            1.198,
+            1.183
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "limits.c": {
+              "bytes": 2013,
+              "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+            },
+            "limits.ppo": {
+              "bytes": 300,
+              "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+            },
+            "limits.ppt": {
+              "bytes": 161,
+              "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "menuto-reservado": {
+          "compile_ms": [
+            3.637,
+            2.64,
+            5.855
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "menuto.c": {
+              "bytes": 9093,
+              "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+            },
+            "menuto.ppo": {
+              "bytes": 5355,
+              "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+            },
+            "menuto.ppt": {
+              "bytes": 4309,
+              "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "outer-param": {
+          "compile_ms": [
+            1.04,
+            0.987,
+            0.935
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "invalid-capture.ppo": {
+              "bytes": 57,
+              "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+            },
+            "invalid-capture.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 1,
+          "stderr": "\r$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/invalid-capture.prg(2) Error E0005  Outer codeblock variable 'OUTER' is out of reach\n",
+          "stdout": "\r1 error\n\nNo code generated.\n"
+        },
+        "real-gc0": {
+          "compile_ms": [
+            2.257,
+            2.232,
+            2.536
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "dirscan.c": {
+              "bytes": 5907,
+              "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+            },
+            "dirscan.ppo": {
+              "bytes": 2782,
+              "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+            },
+            "dirscan.ppt": {
+              "bytes": 2350,
+              "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "reservado-gc0": {
+          "compile_ms": [
+            2.447,
+            2.73,
+            3.26
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "wait.c": {
+              "bytes": 2068,
+              "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+            },
+            "wait.ppo": {
+              "bytes": 586,
+              "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+            },
+            "wait.ppt": {
+              "bytes": 111,
+              "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "troca-local": {
+          "compile_ms": [
+            1.717,
+            1.379,
+            1.26
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "switch.c": {
+              "bytes": 787,
+              "sha256": "7d70379ae5ec7de0eddae4482cafe8d10a125ffb9468ad22144c0725c152c39d"
+            },
+            "switch.ppo": {
+              "bytes": 48,
+              "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+            },
+            "switch.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "troca-parametro": {
+          "compile_ms": [
+            1.227,
+            0.974,
+            0.943
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "switch.c": {
+              "bytes": 787,
+              "sha256": "9f5646ee1c790aab568a07f87d5e1cd2b7e1d1041becab56979cecefad47892e"
+            },
+            "switch.ppo": {
+              "bytes": 38,
+              "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+            },
+            "switch.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      "sample": {
+        "acesso-indeterminado": {
+          "declaration": {
+            "category": "PARAMETER",
+            "column": 22,
+            "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/introspect.prg",
+            "identity": "35:9",
+            "interval": [
+              21,
+              27
+            ],
+            "line": 1,
+            "name": "FORMAL",
+            "owner": "INTROSPECT",
+            "revision": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+          },
+          "occurrence": {
+            "access": "U",
+            "access_status": "indeterminado",
+            "captures": [],
+            "column": 25,
+            "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/introspect.prg",
+            "interval": [
+              54,
+              60
+            ],
+            "line": 2,
+            "role": "uso"
+          },
+          "references": [
+            {
+              "access": "U",
+              "captures": [],
+              "column": 25,
+              "events": {
+                "U": 1
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/introspect.prg",
+              "interval": [
+                54,
+                60
+              ],
+              "line": 2,
+              "native_events": {
+                "Q": 1
+              },
+              "owner": "35:7",
+              "revision": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+            }
+          ]
+        },
+        "capture": {
+          "reason": "descritor de captura incompatível",
+          "state": "inválido"
+        },
+        "dirscan": [
+          {
+            "binding": "comprovado",
+            "column": 11,
+            "destination": {
+              "category": "FUNCTION",
+              "column": 17,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:200",
+              "interval": [
+                2201,
+                2210
+              ],
+              "line": 51,
+              "name": "HB_DOSCAN",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": true
+            },
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "interval": [
+              3022,
+              3031
+            ],
+            "kind": "call",
+            "line": 76,
+            "name": "HB_DOSCAN",
+            "owner": {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:380",
+              "interval": [
+                2974,
+                2984
+              ],
+              "line": 75,
+              "name": "HB_DIRSCAN",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": false
+            },
+            "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+          },
+          {
+            "binding": "comprovado",
+            "column": 20,
+            "destination": {
+              "category": "FUNCTION",
+              "column": 17,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:200",
+              "interval": [
+                2201,
+                2210
+              ],
+              "line": 51,
+              "name": "HB_DOSCAN",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": true
+            },
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "interval": [
+              2664,
+              2673
+            ],
+            "kind": "call",
+            "line": 64,
+            "name": "HB_DOSCAN",
+            "owner": {
+              "category": "FUNCTION",
+              "column": 17,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:200",
+              "interval": [
+                2201,
+                2210
+              ],
+              "line": 51,
+              "name": "HB_DOSCAN",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": true
+            },
+            "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+          },
+          {
+            "binding": "comprovado",
+            "column": 21,
+            "destination": {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:430",
+              "interval": [
+                3214,
+                3229
+              ],
+              "line": 81,
+              "name": "HB_DIRREMOVEALL",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": false
+            },
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "interval": [
+              3823,
+              3838
+            ],
+            "kind": "call",
+            "line": 94,
+            "name": "HB_DIRREMOVEALL",
+            "owner": {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "identity": "1:430",
+              "interval": [
+                3214,
+                3229
+              ],
+              "line": 81,
+              "name": "HB_DIRREMOVEALL",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e",
+              "static": false
+            },
+            "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+          }
+        ],
+        "dirscan-capture": {
+          "declaration": {
+            "category": "LOCAL",
+            "column": 10,
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "identity": "1:221",
+            "initialization": {
+              "access": "W",
+              "column": 10,
+              "events": 1,
+              "file": "$ROOT/src/rtl/dirscan.prg",
+              "interval": [
+                2285,
+                2292
+              ],
+              "line": 55
+            },
+            "interval": [
+              2285,
+              2292
+            ],
+            "line": 55,
+            "name": "ARESULT",
+            "owner": "HB_DOSCAN",
+            "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+          },
+          "lexical_owner": {
+            "category": "BLOCK",
+            "column": 16,
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "identity": "1:349",
+            "interval": [
+              2754,
+              2755
+            ],
+            "line": 65,
+            "name": "",
+            "origin": "comprovada",
+            "parent": "1:200",
+            "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+          },
+          "occurrence": {
+            "access": "R",
+            "access_status": "comprovado",
+            "captures": [
+              "1:353"
+            ],
+            "column": 22,
+            "file": "$ROOT/src/rtl/dirscan.prg",
+            "interval": [
+              2841,
+              2848
+            ],
+            "line": 66,
+            "role": "uso"
+          }
+        },
+        "intramodulo-gc0": {
+          "calls": [
+            {
+              "binding": "comprovado",
+              "column": 13,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:206",
+                "interval": [
+                  590,
+                  596
+                ],
+                "line": 23,
+                "name": "HELPER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                181,
+                187
+              ],
+              "kind": "call",
+              "line": 8,
+              "name": "HELPER",
+              "owner": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:28",
+                "interval": [
+                  74,
+                  79
+                ],
+                "line": 5,
+                "name": "ENTRY",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 25,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:206",
+                "interval": [
+                  590,
+                  596
+                ],
+                "line": 23,
+                "name": "HELPER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                268,
+                274
+              ],
+              "kind": "call",
+              "line": 12,
+              "name": "HELPER",
+              "owner": {
+                "category": "BLOCK",
+                "column": 14,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:96",
+                "interval": [
+                  257,
+                  258
+                ],
+                "line": 12,
+                "name": "",
+                "origin": "comprovada",
+                "parent": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 28,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:206",
+                "interval": [
+                  590,
+                  596
+                ],
+                "line": 23,
+                "name": "HELPER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                313,
+                319
+              ],
+              "kind": "call",
+              "line": 13,
+              "name": "HELPER",
+              "owner": {
+                "category": "BLOCK",
+                "column": 18,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:120",
+                "interval": [
+                  303,
+                  304
+                ],
+                "line": 13,
+                "name": "",
+                "origin": "comprovada",
+                "parent": "29:119",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 14,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:206",
+                "interval": [
+                  590,
+                  596
+                ],
+                "line": 23,
+                "name": "HELPER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                487,
+                493
+              ],
+              "kind": "call",
+              "line": 19,
+              "name": "HELPER",
+              "owner": {
+                "category": "BLOCK",
+                "column": 16,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:168",
+                "interval": [
+                  444,
+                  445
+                ],
+                "line": 17,
+                "name": "",
+                "origin": "comprovada",
+                "parent": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 11,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:206",
+                "interval": [
+                  590,
+                  596
+                ],
+                "line": 23,
+                "name": "HELPER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                350,
+                356
+              ],
+              "kind": "function_ref",
+              "line": 14,
+              "name": "HELPER",
+              "owner": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:28",
+                "interval": [
+                  74,
+                  79
+                ],
+                "line": 5,
+                "name": "ENTRY",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 7,
+              "destination": {
+                "category": "PROCEDURE",
+                "column": 18,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:218",
+                "interval": [
+                  642,
+                  648
+                ],
+                "line": 26,
+                "name": "WORKER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": true
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                365,
+                371
+              ],
+              "kind": "call",
+              "line": 15,
+              "name": "WORKER",
+              "owner": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:28",
+                "interval": [
+                  74,
+                  79
+                ],
+                "line": 5,
+                "name": "ENTRY",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "desconhecido",
+              "column": 4,
+              "destination": null,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                386,
+                398
+              ],
+              "kind": "call",
+              "line": 16,
+              "name": "EXTERNALSINK",
+              "owner": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:28",
+                "interval": [
+                  74,
+                  79
+                ],
+                "line": 5,
+                "name": "ENTRY",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "reason": "símbolo sem destino intramódulo comprovado",
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            },
+            {
+              "binding": "comprovado",
+              "column": 26,
+              "destination": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:231",
+                "interval": [
+                  700,
+                  712
+                ],
+                "line": 30,
+                "name": "MODULEREADER",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                532,
+                544
+              ],
+              "kind": "call",
+              "line": 21,
+              "name": "MODULEREADER",
+              "owner": {
+                "category": "FUNCTION",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:28",
+                "interval": [
+                  74,
+                  79
+                ],
+                "line": 5,
+                "name": "ENTRY",
+                "origin": "comprovada",
+                "parent": null,
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+                "static": false
+              },
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+            }
+          ],
+          "captures": [
+            {
+              "declaration": {
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:44",
+                "interval": [
+                  125,
+                  130
+                ],
+                "line": 7,
+                "name": "VALUE",
+                "owner": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "emitted_slot": 2,
+              "holder": {
+                "category": "BLOCK",
+                "column": 14,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:119",
+                "interval": [
+                  299,
+                  300
+                ],
+                "line": 13,
+                "name": "",
+                "origin": "comprovada",
+                "parent": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "identity": "29:122",
+              "slot": -1
+            },
+            {
+              "declaration": {
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:44",
+                "interval": [
+                  125,
+                  130
+                ],
+                "line": 7,
+                "name": "VALUE",
+                "owner": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "emitted_slot": 2,
+              "holder": {
+                "category": "BLOCK",
+                "column": 16,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:168",
+                "interval": [
+                  444,
+                  445
+                ],
+                "line": 17,
+                "name": "",
+                "origin": "comprovada",
+                "parent": "29:28",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "identity": "29:174",
+              "slot": -1
+            }
+          ],
+          "functions": [
+            {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "identity": "29:28",
+              "interval": [
+                74,
+                79
+              ],
+              "line": 5,
+              "name": "ENTRY",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+              "static": false
+            },
+            {
+              "category": "FUNCTION",
+              "column": 17,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "identity": "29:206",
+              "interval": [
+                590,
+                596
+              ],
+              "line": 23,
+              "name": "HELPER",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+              "static": true
+            },
+            {
+              "category": "PROCEDURE",
+              "column": 18,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "identity": "29:218",
+              "interval": [
+                642,
+                648
+              ],
+              "line": 26,
+              "name": "WORKER",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+              "static": true
+            },
+            {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "identity": "29:231",
+              "interval": [
+                700,
+                712
+              ],
+              "line": 30,
+              "name": "MODULEREADER",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd",
+              "static": false
+            },
+            {
+              "category": "FUNCTION",
+              "identity": "29:258",
+              "name": "LOCAL_CALLEE",
+              "origin": "incompleta",
+              "parent": null,
+              "static": true
+            }
+          ],
+          "incomplete_origins": [
+            {
+              "capture": null,
+              "kind": "uso",
+              "name": "MODULE_VALUE",
+              "native_event": "R",
+              "origin": 237,
+              "owner": 231,
+              "role": "R",
+              "target": 19
+            },
+            {
+              "category": "FUNCTION",
+              "kind": "escopo",
+              "name": "LOCAL_CALLEE",
+              "origin": 256,
+              "owner": null,
+              "target": 258
+            },
+            {
+              "kind": "call",
+              "name": "LOCAL_CALLEE",
+              "origin": 192,
+              "owner": 28,
+              "symbol": 200,
+              "target": 258
+            }
+          ],
+          "origin_graph": {
+            "10": {
+              "bytes": "5f",
+              "column": 46,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.ch",
+              "interval": [
+                45,
+                46
+              ],
+              "kind": "physical",
+              "line": 1
+            },
+            "14": {
+              "bytes": "6d6f64756c655f76616c7565",
+              "column": 21,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.ch",
+              "interval": [
+                74,
+                86
+              ],
+              "kind": "physical",
+              "line": 2
+            },
+            "182": {
+              "bytes": "4a4f494e",
+              "column": 43,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                549,
+                553
+              ],
+              "kind": "physical",
+              "line": 21
+            },
+            "183": {
+              "bytes": "6c6f63616c",
+              "column": 49,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                555,
+                560
+              ],
+              "kind": "physical",
+              "line": 21
+            },
+            "184": {
+              "bytes": "63616c6c6565",
+              "column": 56,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                562,
+                568
+              ],
+              "kind": "physical",
+              "line": 21
+            },
+            "185": {
+              "inputs": [
+                183,
+                null
+              ],
+              "kind": "argument"
+            },
+            "186": {
+              "inputs": [
+                10,
+                null
+              ],
+              "kind": "literal"
+            },
+            "187": {
+              "inputs": [
+                184,
+                null
+              ],
+              "kind": "argument"
+            },
+            "188": {
+              "inputs": [
+                185,
+                182
+              ],
+              "kind": "translate"
+            },
+            "189": {
+              "inputs": [
+                186,
+                182
+              ],
+              "kind": "translate"
+            },
+            "190": {
+              "inputs": [
+                187,
+                182
+              ],
+              "kind": "translate"
+            },
+            "191": {
+              "inputs": [
+                188,
+                189
+              ],
+              "kind": "join"
+            },
+            "192": {
+              "inputs": [
+                191,
+                190
+              ],
+              "kind": "join"
+            },
+            "234": {
+              "bytes": "4d4f44554c455f52454144",
+              "column": 26,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                740,
+                751
+              ],
+              "kind": "physical",
+              "line": 31
+            },
+            "236": {
+              "inputs": [
+                14,
+                null
+              ],
+              "kind": "literal"
+            },
+            "237": {
+              "inputs": [
+                236,
+                234
+              ],
+              "kind": "define"
+            },
+            "246": {
+              "bytes": "4a4f494e",
+              "column": 17,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                789,
+                793
+              ],
+              "kind": "physical",
+              "line": 33
+            },
+            "247": {
+              "bytes": "6c6f63616c",
+              "column": 23,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                795,
+                800
+              ],
+              "kind": "physical",
+              "line": 33
+            },
+            "248": {
+              "bytes": "63616c6c6565",
+              "column": 30,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+              "interval": [
+                802,
+                808
+              ],
+              "kind": "physical",
+              "line": 33
+            },
+            "249": {
+              "inputs": [
+                247,
+                null
+              ],
+              "kind": "argument"
+            },
+            "250": {
+              "inputs": [
+                10,
+                null
+              ],
+              "kind": "literal"
+            },
+            "251": {
+              "inputs": [
+                248,
+                null
+              ],
+              "kind": "argument"
+            },
+            "252": {
+              "inputs": [
+                249,
+                246
+              ],
+              "kind": "translate"
+            },
+            "253": {
+              "inputs": [
+                250,
+                246
+              ],
+              "kind": "translate"
+            },
+            "254": {
+              "inputs": [
+                251,
+                246
+              ],
+              "kind": "translate"
+            },
+            "255": {
+              "inputs": [
+                252,
+                253
+              ],
+              "kind": "join"
+            },
+            "256": {
+              "inputs": [
+                255,
+                254
+              ],
+              "kind": "join"
+            }
+          },
+          "variables": [
+            {
+              "declaration": {
+                "category": "BLOCK_PARAMETER",
+                "column": 17,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:97",
+                "interval": [
+                  260,
+                  265
+                ],
+                "line": 12,
+                "name": "VALUE",
+                "owner": "{|…|}",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "R",
+                  "column": 33,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    276,
+                    281
+                  ],
+                  "line": 12,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "BLOCK_PARAMETER",
+                "column": 21,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:121",
+                "interval": [
+                  306,
+                  310
+                ],
+                "line": 13,
+                "name": "ITEM",
+                "owner": "{|…|}",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "R",
+                  "column": 44,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    329,
+                    333
+                  ],
+                  "line": 13,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "BLOCK_PARAMETER",
+                "column": 19,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:169",
+                "interval": [
+                  447,
+                  451
+                ],
+                "line": 17,
+                "name": "ITEM",
+                "owner": "{|…|}",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "RW",
+                  "column": 7,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    460,
+                    464
+                  ],
+                  "line": 18,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 22,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    495,
+                    499
+                  ],
+                  "line": 19,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "PARAMETER",
+                "column": 26,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:220",
+                "interval": [
+                  650,
+                  655
+                ],
+                "line": 26,
+                "name": "INPUT",
+                "owner": "WORKER",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "W",
+                  "column": 4,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    661,
+                    666
+                  ],
+                  "line": 27,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 13,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    670,
+                    675
+                  ],
+                  "line": 27,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "MODULE_STATIC",
+                "column": 27,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:22",
+                "initialization": {
+                  "access": "W",
+                  "column": 27,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    46,
+                    58
+                  ],
+                  "line": 3
+                },
+                "interval": [
+                  46,
+                  58
+                ],
+                "line": 3,
+                "name": "GLOBAL_ARRAY",
+                "owner": "UNIT",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "R",
+                  "column": 40,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    754,
+                    766
+                  ],
+                  "line": 31,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "MODULE_STATIC",
+                "column": 8,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:19",
+                "initialization": {
+                  "access": "W",
+                  "column": 8,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    27,
+                    39
+                  ],
+                  "line": 3
+                },
+                "interval": [
+                  27,
+                  39
+                ],
+                "line": 3,
+                "name": "MODULE_VALUE",
+                "owner": "UNIT",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "R",
+                  "column": 11,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    725,
+                    737
+                  ],
+                  "line": 31,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "FUNCTION_STATIC",
+                "column": 11,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:34",
+                "initialization": {
+                  "access": "W",
+                  "column": 11,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    98,
+                    110
+                  ],
+                  "line": 6
+                },
+                "interval": [
+                  98,
+                  110
+                ],
+                "line": 6,
+                "name": "MODULE_VALUE",
+                "owner": "ENTRY",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "R",
+                  "column": 11,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    517,
+                    529
+                  ],
+                  "line": 21,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            },
+            {
+              "declaration": {
+                "category": "LOCAL",
+                "column": 10,
+                "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                "identity": "29:44",
+                "initialization": {
+                  "access": "W",
+                  "column": 10,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    125,
+                    130
+                  ],
+                  "line": 7
+                },
+                "interval": [
+                  125,
+                  130
+                ],
+                "line": 7,
+                "name": "VALUE",
+                "owner": "ENTRY",
+                "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+              },
+              "refs": [
+                {
+                  "access": "RW",
+                  "column": 4,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    172,
+                    177
+                  ],
+                  "line": 8,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 21,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    189,
+                    194
+                  ],
+                  "line": 8,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "W",
+                  "column": 4,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    200,
+                    205
+                  ],
+                  "line": 9,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 13,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    209,
+                    214
+                  ],
+                  "line": 9,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "RW",
+                  "column": 6,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    227,
+                    232
+                  ],
+                  "line": 10,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "RW",
+                  "column": 4,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    236,
+                    241
+                  ],
+                  "line": 11,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 36,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    321,
+                    326
+                  ],
+                  "line": 13,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "A",
+                  "column": 19,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    377,
+                    382
+                  ],
+                  "line": 15,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "A",
+                  "column": 19,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    401,
+                    406
+                  ],
+                  "line": 16,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                },
+                {
+                  "access": "R",
+                  "column": 15,
+                  "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/unit.prg",
+                  "interval": [
+                    468,
+                    473
+                  ],
+                  "line": 18,
+                  "revision": "7d21673cf02cab23e25307ff81e82dd056b7741b0c978477cb1d8571c645b7dd"
+                }
+              ]
+            }
+          ]
+        },
+        "intramodulo-gc3": {
+          "captures": 2,
+          "declarations": 8,
+          "incomplete_origins": 3,
+          "references": 19,
+          "resolved_calls": 7,
+          "unresolved_calls": 1
+        },
+        "invoke": {
+          "reason": "chamada pendente ou incompatível",
+          "state": "inválido"
+        },
+        "menuto-reservado": {
+          "binding": "comprovado",
+          "column": 32,
+          "destination": {
+            "category": "FUNCTION",
+            "column": 17,
+            "file": "$ROOT/src/rtl/menuto.prg",
+            "identity": "37:1659",
+            "interval": [
+              6839,
+              6846
+            ],
+            "line": 301,
+            "name": "HITTEST",
+            "origin": "comprovada",
+            "parent": null,
+            "revision": "795e22aa50d9223c0d62d4fead39e16e8f6c842fdd918b3a147375bdc04a13a9",
+            "static": true
+          },
+          "file": "$ROOT/src/rtl/menuto.prg",
+          "interval": [
+            4676,
+            4683
+          ],
+          "kind": "call",
+          "line": 212,
+          "name": "HITTEST",
+          "owner": {
+            "category": "FUNCTION",
+            "column": 10,
+            "file": "$ROOT/src/rtl/menuto.prg",
+            "identity": "37:726",
+            "interval": [
+              1036,
+              1044
+            ],
+            "line": 50,
+            "name": "__MENUTO",
+            "origin": "comprovada",
+            "parent": null,
+            "revision": "795e22aa50d9223c0d62d4fead39e16e8f6c842fdd918b3a147375bdc04a13a9",
+            "static": false
+          },
+          "revision": "795e22aa50d9223c0d62d4fead39e16e8f6c842fdd918b3a147375bdc04a13a9"
+        },
+        "outer-param": "compilação inválida",
+        "pp-step": {
+          "reason": "aresta de origem do PP incompatível",
+          "state": "inválido"
+        },
+        "quadro-inconclusivo": [
+          {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "coverage_reasons": {
+              "position": [
+                "quadro nativo sem confirmação do proprietário lexical"
+              ],
+              "unit": [
+                "observador de cobertura não exaustiva",
+                "quadro nativo sem confirmação do proprietário lexical",
+                "resolução fora do recorte"
+              ]
+            },
+            "emission": "gc0",
+            "generation": 36,
+            "position": {
+              "column": 15,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/lexical-gap.prg",
+              "line": 2
+            },
+            "profile": "374ec9c26358e19341e4852fa9f6e3198e6b42ace5383f03a57dd4462e42aa9d",
+            "reason": "quadro nativo sem confirmação do proprietário lexical",
+            "state": "atual",
+            "unit": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/lexical-gap.prg"
+          },
+          {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "coverage_reasons": {
+              "position": [
+                "resolução fora do recorte"
+              ],
+              "unit": [
+                "observador de cobertura não exaustiva",
+                "quadro nativo sem confirmação do proprietário lexical",
+                "resolução fora do recorte"
+              ]
+            },
+            "emission": "gc0",
+            "generation": 36,
+            "position": {
+              "column": 14,
+              "file": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/lexical-gap.prg",
+              "line": 3
+            },
+            "profile": "374ec9c26358e19341e4852fa9f6e3198e6b42ace5383f03a57dd4462e42aa9d",
+            "reason": "resolução fora do recorte",
+            "state": "atual",
+            "unit": "$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/lexical-gap.prg"
+          }
+        ]
+      },
+      "storage": {
+        "sqlite": 622592,
+        "streams": 406704
+      },
+      "timings": {
+        "atualizacao_ch_recuperacao": {
+          "collection": {
+            "collect_ms": 1.35,
+            "stream_bytes": 3534
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 2,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 5,
+            "scopes": 3
+          },
+          "generation": 12,
+          "idempotent": false,
+          "import_ms": 9.395,
+          "observer_status": "validado",
+          "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+          "state": "atual"
+        },
+        "atualizacao_prg": {
+          "collection": {
+            "collect_ms": 1.548,
+            "stream_bytes": 3636
+          },
+          "counts": {
+            "attempts": 2,
+            "calls": 2,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 5,
+            "scopes": 3
+          },
+          "generation": 9,
+          "idempotent": false,
+          "import_ms": 8.899,
+          "observer_status": "validado",
+          "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+          "state": "atual"
+        },
+        "atualizacao_sombra": {
+          "collection": {
+            "collect_ms": 1.664,
+            "stream_bytes": 3309
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 1,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 4,
+            "scopes": 3
+          },
+          "generation": 10,
+          "idempotent": false,
+          "import_ms": 8.452,
+          "observer_status": "validado",
+          "profile": "23141d7ba498deddc67fc14adfb495ee33c36775ba0972d54ef067740c9e5b41",
+          "state": "atual"
+        },
+        "consulta_antes_detalhada": {
+          "database_and_projection": 0.996,
+          "process_ms": 59.28,
+          "response_bytes": 5002,
+          "revalidation": 1.354
+        },
+        "dirscan.prg": {
+          "at": {
+            "process_ms": 52.993,
+            "response_bytes": 3127
+          },
+          "refs": {
+            "process_ms": 63.13,
+            "response_bytes": 2472
+          }
+        },
+        "edicao_local": {
+          "at": {
+            "process_ms": 50.654,
+            "response_bytes": 2124
+          },
+          "collection": {
+            "collect_ms": 1.123,
+            "stream_bytes": 3541
+          },
+          "import_ms": 8.723,
+          "refs": {
+            "process_ms": 51.661,
+            "response_bytes": 1591
+          }
+        },
+        "intramodulo-gc0": {
+          "at": {
+            "process_ms": 49.618,
+            "response_bytes": 4510
+          },
+          "calls": {
+            "process_ms": 54.45,
+            "response_bytes": 5710
+          },
+          "collect_ms": 1.626,
+          "import_ms": 13.11,
+          "index": {
+            "process_ms": 80.52,
+            "response_bytes": 804
+          }
+        },
+        "intramodulo-gc3": {
+          "at": {
+            "process_ms": 60.587,
+            "response_bytes": 4510
+          },
+          "calls": {
+            "process_ms": 52.666,
+            "response_bytes": 5710
+          },
+          "collect_ms": 1.921,
+          "import_ms": 13.481,
+          "index": {
+            "process_ms": 75.684,
+            "response_bytes": 805
+          }
+        },
+        "real": {
+          "collection": {
+            "collect_ms": 2.81,
+            "stream_bytes": 64021
+          },
+          "counts": {
+            "attempts": 2,
+            "calls": 42,
+            "captures": 3,
+            "declarations": 24,
+            "dependencies": 3,
+            "references": 82,
+            "scopes": 6
+          },
+          "generation": 1,
+          "idempotent": false,
+          "import_ms": 15.887,
+          "observer_status": "validado",
+          "profile": "9dbc2f0868e63e17fe1ce0d3cb2147d15346ecc201cb3b1bc7c03cf49db831ed",
+          "state": "atual"
+        },
+        "reservada": {
+          "collection": {
+            "collect_ms": 3.028,
+            "stream_bytes": 63543
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 8,
+            "captures": 0,
+            "declarations": 4,
+            "dependencies": 2,
+            "references": 12,
+            "scopes": 2
+          },
+          "generation": 2,
+          "idempotent": false,
+          "import_ms": 15.039,
+          "observer_status": "validado",
+          "profile": "9c4baab53024c370f54f4d2dd1c5bf64a7e3ce00a9519bbb6e8c625bcb6e11f2",
+          "state": "atual"
+        },
+        "wait.prg": {
+          "at": {
+            "process_ms": 52.783,
+            "response_bytes": 2419
+          },
+          "refs": {
+            "process_ms": 61.432,
+            "response_bytes": 1780
+          }
+        }
+      }
+    },
+    {
+      "build": {
+        "base": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+        "binaries": {
+          "observed": {
+            "path": "$AREA/build/observed/harbour",
+            "sha256": "aaff79a61ee0033bfd7cb384023ccbf4c855c26f45ca7a4521e3983b3d2c341d",
+            "version": "Harbour 3.2.1dev (r2612232314)"
+          },
+          "reference": {
+            "path": "$AREA/build/reference/harbour",
+            "sha256": "83c2ea24fa881b71c52068428dfffce072d5c957fab3134eb3d3cac73b470ac9",
+            "version": "Harbour 3.2.1dev (r2612232314)"
+          }
+        },
+        "build_ms": 11357.886068057269,
+        "flags": [
+          "-O2",
+          "-std=gnu99"
+        ],
+        "instrument_sha256": "05e3d23ce9e6e402a9042a6704e0ecf1369c97fa58db78f10414c17753b099a6",
+        "parser_tables": {
+          "yycheck": 8222,
+          "yydefact": 991,
+          "yydefgoto": 247,
+          "yypact": 991,
+          "yypgoto": 247,
+          "yyr1": 657,
+          "yyr2": 657,
+          "yystos": 991,
+          "yytable": 8222,
+          "yytranslate": 368
+        },
+        "parser_token_codes": 113,
+        "source_objects": {
+          "ChangeLog.txt": "6c52a684f558f2da100dcd10a4cb596ac7b52e21",
+          "include": "2a134b1b81e0b3d762f99a2f570c59355a0f50f7",
+          "src": "26a7f685c43692ed28e2514f4e3f0604ff3d5d51"
+        },
+        "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+        "tools": {
+          "bison": "bison (GNU Bison) 3.8.2",
+          "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+          "git": "git version 2.43.0",
+          "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+          "patch": "GNU patch 2.7.6",
+          "python3": "Python 3.12.3"
+        }
+      },
+      "controls": {
+        "atomicidade": {
+          "apos_interrupcao": {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "emission": "gc0",
+            "generation": 10,
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+            "reason": "revisão física alterada: $AREA/fixture/first/branch.ch",
+            "state": "desatualizado",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "apos_recuperacao": {
+            "binding": "comprovado",
+            "count": 4,
+            "coverage": "parcial",
+            "coverage_reasons": {
+              "unit": [
+                "observador de cobertura não exaustiva"
+              ]
+            },
+            "declaration": {
+              "category": "PARAMETER",
+              "column": 20,
+              "file": "$AREA/fixture/edit.prg",
+              "identity": "12:13",
+              "interval": [
+                65,
+                71
+              ],
+              "line": 5,
+              "name": "XVALUE",
+              "owner": "LIVEUNIT",
+              "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+            },
+            "emission": "gc0",
+            "generation": 12,
+            "lexical_owner": {
+              "category": "FUNCTION",
+              "column": 10,
+              "file": "$AREA/fixture/edit.prg",
+              "identity": "12:11",
+              "interval": [
+                55,
+                63
+              ],
+              "line": 5,
+              "name": "LIVEUNIT",
+              "origin": "comprovada",
+              "parent": null,
+              "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9",
+              "static": false
+            },
+            "occurrence": {
+              "access": "R",
+              "access_status": "comprovado",
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "interval": [
+                200,
+                206
+              ],
+              "line": 13,
+              "role": "uso"
+            },
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+            "references": [
+              {
+                "access": "R",
+                "column": 13,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  140,
+                  146
+                ],
+                "line": 10,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "W",
+                "column": 4,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  159,
+                  165
+                ],
+                "line": 12,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "R",
+                "column": 26,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  181,
+                  187
+                ],
+                "line": 12,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              },
+              {
+                "access": "R",
+                "column": 11,
+                "file": "$AREA/fixture/edit.prg",
+                "interval": [
+                  200,
+                  206
+                ],
+                "line": 13,
+                "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+              }
+            ],
+            "state": "atual",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "ausente": 11,
+          "foreign_key_check": [],
+          "integrity_check": "ok",
+          "saida": 75
+        },
+        "cobertura_obrigatoria": {
+          "acessos_incorretos": 0,
+          "ausentes": 0,
+          "declaracoes_por_perfil": {
+            "core_gc0": 4,
+            "edicao": 1,
+            "identity_gc0": 6,
+            "identity_gc3": 6,
+            "troca": 2
+          },
+          "duplicados": 0,
+          "falsos_vinculos": 0,
+          "inicializacoes": [
+            1,
+            1,
+            1
+          ],
+          "usos_por_perfil": {
+            "core_gc0": 16,
+            "edicao": 5,
+            "identity_gc0": 10,
+            "identity_gc3": 10,
+            "troca": 2
+          }
+        },
+        "deduplicacao_injetada": {
+          "count": 1,
+          "events": {
+            "R": 2
+          }
+        },
+        "falhas": {
+          "compilacao": {
+            "reason": "compilação inválida",
+            "state": "inválido"
+          },
+          "compilador": 1,
+          "consulta": {
+            "binding": "desconhecido",
+            "coverage": "parcial",
+            "emission": "gc0",
+            "generation": 12,
+            "position": {
+              "column": 11,
+              "file": "$AREA/fixture/edit.prg",
+              "line": 13
+            },
+            "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+            "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+            "state": "desatualizado",
+            "unit": "$AREA/fixture/edit.prg"
+          },
+          "diagnostico": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+          "escrita": {
+            "compiler_status": 0,
+            "observador": {
+              "reason": "observador sem fluxo",
+              "state": "inválido"
+            },
+            "produtos": {
+              "edit.c": {
+                "bytes": 1258,
+                "sha256": "6c3bd0e79e76a89163e5bca0d7edf14a57a4968f0ff5c75a53dbabc02180dc90"
+              },
+              "edit.ppo": {
+                "bytes": 200,
+                "sha256": "1b63f8e9b63c3c735924d3ad2a9b471162613af2f7ae00ef9ea36b662e5c2663"
+              },
+              "edit.ppt": {
+                "bytes": 66,
+                "sha256": "ee3796c6db590c8c1e810372fb76c0aab6915a543b1e9335a454d2cd43f08c8b"
+              }
+            }
+          },
+          "ids": {
+            "reason": "IDs pendentes no encerramento",
+            "state": "inválido"
+          },
+          "misturado": {
+            "reason": "versão, início ou execução incompatível",
+            "state": "inválido"
+          },
+          "origem": {
+            "reason": "bytes da origem incompatíveis com a revisão",
+            "state": "inválido"
+          },
+          "truncado": {
+            "reason": "fluxo truncado",
+            "state": "inválido"
+          }
+        },
+        "repeticao": {
+          "contagens": {
+            "active": 6,
+            "declaration": 41,
+            "dependency": 18,
+            "generation": 9,
+            "missing": 13,
+            "position_gap": 4,
+            "reference": 119
+          },
+          "idempotencia": true
+        },
+        "sqlite_final": {
+          "foreign_key_check": [],
+          "integrity_check": "ok"
+        },
+        "sqlite_v17": "versão de banco incompatível",
+        "sqlite_v18": "versão de banco incompatível",
+        "transporte_v1": {
+          "reason": "versão, início ou execução incompatível",
+          "state": "inválido"
+        },
+        "transporte_v2": {
+          "reason": "versão, início ou execução incompatível",
+          "state": "inválido"
+        }
+      },
+      "parity": {
+        "fixture-define-gc3": {
+          "compile_ms": [
+            0.665,
+            0.778,
+            0.857
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1424,
+              "sha256": "8cdee60d977db61056578d98a4ea9b9f515c3e9b5c8d8aed02ba2f06eff19d03"
+            },
+            "edit.ppo": {
+              "bytes": 186,
+              "sha256": "6484b07f1d66a2c7df99e6f86fe917f9940c0cdc1203bd912cf88fe9e39b745e"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "6685c76c266dabc2ac422a301325ebfdf66f2e9a8706a3589e83f2551ce88a7d"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-gc0": {
+          "compile_ms": [
+            0.74,
+            0.753,
+            0.756
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1124,
+              "sha256": "ec5148ac0586a6a3ce60481958dfd9e6579e18a6dc0c846e29f50f815fb0b7d5"
+            },
+            "edit.ppo": {
+              "bytes": 166,
+              "sha256": "5d637814b33bde1d67ac66dc464c985719ded157cdff3810e51d1162b6e743ee"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "6685c76c266dabc2ac422a301325ebfdf66f2e9a8706a3589e83f2551ce88a7d"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-gc3": {
+          "compile_ms": [
+            0.785,
+            0.71,
+            0.699
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.c": {
+              "bytes": 1314,
+              "sha256": "17350a987345e7e25f84ef9d2f1f2449242f0e6b6cea558c8a2a4ef9ca8194c1"
+            },
+            "edit.ppo": {
+              "bytes": 166,
+              "sha256": "5d637814b33bde1d67ac66dc464c985719ded157cdff3810e51d1162b6e743ee"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "6685c76c266dabc2ac422a301325ebfdf66f2e9a8706a3589e83f2551ce88a7d"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "fixture-invalida": {
+          "compile_ms": [
+            1.045,
+            0.855,
+            0.841
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "edit.ppo": {
+              "bytes": 195,
+              "sha256": "971a8305c2708810b62942633d821c55fdf59f91a81c098ef87f5cfcf546e942"
+            },
+            "edit.ppt": {
+              "bytes": 66,
+              "sha256": "ee3796c6db590c8c1e810372fb76c0aab6915a543b1e9335a454d2cd43f08c8b"
+            }
+          },
+          "status": 1,
+          "stderr": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+          "stdout": "\r1 error\n\nNo code generated.\n"
+        },
+        "identity-gc0": {
+          "compile_ms": [
+            0.943,
+            0.845,
+            0.841
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "identity.c": {
+              "bytes": 1115,
+              "sha256": "aaa5dcf8c2ea1edd93abb9e894010dc1715565d5f427552e0b23acaec9c5993e"
+            },
+            "identity.ppo": {
+              "bytes": 183,
+              "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+            },
+            "identity.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "identity-gc3": {
+          "compile_ms": [
+            0.963,
+            0.834,
+            0.821
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "identity.c": {
+              "bytes": 1457,
+              "sha256": "1a4547977e1ac97f4d22c7b5aaa7c34405bbfbbf1e8fcc073a3439615e5ef020"
+            },
+            "identity.ppo": {
+              "bytes": 183,
+              "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+            },
+            "identity.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "intramodulo-gc0": {
+          "compile_ms": [
+            1.192,
+            1.017,
+            1.117
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "unit.c": {
+              "bytes": 2818,
+              "sha256": "9a300bde1aa00160c91d64a590aac785976ccf3f815267bd27203ea86defb8ae"
+            },
+            "unit.ppo": {
+              "bytes": 920,
+              "sha256": "8703235b76c9a8c96a8675c16a389552c8ffb47790b2fca8e570b22176a27c6e"
+            },
+            "unit.ppt": {
+              "bytes": 1177,
+              "sha256": "76dbd1e7759d2f0971e83eafd2ac176dc0b01aecfc7a33462d8a84ff25d66cee"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "intramodulo-gc3": {
+          "compile_ms": [
+            1.464,
+            1.04,
+            1.06
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "unit.c": {
+              "bytes": 4479,
+              "sha256": "e1fa21353bfcb699e3671382496aedc3544d26d8099666b2fcea6256a310c662"
+            },
+            "unit.ppo": {
+              "bytes": 920,
+              "sha256": "8703235b76c9a8c96a8675c16a389552c8ffb47790b2fca8e570b22176a27c6e"
+            },
+            "unit.ppt": {
+              "bytes": 1177,
+              "sha256": "76dbd1e7759d2f0971e83eafd2ac176dc0b01aecfc7a33462d8a84ff25d66cee"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "introspect": {
+          "compile_ms": [
+            1.521,
+            1.289,
+            1.459
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "introspect.c": {
+              "bytes": 1346,
+              "sha256": "6ec346a337fca1a4ceb35812dc5ba65cbc2e0f17e6c37f2bfeb672e70c8ac063"
+            },
+            "introspect.ppo": {
+              "bytes": 128,
+              "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+            },
+            "introspect.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "lexical-gap": {
+          "compile_ms": [
+            1.467,
+            1.024,
+            1.19
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "lexical-gap.c": {
+              "bytes": 1026,
+              "sha256": "fa88836053fbbc81cbf0d9fa9c924f7ebce2d1562543e99bff10b3db9607d454"
+            },
+            "lexical-gap.ppo": {
+              "bytes": 71,
+              "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+            },
+            "lexical-gap.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "limites-gc0": {
+          "compile_ms": [
+            0.972,
+            0.855,
+            0.828
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "limits.c": {
+              "bytes": 1257,
+              "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+            },
+            "limits.ppo": {
+              "bytes": 300,
+              "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+            },
+            "limits.ppt": {
+              "bytes": 161,
+              "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "limites-gc3": {
+          "compile_ms": [
+            0.948,
+            0.875,
+            0.891
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "limits.c": {
+              "bytes": 2013,
+              "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+            },
+            "limits.ppo": {
+              "bytes": 300,
+              "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+            },
+            "limits.ppt": {
+              "bytes": 161,
+              "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "menuto-reservado": {
+          "compile_ms": [
+            4.531,
+            2.606,
+            6.227
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "menuto.c": {
+              "bytes": 9093,
+              "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+            },
+            "menuto.ppo": {
+              "bytes": 5355,
+              "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+            },
+            "menuto.ppt": {
+              "bytes": 4309,
+              "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "outer-param": {
+          "compile_ms": [
+            1.514,
+            1.669,
+            1.492
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "invalid-capture.ppo": {
+              "bytes": 57,
+              "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+            },
+            "invalid-capture.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 1,
+          "stderr": "\r$ROOT/experiments/upstream-intelligence/18b-intramodule/fixtures/invalid-capture.prg(2) Error E0005  Outer codeblock variable 'OUTER' is out of reach\n",
+          "stdout": "\r1 error\n\nNo code generated.\n"
+        },
+        "real-gc0": {
+          "compile_ms": [
+            1.528,
+            1.346,
+            1.679
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "dirscan.c": {
+              "bytes": 5907,
+              "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+            },
+            "dirscan.ppo": {
+              "bytes": 2782,
+              "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+            },
+            "dirscan.ppt": {
+              "bytes": 2350,
+              "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "reservado-gc0": {
+          "compile_ms": [
+            1.292,
+            1.26,
+            1.794
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "wait.c": {
+              "bytes": 2068,
+              "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+            },
+            "wait.ppo": {
+              "bytes": 586,
+              "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+            },
+            "wait.ppt": {
+              "bytes": 111,
+              "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "troca-local": {
+          "compile_ms": [
+            0.984,
+            0.875,
+            0.815
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "switch.c": {
+              "bytes": 787,
+              "sha256": "b01941eb6636c580a8b0bc94c40e4eb1538d352fb876f60ae0e2e59232ccae0f"
+            },
+            "switch.ppo": {
+              "bytes": 48,
+              "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+            },
+            "switch.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "troca-parametro": {
+          "compile_ms": [
+            0.888,
+            0.818,
+            0.806
+          ],
+          "modes": [
+            "oficial",
+            "instrumentado desligado",
+            "instrumentado ligado"
+          ],
+          "products": {
+            "switch.c": {
+              "bytes": 787,
+              "sha256": "8f5300b4704b79d30e0874916c32cb055e2442c21692566d50fd735552d0a4e2"
+            },
+            "switch.ppo": {
+              "bytes": 38,
+              "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+            },
+            "switch.ppt": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "status": 0,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      "sample": {
+        "intramodulo-gc0": {
+          "captures": 2,
+          "declarations": 8,
+          "incomplete_origins": 3,
+          "references": 19,
+          "resolved_calls": 7,
+          "unresolved_calls": 1
+        },
+        "intramodulo-gc3": {
+          "captures": 2,
+          "declarations": 8,
+          "incomplete_origins": 3,
+          "references": 19,
+          "resolved_calls": 7,
+          "unresolved_calls": 1
+        }
+      },
+      "storage": {
+        "sqlite": 622592,
+        "streams": 406682
+      },
+      "timings": {
+        "atualizacao_ch_recuperacao": {
+          "collection": {
+            "collect_ms": 1.071,
+            "stream_bytes": 3532
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 2,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 5,
+            "scopes": 3
+          },
+          "generation": 12,
+          "idempotent": false,
+          "import_ms": 5.08,
+          "observer_status": "validado",
+          "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+          "state": "atual"
+        },
+        "atualizacao_prg": {
+          "collection": {
+            "collect_ms": 1.016,
+            "stream_bytes": 3634
+          },
+          "counts": {
+            "attempts": 2,
+            "calls": 2,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 5,
+            "scopes": 3
+          },
+          "generation": 9,
+          "idempotent": false,
+          "import_ms": 5.963,
+          "observer_status": "validado",
+          "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+          "state": "atual"
+        },
+        "atualizacao_sombra": {
+          "collection": {
+            "collect_ms": 1.008,
+            "stream_bytes": 3307
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 1,
+            "captures": 0,
+            "declarations": 2,
+            "dependencies": 2,
+            "references": 4,
+            "scopes": 3
+          },
+          "generation": 10,
+          "idempotent": false,
+          "import_ms": 5.026,
+          "observer_status": "validado",
+          "profile": "6530c949d7204c7255257787c5e2e8e91e356d425816e2464cc09c4b3207d67d",
+          "state": "atual"
+        },
+        "consulta_antes_detalhada": {
+          "database_and_projection": 0.675,
+          "process_ms": 39.252,
+          "response_bytes": 5002,
+          "revalidation": 0.994
+        },
+        "dirscan.prg": {
+          "at": {
+            "process_ms": 40.258,
+            "response_bytes": 3127
+          },
+          "refs": {
+            "process_ms": 41.255,
+            "response_bytes": 2472
+          }
+        },
+        "edicao_local": {
+          "at": {
+            "process_ms": 40.592,
+            "response_bytes": 2124
+          },
+          "collection": {
+            "collect_ms": 1.392,
+            "stream_bytes": 3541
+          },
+          "import_ms": 9.668,
+          "refs": {
+            "process_ms": 40.127,
+            "response_bytes": 1591
+          }
+        },
+        "intramodulo-gc0": {
+          "at": {
+            "process_ms": 41.628,
+            "response_bytes": 4510
+          },
+          "calls": {
+            "process_ms": 43.459,
+            "response_bytes": 5710
+          },
+          "collect_ms": 1.292,
+          "import_ms": 7.868,
+          "index": {
+            "process_ms": 51.534,
+            "response_bytes": 804
+          }
+        },
+        "intramodulo-gc3": {
+          "at": {
+            "process_ms": 57.714,
+            "response_bytes": 4510
+          },
+          "calls": {
+            "process_ms": 58.076,
+            "response_bytes": 5710
+          },
+          "collect_ms": 1.258,
+          "import_ms": 7.599,
+          "index": {
+            "process_ms": 58.353,
+            "response_bytes": 804
+          }
+        },
+        "real": {
+          "collection": {
+            "collect_ms": 1.957,
+            "stream_bytes": 64021
+          },
+          "counts": {
+            "attempts": 2,
+            "calls": 42,
+            "captures": 3,
+            "declarations": 24,
+            "dependencies": 3,
+            "references": 82,
+            "scopes": 6
+          },
+          "generation": 1,
+          "idempotent": false,
+          "import_ms": 11.162,
+          "observer_status": "validado",
+          "profile": "1b7cfdc25e32f4c23dc06489a4e2a6032da38fb51ab0f231c3028ad413bd65b2",
+          "state": "atual"
+        },
+        "reservada": {
+          "collection": {
+            "collect_ms": 2.182,
+            "stream_bytes": 63543
+          },
+          "counts": {
+            "attempts": 1,
+            "calls": 8,
+            "captures": 0,
+            "declarations": 4,
+            "dependencies": 2,
+            "references": 12,
+            "scopes": 2
+          },
+          "generation": 2,
+          "idempotent": false,
+          "import_ms": 10.744,
+          "observer_status": "validado",
+          "profile": "3fe5a52bd9215d6c36975a813cdf1146b566efa8bcdd6f997802d65620f2b4ef",
+          "state": "atual"
+        },
+        "wait.prg": {
+          "at": {
+            "process_ms": 37.932,
+            "response_bytes": 2419
+          },
+          "refs": {
+            "process_ms": 37.564,
+            "response_bytes": 1780
+          }
+        }
+      }
+    }
+  ],
+  "sqlite_version": "3.45.1"
+}
