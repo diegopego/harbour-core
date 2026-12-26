@@ -1,0 +1,7 @@
+{
+  "11-static-bindings": ["src/rtl/alert.prg"],
+  "12-codeblock-captures": ["src/rtl/dbedit.prg"],
+  "13-function-references": ["src/rtl/dbedit.prg", "direct.prg", "invalid.prg"],
+  "14-class-messages": ["src/rtl/tgetlist.prg"],
+  "15-harbour-c": ["src/rtl/alert.prg", "bridge.prg", "local.prg"]
+}

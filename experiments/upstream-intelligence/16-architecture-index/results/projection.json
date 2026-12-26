@@ -1,0 +1,442 @@
+{
+  "access": {
+    "original": [
+      [
+        2717,
+        "RW"
+      ],
+      [
+        2734,
+        "?"
+      ],
+      [
+        2786,
+        "R"
+      ]
+    ],
+    "sem-undoc": [
+      [
+        2717,
+        "RW"
+      ],
+      [
+        2734,
+        "?"
+      ],
+      [
+        2786,
+        "R"
+      ]
+    ]
+  },
+  "build_update": {
+    "after": "provider-b.o",
+    "before": "provider-a.o",
+    "held_out": "local.prg:2 → local.prg:4",
+    "interrupt": "transação revertida",
+    "without_build": "desconhecido"
+  },
+  "captures": {
+    "LAPPEND": {
+      "category": "LOCAL",
+      "declaration": 67,
+      "descriptor_slot": -1,
+      "relation": "capture"
+    },
+    "NRECS": {
+      "category": "BLOCK_PARAMETER",
+      "declaration": 97,
+      "descriptor_slot": null,
+      "relation": "parameter"
+    }
+  },
+  "controls": [
+    "reimportação",
+    "colisão de IDs",
+    "revisão errada",
+    "entrada incompleta",
+    "aresta removida",
+    "mapa de link ausente",
+    "destino pendente",
+    "cabeçalho corrompido",
+    "contrato sintético"
+  ],
+  "counts": {
+    "archive": 3,
+    "bloco": 4,
+    "captura": 1,
+    "chamada": 408,
+    "chamada C interna": 76,
+    "classe": 2,
+    "declaração": 72,
+    "definição C": 13,
+    "entrada C gerada": 32,
+    "envio": 816,
+    "expressão de envio": 816,
+    "função": 85,
+    "instalação emitida": 54,
+    "macro C": 4,
+    "membro": 4,
+    "nativo:association": 14,
+    "nativo:disposition": 2,
+    "nativo:end-expression": 134,
+    "nativo:final": 91,
+    "nativo:frame": 2,
+    "nativo:instance": 1,
+    "nativo:operation": 127,
+    "nativo:parameter": 1,
+    "nativo:reference": 2,
+    "nativo:select": 127,
+    "nativo:symbol": 91,
+    "nativo:syntax": 132,
+    "nativo:table": 1,
+    "objeto": 9,
+    "referência": 61,
+    "relocação": 31,
+    "resolução": 52,
+    "sintaxe": 9,
+    "token expandido": 1835,
+    "variável": 391
+  },
+  "direct": [
+    [
+      2,
+      "referência"
+    ],
+    [
+      3,
+      "chamada"
+    ]
+  ],
+  "inactive": "inativo sob perfil comprovado",
+  "invalidation": {
+    "c": {
+      "builds": [
+        "alert"
+      ],
+      "harbour": [],
+      "objects": [
+        "gtfunc.o"
+      ]
+    },
+    "define": {
+      "builds": [
+        "alert"
+      ],
+      "harbour": [
+        [
+          11,
+          "src/rtl/alert.prg",
+          "original"
+        ],
+        [
+          11,
+          "src/rtl/alert.prg",
+          "sem-undoc"
+        ],
+        [
+          15,
+          "src/rtl/alert.prg",
+          "original"
+        ]
+      ],
+      "objects": [
+        "alert.o"
+      ]
+    },
+    "header": {
+      "builds": [
+        "a",
+        "adiada",
+        "alert",
+        "b"
+      ],
+      "harbour": [],
+      "objects": [
+        "alert.o",
+        "bridge.o",
+        "colorind.o",
+        "deferred.o",
+        "driver.o",
+        "gtfunc.o",
+        "local.o",
+        "provider-a.o",
+        "provider-b.o"
+      ]
+    },
+    "include_order": {
+      "builds": [
+        "alert"
+      ],
+      "harbour": [
+        [
+          11,
+          "src/rtl/alert.prg",
+          "original"
+        ],
+        [
+          11,
+          "src/rtl/alert.prg",
+          "sem-undoc"
+        ],
+        [
+          15,
+          "src/rtl/alert.prg",
+          "original"
+        ]
+      ],
+      "objects": [
+        "alert.o"
+      ]
+    },
+    "link": {
+      "builds": [
+        "a"
+      ],
+      "harbour": [],
+      "objects": []
+    },
+    "prg": {
+      "builds": [
+        "alert"
+      ],
+      "harbour": [
+        [
+          11,
+          "src/rtl/alert.prg",
+          "original"
+        ],
+        [
+          11,
+          "src/rtl/alert.prg",
+          "sem-undoc"
+        ],
+        [
+          15,
+          "src/rtl/alert.prg",
+          "original"
+        ]
+      ],
+      "objects": [
+        "alert.o"
+      ]
+    },
+    "shared_ch": {
+      "builds": [
+        "alert"
+      ],
+      "harbour": [
+        [
+          11,
+          "src/rtl/alert.prg",
+          "original"
+        ],
+        [
+          11,
+          "src/rtl/alert.prg",
+          "sem-undoc"
+        ],
+        [
+          12,
+          "src/rtl/dbedit.prg",
+          "original"
+        ],
+        [
+          13,
+          "src/rtl/dbedit.prg",
+          "original"
+        ],
+        [
+          14,
+          "src/rtl/tgetlist.prg",
+          "original"
+        ],
+        [
+          14,
+          "src/rtl/tgetlist.prg",
+          "sem-c53"
+        ],
+        [
+          15,
+          "src/rtl/alert.prg",
+          "original"
+        ]
+      ],
+      "objects": [
+        "alert.o",
+        "gtfunc.o"
+      ]
+    }
+  },
+  "messages": {
+    "original": {
+      "emitted": [
+        [
+          "NPOS",
+          0
+        ],
+        [
+          "SETTLE",
+          1
+        ],
+        [
+          "_NPOS",
+          1
+        ]
+      ],
+      "fragments": [
+        [
+          "src/rtl/tgetlist.prg",
+          71,
+          2652,
+          2661
+        ],
+        [
+          "include/hbclass.ch",
+          128,
+          5563,
+          5564
+        ],
+        [
+          "src/rtl/tgetlist.prg",
+          82,
+          2865,
+          2871
+        ]
+      ],
+      "physical": [
+        [
+          "_NPOS",
+          9
+        ],
+        [
+          "SETTLE",
+          19
+        ],
+        [
+          "NPOS",
+          29
+        ]
+      ]
+    },
+    "sem-c53": {
+      "emitted": [
+        [
+          "NPOS",
+          0
+        ],
+        [
+          "SETTLE",
+          1
+        ],
+        [
+          "_NPOS",
+          1
+        ]
+      ],
+      "fragments": [
+        [
+          "src/rtl/tgetlist.prg",
+          71,
+          2652,
+          2661
+        ],
+        [
+          "include/hbclass.ch",
+          128,
+          5563,
+          5564
+        ],
+        [
+          "src/rtl/tgetlist.prg",
+          82,
+          2865,
+          2871
+        ]
+      ],
+      "physical": [
+        [
+          "_NPOS",
+          9
+        ],
+        [
+          "SETTLE",
+          19
+        ],
+        [
+          "NPOS",
+          29
+        ]
+      ]
+    }
+  },
+  "skipped": {
+    "declaration": 367,
+    "owner": "DBEDIT",
+    "site": [
+      97,
+      36
+    ]
+  },
+  "static": [
+    [
+      37,
+      "R",
+      "ALERT"
+    ],
+    [
+      38,
+      "W",
+      "ALERT"
+    ],
+    [
+      41,
+      "R",
+      "ALERT"
+    ],
+    [
+      95,
+      "R",
+      "HB_ALERT"
+    ],
+    [
+      96,
+      "W",
+      "HB_ALERT"
+    ],
+    [
+      99,
+      "R",
+      "HB_ALERT"
+    ],
+    [
+      159,
+      "W",
+      "__NONOALERT"
+    ]
+  ],
+  "wrappers": {
+    "HB_FUN_HB_COLORINDEX": {
+      "definition": "src/rtl/colorind.c",
+      "line": 49,
+      "lines": [
+        57,
+        130
+      ],
+      "member": "colorind.o",
+      "pointer": "/definitions/0",
+      "slot": 5
+    },
+    "HB_FUN_HB_GTALERT": {
+      "definition": "src/rtl/gtfunc.c",
+      "line": 114,
+      "lines": [
+        80,
+        153
+      ],
+      "member": "gtfunc.o",
+      "pointer": "/definitions/6",
+      "slot": 13
+    }
+  }
+}
