@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 
-from build import LAB
+from build import LAB, sha
 from capture import ENV, fingerprint
 from inventory import AUXILIARY, GENERATED
 from live import digest, recipe
@@ -19,7 +19,8 @@ NAME = r"[A-Za-z_][A-Za-z0-9_]*(?:=[A-Za-z0-9_]+)?"
 PRG_OPTION = rf"(?:-[dD]{NAME}|-q[012]?|-w[0-3]?|-es[012]|-kmo|-l|-u|-gc[03]|-i-)"
 INPUTS = {".prg", ".ch", ".hbx", ".h", ".c", ".cpp", ".rc", ".po"}
 DESCRIPTORS = {".hbc", ".hbm"}
-REVIEWED = set(json.loads((LAB / "reviewed-hbmk2.json").read_text()).values())
+REVIEWED = {Path(p).name: revision for p, revision in
+            json.loads((LAB / "reviewed-hbmk2.json").read_text()).items()}
 PACKAGE_FIELDS = {
     "description": r"[ -~]*",
     "incpaths": PATH,
@@ -39,7 +40,7 @@ def valid_path(path):
 
 def reviewed(path, data):
     require(len(data) <= MAX_DESCRIPTOR, f"receita: descritor grande demais: {path}")
-    if fingerprint_bytes(data) in REVIEWED:
+    if sha(data) == REVIEWED.get(path.name):
         return
     require(not any(c < 32 and c not in (9, 10, 13) for c in data),
             f"receita: caractere de controle em {path}")
@@ -65,11 +66,6 @@ def reviewed(path, data):
                     safe = False
                     break
         require(safe, f"receita: ação ou sintaxe fora do recorte seguro: {path}:{number}")
-
-
-def fingerprint_bytes(data):
-    from build import sha
-    return sha(data)
 
 
 def profile(root, descriptor, tool, include, packages):
@@ -144,7 +140,7 @@ def capture_plan(area, config, seen):
             path = Path(name)
             require(stamp, f"ambiente: configuração indisponível: {path}")
             data = path.read_bytes()
-            require(fingerprint_bytes(data) == stamp["sha256"], f"receita mudou durante a captura: {path}")
+            require(sha(data) == stamp["sha256"], f"receita mudou durante a captura: {path}")
             reviewed(path, data)
             target = shadow(path)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -155,26 +151,26 @@ def capture_plan(area, config, seen):
             target = shadow(path)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.symlink_to(path)
-        binary = private / "hbmk2"
+        binary = private / "bin/hbmk2"
+        binary.parent.mkdir()
         shutil.copyfile(config["binary"], binary)
         binary.chmod(0o700)
         require(fingerprint(binary) == seen["tool"], "hbmk2 mudou durante a captura")
         command = [str(binary), *("-L" + str(shadow(p)) for p in package_dirs),
                    str(shadow(descriptor)),
-                   "-traceonly", "-run-", "-autohbm-", "-rebuild", "-plat=linux", "-comp=gcc",
+                   "-width=0", "-info", "-traceonly", "-run-", "-autohbm-", "-rebuild", "-plat=linux", "-comp=gcc",
                    f"-workdir={private / 'work'}", f"-o{private / 'output'}"]
         (private / "include").mkdir()
         (private / "include/hbvm.h").symlink_to(Path(config["include"]) / "hbvm.h")
         env = dict(ENV, HOME=temp, XDG_CONFIG_HOME=temp, TMPDIR=temp, HB_INSTALL_PREFIX=temp,
-                   HB_INSTALL_INC=config["include"], HB_INSTALL_BIN=temp, HB_INSTALL_LIB=temp)
+                   HB_INSTALL_INC=config["include"], HB_INSTALL_BIN=str(binary.parent), HB_INSTALL_LIB=temp)
         cwd = shadow(source_dir)
         run = subprocess.run(command, env=env, cwd=cwd, capture_output=True, timeout=90)
         stdout, stderr = (data.decode("utf-8", "replace") for data in (run.stdout, run.stderr))
         def normalize(value):
             for staging, original in sorted(reverse.items(), key=lambda item: -len(item[0])):
-                value = value.replace(staging + "/", original + "/")
-                if value.endswith(staging):
-                    value = value[:-len(staging)] + original
+                boundary = r"""(?=$|[/\s'"])"""
+                value = re.sub(re.escape(staging) + boundary, lambda _: original, value)
             return value.replace(temp, "$CAPTURE")
 
         combined = stdout + stderr
@@ -182,6 +178,10 @@ def capture_plan(area, config, seen):
                         argv=list(map(normalize, command)), cwd=normalize(str(cwd)),
                         environment={key: normalize(value) for key, value in env.items()},
                         tool=seen["tool"], files=ledger, trace=normalize(stdout), diagnostic=normalize(stderr))
+        used = [normalize(line.split("Processing: ", 1)[1].strip()) for line in stdout.splitlines()
+                if re.match(r"^hbmk2(?:\[[^]]+\])?: Processing: ", line)]
+        require(all(path in ledger for path in used), "receita: hbmk2 abriu HBC fora do conjunto revisado")
+        document["processed_packages"] = [p for p in dict.fromkeys(used) if p.lower().endswith(".hbc")]
         if run.returncode or re.search(r"(?im)warning:.*(?:cannot|not found|missing)|error:|not found", combined):
             return {}, document, normalize(stderr or stdout)[:1100] or f"ambiente: hbmk2 encerrou com código {run.returncode}"
         lines = [line for line in stdout.splitlines() if line.startswith("(") and ") " in line]

@@ -1,6 +1,5 @@
 """Check public commands against real recipes and disposable projects."""
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -88,10 +87,71 @@ def capture22():
     return dict(real=real, stale=stale["state"], changed=changed["summary"], refused=refused["refusal"])
 
 
+def libraries23():
+    reserved = "contrib/hbblink/hbblink.hbp"
+    batch = cli("index-projects", "--family", "contrib", "--except", reserved)
+    assert batch["projects"] == len(batch["rows"]) >= 70, batch
+    assert next(row for row in batch["rows"] if row["path"] == reserved)["state"] == "excluded"
+    assert any(row["state"] == "accepted" for row in batch["rows"])
+    choices = {}
+    for lib, name, line, packages in (
+        ("hbnf", "ft_GCD", 22, []),
+        ("hbmisc", "NumToTxtEN", 6, []),
+        ("hbhttpd", "UHttpdNew", 65, package("hbssl")),
+    ):
+        index = open_hbp(f"contrib/{lib}/{lib}.hbp", lib, *packages)
+        found = cli("functions", "--name", name, profile=lib)
+        assert found["observed"] == 1 and found["rows"][0]["site"][1] == line, found
+        choices[lib] = dict(summary=index["summary"], definition=found["rows"][0])
+    missing = open_hbp("contrib/hbhttpd/hbhttpd.hbp", "httpd-no-ssl")
+    assert "Cannot find hbssl.hbc" in missing["refusal"], missing
+    assert cli("packages", "--name", "hbssl", profile="hbhttpd")["observed"] == 1
+
+    root = AREA / "consumer"
+    root.mkdir()
+    (root / "app.hbp").write_text("hbnf.hbc\nmain.prg\n")
+    (root / "tip.hbp").write_text("hbtip.hbc\nmain.prg\n")
+    (root / "main.prg").write_text("PROCEDURE Main()\n   ? ft_GCD( 6, 9 )\n   RETURN\n")
+    assert open_hbp("app.hbp", "app", *package("hbnf"), root=root)["summary"]["accepted"] == 1
+    assert open_hbp("tip.hbp", "tip", *package("hbtip"), *package("hbunix"),
+                    root=root)["summary"]["accepted"] == 1
+    linux_packages = cli("packages", root=root, profile="tip")["rows"]
+    assert {Path(row["file"]).name for row in linux_packages} == {"hbtip.hbc", "hbunix.hbc"}, linux_packages
+    pp_gap = cli("callers", "--name", "ft_GCD", root=root, profile="app")
+    assert pp_gap["state"] == "current" and pp_gap["observed"] == 0, pp_gap
+    (root / "main.prg").write_text("PROCEDURE Main()\n   LOCAL nResult := ft_GCD( 6, 9 )\n   ? nResult\n   RETURN\n")
+    assert cli("update", root=root, profile="app")["summary"]["collected"] == 1
+    uses = cli("callers", "--name", "ft_GCD", root=root, profile="app")
+    assert uses["observed"] == 1, uses
+    call, = uses["rows"]
+    assert call["conclusion"] == "external_unresolved", call
+    hbnf_package, = cli("packages", root=root, profile="app")["rows"]
+    assert Path(hbnf_package["file"]).name == "hbnf.hbc"
+    assert cli("functions", "--name", "ft_GCD", root=root, profile="app")["observed"] == 0
+    unrelated = AREA / "unrelated"
+    unrelated.mkdir()
+    (unrelated / "main.prg").write_text("PROCEDURE Main()\n   RETURN\n")
+    cli("init", "--file", "main.prg", root=unrelated)
+    assert cli("index", root=unrelated)["summary"]["accepted"] == 1
+    mains = [cli("functions", "--name", "Main", root=base, profile=view)["rows"][0]
+             for base, view in ((root, "app"), (unrelated, None))]
+    assert mains[0]["id"] != mains[1]["id"] and mains[0]["site"][0] != mains[1]["site"][0]
+    before = cli("status", profile="hbnf")
+    (root / "main.prg").write_text("PROCEDURE Main()\n   ? ft_GCD( 12, 9 )\n   RETURN\n")
+    assert cli("update", root=root, profile="app")["summary"]["collected"] == 1
+    after = cli("status", profile="hbnf")
+    assert before["snapshot"] == after["snapshot"] and after["state"] == "current"
+    assert cli("update", profile="hbnf")["summary"]["reused"] == 99
+    return dict(batch=batch, choices=choices, missing_optional=missing["refusal"], consumer_call=call,
+                consumer_package=hbnf_package, pp_origin_gap=pp_gap, linux_packages=linux_packages, homonyms=mains,
+                library_snapshot=after["snapshot"])
+
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    requested = {"22": capture22}
+    requested = {"22": capture22, "23": libraries23}
     result = requested[sys.argv[2]]()
     db_size = sum(p.stat().st_size for p in STATE.glob("*/index.sqlite"))
     text = json.dumps(dict(result=result, commands=OUTPUT, database_bytes=db_size), ensure_ascii=False, indent=2)

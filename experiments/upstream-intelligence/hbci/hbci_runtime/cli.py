@@ -1,6 +1,7 @@
 """Harbour Code Intelligence. Consultas experimentais para o Codex."""
 import argparse
 from contextlib import closing
+from types import SimpleNamespace
 import json
 import os
 from pathlib import Path
@@ -33,7 +34,8 @@ HELP = {
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
     "impact": "Consultar dependentes observados e candidatos afetados por um documento",
-    "builds": "Listar evidências de Make e de linkedição",
+    "builds": "Listar evidências de Make, hbmk2 e linkedição",
+    "packages": "Consultar HBCs processados no planejamento oficial",
     "explain": "Consultar lacunas e proveniência da unidade",
 }
 
@@ -83,6 +85,12 @@ def parser():
     setup.add_argument("--cwd", help="diretório de compilação relativo ao projeto")
     setup.add_argument("--mode", type=int, choices=(0, 3), help="modalidade C de perfil direto")
     setup.add_argument("--replace", action="store_true", help="substituir a configuração do perfil")
+    batch = actions.add_parser("index-projects", help="Indexar HBPs encontrados por família, com recusas independentes")
+    batch.add_argument("--family", required=True, help="família conforme inventory")
+    batch.add_argument("--except", dest="exclude", action="append", default=[], metavar="HBP",
+                       help="excluir um projeto explicitamente")
+    batch.add_argument("--hbmk2", help="executável hbmk2 confiável")
+    batch.add_argument("--harbour-include", help="diretório de headers Harbour")
     for action in ("index", "update"):
         index = actions.add_parser(action, help="Publicar snapshot reaproveitando gerações atuais")
         index.add_argument("--details", action="store_true", help="métricas por unidade e diagnósticos")
@@ -142,6 +150,16 @@ def doctor(args, area):
     return answer
 
 
+def planned_builds(root, context, captures):
+    builds = []
+    for _, document in captures:
+        inputs = ({p: row["sha256"] for p, row in document["files"].items()}
+                  if document["origin"] == "hbmk2_planned"
+                  else {str(root / p): sha for p, sha in context["make_files"].items()})
+        builds.append(("make", document, inputs))
+    return builds
+
+
 def update(area, root, view, config, details):
     context, units = discover(root, config)
     cfgs, failures, captures, selected = recipes(area, root, config, context, units)
@@ -150,14 +168,11 @@ def update(area, root, view, config, details):
 
     check_context()
     snapshot_context = dict(discovery=context, compiler_release=release()["release"], selection_counts=selected)
+    builds = planned_builds(root, context, captures)
+    if "hbmk" in config:
+        snapshot_context["plans"] = [key for key, _ in captures]
     answer = project.update(area, str(root), view, cfgs, snapshot_context, failures,
-                            before_publish=check_context)
-    for _, document in captures:
-        watched = {str(root / p): sha for p, sha in context["make_files"].items()}
-        kind = "hbmk2" if document["origin"] == "hbmk2_planned" else "make"
-        if kind == "hbmk2":
-            watched = {p: row["sha256"] for p, row in document["files"].items()}
-        project.add_build(area, answer["snapshot"], "make", document, watched)
+                            before_publish=check_context, builds=builds)
     with closing(project.open_project(area)) as db:
         g = "SELECT generation FROM project_member WHERE snapshot=? AND generation IS NOT NULL"
         counts = {name: db.execute(f"SELECT count(*) FROM {table} WHERE generation IN ({g})",
@@ -165,7 +180,13 @@ def update(area, root, view, config, details):
                   for name, table in (("symbols", "declaration"), ("functions_and_scopes", "scope"),
                                      ("references", "reference"), ("relations", "invocation"),
                                      ("captures", "capture"), ("dependencies", "dependency"))}
+        physical, participations = db.execute(f"SELECT count(DISTINCT file),count(*) FROM dependency "
+                                              f"WHERE generation IN ({g}) AND lower(file) LIKE '%.ch'",
+                                              (answer["snapshot"],)).fetchone()
     counts.update(selected)
+    counts.update(ch_physical=physical, ch_participations=participations,
+                  attempted=sum(row["result"] == "coletada" or row.get("cause") in ("compilador", "observador")
+                                for row in answer["units"]))
     counts.update(accepted=answer["counts"].get("coletada", 0) + answer["counts"].get("reutilizada", 0),
                   refused=answer["counts"].get("recusada", 0), reused=answer["counts"].get("reutilizada", 0),
                   processed=len(cfgs),
@@ -221,13 +242,13 @@ def rebuild(area, root, view, config):
         prior = [int(p.name) for p in (area / "runs").glob("*") if p.name.isdecimal()]
         with closing(project.open_project(candidate, create=True)) as db:
             db.execute("INSERT INTO sqlite_sequence(name,seq) VALUES('ticket',?)", (max(prior, default=0),))
-        answer = project.update(candidate, str(root), view, configs,
-                                dict(discovery=context, compiler_release=release()["release"], selection_counts=selected), refusals)
-        for _, document in captures:
-            kind = "hbmk2" if document["origin"] == "hbmk2_planned" else "make"
-            inputs = ({p: row["sha256"] for p, row in document["files"].items()} if kind == "hbmk2"
-                      else {str(root / p): sha for p, sha in context["make_files"].items()})
-            project.add_build(candidate, answer["snapshot"], "make", document, inputs)
+        snapshot_context = dict(discovery=context, compiler_release=release()["release"], selection_counts=selected)
+        if "hbmk" in config:
+            snapshot_context["plans"] = [key for key, _ in captures]
+        def check_context():
+            require(discover(root, config)[0] == context, "projeto mudou durante preparação")
+        answer = project.update(candidate, str(root), view, configs, snapshot_context, refusals,
+                                before_publish=check_context, builds=planned_builds(root, context, captures))
         destination = area / "runs"
         destination.mkdir(exist_ok=True)
         for folder in (candidate / "runs").glob("*"):
@@ -237,6 +258,49 @@ def rebuild(area, root, view, config):
         if directory.is_dir() and not directory.is_symlink():
             shutil.rmtree(directory)
     return dict(snapshot=answer["snapshot"], profile=view, summary=answer["counts"])
+
+
+def index_projects(area, root, args):
+    descriptors = [row["path"] for row in scan(root)["descriptors"]
+                   if row["type"] == "hbp" and row["family"] == args.family]
+    require(descriptors, "família sem HBP; consulte hbci inventory")
+    require(set(args.exclude) <= set(descriptors), "--except precisa indicar HBP da família selecionada")
+    rows = []
+    for path in descriptors:
+        view = "hbp:" + path
+        if path in args.exclude:
+            rows.append(dict(path=path, state="excluded", reason="exclusão explícita"))
+            continue
+        settings = SimpleNamespace(hbp=path, hbmk2=args.hbmk2, harbour_include=args.harbour_include,
+                                   package=[], make=None, file=[], directory=[], include=[], define=[],
+                                   cwd=None, mode=None, profile=view, replace=False)
+        try:
+            with lock(area, writing=True, create=True):
+                exists = (area / "project.json").exists() and view in read(area, root)["profiles"]
+            if not exists:
+                init(area, root, settings)
+            with lock(area, writing=True):
+                _, config = choose(read(area, root), view)
+                expected = root / path
+                require(config.get("hbmk", {}).get("descriptor") == str(expected),
+                        "perfil de lote existente pertence a outra receita")
+                if args.hbmk2:
+                    require(Path(config["hbmk"]["binary"]) == Path(args.hbmk2).resolve(),
+                            "perfil de lote existente usa outro hbmk2")
+                if args.harbour_include:
+                    require(Path(config["hbmk"]["include"]) == Path(args.harbour_include).resolve(),
+                            "perfil de lote existente usa outro diretório de headers")
+                answer = update(area, root, view, config, True)
+            counts = answer["summary"]
+            conflicts = [dict(unit=row["unit"], cause=row["cause"], reason=row["diagnostic"]) for row in answer["units"]
+                         if row["result"] == "recusada"]
+            rows.append(dict(path=path, profile=view, snapshot=answer["snapshot"], counts=counts,
+                             state="refused" if answer.get("refusal") or not counts["accepted"]
+                             else "partial" if conflicts else "accepted",
+                             reason=answer.get("refusal"), refusals=conflicts))
+        except (OSError, ValueError, sqlite3.Error, subprocess.SubprocessError) as exc:
+            rows.append(dict(path=path, profile=view, state="refused", reason=str(exc)))
+    return dict(project=str(root), family=args.family, projects=len(descriptors), rows=rows)
 
 
 def run(args):
@@ -253,6 +317,9 @@ def run(args):
     if action == "doctor":
         result = doctor(args, area)
         return result | (dict(inventory=scan(root)) if args.inventory else {})
+    if action == "index-projects":
+        require(args.profile is None, "o lote usa um perfil por HBP")
+        return index_projects(area, root, args)
     if action == "init":
         args.profile = args.profile or "default"
         return init(area, root, args)

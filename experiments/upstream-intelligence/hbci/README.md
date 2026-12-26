@@ -82,3 +82,20 @@ quando o layout não for `bin/linux/gcc` no checkout. Repita
 `--package /caminho/pacote.hbc` para oferecer dependências revisadas à
 busca do hbmk2. Índices e produtos ficam no diretório de estado. Use uma
 receita direta para casos fora do recorte suportado.
+
+Para examinar uma família inteira e depois consultar um de seus perfis:
+
+```bash
+"$HBCI" --project "$CORE" index-projects --family contrib
+"$HBCI" --project "$CORE" --profile hbp:contrib/hbnf/hbnf.hbp functions --name ft_GCD
+"$HBCI" --project "$CORE" --profile hbhttpd init --hbp contrib/hbhttpd/hbhttpd.hbp \
+  --package "$CORE/contrib/hbssl/hbssl.hbc"
+"$HBCI" --project "$CORE" --profile hbhttpd index
+"$HBCI" --project "$CORE" --profile hbhttpd packages --name hbssl
+```
+
+O lote abre um perfil por HBP e conserva diagnósticos individuais. Use
+`--except HBP` para uma exclusão explícita. Ofereça pacotes adicionais com
+`init --hbp ... --package ...` num perfil nomeado. `packages` mostra HBCs
+que o hbmk2 informou processar. Consulte as funções no perfil da
+biblioteca e as chamadas no perfil do consumidor.

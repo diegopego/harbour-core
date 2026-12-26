@@ -78,3 +78,16 @@ interpreta o esquema 190 como se pertencesse à versão atual.
   entradas locais e ambiente restrito. A função de gate só decide
   admissibilidade da entrada. O hbmk2 continua decidindo condições,
   precedências, fontes, includes e opções.
+
+`packages` retorna conclusão `hbmk2_configuration` para o caminho e a
+revisão do HBC que o trace informou processar nesse perfil. A seleção
+efetiva de provedor continua dependente do linker. Perfis e raízes
+mantêm seus catálogos separados. Uma chamada externa sem declaração
+no perfil do consumidor pode coexistir com o HBC processado e uma
+declaração pública no perfil da biblioteca.
+
+Os resumos de indexação registram `attempted` para coletas tentadas,
+`ch_physical` para CHs distintos e `ch_participations` para pares
+geração–CH. `processed` inclui receitas submetidas à avaliação,
+inclusive reaproveitadas. Uma recusa anterior à seleção aparece
+no nível do projeto.

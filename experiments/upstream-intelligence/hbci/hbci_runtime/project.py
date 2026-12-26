@@ -41,7 +41,7 @@ def generation_state(db, generation, validation=None):
     return freshness(config, dependencies, dict(attempts=attempts), validation)
 
 
-def publish(db, job, project, view, members, context, before_commit=None):
+def publish(db, job, project, view, members, context, before_commit=None, builds=()):
     db.execute("BEGIN IMMEDIATE")
     head = db.execute("SELECT snapshot FROM project_head WHERE project=? AND view=?",
                       (project, view)).fetchone()
@@ -73,14 +73,16 @@ def publish(db, job, project, view, members, context, before_commit=None):
         if generation is not None:
             state, reason = generation_state(db, generation, validation)
             require(state == "atual", reason)
+    for kind, payload, inputs in builds:
+        store_build(db, job, kind, payload, inputs)
     db.commit()
     return job
 
 
-def update(area, project, view, configs, context, failures, before_commit=None, before_publish=None):
+def update(area, project, view, configs, context, failures, before_commit=None, before_publish=None, builds=()):
     start = perf_counter()
     members = [(unit, "unavailable", None, reason) for unit, reason in sorted(failures.items())]
-    metrics = [dict(unit=unit, result="recusada", diagnostic=reason) for unit, reason in sorted(failures.items())]
+    metrics = [dict(unit=unit, result="recusada", cause="receita", diagnostic=reason) for unit, reason in sorted(failures.items())]
     with closing(open_project(area, create=True)) as db:
         job = db.execute("INSERT INTO project_run(project,view,manifest,context) VALUES(?,?,?,?)",
                          (project, view, canonical(configs), canonical(context))).lastrowid
@@ -94,13 +96,16 @@ def update(area, project, view, configs, context, failures, before_commit=None, 
                 metrics.append(dict(unit=unit, result="reutilizada"))
                 continue
             opened = None
+            cause = "ambiente"
             try:
                 opened = collect(area, config)
+                cause = "compilador"
                 require(opened["status"] == 0, opened["diagnostics"].strip() or "compilação inválida")
+                cause = "observador"
                 imported = import_run(area, opened["ticket"])
             except (Rejected, OSError, KeyError, ValueError, subprocess.SubprocessError) as exc:
                 members.append((unit, profile, None, str(exc)))
-                metrics.append(dict(unit=unit, result="recusada", diagnostic=str(exc)[:2000]))
+                metrics.append(dict(unit=unit, result="recusada", cause=cause, diagnostic=str(exc)[:2000]))
                 if opened:
                     shutil.rmtree(area / "runs" / str(opened["ticket"]), ignore_errors=True)
             else:
@@ -118,7 +123,7 @@ def update(area, project, view, configs, context, failures, before_commit=None, 
                                     stream_bytes=opened["stream_bytes"]))
         if before_publish:
             before_publish()
-        snapshot = publish(db, job, project, view, sorted(members), context, before_commit)
+        snapshot = publish(db, job, project, view, sorted(members), context, before_commit, builds)
     return dict(project=project, view=view, snapshot=snapshot, units=metrics,
                 counts=dict(Counter(row["result"] for row in metrics)), update_ms=milliseconds(start))
 
@@ -301,6 +306,20 @@ def observation_rows(db, snapshot, namespace, action, name, unit, identity, deta
         for build in db.execute("SELECT id,inputs FROM build_evidence WHERE snapshot=? ORDER BY id", (snapshot,)):
             if unit in json.loads(build["inputs"]):
                 yield dict(build=build["id"], file=unit, reason="build_input")
+    elif action == "packages":
+        seen = set()
+        for build in db.execute("SELECT payload FROM build_evidence WHERE snapshot=? AND kind='make' ORDER BY id",
+                                (snapshot,)):
+            payload = json.loads(build["payload"])
+            if payload["origin"] != "hbmk2_planned" or payload["status"] != 0:
+                continue
+            for path in payload.get("processed_packages", []):
+                if path in seen or (name and name not in (Path(path).stem.upper(), Path(path).name.upper())):
+                    continue
+                seen.add(path)
+                record = payload["files"][path]
+                yield dict(file=path, revision=record["sha256"], conclusion="hbmk2_configuration",
+                           **(dict(content=record["content"]) if details else {}))
     elif action == "builds":
         for build in db.execute("SELECT * FROM build_evidence WHERE snapshot=? ORDER BY id", (snapshot,)):
             if identity and identity != build["id"]:
@@ -378,17 +397,22 @@ def changed_inputs(inputs):
     return changed
 
 
+def store_build(db, snapshot, kind, payload, inputs, generation=None):
+    if generation is not None:
+        require(db.execute("SELECT 1 FROM project_member WHERE snapshot=? AND generation=?",
+                           (snapshot, generation)).fetchone(), "geração fora do snapshot")
+        state, reason = generation_state(db, generation)
+        require(state == "atual", reason)
+    require(not changed_inputs(inputs), "entradas de build alteradas")
+    identity = digest([snapshot, kind, generation, payload, inputs])
+    db.execute("INSERT OR IGNORE INTO build_evidence VALUES(?,?,?,?,?,?)",
+               (identity, snapshot, generation, kind, canonical(payload), canonical(inputs)))
+    return identity
+
+
 def add_build(area, snapshot, kind, payload, inputs, generation=None):
     with closing(open_project(area)) as db:
         db.execute("BEGIN IMMEDIATE")
-        if generation is not None:
-            require(db.execute("SELECT 1 FROM project_member WHERE snapshot=? AND generation=?",
-                               (snapshot, generation)).fetchone(), "geração fora do snapshot")
-            state, reason = generation_state(db, generation)
-            require(state == "atual", reason)
-        require(not changed_inputs(inputs), "entradas de build alteradas")
-        identity = digest([snapshot, kind, generation, payload, inputs])
-        db.execute("INSERT OR IGNORE INTO build_evidence VALUES(?,?,?,?,?,?)",
-                   (identity, snapshot, generation, kind, canonical(payload), canonical(inputs)))
+        identity = store_build(db, snapshot, kind, payload, inputs, generation)
         db.commit()
     return identity
