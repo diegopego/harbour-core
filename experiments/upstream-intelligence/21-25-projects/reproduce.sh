@@ -14,11 +14,11 @@ case "${1:-}" in
     21)
         python3 -B "$tool/tests/regression.py" "$area"
         ;;
-    22|23)
+    22|23|24|24-reserved)
         python3 -B "$tool/tests/projects.py" "$area" "$1"
         ;;
     *)
-        echo "Uso: $0 21|22|23" >&2
+        echo "Uso: $0 21|22|23|24|24-reserved" >&2
         exit 2
         ;;
 esac

@@ -148,10 +148,83 @@ def libraries23():
 
 
 
+def direct(profile, unit, *options):
+    cli("init", "--file", unit, "-I", "include", *options, profile=profile)
+    return cli("index", "--details", profile=profile)
+
+
+def compact_index(answer):
+    return dict(summary=answer["summary"], refusal=answer.get("refusal"),
+                units=[{key: row[key] for key in ("unit", "result", "cause", "diagnostic", "counts")
+                        if key in row} for row in answer["units"]])
+
+
+def reserved24():
+    first = {}
+    path = "contrib/hbblink/hbblink.hbp"
+    lib = open_hbp(path, "reserved-blink")
+    first[path] = dict(index=compact_index(lib), catalog=cli("functions", "--name", "BliDbgHan",
+                                                            profile="reserved-blink"))
+    for name in ("clsdata", "clsscope", "clsccast"):
+        unit = f"tests/{name}.prg"
+        profile = "reserved-" + name
+        answer = direct(profile, unit)
+        first[unit] = dict(index=compact_index(answer), status=cli("status", "--unit", unit, profile=profile),
+                           dependencies=cli("dependencies", "--unit", unit, profile=profile))
+    return first
+
+
+def tools24():
+    util = {}
+    for name in ("hbtest", "hbi18n", "hbmk2"):
+        base = f"utils/{name}/{name}"
+        util[name] = compact_index(open_hbp(base + ".hbp", name))
+    assert util["hbtest"]["summary"]["accepted"] >= 10, util["hbtest"]
+    assert util["hbi18n"]["summary"]["accepted"] == 1, util["hbi18n"]
+    definition, = cli("functions", "--name", "Main_MATH", profile="hbtest")["rows"]
+    inverse, = cli("callers", "--name", "Main_MATH", profile="hbtest")["rows"]
+    assert definition["site"][1] == 52 and inverse["site"][1] == 149, (definition, inverse)
+    assert inverse["conclusion"] == "external_candidate", inverse
+    # This compilation is explicitly direct and has no claim about the hbmk2 build.
+    util["hbmk2-direct"] = compact_index(direct("hbmk2-direct", "utils/hbmk2/hbmk2.prg",
+                                              "-D", "HBMK_USE_CUSTMAIN", "-D", "HBMK_WITH_BUILTIN_HEADERS_ALL"))
+
+    tests, mains, shared = {}, [], {}
+    for name in ("cls", "clasinh", "dupvars"):
+        unit = f"tests/{name}.prg"
+        profile = "test-" + name
+        tests[name] = compact_index(direct(profile, unit))
+        status = cli("status", "--unit", unit, profile=profile)
+        assert status["coverage"] == "partial", status
+        if name == "dupvars":
+            assert status["rows"][0]["state"] == "refused", status
+            assert "duplicate" in status["rows"][0]["reason"].lower() or "follows" in status["rows"][0]["reason"].lower(), status
+        else:
+            mains.append(cli("functions", "--name", "Main", profile=profile)["rows"][0])
+            shared[name] = cli("impact", "--unit", "include/hbclass.ch", profile=profile)["rows"]
+            assert any(item.get("unit", "").endswith(unit) for item in shared[name]), shared
+    assert len({item["id"] for item in mains}) == 2, mains
+    example = "contrib/hbtip/tests/base64.prg"
+    examples = {example: compact_index(direct("example-base64", example))}
+    assert examples[example]["summary"]["accepted"] == 1, examples
+    assert cli("callers", "--name", "TIPEncoder", profile="example-base64")["observed"] == 1
+    for name in ("url", "mimetype"):
+        unit = f"contrib/hbtip/tests/{name}.prg"
+        examples[unit] = compact_index(direct("example-" + name, unit))
+    reserve = reserved24()
+    found, = reserve["contrib/hbblink/hbblink.hbp"]["catalog"]["rows"]
+    assert found["site"][1] == 87, found
+    assert sum(row["index"]["summary"]["accepted"] for key, row in reserve.items()
+               if key.startswith("tests/")) >= 2, reserve
+    return dict(util=util, inverse=inverse, definition=definition, tests=tests, mains=mains,
+                shared_ch=shared, examples=examples, reserved=reserve)
+
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    requested = {"22": capture22, "23": libraries23}
+    requested = {"22": capture22, "23": libraries23, "24": tools24, "24-reserved": reserved24}
     result = requested[sys.argv[2]]()
     db_size = sum(p.stat().st_size for p in STATE.glob("*/index.sqlite"))
     text = json.dumps(dict(result=result, commands=OUTPUT, database_bytes=db_size), ensure_ascii=False, indent=2)

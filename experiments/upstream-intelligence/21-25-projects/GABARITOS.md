@@ -10,3 +10,10 @@
 | Desenvolvimento | `tests/cls.prg` direto e testes de controle | Main em cls.prg:5. A coleta de classes depende de hbclass.ch. |
 | Reserva | `contrib/hbblink/hbblink.hbp` | `BliDbgHan` definido em blinker.prg:87. |
 | Reserva | `tests/clsdata.prg`, `tests/clsscope.prg` e `tests/clsccast.prg`, um programa por perfil direto | Consultas de dependência evidenciam o CH efetivamente aberto. Se a compilação recusar, preservar tentativa bruta e a cobertura parcial. |
+
+### Controles da etapa 24
+
+- `utils/hbtest/rt_math.prg:52` declara Main_MATH. `utils/hbtest/hbtest.prg:149` chama Main_MATH. O índice deve mostrar a declaração candidata, sem seleção de linker.
+- `tests/dupvars.prg:7` declara `LOCAL a, a`. A recusa do compilador deve aparecer com cobertura parcial.
+- `tests/cls.prg:3` e `tests/clasinh.prg:1` incluem `include/hbclass.ch`. Cada programa tem perfil próprio.
+- `contrib/hbtip/tests/base64.prg` é um exemplo de uso de TIPEncoder que requer o pacote no build. A receita direta observa a chamada, sem executar leitura ou escrita e sem provar que o pacote foi ligado.

@@ -1,0 +1,1777 @@
+{
+  "result": {
+    "util": {
+      "hbtest": {
+        "summary": {
+          "symbols": 542,
+          "functions_and_scopes": 5220,
+          "references": 1265,
+          "relations": 552,
+          "captures": 1313,
+          "dependencies": 59,
+          "discovered": 13,
+          "eligible": 13,
+          "selected": 13,
+          "excluded": 0,
+          "ch_physical": 8,
+          "ch_participations": 46,
+          "attempted": 13,
+          "accepted": 13,
+          "refused": 0,
+          "reused": 0,
+          "processed": 13,
+          "collected": 13
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/utils/hbtest/hbtest.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 76,
+              "references": 377,
+              "scopes": 27,
+              "calls": 253,
+              "captures": 0,
+              "dependencies": 7,
+              "attempts": 3
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_array.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 50,
+              "references": 116,
+              "scopes": 274,
+              "calls": 35,
+              "captures": 6,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_class.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 30,
+              "references": 91,
+              "scopes": 943,
+              "calls": 108,
+              "captures": 859,
+              "dependencies": 6,
+              "attempts": 2
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_date.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 26,
+              "references": 45,
+              "scopes": 90,
+              "calls": 1,
+              "captures": 2,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_file.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 30,
+              "references": 50,
+              "scopes": 119,
+              "calls": 11,
+              "captures": 109,
+              "dependencies": 5,
+              "attempts": 1
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_hvm.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 27,
+              "references": 45,
+              "scopes": 472,
+              "calls": 7,
+              "captures": 10,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_hvma.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 30,
+              "references": 51,
+              "scopes": 461,
+              "calls": 8,
+              "captures": 95,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_math.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 39,
+              "references": 87,
+              "scopes": 443,
+              "calls": 12,
+              "captures": 61,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_misc.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 113,
+              "references": 170,
+              "scopes": 782,
+              "calls": 57,
+              "captures": 160,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_mt.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 38,
+              "references": 85,
+              "scopes": 9,
+              "calls": 20,
+              "captures": 0,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_str.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 26,
+              "references": 48,
+              "scopes": 567,
+              "calls": 2,
+              "captures": 0,
+              "dependencies": 5,
+              "attempts": 1
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_stra.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 27,
+              "references": 47,
+              "scopes": 451,
+              "calls": 6,
+              "captures": 0,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          },
+          {
+            "unit": "$CORE/utils/hbtest/rt_trans.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 30,
+              "references": 53,
+              "scopes": 582,
+              "calls": 32,
+              "captures": 11,
+              "dependencies": 4,
+              "attempts": 0
+            }
+          }
+        ]
+      },
+      "hbi18n": {
+        "summary": {
+          "symbols": 38,
+          "functions_and_scopes": 12,
+          "references": 147,
+          "relations": 105,
+          "captures": 0,
+          "dependencies": 4,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 3,
+          "ch_participations": 3,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/utils/hbi18n/hbi18n.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 38,
+              "references": 147,
+              "scopes": 12,
+              "calls": 105,
+              "captures": 0,
+              "dependencies": 4,
+              "attempts": 3
+            }
+          }
+        ]
+      },
+      "hbmk2": {
+        "summary": {
+          "symbols": 0,
+          "functions_and_scopes": 0,
+          "references": 0,
+          "relations": 0,
+          "captures": 0,
+          "dependencies": 0,
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "excluded": 1,
+          "project_refusal": "receita: ação ou sintaxe fora do recorte seguro: $CORE/utils/hbmk2/pkg_dynl.hbm:4",
+          "ch_physical": 0,
+          "ch_participations": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "reused": 0,
+          "processed": 0,
+          "collected": 0
+        },
+        "refusal": "receita: ação ou sintaxe fora do recorte seguro: $CORE/utils/hbmk2/pkg_dynl.hbm:4",
+        "units": []
+      },
+      "hbmk2-direct": {
+        "summary": {
+          "symbols": 1459,
+          "functions_and_scopes": 405,
+          "references": 11732,
+          "relations": 6183,
+          "captures": 139,
+          "dependencies": 65,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 57,
+          "ch_participations": 57,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/utils/hbmk2/hbmk2.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 1459,
+              "references": 11732,
+              "scopes": 405,
+              "calls": 6183,
+              "captures": 139,
+              "dependencies": 65,
+              "attempts": 78
+            }
+          }
+        ]
+      }
+    },
+    "inverse": {
+      "id": "be254517dc5a:1:54b4c3176fc8a58c5ee7",
+      "module": 1,
+      "name": "MAIN_MATH",
+      "kind": "call",
+      "site": [
+        "$CORE/utils/hbtest/hbtest.prg",
+        149,
+        4,
+        5102,
+        5111
+      ],
+      "owner": "be254517dc5a:1:s714",
+      "state": "external_candidate",
+      "candidates": [
+        "be254517dc5a:8:s218"
+      ],
+      "conclusion": "external_candidate"
+    },
+    "definition": {
+      "id": "be254517dc5a:8:s218",
+      "name": "MAIN_MATH",
+      "module": 8,
+      "kind": "PROCEDURE",
+      "visibility": "public",
+      "site": [
+        "$CORE/utils/hbtest/rt_math.prg",
+        52,
+        11,
+        2275,
+        2284
+      ],
+      "origin": "physical"
+    },
+    "tests": {
+      "cls": {
+        "summary": {
+          "symbols": 1,
+          "functions_and_scopes": 4,
+          "references": 3,
+          "relations": 5,
+          "captures": 0,
+          "dependencies": 3,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 2,
+          "ch_participations": 2,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/cls.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 1,
+              "references": 3,
+              "scopes": 4,
+              "calls": 5,
+              "captures": 0,
+              "dependencies": 3,
+              "attempts": 2
+            }
+          }
+        ]
+      },
+      "clasinh": {
+        "summary": {
+          "symbols": 2,
+          "functions_and_scopes": 7,
+          "references": 2,
+          "relations": 2,
+          "captures": 0,
+          "dependencies": 3,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 2,
+          "ch_participations": 2,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/clasinh.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 2,
+              "references": 2,
+              "scopes": 7,
+              "calls": 2,
+              "captures": 0,
+              "dependencies": 3,
+              "attempts": 2
+            }
+          }
+        ]
+      },
+      "dupvars": {
+        "summary": {
+          "symbols": 0,
+          "functions_and_scopes": 0,
+          "references": 0,
+          "relations": 0,
+          "captures": 0,
+          "dependencies": 0,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 0,
+          "ch_participations": 0,
+          "attempted": 1,
+          "accepted": 0,
+          "refused": 1,
+          "reused": 0,
+          "processed": 1,
+          "collected": 0
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/dupvars.prg",
+            "result": "recusada",
+            "cause": "compilador",
+            "diagnostic": "$CORE/tests/dupvars.prg(7) Error E0003  Duplicate variable declaration 'A'"
+          }
+        ]
+      }
+    },
+    "mains": [
+      {
+        "id": "be254517dc5a:16:s2832",
+        "name": "MAIN",
+        "module": 16,
+        "kind": "PROCEDURE",
+        "visibility": "public",
+        "site": [
+          "$CORE/tests/cls.prg",
+          5,
+          11,
+          78,
+          82
+        ],
+        "origin": "physical"
+      },
+      {
+        "id": "be254517dc5a:17:s2832",
+        "name": "MAIN",
+        "module": 17,
+        "kind": "PROCEDURE",
+        "visibility": "public",
+        "site": [
+          "$CORE/tests/clasinh.prg",
+          3,
+          11,
+          33,
+          37
+        ],
+        "origin": "physical"
+      }
+    ],
+    "shared_ch": {
+      "cls": [
+        {
+          "unit": "$CORE/tests/cls.prg",
+          "generation": 16,
+          "revision": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+          "reason": "observed"
+        }
+      ],
+      "clasinh": [
+        {
+          "unit": "$CORE/tests/clasinh.prg",
+          "generation": 17,
+          "revision": "2a3ebed7d8a2664ec1715c646c0cdc02b82296d4fb355b6636b5a477c1aef968",
+          "reason": "observed"
+        }
+      ]
+    },
+    "examples": {
+      "contrib/hbtip/tests/base64.prg": {
+        "summary": {
+          "symbols": 11,
+          "functions_and_scopes": 2,
+          "references": 38,
+          "relations": 17,
+          "captures": 0,
+          "dependencies": 2,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/contrib/hbtip/tests/base64.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 11,
+              "references": 38,
+              "scopes": 2,
+              "calls": 17,
+              "captures": 0,
+              "dependencies": 2,
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "contrib/hbtip/tests/url.prg": {
+        "summary": {
+          "symbols": 2,
+          "functions_and_scopes": 2,
+          "references": 1,
+          "relations": 2,
+          "captures": 0,
+          "dependencies": 2,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/contrib/hbtip/tests/url.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 2,
+              "references": 1,
+              "scopes": 2,
+              "calls": 2,
+              "captures": 0,
+              "dependencies": 2,
+              "attempts": 1
+            }
+          }
+        ]
+      },
+      "contrib/hbtip/tests/mimetype.prg": {
+        "summary": {
+          "symbols": 1,
+          "functions_and_scopes": 2,
+          "references": 2,
+          "relations": 2,
+          "captures": 0,
+          "dependencies": 1,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 0,
+          "ch_participations": 0,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/contrib/hbtip/tests/mimetype.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 1,
+              "references": 2,
+              "scopes": 2,
+              "calls": 2,
+              "captures": 0,
+              "dependencies": 1,
+              "attempts": 0
+            }
+          }
+        ]
+      }
+    },
+    "reserved": {
+      "contrib/hbblink/hbblink.hbp": {
+        "index": {
+          "summary": {
+            "symbols": 68,
+            "functions_and_scopes": 64,
+            "references": 67,
+            "relations": 35,
+            "captures": 0,
+            "dependencies": 4,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 3,
+            "ch_participations": 3,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/contrib/hbblink/blinker.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 68,
+                "references": 67,
+                "scopes": 64,
+                "calls": 35,
+                "captures": 0,
+                "dependencies": 4,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "catalog": {
+          "project": "$CORE",
+          "profile": "reserved-blink",
+          "snapshot": 11,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "id": "be254517dc5a:22:s277",
+              "name": "BLIDBGHAN",
+              "module": 22,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": [
+                "$CORE/contrib/hbblink/blinker.prg",
+                87,
+                10,
+                2822,
+                2831
+              ],
+              "origin": "physical"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "22": {
+              "unit": "$CORE/contrib/hbblink/blinker.prg"
+            }
+          },
+          "query_ms": 8.863
+        }
+      },
+      "tests/clsdata.prg": {
+        "index": {
+          "summary": {
+            "symbols": 10,
+            "functions_and_scopes": 11,
+            "references": 27,
+            "relations": 10,
+            "captures": 0,
+            "dependencies": 1,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 0,
+            "ch_participations": 0,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsdata.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 10,
+                "references": 27,
+                "scopes": 11,
+                "calls": 10,
+                "captures": 0,
+                "dependencies": 1,
+                "attempts": 0
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsdata",
+          "snapshot": 12,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsdata.prg",
+              "module": 23,
+              "recipe": "a4880a7f9cc9362fb53060ec3de8908b7585edbad4bb362bb49e36a81d06bcec",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "23": {
+              "unit": "$CORE/tests/clsdata.prg"
+            }
+          },
+          "query_ms": 3.234
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsdata",
+          "snapshot": 12,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "module": 23,
+              "file": "$CORE/tests/clsdata.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "23": {
+              "unit": "$CORE/tests/clsdata.prg"
+            }
+          },
+          "query_ms": 3.131
+        }
+      },
+      "tests/clsscope.prg": {
+        "index": {
+          "summary": {
+            "symbols": 14,
+            "functions_and_scopes": 155,
+            "references": 34,
+            "relations": 12,
+            "captures": 0,
+            "dependencies": 3,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 2,
+            "ch_participations": 2,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsscope.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 14,
+                "references": 34,
+                "scopes": 155,
+                "calls": 12,
+                "captures": 0,
+                "dependencies": 3,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsscope",
+          "snapshot": 13,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsscope.prg",
+              "module": 24,
+              "recipe": "5d11ce83d4eac392768d910428f9e164f7023881f55eba4db5fb6c0c42a46b66",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "24": {
+              "unit": "$CORE/tests/clsscope.prg"
+            }
+          },
+          "query_ms": 3.274
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsscope",
+          "snapshot": 13,
+          "coverage": "partial",
+          "observed": 3,
+          "rows": [
+            {
+              "module": 24,
+              "file": "$CORE/include/hbclass.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 24,
+              "file": "$CORE/include/hboo.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 24,
+              "file": "$CORE/tests/clsscope.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 3,
+          "modules": {
+            "24": {
+              "unit": "$CORE/tests/clsscope.prg"
+            }
+          },
+          "query_ms": 3.467
+        }
+      },
+      "tests/clsccast.prg": {
+        "index": {
+          "summary": {
+            "symbols": 3,
+            "functions_and_scopes": 6,
+            "references": 86,
+            "relations": 24,
+            "captures": 0,
+            "dependencies": 3,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 2,
+            "ch_participations": 2,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsccast.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 3,
+                "references": 86,
+                "scopes": 6,
+                "calls": 24,
+                "captures": 0,
+                "dependencies": 3,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsccast",
+          "snapshot": 14,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsccast.prg",
+              "module": 25,
+              "recipe": "36e76ec1edb872f43b25bbca59358d66ec0adc176902056d3c504c29c162274c",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "25": {
+              "unit": "$CORE/tests/clsccast.prg"
+            }
+          },
+          "query_ms": 3.018
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsccast",
+          "snapshot": 14,
+          "coverage": "partial",
+          "observed": 3,
+          "rows": [
+            {
+              "module": 25,
+              "file": "$CORE/include/hbclass.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 25,
+              "file": "$CORE/include/hboo.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 25,
+              "file": "$CORE/tests/clsccast.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 3,
+          "modules": {
+            "25": {
+              "unit": "$CORE/tests/clsccast.prg"
+            }
+          },
+          "query_ms": 2.959
+        }
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbtest",
+        "init",
+        "--hbp",
+        "utils/hbtest/hbtest.hbp",
+        "--hbmk2",
+        "$CORE/bin/linux/gcc/hbmk2"
+      ],
+      "bytes": 464,
+      "ms": 55.251
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbtest",
+        "index",
+        "--details"
+      ],
+      "bytes": 6589,
+      "ms": 1145.362
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbi18n",
+        "init",
+        "--hbp",
+        "utils/hbi18n/hbi18n.hbp",
+        "--hbmk2",
+        "$CORE/bin/linux/gcc/hbmk2"
+      ],
+      "bytes": 464,
+      "ms": 53.47
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbi18n",
+        "index",
+        "--details"
+      ],
+      "bytes": 1346,
+      "ms": 113.186
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbmk2",
+        "init",
+        "--hbp",
+        "utils/hbmk2/hbmk2.hbp",
+        "--hbmk2",
+        "$CORE/bin/linux/gcc/hbmk2"
+      ],
+      "bytes": 461,
+      "ms": 53.475
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbmk2",
+        "index",
+        "--details"
+      ],
+      "bytes": 2489,
+      "ms": 83.674
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbtest",
+        "functions",
+        "--name",
+        "Main_MATH"
+      ],
+      "bytes": 679,
+      "ms": 64.217
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbtest",
+        "callers",
+        "--name",
+        "Main_MATH"
+      ],
+      "bytes": 870,
+      "ms": 63.954
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbmk2-direct",
+        "init",
+        "--file",
+        "utils/hbmk2/hbmk2.prg",
+        "-I",
+        "include",
+        "-D",
+        "HBMK_USE_CUSTMAIN",
+        "-D",
+        "HBMK_WITH_BUILTIN_HEADERS_ALL"
+      ],
+      "bytes": 278,
+      "ms": 53.381
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "hbmk2-direct",
+        "index",
+        "--details"
+      ],
+      "bytes": 1128,
+      "ms": 1280.036
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-cls",
+        "init",
+        "--file",
+        "tests/cls.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 215,
+      "ms": 61.397
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-cls",
+        "index",
+        "--details"
+      ],
+      "bytes": 1065,
+      "ms": 103.685
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-cls",
+        "status",
+        "--unit",
+        "tests/cls.prg"
+      ],
+      "bytes": 626,
+      "ms": 61.955
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-cls",
+        "functions",
+        "--name",
+        "Main"
+      ],
+      "bytes": 649,
+      "ms": 64.03
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-cls",
+        "impact",
+        "--unit",
+        "include/hbclass.ch"
+      ],
+      "bytes": 551,
+      "ms": 61.783
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-clasinh",
+        "init",
+        "--file",
+        "tests/clasinh.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 223,
+      "ms": 58.768
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-clasinh",
+        "index",
+        "--details"
+      ],
+      "bytes": 1078,
+      "ms": 103.171
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-clasinh",
+        "status",
+        "--unit",
+        "tests/clasinh.prg"
+      ],
+      "bytes": 639,
+      "ms": 57.528
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-clasinh",
+        "functions",
+        "--name",
+        "Main"
+      ],
+      "bytes": 661,
+      "ms": 56.279
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-clasinh",
+        "impact",
+        "--unit",
+        "include/hbclass.ch"
+      ],
+      "bytes": 559,
+      "ms": 58.034
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-dupvars",
+        "init",
+        "--file",
+        "tests/dupvars.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 223,
+      "ms": 56.625
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-dupvars",
+        "index",
+        "--details"
+      ],
+      "bytes": 1032,
+      "ms": 66.93
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "test-dupvars",
+        "status",
+        "--unit",
+        "tests/dupvars.prg"
+      ],
+      "bytes": 921,
+      "ms": 55.738
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-base64",
+        "init",
+        "--file",
+        "contrib/hbtip/tests/base64.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 238,
+      "ms": 52.758
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-base64",
+        "index",
+        "--details"
+      ],
+      "bytes": 1108,
+      "ms": 80.755
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-base64",
+        "callers",
+        "--name",
+        "TIPEncoder"
+      ],
+      "bytes": 764,
+      "ms": 56.781
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-url",
+        "init",
+        "--file",
+        "contrib/hbtip/tests/url.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 232,
+      "ms": 53.875
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-url",
+        "index",
+        "--details"
+      ],
+      "bytes": 1094,
+      "ms": 75.965
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-mimetype",
+        "init",
+        "--file",
+        "contrib/hbtip/tests/mimetype.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 242,
+      "ms": 54.433
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "example-mimetype",
+        "index",
+        "--details"
+      ],
+      "bytes": 1109,
+      "ms": 74.211
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "init",
+        "--hbp",
+        "contrib/hbblink/hbblink.hbp",
+        "--hbmk2",
+        "$CORE/bin/linux/gcc/hbmk2"
+      ],
+      "bytes": 476,
+      "ms": 61.295
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "index",
+        "--details"
+      ],
+      "bytes": 1702,
+      "ms": 127.348
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "functions",
+        "--name",
+        "BliDbgHan"
+      ],
+      "bytes": 692,
+      "ms": 63.942
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "init",
+        "--file",
+        "tests/clsdata.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 227,
+      "ms": 55.976
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "index",
+        "--details"
+      ],
+      "bytes": 1088,
+      "ms": 85.209
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "status",
+        "--unit",
+        "tests/clsdata.prg"
+      ],
+      "bytes": 644,
+      "ms": 62.083
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "dependencies",
+        "--unit",
+        "tests/clsdata.prg"
+      ],
+      "bytes": 572,
+      "ms": 61.685
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "init",
+        "--file",
+        "tests/clsscope.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 229,
+      "ms": 58.131
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "index",
+        "--details"
+      ],
+      "bytes": 1101,
+      "ms": 249.011
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "status",
+        "--unit",
+        "tests/clsscope.prg"
+      ],
+      "bytes": 647,
+      "ms": 61.384
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "dependencies",
+        "--unit",
+        "tests/clsscope.prg"
+      ],
+      "bytes": 810,
+      "ms": 58.16
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "init",
+        "--file",
+        "tests/clsccast.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 229,
+      "ms": 53.956
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "index",
+        "--details"
+      ],
+      "bytes": 1093,
+      "ms": 170.146
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "status",
+        "--unit",
+        "tests/clsccast.prg"
+      ],
+      "bytes": 647,
+      "ms": 56.127
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "dependencies",
+        "--unit",
+        "tests/clsccast.prg"
+      ],
+      "bytes": 810,
+      "ms": 55.479
+    }
+  ],
+  "database_bytes": 23138304
+}

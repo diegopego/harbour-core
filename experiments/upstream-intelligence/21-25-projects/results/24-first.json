@@ -1,0 +1,675 @@
+{
+  "result": {
+    "contrib/hbblink/hbblink.hbp": {
+      "index": {
+        "summary": {
+          "symbols": 68,
+          "functions_and_scopes": 64,
+          "references": 67,
+          "relations": 35,
+          "captures": 0,
+          "dependencies": 4,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 3,
+          "ch_participations": 3,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/contrib/hbblink/blinker.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 68,
+              "references": 67,
+              "scopes": 64,
+              "calls": 35,
+              "captures": 0,
+              "dependencies": 4,
+              "attempts": 2
+            }
+          }
+        ]
+      },
+      "catalog": {
+        "project": "$CORE",
+        "profile": "reserved-blink",
+        "snapshot": 1,
+        "coverage": "partial",
+        "observed": 1,
+        "rows": [
+          {
+            "id": "7ed5b2f4fc34:1:s277",
+            "name": "BLIDBGHAN",
+            "module": 1,
+            "kind": "FUNCTION",
+            "visibility": "public",
+            "site": [
+              "$CORE/contrib/hbblink/blinker.prg",
+              87,
+              10,
+              2822,
+              2831
+            ],
+            "origin": "physical"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 1,
+        "modules": {
+          "1": {
+            "unit": "$CORE/contrib/hbblink/blinker.prg"
+          }
+        },
+        "query_ms": 8.145
+      }
+    },
+    "tests/clsdata.prg": {
+      "index": {
+        "summary": {
+          "symbols": 10,
+          "functions_and_scopes": 11,
+          "references": 27,
+          "relations": 10,
+          "captures": 0,
+          "dependencies": 1,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 0,
+          "ch_participations": 0,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/clsdata.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 10,
+              "references": 27,
+              "scopes": 11,
+              "calls": 10,
+              "captures": 0,
+              "dependencies": 1,
+              "attempts": 0
+            }
+          }
+        ]
+      },
+      "status": {
+        "project": "$CORE",
+        "profile": "reserved-clsdata",
+        "snapshot": 2,
+        "coverage": "partial",
+        "observed": 1,
+        "rows": [
+          {
+            "unit": "$CORE/tests/clsdata.prg",
+            "module": 2,
+            "recipe": "d581d48a0ab26e87ef85cf971593ea6bc1cf5634f3bba86f29cf94802a285437",
+            "state": "accepted"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 1,
+        "modules": {
+          "2": {
+            "unit": "$CORE/tests/clsdata.prg"
+          }
+        },
+        "query_ms": 3.127
+      },
+      "dependencies": {
+        "project": "$CORE",
+        "profile": "reserved-clsdata",
+        "snapshot": 2,
+        "coverage": "partial",
+        "observed": 1,
+        "rows": [
+          {
+            "module": 2,
+            "file": "$CORE/tests/clsdata.prg",
+            "kind": "harbour_input"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 1,
+        "modules": {
+          "2": {
+            "unit": "$CORE/tests/clsdata.prg"
+          }
+        },
+        "query_ms": 3.074
+      }
+    },
+    "tests/clsscope.prg": {
+      "index": {
+        "summary": {
+          "symbols": 14,
+          "functions_and_scopes": 155,
+          "references": 34,
+          "relations": 12,
+          "captures": 0,
+          "dependencies": 3,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 2,
+          "ch_participations": 2,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/clsscope.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 14,
+              "references": 34,
+              "scopes": 155,
+              "calls": 12,
+              "captures": 0,
+              "dependencies": 3,
+              "attempts": 2
+            }
+          }
+        ]
+      },
+      "status": {
+        "project": "$CORE",
+        "profile": "reserved-clsscope",
+        "snapshot": 3,
+        "coverage": "partial",
+        "observed": 1,
+        "rows": [
+          {
+            "unit": "$CORE/tests/clsscope.prg",
+            "module": 3,
+            "recipe": "e4291b3ef36a8a93583dc2567c6bec74894bb86d0a13e90754149028d69d9df9",
+            "state": "accepted"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 1,
+        "modules": {
+          "3": {
+            "unit": "$CORE/tests/clsscope.prg"
+          }
+        },
+        "query_ms": 3.143
+      },
+      "dependencies": {
+        "project": "$CORE",
+        "profile": "reserved-clsscope",
+        "snapshot": 3,
+        "coverage": "partial",
+        "observed": 3,
+        "rows": [
+          {
+            "module": 3,
+            "file": "$CORE/include/hbclass.ch",
+            "kind": "harbour_input"
+          },
+          {
+            "module": 3,
+            "file": "$CORE/include/hboo.ch",
+            "kind": "harbour_input"
+          },
+          {
+            "module": 3,
+            "file": "$CORE/tests/clsscope.prg",
+            "kind": "harbour_input"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 3,
+        "modules": {
+          "3": {
+            "unit": "$CORE/tests/clsscope.prg"
+          }
+        },
+        "query_ms": 3.103
+      }
+    },
+    "tests/clsccast.prg": {
+      "index": {
+        "summary": {
+          "symbols": 3,
+          "functions_and_scopes": 6,
+          "references": 86,
+          "relations": 24,
+          "captures": 0,
+          "dependencies": 3,
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0,
+          "ch_physical": 2,
+          "ch_participations": 2,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "refusal": null,
+        "units": [
+          {
+            "unit": "$CORE/tests/clsccast.prg",
+            "result": "coletada",
+            "counts": {
+              "declarations": 3,
+              "references": 86,
+              "scopes": 6,
+              "calls": 24,
+              "captures": 0,
+              "dependencies": 3,
+              "attempts": 2
+            }
+          }
+        ]
+      },
+      "status": {
+        "project": "$CORE",
+        "profile": "reserved-clsccast",
+        "snapshot": 4,
+        "coverage": "partial",
+        "observed": 1,
+        "rows": [
+          {
+            "unit": "$CORE/tests/clsccast.prg",
+            "module": 4,
+            "recipe": "0eb7dd351983794540b8242b8089a036af4d9c2ec031ad32f9fc0e06d4d83567",
+            "state": "accepted"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 1,
+        "modules": {
+          "4": {
+            "unit": "$CORE/tests/clsccast.prg"
+          }
+        },
+        "query_ms": 3.127
+      },
+      "dependencies": {
+        "project": "$CORE",
+        "profile": "reserved-clsccast",
+        "snapshot": 4,
+        "coverage": "partial",
+        "observed": 3,
+        "rows": [
+          {
+            "module": 4,
+            "file": "$CORE/include/hbclass.ch",
+            "kind": "harbour_input"
+          },
+          {
+            "module": 4,
+            "file": "$CORE/include/hboo.ch",
+            "kind": "harbour_input"
+          },
+          {
+            "module": 4,
+            "file": "$CORE/tests/clsccast.prg",
+            "kind": "harbour_input"
+          }
+        ],
+        "next_offset": null,
+        "state": "current",
+        "summary": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1,
+          "accepted": 1,
+          "refused": 0
+        },
+        "diagnostics": [],
+        "diagnostics_observed": 0,
+        "returned": 3,
+        "modules": {
+          "4": {
+            "unit": "$CORE/tests/clsccast.prg"
+          }
+        },
+        "query_ms": 3.15
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "init",
+        "--hbp",
+        "contrib/hbblink/hbblink.hbp",
+        "--hbmk2",
+        "$CORE/bin/linux/gcc/hbmk2"
+      ],
+      "bytes": 476,
+      "ms": 58.259
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "index",
+        "--details"
+      ],
+      "bytes": 1702,
+      "ms": 139.012
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-blink",
+        "functions",
+        "--name",
+        "BliDbgHan"
+      ],
+      "bytes": 688,
+      "ms": 62.054
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "init",
+        "--file",
+        "tests/clsdata.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 227,
+      "ms": 53.514
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "index",
+        "--details"
+      ],
+      "bytes": 1087,
+      "ms": 81.537
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "status",
+        "--unit",
+        "tests/clsdata.prg"
+      ],
+      "bytes": 641,
+      "ms": 59.724
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsdata",
+        "dependencies",
+        "--unit",
+        "tests/clsdata.prg"
+      ],
+      "bytes": 569,
+      "ms": 57.394
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "init",
+        "--file",
+        "tests/clsscope.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 229,
+      "ms": 55.863
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "index",
+        "--details"
+      ],
+      "bytes": 1101,
+      "ms": 224.8
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "status",
+        "--unit",
+        "tests/clsscope.prg"
+      ],
+      "bytes": 644,
+      "ms": 57.489
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsscope",
+        "dependencies",
+        "--unit",
+        "tests/clsscope.prg"
+      ],
+      "bytes": 805,
+      "ms": 58.879
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "init",
+        "--file",
+        "tests/clsccast.prg",
+        "-I",
+        "include"
+      ],
+      "bytes": 229,
+      "ms": 54.863
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "index",
+        "--details"
+      ],
+      "bytes": 1092,
+      "ms": 173.77
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "status",
+        "--unit",
+        "tests/clsccast.prg"
+      ],
+      "bytes": 644,
+      "ms": 60.656
+    },
+    {
+      "command": [
+        "$AREA/prefix/bin/hbci",
+        "--project",
+        "$CORE",
+        "--state-dir",
+        "$AREA/state",
+        "--profile",
+        "reserved-clsccast",
+        "dependencies",
+        "--unit",
+        "tests/clsccast.prg"
+      ],
+      "bytes": 804,
+      "ms": 57.005
+    }
+  ],
+  "database_bytes": 2035712
+}
