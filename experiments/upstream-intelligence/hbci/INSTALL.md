@@ -1,0 +1,76 @@
+# Instalação de usuário
+
+Compatibilidade demonstrada em Linux x86-64, Python 3.12, SQLite 3.45,
+GCC 13, Bison 3.8, GNU binutils 2.42, GNU Make 4.3, patch 2.7 e Git 2.43.
+O verificador exige Python 3.10, SQLite 3.37, GCC 9, Bison 3, GNU Make 4,
+binutils 2, patch 2 e Git 2 como pisos técnicos. Clang, readelf e ar são
+necessários para o ensaio C opcional. O instalador inspeciona executáveis
+em `/bin:/usr/bin`. A CLI instalada é lançada pelo Python de sistema
+em `/usr/bin/python3`. Nenhuma etapa usa privilégios administrativos.
+
+Forneça um checkout confiável com o objeto oficial
+`4b1fbdf964b8520ccd3a03d710512e50df682f53` e os insumos de compilação
+daquela revisão presentes no filesystem. O mesmo checkout que contém
+o Marco 20 serve quando atende a essa condição.
+
+```bash
+cd /caminho/para/harbour-core
+CORE=$PWD
+LAB="$CORE/experiments/upstream-intelligence/hbci"
+PREFIX="$HOME/.local"
+python3 -B "$LAB/install.py" check --compiler-source "$CORE"
+python3 -B "$LAB/install.py" install --prefix "$PREFIX" --compiler-source "$CORE"
+"$PREFIX/bin/hbci" version
+"$PREFIX/bin/hbci" doctor
+```
+
+A instalação cria `PREFIX/lib/hbci/` e `PREFIX/bin/hbci`. O instalador
+protege um executável alheio com o mesmo nome. Uma reinstalação idêntica
+reutiliza o release. Para atualizar, execute o instalador da versão nova
+com o mesmo prefixo. A ativação troca o link `current` atomicamente.
+Releases antigos ficam disponíveis até a desinstalação. Atualize o índice
+de cada perfil depois de trocar a instalação. A atividade histórica
+continua vinculada à instalação e à receita da coleta.
+
+A CLI mantém os dados em `${XDG_DATA_HOME:-$HOME/.local/share}/hbci`,
+com um subdiretório identificado pela raiz canônica do projeto. Passe
+`--state-dir /caminho/externo` para controlar essa base. Perfis do mesmo
+projeto compartilham SQLite e isolam as gerações por receita. Use o mesmo
+`--state-dir` em todos os comandos daquele índice. A CLI inclui o caminho
+absoluto na identidade do checkout. Se mover a raiz, inicialize um índice
+no novo caminho. Perfis Make exigem as regras e configuração verificadas
+da revisão oficial. Perfis diretos recebem caminhos e opções do operador
+e descrevem o resultado observado pelo compilador instalado.
+
+```bash
+HBCI="$PREFIX/bin/hbci"
+"$HBCI" --project "$CORE" --profile core init --make core
+"$HBCI" --project "$CORE" --profile core index
+"$HBCI" --project "$CORE" --profile core status
+"$HBCI" --project "$CORE" --profile core update
+"$HBCI" --project "$CORE" doctor --integrity
+```
+
+Após rever a história que deseja manter, `prune --keep 3` retém três
+snapshots por perfil, remove gerações órfãs e compacta o banco.
+`rebuild --replace-index` prepara um índice novo para o perfil selecionado
+antes de substituir o banco inteiro do projeto. Todos os perfis
+configurados continuam disponíveis para indexação. Reserve espaço para
+dois índices durante a reconstrução. Compile e consulte novamente os
+perfis após a substituição. Interrupções abruptas podem deixar artefatos
+órfãos na área privada. O descarte de gerações remove seus produtos C.
+O cache persistente de receitas Make e os releases instalados são
+distintos desse histórico.
+
+```bash
+"$HBCI" --project "$CORE" prune --keep 3
+# Após autorizar a substituição da história do projeto
+"$HBCI" --project "$CORE" --profile core rebuild --replace-index
+python3 -B "$LAB/install.py" uninstall --prefix "$PREFIX"
+```
+
+A desinstalação remove o lançador registrado e os releases pertencentes
+ao prefixo. Os dados do projeto armazenados na base externa têm vida
+própria e ficam disponíveis para uma instalação posterior. O código da
+versão instalada pode ser distribuído por cópia do diretório permanente hbci
+e a construção recebe o checkout oficial separadamente.

@@ -1,0 +1,500 @@
+"""Validate the observer stream and project its native identities."""
+from bisect import bisect_right
+from collections import Counter
+import errno
+import os
+
+from build import sha
+
+
+class Rejected(ValueError):
+    pass
+
+
+def require(test, message):
+    if not test:
+        raise Rejected(message)
+
+
+def text(encoded):
+    return bytes.fromhex(encoded).decode("utf-8")
+
+
+def checksum(payload):
+    state = 2166136261
+    for value in payload:
+        state = ((state ^ value) * 16777619) & 0xffffffff
+    return f"{state:08x}"
+
+
+def absolute(cwd, path):
+    require(path and "\x00" not in path, "caminho nativo inválido")
+    return os.path.join(cwd, path)
+
+
+def decode(payload, run, recipe, status):
+    lines = payload.splitlines(keepends=True)
+    require(len(lines) >= 3 and all(line.endswith(b"\n") for line in lines), "fluxo truncado")
+    footer = lines[-1].decode("ascii").strip().split("\t")
+    require(footer == ["end", str(len(lines) - 1), checksum(b"".join(lines[:-1])), str(status)],
+            "fim, contagem, checksum ou status incompatível")
+    require(lines[0] == f"begin\t3\t{run}\tcompiler-prg\n".encode(), "versão, início ou execução incompatível")
+
+    ids, origin_graph = set(), {}
+    documents, tokens, owners, variables, expressions = {}, {}, {}, {}, {}
+    references, live, modules, emissions, reports = [], set(), [], [], []
+    captures, open_captures, symbols, calls, rewrites = {}, set(), {}, [], {}
+    block_gaps, messages, table_slots, function_refs = [], [], set(), {}
+    open_owners, open_vars, pursued, outside = set(), set(), set(), {}
+    include_paths, defines, misses, configs = [], [], [], []
+    counters = Counter()
+    widths = {"file": 9, "bytes": 3, "close": 1, "miss": 2, "include-path": 1,
+              "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 4, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
+              "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
+              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
+
+    def new(value):
+        number = int(value)
+        require(number > 0 and number not in ids, "ID nativo duplicado")
+        ids.add(number)
+        return number
+
+    def ancestor(parent, child):
+        while child and child != parent:
+            child = owners[child]["parent"]
+        return child == parent
+
+    for raw in lines[1:-1]:
+        kind, *fields = raw[:-1].decode("ascii").split("\t")
+        require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
+        counters[kind] += 1
+        if kind == "file":
+            entry = new(fields[0])
+            path = absolute(recipe["cwd"], text(fields[1]))
+            stamp = list(map(int, fields[2:]))
+            documents[entry] = dict(path=path, stamp=stamp, data=bytearray(), closed=False)
+        elif kind == "bytes":
+            entry, offset = map(int, fields[:2])
+            doc = documents[entry]
+            chunk = bytes.fromhex(fields[2])
+            require(not doc["closed"] and offset == len(doc["data"]) and 0 < len(chunk) <= 1024,
+                    "fragmento de arquivo fora de sequência")
+            doc["data"].extend(chunk)
+        elif kind == "close":
+            doc = documents[int(fields[0])]
+            require(not doc["closed"] and len(doc["data"]) == doc["stamp"][2],
+                    "fechamento de arquivo incompatível")
+            doc["closed"] = True
+            doc["lines"] = [-1, *(i for i, b in enumerate(doc["data"]) if b == 10)]
+        elif kind == "miss":
+            path, error = absolute(recipe["cwd"], text(fields[0])), int(fields[1])
+            require(error in (errno.ENOENT, errno.ENOTDIR), "abertura do PP sem prova de ausência")
+            misses.append(dict(path=path, errno=error))
+        elif kind == "include-path":
+            include_paths.append(absolute(recipe["cwd"], text(fields[0])))
+        elif kind == "define":
+            defines.append([text(fields[0]), text(fields[1])])
+        elif kind == "config":
+            configs.append(list(map(int, fields)))
+        elif kind == "module":
+            modules.append(absolute(recipe["cwd"], text(fields[0])))
+        elif kind == "pp-leaf":
+            entry, file_id, offset = new(fields[0]), int(fields[1]), int(fields[2])
+            raw_bytes = bytes.fromhex(fields[3])
+            require(file_id in documents and offset >= 0 and raw_bytes,
+                    "fragmento do PP incompatível")
+            origin_graph[entry] = dict(kind="physical", source=file_id, offset=offset, bytes=fields[3])
+        elif kind == "pp-step":
+            entry, left, right = new(fields[0]), int(fields[2]), int(fields[3])
+            step = fields[1]
+            require(step in ("argument", "literal", "define", "translate", "command", "join") and
+                    all(not child or child in origin_graph for child in (left, right)) and
+                    (step not in ("argument", "literal") or not right), "aresta de origem do PP incompatível")
+            origin_graph[entry] = dict(kind=step, inputs=[left or None, right or None])
+        elif kind == "token":
+            entry = new(fields[0])
+            file_id, offset = map(int, fields[1:3])
+            origin = bytes.fromhex(fields[3])
+            lineage = int(fields[5])
+            require(not lineage or lineage in origin_graph, "trilha de origem pendente")
+            if file_id:
+                require(file_id in documents and offset >= 0 and origin, "origem pendente")
+                require(origin_graph.get(lineage) ==
+                        dict(kind="physical", source=file_id, offset=offset, bytes=fields[3]),
+                        "bytes da origem incompatíveis com a revisão")
+            else:
+                require(offset == -1 and not origin, "origem indireta incompatível")
+            tokens[entry] = (file_id, offset, origin, bytes.fromhex(fields[4]), lineage)
+        elif kind == "owner":
+            entry = new(fields[0])
+            parent, site = map(int, fields[1:3])
+            category = fields[3]
+            require((not parent or parent in open_owners) and (not site or site in tokens) and
+                    category in ("MODULE", "IMPLICIT", "BLOCK") and
+                    (category == "BLOCK" or not (parent or site)), "proprietário incompatível")
+            owners[entry] = dict(parent=parent or None, token=site or None,
+                                 category=category, name=text(fields[4]), static=None)
+            open_owners.add(entry)
+        elif kind == "routine":
+            entry, token = map(int, fields[:2])
+            category, static, name, visibility = fields[2:]
+            require(entry in open_owners and owners[entry]["category"] == "IMPLICIT" and
+                    (not token or token in tokens) and static in ("0", "1") and
+                    category in ("FUNCTION", "PROCEDURE") and
+                    visibility in ("static", "public", "init", "exit"), "rotina incompatível")
+            owners[entry].update(token=token or None, category=category, static=bool(int(static)),
+                                 name=text(name), visibility=visibility)
+        elif kind == "owner-end":
+            entry = int(fields[0])
+            require(entry in open_owners, "fim de proprietário incompatível")
+            open_owners.remove(entry)
+        elif kind == "decl":
+            entry, owner, token, slot = new(fields[0]), *map(int, fields[1:4])
+            category = fields[4]
+            require(owner in open_owners and token in tokens and slot > 0 and
+                    category in ("PARAMETER", "LOCAL", "BLOCK_PARAMETER", "FUNCTION_STATIC", "MODULE_STATIC"), "declaração pendente ou incompatível")
+            variables[entry] = (owner, token, slot, category)
+            open_vars.add(entry)
+        elif kind == "decl-end":
+            entry = int(fields[0])
+            require(entry in open_vars, "fim de declaração incompatível")
+            open_vars.remove(entry)
+        elif kind == "expr":
+            entry, owner, token = new(fields[0]), *map(int, fields[1:])
+            require((not owner or owner in open_owners) and token in tokens, "expressão pendente")
+            expressions[entry] = (owner, token)
+            live.add(entry)
+        elif kind == "retire":
+            entry = int(fields[0])
+            require(entry in live, "fim de expressão incompatível")
+            live.remove(entry)
+        elif kind == "outside":
+            expression, scope = map(int, fields)
+            require(expression in live, "resolução fora do recorte sem expressão viva")
+            outside.setdefault(expression, Counter())[scope] += 1
+        elif kind == "rewrite":
+            left, read = map(int, fields)
+            require(left in live and read in live and left != read and left not in rewrites and
+                    tokens[expressions[left][1]][3] == tokens[expressions[read][1]][3],
+                    "reescrita nativa incompatível")
+            rewrites[left] = read
+        elif kind == "capture":
+            entry = new(fields[0])
+            holder, target, slot = map(int, fields[1:])
+            require(holder in open_owners and owners[holder]["category"] == "BLOCK" and
+                    target in open_vars and slot < 0 and variables[target][3] in ("LOCAL", "PARAMETER") and
+                    ancestor(variables[target][0], holder),
+                    "descritor de captura incompatível")
+            captures[entry] = dict(identity=entry, holder=holder, target=target, slot=slot, emitted_slot=None)
+            open_captures.add(entry)
+        elif kind == "capture-slot":
+            entry, slot = map(int, fields)
+            require(entry in open_captures and captures[entry]["emitted_slot"] is None and slot > 0,
+                    "slot emitido de captura incompatível")
+            captures[entry]["emitted_slot"] = slot
+        elif kind == "block-gap":
+            entry = int(fields[0])
+            require(not entry or entry in tokens, "origem de bloco pendente")
+            block_gaps.append(entry)
+        elif kind == "capture-end":
+            entry = int(fields[0])
+            require(entry in open_captures, "fim de captura incompatível")
+            open_captures.remove(entry)
+        elif kind == "bind":
+            expression, target, slot = map(int, fields[:3])
+            frame, capture, scope = map(int, fields[5:])
+            _, token = expressions[expression]
+            require(expression in live and target in open_vars and frame in open_owners and
+                    fields[3] in ("R", "W", "A", "I", "U", "M") and
+                    fields[4] in ("R", "W", "A", "M", "Q"), "vínculo pendente ou incompatível")
+            owner, _, declared_slot, category = variables[target]
+            if scope == 1:
+                require(capture in open_captures and captures[capture]["target"] == target and
+                        captures[capture]["slot"] == slot and ancestor(captures[capture]["holder"], frame), "seletor de captura incompatível")
+            elif scope == 2:
+                require(not capture and (owner, declared_slot) == (frame, slot) and
+                        category in ("PARAMETER", "LOCAL", "BLOCK_PARAMETER"), "slot local incompatível")
+            else:
+                require(not capture and scope in (16, 48) and slot > 0 and
+                        category in ("FUNCTION_STATIC", "MODULE_STATIC"), "seletor STATIC incompatível")
+            references.append((target, token, fields[3], fields[4], frame, capture))
+            pursued.add(expression)
+            if expression in rewrites:
+                require(fields[3] in ("W", "I"), "reescrita sem papel de destino")
+                read = rewrites[expression]
+                references.append((target, expressions[read][1], "R", "redução", frame, capture))
+                pursued.add(read)
+        elif kind == "symbol":
+            entry = new(fields[0])
+            symbols[entry] = dict(name=text(fields[1]), closed=False)
+        elif kind == "table-slot":
+            entry, slot, deferred, local = map(int, fields)
+            symbol = symbols[entry]
+            require(not symbol["closed"] and "slot" not in symbol and slot >= 0 and
+                    slot not in table_slots and deferred in (0, 1) and local in (0, 1), "slot de tabela incompatível")
+            table_slots.add(slot)
+            symbol.update(slot=slot, deferred=bool(deferred), local=bool(local))
+        elif kind == "message":
+            owner, slot, explicit = map(int, fields[:3])
+            name = text(fields[3])
+            token, reference = map(int, fields[4:6])
+            require(owner in open_owners and 0 <= slot <= 65535 and explicit in (0, 1) and
+                    (bool(name) or slot == 65535) and (not token or token in tokens) and
+                    (not reference or reference in live), "seleção de mensagem incompatível")
+            messages.append(dict(owner=owner, slot=slot if name else None, name=name or None,
+                                 explicit_receiver=bool(explicit), dynamic_target=None,
+                                 token=token, reference=reference, argument=bytes.fromhex(fields[6]).decode("utf-8", "replace") or None))
+        elif kind == "symbol-end":
+            entry, target, has_native = map(int, fields)
+            symbol = symbols[entry]
+            require(not symbol["closed"] and has_native in (0, 1) and
+                    (not target or (has_native and target in open_owners and
+                     owners[target]["category"] in ("FUNCTION", "PROCEDURE"))),
+                    "associação de símbolo incompatível")
+            symbol.update(target=target or None, has_native=bool(has_native), closed=True)
+        elif kind == "invoke":
+            expression, symbol, frame = map(int, fields[:3])
+            require(expression in live and symbol in symbols and not symbols[symbol]["closed"] and
+                    frame in open_owners and fields[3] in ("C", "F"), "chamada pendente ou incompatível")
+            calls.append((expressions[expression][1], frame, symbol, fields[3]))
+            if fields[3] == "F":
+                function_refs.setdefault(expression, set()).add(symbol)
+            pursued.add(expression)
+        elif kind == "emit":
+            emissions.append(list(map(int, fields)))
+        elif kind == "result":
+            reports.append(list(map(int, fields)))
+
+    require(not (live or open_owners or open_vars or open_captures or
+                 any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
+    require(status == 0 and reports == [[0, 0]], "compilação inválida")
+    require(emissions == [[0, recipe["mode"]]], "modalidade de emissão incompatível")
+    require(len(configs) == 1 and configs[0][:3] == recipe.get("effective_config", [1, 1, 0]), "opções efetivas incompatíveis")
+    require([os.path.normpath(path) for path in include_paths] == recipe["includes"],
+            "ordem efetiva de includes incompatível")
+    require(defines == [(item + ("=" if "=" not in item else "")).split("=", 1)
+                        for item in recipe["defines"]], "defines efetivos incompatíveis")
+    require(modules == [recipe["unit"]], "fora do recorte de um módulo PRG")
+    require(any(doc["path"] == modules[0] for doc in documents.values()), "PRG sem abertura observada")
+
+    for node in origin_graph.values():
+        if node["kind"] == "physical":
+            doc = documents[node.pop("source")]
+            begin = node.pop("offset")
+            raw_bytes = bytes.fromhex(node["bytes"])
+            end = begin + len(raw_bytes)
+            require(doc["data"][begin:end] == raw_bytes, "bytes da origem incompatíveis com a revisão")
+            line = bisect_right(doc["lines"], begin - 1)
+            node.update(file=doc["path"], line=line, column=begin - doc["lines"][line - 1],
+                        interval=[begin, end])
+
+    def location(token):
+        file_id, begin, origin, name, _ = tokens[token]
+        if not file_id:
+            return None
+        doc = documents[file_id]
+        end = begin + len(origin)
+        require(doc["data"][begin:end] == origin, "bytes da origem incompatíveis com a revisão")
+        if origin.upper() != name.upper():
+            return None
+        line = bisect_right(doc["lines"], begin - 1)
+        return dict(file=doc["path"], line=line, column=begin - doc["lines"][line - 1],
+                    start=begin, end=end, name=name.decode("ascii", errors="backslashreplace").upper())
+
+    def point_key(point):
+        return point["file"], point["start"], point["end"]
+
+    gaps = Counter()
+    positions = {}
+    incomplete = []
+    roots = set()
+
+    def indirect(kind, token, **fact):
+        if not token:
+            return
+        _, _, _, name, lineage = tokens[token]
+        if lineage:
+            roots.add(lineage)
+        incomplete.append(dict(kind=kind, name=name.decode("ascii", errors="backslashreplace"), origin=lineage or None, **fact))
+
+    def gap(reason, point=None):
+        gaps[reason] += 1
+        if point:
+            key = (*point_key(point), reason)
+            positions[key] = dict(point, reason=reason)
+
+    for token in block_gaps:
+        gap("quadro nativo sem confirmação do proprietário lexical", location(token) if token else None)
+
+    declarations, usage, initials = {}, {}, Counter()
+    for identity, (owner, token, _, category) in variables.items():
+        point = location(token)
+        if point:
+            declarations[identity] = dict(point, owner=owners[owner]["name"] or "{|…|}", owner_id=owner, identity=identity,
+                                          category=category, initialization=None)
+        else:
+            gap("declaração sem origem física")
+            indirect("declaração", token, target=identity, owner=owner, category=category)
+
+    for expression, (_, token) in expressions.items():
+        point = location(token)
+        if not point:
+            gap("expressão sem origem física")
+        if expression in outside:
+            gap("resolução fora do recorte", point)
+        elif expression not in pursued:
+            gap("expressão sem resolução observada", point)
+
+    at_point = {}
+    for identity, point in declarations.items():
+        at_point.setdefault(point_key(point), set()).add((identity, "declaração"))
+    for target, token, role, emitted, owner, capture in references:
+        point = location(token)
+        if not point:
+            indirect("uso", token, target=target, owner=owner, role="RW" if role == "M" else role,
+                     native_event=emitted, capture=capture or None)
+            continue
+        if target not in declarations:
+            gap("declaração alvo sem origem física", point)
+            indirect("uso", token, target=target, owner=owner, role="RW" if role == "M" else role,
+                     position=point, native_event=emitted, capture=capture or None)
+            continue
+        decl = declarations[target]
+        require(point["name"] == decl["name"], "assinatura nativa incompatível")
+        if role == "I":
+            require(decl["category"] in ("LOCAL", "MODULE_STATIC", "FUNCTION_STATIC") and point_key(decl) == point_key(point),
+                    "inicialização sem declaração correspondente")
+            initials[target] += 1
+            continue
+        key = point_key(point)
+        at_point.setdefault(key, set()).add((target, "uso"))
+        entry = usage.setdefault((target, *key), dict(point, identity=target, owner_id=owner,
+                                                        events=Counter(), native_events=Counter(), captures=set()))
+        if entry["owner_id"] != owner:
+            gap("proprietário ambíguo", point)
+            at_point[key].add((owner, "proprietário divergente"))
+        if capture:
+            entry["captures"].add(capture)
+        entry["events"][role] += 1
+        entry["native_events"][emitted] += 1
+
+    scopes = {}
+    for identity, frame in owners.items():
+        point = location(frame["token"]) if frame["token"] else None
+        if point:
+            at_point.setdefault(point_key(point), set()).add((identity, "escopo"))
+        elif frame["category"] in ("FUNCTION", "PROCEDURE", "BLOCK"):
+            gap("escopo sem origem física")
+            indirect("escopo", frame["token"], target=identity, owner=frame["parent"],
+                     category=frame["category"])
+        scopes[identity] = dict(frame, identity=identity, position=point)
+
+    invocations = {}
+    for token, frame, native_symbol, role in calls:
+        point = location(token)
+        target = symbols[native_symbol]["target"]
+        if not point:
+            indirect("call" if role == "C" else "function_ref", token,
+                     target=target, owner=frame, symbol=native_symbol)
+            continue
+        key = point_key(point)
+        at_point.setdefault(key, set()).add((native_symbol, frame, role))
+        entry = invocations.setdefault(key, dict(point, owner_id=frame, symbol=native_symbol,
+                                                 target=target, kind="call" if role == "C" else "function_ref",
+                                                 name=symbols[native_symbol]["name"], events=0))
+        entry["events"] += 1
+
+    # These positions locate the native rewrite trigger. A trigger need
+    # not have the same spelling, scope or meaning as any expansion result.
+    for root in roots:
+        queue, seen = [root], set()
+        while queue:
+            origin = queue.pop()
+            if not origin or origin in seen:
+                continue
+            seen.add(origin)
+            node = origin_graph[origin]
+            if node["kind"] == "physical":
+                continue
+            left, right = node["inputs"]
+            if node["kind"] in ("define", "translate", "command") and right:
+                trigger = origin_graph[right]
+                if trigger["kind"] == "physical":
+                    start, end = trigger["interval"]
+                    gap("origem expandida sem intervalo semântico único",
+                        dict(file=trigger["file"], line=trigger["line"], column=trigger["column"],
+                             start=start, end=end))
+            queue.extend((left, right))
+
+    ambiguous = {key for key, entries in at_point.items() if len(entries) > 1}
+    conflicting = {key[:3] for key in positions if key[3] == "resolução fora do recorte"}
+    for key in (conflicting & at_point.keys()) | ambiguous:
+        ambiguous.add(key)
+        file, start, end = key
+        location_row = next(doc for doc in documents.values() if doc["path"] == file)
+        line = bisect_right(location_row["lines"], start - 1)
+        gap("origem ambígua", dict(file=file, start=start, end=end, line=line,
+                                  column=start - location_row["lines"][line - 1]))
+
+    for identity, entry in list(declarations.items()):
+        if point_key(entry) in ambiguous:
+            del declarations[identity]
+        elif initials[identity]:
+            entry["initialization"] = initials[identity]
+    for key, entry in list(usage.items()):
+        if point_key(entry) in ambiguous or entry["identity"] not in declarations:
+            if point_key(entry) not in ambiguous:
+                gap("declaração alvo ambígua", entry)
+            del usage[key]
+            continue
+        roles = set(entry["events"])
+        entry["access"] = ("RW" if "M" in roles and roles <= {"M", "R", "W"} else
+                           "".join(sorted(roles)) if roles <= {"R", "W"} or roles == {"A"} else "U")
+        entry["captures"] = sorted(entry["captures"])
+        if entry["access"] == "U":
+            gap("papel de acesso indeterminado")
+
+    for frame in scopes.values():
+        if frame["position"] and point_key(frame["position"]) in ambiguous:
+            frame["position"] = None
+        frame.pop("token")
+    for key in ambiguous:
+        invocations.pop(key, None)
+    retained_captures = [entry for entry in captures.values() if entry["target"] in declarations]
+
+    dependencies = {}
+    require(not ({doc["path"] for doc in documents.values()} & {miss["path"] for miss in misses}),
+            "o mesmo caminho mudou de disponibilidade durante a coleta")
+    for doc in documents.values():
+        stored = dict(path=doc["path"], stamp=doc["stamp"], sha256=sha(doc["data"]))
+        require(dependencies.setdefault(doc["path"], stored) == stored, "revisões misturadas em aberturas do PP")
+    evidence = dict(counts=dict(counters), emissions=emissions, include_paths=include_paths,
+                    defines=defines, config=configs[0], standard="regras padrão embutidas", attempts=misses,
+                    gaps=dict(gaps), outside_scopes=dict(sum(outside.values(), Counter())))
+    evidence["symbols"] = symbols
+    for message in messages:
+        token = message.pop("token")
+        reference = message.pop("reference")
+        message["site"] = location(token) if token else None
+        message["origin"] = (tokens[token][-1] or None) if token else None
+        if message["origin"]:
+            roots.add(message["origin"])
+        refs = function_refs.get(reference, set())
+        if len(refs) == 1:
+            selected, = refs
+            message["reference"] = dict(symbol=selected, target=symbols[selected]["target"])
+        else:
+            message["reference"] = None
+    evidence["messages"] = messages
+    evidence["incomplete_origins"] = incomplete
+    needed = {}
+    while roots:
+        node = roots.pop()
+        if node not in needed:
+            needed[node] = origin_graph[node]
+            roots.update(child for child in needed[node].get("inputs", []) if child)
+    evidence["origin_graph"] = needed
+    return dict(declarations=declarations, references=list(usage.values()),
+                dependencies=list(dependencies.values()), evidence=evidence, gaps=list(positions.values()),
+                scopes=list(scopes.values()), invocations=list(invocations.values()),
+                captures=retained_captures)
