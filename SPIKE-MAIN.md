@@ -1,10 +1,9 @@
-# Especificação executável · HBCI 26–30
+# Especificação executável · HBCI 31–35
 
-Base aprovada: `057e5291fcbcbbc1d7535937130f6ce1f75e6078` em
-`experiment/hbci-21-25-projects`. Publicação autorizada apenas para
-`experiment/hbci-26-30-preprocessor` em `diegopego/harbour-core`.
-Evidências em `experiments/upstream-intelligence/26-30-preprocessor/`.
-`HBCI-CONSOLIDACAO.md` integra o histórico do ciclo por autorização de Diego.
+Base aprovada `17c01c3fd8d48580b06b60c7ec2acbdff333a677` em
+`experiment/hbci-26-30-preprocessor`. Publicação autorizada apenas para
+`experiment/hbci-31-35-semantics` em `diegopego/harbour-core`.
+Evidências em `experiments/upstream-intelligence/31-35-semantics/`.
 
 ## Base e organização permanente
 
@@ -35,58 +34,50 @@ Antes de ajustar o mecanismo, fixe exemplos com expectativas independentes, coor
 
 Use os gabaritos para medir separadamente vínculos corretos, falsos positivos, omissões, abstenções, duplicações e erros de papel. Para cada evolução relevante mostre pelo menos uma resposta correta e um limite real da CLI. Se não houver evidência para uma conclusão, devolva motivo e próximo comando seguro. Uma lista vazia não comprova ausência global. Nenhuma etapa promete refatoração automática segura.
 
-# Ciclo 2 · Pré-processador e proveniência
+# Ciclo 3 · Semântica de aplicações Harbour
 
-Pergunta de revisão — O Codex consegue explicar de onde surgiu um identificador e quais usos de uma regra mudariam com a edição de um CH?
+Pergunta de revisão — Quais vínculos de classes, variáveis e dados o compilador consegue provar? Em quais pontos o Codex deve investigar a execução?
 
-### 26 · Dependências contextualizadas de headers
+### 31 · Catálogo de classes e membros
 
-Estenda o índice com inclusões diretas e transitivas, entradas repetidas, ordem, arquivos homônimos, ausências relevantes e perfil ativo. Aproveite os eventos reais do PP. Mostre a cadeia de inclusão mais curta e as demais sob demanda.
+Integre origem do PP, construção de classe, declaração, implementação, visibilidade e código de instalação observado. Mantenha identidades diferentes para o seletor e a rotina gerada. Diferencie classe declarada, referência ao construtor e evidência de execução. Cubra ao menos duas famílias de código além das fixtures.
 
-**Aceite.** Dois projetos reais e uma fixture com nomes iguais em diretórios distintos. Criação de CH prioritário, remoção e troca de ordem devem alterar o resultado sem contaminar outro perfil. Mostre um caso de inclusão repetida e o limite do que foi observado.
+**Aceite.** Navegue em ambos os sentidos entre declaração e implementação de um método em tgetlist.prg e em outra classe independente. Distinga mensagens homônimas de classes distintas. Registre o que só é candidato.
 
-### 27 · Linha do tempo das regras
+### 32 · Herança, mensagens e candidatos
 
-Instrumente o ciclo de vida de definições, remoções, redefinições e escopos efetivamente suportados pelo PP oficial. Selecione casos reais no inventário. Identifique por evento a regra ativa em determinada ocorrência e as transições que justificam a escolha.
+Investigue a evidência nativa disponível sobre classes base, métodos herdados, sobreposições, acessores e receptores. Modele relacionamentos observáveis, preserve incerteza e associe justificativa a cada candidato. Não implemente uma segunda regra de despacho.
 
-**Aceite.** Mesma grafia ligada a regras diferentes em pontos diferentes, com pelo menos uma redefinição e uma remoção. Confronte com produtos oficiais PPO/PPT quando aplicável. Não associe uma regra globalmente apenas por nome.
+**Aceite.** Controle com método herdado, sobrescrito e duas classes com o mesmo seletor. Compare receptor de origem demonstrável com receptor desconhecido. Uma mensagem dinâmica não pode virar destino definitivo por haver uma única candidata no índice.
 
-### 28 · Comandos, traduções e identificadores compostos
+### 33 · Escopos dinâmicos e acesso a variáveis
 
-Siga #command, #xcommand, #translate e #xtranslate conforme recursos encontrados. Represente gatilho, partes literais, parâmetros capturados, concatenação, expansões encadeadas e multiplicidade de resultados. Preserve a relação entre origem, entidade semântica e ponto onde uma edição teria efeito.
+Mapeie decisões oficiais sobre MEMVAR, PRIVATE, PUBLIC, PARAMETERS e identificadores ambíguos. Distinga declaração, qualificação explícita, resolução de compilação e valor determinado em execução. Inclua endereçamento, passagem de referência e colisão com LOCAL ou STATIC quando aceitos.
 
-**Aceite.** Um comando real e um controle original que gerem chamadas sem a grafia da função no PRG. Prove origem composta de pelo menos um símbolo e trate sem ambiguidade expansão de um para muitos e de muitos para um. Não invente um intervalo físico único.
+**Aceite.** Gabaritos independentes em testes do repositório e fixtures próprias com mesma grafia em diferentes escopos. Demonstre uma decisão estática e uma abstenção por dependência dinâmica. Preserve a regressão de parâmetros formais, capturas e homônimos.
 
-### 29 · Consultas inversas e impacto de edição de CH
+### 34 · Campos, aliases e áreas de trabalho
 
-Ofereça pela CLI consultas de origem e consumidores de uma regra específica. Separe arquivos que incluem o header, expansões de fato observadas e chamadas resultantes. Faça paginação estável. Mostre diferenças entre duas configurações sem executar ramos inativos como se fossem ativos.
+Investigue FIELD, acessos qualificados, aliases expressos por nomes ou expressões e operações de banco expandidas pelo PP. Relacione ocorrências a operações demonstradas no compilador. Separe dependência de nome de campo, alias e área efetivamente selecionada. Não abra bases do operador.
 
-**Aceite.** Altere uma regra em fixture consumida por três unidades, uma delas com ramo inativo. Compare relacionamentos antes e depois, conserve o snapshot anterior e explique cada invalidação. Distinga impacto possível de impacto observado.
+**Aceite.** Mesmo campo em dois aliases, um acesso dinâmico e um comando expandido em projeto real. Consulte por campo e por alias sem afirmar qual DBF ou registro está ativo sem prova. Dê coordenadas e evidências disponíveis.
 
-### 30 · Validação do PP em bibliotecas independentes
+### 35 · Estudos completos de manutenção
 
-Congele a implementação e confronte-a com famílias reservadas de contrib, utils e tests, incluindo hbclass.ch quando pertinente. Valide integridade de posições em arquivos com tabs, CRLF, caracteres multibyte e finais de linha distintos. Use coordenadas em bytes base 1. Teste contenção do tamanho de respostas longas.
+Selecione pelo menos três problemas de manutenção em projetos distintos entre Core, biblioteca, utilitário e testes. Inclua uma mudança de método, uma de variável e uma de campo ou comando. Gere relatório pré-edição, execute uma edição equivalente em fixture temporária, reindexe e compare. Não aplique refatoração aos originais.
 
-**Aceite.** Regressão das etapas 21–29, matriz por construção e perfil, exemplos de consulta e diagnóstico de origens perdidas. Inclua reprodução que parte de um uso gerado e chega à regra real. Publique e pare antes da etapa 31.
+**Aceite.** Demonstre pela CLI instalada quais referências foram confirmadas, quais são candidatas e quais decisões ainda exigem revisão humana. Reserve um caso novo após congelar o mecanismo. Registre custos e omissões. Publique e pare antes da etapa 36.
 
 ## Ajustes da revisão Astra
 
-- Medir novamente o lote contrib com os mesmos denominadores e a mesma reserva.
-  Investigar xhb.hbc, gtwvg.hbc, hbct.hbp, hbtip.hbp e hbhttpd.hbp.
-  Distinguir plataforma, ambiente, limite do HBCI, restrição de execução e
-  projetos nativos. Investigar planejamento oficial sem ações, plugins ou
-  comandos de projeto e sem duplicar a linguagem do hbmk2.
-- Usar encqp.prg e seu `#pragma -gc3` para distinguir modo solicitado,
-  configuração inicial, transição no fonte e emissão observada. Validar
-  a paridade ou conservar recusa com diagnóstico preciso.
-- Fixar regressão de `? ft_GCD( 6, 9 )` e do controle em LOCAL.
-  Testar saída, condição, retorno, argumentos, blocos, comandos, traduções e
-  expansões em cadeia. Expor evidência semântica sem intervalo único sem
-  aumentar a contagem de ocorrências físicas.
-- Selecionar combinações de HBCI-CONSOLIDACAO.md, inclusive passagem por
-  referência em regra de CH. Editar apenas fixtures privadas e comparar
-  impacto. Preservar evidências aproveitáveis em estudos de argumentos,
-  retornos e chamadas. Tipos, contratos e Ciclo 3 ficam para futura revisão.
+- Reproduzir separadamente a bateria histórica de 18 receitas e adaptar seus controles ao observador corrente. Identificar e registrar hashes dos componentes e preservar todos os controles do Ciclo 2.
+- Reaproveitar proveniência do PP em classes, herança e membros. Investigar clsicast, clsdata, clsscope, tgetlist, hbclass.ch, contrib e casos independentes. Tratar instalação, receptores, SELF, SUPER, acessores e caminhos de herança como evidência com limites explícitos.
+- Separar ocorrência física, multiplicidade de expansões, origens compostas, operação sem intervalo editável e decisão sem posição. Usar DOUBLE e CLASS como controles.
+- Usar a matriz de escopos de HBCI-CONSOLIDACAO.md. Incluir parâmetros, codeblocks, capturas, argumentos omitidos, referência e variádicos como controles de fronteira.
+- Observar FIELD, aliases, áreas e MEMVAR via decisões oficiais do compilador, incluindo acesso calculado e comandos do PP. Trabalhar sem bases reais.
+- Preservar evidência útil para futuras análises de fluxo, efeitos, tipos e contratos dentro do escopo atual.
+- Isolar três estudos reais de edição e verificar separadamente vínculo, compilação e comportamento.
+- Medir eventos, coleta, ingestão, consultas e banco em recorte comparável. Preservar admissibilidade e controles de hbmk2 e conferir referência de 226 PRGs em 301.
 
 ## Formato do relatório a cada cinco etapas
 
