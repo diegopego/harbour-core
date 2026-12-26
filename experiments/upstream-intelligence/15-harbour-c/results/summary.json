@@ -1,0 +1,941 @@
+{
+  "controls": {
+    "deferida": "sem_referencia_elf_externa",
+    "integridade": "integridade_dos_resultados",
+    "invalida": "unidade_invalida",
+    "local": "sem_referencia_elf_externa",
+    "mapa": "mapa_ausente",
+    "perfil": "perfil_desconhecido_ou_ambiguo",
+    "revisao": "revisao_divergente",
+    "sem_provedor": "ligacao_sem_executavel",
+    "troca": "rastreio_inconsistente",
+    "unidade": "unidade_desconhecida"
+  },
+  "coverage": {
+    "bridge.prg": {
+      "com_definicao": 3,
+      "com_elf": 9,
+      "com_tabela": 9,
+      "ocorrencias": 10,
+      "states": {
+        "expressao_reduzida": 1,
+        "sem_definicao_local_comprovada": 9
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "deferred.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 1,
+      "ocorrencias": 1,
+      "states": {
+        "sem_definicao_local_comprovada": 1
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "direct.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 0,
+      "ocorrencias": 13,
+      "states": {
+        "declaracao_local_comprovada": 10,
+        "objeto_reescrito_na_construcao": 1,
+        "sem_definicao_local_comprovada": 2
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "driver.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 0,
+      "ocorrencias": 0,
+      "states": {},
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "invalid.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 0,
+      "ocorrencias": 1,
+      "states": {
+        "unidade_invalida_ou_sem_paridade": 1
+      },
+      "statuses": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      }
+    },
+    "local.prg": {
+      "com_definicao": 0,
+      "com_elf": 1,
+      "com_tabela": 1,
+      "ocorrencias": 1,
+      "states": {
+        "declaracao_local_comprovada": 1
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "minimal.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 0,
+      "ocorrencias": 10,
+      "states": {
+        "declaracao_local_comprovada": 4,
+        "sem_definicao_local_comprovada": 6
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "src/rtl/alert.prg": {
+      "com_definicao": 4,
+      "com_elf": 40,
+      "com_tabela": 40,
+      "ocorrencias": 43,
+      "states": {
+        "expressao_reduzida": 3,
+        "sem_definicao_local_comprovada": 40
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    },
+    "src/rtl/dbedit.prg": {
+      "com_definicao": 0,
+      "com_elf": 0,
+      "com_tabela": 0,
+      "ocorrencias": 106,
+      "states": {
+        "declaracao_local_comprovada": 5,
+        "objeto_reescrito_na_construcao": 3,
+        "sem_definicao_local_comprovada": 98
+      },
+      "statuses": {
+        "A": 0,
+        "B": 0,
+        "C": 0
+      }
+    }
+  },
+  "gold": [
+    {
+      "evidence": {
+        "c_line": 43,
+        "expression": 7,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 115,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 227,
+          "kind": "R_X86_64_64",
+          "offset": 176,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62832,
+          "archive": "libobserved.a",
+          "archive_sha256": "61d7adf3d489cbb79c4a226c88f27fa35b02a4a79dbf793f630daac58405ddd7",
+          "caller": "alert.o",
+          "contribution": [
+            62832,
+            286,
+            "libobserved.a(colorind.o)"
+          ],
+          "map": true,
+          "member": "colorind.o",
+          "object_sha256": "8b5b9c83f5e7ac109cf215051499796ccb0757efb1ea77bf360a4db50711a4ff",
+          "provider": "libobserved.a(colorind.o)",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 5
+      },
+      "expected": {
+        "build": "alert",
+        "kind": "expressao",
+        "line": 49,
+        "owner": "ALERT",
+        "position": [
+          57,
+          21
+        ],
+        "source": "src/rtl/colorind.c",
+        "symbol": "HB_FUN_HB_COLORINDEX",
+        "unit": "src/rtl/alert.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 51,
+        "expression": 17,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 241,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 235,
+          "kind": "R_X86_64_64",
+          "offset": 432,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 64080,
+          "archive": "libobserved.a",
+          "archive_sha256": "61d7adf3d489cbb79c4a226c88f27fa35b02a4a79dbf793f630daac58405ddd7",
+          "caller": "alert.o",
+          "contribution": [
+            63120,
+            1481,
+            "libobserved.a(gtfunc.o)"
+          ],
+          "map": true,
+          "member": "gtfunc.o",
+          "object_sha256": "de09825262b034dd55465132bbf7e606bd50760a57bf41a36750ec0314c568f9",
+          "provider": "libobserved.a(gtfunc.o)",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 13
+      },
+      "expected": {
+        "build": "alert",
+        "kind": "expressao",
+        "line": 114,
+        "owner": "ALERT",
+        "position": [
+          80,
+          11
+        ],
+        "source": "src/rtl/gtfunc.c",
+        "symbol": "HB_FUN_HB_GTALERT",
+        "unit": "src/rtl/alert.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 43,
+        "expression": 33,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 463,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 227,
+          "kind": "R_X86_64_64",
+          "offset": 176,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62832,
+          "archive": "libobserved.a",
+          "archive_sha256": "61d7adf3d489cbb79c4a226c88f27fa35b02a4a79dbf793f630daac58405ddd7",
+          "caller": "alert.o",
+          "contribution": [
+            62832,
+            286,
+            "libobserved.a(colorind.o)"
+          ],
+          "map": true,
+          "member": "colorind.o",
+          "object_sha256": "8b5b9c83f5e7ac109cf215051499796ccb0757efb1ea77bf360a4db50711a4ff",
+          "provider": "libobserved.a(colorind.o)",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 5
+      },
+      "expected": {
+        "build": "alert",
+        "kind": "expressao",
+        "line": 49,
+        "owner": "HB_ALERT",
+        "position": [
+          130,
+          21
+        ],
+        "source": "src/rtl/colorind.c",
+        "symbol": "HB_FUN_HB_COLORINDEX",
+        "unit": "src/rtl/alert.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 51,
+        "expression": 43,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 589,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 235,
+          "kind": "R_X86_64_64",
+          "offset": 432,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 64080,
+          "archive": "libobserved.a",
+          "archive_sha256": "61d7adf3d489cbb79c4a226c88f27fa35b02a4a79dbf793f630daac58405ddd7",
+          "caller": "alert.o",
+          "contribution": [
+            63120,
+            1481,
+            "libobserved.a(gtfunc.o)"
+          ],
+          "map": true,
+          "member": "gtfunc.o",
+          "object_sha256": "de09825262b034dd55465132bbf7e606bd50760a57bf41a36750ec0314c568f9",
+          "provider": "libobserved.a(gtfunc.o)",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 13
+      },
+      "expected": {
+        "build": "alert",
+        "kind": "expressao",
+        "line": 114,
+        "owner": "HB_ALERT",
+        "position": [
+          153,
+          11
+        ],
+        "source": "src/rtl/gtfunc.c",
+        "symbol": "HB_FUN_HB_GTALERT",
+        "unit": "src/rtl/alert.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 2,
+        "op": [
+          "HB_P_PUSHSYMNEAR"
+        ],
+        "pp": 10,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-a.a",
+          "archive_sha256": "eade6d0d43b64bd16dfe09b9958c3e3c86cd61fd20114b3b178b4f4643a0ce30",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-a.a(provider-a.o)"
+          ],
+          "map": true,
+          "member": "provider-a.o",
+          "object_sha256": "173407113d6d7da43250641637058cb9f4c4b06dd340875731f547e83ba72312",
+          "provider": "libchoice-a.a(provider-a.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "a",
+        "kind": "referencia",
+        "line": 8,
+        "owner": "MAIN",
+        "position": [
+          2,
+          21
+        ],
+        "source": "provider-a.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 3,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 22,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-a.a",
+          "archive_sha256": "eade6d0d43b64bd16dfe09b9958c3e3c86cd61fd20114b3b178b4f4643a0ce30",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-a.a(provider-a.o)"
+          ],
+          "map": true,
+          "member": "provider-a.o",
+          "object_sha256": "173407113d6d7da43250641637058cb9f4c4b06dd340875731f547e83ba72312",
+          "provider": "libchoice-a.a(provider-a.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "a",
+        "kind": "expressao",
+        "line": 8,
+        "owner": "MAIN",
+        "position": [
+          4,
+          21
+        ],
+        "source": "provider-a.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 5,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 31,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-a.a",
+          "archive_sha256": "eade6d0d43b64bd16dfe09b9958c3e3c86cd61fd20114b3b178b4f4643a0ce30",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-a.a(provider-a.o)"
+          ],
+          "map": true,
+          "member": "provider-a.o",
+          "object_sha256": "173407113d6d7da43250641637058cb9f4c4b06dd340875731f547e83ba72312",
+          "provider": "libchoice-a.a(provider-a.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "a",
+        "kind": "expressao",
+        "line": 8,
+        "owner": "MAIN",
+        "position": [
+          5,
+          21
+        ],
+        "source": "provider-a.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 2,
+        "op": [
+          "HB_P_PUSHSYMNEAR"
+        ],
+        "pp": 10,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-b.a",
+          "archive_sha256": "3f66430442d11468f979d0f49508677992f10336d228ca4cb8dbd6837e9d287d",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-b.a(provider-b.o)"
+          ],
+          "map": true,
+          "member": "provider-b.o",
+          "object_sha256": "01a957e20faf09d92146604f61b88230c8ee0633ccbc1b22e004f62ab439e55c",
+          "provider": "libchoice-b.a(provider-b.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "b",
+        "kind": "referencia",
+        "line": 3,
+        "owner": "MAIN",
+        "position": [
+          2,
+          21
+        ],
+        "source": "provider-b.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 3,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 22,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-b.a",
+          "archive_sha256": "3f66430442d11468f979d0f49508677992f10336d228ca4cb8dbd6837e9d287d",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-b.a(provider-b.o)"
+          ],
+          "map": true,
+          "member": "provider-b.o",
+          "object_sha256": "01a957e20faf09d92146604f61b88230c8ee0633ccbc1b22e004f62ab439e55c",
+          "provider": "libchoice-b.a(provider-b.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "b",
+        "kind": "expressao",
+        "line": 3,
+        "owner": "MAIN",
+        "position": [
+          4,
+          21
+        ],
+        "source": "provider-b.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    },
+    {
+      "evidence": {
+        "c_line": 24,
+        "expression": 5,
+        "op": [
+          "HB_P_FUNCTIONSHORT"
+        ],
+        "pp": 31,
+        "reason": null,
+        "relocation": {
+          "addend": 0,
+          "index": 191,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "target": ".data.rel"
+        },
+        "selection": {
+          "address": 62944,
+          "archive": "libchoice-b.a",
+          "archive_sha256": "3f66430442d11468f979d0f49508677992f10336d228ca4cb8dbd6837e9d287d",
+          "caller": "bridge.o",
+          "contribution": [
+            62944,
+            14,
+            "libchoice-b.a(provider-b.o)"
+          ],
+          "map": true,
+          "member": "provider-b.o",
+          "object_sha256": "01a957e20faf09d92146604f61b88230c8ee0633ccbc1b22e004f62ab439e55c",
+          "provider": "libchoice-b.a(provider-b.o)",
+          "symbol": "HB_FUN_BRIDGEPROBE",
+          "trace_definition": true,
+          "trace_reference": true
+        },
+        "slot": 1
+      },
+      "expected": {
+        "build": "b",
+        "kind": "expressao",
+        "line": 3,
+        "owner": "MAIN",
+        "position": [
+          5,
+          21
+        ],
+        "source": "provider-b.c",
+        "symbol": "HB_FUN_BRIDGEPROBE",
+        "unit": "bridge.prg"
+      },
+      "verdicts": {
+        "definicao": "acerto",
+        "elf": "acerto",
+        "link": "acerto",
+        "ocorrencia": "acerto",
+        "tabela": "acerto"
+      }
+    }
+  ],
+  "internal": {
+    "gtdriver": {
+      "defined_in_object": null,
+      "name": "hb_gtAlert",
+      "relocations": [
+        {
+          "addend": -4,
+          "index": 193,
+          "kind": "R_X86_64_PLT32",
+          "offset": 1124,
+          "section": ".rela.text",
+          "symbol": "hb_gtAlert",
+          "target": ".text"
+        }
+      ],
+      "site": {
+        "column": 14,
+        "line": 116,
+        "range": [
+          3943,
+          3953
+        ]
+      },
+      "type": "int (PHB_ITEM, PHB_ITEM, int, int, double)"
+    },
+    "helper": {
+      "defined_in_object": null,
+      "name": "sentinel",
+      "relocations": [],
+      "site": {
+        "column": 14,
+        "line": 10,
+        "range": [
+          110,
+          118
+        ]
+      },
+      "type": "HB_LONG (void)"
+    },
+    "link": {
+      "address": 526272,
+      "archive": "<checkout>/lib/linux/gcc/libhbrtl.a",
+      "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+      "caller": "libobserved.a(gtfunc.o)",
+      "contribution": [
+        520176,
+        7230,
+        "<checkout>/lib/linux/gcc/libhbrtl.a(gtapi.o)"
+      ],
+      "map": true,
+      "member": "gtapi.o",
+      "object_sha256": "dcadfccd51c5ca5e46c9fbdd11cdf5e2f232201235885886b4c4b760129d7331",
+      "provider": "<checkout>/lib/linux/gcc/libhbrtl.a(gtapi.o)",
+      "symbol": "hb_gtAlert",
+      "trace_definition": true,
+      "trace_reference": true
+    }
+  },
+  "inverse": [
+    {
+      "build": "alert",
+      "counts": {
+        "chamadas": 2,
+        "declaracoes_c_gerado": 1,
+        "declaracoes_harbour": 0,
+        "definicoes_c": 1,
+        "referencias": 0
+      },
+      "line": 49,
+      "source": "src/rtl/colorind.c"
+    },
+    {
+      "build": "alert",
+      "counts": {
+        "chamadas": 2,
+        "declaracoes_c_gerado": 1,
+        "declaracoes_harbour": 0,
+        "definicoes_c": 1,
+        "referencias": 0
+      },
+      "line": 114,
+      "source": "src/rtl/gtfunc.c"
+    },
+    {
+      "build": "a",
+      "counts": {
+        "chamadas": 2,
+        "declaracoes_c_gerado": 1,
+        "declaracoes_harbour": 0,
+        "definicoes_c": 1,
+        "referencias": 1
+      },
+      "line": 8,
+      "source": "experiments/upstream-intelligence/15-harbour-c/fixtures/provider-a.c"
+    }
+  ],
+  "links": {
+    "a": {
+      "execution": {
+        "gt": "STD",
+        "status": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": "151/151/S/909\n"
+      },
+      "selected": [
+        "HB_FUN_BRIDGEPROBE"
+      ],
+      "status": 0
+    },
+    "adiada": {
+      "execution": null,
+      "selected": [],
+      "status": 0
+    },
+    "alert": {
+      "execution": null,
+      "selected": [
+        "HB_FUN_HB_COLORINDEX",
+        "HB_FUN_HB_GTALERT",
+        "hb_gtAlert",
+        "hb_gtColorToN",
+        "hb_param",
+        "hb_parc",
+        "hb_parnd",
+        "hb_parni",
+        "hb_retc_null",
+        "hb_retclen",
+        "hb_retni"
+      ],
+      "status": 0
+    },
+    "ausente": {
+      "execution": null,
+      "selected": [],
+      "status": 1
+    },
+    "b": {
+      "execution": {
+        "gt": "STD",
+        "status": 0,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": "252/252/S/909\n"
+      },
+      "selected": [
+        "HB_FUN_BRIDGEPROBE"
+      ],
+      "status": 0
+    }
+  },
+  "regressions": {
+    "message": true,
+    "skipped": true,
+    "target": true
+  },
+  "scores": {
+    "definicao": {
+      "abstencao": 0,
+      "acerto": 10,
+      "desconhecido": 0,
+      "erro": 0,
+      "extra": 0,
+      "omissao": 0
+    },
+    "elf": {
+      "abstencao": 0,
+      "acerto": 10,
+      "desconhecido": 0,
+      "erro": 0,
+      "extra": 0,
+      "omissao": 0
+    },
+    "link": {
+      "abstencao": 0,
+      "acerto": 10,
+      "desconhecido": 0,
+      "erro": 0,
+      "extra": 0,
+      "omissao": 0
+    },
+    "ocorrencia": {
+      "abstencao": 0,
+      "acerto": 10,
+      "desconhecido": 0,
+      "erro": 0,
+      "extra": 0,
+      "omissao": 0
+    },
+    "tabela": {
+      "abstencao": 0,
+      "acerto": 10,
+      "desconhecido": 0,
+      "erro": 0,
+      "extra": 0,
+      "omissao": 0
+    }
+  }
+}
