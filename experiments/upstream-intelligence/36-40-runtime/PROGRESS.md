@@ -21,3 +21,7 @@ Pergunta: quais fases são observáveis com APIs públicas e marcadores da fixtu
 ### Resultado 36–37
 
 Implementação inicial em 27e30fc3cd. O controle instalado em `results/link.json` encontrou Alert sem fontes C manuais, selecionou dois archives em ordens diferentes com o mesmo PRG, provou C embutido nos quatro modos e preservou o histórico após novo header prioritário. A ausência de provedor deixou o link sem seleção. Primeira tentativa do reprodutor errou a raiz do checkout. A seguinte passou nos quatro modos e recusou Alert sem a receita Make. Corrigidos os dois parâmetros. A configuração Make/RTL é necessária para reproduzir o perfil deste controle.
+
+### Resultado inicial 38
+
+Commit anterior 7a4dd13845. Fixture original revisada linha a linha. A primeira execução terminou com código 0, capturas 34/35/35, macro 12/13/14, PRIVATE 7 e operação NVALUE no controle negativo. Repetir pela CLI instalada com o controle adicional HB_MACROBLOCK e hashes de fonte virtual.
