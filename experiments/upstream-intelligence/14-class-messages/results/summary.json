@@ -1,0 +1,809 @@
+{
+  "core": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+  "cases": [
+    {
+      "unit": "minimal.prg",
+      "profile": "original",
+      "revision": "84f933e8a1b8b1eadf59e824f3b169dd59ee934670b544a5f9333cbd01cd358b",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 13,
+        "expressions": 13,
+        "data_members": 1,
+        "receiver_expressions": 13,
+        "symbols": 10,
+        "operations": 13,
+        "operations_confirmed": 13,
+        "method_references": 2,
+        "installations_observed": 2,
+        "installations_proven": 2,
+        "gaps": {},
+        "receiver_without_physical_origin": 1
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "dispatch.prg",
+      "profile": "original",
+      "revision": "8836a01ae143638cd5b00d6a73bd976f8d8671480635ee8bee1587b7df73ec97",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 22,
+        "expressions": 22,
+        "data_members": 0,
+        "receiver_expressions": 22,
+        "symbols": 7,
+        "operations": 22,
+        "operations_confirmed": 22,
+        "method_references": 4,
+        "installations_observed": 4,
+        "installations_proven": 4,
+        "gaps": {},
+        "receiver_without_physical_origin": 4
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "kinds.prg",
+      "profile": "original",
+      "revision": "ea5fe4319eb2986b21cb7c05abcdcdfdd75543eddccad8d99fe820ba47597539",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 8,
+        "expressions": 9,
+        "data_members": 0,
+        "receiver_expressions": 9,
+        "symbols": 7,
+        "operations": 9,
+        "operations_confirmed": 9,
+        "method_references": 1,
+        "installations_observed": 1,
+        "installations_proven": 1,
+        "gaps": {
+          "eval": 1
+        },
+        "receiver_without_physical_origin": 1
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "invalid.prg",
+      "profile": "original",
+      "revision": "8baea96837b7da81ca314c24d47e7cf9c5d7f548a56d71daa1e5f39acd351f45",
+      "valid": false,
+      "counts": {
+        "physical_occurrences": 1,
+        "expressions": 1,
+        "data_members": 0,
+        "receiver_expressions": 1,
+        "symbols": 1,
+        "operations": 1,
+        "operations_confirmed": 0,
+        "method_references": 0,
+        "installations_observed": 0,
+        "installations_proven": 0,
+        "gaps": {},
+        "receiver_without_physical_origin": 0
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "dispatch.prg",
+      "profile": "editado",
+      "revision": "4f7b61193823d07ba97e4caf48122c8935dff95f4d5d6339273ac1f7503d477e",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 22,
+        "expressions": 22,
+        "data_members": 0,
+        "receiver_expressions": 22,
+        "symbols": 7,
+        "operations": 22,
+        "operations_confirmed": 22,
+        "method_references": 4,
+        "installations_observed": 4,
+        "installations_proven": 4,
+        "gaps": {},
+        "receiver_without_physical_origin": 4
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "src/rtl/tgetlist.prg",
+      "profile": "original",
+      "revision": "c2f6d3fa3230ac9fe99c08066ea0e26e9fae3bb82aa7d726dd5f93a1cbabbfdd",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 558,
+        "expressions": 564,
+        "data_members": 21,
+        "receiver_expressions": 564,
+        "symbols": 130,
+        "operations": 564,
+        "operations_confirmed": 564,
+        "method_references": 31,
+        "installations_observed": 31,
+        "installations_proven": 31,
+        "gaps": {
+          "eval": 6
+        },
+        "receiver_without_physical_origin": 21
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "src/rtl/tgetlist.prg",
+      "profile": "sem-c53",
+      "revision": "c2f6d3fa3230ac9fe99c08066ea0e26e9fae3bb82aa7d726dd5f93a1cbabbfdd",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 248,
+        "expressions": 252,
+        "data_members": 21,
+        "receiver_expressions": 252,
+        "symbols": 93,
+        "operations": 252,
+        "operations_confirmed": 252,
+        "method_references": 23,
+        "installations_observed": 23,
+        "installations_proven": 23,
+        "gaps": {
+          "eval": 4
+        },
+        "receiver_without_physical_origin": 10
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    },
+    {
+      "unit": "src/rtl/dbedit.prg",
+      "profile": "original",
+      "revision": "30e387064a62e7e35e97a0a0f8a951978ece728bb97a11ecafb910ff6be92d66",
+      "valid": true,
+      "counts": {
+        "physical_occurrences": 46,
+        "expressions": 49,
+        "data_members": 0,
+        "receiver_expressions": 49,
+        "symbols": 34,
+        "operations": 49,
+        "operations_confirmed": 49,
+        "method_references": 0,
+        "installations_observed": 0,
+        "installations_proven": 0,
+        "gaps": {
+          "eval": 3
+        },
+        "receiver_without_physical_origin": 6
+      },
+      "parity": {
+        "A/B": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "A/C": {
+          "status": true,
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true
+        },
+        "B/C": {
+          "stdout": true,
+          "stderr": true,
+          "ppo": true,
+          "ppt": true,
+          "c": true,
+          "status": true
+        }
+      },
+      "B_equals_C": {
+        "returns": true,
+        "native": true,
+        "variables": true,
+        "static": true,
+        "capture": true,
+        "braces": true,
+        "calls": true,
+        "origins_without_allocator_reuse": true
+      }
+    }
+  ],
+  "evaluation": {
+    "scores": {
+      "minimal.prg original": {
+        "counts": {
+          "acerto": 3,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 16,
+            "column": 6,
+            "state": "acerto",
+            "expressions": [
+              42
+            ]
+          },
+          {
+            "line": 16,
+            "column": 16,
+            "state": "acerto",
+            "expressions": [
+              44
+            ]
+          },
+          {
+            "line": 16,
+            "column": 24,
+            "state": "acerto",
+            "expressions": [
+              46
+            ]
+          }
+        ]
+      },
+      "dispatch.prg original": {
+        "counts": {
+          "acerto": 2,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 8,
+            "column": 13,
+            "state": "acerto",
+            "expressions": [
+              4
+            ]
+          },
+          {
+            "line": 27,
+            "column": 13,
+            "state": "acerto",
+            "expressions": [
+              82
+            ]
+          }
+        ]
+      },
+      "dispatch.prg editado": {
+        "counts": {
+          "acerto": 2,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 8,
+            "column": 13,
+            "state": "acerto",
+            "expressions": [
+              4
+            ]
+          },
+          {
+            "line": 27,
+            "column": 13,
+            "state": "acerto",
+            "expressions": [
+              82
+            ]
+          }
+        ]
+      },
+      "kinds.prg original": {
+        "counts": {
+          "acerto": 2,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 6,
+            "column": 49,
+            "state": "acerto",
+            "expressions": [
+              2
+            ]
+          },
+          {
+            "line": 2,
+            "column": 39,
+            "state": "acerto",
+            "expressions": [
+              4
+            ]
+          }
+        ]
+      },
+      "src/rtl/tgetlist.prg original": {
+        "counts": {
+          "acerto": 5,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 163,
+            "column": 6,
+            "state": "acerto",
+            "expressions": [
+              351
+            ]
+          },
+          {
+            "line": 163,
+            "column": 16,
+            "state": "acerto",
+            "expressions": [
+              353
+            ]
+          },
+          {
+            "line": 206,
+            "column": 9,
+            "state": "acerto",
+            "expressions": [
+              397
+            ]
+          },
+          {
+            "line": 206,
+            "column": 19,
+            "state": "acerto",
+            "expressions": [
+              399
+            ]
+          },
+          {
+            "line": 206,
+            "column": 29,
+            "state": "acerto",
+            "expressions": [
+              401
+            ]
+          }
+        ]
+      },
+      "src/rtl/tgetlist.prg sem-c53": {
+        "counts": {
+          "acerto": 5,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 184,
+            "column": 6,
+            "state": "acerto",
+            "expressions": [
+              308
+            ]
+          },
+          {
+            "line": 184,
+            "column": 16,
+            "state": "acerto",
+            "expressions": [
+              310
+            ]
+          },
+          {
+            "line": 206,
+            "column": 9,
+            "state": "acerto",
+            "expressions": [
+              337
+            ]
+          },
+          {
+            "line": 206,
+            "column": 19,
+            "state": "acerto",
+            "expressions": [
+              339
+            ]
+          },
+          {
+            "line": 206,
+            "column": 29,
+            "state": "acerto",
+            "expressions": [
+              341
+            ]
+          }
+        ]
+      },
+      "src/rtl/dbedit.prg original": {
+        "counts": {
+          "acerto": 1,
+          "erro": 0,
+          "extra": 0,
+          "falta": 0,
+          "abstencao": 0
+        },
+        "sites": [
+          {
+            "line": 97,
+            "column": 12,
+            "state": "acerto",
+            "expressions": [
+              13
+            ]
+          }
+        ]
+      }
+    },
+    "inactive_original": 184,
+    "inactive_without_c53": 163,
+    "nested": {
+      "minimal": {
+        "physical": [
+          42,
+          44,
+          46
+        ],
+        "operation_order": [
+          11,
+          12,
+          13
+        ],
+        "receivers": [
+          43,
+          45,
+          47
+        ]
+      },
+      "tgetlist": {
+        "physical": [
+          397,
+          399,
+          401
+        ],
+        "operation_order": [
+          79,
+          80,
+          81
+        ],
+        "receivers": [
+          398,
+          400,
+          402
+        ]
+      }
+    },
+    "readmodal_regression": 2,
+    "dispatch_implementations": {
+      "original": {
+        "LeftBox": 6,
+        "RightBox": 8,
+        "ChildBox": 9
+      },
+      "editado": {
+        "LeftBox": 6,
+        "RightBox": 8,
+        "ChildBox": 9
+      }
+    },
+    "mutations": {
+      "swapped": [
+        "cadeia_insuficiente",
+        "cadeia_insuficiente"
+      ],
+      "removed": "cadeia_insuficiente",
+      "cli": {
+        "incompatible_revision": "revisao_incompativel",
+        "missing_profile": "perfil_ausente_ou_ambiguo",
+        "missing_edge": "dados_incompletos_ou_alterados",
+        "invalid_unit": "unidade_invalida_ou_sem_paridade",
+        "wrong_homonym_revision": "revisao_incompativel"
+      }
+    }
+  },
+  "execution": {
+    "minimal": {
+      "stdout": "         3",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "build_status": 0,
+      "verified_A_path": true
+    },
+    "dispatch": {
+      "stdout": "L R C C",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "build_status": 0,
+      "verified_A_path": true
+    },
+    "dispatch_editado": {
+      "stdout": "X R C C",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "build_status": 0,
+      "verified_A_path": true
+    },
+    "kinds": {
+      "stdout": "        11         12 M M",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 0,
+      "build_status": 0,
+      "verified_A_path": true
+    }
+  }
+}

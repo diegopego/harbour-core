@@ -1,0 +1,82 @@
+--- a/hbmain.c
++++ b/hbmain.c
+@@ -38,6 +38,7 @@
+ #include "native.inc"
+ #include "bindings.inc"
+ #include "calls.inc"
++#include "messages.inc"
+ 
+ static HB_BOOL hb_compRegisterFunc( HB_COMP_DECL, PHB_HFUNC pFunc, HB_BOOL fError,
+                                     unsigned long add, const char * site );
+@@ -2744,7 +2745,8 @@
+    bIsObject is HB_FALSE if we are sending a message to an object specified
+    with WITH OBJECT statement.
+  */
+-void hb_compGenMessage( const char * szMsgName, HB_BOOL bIsObject, HB_COMP_DECL )
++static void up14_gen_message( const char * szMsgName, HB_BOOL bIsObject, HB_COMP_DECL,
++                              PHB_EXPR expr, HB_BOOL setter )
+ {
+    HB_USHORT wSym;
+    PHB_HSYMBOL pSym;
+@@ -2755,6 +2757,8 @@
+       if( ! pSym )  /* the symbol was not found on the symbol table */
+          pSym = hb_compSymbolAdd( HB_COMP_PARAM, szMsgName, &wSym, HB_SYM_MSGNAME );
+       pSym->cScope |= HB_FS_MESSAGE;
++      up14_selection( HB_COMP_PARAM, expr, pSym, setter,
++                      bIsObject ? "HB_P_MESSAGE" : "HB_P_WITHOBJECTMESSAGE" );
+       if( bIsObject )
+          hb_compGenPCode3( HB_P_MESSAGE, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
+       else
+@@ -2763,6 +2767,7 @@
+    else
+    {
+       wSym = 0xFFFF;
++      up14_selection( HB_COMP_PARAM, expr, NULL, setter, "HB_P_WITHOBJECTMESSAGE" );
+       hb_compGenPCode3( HB_P_WITHOBJECTMESSAGE, HB_LOBYTE( wSym ), HB_HIBYTE( wSym ), HB_COMP_PARAM );
+    }
+ 
+@@ -2775,7 +2780,7 @@
+    }
+ }
+ 
+-void hb_compGenMessageData( const char * szMsg, HB_BOOL bIsObject, HB_COMP_DECL ) /* generates an underscore-symbol name for a data assignment */
++static void up14_gen_data( const char * szMsg, HB_BOOL bIsObject, HB_COMP_DECL, PHB_EXPR expr ) /* generates an underscore-symbol name for a data assignment */
+ {
+    char szResult[ HB_SYMBOL_NAME_LEN + 1 ];
+    int iLen = ( int ) strlen( szMsg );
+@@ -2786,7 +2791,26 @@
+    memcpy( szResult + 1, szMsg, iLen );
+    szResult[ iLen + 1 ] = '\0';
+ 
+-   hb_compGenMessage( hb_compIdentifierNew( HB_COMP_PARAM, szResult, HB_IDENT_COPY ), bIsObject, HB_COMP_PARAM );
++   up14_gen_message( hb_compIdentifierNew( HB_COMP_PARAM, szResult, HB_IDENT_COPY ),
++                     bIsObject, HB_COMP_PARAM, expr, HB_TRUE );
++}
++
++void hb_compGenMessage( const char * szMsg, HB_BOOL object, HB_COMP_DECL )
++{
++   up14_gen_message( szMsg, object, HB_COMP_PARAM, NULL, HB_FALSE );
++}
++
++void hb_compGenMessageData( const char * szMsg, HB_BOOL object, HB_COMP_DECL )
++{
++   up14_gen_data( szMsg, object, HB_COMP_PARAM, NULL );
++}
++
++void up14_message( HB_COMP_DECL, PHB_EXPR expr, HB_BOOL object, HB_BOOL setter )
++{
++   if( setter )
++      up14_gen_data( expr->value.asMessage.szMessage, object, HB_COMP_PARAM, expr );
++   else
++      up14_gen_message( expr->value.asMessage.szMessage, object, HB_COMP_PARAM, expr, HB_FALSE );
+ }
+ 
+ static void hb_compCheckEarlyMacroEval( HB_COMP_DECL, const char * szVarName, int iScope )
+@@ -4131,6 +4155,7 @@
+ void hb_compCompileEnd( HB_COMP_DECL )
+ {
+    up13_final( HB_COMP_PARAM );
++   up14_end_symbols();
+    if( HB_COMP_PARAM->pFileName )
+    {
+       hb_xfree( HB_COMP_PARAM->pFileName );

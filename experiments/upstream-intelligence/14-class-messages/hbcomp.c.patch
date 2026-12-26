@@ -1,0 +1,10 @@
+--- a/hbcomp.c
++++ b/hbcomp.c
+@@ -68,6 +68,7 @@
+ 
+ static void hb_compExprDealloc( HB_COMP_DECL, PHB_EXPR pExpr )
+ {
++   up14_forget( pExpr );
+    up13_end_expr( pExpr );
+    if( HB_COMP_PARAM->pExprLst )
+    {

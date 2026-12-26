@@ -1,0 +1,44 @@
+--- a/harbour.y
++++ b/harbour.y
+@@ -581,7 +581,7 @@
+ /* Literal string value
+  */
+ LiteralValue : LITERAL        {
+-                                 $$ = hb_compExprNewString( $1.string, $1.length, $1.dealloc, HB_COMP_PARAM );
++                                 $$ = up14_site( hb_compExprNewString( $1.string, $1.length, $1.dealloc, HB_COMP_PARAM ), @1.first, @1.last );
+                                  $1.dealloc = HB_FALSE;
+                               }
+              ;
+@@ -765,9 +765,9 @@
+                 ;
+ /* function call
+  */
+-FunIdentCall: IdentName '(' ArgList ')'   { $$ = up13_syntax( HB_COMP_PARAM,
++FunIdentCall: IdentName '(' ArgList ')'   { $$ = up14_call_result( HB_COMP_PARAM, up13_syntax( HB_COMP_PARAM,
+                                                 hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ),
+-                                                @1.first == @1.last ? @1.first : 0 ); }
++                                                @1.first == @1.last ? @1.first : 0 ) ); }
+             ;
+ 
+ FunCall     : FunIdentCall
+@@ -802,16 +802,16 @@
+ 
+ /* Object's instance variable
+  */
+-ObjectData  : LeftExpression ':' SendId   { $$ = hb_compCheckMethod( HB_COMP_PARAM, hb_compExprNewMethodObject( $3, $1 ) ); }
+-            | ObjectRef ':' SendId        { $$ = hb_compExprNewMethodObject( $3, $1 ); }
++ObjectData  : LeftExpression ':' SendId   { $$ = hb_compCheckMethod( HB_COMP_PARAM, up14_receiver( hb_compExprNewMethodObject( $3, $1 ), @1.first, @1.last ) ); }
++            | ObjectRef ':' SendId        { $$ = up14_receiver( hb_compExprNewMethodObject( $3, $1 ), @1.first, @1.last ); }
+             | ':' SendId                  {  if( HB_COMP_PARAM->functions.pLast->wWithObjectCnt == 0 )
+                                                 hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_WITHOBJECT, NULL, NULL );
+                                              $$ = $2;
+                                           }
+             ;
+ 
+-SendId      : IdentName      { $$ = hb_compExprNewSend( $1, HB_COMP_PARAM ); }
+-            | MacroAny       { $$ = hb_compExprNewMacroSend( $1, HB_COMP_PARAM ); }
++SendId      : IdentName      { $$ = up14_send( HB_COMP_PARAM, hb_compExprNewSend( $1, HB_COMP_PARAM ), @1.first == @1.last ? @1.first : 0, "selector" ); }
++            | MacroAny       { $$ = up14_send( HB_COMP_PARAM, hb_compExprNewMacroSend( $1, HB_COMP_PARAM ), 0, "macro" ); }
+             ;
+ 
+ ObjectRef   : '(' '@' IdentName ')'       { $$ = hb_compExprNewVarRef( $3, HB_COMP_PARAM ); }

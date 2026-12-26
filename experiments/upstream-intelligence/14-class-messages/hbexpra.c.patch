@@ -1,0 +1,10 @@
+--- a/hbexpra.c
++++ b/hbexpra.c
+@@ -231,6 +231,7 @@
+ #if ! defined( HB_MACRO_SUPPORT )
+          /* force reduction */
+          pEval->nLength = 1;
++         up14_eval( HB_COMP_PARAM, pEval );
+ #endif
+          pParms->value.asList.pExprList = NULL;
+          HB_COMP_EXPR_FREE( pParms );

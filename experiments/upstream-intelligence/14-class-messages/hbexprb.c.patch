@@ -1,0 +1,179 @@
+--- a/hbexprb.c
++++ b/hbexprb.c
+@@ -1358,6 +1358,9 @@
+                       */
+                      PHB_EXPR pNew = HB_COMP_EXPR_NEW( HB_ET_NONE );
+                      memcpy( pNew, pExpr, sizeof( HB_EXPR ) );
++#ifndef HB_MACRO_SUPPORT
++                     up14_copy( pNew, pExpr );
++#endif
+                      /* This will suppress releasing of memory occupied by components of
+                       * the expression - we have just copied them into the new expression.
+                       * This method is simpler then traversing the list and releasing all
+@@ -2102,6 +2105,9 @@
+                               HB_COMP_EXPR_FREE( pCount );
+                         }
+                         memcpy( pSelf, pArg, sizeof( HB_EXPR ) );
++#ifndef HB_MACRO_SUPPORT
++                     up14_copy( pSelf, pArg );
++#endif
+                         /* free pArg expression body but without freeing its subexpressions */
+                         HB_COMP_EXPR_CLEAR( pArg );
+                      }
+@@ -2737,6 +2743,14 @@
+    return pSelf;
+ }
+ 
++#ifdef HB_MACRO_SUPPORT
++#define UP14_OP( expr, role, op, count ) ( op )
++#define UP14_MSG( expr, generator, name, object, setter ) HB_GEN_FUNC2( generator, name, object )
++#else
++#define UP14_OP( expr, role, op, count ) up14_operation( HB_COMP_PARAM, expr, role, #op, op, count )
++#define UP14_MSG( expr, generator, name, object, setter ) up14_message( HB_COMP_PARAM, expr, object, setter )
++#endif
++
+ static HB_EXPR_FUNC( hb_compExprUseSend )
+ {
+    switch( iMessage )
+@@ -2774,20 +2788,20 @@
+ 
+             if( fArgsList )
+             {
+-               HB_GEN_FUNC3( PCode3, HB_P_MACROSEND, HB_LOBYTE( iParms ), HB_HIBYTE( iParms ) );
++               HB_GEN_FUNC3( PCode3, UP14_OP( pSelf, "invocacao", HB_P_MACROSEND, iParms ), HB_LOBYTE( iParms ), HB_HIBYTE( iParms ) );
+                /* restore original expression type */
+                pSelf->value.asMessage.pParms->ExprType = HB_ET_ARGLIST;
+             }
+             else if( iParms > 255 )
+-               HB_GEN_FUNC3( PCode3, HB_P_SEND, HB_LOBYTE( iParms ), HB_HIBYTE( iParms ) );
++               HB_GEN_FUNC3( PCode3, UP14_OP( pSelf, "invocacao", HB_P_SEND, iParms ), HB_LOBYTE( iParms ), HB_HIBYTE( iParms ) );
+             else
+-               HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, ( HB_BYTE ) iParms );
++               HB_GEN_FUNC2( PCode2, UP14_OP( pSelf, "invocacao", HB_P_SENDSHORT, iParms ), ( HB_BYTE ) iParms );
+          }
+          else
+          {
+             /* access to instance variable */
+             hb_compExprPushSendPush( pSelf, HB_COMP_PARAM );
+-            HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, 0 );
++            HB_GEN_FUNC2( PCode2, UP14_OP( pSelf, "leitura", HB_P_SENDSHORT, 0 ), 0 );
+          }
+          break;
+ 
+@@ -2803,7 +2817,7 @@
+             HB_GEN_FUNC2( PCode2, HB_P_SWAP, 1 );
+             HB_GEN_FUNC2( PCode2, HB_P_SWAP, 1 );
+          }
+-         HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, 1 );
++         HB_GEN_FUNC2( PCode2, UP14_OP( pSelf, "atribuicao", HB_P_SENDSHORT, 1 ), 1 );
+          if( ! pSelf->value.asMessage.pParms )
+             HB_GEN_FUNC1( PCode1, HB_P_POP );
+          break;
+@@ -2999,6 +3013,9 @@
+          else
+          {
+             /* it assigns a value and leaves it on the stack */
++#ifndef HB_MACRO_SUPPORT
++            up14_assignment( HB_COMP_PARAM, pSelf );
++#endif
+ 
+             HB_EXPR_USE( pSelf->value.asOperator.pRight, HB_EA_PUSH_PCODE );
+             /* QUESTION: Can  we replace DUPLICATE+POP with a single PUT opcode
+@@ -3029,6 +3046,9 @@
+          else
+          {
+             /* it assigns a value and removes it from the stack */
++#ifndef HB_MACRO_SUPPORT
++            up14_assignment( HB_COMP_PARAM, pSelf );
++#endif
+             HB_EXPR_USE( pSelf->value.asOperator.pRight, HB_EA_PUSH_PCODE );
+             HB_EXPR_USE( pSelf->value.asOperator.pLeft, HB_EA_POP_PCODE );
+          }
+@@ -4713,7 +4733,7 @@
+       /* Push _message */
+       if( pSelf->value.asMessage.szMessage )
+       {
+-         HB_GEN_FUNC2( MessageData, pSelf->value.asMessage.szMessage, HB_TRUE );
++         UP14_MSG( pSelf, MessageData, pSelf->value.asMessage.szMessage, HB_TRUE, HB_TRUE );
+       }
+       else
+       {
+@@ -4734,7 +4754,7 @@
+       /* Push _message and object */
+       if( pSelf->value.asMessage.szMessage )
+       {
+-         HB_GEN_FUNC2( MessageData, pSelf->value.asMessage.szMessage, HB_FALSE );
++         UP14_MSG( pSelf, MessageData, pSelf->value.asMessage.szMessage, HB_FALSE, HB_TRUE );
+       }
+       else
+       {
+@@ -4747,7 +4767,7 @@
+ 
+          HB_EXPR_USE( pSelf->value.asMessage.pMessage, HB_EA_PUSH_PCODE );
+          /* Push object using WITHOBJECTMESSAGE pcode */
+-         HB_GEN_FUNC2( Message, NULL, HB_FALSE );
++         UP14_MSG( pSelf, Message, NULL, HB_FALSE, HB_FALSE );
+       }
+    }
+ }
+@@ -4759,7 +4779,7 @@
+       /* Push message */
+       if( pSelf->value.asMessage.szMessage )
+       {
+-         HB_GEN_FUNC2( Message, pSelf->value.asMessage.szMessage, HB_TRUE );
++         UP14_MSG( pSelf, Message, pSelf->value.asMessage.szMessage, HB_TRUE, HB_FALSE );
+       }
+       else
+       {
+@@ -4773,14 +4793,14 @@
+       if( pSelf->value.asMessage.szMessage )
+       {
+          /* Push message and object */
+-         HB_GEN_FUNC2( Message, pSelf->value.asMessage.szMessage, HB_FALSE );
++         UP14_MSG( pSelf, Message, pSelf->value.asMessage.szMessage, HB_FALSE, HB_FALSE );
+       }
+       else
+       {
+          /* Push message */
+          HB_EXPR_USE( pSelf->value.asMessage.pMessage, HB_EA_PUSH_PCODE );
+          /* Push object using WITHOBJECTMESSAGE pcode */
+-         HB_GEN_FUNC2( Message, NULL, HB_FALSE );
++         UP14_MSG( pSelf, Message, NULL, HB_FALSE, HB_FALSE );
+       }
+    }
+ }
+@@ -4797,14 +4817,14 @@
+       if( pObj->value.asMessage.szMessage )
+       {
+          /* HB_TRUE used intentionally not to push object variable in WITH OBJECT */
+-         HB_GEN_FUNC2( Message, pObj->value.asMessage.szMessage, HB_TRUE );
++         UP14_MSG( pObj, Message, pObj->value.asMessage.szMessage, HB_TRUE, HB_FALSE );
+       }
+       else
+       {
+          HB_EXPR_USE( pObj->value.asMessage.pMessage, HB_EA_PUSH_PCODE );
+       }
+       HB_GEN_FUNC2( PCode2, HB_P_SWAP, 0 );
+-      HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, 0 );
++      HB_GEN_FUNC2( PCode2, UP14_OP( pObj, "leitura_composta", HB_P_SENDSHORT, 0 ), 0 );
+       if( fPreOp )
+       {
+          /* push the result on the stack */
+@@ -4821,7 +4841,7 @@
+       }
+       hb_compExprPushSendPop( pObj, HB_COMP_PARAM );
+       hb_compExprPushSendPush( pObj, HB_COMP_PARAM );
+-      HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, 0 );
++      HB_GEN_FUNC2( PCode2, UP14_OP( pObj, "leitura_composta", HB_P_SENDSHORT, 0 ), 0 );
+    }
+    /* push increment value */
+    if( pValue )
+@@ -4831,7 +4851,7 @@
+    /* do operation */
+    HB_GEN_FUNC1( PCode1, bOper );
+    /* Now do the assignment - call pop message with one argument */
+-   HB_GEN_FUNC2( PCode2, HB_P_SENDSHORT, 1 );
++   HB_GEN_FUNC2( PCode2, UP14_OP( pObj, "atribuicao_composta", HB_P_SENDSHORT, 1 ), 1 );
+    if( fPreOp )
+    {
+       /* pop the unneeded value left by assignment message from the stack */

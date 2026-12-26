@@ -1,0 +1,75 @@
+--- a/ppcore.c
++++ b/ppcore.c
+@@ -363,9 +363,11 @@
+ #include "trace.inc"
+ #include "join.inc"
+ #include "delimiter.inc"
++#include "pp-sites.inc"
+ 
+ static void hb_pp_tokenFree( PHB_PP_TOKEN pToken )
+ {
++   up14_token_end( pToken );
+    up12_brace_end( pToken );
+    up03_end( pToken, "free" );
+    if( HB_PP_TOKEN_ALLOC( pToken->type ) )
+@@ -500,6 +502,7 @@
+ static void hb_pp_tokenSetValue( PHB_PP_TOKEN pToken,
+                                  const char * value, HB_SIZE nLen )
+ {
++   up14_token_end( pToken );
+    up12_brace_end( pToken );
+    up03_end( pToken, "rewrite" );
+    if( HB_PP_TOKEN_ALLOC( pToken->type ) )
+@@ -532,6 +535,7 @@
+       pDest->value = val;
+    }
+    pDest->pNext  = NULL;
++   up14_token_copy( pDest, pSource );
+ 
+    return pDest;
+ }
+@@ -1536,6 +1540,15 @@
+                                    strlen( pOperator->value ),
+                                    pOperator->type );
+                n = pOperator->len;
++               if( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_SEND &&
++                   n == 1 && *pBuffer == ':' && up03_line_start >= 0 && pState->pFile->szFileName )
++               {
++                  PHB_PP_TOKEN pColon = *pSlot;
++                  if( HB_PP_TOKEN_ISEOC( pColon ) )
++                     pColon = pColon->pNext;
++                  up14_token_mark( pColon, pState->pFile->szFileName, up03_line_start +
++                                   ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ), 0 );
++               }
+                if( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_LEFT_CB &&
+                    n == 1 && *pBuffer == '{' && up03_line_start >= 0 && pState->pFile->szFileName )
+                {
+@@ -4275,6 +4288,8 @@
+                I decided to keep original internal spacing except the
+                first token */
+             HB_BOOL fSpaces = HB_FALSE;
++            PHB_PP_TOKEN pSource = pToken;
++            PHB_PP_TOKEN * pSlot = pResultPtr;
+             if( ! fFirst )
+                spaces = pToken->spaces;
+             hb_membufFlush( pState->pBuffer );
+@@ -4290,6 +4305,8 @@
+                             hb_membufLen( pState->pBuffer ),
+                             spaces, HB_PP_TOKEN_STRING );
+             fFirst = HB_FALSE;
++            if( pSource->pNext == pToken && HB_PP_TOKEN_TYPE( pSource->type ) == HB_PP_TOKEN_KEYWORD )
++               up14_stringify( *pSlot, pSource );
+          }
+       }
+       if( fStop )
+@@ -5648,7 +5665,10 @@
+    {
+       static unsigned long returned;
+       if( pState->pTokenOut )
++      {
+          up12_brace_deliver( pState->pTokenOut, ++returned );
++         up14_token_deliver( pState->pTokenOut, returned );
++      }
+       if( sequence )
+          *sequence = pState->pTokenOut ? returned : 0;
+    }
