@@ -25,3 +25,11 @@ Implementação inicial em 27e30fc3cd. O controle instalado em `results/link.jso
 ### Resultado inicial 38
 
 Commit anterior 7a4dd13845. Fixture original revisada linha a linha. A primeira execução terminou com código 0, capturas 34/35/35, macro 12/13/14, PRIVATE 7 e operação NVALUE no controle negativo. Repetir pela CLI instalada com o controle adicional HB_MACROBLOCK e hashes de fonte virtual.
+
+### Resultado inicial 39
+
+Commit anterior 26223728c0. O ensaio explícito produziu HRBs distintos para fonte constante, construída e física. Cada sessão associou o binário, receita, archives e marcadores do programa. O caso de classe observou a implementação em cada entrada e a identidade da pilha da VM. `MIDDLE:RESULT` entrou no corpo INLINE marcado `Parent.Result`.
+
+## 40
+
+Pergunta: por posição ou ID, é possível explicar a prova existente sem misturar build, snapshot e sessão? Controles: Alert, MyFunc entre unidades, RESULT e fontes virtuais. Repetir em área limpa. Testar abstenção sem seleção e conservação do histórico do link invalidado.

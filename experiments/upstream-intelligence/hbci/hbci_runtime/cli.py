@@ -135,6 +135,9 @@ def parser():
                                  help="incluir aberturas repetidas e tentativas ausentes")
         if action == "explain":
             command.add_argument("--state", choices=REASONS, help="explicar estado de resolução")
+    runtime = actions.add_parser("observe-runtime", help="Executar exclusivamente as fixtures distribuídas")
+    runtime.add_argument("--allow-fixtures", action="store_true", required=True,
+                         help="habilitar execução explícita das fixtures originais em área privada")
     observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")
     observe.add_argument("--unit", required=True, help="PRG indexado")
     observe.add_argument("--archive", nargs="+", action="append", default=[], metavar="C",
@@ -333,6 +336,10 @@ def run(args):
     if action == "explain" and args.state:
         return dict(state=args.state, reason=REASONS[args.state])
     root = args.project.resolve()
+    if action == "observe-runtime":
+        from runtime_probe import observe
+
+        return observe(root)
     area = identify(root, args.state_dir)
     if action == "inventory":
         return scan(root, args.details)
