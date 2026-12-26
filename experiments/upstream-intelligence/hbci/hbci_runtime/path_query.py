@@ -1,0 +1,74 @@
+"""Evidence traversal over the current snapshot or explicitly selected history."""
+import project
+from queries import local_items, provenance_rows
+from transport import require
+from workspace import contained
+
+
+def step(phase, evidence=None, *, reason=None, level="static"):
+    return dict(phase=phase, state="missing" if evidence is None else level,
+                evidence=evidence, **({"reason": reason} if reason else {}))
+
+
+def chain(item, recipe, build):
+    native = item.get("link", {})
+    live = native.get("state") in ("atual", "histórico")
+    selection = native.get("selection")
+    entry = native.get("table_entry", {})
+    fresh_build = build if live else None
+    obj = fresh_build["payload"]["objects"][0] if fresh_build else None
+    pp = item.get("pp")
+    steps = [
+        step("physical_source", item.get("site"), reason=None if item.get("site") else "posição não preservada"),
+        step("preprocessing", pp, reason=None if pp else "sem cadeia PP comprovada para este uso"),
+        step("expression", item.get("expression")),
+        step("semantic_resolution", item.get("semantic")),
+        step("pcode", None, reason="sem endereço de instrução associado ao uso"),
+        step("c_generation", {"requested_mode": fresh_build["payload"]["mode"], "slot": entry["slot"]}
+             if entry else None),
+        step("c_compilation", obj["fingerprint"] if obj else None),
+        step("object_relocation", entry.get("relocation")),
+        step("linker_selection", selection, level="selected",
+             reason="build desatualizado" if native.get("state") == "desatualizado" else None),
+        step("loading"),
+        step("symbol_registration"),
+        step("vm_execution", reason="observe-runtime exercita somente fixtures distribuídas"),
+    ]
+    first = next((edge["phase"] for edge in steps if edge["state"] == "missing"), None)
+    return dict(item, recipe=recipe, first_missing=first, steps=steps)
+
+
+def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
+    from copy import copy
+
+    options = copy(args)
+    options.action = "definition"
+    options.details = True
+    entries, _ = local_items(db, snapshot, ns, options, root, members, gen, native_id, name)
+    at = args.at
+    if at:
+        at = (str(contained(root, at[0])), int(at[1]), int(at[2]))
+        require(at[1] > 0 and at[2] > 0, "linha e coluna devem ser positivas")
+    records = {g: data for g, data in provenance_rows(db, members)}
+    recipes = {m["generation"]: m["profile"] for m in members}
+    for item in entries:
+        if "compiler" not in item:
+            continue
+        group = records[item["module"]]
+        origins = [p["origin"] for p in group.get("pp_calls", ())
+                   if p["site"] and item["site"][:3] == [p["site"][key]
+                                                       for key in ("file", "line", "column")]]
+        item["pp"] = origins or None
+        item["expression"] = {"kind": item["kind"], "symbol": item["compiler"]["id"]}
+        if item.get("target") or item["state"] == "local_native_entry":
+            item["semantic"] = {"state": item["state"], "target": item.get("target")}
+        yield chain(item, recipes[item["module"]], args.build_context)
+    for generation, data in records.items():
+        if not at and not (native_id and native_id.startswith("m")):
+            continue
+        for row in project.message_rows(db, data, generation, ns, None, args.identity):
+            site = row.get("site")
+            if at and (not site or tuple(site[key] for key in ("file", "line", "column")) != at):
+                continue
+            item = dict(row, pp=row.get("origin"), expression={"kind": "message", "selector": row["name"]})
+            yield chain(item, recipes[generation], None)

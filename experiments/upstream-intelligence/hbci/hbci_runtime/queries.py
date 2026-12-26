@@ -398,6 +398,10 @@ def query(area, root, view, config, args):
                     for m in members if not unit or m["unit"] == unit)
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
+        elif action == "path":
+            from path_query import path_rows
+
+            rows = path_rows(db, snapshot, ns, args, root, picked, gen, native_id, name)
         elif action == "pp-origin":
             rows = origin_rows(db, picked, args.node, args.details)
         elif action == "pp-impact":
@@ -427,7 +431,7 @@ def query(area, root, view, config, args):
                                              recipe=args.recipe, page=sql_page)
             else:
                 rows = project.observation_rows(db, snapshot, ns, what, name, unit, relation_id,
-                                                args.details, picked, args.build_context, root)
+                                                args.details, picked, args.build_context, root, args)
             if action == "builds":
                 def builds(records):
                     for row in records:

@@ -1,0 +1,1328 @@
+{
+  "results": {
+    "26": {
+      "fixture": [
+        {
+          "entry": 19,
+          "file": "$AREA/headers/top.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 16,
+          "module": 1,
+          "ordinal": 2,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch"
+          ]
+        },
+        {
+          "errno": 2,
+          "file": "$AREA/headers/a/choice.ch",
+          "kind": "miss",
+          "line": 1,
+          "parent": 19,
+          "module": 1,
+          "ordinal": 3,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/a/choice.ch"
+          ]
+        },
+        {
+          "entry": 23,
+          "file": "$AREA/headers/b/choice.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 19,
+          "module": 1,
+          "ordinal": 4,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/b/choice.ch"
+          ]
+        },
+        {
+          "entry": 28,
+          "file": "$AREA/headers/top.ch",
+          "kind": "open",
+          "line": 2,
+          "parent": 16,
+          "module": 1,
+          "ordinal": 5,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch"
+          ]
+        },
+        {
+          "errno": 2,
+          "file": "$AREA/headers/a/choice.ch",
+          "kind": "miss",
+          "line": 1,
+          "parent": 28,
+          "module": 1,
+          "ordinal": 6,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/a/choice.ch"
+          ]
+        },
+        {
+          "entry": 32,
+          "file": "$AREA/headers/b/choice.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 28,
+          "module": 1,
+          "ordinal": 7,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/b/choice.ch"
+          ]
+        }
+      ],
+      "real": {
+        "hbnf": {
+          "counts": {
+            "symbols": 1079,
+            "functions_and_scopes": 380,
+            "references": 4530,
+            "relations": 2341,
+            "captures": 75,
+            "dependencies": 130,
+            "discovered": 99,
+            "eligible": 99,
+            "selected": 99,
+            "excluded": 0,
+            "ch_physical": 7,
+            "ch_participations": 31,
+            "attempted": 99,
+            "accepted": 99,
+            "refused": 0,
+            "reused": 0,
+            "processed": 99,
+            "collected": 99
+          },
+          "openings": 31,
+          "examples": [
+            {
+              "entry": 17,
+              "file": "$CORE/include/box.ch",
+              "kind": "open",
+              "line": 40,
+              "parent": 14,
+              "module": 15,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbnf/aredit.prg",
+                "$CORE/include/box.ch"
+              ]
+            },
+            {
+              "entry": 85,
+              "file": "$CORE/include/inkey.ch",
+              "kind": "open",
+              "line": 41,
+              "parent": 14,
+              "module": 15,
+              "ordinal": 5,
+              "chain": [
+                "$CORE/contrib/hbnf/aredit.prg",
+                "$CORE/include/inkey.ch"
+              ]
+            }
+          ]
+        },
+        "hbmisc": {
+          "counts": {
+            "symbols": 329,
+            "functions_and_scopes": 109,
+            "references": 1214,
+            "relations": 452,
+            "captures": 1,
+            "dependencies": 30,
+            "discovered": 12,
+            "eligible": 12,
+            "selected": 12,
+            "excluded": 0,
+            "ch_physical": 12,
+            "ch_participations": 18,
+            "attempted": 12,
+            "accepted": 12,
+            "refused": 0,
+            "reused": 0,
+            "processed": 12,
+            "collected": 12
+          },
+          "openings": 18,
+          "examples": [
+            {
+              "entry": 17,
+              "file": "$CORE/include/hbdyn.ch",
+              "kind": "open",
+              "line": 47,
+              "parent": 14,
+              "module": 100,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbmisc/calldll.prg",
+                "$CORE/include/hbdyn.ch"
+              ]
+            },
+            {
+              "entry": 17,
+              "file": "$CORE/include/rddsys.ch",
+              "kind": "open",
+              "line": 58,
+              "parent": 14,
+              "module": 101,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbmisc/fcomma.prg",
+                "$CORE/include/rddsys.ch"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "27": {
+      "local": [
+        {
+          "action": "install",
+          "category": "define",
+          "name": "PICK",
+          "origin": 19,
+          "rule": 21,
+          "module": 1,
+          "ordinal": 19,
+          "site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              8,
+              12
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              8,
+              12
+            ],
+            "kind": "physical",
+            "line": 1
+          }
+        },
+        {
+          "action": "expand",
+          "compiler_line": 3,
+          "exact": false,
+          "expansion": 30,
+          "origin": 28,
+          "rule": 21,
+          "module": 1,
+          "ordinal": 20,
+          "name": "PICK",
+          "category": "define",
+          "site": {
+            "bytes": "5049434b",
+            "column": 15,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              49,
+              53
+            ],
+            "kind": "physical",
+            "line": 3
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              8,
+              12
+            ],
+            "kind": "physical",
+            "line": 1
+          }
+        },
+        {
+          "action": "replace",
+          "origin": 39,
+          "rule": 21,
+          "module": 1,
+          "ordinal": 21,
+          "name": "PICK",
+          "category": "define",
+          "site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              64,
+              68
+            ],
+            "kind": "physical",
+            "line": 4
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              8,
+              12
+            ],
+            "kind": "physical",
+            "line": 1
+          }
+        },
+        {
+          "action": "install",
+          "category": "define",
+          "name": "PICK",
+          "origin": 39,
+          "rule": 41,
+          "module": 1,
+          "ordinal": 22,
+          "site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              64,
+              68
+            ],
+            "kind": "physical",
+            "line": 4
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              64,
+              68
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "action": "expand",
+          "compiler_line": 5,
+          "exact": false,
+          "expansion": 45,
+          "origin": 43,
+          "rule": 41,
+          "module": 1,
+          "ordinal": 23,
+          "name": "PICK",
+          "category": "define",
+          "site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              82,
+              86
+            ],
+            "kind": "physical",
+            "line": 5
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              64,
+              68
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "action": "remove",
+          "origin": 53,
+          "rule": 41,
+          "module": 1,
+          "ordinal": 24,
+          "name": "PICK",
+          "category": "define",
+          "site": {
+            "bytes": "5049434b",
+            "column": 8,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              96,
+              100
+            ],
+            "kind": "physical",
+            "line": 6
+          },
+          "rule_site": {
+            "bytes": "5049434b",
+            "column": 9,
+            "file": "$AREA/timeline/timeline.prg",
+            "interval": [
+              64,
+              68
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        }
+      ],
+      "official_ppo": "\nFUNCTION Main()\n   LOCAL x := Alpha()\n\n   x += Beta()\n\n   RETURN x + PICK()\n",
+      "official_ppt": "$AREA/timeline/timeline.prg(3) >PICK<\n#define >Alpha<\n$AREA/timeline/timeline.prg(5) >PICK<\n#define >Beta<\n",
+      "class_rule": [
+        {
+          "action": "install",
+          "category": "command",
+          "name": "CLASS",
+          "origin": 550,
+          "rule": 617,
+          "module": 112,
+          "ordinal": 106,
+          "site": {
+            "bytes": "434c415353",
+            "column": 11,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              9976,
+              9981
+            ],
+            "kind": "physical",
+            "line": 233
+          },
+          "rule_site": {
+            "bytes": "434c415353",
+            "column": 11,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              9976,
+              9981
+            ],
+            "kind": "physical",
+            "line": 233
+          }
+        },
+        {
+          "action": "install",
+          "category": "command",
+          "name": "CLASS",
+          "origin": 2152,
+          "rule": 2157,
+          "module": 112,
+          "ordinal": 164,
+          "site": {
+            "bytes": "434c415353",
+            "column": 14,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              27535,
+              27540
+            ],
+            "kind": "physical",
+            "line": 448
+          },
+          "rule_site": {
+            "bytes": "434c415353",
+            "column": 14,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              27535,
+              27540
+            ],
+            "kind": "physical",
+            "line": 448
+          }
+        },
+        {
+          "action": "install",
+          "category": "command",
+          "name": "CLASS",
+          "origin": 2159,
+          "rule": 2164,
+          "module": 112,
+          "ordinal": 165,
+          "site": {
+            "bytes": "434c415353",
+            "column": 14,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              27590,
+              27595
+            ],
+            "kind": "physical",
+            "line": 449
+          },
+          "rule_site": {
+            "bytes": "434c415353",
+            "column": 14,
+            "file": "$CORE/include/hbclass.ch",
+            "interval": [
+              27590,
+              27595
+            ],
+            "kind": "physical",
+            "line": 449
+          }
+        }
+      ]
+    },
+    "28": {
+      "physical": [
+        {
+          "id": "d041348fd0da:1:c7c6873687074391d438",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            3,
+            20,
+            59,
+            65
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:827cdc70d50dbd4a3176",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            4,
+            23,
+            96,
+            102
+          ],
+          "owner": "d041348fd0da:1:s78",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:7db5a793676206f663f3",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            5,
+            6,
+            118,
+            124
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:cfe6e107def54a50de7b",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            6,
+            7,
+            139,
+            145
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:1444c6865683c630a946",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            7,
+            14,
+            171,
+            177
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:e4fbfeedd86536afdb36",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            8,
+            15,
+            202,
+            208
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:78233a0253fe0fa86943",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            10,
+            13,
+            257,
+            263
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "d041348fd0da:1:ab7331b6371dce9a622e",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            13,
+            11,
+            333,
+            339
+          ],
+          "owner": "d041348fd0da:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        }
+      ],
+      "transformed": [
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 86,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": 1,
+          "physical_site": {
+            "column": 6,
+            "end": 124,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 5,
+            "start": 118
+          },
+          "position": "captured",
+          "site": {
+            "column": 6,
+            "end": 124,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 5,
+            "start": 118
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 109,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": 1,
+          "physical_site": {
+            "column": 15,
+            "end": 208,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 8,
+            "start": 202
+          },
+          "position": "captured",
+          "site": {
+            "column": 15,
+            "end": 208,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 8,
+            "start": 202
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 121,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": 2,
+          "physical_site": {
+            "column": 14,
+            "end": 236,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 9,
+            "start": 230
+          },
+          "position": "multiple",
+          "site": null,
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 122,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": 2,
+          "physical_site": {
+            "column": 14,
+            "end": 236,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 9,
+            "start": 230
+          },
+          "position": "multiple",
+          "site": null,
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 135,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": 1,
+          "physical_site": {
+            "column": 13,
+            "end": 263,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 10,
+            "start": 257
+          },
+          "position": "captured",
+          "site": {
+            "column": 13,
+            "end": 263,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 10,
+            "start": 257
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        }
+      ],
+      "qout": [
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 85,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 91,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 108,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 91,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 120,
+          "owner": "d041348fd0da:1:s57",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 91,
+          "target": null,
+          "module": 1
+        }
+      ],
+      "output_origin": [
+        {
+          "expansion": 84,
+          "inputs": [
+            81,
+            79
+          ],
+          "kind": "command",
+          "node": 85,
+          "module": 1,
+          "rule": 83,
+          "name": "?",
+          "exact": false,
+          "rule_site": null
+        },
+        {
+          "inputs": [
+            null,
+            null
+          ],
+          "kind": "literal",
+          "node": 81,
+          "module": 1
+        },
+        {
+          "bytes": "3f",
+          "column": 4,
+          "file": "$AREA/expansions/mixed.prg",
+          "interval": [
+            116,
+            117
+          ],
+          "kind": "physical",
+          "line": 5,
+          "node": 79,
+          "module": 1
+        },
+        {
+          "bytes": 16,
+          "capture_total": 1,
+          "kind": "matched",
+          "marker": null,
+          "partition": null,
+          "text": "? ft_GCD( 6, 9 )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
+        },
+        {
+          "bytes": 22,
+          "kind": "result",
+          "marker": null,
+          "partition": null,
+          "text": "QOut( ft_GCD( 6, 9 ) )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
+        },
+        {
+          "bytes": 14,
+          "kind": "capture",
+          "marker": 1,
+          "partition": 1,
+          "text": "ft_GCD( 6, 9 )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
+        }
+      ],
+      "composed": {
+        "kind": "call",
+        "name": "GENERATEDCALL",
+        "origin": 156,
+        "owner": "d041348fd0da:1:s57",
+        "physical_multiplicity": null,
+        "physical_site": null,
+        "position": "composite",
+        "site": null,
+        "symbol": 161,
+        "target": "d041348fd0da:1:s180",
+        "module": 1
+      }
+    },
+    "29": {
+      "before": [
+        {
+          "module": 1,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 1,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit0.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCH",
+          "origin": 40,
+          "owner": "d6d8dbcb45c7:1:s29",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 1,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 2,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 2,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit1.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCH",
+          "origin": 40,
+          "owner": "d6d8dbcb45c7:2:s29",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 2,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 3,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        }
+      ],
+      "after": [
+        {
+          "module": 7,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 7,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit0.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCHAGAIN",
+          "origin": 40,
+          "owner": "d6d8dbcb45c7:7:s29",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 7,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 8,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 8,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit1.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCHAGAIN",
+          "origin": 40,
+          "owner": "d6d8dbcb45c7:8:s29",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 8,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 9,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        }
+      ],
+      "origin": [
+        {
+          "expansion": 39,
+          "inputs": [
+            37,
+            35
+          ],
+          "kind": "command",
+          "node": 40,
+          "module": 1,
+          "rule": 25,
+          "name": "APPLY",
+          "exact": true,
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          }
+        },
+        {
+          "inputs": [
+            23,
+            null
+          ],
+          "kind": "literal",
+          "node": 37,
+          "module": 1
+        },
+        {
+          "bytes": "546f756368",
+          "column": 24,
+          "file": "$AREA/impact/edit.ch",
+          "interval": [
+            23,
+            28
+          ],
+          "kind": "physical",
+          "line": 1,
+          "node": 23,
+          "module": 1
+        },
+        {
+          "bytes": "4150504c59",
+          "column": 4,
+          "file": "$AREA/impact/unit0.prg",
+          "interval": [
+            59,
+            64
+          ],
+          "kind": "physical",
+          "line": 4,
+          "node": 35,
+          "module": 1
+        }
+      ],
+      "stale": [
+        {
+          "unit": "$AREA/impact/unit0.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        },
+        {
+          "unit": "$AREA/impact/unit1.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        },
+        {
+          "unit": "$AREA/impact/unit2.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        }
+      ],
+      "updated": {
+        "symbols": 3,
+        "functions_and_scopes": 6,
+        "references": 3,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 6,
+        "discovered": 3,
+        "eligible": 3,
+        "selected": 3,
+        "excluded": 0,
+        "ch_physical": 1,
+        "ch_participations": 3,
+        "attempted": 3,
+        "accepted": 3,
+        "refused": 0,
+        "reused": 0,
+        "processed": 3,
+        "collected": 3
+      },
+      "historical_equal": true
+    },
+    "30": {
+      "sites": [
+        [
+          "$AREA/coordinates/lines.prg",
+          2,
+          17,
+          33,
+          38
+        ],
+        [
+          "$AREA/coordinates/lines.prg",
+          3,
+          9,
+          52,
+          57
+        ]
+      ],
+      "page_bytes": 1744,
+      "query_ms": 5.824,
+      "long_page": {
+        "observed": 240,
+        "returned": 7,
+        "next_offset": 7
+      },
+      "stripped_cr": {
+        "kind": "call",
+        "name": "PROBE",
+        "origin": null,
+        "owner": "60e07ff5edf2:3:s21",
+        "physical_multiplicity": null,
+        "physical_site": null,
+        "position": "unavailable",
+        "site": null,
+        "symbol": 24,
+        "target": null,
+        "module": 3
+      },
+      "integrity": {
+        "version": "0.4.0",
+        "release": "1f88398ec530ef160fa5b4fb",
+        "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+        "tools": {
+          "required": {
+            "gcc": {
+              "path": "/bin/gcc",
+              "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+              "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+            },
+            "ld": {
+              "path": "/bin/ld",
+              "version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+              "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+            },
+            "bison": {
+              "path": "/bin/bison",
+              "version": "bison (GNU Bison) 3.8.2",
+              "sha256": "b67826f519b3bc9c6cc4fb50d03bf6c362ba3f202b32a553c7256a801f4c985e"
+            },
+            "patch": {
+              "path": "/bin/patch",
+              "version": "GNU patch 2.7.6",
+              "sha256": "fddc0deb3d3ddc0ab68670b10b1da2d32ff36d1218a214595ddb7f5a33a2ab86"
+            },
+            "git": {
+              "path": "/bin/git",
+              "version": "git version 2.43.0",
+              "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+            },
+            "make": {
+              "path": "/bin/make",
+              "version": "GNU Make 4.3",
+              "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965"
+            }
+          },
+          "optional": {
+            "clang": "/bin/clang",
+            "readelf": "/bin/readelf",
+            "ar": "/bin/ar",
+            "hbmk2": null,
+            "gprof": "/bin/gprof"
+          },
+          "python": "3.12.3",
+          "sqlite": "3.45.1"
+        },
+        "compilers": {
+          "reference": true,
+          "observed": true
+        },
+        "optional": {
+          "clang": "/usr/bin/clang",
+          "readelf": "/usr/bin/readelf",
+          "ar": "/usr/bin/ar",
+          "ld": "/usr/bin/ld",
+          "make": "/usr/bin/make",
+          "hbmk2": null,
+          "gcc": "/usr/bin/gcc"
+        },
+        "database": {
+          "integrity": [
+            "ok"
+          ],
+          "foreign_keys": []
+        },
+        "hbmk2_checkout": null
+      }
+    }
+  },
+  "installation": {
+    "version": "0.4.0",
+    "release": "1f88398ec530ef160fa5b4fb",
+    "executable": "$AREA/prefix/bin/hbci",
+    "reused": false
+  },
+  "observer": "0b1443d80992b560643125f26d86476d97e06007c4b2a3e8fc34f1fa8b6c49d6",
+  "binaries": {
+    "reference": {
+      "path": "$AREA/prefix/lib/hbci/1f88398ec530ef160fa5b4fb/build/reference/harbour",
+      "sha256": "2a899f759963d3d70d8b77c7a7b3299600a712ee6137fdd21bfbd4533b1afd4d",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    },
+    "observed": {
+      "path": "$AREA/prefix/lib/hbci/1f88398ec530ef160fa5b4fb/build/observed/harbour",
+      "sha256": "49d3e559336249a8c31c5b679aefe93ec9d2c70a9f6ea28fe8890f6d3876d427",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "database_bytes": 11481088
+}

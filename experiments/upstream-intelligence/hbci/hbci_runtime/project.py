@@ -277,7 +277,7 @@ def relation_rows(db, snapshot, namespace, action, name, unit, identity, details
 
 
 def observation_rows(db, snapshot, namespace, action, name, unit, identity, details, members,
-                     build_context, root):
+                     build_context, root, args=None):
     if action == "functions":
         for row in db.execute("SELECT s.* " + CATALOG +
                               " AND (? IS NULL OR s.name=?) AND (? IS NULL OR m.unit=?) "
@@ -336,6 +336,13 @@ def observation_rows(db, snapshot, namespace, action, name, unit, identity, deta
                 answer.update(payload=payload, fingerprints=inputs)
             yield answer
     else:
+        project_classes = None
+        if action == "messages" and args.project_candidates:
+            project_classes = []
+            for row in db.execute("SELECT g.id,g.provenance FROM project_member m JOIN generation g"
+                                  " ON g.id=m.generation WHERE m.snapshot=? ORDER BY m.unit", (snapshot,)):
+                project_classes.extend(class_rows(db, json.loads(row["provenance"]), row["id"],
+                                                  namespace, None, None, False))
         for member in members:
             g = member["generation"]
             if g is None or (unit and member["unit"] != unit):
@@ -345,7 +352,8 @@ def observation_rows(db, snapshot, namespace, action, name, unit, identity, deta
             if action == "classes":
                 yield from class_rows(db, data, g, namespace, name, identity, details)
             elif action == "messages":
-                yield from message_rows(db, data, g, namespace, name, identity)
+                yield from message_rows(db, data, g, namespace, name, identity,
+                                        args.candidate_offset, args.candidate_limit, project_classes)
             elif action == "evidence":
                 yield dict(module=g, **(data if details else
                            {key: data[key] for key in ("counts", "config", "emissions", "gaps")}))
@@ -434,7 +442,8 @@ def class_rows(db, data, generation, namespace, name, identity, details):
         yield answer
 
 
-def message_rows(db, data, generation, namespace, name, identity):
+def message_rows(db, data, generation, namespace, name, identity, offset=0, limit=25,
+                 project_classes=None):
     matches = [(ordinal, event) for ordinal, event in enumerate(data["messages"])
                if (not name or event["name"] == name) and
                (not identity or identity == token(namespace, generation, f"m{ordinal}"))]
@@ -442,13 +451,15 @@ def message_rows(db, data, generation, namespace, name, identity):
         return
     constructors = {}
     members = {}
-    for row in class_rows(db, data, generation, namespace, None, None, False):
+    classes = (class_rows(db, data, generation, namespace, None, None, False)
+               if project_classes is None else project_classes)
+    for row in classes:
         if row["kind"] == "class_construction_candidate" and row["constructor_name"]:
             constructors.setdefault(row["constructor_name"], []).append(row)
         elif row["name"]:
             members.setdefault(row["name"].upper(), []).append(row)
         else:
-            for label in row["data_names"]:
+            for label in dict.fromkeys(row["data_names"]):
                 members.setdefault(label.upper(), []).append(row)
 
     for ordinal, event in matches:
@@ -462,7 +473,8 @@ def message_rows(db, data, generation, namespace, name, identity):
             owner = row["owner"]
             if any(edge["owner"] == owner for edge in prefix):
                 continue
-            path = [*prefix, dict(owner=owner, name=row["constructor_name"], origin=row["origin"])]
+            path = [*prefix, dict(owner=owner, name=row["constructor_name"], origin=row["origin"],
+                                  module=row["module"])]
             paths.setdefault(owner, []).append(path)
             for edge in reversed(row["bases"]):
                 for base in constructors.get(edge["name"], ()):
@@ -471,14 +483,20 @@ def message_rows(db, data, generation, namespace, name, identity):
         candidates = members.get(event["name"], ())
         details = [dict(id=row["id"], implementation=row["implementation"],
                         class_name=row["class_name"], paths=paths.get(row["owner"], []),
-                        reason="compiler_constructor_reference_path" if row["owner"] in paths else
-                               "selector_observed_in_same_unit")
-                   for row in candidates[:25]]
+                        reason=("compiler_constructor_reference_path" if project_classes is None else
+                                "snapshot_constructor_reference_candidate") if row["owner"] in paths else
+                               "selector_observed_in_same_unit" if row["module"] == generation else
+                               "selector_observed_in_snapshot")
+                   for row in candidates[offset:offset + limit]]
         yield dict(id=token(namespace, generation, f"m{ordinal}"), module=generation,
                    **(event | dict(owner=token(namespace, generation, f"s{event['owner']}"))),
                    member_candidates=details, candidates_observed=len(candidates),
+                   candidate_offset=offset,
+                   next_candidate_offset=offset + limit if offset + limit < len(candidates) else None,
+                   candidates_incomplete=len(details) != len(candidates),
+                   candidate_scope="unit" if project_classes is None else "snapshot",
                    paths_truncated=bool(pending),
-                   reason="seletor compilado; candidatos da unidade; despacho indeterminado")
+                   reason="seletor compilado; despacho indeterminado")
 
 
 def changed_inputs(inputs):

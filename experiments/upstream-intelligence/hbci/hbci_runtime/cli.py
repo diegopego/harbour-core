@@ -33,6 +33,7 @@ HELP = {
     "variables": "Consultar declarações e decisões não lexicais do compilador",
     "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
+    "path": "Percorrer evidências por posição ou identidade",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
     "pp-origin": "Percorrer a origem de um resultado do PP",
@@ -113,7 +114,7 @@ def parser():
         command.add_argument("--expect-snapshot", type=int, help="exigir snapshot atual na paginação")
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references"):
+        if action in ("definition", "references", "path"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -121,6 +122,10 @@ def parser():
         command.add_argument("--limit", type=int, default=25, help="tamanho da página (1–100)")
         command.add_argument("--offset", type=int, default=0, help="deslocamento no resultado observado")
         command.add_argument("--details", action="store_true", help="incluir proveniência e detalhes nativos")
+        if action == "messages":
+            command.add_argument("--candidate-offset", type=int, default=0)
+            command.add_argument("--candidate-limit", type=int, default=25)
+            command.add_argument("--project-candidates", action="store_true")
         if action == "fields":
             command.add_argument("--alias", help="alias nominal ou número de área observado")
         if action == "pp-origin":
@@ -386,6 +391,9 @@ def run(args):
                         **(dict(diagnostic=payload["link"].get("diagnostic", "")[:2000])
                            if payload["link"]["status"] else {}))
         require(1 <= args.limit <= 100 and args.offset >= 0, "paginação fora do recorte")
+        if action == "messages":
+            require(1 <= args.candidate_limit <= 100 and args.candidate_offset >= 0,
+                    "paginação de candidatos fora do recorte")
         if action == "pp-origin":
             require(args.unit and args.node > 0, "pp-origin requer --unit e --node positivo")
             require(args.snapshot is not None or args.expect_snapshot is not None,
@@ -397,7 +405,7 @@ def run(args):
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
         if args.at:
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
-        if action in ("definition", "references"):
+        if action in ("definition", "references", "path"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
         if not (area / "index.sqlite").exists():
             return dict(project=str(root), profile=view, state="unknown", coverage="partial", rows=[],

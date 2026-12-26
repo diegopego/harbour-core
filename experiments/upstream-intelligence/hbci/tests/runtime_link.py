@@ -79,6 +79,96 @@ assert old["state"] == "current" and old["build"]["state"] == "desatualizado", o
 history = cli("uses", "--unit", "caller.prg", "--name", "CycleProvider", "--snapshot", old["snapshot"],
               "--build", first["link"]["build"], profile="gc3")
 assert history["rows"][0]["link"]["selection"], history
+stale_path = cli("path", "--id", first["id"], "--build", first["link"]["build"], profile="gc3")
+stale_link = next(edge for edge in stale_path["rows"][0]["steps"] if edge["phase"] == "linker_selection")
+assert stale_link["state"] == "missing" and stale_link["reason"] == "build desatualizado", stale_path
+observed_call = uses(alert["build"], "hb_ColorIndex", **core)
+path = cli("path", "--id", observed_call["id"], "--build", alert["build"], **core)
+assert any(edge["state"] == "selected" and edge["phase"] == "linker_selection"
+           for edge in path["rows"][0]["steps"]), path
+
+runtime_root = TOOL / "hbci_runtime/fixtures/runtime"
+for unit in runtime_root.glob("*.prg"):
+    (project / unit.name).write_bytes(unit.read_bytes())
+(project / "candidate.prg").write_text("""#include "hbclass.ch"
+CREATE CLASS Reserved
+   METHOD Result() INLINE 99
+ENDCLASS
+""")
+dynamic_args = dict(profile="runtime")
+cli("init", "--file", "main.prg", "--file", "middle.prg", "--file", "leaf.prg",
+    "--file", "classes.prg", "--file", "candidate.prg", "-I", CORE / "include", **dynamic_args)
+static = cli("index", **dynamic_args)
+assert static["summary"]["accepted"] == 5, static
+call = cli("uses", "--name", "MyFunc", **dynamic_args)["rows"][0]
+position = cli("path", "--at", *call["site"][:3], **dynamic_args)
+assert position["rows"][0]["id"] == call["id"] and len(call["candidates"]) == 1, position
+(project / "chain.prg").write_text("""PROCEDURE Chain()
+   LOCAL b := 1
+   LOCAL a := MyFunc( b )
+   ? a + 20
+   RETURN
+""")
+chain_args = dict(profile="chain")
+cli("init", "--file", "chain.prg", "--file", "middle.prg", "--file", "leaf.prg", **chain_args)
+cli("index", **chain_args)
+chain_call = cli("uses", "--name", "MyFunc", **chain_args)["rows"][0]
+prg_link = cli("observe-link", "--unit", "chain.prg", "--harbour", "middle.prg",
+               "--harbour", "leaf.prg", "--lib-dir", libdir, "-I", CORE / "include", **chain_args)
+assert prg_link["link_status"] == 0, prg_link
+prg_path = cli("path", "--id", chain_call["id"], "--build", prg_link["build"], **chain_args)
+assert prg_path["rows"][0]["link"]["selection"]["language"] == "Harbour", prg_path
+messages = cli("messages", "--unit", "classes.prg", "--name", "RESULT", "--project-candidates",
+               "--candidate-limit", "1", **dynamic_args)
+message = next(row for row in messages["rows"] if row["next_candidate_offset"] == 1)
+page = cli("messages", "--id", message["id"], "--project-candidates",
+           "--candidate-limit", "1", "--candidate-offset", "1", **dynamic_args)["rows"][0]
+assert page["candidates_observed"] == message["candidates_observed"]
+assert page["member_candidates"][0]["id"] != message["member_candidates"][0]["id"]
+full = cli("messages", "--id", message["id"], "--project-candidates", **dynamic_args)["rows"][0]
+assert "RESERVED" in {str(candidate["class_name"]).upper() for candidate in full["member_candidates"]}, full
+message_path = cli("path", "--id", message["id"], **dynamic_args)["rows"][0]
+assert message_path["steps"][-1]["state"] == "missing", message_path
+limit_source = ['#include "hbclass.ch"',
+                'FUNCTION ProbeDepth()', '   RETURN Depth104():Stress()']
+for level in range(105):
+    base = f" INHERIT Depth{level - 1}" if level else ""
+    limit_source.extend((f"CREATE CLASS Depth{level}{base}", f"   METHOD Stress() INLINE {level}", "ENDCLASS"))
+(project / "limit.prg").write_text("\n".join(limit_source) + "\n")
+limit_args = dict(profile="limits")
+cli("init", "--file", "limit.prg", "-I", CORE / "include", **limit_args)
+assert cli("index", **limit_args)["summary"]["accepted"] == 1
+deep, = cli("messages", "--name", "STRESS", "--candidate-limit", 1, **limit_args)["rows"]
+assert deep["paths_truncated"] and deep["candidates_observed"] == 105, deep
+assert deep["candidates_incomplete"] and deep["next_candidate_offset"] == 1, deep
+
+(project / "reserve.prg").write_text('PROCEDURE Reserve()\n   ? hb_AtX( "A", "BA" )\n   RETURN\n')
+reserve_args = dict(profile="reserve")
+cli("init", "--file", "reserve.prg", **reserve_args)
+assert cli("index", **reserve_args)["summary"]["accepted"] == 1
+reserve = cli("observe-link", "--unit", "reserve.prg", "--lib-dir", libdir,
+              "-I", CORE / "include", **reserve_args)
+assert reserve["link_status"] == 0, reserve
+reserve_call = uses(reserve["build"], "HB_ATX", **reserve_args)["link"]
+assert any(candidate["member"] == "hbregex.o" for candidate in reserve_call["archive_candidates"]), reserve_call
+assert reserve_call["selection"]["member"] == "hbregex.o", reserve_call
+
+probe = cli("observe-runtime", "--allow-fixtures", root=CORE)
+assert probe["execution"]["status"] == 0 and not probe["execution"]["stderr"], probe
+lines = [line.split() for line in probe["execution"]["stdout"].splitlines()]
+for expected in ("chain 22", "captures 34 35 35", "macro 12 13 14", "macro-api 5", "scope 40 7",
+                 "macro-private NVALUE", "execute constant 13", "execute constructed 14", "execute file 15",
+                 "method Child.Result CHILD:RESULT", "method Parent.Result PARENT:RESULT",
+                 "method Other.Result OTHER:RESULT", "method Parent.Result MIDDLE:RESULT",
+                 "dispatch 31", "dispatch 12", "dispatch 11"):
+    assert expected.split() in lines, (expected, lines)
+again = cli("observe-runtime", "--allow-fixtures", root=CORE)
+assert again["session"] != probe["session"] and again["virtual_programs"] == probe["virtual_programs"], again
+assert again["execution"]["stdout"] == probe["execution"]["stdout"], again
 print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observed,
-                      current=old["build"]["state"], history=history["build"]["state"]), indent=2)
+                      current=old["build"]["state"], history=history["build"]["state"],
+                      paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
+                      static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
+                      reserve=reserve_call, class_limits={key: deep[key] for key in
+                        ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))

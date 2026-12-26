@@ -33,3 +33,9 @@ Commit anterior 26223728c0. O ensaio explícito produziu HRBs distintos para fon
 ## 40
 
 Pergunta: por posição ou ID, é possível explicar a prova existente sem misturar build, snapshot e sessão? Controles: Alert, MyFunc entre unidades, RESULT e fontes virtuais. Repetir em área limpa. Testar abstenção sem seleção e conservação do histórico do link invalidado.
+
+### Resultado 40
+
+Commit anterior 162d9a7c77. A CLI instalada devolveu percursos para Alert, MyFunc e RESULT. A primeira tentativa de ligar o PRG inteiro da investigação de runtime usou uma receita sem o compilador convencional na lista de archives e ficou sem seleção. O controle de link foi reduzido à cadeia de chamadas de três PRGs, sem a dependência de compilação dinâmica. A saída da VM permanece associada ao executável do ensaio próprio.
+
+Cumulativa: primeira tentativa recusada pelo nome da área. Repetição com o prefixo histórico passou 18/18. Baterias Core, contrib, PP e semântica passaram nos recortes registrados. A consulta de classes preservou contagem em 105 classes e mostrou a candidata entre unidades de um snapshot. O reprodutor repetiu as fixtures em duas áreas limpas.

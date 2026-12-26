@@ -33,11 +33,14 @@ receita direta daquele perfil. Cada recusa aparece no relatório do índice.
 ```
 
 Para um contexto C experimental, aponte a ferramenta para bibliotecas
-Core existentes em Linux/GCC e selecione os corpos C que quer observar.
+Core existentes em Linux/GCC. A tabela de símbolos dos archives da receita
+oferece candidatos sem indicar os arquivos C. Use `--archive` para acrescentar
+fontes explícitas e `-I` para configurar os headers C. A descoberta por
+archive identifica membros e símbolos. Para navegar até o corpo C físico,
+a unidade C precisa de evidência adicional.
 
 ```bash
-"$HBCI" --project "$CORE" --profile core observe-link --unit src/rtl/alert.prg \
-  --archive src/rtl/colorind.c src/rtl/gtfunc.c src/rtl/strrepl.c
+"$HBCI" --project "$CORE" --profile core observe-link --unit src/rtl/alert.prg
 "$HBCI" --project "$CORE" --profile core builds
 # Substitua BUILD pelo ID devolvido por observe-link.
 "$HBCI" --project "$CORE" --profile core uses --unit src/rtl/alert.prg \
@@ -50,6 +53,34 @@ Core existentes em Linux/GCC e selecione os corpos C que quer observar.
 corrente, envie `--expect-snapshot N --offset OFFSET` com o valor devolvido
 em `next_offset`. `--details` pode incluir metadados extensos. Comece
 pelo resultado padrão e abra o detalhe sobre uma unidade ou relação.
+
+## Percursos e controles de execução
+
+```bash
+"$HBCI" --project "$CORE" --profile core path --at src/rtl/alert.prg 57 21 --build BUILD
+"$HBCI" --project "$CORE" --profile core messages --unit src/rtl/tgetlist.prg \
+  --name Settle --project-candidates --candidate-limit 10 --candidate-offset 0
+"$HBCI" --project "$CORE" observe-runtime --allow-fixtures
+```
+
+`path` aceita `--at` ou o `--id` de uma ocorrência devolvida por
+`uses` ou `messages`. Cada fase expõe sua própria evidência. A chave
+`first_missing` aponta a primeira fase com evidência ausente. Um build
+posterior pode comprovar seleção mesmo quando falta uma origem PP ou
+um endereço P-code. A execução mantém identidade e resultados próprios.
+
+`messages` informa a contagem de candidatos, a paginação interna e se a
+travessia de caminhos atingiu o limite. `--project-candidates` inclui
+as gerações aceitas do snapshot, com custo adicional de leitura dos fatos de
+classes. Use `--expect-snapshot` junto à continuação. Candidatura por seletor
+continua condicionada ao despacho da VM.
+
+`observe-runtime` executa as fixtures distribuídas com o HBCI. Use um checkout
+confiável do Core com `harbour`, `hbmk2` e archives locais em Linux/GCC.
+O ensaio usa diretório temporário, ambiente reduzido e limites de CPU,
+memória, arquivo e tempo para a execução. A saída identifica receita,
+produtos, sessão e as chamadas observadas na fixture, incluindo os HRBs.
+A indexação estática continua pelo fluxo `init` e `index`.
 
 ## Diagnóstico e descoberta passiva
 

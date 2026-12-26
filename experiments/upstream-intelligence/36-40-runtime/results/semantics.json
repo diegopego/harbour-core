@@ -1,0 +1,3108 @@
+{
+  "installation": {
+    "version": "0.4.0",
+    "release": "1f88398ec530ef160fa5b4fb",
+    "executable": "$AREA/prefix/bin/hbci",
+    "reused": false
+  },
+  "binaries": {
+    "reference": {
+      "path": "$AREA/prefix/lib/hbci/1f88398ec530ef160fa5b4fb/build/reference/harbour",
+      "sha256": "2a899f759963d3d70d8b77c7a7b3299600a712ee6137fdd21bfbd4533b1afd4d",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    },
+    "observed": {
+      "path": "$AREA/prefix/lib/hbci/1f88398ec530ef160fa5b4fb/build/observed/harbour",
+      "sha256": "49d3e559336249a8c31c5b679aefe93ec9d2c70a9f6ea28fe8890f6d3876d427",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "instrument": "0b1443d80992b560643125f26d86476d97e06007c4b2a3e8fc34f1fa8b6c49d6",
+  "results": {
+    "classes": {
+      "src/rtl/tgetlist.prg": {
+        "observed": 53,
+        "sample": [
+          {
+            "id": "a355255a3013:1:m2",
+            "kind": "method_registration_code",
+            "name": "ReadModal",
+            "argument": "ReadModal",
+            "class_name": "HBGetList",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:1:s4242",
+            "module": 1,
+            "installation": "ADDMETHOD",
+            "implementation": "a355255a3013:1:s11799",
+            "implementation_site": null,
+            "implementation_origin": 11797,
+            "implementation_trigger": {
+              "bytes": "4d4554484f44",
+              "column": 1,
+              "file": "$CORE/src/rtl/tgetlist.prg",
+              "interval": [
+                4711,
+                4717
+              ],
+              "kind": "physical",
+              "line": 146
+            },
+            "implementation_line": 146,
+            "constructor_name": "HBGETLIST",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "4d4554484f44",
+              "column": 4,
+              "file": "$CORE/src/rtl/tgetlist.prg",
+              "interval": [
+                2747,
+                2753
+              ],
+              "kind": "physical",
+              "line": 78
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 4442,
+            "selector": {
+              "argument": "ReadModal",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMETHOD",
+              "origin": 4442,
+              "owner": 4242,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": {
+                "symbol": 4622,
+                "target": 11799
+              },
+              "site": null,
+              "slot": 6
+            },
+            "expansions": [
+              {
+                "expansion": 4421,
+                "trigger": {
+                  "expansion": 4362,
+                  "inputs": [
+                    4353,
+                    4345
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    12687,
+                    12693
+                  ],
+                  "kind": "physical",
+                  "line": 281
+                }
+              },
+              {
+                "expansion": 4362,
+                "trigger": {
+                  "bytes": "4d4554484f44",
+                  "column": 4,
+                  "file": "$CORE/src/rtl/tgetlist.prg",
+                  "interval": [
+                    2747,
+                    2753
+                  ],
+                  "kind": "physical",
+                  "line": 78
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    14601,
+                    14607
+                  ],
+                  "kind": "physical",
+                  "line": 300
+                }
+              }
+            ]
+          },
+          {
+            "id": "a355255a3013:1:m3",
+            "kind": "method_registration_code",
+            "name": "Settle",
+            "argument": "Settle",
+            "class_name": "HBGetList",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:1:s4242",
+            "module": 1,
+            "installation": "ADDMETHOD",
+            "implementation": "a355255a3013:1:s14614",
+            "implementation_site": null,
+            "implementation_origin": 14612,
+            "implementation_trigger": {
+              "bytes": "4d4554484f44",
+              "column": 1,
+              "file": "$CORE/src/rtl/tgetlist.prg",
+              "interval": [
+                14927,
+                14933
+              ],
+              "kind": "physical",
+              "line": 656
+            },
+            "implementation_line": 656,
+            "constructor_name": "HBGETLIST",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "4d4554484f44",
+              "column": 4,
+              "file": "$CORE/src/rtl/tgetlist.prg",
+              "interval": [
+                2858,
+                2864
+              ],
+              "kind": "physical",
+              "line": 82
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 4688,
+            "selector": {
+              "argument": "Settle",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMETHOD",
+              "origin": 4688,
+              "owner": 4242,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": {
+                "symbol": 4832,
+                "target": 14614
+              },
+              "site": null,
+              "slot": 6
+            },
+            "expansions": [
+              {
+                "expansion": 4675,
+                "trigger": {
+                  "expansion": 4636,
+                  "inputs": [
+                    4631,
+                    4627
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    12687,
+                    12693
+                  ],
+                  "kind": "physical",
+                  "line": 281
+                }
+              },
+              {
+                "expansion": 4636,
+                "trigger": {
+                  "bytes": "4d4554484f44",
+                  "column": 4,
+                  "file": "$CORE/src/rtl/tgetlist.prg",
+                  "interval": [
+                    2858,
+                    2864
+                  ],
+                  "kind": "physical",
+                  "line": 82
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    14601,
+                    14607
+                  ],
+                  "kind": "physical",
+                  "line": 300
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "contrib/hbtip/client.prg": {
+        "observed": 63,
+        "sample": [
+          {
+            "id": "a355255a3013:2:m34",
+            "kind": "method_registration_code",
+            "name": "New",
+            "argument": "New",
+            "class_name": "TIPClient",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:2:s5707",
+            "module": 2,
+            "installation": "ADDMETHOD",
+            "implementation": "a355255a3013:2:s12842",
+            "implementation_site": null,
+            "implementation_origin": 12840,
+            "implementation_trigger": {
+              "bytes": "4d4554484f44",
+              "column": 1,
+              "file": "$CORE/contrib/hbtip/client.prg",
+              "interval": [
+                5615,
+                5621
+              ],
+              "kind": "physical",
+              "line": 165
+            },
+            "implementation_line": 165,
+            "constructor_name": "TIPCLIENT",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "4d4554484f44",
+              "column": 4,
+              "file": "$CORE/contrib/hbtip/client.prg",
+              "interval": [
+                4336,
+                4342
+              ],
+              "kind": "physical",
+              "line": 119
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 7222,
+            "selector": {
+              "argument": "New",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMETHOD",
+              "origin": 7222,
+              "owner": 5707,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": {
+                "symbol": 7375,
+                "target": 12842
+              },
+              "site": null,
+              "slot": 9
+            },
+            "expansions": [
+              {
+                "expansion": 7207,
+                "trigger": {
+                  "expansion": 7163,
+                  "inputs": [
+                    7157,
+                    7152
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    12687,
+                    12693
+                  ],
+                  "kind": "physical",
+                  "line": 281
+                }
+              },
+              {
+                "expansion": 7163,
+                "trigger": {
+                  "bytes": "4d4554484f44",
+                  "column": 4,
+                  "file": "$CORE/contrib/hbtip/client.prg",
+                  "interval": [
+                    4336,
+                    4342
+                  ],
+                  "kind": "physical",
+                  "line": 119
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    14601,
+                    14607
+                  ],
+                  "kind": "physical",
+                  "line": 300
+                }
+              }
+            ]
+          },
+          {
+            "id": "a355255a3013:2:m35",
+            "kind": "method_registration_code",
+            "name": "Open",
+            "argument": "Open",
+            "class_name": "TIPClient",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:2:s5707",
+            "module": 2,
+            "installation": "ADDMETHOD",
+            "implementation": "a355255a3013:2:s13246",
+            "implementation_site": null,
+            "implementation_origin": 13244,
+            "implementation_trigger": {
+              "bytes": "4d4554484f44",
+              "column": 1,
+              "file": "$CORE/contrib/hbtip/client.prg",
+              "interval": [
+                7166,
+                7172
+              ],
+              "kind": "physical",
+              "line": 232
+            },
+            "implementation_line": 232,
+            "constructor_name": "TIPCLIENT",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "4d4554484f44",
+              "column": 4,
+              "file": "$CORE/contrib/hbtip/client.prg",
+              "interval": [
+                4380,
+                4386
+              ],
+              "kind": "physical",
+              "line": 120
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 7428,
+            "selector": {
+              "argument": "Open",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMETHOD",
+              "origin": 7428,
+              "owner": 5707,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": {
+                "symbol": 7563,
+                "target": 13246
+              },
+              "site": null,
+              "slot": 9
+            },
+            "expansions": [
+              {
+                "expansion": 7417,
+                "trigger": {
+                  "expansion": 7383,
+                  "inputs": [
+                    7379,
+                    7376
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    12687,
+                    12693
+                  ],
+                  "kind": "physical",
+                  "line": 281
+                }
+              },
+              {
+                "expansion": 7383,
+                "trigger": {
+                  "bytes": "4d4554484f44",
+                  "column": 4,
+                  "file": "$CORE/contrib/hbtip/client.prg",
+                  "interval": [
+                    4380,
+                    4386
+                  ],
+                  "kind": "physical",
+                  "line": 120
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    14601,
+                    14607
+                  ],
+                  "kind": "physical",
+                  "line": 300
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tests/clsicast.prg": {
+        "observed": 16,
+        "sample": [
+          {
+            "id": "a355255a3013:3:m169",
+            "kind": "class_construction_candidate",
+            "name": "myclass1",
+            "argument": "myclass1",
+            "class_name": "myclass1",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:3:s6169",
+            "module": 3,
+            "installation": "NEW",
+            "implementation": null,
+            "implementation_site": null,
+            "implementation_origin": null,
+            "implementation_trigger": null,
+            "implementation_line": null,
+            "constructor_name": "MYCLASS1",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "637265617465",
+              "column": 1,
+              "file": "$CORE/tests/clsicast.prg",
+              "interval": [
+                4577,
+                4583
+              ],
+              "kind": "physical",
+              "line": 134
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 6136,
+            "selector": {
+              "argument": "myclass1",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "NEW",
+              "operands": [
+                {
+                  "name": "HBOBJECT",
+                  "ordinal": 0,
+                  "role": "base-reference"
+                }
+              ],
+              "origin": 6136,
+              "owner": 6169,
+              "receiver": {
+                "kind": "call-result",
+                "name": "HBCLASS"
+              },
+              "reference": null,
+              "site": null,
+              "slot": 1
+            },
+            "expansions": [
+              {
+                "expansion": 6109,
+                "trigger": {
+                  "expansion": 6066,
+                  "inputs": [
+                    6064,
+                    6061
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "434c415353",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    9976,
+                    9981
+                  ],
+                  "kind": "physical",
+                  "line": 233
+                }
+              },
+              {
+                "expansion": 6066,
+                "trigger": {
+                  "bytes": "637265617465",
+                  "column": 1,
+                  "file": "$CORE/tests/clsicast.prg",
+                  "interval": [
+                    4577,
+                    4583
+                  ],
+                  "kind": "physical",
+                  "line": 134
+                },
+                "rule_site": {
+                  "bytes": "435245415445",
+                  "column": 14,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    27401,
+                    27407
+                  ],
+                  "kind": "physical",
+                  "line": 446
+                }
+              }
+            ]
+          },
+          {
+            "id": "a355255a3013:3:m170",
+            "kind": "member_installation_code",
+            "name": null,
+            "argument": null,
+            "class_name": "myclass1",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:3:s6169",
+            "module": 3,
+            "installation": "ADDMULTIDATA",
+            "implementation": null,
+            "implementation_site": null,
+            "implementation_origin": null,
+            "implementation_trigger": null,
+            "implementation_line": null,
+            "constructor_name": "MYCLASS1",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [
+              "x1"
+            ],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "766172",
+              "column": 5,
+              "file": "$CORE/tests/clsicast.prg",
+              "interval": [
+                4611,
+                4614
+              ],
+              "kind": "physical",
+              "line": 136
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 6241,
+            "selector": {
+              "argument": null,
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMULTIDATA",
+              "operands": [
+                {
+                  "name": "x1",
+                  "ordinal": 0,
+                  "role": "data-name"
+                }
+              ],
+              "origin": 6241,
+              "owner": 6169,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": null,
+              "site": null,
+              "slot": 47
+            },
+            "expansions": [
+              {
+                "expansion": 6237,
+                "trigger": {
+                  "bytes": "766172",
+                  "column": 5,
+                  "file": "$CORE/tests/clsicast.prg",
+                  "interval": [
+                    4611,
+                    4614
+                  ],
+                  "kind": "physical",
+                  "line": 136
+                },
+                "rule_site": {
+                  "bytes": "564152",
+                  "column": 14,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    29136,
+                    29139
+                  ],
+                  "kind": "physical",
+                  "line": 478
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tests/clsdata.prg": {
+        "observed": 13,
+        "sample": [
+          {
+            "id": "a355255a3013:4:m6",
+            "kind": "class_construction_candidate",
+            "name": "TBaseObject",
+            "argument": "TBaseObject",
+            "class_name": "TBaseObject",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:4:s110",
+            "module": 4,
+            "installation": "NEW",
+            "implementation": null,
+            "implementation_site": null,
+            "implementation_origin": null,
+            "implementation_trigger": null,
+            "implementation_line": null,
+            "constructor_name": "TBASEOBJECT",
+            "bases": [],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "column": 29,
+              "end": 303,
+              "file": "$CORE/tests/clsdata.prg",
+              "line": 18,
+              "name": "NEW",
+              "start": 300
+            },
+            "evidence": "compiler_receiver_candidate",
+            "dynamic_target": null,
+            "origin": 122,
+            "selector": {
+              "argument": "TBaseObject",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "NEW",
+              "origin": 122,
+              "owner": 110,
+              "receiver": {
+                "kind": "call-result",
+                "name": "HBCLASS"
+              },
+              "reference": null,
+              "site": {
+                "column": 29,
+                "end": 303,
+                "file": "$CORE/tests/clsdata.prg",
+                "line": 18,
+                "name": "NEW",
+                "start": 300
+              },
+              "slot": 1
+            },
+            "expansions": []
+          },
+          {
+            "id": "a355255a3013:4:m7",
+            "kind": "member_installation_code",
+            "name": "Data1",
+            "argument": "Data1",
+            "class_name": "TBaseObject",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:4:s110",
+            "module": 4,
+            "installation": "ADDDATA",
+            "implementation": null,
+            "implementation_site": null,
+            "implementation_origin": null,
+            "implementation_trigger": null,
+            "implementation_line": null,
+            "constructor_name": "TBASEOBJECT",
+            "bases": [],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "column": 16,
+              "end": 343,
+              "file": "$CORE/tests/clsdata.prg",
+              "line": 19,
+              "name": "ADDDATA",
+              "start": 336
+            },
+            "evidence": "compiler_receiver_candidate",
+            "dynamic_target": null,
+            "origin": 131,
+            "selector": {
+              "argument": "Data1",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDDATA",
+              "origin": 131,
+              "owner": 110,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": null,
+              "site": {
+                "column": 16,
+                "end": 343,
+                "file": "$CORE/tests/clsdata.prg",
+                "line": 19,
+                "name": "ADDDATA",
+                "start": 336
+              },
+              "slot": 11
+            },
+            "expansions": []
+          }
+        ]
+      },
+      "tests/clsscope.prg": {
+        "observed": 51,
+        "sample": [
+          {
+            "id": "a355255a3013:5:m178",
+            "kind": "class_construction_candidate",
+            "name": "CLSX",
+            "argument": "CLSX",
+            "class_name": "CLSX",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:5:s8406",
+            "module": 5,
+            "installation": "NEW",
+            "implementation": null,
+            "implementation_site": null,
+            "implementation_origin": null,
+            "implementation_trigger": null,
+            "implementation_line": null,
+            "constructor_name": "CLSX",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "435245415445",
+              "column": 1,
+              "file": "$CORE/tests/clsscope.prg",
+              "interval": [
+                11599,
+                11605
+              ],
+              "kind": "physical",
+              "line": 304
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 8373,
+            "selector": {
+              "argument": "CLSX",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "NEW",
+              "operands": [
+                {
+                  "name": "HBOBJECT",
+                  "ordinal": 0,
+                  "role": "base-reference"
+                }
+              ],
+              "origin": 8373,
+              "owner": 8406,
+              "receiver": {
+                "kind": "call-result",
+                "name": "HBCLASS"
+              },
+              "reference": null,
+              "site": null,
+              "slot": 7
+            },
+            "expansions": [
+              {
+                "expansion": 8346,
+                "trigger": {
+                  "expansion": 8303,
+                  "inputs": [
+                    8301,
+                    8298
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "434c415353",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    9976,
+                    9981
+                  ],
+                  "kind": "physical",
+                  "line": 233
+                }
+              },
+              {
+                "expansion": 8303,
+                "trigger": {
+                  "bytes": "435245415445",
+                  "column": 1,
+                  "file": "$CORE/tests/clsscope.prg",
+                  "interval": [
+                    11599,
+                    11605
+                  ],
+                  "kind": "physical",
+                  "line": 304
+                },
+                "rule_site": {
+                  "bytes": "435245415445",
+                  "column": 14,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    27401,
+                    27407
+                  ],
+                  "kind": "physical",
+                  "line": 446
+                }
+              }
+            ]
+          },
+          {
+            "id": "a355255a3013:5:m179",
+            "kind": "method_registration_code",
+            "name": "TESTX",
+            "argument": "TESTX",
+            "class_name": "CLSX",
+            "class_association": "same_compiler_owner",
+            "owner": "a355255a3013:5:s8406",
+            "module": 5,
+            "installation": "ADDMETHOD",
+            "implementation": "a355255a3013:5:s9362",
+            "implementation_site": null,
+            "implementation_origin": 9360,
+            "implementation_trigger": {
+              "bytes": "4d4554484f44",
+              "column": 1,
+              "file": "$CORE/tests/clsscope.prg",
+              "interval": [
+                11715,
+                11721
+              ],
+              "kind": "physical",
+              "line": 312
+            },
+            "implementation_line": 312,
+            "constructor_name": "CLSX",
+            "bases": [
+              {
+                "name": "HBOBJECT",
+                "ordinal": 0,
+                "role": "base-reference"
+              }
+            ],
+            "data_names": [],
+            "scope_flags": null,
+            "declaration_site": {
+              "bytes": "4d4554484f44",
+              "column": 4,
+              "file": "$CORE/tests/clsscope.prg",
+              "interval": [
+                11630,
+                11636
+              ],
+              "kind": "physical",
+              "line": 306
+            },
+            "evidence": "pp_rule",
+            "dynamic_target": null,
+            "origin": 8501,
+            "selector": {
+              "argument": "TESTX",
+              "dynamic_target": null,
+              "explicit_receiver": true,
+              "name": "ADDMETHOD",
+              "origin": 8501,
+              "owner": 8406,
+              "receiver": {
+                "kind": "expression",
+                "name": null
+              },
+              "reference": {
+                "symbol": 8627,
+                "target": 9362
+              },
+              "site": null,
+              "slot": 77
+            },
+            "expansions": [
+              {
+                "expansion": 8492,
+                "trigger": {
+                  "expansion": 8463,
+                  "inputs": [
+                    8460,
+                    8458
+                  ],
+                  "kind": "command"
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    12687,
+                    12693
+                  ],
+                  "kind": "physical",
+                  "line": 281
+                }
+              },
+              {
+                "expansion": 8463,
+                "trigger": {
+                  "bytes": "4d4554484f44",
+                  "column": 4,
+                  "file": "$CORE/tests/clsscope.prg",
+                  "interval": [
+                    11630,
+                    11636
+                  ],
+                  "kind": "physical",
+                  "line": 306
+                },
+                "rule_site": {
+                  "bytes": "4d4554484f44",
+                  "column": 11,
+                  "file": "$CORE/include/hbclass.ch",
+                  "interval": [
+                    14601,
+                    14607
+                  ],
+                  "kind": "physical",
+                  "line": 300
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "inheritance": {
+      "derived": {
+        "id": "028fecda6ee6:1:m24",
+        "kind": "class_construction_candidate",
+        "name": "Derived",
+        "argument": "Derived",
+        "class_name": "Derived",
+        "class_association": "same_compiler_owner",
+        "owner": "028fecda6ee6:1:s4448",
+        "module": 1,
+        "installation": "NEW",
+        "implementation": null,
+        "implementation_site": null,
+        "implementation_origin": null,
+        "implementation_trigger": null,
+        "implementation_line": null,
+        "constructor_name": "DERIVED",
+        "bases": [
+          {
+            "name": "BASE",
+            "ordinal": 0,
+            "role": "base-reference"
+          },
+          {
+            "name": "OTHER",
+            "ordinal": 1,
+            "role": "base-reference"
+          }
+        ],
+        "data_names": [],
+        "scope_flags": null,
+        "declaration_site": {
+          "bytes": "435245415445",
+          "column": 1,
+          "file": "$AREA/inheritance/main.prg",
+          "interval": [
+            419,
+            425
+          ],
+          "kind": "physical",
+          "line": 23
+        },
+        "evidence": "pp_rule",
+        "dynamic_target": null,
+        "origin": 4410,
+        "selector": {
+          "argument": "Derived",
+          "dynamic_target": null,
+          "explicit_receiver": true,
+          "name": "NEW",
+          "operands": [
+            {
+              "name": "BASE",
+              "ordinal": 0,
+              "role": "base-reference"
+            },
+            {
+              "name": "OTHER",
+              "ordinal": 1,
+              "role": "base-reference"
+            }
+          ],
+          "origin": 4410,
+          "owner": 4448,
+          "receiver": {
+            "kind": "call-result",
+            "name": "HBCLASS"
+          },
+          "reference": null,
+          "site": null,
+          "slot": 6
+        },
+        "expansions": [
+          {
+            "expansion": 4383,
+            "trigger": {
+              "expansion": 4335,
+              "inputs": [
+                4330,
+                4324
+              ],
+              "kind": "command"
+            },
+            "rule_site": {
+              "bytes": "434c415353",
+              "column": 11,
+              "file": "$CORE/include/hbclass.ch",
+              "interval": [
+                9976,
+                9981
+              ],
+              "kind": "physical",
+              "line": 233
+            }
+          },
+          {
+            "expansion": 4335,
+            "trigger": {
+              "bytes": "435245415445",
+              "column": 1,
+              "file": "$AREA/inheritance/main.prg",
+              "interval": [
+                419,
+                425
+              ],
+              "kind": "physical",
+              "line": 23
+            },
+            "rule_site": {
+              "bytes": "435245415445",
+              "column": 14,
+              "file": "$CORE/include/hbclass.ch",
+              "interval": [
+                27401,
+                27407
+              ],
+              "kind": "physical",
+              "line": 446
+            }
+          }
+        ]
+      },
+      "members": [
+        {
+          "id": "028fecda6ee6:1:m12",
+          "kind": "method_registration_code",
+          "name": "Speak",
+          "argument": "Speak",
+          "class_name": "Base",
+          "class_association": "same_compiler_owner",
+          "owner": "028fecda6ee6:1:s3514",
+          "module": 1,
+          "installation": "ADDMETHOD",
+          "implementation": "028fecda6ee6:1:s3936",
+          "implementation_site": null,
+          "implementation_origin": 3934,
+          "implementation_trigger": {
+            "bytes": "4d4554484f44",
+            "column": 1,
+            "file": "$AREA/inheritance/main.prg",
+            "interval": [
+              293,
+              299
+            ],
+            "kind": "physical",
+            "line": 15
+          },
+          "implementation_line": 15,
+          "constructor_name": "BASE",
+          "bases": [
+            {
+              "name": "ROOTBASE",
+              "ordinal": 0,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$AREA/inheritance/main.prg",
+            "interval": [
+              268,
+              274
+            ],
+            "kind": "physical",
+            "line": 12
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 3632,
+          "selector": {
+            "argument": "Speak",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDMETHOD",
+            "origin": 3632,
+            "owner": 3514,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": {
+              "symbol": 3758,
+              "target": 3936
+            },
+            "site": null,
+            "slot": 17
+          },
+          "expansions": [
+            {
+              "expansion": 3623,
+              "trigger": {
+                "expansion": 3594,
+                "inputs": [
+                  3591,
+                  3589
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  12687,
+                  12693
+                ],
+                "kind": "physical",
+                "line": 281
+              }
+            },
+            {
+              "expansion": 3594,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$AREA/inheritance/main.prg",
+                "interval": [
+                  268,
+                  274
+                ],
+                "kind": "physical",
+                "line": 12
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  14601,
+                  14607
+                ],
+                "kind": "physical",
+                "line": 300
+              }
+            }
+          ]
+        },
+        {
+          "id": "028fecda6ee6:1:m19",
+          "kind": "member_installation_code",
+          "name": "Speak",
+          "argument": "Speak",
+          "class_name": "Other",
+          "class_association": "same_compiler_owner",
+          "owner": "028fecda6ee6:1:s4060",
+          "module": 1,
+          "installation": "ADDINLINE",
+          "implementation": null,
+          "implementation_site": null,
+          "implementation_origin": null,
+          "implementation_trigger": null,
+          "implementation_line": null,
+          "constructor_name": "OTHER",
+          "bases": [
+            {
+              "name": "ROOTBASE",
+              "ordinal": 0,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$AREA/inheritance/main.prg",
+            "interval": [
+              385,
+              391
+            ],
+            "kind": "physical",
+            "line": 20
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 4178,
+          "selector": {
+            "argument": "Speak",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDINLINE",
+            "origin": 4178,
+            "owner": 4060,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": null,
+            "site": null,
+            "slot": 9
+          },
+          "expansions": [
+            {
+              "expansion": 4173,
+              "trigger": {
+                "expansion": 4149,
+                "inputs": [
+                  4143,
+                  4140
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d455353414745",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  20219,
+                  20226
+                ],
+                "kind": "physical",
+                "line": 376
+              }
+            },
+            {
+              "expansion": 4149,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$AREA/inheritance/main.prg",
+                "interval": [
+                  385,
+                  391
+                ],
+                "kind": "physical",
+                "line": 20
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 14,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  28810,
+                  28816
+                ],
+                "kind": "physical",
+                "line": 472
+              }
+            }
+          ]
+        },
+        {
+          "id": "028fecda6ee6:1:m25",
+          "kind": "method_registration_code",
+          "name": "Speak",
+          "argument": "Speak",
+          "class_name": "Derived",
+          "class_association": "same_compiler_owner",
+          "owner": "028fecda6ee6:1:s4448",
+          "module": 1,
+          "installation": "ADDMETHOD",
+          "implementation": "028fecda6ee6:1:s4830",
+          "implementation_site": null,
+          "implementation_origin": 4828,
+          "implementation_trigger": {
+            "bytes": "4d4554484f44",
+            "column": 1,
+            "file": "$AREA/inheritance/main.prg",
+            "interval": [
+              485,
+              491
+            ],
+            "kind": "physical",
+            "line": 27
+          },
+          "implementation_line": 27,
+          "constructor_name": "DERIVED",
+          "bases": [
+            {
+              "name": "BASE",
+              "ordinal": 0,
+              "role": "base-reference"
+            },
+            {
+              "name": "OTHER",
+              "ordinal": 1,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$AREA/inheritance/main.prg",
+            "interval": [
+              460,
+              466
+            ],
+            "kind": "physical",
+            "line": 24
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 4526,
+          "selector": {
+            "argument": "Speak",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDMETHOD",
+            "origin": 4526,
+            "owner": 4448,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": {
+              "symbol": 4652,
+              "target": 4830
+            },
+            "site": null,
+            "slot": 17
+          },
+          "expansions": [
+            {
+              "expansion": 4517,
+              "trigger": {
+                "expansion": 4488,
+                "inputs": [
+                  4485,
+                  4483
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  12687,
+                  12693
+                ],
+                "kind": "physical",
+                "line": 281
+              }
+            },
+            {
+              "expansion": 4488,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$AREA/inheritance/main.prg",
+                "interval": [
+                  460,
+                  466
+                ],
+                "kind": "physical",
+                "line": 24
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  14601,
+                  14607
+                ],
+                "kind": "physical",
+                "line": 300
+              }
+            }
+          ]
+        }
+      ],
+      "receiver": {
+        "id": "028fecda6ee6:1:m0",
+        "module": 1,
+        "argument": null,
+        "dynamic_target": null,
+        "explicit_receiver": true,
+        "name": "SPEAK",
+        "origin": 3035,
+        "owner": "028fecda6ee6:1:s3029",
+        "receiver": {
+          "kind": "call-result",
+          "name": "DERIVED"
+        },
+        "reference": null,
+        "site": {
+          "column": 25,
+          "end": 77,
+          "file": "$AREA/inheritance/main.prg",
+          "line": 3,
+          "name": "SPEAK",
+          "start": 72
+        },
+        "slot": 1,
+        "member_candidates": [
+          {
+            "id": "028fecda6ee6:1:m12",
+            "implementation": "028fecda6ee6:1:s3936",
+            "class_name": "Base",
+            "paths": [
+              [
+                {
+                  "owner": "028fecda6ee6:1:s4448",
+                  "name": "DERIVED",
+                  "origin": 4410,
+                  "base": {
+                    "name": "BASE",
+                    "ordinal": 0,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s3514",
+                  "name": "BASE",
+                  "origin": 3479
+                }
+              ]
+            ],
+            "reason": "compiler_constructor_reference_path"
+          },
+          {
+            "id": "028fecda6ee6:1:m19",
+            "implementation": null,
+            "class_name": "Other",
+            "paths": [
+              [
+                {
+                  "owner": "028fecda6ee6:1:s4448",
+                  "name": "DERIVED",
+                  "origin": 4410,
+                  "base": {
+                    "name": "OTHER",
+                    "ordinal": 1,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s4060",
+                  "name": "OTHER",
+                  "origin": 4025
+                }
+              ]
+            ],
+            "reason": "compiler_constructor_reference_path"
+          },
+          {
+            "id": "028fecda6ee6:1:m25",
+            "implementation": "028fecda6ee6:1:s4830",
+            "class_name": "Derived",
+            "paths": [
+              [
+                {
+                  "owner": "028fecda6ee6:1:s4448",
+                  "name": "DERIVED",
+                  "origin": 4410
+                }
+              ]
+            ],
+            "reason": "compiler_constructor_reference_path"
+          }
+        ],
+        "candidates_observed": 3,
+        "paths_truncated": false,
+        "reason": "seletor compilado; candidatos da unidade; despacho indeterminado"
+      },
+      "unknown": {
+        "id": "028fecda6ee6:1:m1",
+        "module": 1,
+        "argument": null,
+        "dynamic_target": null,
+        "explicit_receiver": true,
+        "name": "SPEAK",
+        "origin": 3048,
+        "owner": "028fecda6ee6:1:s3029",
+        "receiver": {
+          "kind": "expression",
+          "name": null
+        },
+        "reference": null,
+        "site": {
+          "column": 24,
+          "end": 108,
+          "file": "$AREA/inheritance/main.prg",
+          "line": 4,
+          "name": "SPEAK",
+          "start": 103
+        },
+        "slot": 1,
+        "member_candidates": [
+          {
+            "id": "028fecda6ee6:1:m12",
+            "implementation": "028fecda6ee6:1:s3936",
+            "class_name": "Base",
+            "paths": [],
+            "reason": "selector_observed_in_same_unit"
+          },
+          {
+            "id": "028fecda6ee6:1:m19",
+            "implementation": null,
+            "class_name": "Other",
+            "paths": [],
+            "reason": "selector_observed_in_same_unit"
+          },
+          {
+            "id": "028fecda6ee6:1:m25",
+            "implementation": "028fecda6ee6:1:s4830",
+            "class_name": "Derived",
+            "paths": [],
+            "reason": "selector_observed_in_same_unit"
+          }
+        ],
+        "candidates_observed": 3,
+        "paths_truncated": false,
+        "reason": "seletor compilado; candidatos da unidade; despacho indeterminado"
+      },
+      "inherited": {
+        "id": "028fecda6ee6:1:m2",
+        "module": 1,
+        "argument": null,
+        "dynamic_target": null,
+        "explicit_receiver": true,
+        "name": "INHERITED",
+        "origin": 3050,
+        "owner": "028fecda6ee6:1:s3029",
+        "receiver": {
+          "kind": "call-result",
+          "name": "DERIVED"
+        },
+        "reference": null,
+        "site": {
+          "column": 43,
+          "end": 131,
+          "file": "$AREA/inheritance/main.prg",
+          "line": 4,
+          "name": "INHERITED",
+          "start": 122
+        },
+        "slot": 3,
+        "member_candidates": [
+          {
+            "id": "028fecda6ee6:1:m5",
+            "implementation": null,
+            "class_name": "RootBase",
+            "paths": [
+              [
+                {
+                  "owner": "028fecda6ee6:1:s4448",
+                  "name": "DERIVED",
+                  "origin": 4410,
+                  "base": {
+                    "name": "BASE",
+                    "ordinal": 0,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s3514",
+                  "name": "BASE",
+                  "origin": 3479,
+                  "base": {
+                    "name": "ROOTBASE",
+                    "ordinal": 0,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s3175",
+                  "name": "ROOTBASE",
+                  "origin": 3142
+                }
+              ],
+              [
+                {
+                  "owner": "028fecda6ee6:1:s4448",
+                  "name": "DERIVED",
+                  "origin": 4410,
+                  "base": {
+                    "name": "OTHER",
+                    "ordinal": 1,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s4060",
+                  "name": "OTHER",
+                  "origin": 4025,
+                  "base": {
+                    "name": "ROOTBASE",
+                    "ordinal": 0,
+                    "role": "base-reference"
+                  }
+                },
+                {
+                  "owner": "028fecda6ee6:1:s3175",
+                  "name": "ROOTBASE",
+                  "origin": 3142
+                }
+              ]
+            ],
+            "reason": "compiler_constructor_reference_path"
+          }
+        ],
+        "candidates_observed": 1,
+        "paths_truncated": false,
+        "reason": "seletor compilado; candidatos da unidade; despacho indeterminado"
+      },
+      "single_candidate": {
+        "id": "028fecda6ee6:1:m3",
+        "module": 1,
+        "argument": null,
+        "dynamic_target": null,
+        "explicit_receiver": true,
+        "name": "INHERITED",
+        "origin": 3052,
+        "owner": "028fecda6ee6:1:s3029",
+        "receiver": {
+          "kind": "expression",
+          "name": null
+        },
+        "reference": null,
+        "site": {
+          "column": 64,
+          "end": 152,
+          "file": "$AREA/inheritance/main.prg",
+          "line": 4,
+          "name": "INHERITED",
+          "start": 143
+        },
+        "slot": 3,
+        "member_candidates": [
+          {
+            "id": "028fecda6ee6:1:m5",
+            "implementation": null,
+            "class_name": "RootBase",
+            "paths": [],
+            "reason": "selector_observed_in_same_unit"
+          }
+        ],
+        "candidates_observed": 1,
+        "paths_truncated": false,
+        "reason": "seletor compilado; candidatos da unidade; despacho indeterminado"
+      }
+    },
+    "variables": {
+      "dynamic": [
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "THREADED",
+          "origin": 36,
+          "origins": [
+            36
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 18,
+          "site": {
+            "column": 18,
+            "end": 90,
+            "file": "$AREA/scopes/main.prg",
+            "line": 4,
+            "name": "THREADED",
+            "start": 82
+          },
+          "module": 1,
+          "native_scope": 18,
+          "scope_label": "THREAD STATIC",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "DYNAMICNAME",
+          "origin": 41,
+          "origins": [
+            41
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 192,
+          "site": {
+            "column": 11,
+            "end": 117,
+            "file": "$AREA/scopes/main.prg",
+            "line": 5,
+            "name": "DYNAMICNAME",
+            "start": 106
+          },
+          "module": 1,
+          "native_scope": 192,
+          "scope_label": "MEMVAR",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "AMOUNT",
+          "origin": 44,
+          "origins": [
+            44
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 4,
+          "site": {
+            "column": 10,
+            "end": 133,
+            "file": "$AREA/scopes/main.prg",
+            "line": 6,
+            "name": "AMOUNT",
+            "start": 127
+          },
+          "module": 1,
+          "native_scope": 4,
+          "scope_label": "FIELD",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "SHADOW",
+          "origin": 50,
+          "origins": [
+            50
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 64,
+          "site": {
+            "column": 12,
+            "end": 161,
+            "file": "$AREA/scopes/main.prg",
+            "line": 7,
+            "name": "SHADOW",
+            "start": 155
+          },
+          "module": 1,
+          "native_scope": 64,
+          "scope_label": "PRIVATE",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "GLOBALNAME",
+          "origin": 53,
+          "origins": [
+            53
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 128,
+          "site": {
+            "column": 11,
+            "end": 187,
+            "file": "$AREA/scopes/main.prg",
+            "line": 8,
+            "name": "GLOBALNAME",
+            "start": 177
+          },
+          "module": 1,
+          "native_scope": 128,
+          "scope_label": "PUBLIC",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "alias": "M",
+          "alias_form": "name",
+          "events": 1,
+          "kind": "memvar",
+          "name": "DYNAMICNAME",
+          "opcode": 99,
+          "origin": 64,
+          "origins": [
+            64
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "site": {
+            "column": 17,
+            "end": 252,
+            "file": "$AREA/scopes/main.prg",
+            "line": 10,
+            "name": "DYNAMICNAME",
+            "start": 241
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "events": 1,
+          "kind": "declaration",
+          "name": "SHADOW",
+          "origin": 107,
+          "origins": [
+            107
+          ],
+          "owner": "3b43768eb04c:1:s105",
+          "scope": 72,
+          "site": {
+            "column": 15,
+            "end": 395,
+            "file": "$AREA/scopes/main.prg",
+            "line": 14,
+            "name": "SHADOW",
+            "start": 389
+          },
+          "module": 1,
+          "native_scope": 72,
+          "scope_label": "PARAMETERS",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "access": "A",
+          "alias": null,
+          "events": 1,
+          "kind": "resolution",
+          "name": "DYNAMICNAME",
+          "origin": 65,
+          "origins": [
+            65
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 4,
+          "site": {
+            "column": 31,
+            "end": 266,
+            "file": "$AREA/scopes/main.prg",
+            "line": 10,
+            "name": "DYNAMICNAME",
+            "start": 255
+          },
+          "module": 1,
+          "native_scope": 4,
+          "scope_label": "local_memvar",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "access": "R",
+          "alias": null,
+          "events": 1,
+          "kind": "resolution",
+          "name": "DYNAMICNAME",
+          "origin": 80,
+          "origins": [
+            80
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 4,
+          "site": {
+            "column": 54,
+            "end": 333,
+            "file": "$AREA/scopes/main.prg",
+            "line": 11,
+            "name": "DYNAMICNAME",
+            "start": 322
+          },
+          "module": 1,
+          "native_scope": 4,
+          "scope_label": "local_memvar",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "access": "R",
+          "alias": null,
+          "events": 1,
+          "kind": "resolution",
+          "name": "UNKNOWNNAME",
+          "origin": 81,
+          "origins": [
+            81
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 0,
+          "site": {
+            "column": 67,
+            "end": 346,
+            "file": "$AREA/scopes/main.prg",
+            "line": 11,
+            "name": "UNKNOWNNAME",
+            "start": 335
+          },
+          "module": 1,
+          "native_scope": 0,
+          "scope_label": "undeclared",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "access": "R",
+          "alias": "LEDGER",
+          "events": 1,
+          "kind": "resolution",
+          "name": "AMOUNT",
+          "origin": 82,
+          "origins": [
+            82
+          ],
+          "owner": "3b43768eb04c:1:s26",
+          "scope": 8,
+          "site": {
+            "column": 80,
+            "end": 354,
+            "file": "$AREA/scopes/main.prg",
+            "line": 11,
+            "name": "AMOUNT",
+            "start": 348
+          },
+          "module": 1,
+          "native_scope": 8,
+          "scope_label": "local_field",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "access": "R",
+          "alias": null,
+          "events": 1,
+          "kind": "resolution",
+          "name": "SHADOW",
+          "origin": 110,
+          "origins": [
+            110
+          ],
+          "owner": "3b43768eb04c:1:s105",
+          "scope": 0,
+          "site": {
+            "column": 11,
+            "end": 412,
+            "file": "$AREA/scopes/main.prg",
+            "line": 15,
+            "name": "SHADOW",
+            "start": 406
+          },
+          "module": 1,
+          "native_scope": 0,
+          "scope_label": "undeclared",
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        }
+      ],
+      "lexical": [
+        {
+          "id": "3b43768eb04c:1:32",
+          "module": 1,
+          "site": [
+            "$AREA/scopes/main.prg",
+            9,
+            14,
+            206,
+            215
+          ],
+          "access": "A"
+        },
+        {
+          "id": "3b43768eb04c:1:32",
+          "module": 1,
+          "site": [
+            "$AREA/scopes/main.prg",
+            11,
+            17,
+            285,
+            294
+          ],
+          "access": "R"
+        }
+      ],
+      "captures": [
+        {
+          "module": 1,
+          "name": "LOCALNAME",
+          "slot": -1,
+          "emitted_slot": 2,
+          "holder": "3b43768eb04c:1:s99",
+          "target": "3b43768eb04c:1:32",
+          "site": [
+            "$AREA/scopes/main.prg",
+            3,
+            10,
+            50,
+            59
+          ]
+        }
+      ]
+    },
+    "fields": {
+      "fixture": [
+        {
+          "alias": "FIRSTTABLE",
+          "alias_form": "name",
+          "events": 2,
+          "kind": "aliased_field",
+          "name": "AGE",
+          "opcode": 86,
+          "origin": null,
+          "origins": [
+            48,
+            50
+          ],
+          "owner": "c3446eef2bd7:1:s29",
+          "site": {
+            "column": 23,
+            "end": 112,
+            "file": "$AREA/fields/main.prg",
+            "line": 4,
+            "name": "AGE",
+            "start": 109
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "alias": "SECONDTABLE",
+          "alias_form": "name",
+          "events": 1,
+          "kind": "aliased_field",
+          "name": "AGE",
+          "opcode": 75,
+          "origin": 61,
+          "origins": [
+            61
+          ],
+          "owner": "c3446eef2bd7:1:s29",
+          "site": {
+            "column": 17,
+            "end": 132,
+            "file": "$AREA/fields/main.prg",
+            "line": 5,
+            "name": "AGE",
+            "start": 129
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "alias": "FIELD",
+          "alias_form": "name",
+          "events": 1,
+          "kind": "current_field",
+          "name": "AGE",
+          "opcode": 91,
+          "origin": 71,
+          "origins": [
+            71
+          ],
+          "owner": "c3446eef2bd7:1:s29",
+          "site": {
+            "column": 33,
+            "end": 175,
+            "file": "$AREA/fields/main.prg",
+            "line": 6,
+            "name": "AGE",
+            "start": 172
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        {
+          "alias": null,
+          "alias_form": "expression",
+          "events": 1,
+          "kind": "computed_alias",
+          "name": "AGE",
+          "opcode": 77,
+          "origin": 69,
+          "origins": [
+            69
+          ],
+          "owner": "c3446eef2bd7:1:s29",
+          "site": {
+            "column": 19,
+            "end": 161,
+            "file": "$AREA/fields/main.prg",
+            "line": 6,
+            "name": "AGE",
+            "start": 158
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        }
+      ],
+      "real": {
+        "tests/alias.prg": {
+          "observed": 177,
+          "sample": [
+            {
+              "events": 1,
+              "kind": "declaration",
+              "name": "FIELDVAR",
+              "origin": 37,
+              "origins": [
+                37
+              ],
+              "owner": "a355255a3013:6:s27",
+              "scope": 4,
+              "site": {
+                "column": 10,
+                "end": 235,
+                "file": "$CORE/tests/alias.prg",
+                "line": 13,
+                "name": "FIELDVAR",
+                "start": 227
+              },
+              "module": 6,
+              "native_scope": 4,
+              "scope_label": "FIELD",
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "events": 1,
+              "kind": "declaration",
+              "name": "ALIASEDFIELD",
+              "origin": 40,
+              "origins": [
+                40
+              ],
+              "owner": "a355255a3013:6:s27",
+              "scope": 4,
+              "site": {
+                "column": 10,
+                "end": 257,
+                "file": "$CORE/tests/alias.prg",
+                "line": 14,
+                "name": "ALIASEDFIELD",
+                "start": 245
+              },
+              "module": 6,
+              "native_scope": 4,
+              "scope_label": "FIELD",
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "alias": 1,
+              "alias_form": "number",
+              "events": 1,
+              "kind": "aliased_field",
+              "name": "M_PRIVATEVAR",
+              "opcode": 86,
+              "origin": 136,
+              "origins": [
+                136
+              ],
+              "owner": "a355255a3013:6:s27",
+              "site": {
+                "column": 9,
+                "end": 440,
+                "file": "$CORE/tests/alias.prg",
+                "line": 26,
+                "name": "M_PRIVATEVAR",
+                "start": 428
+              },
+              "module": 6,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "alias": 1,
+              "alias_form": "number",
+              "events": 1,
+              "kind": "aliased_field",
+              "name": "MEMVARVAR",
+              "opcode": 86,
+              "origin": 147,
+              "origins": [
+                147
+              ],
+              "owner": "a355255a3013:6:s27",
+              "site": {
+                "column": 9,
+                "end": 458,
+                "file": "$CORE/tests/alias.prg",
+                "line": 27,
+                "name": "MEMVARVAR",
+                "start": 449
+              },
+              "module": 6,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            }
+          ]
+        },
+        "tests/aliasrt.prg": {
+          "observed": 13,
+          "sample": [
+            {
+              "alias": "FIELD",
+              "alias_form": "name",
+              "events": 1,
+              "kind": "current_field",
+              "name": "AGE",
+              "opcode": 78,
+              "origin": 43,
+              "origins": [
+                43
+              ],
+              "owner": "a355255a3013:7:s21",
+              "site": {
+                "column": 12,
+                "end": 45,
+                "file": "$CORE/tests/aliasrt.prg",
+                "line": 5,
+                "name": "AGE",
+                "start": 42
+              },
+              "module": 7,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "alias": "FIELD",
+              "alias_form": "name",
+              "events": 1,
+              "kind": "current_field",
+              "name": "AGE",
+              "opcode": 91,
+              "origin": 56,
+              "origins": [
+                56
+              ],
+              "owner": "a355255a3013:7:s21",
+              "site": {
+                "column": 13,
+                "end": 68,
+                "file": "$CORE/tests/aliasrt.prg",
+                "line": 6,
+                "name": "AGE",
+                "start": 65
+              },
+              "module": 7,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "alias": 1,
+              "alias_form": "number",
+              "events": 1,
+              "kind": "aliased_field",
+              "name": "AGE",
+              "opcode": 75,
+              "origin": 69,
+              "origins": [
+                69
+              ],
+              "owner": "a355255a3013:7:s21",
+              "site": {
+                "column": 15,
+                "end": 87,
+                "file": "$CORE/tests/aliasrt.prg",
+                "line": 8,
+                "name": "AGE",
+                "start": 84
+              },
+              "module": 7,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "alias": "FIELD",
+              "alias_form": "name",
+              "events": 1,
+              "kind": "current_field",
+              "name": "AGE",
+              "opcode": 91,
+              "origin": 81,
+              "origins": [
+                81
+              ],
+              "owner": "a355255a3013:7:s21",
+              "site": {
+                "column": 13,
+                "end": 110,
+                "file": "$CORE/tests/aliasrt.prg",
+                "line": 9,
+                "name": "AGE",
+                "start": 107
+              },
+              "module": 7,
+              "native_scope": null,
+              "scope_label": null,
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            }
+          ]
+        },
+        "tests/rddtest/rddtst.prg": {
+          "observed": 2,
+          "sample": [
+            {
+              "events": 1,
+              "kind": "declaration",
+              "name": "FSTR",
+              "origin": 114,
+              "origins": [
+                114
+              ],
+              "owner": "a355255a3013:8:s17",
+              "scope": 4,
+              "site": {
+                "column": 7,
+                "end": 900,
+                "file": "$CORE/tests/rddtest/rddtst.prg",
+                "line": 39,
+                "name": "FSTR",
+                "start": 896
+              },
+              "module": 8,
+              "native_scope": 4,
+              "scope_label": "FIELD",
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            },
+            {
+              "events": 1,
+              "kind": "declaration",
+              "name": "FNUM",
+              "origin": 115,
+              "origins": [
+                115
+              ],
+              "owner": "a355255a3013:8:s17",
+              "scope": 4,
+              "site": {
+                "column": 13,
+                "end": 906,
+                "file": "$CORE/tests/rddtest/rddtst.prg",
+                "line": 39,
+                "name": "FNUM",
+                "start": 902
+              },
+              "module": 8,
+              "native_scope": 4,
+              "scope_label": "FIELD",
+              "runtime_target": null,
+              "reason": "decisão compilada; armazenamento depende do contexto em execução"
+            }
+          ]
+        }
+      }
+    },
+    "maintenance": {
+      "src/rtl/tgetlist.prg": {
+        "old": "Settle",
+        "new": "SettleCycle",
+        "edits": 5,
+        "observed": 1,
+        "sample_before": {
+          "id": "86432523e71f:1:m3",
+          "kind": "method_registration_code",
+          "name": "Settle",
+          "argument": "Settle",
+          "class_name": "HBGetList",
+          "class_association": "same_compiler_owner",
+          "owner": "86432523e71f:1:s4242",
+          "module": 1,
+          "installation": "ADDMETHOD",
+          "implementation": "86432523e71f:1:s14614",
+          "implementation_site": null,
+          "implementation_origin": 14612,
+          "implementation_trigger": {
+            "bytes": "4d4554484f44",
+            "column": 1,
+            "file": "$AREA/maintenance-0/tgetlist.prg",
+            "interval": [
+              14927,
+              14933
+            ],
+            "kind": "physical",
+            "line": 656
+          },
+          "implementation_line": 656,
+          "constructor_name": "HBGETLIST",
+          "bases": [
+            {
+              "name": "HBOBJECT",
+              "ordinal": 0,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$AREA/maintenance-0/tgetlist.prg",
+            "interval": [
+              2858,
+              2864
+            ],
+            "kind": "physical",
+            "line": 82
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 4688,
+          "selector": {
+            "argument": "Settle",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDMETHOD",
+            "origin": 4688,
+            "owner": 4242,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": {
+              "symbol": 4832,
+              "target": 14614
+            },
+            "site": null,
+            "slot": 6
+          },
+          "expansions": [
+            {
+              "expansion": 4675,
+              "trigger": {
+                "expansion": 4636,
+                "inputs": [
+                  4631,
+                  4627
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  12687,
+                  12693
+                ],
+                "kind": "physical",
+                "line": 281
+              }
+            },
+            {
+              "expansion": 4636,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$AREA/maintenance-0/tgetlist.prg",
+                "interval": [
+                  2858,
+                  2864
+                ],
+                "kind": "physical",
+                "line": 82
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  14601,
+                  14607
+                ],
+                "kind": "physical",
+                "line": 300
+              }
+            }
+          ]
+        },
+        "sample_after": {
+          "id": "86432523e71f:2:m3",
+          "kind": "method_registration_code",
+          "name": "SettleCycle",
+          "argument": "SettleCycle",
+          "class_name": "HBGetList",
+          "class_association": "same_compiler_owner",
+          "owner": "86432523e71f:2:s4242",
+          "module": 2,
+          "installation": "ADDMETHOD",
+          "implementation": "86432523e71f:2:s14614",
+          "implementation_site": null,
+          "implementation_origin": 14612,
+          "implementation_trigger": {
+            "bytes": "4d4554484f44",
+            "column": 1,
+            "file": "$AREA/maintenance-0/tgetlist.prg",
+            "interval": [
+              14947,
+              14953
+            ],
+            "kind": "physical",
+            "line": 656
+          },
+          "implementation_line": 656,
+          "constructor_name": "HBGETLIST",
+          "bases": [
+            {
+              "name": "HBOBJECT",
+              "ordinal": 0,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$AREA/maintenance-0/tgetlist.prg",
+            "interval": [
+              2858,
+              2864
+            ],
+            "kind": "physical",
+            "line": 82
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 4688,
+          "selector": {
+            "argument": "SettleCycle",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDMETHOD",
+            "origin": 4688,
+            "owner": 4242,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": {
+              "symbol": 4832,
+              "target": 14614
+            },
+            "site": null,
+            "slot": 6
+          },
+          "expansions": [
+            {
+              "expansion": 4675,
+              "trigger": {
+                "expansion": 4636,
+                "inputs": [
+                  4631,
+                  4627
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  12687,
+                  12693
+                ],
+                "kind": "physical",
+                "line": 281
+              }
+            },
+            {
+              "expansion": 4636,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$AREA/maintenance-0/tgetlist.prg",
+                "interval": [
+                  2858,
+                  2864
+                ],
+                "kind": "physical",
+                "line": 82
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  14601,
+                  14607
+                ],
+                "kind": "physical",
+                "line": 300
+              }
+            }
+          ]
+        },
+        "original_sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+        "edited_sha256": "8feb5c2e2b451a58b07541ff86af8f9566c6b4141a24f1385b796a6517b5110f",
+        "before_ms": 262.9,
+        "after_ms": 244.336,
+        "links_before": {
+          "declaration": 82,
+          "implementation": 656,
+          "candidate_sends": [
+            163,
+            206
+          ],
+          "runtime_targets": [
+            null,
+            null
+          ]
+        },
+        "links_after": {
+          "declaration": 82,
+          "implementation": 656,
+          "candidate_sends": [
+            163,
+            206
+          ],
+          "runtime_targets": [
+            null,
+            null
+          ]
+        },
+        "compiler_accepted_before": true,
+        "compiler_accepted_after": true,
+        "behavior": "indeterminado"
+      },
+      "contrib/hbnf/gcd.prg": {
+        "old": "nHold1",
+        "new": "nLargerCycle",
+        "edits": 5,
+        "observed": 1,
+        "sample_before": {
+          "id": "400027df630a:1:31",
+          "module": 1,
+          "name": "NHOLD1",
+          "kind": "LOCAL",
+          "site": [
+            "$AREA/maintenance-1/gcd.prg",
+            24,
+            10,
+            485,
+            491
+          ],
+          "owner": "400027df630a:1:s23"
+        },
+        "sample_after": {
+          "id": "400027df630a:2:31",
+          "module": 2,
+          "name": "NLARGERCYCLE",
+          "kind": "LOCAL",
+          "site": [
+            "$AREA/maintenance-1/gcd.prg",
+            24,
+            10,
+            485,
+            497
+          ],
+          "owner": "400027df630a:2:s23"
+        },
+        "original_sha256": "861897d965ddc81fd0d081114ec7525b0f1a25279e787e9e7f4f2c072dfef1ea",
+        "edited_sha256": "554b1e3b9e893b0ecab37b06326945b67c9c3ef179133a35e383c97eb59de0fa",
+        "before_ms": 59.135,
+        "after_ms": 23.295,
+        "links_before": {
+          "declaration": 24,
+          "uses": [
+            34,
+            39,
+            40,
+            48
+          ]
+        },
+        "links_after": {
+          "declaration": 24,
+          "uses": [
+            34,
+            39,
+            40,
+            48
+          ]
+        },
+        "compiler_accepted_before": true,
+        "compiler_accepted_after": true,
+        "behavior": "indeterminado"
+      },
+      "tests/aliasrt.prg": {
+        "old": "Age",
+        "new": "AgeCycle",
+        "edits": 12,
+        "observed": 9,
+        "sample_before": {
+          "alias": "FIELD",
+          "alias_form": "name",
+          "events": 1,
+          "kind": "current_field",
+          "name": "AGE",
+          "opcode": 78,
+          "origin": 43,
+          "origins": [
+            43
+          ],
+          "owner": "a3d4221bd3ea:1:s21",
+          "site": {
+            "column": 12,
+            "end": 45,
+            "file": "$AREA/maintenance-2/aliasrt.prg",
+            "line": 5,
+            "name": "AGE",
+            "start": 42
+          },
+          "module": 1,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        "sample_after": {
+          "alias": "FIELD",
+          "alias_form": "name",
+          "events": 1,
+          "kind": "current_field",
+          "name": "AGECYCLE",
+          "opcode": 78,
+          "origin": 43,
+          "origins": [
+            43
+          ],
+          "owner": "a3d4221bd3ea:2:s21",
+          "site": {
+            "column": 12,
+            "end": 50,
+            "file": "$AREA/maintenance-2/aliasrt.prg",
+            "line": 5,
+            "name": "AGECYCLE",
+            "start": 42
+          },
+          "module": 2,
+          "native_scope": null,
+          "scope_label": null,
+          "runtime_target": null,
+          "reason": "decisão compilada; armazenamento depende do contexto em execução"
+        },
+        "original_sha256": "daf09275354c200fcca655a1dbc66ad7f5656aad306a2295c2c5598156ded13d",
+        "edited_sha256": "be4305b024b54e76b8c251b7675f587aa8520a9b436be3fade927166d85e6186",
+        "before_ms": 60.816,
+        "after_ms": 33.953,
+        "links_before": {
+          "operations": [
+            [
+              5,
+              "current_field",
+              "FIELD",
+              78,
+              1
+            ],
+            [
+              6,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              8,
+              "aliased_field",
+              1,
+              75,
+              1
+            ],
+            [
+              9,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              14,
+              "aliased_field",
+              "TEST",
+              75,
+              1
+            ],
+            [
+              15,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              17,
+              "aliased_field",
+              "TEST",
+              75,
+              1
+            ],
+            [
+              18,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              21,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ]
+          ]
+        },
+        "links_after": {
+          "operations": [
+            [
+              5,
+              "current_field",
+              "FIELD",
+              78,
+              1
+            ],
+            [
+              6,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              8,
+              "aliased_field",
+              1,
+              75,
+              1
+            ],
+            [
+              9,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              14,
+              "aliased_field",
+              "TEST",
+              75,
+              1
+            ],
+            [
+              15,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              17,
+              "aliased_field",
+              "TEST",
+              75,
+              1
+            ],
+            [
+              18,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ],
+            [
+              21,
+              "current_field",
+              "FIELD",
+              91,
+              1
+            ]
+          ]
+        },
+        "compiler_accepted_before": true,
+        "compiler_accepted_after": true,
+        "behavior": "indeterminado"
+      }
+    },
+    "reserved": {
+      "unit": "contrib/hbhttpd/log.prg",
+      "member": {
+        "id": "a355255a3013:9:m4",
+        "kind": "method_registration_code",
+        "name": "IsOpen",
+        "argument": "IsOpen",
+        "class_name": "UHttpdLog",
+        "class_association": "same_compiler_owner",
+        "owner": "a355255a3013:9:s3379",
+        "module": 9,
+        "installation": "ADDMETHOD",
+        "implementation": "a355255a3013:9:s4540",
+        "implementation_site": null,
+        "implementation_origin": 4538,
+        "implementation_trigger": {
+          "bytes": "4d4554484f44",
+          "column": 1,
+          "file": "$CORE/contrib/hbhttpd/log.prg",
+          "interval": [
+            2604,
+            2610
+          ],
+          "kind": "physical",
+          "line": 78
+        },
+        "implementation_line": 78,
+        "constructor_name": "UHTTPDLOG",
+        "bases": [
+          {
+            "name": "HBOBJECT",
+            "ordinal": 0,
+            "role": "base-reference"
+          }
+        ],
+        "data_names": [],
+        "scope_flags": null,
+        "declaration_site": {
+          "bytes": "4d4554484f44",
+          "column": 4,
+          "file": "$CORE/contrib/hbhttpd/log.prg",
+          "interval": [
+            2275,
+            2281
+          ],
+          "kind": "physical",
+          "line": 56
+        },
+        "evidence": "pp_rule",
+        "dynamic_target": null,
+        "origin": 4003
+      }
+    }
+  },
+  "integrity": {
+    "databases": 7,
+    "bytes": 13148160
+  }
+}
