@@ -112,3 +112,8 @@ inclusive inclusões repetidas e buscas ausentes, e `--header caminho.ch`
 para filtrar pelo caminho físico. Entradas pré-carregadas podem iniciar
 cadeias próprias. Use `--limit` e `--expect-snapshot` na paginação.
 Um resultado vazio cobre apenas as aberturas observadas naquele perfil.
+
+`hbci rules --unit caminho/main.prg --name PICK` lista instalações,
+seleções, substituições, remoções e descarte do contexto de PP. O campo
+`rule` identifica a instância na geração `module`. Regras embutidas são
+observadas quando usadas e podem aparecer sem posição da definição.

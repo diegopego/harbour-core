@@ -30,7 +30,7 @@ static UP17_LINK * files, * owners, * declarations, * expressions;
 #define UP17_SITE_BUCKETS 8192
 static UP17_LINK * site_buckets[ UP17_SITE_BUCKETS ];
 static size_t site_count;
-static UP17_LINK * parameters, * captures, * symbols;
+static UP17_LINK * parameters, * captures, * symbols, * rules;
 static unsigned long syntax_block;
 
 static UP17_LINK * find( UP17_LINK * list, const void * key )
@@ -169,7 +169,7 @@ void up17_finish( int status )
    if( stream )
    {
       if( ! failed && ! files && ! site_count && ! owners && ! declarations && ! expressions &&
-          ! parameters && ! captures && ! symbols && ! syntax_block )
+          ! parameters && ! captures && ! symbols && ! rules && ! syntax_block )
       {
          fprintf( stream, "end\t%lu\t%08" PRIx32 "\t%d\n", count, checksum, status );
          fflush( stream );
@@ -304,6 +304,40 @@ void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, un
       if( entry )
          up17_event( "pp-step\t%lu\t%s\t%lu\t%lu", entry->id, kind, left, right );
    }
+}
+
+unsigned long up26_rule( const void * rule, PHB_PP_TOKEN match, const char * kind, const char * action )
+{
+   if( up17_enabled() )
+   {
+      UP17_LINK * entry = find( rules, rule );
+      if( ! entry )
+      {
+         entry = add( &rules, rule );
+         if( entry )
+            up17_event( "pp-rule\t%lu\t%s\t%s\t%s\t%lu", entry->id, kind, action,
+                        up17_hex( match->value ), up18_pp_origin( match ) );
+      }
+      return entry ? entry->id : 0;
+   }
+   return 0;
+}
+
+void up26_rule_end( const void * rule, const char * action, PHB_PP_TOKEN site )
+{
+   if( up17_enabled() )
+   {
+      unsigned long id = remove_link( &rules, rule );
+      if( id )
+         up17_event( "pp-rule-end\t%lu\t%s\t%lu", id, action, up18_pp_origin( site ) );
+   }
+}
+
+void up26_expand( const void * rule, PHB_PP_TOKEN match, const char * kind, unsigned long trigger )
+{
+   unsigned long id = up26_rule( rule, match, kind, "preexisting" );
+   if( id )
+      up17_event( "pp-expand\t%lu\t%lu\t%lu", ++next_id, id, trigger );
 }
 
 unsigned long up17_token( PHB_PP_TOKEN token, const char * name )

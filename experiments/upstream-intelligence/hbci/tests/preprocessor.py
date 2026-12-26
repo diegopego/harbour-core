@@ -1,6 +1,7 @@
 """Exercise PP provenance through a private installation and public CLI."""
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 from projects import AREA, CORE, STATE, PREFIX, TOOL, cli, open_hbp, run
@@ -54,10 +55,48 @@ def headers():
     return dict(fixture=initial["rows"], real=real)
 
 
+def timeline():
+    root = AREA / "timeline"
+    root.mkdir()
+    source = root / "timeline.prg"
+    source.write_text("""#define PICK Alpha
+FUNCTION Main()
+   LOCAL x := PICK()
+#define PICK Beta
+   x += PICK()
+#undef PICK
+   RETURN x + PICK()
+""")
+    cli("init", "--file", source.name, root=root)
+    index = cli("index", root=root)
+    assert index["summary"]["accepted"] == 1, index
+    page = cli("rules", "--name", "pick", root=root)
+    rows = page["rows"]
+    assert [row["action"] for row in rows] == [
+        "install", "expand", "replace", "install", "expand", "remove"]
+    assert [row["site"]["line"] for row in rows] == [1, 3, 4, 4, 5, 6]
+    assert rows[1]["rule"] == rows[0]["rule"] != rows[4]["rule"] == rows[3]["rule"]
+    argv = [str(CORE / "bin/linux/gcc/harbour"), str(source), "-n", "-q0", "-p", "-p+", "-o" + str(root) + "/"]
+    result = subprocess.run(argv, cwd=root, capture_output=True, timeout=30)
+    assert result.returncode == 0, result
+    ppo = (root / "timeline.ppo").read_text()
+    ppt = (root / "timeline.ppt").read_text()
+    assert all(value in ppo for value in ("Alpha()", "Beta()", "PICK()")), ppo
+    assert "#define >Alpha<" in ppt and "#define >Beta<" in ppt, ppt
+    real = "tests/cls.prg"
+    cli("init", "--file", real, "-I", "include", profile="rules")
+    acceptance = cli("index", "--details", profile="rules")
+    assert acceptance["summary"]["accepted"] == 1, acceptance
+    class_rules = cli("rules", "--name", "CLASS", profile="rules")
+    assert any(row["action"] == "expand" and row["rule_site"]["file"].endswith("/hbclass.ch")
+               for row in class_rules["rows"] if row.get("rule_site")), class_rules
+    return dict(local=rows, official_ppo=ppo, official_ppt=ppt, class_rule=class_rules["rows"][:3])
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    cases = {"26": headers}
+    cases = {"26": headers, "27": timeline}
     requested = sys.argv[2]
     results = {key: test() for key, test in cases.items() if requested in ("all", key)}
     assert results, requested

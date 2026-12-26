@@ -18,3 +18,19 @@ a busca ausente em a/, o aparecimento prioritário, remoção, inversão e
 isolamento do outro perfil. Hbnf e hbmisc abriram CHs em receitas oficiais.
 Reprodução: `./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 26`.
 Próxima ação: registrar identidades de regra e transições no próprio PP.
+
+## 27 · Abertura
+
+Anterior: 5f83c5f530. Pergunta: qual instância realmente participa de
+cada expansão? Dependências: seleção, mutação e remoção oficiais de
+regras. Controles: PICK redefinido e removido, uso real de regras em
+hbclass.ch e confronto PPO/PPT. Conclusão: linha do tempo com identidade
+distinta a cada mutação e sem associação por grafia global.
+
+Resultado: **demonstrada**. PICK ativou instâncias diferentes nas linhas
+3 e 5, com redefinição na 4 e remoção na 6. O PPO preservou PICK() após
+a remoção e o PPT confirmou as substituições Alpha e Beta. A regra CLASS
+de hbclass.ch apareceu em uso real no tests/cls.prg. O primeiro controle
+de CLASS omitiu -I include e registrou F0029. Repetido com receita
+explícita. Reprodução: `./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 27`.
+Próxima ação: acompanhar os resultados das expansões até o compilador.

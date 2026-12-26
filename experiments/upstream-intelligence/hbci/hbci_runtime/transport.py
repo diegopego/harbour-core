@@ -48,8 +48,10 @@ def decode(payload, run, recipe, status):
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
-    openings = []
+    openings, timeline = [], []
+    rules, active_rules = {}, set()
     widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
+              "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 3,
               "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 4, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
@@ -108,6 +110,28 @@ def decode(payload, run, recipe, status):
             configs.append(list(map(int, fields)))
         elif kind == "module":
             modules.append(absolute(recipe["cwd"], text(fields[0])))
+        elif kind == "pp-rule":
+            rule, category, action, name, site = fields
+            rule, site = new(rule), int(site)
+            require(category in ("define", "command", "translate") and
+                    action in ("install", "preexisting") and (not site or site in origin_graph),
+                    "instalação de regra incompatível")
+            active_rules.add(rule)
+            rules[rule] = dict(rule=rule, category=category, action=action,
+                               name=bytes.fromhex(name).decode("utf-8", errors="backslashreplace"),
+                               origin=site or None)
+            timeline.append(rules[rule])
+        elif kind == "pp-rule-end":
+            rule, action, site = fields
+            rule, site = int(rule), int(site)
+            require(rule in active_rules and action in ("replace", "remove", "release") and
+                    (not site or site in origin_graph), "remoção de regra incompatível")
+            active_rules.remove(rule)
+            timeline.append(dict(rule=rule, action=action, origin=site or None))
+        elif kind == "pp-expand":
+            event, rule, site = new(fields[0]), int(fields[1]), int(fields[2])
+            require(rule in active_rules and (not site or site in origin_graph), "expansão de regra incompatível")
+            timeline.append(dict(expansion=event, rule=rule, action="expand", origin=site or None))
         elif kind == "pp-leaf":
             entry, file_id, offset = new(fields[0]), int(fields[1]), int(fields[2])
             raw_bytes = bytes.fromhex(fields[3])
@@ -275,7 +299,7 @@ def decode(payload, run, recipe, status):
         elif kind == "result":
             reports.append(list(map(int, fields)))
 
-    require(not (live or open_owners or open_vars or open_captures or
+    require(not (live or open_owners or open_vars or open_captures or active_rules or
                  any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
     require(status == 0 and reports == [[0, 0]], "compilação inválida")
     require(emissions == [[0, recipe["mode"]]], "modalidade de emissão incompatível")
@@ -498,6 +522,8 @@ def decode(payload, run, recipe, status):
             message["reference"] = None
     evidence["messages"] = messages
     evidence["incomplete_origins"] = incomplete
+    evidence["rule_timeline"] = timeline
+    roots.update(event["origin"] for event in timeline if event["origin"])
     needed = {}
     while roots:
         node = roots.pop()

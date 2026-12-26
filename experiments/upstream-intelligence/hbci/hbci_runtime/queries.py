@@ -144,6 +144,28 @@ def include_rows(db, root, members, args):
             yield from sorted(shortest.values(), key=lambda row: row["ordinal"])
 
 
+def rule_rows(db, members, name):
+    for member in members:
+        generation = member["generation"]
+        raw, = db.execute("SELECT provenance FROM generation WHERE id=?", (generation,)).fetchone()
+        evidence = json.loads(raw)
+        if "rule_timeline" not in evidence:
+            yield dict(module=generation, action="unavailable", reason="snapshot anterior à observação de regras")
+            continue
+        definitions = {}
+        graph = evidence["origin_graph"]
+        for ordinal, event in enumerate(evidence["rule_timeline"], 1):
+            rule = event["rule"]
+            if event["action"] in ("install", "preexisting"):
+                definitions[rule] = event
+            definition = definitions[rule]
+            if name and definition["name"].upper() != name:
+                continue
+            yield dict(event, module=generation, ordinal=ordinal, name=definition["name"],
+                       category=definition["category"], site=graph.get(str(event["origin"])),
+                       rule_site=graph.get(str(definition["origin"])))
+
+
 def inventory(db, ns, args, members, name, gen, native_id):
     for member in members:
         g = member["generation"]
@@ -261,6 +283,8 @@ def query(area, root, view, config, args):
                     for m in members if not unit or m["unit"] == unit)
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
+        elif action == "rules":
+            rows = rule_rows(db, picked, name)
         elif action == "includes":
             rows = include_rows(db, root, picked, args)
         elif action in ("symbols", "captures", "dependencies", "explain"):

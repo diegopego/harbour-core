@@ -25,6 +25,9 @@ FILE * up17_open( const char * path, const char * mode, FILE * parent, int line 
 void up17_file( FILE * file, const char * path, FILE * parent, int line );
 void up17_close( FILE * file );
 void up17_site( PHB_PP_TOKEN token, FILE * file, long offset, const char * bytes, HB_SIZE len );
+unsigned long up26_rule( const void * rule, PHB_PP_TOKEN match, const char * kind, const char * action );
+void up26_rule_end( const void * rule, const char * action, PHB_PP_TOKEN site );
+void up26_expand( const void * rule, PHB_PP_TOKEN match, const char * kind, unsigned long trigger );
 unsigned long up18_pp_origin( PHB_PP_TOKEN token );
 void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, unsigned long right );
 void up17_token_end( PHB_PP_TOKEN token );
