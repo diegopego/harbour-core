@@ -1,0 +1,1195 @@
+{
+  "atomicidade": {
+    "apos_interrupcao": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc0",
+      "generation": 10,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "reason": "revisão física alterada: $AREA/fixture/first/branch.ch",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "apos_recuperacao": {
+      "count": 4,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "12:9",
+        "interval": [
+          65,
+          71
+        ],
+        "line": 5,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+      },
+      "emission": "gc0",
+      "generation": 12,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          200,
+          206
+        ],
+        "line": 13,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            140,
+            146
+          ],
+          "line": 10
+        },
+        {
+          "access": "W",
+          "column": 4,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            159,
+            165
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 26,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            181,
+            187
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            200,
+            206
+          ],
+          "line": 13
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "ausente": 11,
+    "foreign_key_check": [],
+    "integrity_check": "ok",
+    "saida": 75
+  },
+  "edicao_ch": {
+    "abstencao": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc0",
+      "generation": 10,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "reason": "revisão física alterada: $AREA/fixture/first/branch.ch",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "independente": {
+      "count": 1,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 23,
+        "file": "$AREA/fixture/control.prg",
+        "identity": "7:8",
+        "interval": [
+          22,
+          28
+        ],
+        "line": 1,
+        "name": "XVALUE",
+        "owner": "INDEPENDENT",
+        "revision": "52835eb6095785da0d1984207c7041407454db10afa1cc240b080c192710c4e5"
+      },
+      "emission": "gc0",
+      "generation": 7,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/control.prg",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 2,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/control.prg",
+        "line": 2
+      },
+      "profile": "independente",
+      "references": [
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/control.prg",
+          "interval": [
+            41,
+            47
+          ],
+          "line": 2
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/control.prg"
+    },
+    "recuperada": {
+      "count": 4,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "12:9",
+        "interval": [
+          65,
+          71
+        ],
+        "line": 5,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+      },
+      "emission": "gc0",
+      "generation": 12,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          200,
+          206
+        ],
+        "line": 13,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            140,
+            146
+          ],
+          "line": 10
+        },
+        {
+          "access": "W",
+          "column": 4,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            159,
+            165
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 26,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            181,
+            187
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            200,
+            206
+          ],
+          "line": 13
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    }
+  },
+  "edicao_prg": {
+    "abstencao": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc0",
+      "generation": 3,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc0",
+      "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "antes": {
+      "count": 2,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "3:9",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 3,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "2c365ad2ecc05e9b39cccb3b663f6e7c8b3d56d5e99c161790a560bc7c9fa75b"
+      },
+      "emission": "gc0",
+      "generation": 3,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          142,
+          148
+        ],
+        "line": 10,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc0",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            116,
+            122
+          ],
+          "line": 8
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            142,
+            148
+          ],
+          "line": 10
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "depois": {
+      "count": 4,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "9:9",
+        "interval": [
+          65,
+          71
+        ],
+        "line": 5,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+      },
+      "emission": "gc0",
+      "generation": 9,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          200,
+          206
+        ],
+        "line": 13,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            140,
+            146
+          ],
+          "line": 10
+        },
+        {
+          "access": "W",
+          "column": 4,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            159,
+            165
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 26,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            181,
+            187
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            200,
+            206
+          ],
+          "line": 13
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "historico": {
+      "count": 2,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "3:9",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 3,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "2c365ad2ecc05e9b39cccb3b663f6e7c8b3d56d5e99c161790a560bc7c9fa75b"
+      },
+      "emission": "gc0",
+      "generation": 3,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          142,
+          148
+        ],
+        "line": 10,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc0",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            116,
+            122
+          ],
+          "line": 8
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            142,
+            148
+          ],
+          "line": 10
+        }
+      ],
+      "state": "histórico",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "importacao_entre_coleta_e_edicao": {
+      "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+      "state": "inválido"
+    }
+  },
+  "falhas": {
+    "compilacao": {
+      "reason": "compilação inválida",
+      "state": "inválido"
+    },
+    "compilador": 1,
+    "consulta": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc0",
+      "generation": 12,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "diagnostico": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+    "escrita": {
+      "compiler_status": 0,
+      "observador": {
+        "reason": "observador sem fluxo",
+        "state": "inválido"
+      }
+    },
+    "ids": {
+      "reason": "IDs pendentes no encerramento",
+      "state": "inválido"
+    },
+    "misturado": {
+      "reason": "início ou execução incompatível",
+      "state": "inválido"
+    },
+    "origem": {
+      "reason": "bytes da origem incompatíveis com a revisão",
+      "state": "inválido"
+    },
+    "truncado": {
+      "reason": "fluxo truncado",
+      "state": "inválido"
+    }
+  },
+  "intercalamento": {
+    "antiga": 6,
+    "ativa": 9,
+    "execucao": "intercalamento determinístico",
+    "independente": {
+      "count": 1,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 23,
+        "file": "$AREA/fixture/control.prg",
+        "identity": "7:8",
+        "interval": [
+          22,
+          28
+        ],
+        "line": 1,
+        "name": "XVALUE",
+        "owner": "INDEPENDENT",
+        "revision": "52835eb6095785da0d1984207c7041407454db10afa1cc240b080c192710c4e5"
+      },
+      "emission": "gc0",
+      "generation": 7,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/control.prg",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 2,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/control.prg",
+        "line": 2
+      },
+      "profile": "independente",
+      "references": [
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/control.prg",
+          "interval": [
+            41,
+            47
+          ],
+          "line": 2
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/control.prg"
+    },
+    "mesma_revisao": {
+      "reason": "coleta anterior à geração ativa",
+      "state": "inválido"
+    },
+    "outro_perfil": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc3",
+      "generation": 5,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc3+EXTRA",
+      "reason": "revisão física alterada: $AREA/fixture/edit.prg",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "retardada": {
+      "reason": "coleta anterior à geração ativa",
+      "state": "inválido"
+    }
+  },
+  "paridade": {
+    "fixture-define-gc3": {
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-gc0": {
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-gc3": {
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-invalida": {
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "status": 1,
+      "stderr": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+      "stdout": "\r1 error\n\nNo code generated.\n"
+    },
+    "real-gc0": {
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "perfis": {
+    "ambigua": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "profiles": [
+        "gc0",
+        "gc3",
+        "gc3+EXTRA"
+      ],
+      "reason": "perfis ambíguos",
+      "state": "desconhecido",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "define": {
+      "count": 3,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "5:9",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 3,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "2c365ad2ecc05e9b39cccb3b663f6e7c8b3d56d5e99c161790a560bc7c9fa75b"
+      },
+      "emission": "gc3",
+      "generation": 5,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          142,
+          148
+        ],
+        "line": 10,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc3+EXTRA",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            75,
+            81
+          ],
+          "line": 5
+        },
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            116,
+            122
+          ],
+          "line": 8
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            142,
+            148
+          ],
+          "line": 10
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "gc3": {
+      "count": 2,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "4:9",
+        "interval": [
+          41,
+          47
+        ],
+        "line": 3,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "2c365ad2ecc05e9b39cccb3b663f6e7c8b3d56d5e99c161790a560bc7c9fa75b"
+      },
+      "emission": "gc3",
+      "generation": 4,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          142,
+          148
+        ],
+        "line": 10,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 10
+      },
+      "profile": "gc3",
+      "references": [
+        {
+          "access": "R",
+          "column": 13,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            116,
+            122
+          ],
+          "line": 8
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            142,
+            148
+          ],
+          "line": 10
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    }
+  },
+  "real_e_reservada": {
+    "homonimo": {
+      "count": 2,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 28,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "identity": "1:14",
+        "interval": [
+          2212,
+          2217
+        ],
+        "line": 51,
+        "name": "CPATH",
+        "owner": "HB_DOSCAN",
+        "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+      },
+      "emission": "gc0",
+      "generation": 1,
+      "occurrence": {
+        "column": 28,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "interval": [
+          2212,
+          2217
+        ],
+        "line": 51,
+        "role": "declaração"
+      },
+      "position": {
+        "column": 28,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "line": 51
+      },
+      "profile": "Core dirscan",
+      "references": [
+        {
+          "access": "R",
+          "column": 38,
+          "file": "$ROOT/src/rtl/dirscan.prg",
+          "interval": [
+            2337,
+            2342
+          ],
+          "line": 57
+        },
+        {
+          "access": "R",
+          "column": 31,
+          "file": "$ROOT/src/rtl/dirscan.prg",
+          "interval": [
+            2675,
+            2680
+          ],
+          "line": 64
+        }
+      ],
+      "state": "atual",
+      "unit": "$ROOT/src/rtl/dirscan.prg"
+    },
+    "real": {
+      "count": 1,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 22,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "identity": "1:166",
+        "interval": [
+          2986,
+          2991
+        ],
+        "line": 75,
+        "name": "CPATH",
+        "owner": "HB_DIRSCAN",
+        "revision": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+      },
+      "dependencies": [
+        {
+          "path": "$ROOT/include/directry.ch",
+          "sha256": "b629df68a915dd42565ffa967489b508dfc8dc7b7deff6e5148ddd338d53b47d"
+        },
+        {
+          "path": "$ROOT/include/fileio.ch",
+          "sha256": "e582c6577918d467e4e8adb1f03a785e7372afd5638e353275bea691034fea96"
+        },
+        {
+          "path": "$ROOT/src/rtl/dirscan.prg",
+          "sha256": "672f159baba178b0439508d57e33655f5d895a2144b29a415d8137187a1eda6e"
+        }
+      ],
+      "emission": "gc0",
+      "generation": 1,
+      "occurrence": {
+        "access": "R",
+        "column": 53,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "interval": [
+          3064,
+          3069
+        ],
+        "line": 76,
+        "role": "uso"
+      },
+      "position": {
+        "column": 53,
+        "file": "$ROOT/src/rtl/dirscan.prg",
+        "line": 76
+      },
+      "profile": "Core dirscan",
+      "provenance": {
+        "attempts": [
+          {
+            "errno": 2,
+            "path": "$ROOT/src/rtl/directry.ch"
+          },
+          {
+            "errno": 2,
+            "path": "$ROOT/src/rtl/fileio.ch"
+          }
+        ],
+        "config": [
+          1,
+          1,
+          0,
+          1803
+        ],
+        "counts": {
+          "bind": 23,
+          "bytes": 16,
+          "close": 3,
+          "config": 1,
+          "define": 3,
+          "emit": 1,
+          "expr": 79,
+          "file": 3,
+          "include-path": 1,
+          "miss": 2,
+          "module": 1,
+          "owner": 4,
+          "param": 10,
+          "result": 1,
+          "retire": 79,
+          "token": 157
+        },
+        "defines": [
+          [
+            "__DATE__",
+            "\"2000-01-01\""
+          ],
+          [
+            "__TIME__",
+            "\"00:00:00\""
+          ],
+          [
+            "__TIMESTAMP__",
+            "t\"2000-01-01 00:00:00.000\""
+          ]
+        ],
+        "emissions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "include_paths": [
+          "$ROOT/include"
+        ],
+        "standard": "regras padrão embutidas"
+      },
+      "references": [
+        {
+          "access": "R",
+          "column": 53,
+          "file": "$ROOT/src/rtl/dirscan.prg",
+          "interval": [
+            3064,
+            3069
+          ],
+          "line": 76
+        }
+      ],
+      "state": "atual",
+      "unit": "$ROOT/src/rtl/dirscan.prg"
+    },
+    "reservada": {
+      "count": 2,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 18,
+        "file": "$ROOT/src/rtl/wait.prg",
+        "identity": "2:9",
+        "interval": [
+          2178,
+          2185
+        ],
+        "line": 49,
+        "name": "XPROMPT",
+        "owner": "__WAIT",
+        "revision": "462ebd8250cdc39888bdb05316d532397ba46b5aa70002ca6b3649ae8f4a1f1e"
+      },
+      "emission": "gc0",
+      "generation": 2,
+      "occurrence": {
+        "access": "R",
+        "column": 15,
+        "file": "$ROOT/src/rtl/wait.prg",
+        "interval": [
+          2316,
+          2323
+        ],
+        "line": 56,
+        "role": "uso"
+      },
+      "position": {
+        "column": 15,
+        "file": "$ROOT/src/rtl/wait.prg",
+        "line": 56
+      },
+      "profile": "Core reservado",
+      "references": [
+        {
+          "access": "R",
+          "column": 15,
+          "file": "$ROOT/src/rtl/wait.prg",
+          "interval": [
+            2316,
+            2323
+          ],
+          "line": 56
+        },
+        {
+          "access": "R",
+          "column": 63,
+          "file": "$ROOT/src/rtl/wait.prg",
+          "interval": [
+            2364,
+            2371
+          ],
+          "line": 56
+        }
+      ],
+      "state": "atual",
+      "unit": "$ROOT/src/rtl/wait.prg"
+    }
+  },
+  "repeticao": {
+    "contagens": {
+      "active": 6,
+      "declaration": 24,
+      "dependency": 18,
+      "generation": 9,
+      "missing": 13,
+      "reference": 50
+    },
+    "idempotencia": true
+  },
+  "sombreamento": {
+    "abstencao": {
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "emission": "gc0",
+      "generation": 9,
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "reason": "novo candidato na busca do PP: $AREA/fixture/first/branch.ch",
+      "state": "desatualizado",
+      "unit": "$AREA/fixture/edit.prg"
+    },
+    "anterior_preservado": "7a895f7f131717618c626b4704c805b5f56584a32a443de64fe7520b6959632d",
+    "resolucao": {
+      "count": 3,
+      "coverage": "parcial: parâmetros formais e R/W diretos em funções",
+      "declaration": {
+        "column": 20,
+        "file": "$AREA/fixture/edit.prg",
+        "identity": "10:9",
+        "interval": [
+          65,
+          71
+        ],
+        "line": 5,
+        "name": "XVALUE",
+        "owner": "LIVEUNIT",
+        "revision": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+      },
+      "dependencies": [
+        {
+          "path": "$AREA/fixture/edit.prg",
+          "sha256": "8825d2509a384c751153e1b47cb025a4204443fbb4daf529d1f60575cece79d9"
+        },
+        {
+          "path": "$AREA/fixture/first/branch.ch",
+          "sha256": "bda73a332964d5640a18897629af40a426de2b99359f44662ef5df46e5cae5f7"
+        }
+      ],
+      "emission": "gc0",
+      "generation": 10,
+      "occurrence": {
+        "access": "R",
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "interval": [
+          200,
+          206
+        ],
+        "line": 13,
+        "role": "uso"
+      },
+      "position": {
+        "column": 11,
+        "file": "$AREA/fixture/edit.prg",
+        "line": 13
+      },
+      "profile": "gc0",
+      "provenance": {
+        "attempts": [
+          {
+            "errno": 2,
+            "path": "$AREA/fixture/branch.ch"
+          }
+        ],
+        "config": [
+          1,
+          1,
+          0,
+          1803
+        ],
+        "counts": {
+          "bind": 4,
+          "bytes": 2,
+          "close": 2,
+          "config": 1,
+          "define": 3,
+          "emit": 1,
+          "expr": 4,
+          "file": 2,
+          "include-path": 2,
+          "miss": 1,
+          "module": 1,
+          "owner": 2,
+          "param": 2,
+          "result": 1,
+          "retire": 4,
+          "token": 9
+        },
+        "defines": [
+          [
+            "__DATE__",
+            "\"2000-01-01\""
+          ],
+          [
+            "__TIME__",
+            "\"00:00:00\""
+          ],
+          [
+            "__TIMESTAMP__",
+            "t\"2000-01-01 00:00:00.000\""
+          ]
+        ],
+        "emissions": [
+          [
+            0,
+            0
+          ]
+        ],
+        "include_paths": [
+          "$AREA/fixture/first",
+          "$AREA/fixture/second"
+        ],
+        "standard": "regras padrão embutidas"
+      },
+      "references": [
+        {
+          "access": "W",
+          "column": 4,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            159,
+            165
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 26,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            181,
+            187
+          ],
+          "line": 12
+        },
+        {
+          "access": "R",
+          "column": 11,
+          "file": "$AREA/fixture/edit.prg",
+          "interval": [
+            200,
+            206
+          ],
+          "line": 13
+        }
+      ],
+      "state": "atual",
+      "unit": "$AREA/fixture/edit.prg"
+    }
+  }
+}

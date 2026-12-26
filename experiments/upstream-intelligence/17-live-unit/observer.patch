@@ -1,0 +1,257 @@
+--- a/src/main/harbour.c
++++ b/src/main/harbour.c
+@@ -47 +47 @@
+-#include "hbcomp.h"
++#include "observer.h"
+@@ -124,0 +125 @@
++   up17_start();
+@@ -126,0 +128 @@
++   up17_finish( iResult );
+--- a/src/pp/ppcore.c
++++ b/src/pp/ppcore.c
+@@ -362,0 +363,4 @@
++#include "observer.h"
++
++static long s_up17_line_start = -1;
++
+@@ -364,0 +369 @@
++   up17_token_end( pToken );
+@@ -496,0 +502 @@
++   up17_token_end( pToken );
+@@ -663,0 +670,4 @@
++   s_up17_line_start = up17_enabled() && pState->pFile->file_in &&
++                       ! pState->pFile->pLineBuf && hb_membufLen( pState->pBuffer ) == 0 ?
++                       ftell( pState->pFile->file_in ) : -1;
++
+@@ -702,0 +713,2 @@
++            {
++               s_up17_line_start = -1;
+@@ -704,2 +716,5 @@
+-         }
+-      }
++            }
++         }
++      }
++      else
++         s_up17_line_start = -1;
+@@ -1357,0 +1373,2 @@
++               {
++                  PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
+@@ -1358,0 +1376,10 @@
++                  if( s_up17_line_start >= 0 && ! pState->fDirective )
++                  {
++                     PHB_PP_TOKEN keyword = *slot;
++                     if( HB_PP_TOKEN_ISEOC( keyword ) )
++                        keyword = keyword->pNext;
++                     up17_site( keyword, pState->pFile->file_in,
++                                s_up17_line_start + ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
++                                pBuffer, n );
++                  }
++               }
+@@ -1979 +2006 @@
+-               file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
++               file_in = up17_open( szFileName, fBinary ? "rb" : "r" );
+@@ -2000 +2027 @@
+-                  file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
++                  file_in = up17_open( szFileName, fBinary ? "rb" : "r" );
+@@ -2022 +2049 @@
+-                  file_in = hb_fopen( szFileNameBuf, fBinary ? "rb" : "r" );
++                  file_in = up17_open( szFileNameBuf, fBinary ? "rb" : "r" );
+@@ -2057,0 +2085 @@
++   up17_file( file_in, szFileName );
+@@ -2084,0 +2113 @@
++      up17_close( pFile->file_in );
+@@ -5670,0 +5700,7 @@
++   if( up17_enabled() )
++   {
++      HB_PATHNAMES * path;
++      for( path = pState->pIncludePath; path; path = path->pNext )
++         up17_event( "include-path\t%s", up17_hex( path->szPath ) );
++   }
++
+--- a/src/compiler/harbour.y
++++ b/src/compiler/harbour.y
+@@ -1,0 +2,4 @@
++%locations
++%define api.location.type {UP17_LOCATION}
++%code requires { #include "observer.h" }
++%initial-action { @$.first = @$.last = 0; }
+@@ -169,2 +173,2 @@
+-extern int  yylex( YYSTYPE *, HB_COMP_DECL );    /* main lex token function, called by yyparse() */
+-extern void yyerror( HB_COMP_DECL, const char * );     /* parsing error management function */
++extern int  yylex( YYSTYPE *, UP17_LOCATION *, HB_COMP_DECL );    /* main lex token function, called by yyparse() */
++extern void yyerror( UP17_LOCATION *, HB_COMP_DECL, const char * );     /* parsing error management function */
+@@ -371,2 +375,2 @@
+-ParamList  : IdentName AsType                { hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ); $$ = 1; }
+-           | ParamList ',' IdentName AsType  { hb_compVariableAdd( HB_COMP_PARAM, $3, $4 ); $$++; }
++ParamList  : IdentName AsType                { up17_param( HB_COMP_PARAM, $1, $2, @1.first ); $$ = 1; }
++           | ParamList ',' IdentName AsType  { up17_param( HB_COMP_PARAM, $3, $4, @3.first ); $$++; }
+@@ -644,1 +648,1 @@
+-Variable : IdentName          { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
++Variable : IdentName          { $$ = up17_expr( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ); }
+@@ -880,1 +884,1 @@
+-LValue      : IdentName                   { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
++LValue      : IdentName                   { $$ = up17_expr( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ); }
+@@ -2983,2 +2987,3 @@
+-void yyerror( HB_COMP_DECL, const char * s )
+-{
++void yyerror( UP17_LOCATION * location, HB_COMP_DECL, const char * s )
++{
++   HB_SYMBOL_UNUSED( location );
+--- a/src/compiler/complex.c
++++ b/src/compiler/complex.c
+@@ -511,3 +511,3 @@
+-extern int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL );
+-
+-int hb_comp_yylex( YYSTYPE * yylval_ptr, HB_COMP_DECL )
++extern int hb_comp_yylex( YYSTYPE * yylval_ptr, UP17_LOCATION * location, HB_COMP_DECL );
++
++int hb_comp_yylex( YYSTYPE * yylval_ptr, UP17_LOCATION * location, HB_COMP_DECL )
+@@ -517,0 +518,2 @@
++   if( location )
++      location->first = location->last = 0;
+@@ -1393,0 +1396,2 @@
++         if( location && iType == IDENTIFIER && up17_enabled() )
++            location->first = location->last = up17_token( pToken, yylval_ptr->string );
+@@ -1416 +1420 @@
+-         iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++         iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+@@ -1423 +1427 @@
+-            iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++            iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+@@ -1432 +1436 @@
+-               iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++               iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+@@ -1435 +1439 @@
+-                  iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++                  iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+@@ -1443 +1447 @@
+-                  iToken = hb_comp_yylex( &yylval, HB_COMP_PARAM );
++                  iToken = hb_comp_yylex( &yylval, NULL, HB_COMP_PARAM );
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -35,0 +36 @@
++#include "observer.h"
+@@ -172,0 +174 @@
++   up17_event( "result\t%d\t%d", iStatus, HB_COMP_PARAM->iErrorCount );
+@@ -374 +376,2 @@
+-void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType )
++static void up17_variable_add( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType,
++                               unsigned long site )
+@@ -575,0 +579,2 @@
++            if( site && HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER )
++               up17_insert( pFunc, pVar, site, wLocal );
+@@ -638,0 +644,10 @@
++}
++
++void hb_compVariableAdd( HB_COMP_DECL, const char * name, PHB_VARTYPE type )
++{
++   up17_variable_add( HB_COMP_PARAM, name, type, 0 );
++}
++
++void up17_param( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site )
++{
++   up17_variable_add( HB_COMP_PARAM, name, type, site );
+@@ -1911,0 +1927,6 @@
++      if( up17_enabled() )
++      {
++         PHB_HVAR var;
++         for( var = pFunc->pLocals; var; var = var->pNext )
++            up17_var_end( var );
++      }
+@@ -1974,0 +1996 @@
++   up17_owner_end( pFunc );
+@@ -1983,0 +2006 @@
++      up17_var_end( pVar );
+@@ -2731 +2754 @@
+-void hb_compGenPopVar( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to pop a value from the virtual machine stack onto a variable */
++static void up17_pop_var( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
+@@ -2736,0 +2760 @@
++   up17_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, 'W' );
+@@ -2798,0 +2823,11 @@
++
++void hb_compGenPopVar( const char * name, HB_COMP_DECL )
++{
++   up17_pop_var( name, NULL, HB_COMP_PARAM );
++}
++
++void up17_pop( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up17_pop_var( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
++}
++
+@@ -2811 +2846 @@
+-void hb_compGenPushVar( const char * szVarName, HB_COMP_DECL )
++static void up17_push_var( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
+@@ -2816,0 +2852 @@
++   up17_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, 'R' );
+@@ -2866,0 +2903,11 @@
++}
++
++
++void hb_compGenPushVar( const char * name, HB_COMP_DECL )
++{
++   up17_push_var( name, NULL, HB_COMP_PARAM );
++}
++
++void up17_push( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up17_push_var( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
+@@ -4278 +4325,2 @@
+-      else if( ! hb_pp_inFile( HB_COMP_PARAM->pLex->pPP, szFileName, HB_FALSE, NULL, HB_FALSE ) )
++      else if( ( up17_module( szFileName ),
++                 ! hb_pp_inFile( HB_COMP_PARAM->pLex->pPP, szFileName, HB_FALSE, NULL, HB_FALSE ) ) )
+@@ -4535,0 +4584 @@
++         up17_event( "emit\t%d\t%d", HB_COMP_PARAM->iLanguage, HB_COMP_PARAM->iGenCOutput );
+--- a/src/compiler/hbcomp.c
++++ b/src/compiler/hbcomp.c
+@@ -47 +47 @@
+-#include "hbcomp.h"
++#include "observer.h"
+@@ -68,0 +69 @@
++   up17_expr_end( pExpr );
+--- a/src/compiler/exproptb.c
++++ b/src/compiler/exproptb.c
+@@ -4,0 +5 @@
++#include "observer.h"
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -2581 +2581 @@
+-         HB_GEN_FUNC1( PushVar, pSelf->value.asSymbol.name );
++         up17_push( pSelf, HB_COMP_PARAM );
+@@ -2592,6 +2592,7 @@
+-         HB_GEN_FUNC1( PopVar, pSelf->value.asSymbol.name );
+-#endif
+-         break;
+-
+-      case HB_EA_PUSH_POP:
+-      case HB_EA_STATEMENT:
++         up17_pop( pSelf, HB_COMP_PARAM );
++#endif
++         break;
++
++      case HB_EA_PUSH_POP:
++      case HB_EA_STATEMENT:
++#if defined( HB_MACRO_SUPPORT )
+@@ -2598,0 +2600,3 @@
++#else
++         up17_push( pSelf, HB_COMP_PARAM );
++#endif
+--- a/src/compiler/cmdcheck.c
++++ b/src/compiler/cmdcheck.c
+@@ -47 +47 @@
+-#include "hbcomp.h"
++#include "observer.h"
+@@ -907,0 +908,3 @@
++      if( up17_enabled() )
++         up17_event( "define\t%s\t%s", up17_hex( pDefine->szName ),
++                     up17_hex( pDefine->szValue == s_szUndefineMarker ? "<undef>" : pDefine->szValue ) );
+--- a/src/compiler/ppcomp.c
++++ b/src/compiler/ppcomp.c
+@@ -47 +47 @@
+-#include "hbcomp.h"
++#include "observer.h"
+@@ -407,0 +408,3 @@
++      up17_event( "config\t%d\t%d\t%d\t%lu",
++                  HB_COMP_PARAM->fSingleModule, HB_COMP_PARAM->iStartProc,
++                  HB_COMP_PARAM->iSyntaxCheckOnly, ( unsigned long ) HB_COMP_PARAM->supported );
