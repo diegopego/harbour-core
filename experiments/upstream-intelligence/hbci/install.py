@@ -17,7 +17,7 @@ import tempfile
 
 from hbci_runtime import build
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 MARKER = "hbci-install-v1\n"
 REQUIRED = {"gcc": 9, "ld": 2, "bison": 3, "patch": 2, "git": 2, "make": 4}
 OPTIONAL = ("clang", "readelf", "ar", "hbmk2", "gprof")

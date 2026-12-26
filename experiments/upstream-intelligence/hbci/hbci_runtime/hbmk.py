@@ -193,9 +193,11 @@ def capture_plan(area, config, seen):
         excluded = [normalize(arg) for arg in argv if not arg.startswith("-")
                     and Path(arg).suffix.lower() != ".prg"]
         options = [normalize(arg) for arg in argv if arg.startswith("-") and arg != f"-o{private / 'work'}/"]
-        require(units and len(units) == len(set(units)) and set(units) <= set(seen["inputs"]),
-                "receita: entradas PRG planejadas fora do conjunto revisado ou duplicadas")
         document.update(planned_units=units, excluded_inputs=excluded, compiler_options=options)
+        if not units:
+            return {}, document, "suporte: nenhum PRG na invocação Harbour planejada"
+        require(len(units) == len(set(units)) and set(units) <= set(seen["inputs"]),
+                "receita: entradas PRG planejadas fora do conjunto revisado ou duplicadas")
     return dict.fromkeys(units, options), document, None
 
 

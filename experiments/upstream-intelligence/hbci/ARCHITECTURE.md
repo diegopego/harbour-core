@@ -53,3 +53,19 @@ novos headers prioritários e escolhas divergentes do linker sem
 implementar as buscas dessas ferramentas. Uma consulta histórica abre
 a evidência guardada. Os executáveis ligados são inspecionados como
 artefatos. O runtime não os executa.
+
+## Receitas de projetos
+
+O runtime permanente deriva da implementação do Marco 20. O patch,
+observador e build promovidos continuam byte a byte iguais para
+a regressão histórica. Os fontes oficiais e seus avisos permanecem
+no checkout de construção com a [licença do Harbour](../../../LICENSE.txt).
+[Implementação de origem](https://github.com/diegopego/harbour-core/commit/fded0d4d5fd8fdeca4c49e8e1ef05687700a203e)
+
+O perfil HBP guarda a configuração verificada, o plano oficial de
+hbmk2 e a invocação do compilador observado. A descoberta corrente lê
+a configuração e a lista física de entradas. A consulta não reexecuta
+o planejador. Na publicação, o plano e o snapshot entram na mesma
+transação. A geração guarda os produtos e a validação observada do
+replay. Uma projeção de pacote vem do processamento de HBC registrado
+por hbmk2. Relações Harbour continuam limitadas ao perfil consultado.

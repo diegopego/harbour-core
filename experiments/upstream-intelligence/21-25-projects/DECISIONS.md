@@ -9,3 +9,5 @@
 - A busca em lote usa a família física e perfis separados. HBCs adicionais são oferecidos ao hbmk2 no perfil explícito, sem vincular bibliotecas por grafia.
 - `-info -width=0` proporciona caminhos completos de HBC processado. O trace e seus hashes entram na mesma transação do snapshot. O banco mantém o esquema 200.
 - Na fixture consumidora, `? ft_GCD(...)` produziu duas lacunas de origem sem chamadas com posição física. O gabarito conserva a consulta vazia. A expressão em inicialização LOCAL oferece um controle positivo observável.
+- A receita HBP incorpora a revisão da configuração oferecida. Mudanças de HBC ou HBP podem recolher todas as unidades do perfil, mesmo que somente um define ou a lista de PRGs tenha mudado. Edições em PRG e CH continuam seletivas pelos produtos do observador.
+- A validação externa usa exemplos originais em /tmp, com dois perfis e a dependência real hbnf. Arquivos de controles independentes e o diretório oficial são consultados por referência.

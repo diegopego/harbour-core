@@ -1,6 +1,7 @@
 """Check public commands against real recipes and disposable projects."""
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from time import perf_counter
@@ -221,10 +222,92 @@ def tools24():
 
 
 
+def application25():
+    root = AREA / "app"
+    root.mkdir()
+    for path in (TOOL / "examples/app").iterdir():
+        shutil.copyfile(path, root / path.name)
+
+    def app(*args, profile="standard", code=0):
+        return cli(*args, root=root, profile=profile, code=code)
+
+    def gather(*args, profile="standard"):
+        result = app("update", "--details", *args, profile=profile)
+        return dict(snapshot=result["snapshot"], summary=result["summary"],
+                    units={Path(row["unit"]).name: row["result"] for row in result["units"]})
+
+    def project_rows(value):
+        return [dict(name=row.get("name"), kind=row.get("kind"),
+                     site=row["site"][1:], file=Path(row["site"][0]).name,
+                     conclusion=row.get("conclusion"))
+                for row in value["rows"]]
+
+    passive = app("inventory", profile=None)
+    assert passive["families"]["(raiz)"][".prg"] == 3, passive
+    first = open_hbp("standard.hbp", "standard", *package("hbnf"), root=root)
+    assert first["summary"]["accepted"] == 2 and first["summary"]["excluded"] == 1, first
+    assert app("status", "--unit", "orphan.PRG")["observed"] == 0
+    assert open_hbp("audit.hbp", "audit", *package("hbnf"), root=root)["summary"]["accepted"] == 2
+    ambiguity = app("status", profile=None, code=3)
+    assert "ambíguos" in ambiguity["reason"], ambiguity
+    hbc = app("packages", "--name", "hbnf")
+    assert hbc["observed"] == 1 and hbc["rows"][0]["conclusion"] == "hbmk2_configuration", hbc
+    definition = app("functions", "--name", "Combine")
+    uses = app("callers", "--name", "Combine")
+    external = app("uses", "--name", "ft_GCD")
+    header = app("impact", "--unit", "app.ch")
+    assert definition["observed"] == uses["observed"] == external["observed"] == header["observed"] == 1
+    assert uses["rows"][0]["state"] == "external_candidate" and external["rows"][0]["state"] == "external_unresolved"
+    assert app("callers", "--name", "Audit", profile="audit")["observed"] == 1
+    assert app("callers", "--name", "Audit")["observed"] == 0
+    unchanged = gather()
+    assert unchanged["snapshot"] == first["snapshot"] and unchanged["summary"]["reused"] == 2, unchanged
+
+    worker = root / "worker.prg"
+    worker.write_text(worker.read_text().replace("ft_GCD( nLeft, nRight )", "ft_GCD( nLeft, Abs( nRight ) )"))
+    assert app("uses", "--name", "ft_GCD")["state"] == "stale"
+    prg = gather()
+    assert prg["units"] == {"main.prg": "reutilizada", "worker.prg": "coletada"}, prg
+    assert app("callees", "--name", "Combine")["observed"] == 2
+
+    (root / "app.ch").write_text("#define APP_BONUS 2\n")
+    ch = gather()
+    assert ch["units"] == {"main.prg": "coletada", "worker.prg": "reutilizada"}, ch
+    assert app("status", profile="audit")["state"] == "stale"
+
+    (root / "appopts.hbc").write_text("prgflags=-DAPP_BUILD=2\n")
+    cfg = gather()
+    assert cfg["summary"]["collected"] == 2
+    assert app("callers", "--name", "BuildTwo")["observed"] == 1
+
+    worker.rename(root / "math.prg")
+    standard = root / "standard.hbp"
+    standard.write_text(standard.read_text().replace("worker.prg", "math.prg"))
+    renamed = gather()
+    assert renamed["summary"]["accepted"] == 2 and "worker.prg" not in renamed["units"]
+    assert app("functions", "--name", "Combine")["rows"][0]["site"][0].endswith("/math.prg")
+
+    (root / "math.prg").unlink()
+    standard.write_text(standard.read_text().replace("math.prg\n", ""))
+    deleted = gather()
+    assert deleted["summary"]["accepted"] == 1 and app("functions", "--name", "Combine")["observed"] == 0
+    assert app("callers", "--name", "Combine")["rows"][0]["state"] == "external_unresolved"
+    history = app("functions", "--name", "Combine", "--snapshot", first["snapshot"])
+    assert history["state"] == "historical" and history["rows"][0]["site"][0].endswith("/worker.prg")
+    integrity = app("doctor", "--integrity")["database"]
+    assert integrity == {"integrity": ["ok"], "foreign_keys": []}
+    return dict(canonical=dict(counts=first["summary"], definition=project_rows(definition),
+                               callers=project_rows(uses), library_call=project_rows(external),
+                               package_revision=hbc["rows"][0]["revision"]),
+                reuse=unchanged, prg=prg, ch=ch, configuration=cfg, renamed=renamed, deleted=deleted,
+                history=project_rows(history), ambiguity=ambiguity, integrity=integrity)
+
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    requested = {"22": capture22, "23": libraries23, "24": tools24, "24-reserved": reserved24}
+    requested = {"22": capture22, "23": libraries23, "24": tools24, "24-reserved": reserved24, "25": application25}
     result = requested[sys.argv[2]]()
     db_size = sum(p.stat().st_size for p in STATE.glob("*/index.sqlite"))
     text = json.dumps(dict(result=result, commands=OUTPUT, database_bytes=db_size), ensure_ascii=False, indent=2)

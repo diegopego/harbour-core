@@ -1,0 +1,1809 @@
+{
+  "external": {
+    "result": {
+      "canonical": {
+        "counts": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "definition": [
+          {
+            "name": "COMBINE",
+            "kind": "FUNCTION",
+            "site": [
+              1,
+              10,
+              9,
+              16
+            ],
+            "file": "worker.prg",
+            "conclusion": null
+          }
+        ],
+        "callers": [
+          {
+            "name": "COMBINE",
+            "kind": "call",
+            "site": [
+              4,
+              21,
+              56,
+              63
+            ],
+            "file": "main.prg",
+            "conclusion": "external_candidate"
+          }
+        ],
+        "library_call": [
+          {
+            "name": "FT_GCD",
+            "kind": "call",
+            "site": [
+              2,
+              11,
+              44,
+              50
+            ],
+            "file": "worker.prg",
+            "conclusion": "external_unresolved"
+          }
+        ],
+        "package_revision": "f3a48bc8754b75d403a9a49ffd5f87242220886275a756ce0213c1f55e440261"
+      },
+      "reuse": {
+        "snapshot": 1,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 0,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 2,
+          "processed": 2,
+          "collected": 0
+        },
+        "units": {
+          "main.prg": "reutilizada",
+          "worker.prg": "reutilizada"
+        }
+      },
+      "prg": {
+        "snapshot": 4,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 3,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 1,
+          "processed": 2,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "reutilizada",
+          "worker.prg": "coletada"
+        }
+      },
+      "ch": {
+        "snapshot": 5,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 3,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 1,
+          "processed": 2,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "coletada",
+          "worker.prg": "reutilizada"
+        }
+      },
+      "configuration": {
+        "snapshot": 6,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 4,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "units": {
+          "main.prg": "coletada",
+          "worker.prg": "coletada"
+        }
+      },
+      "renamed": {
+        "snapshot": 7,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 4,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "units": {
+          "main.prg": "coletada",
+          "math.prg": "coletada"
+        }
+      },
+      "deleted": {
+        "snapshot": 8,
+        "summary": {
+          "symbols": 3,
+          "functions_and_scopes": 6,
+          "references": 0,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 2,
+          "discovered": 2,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "coletada"
+        }
+      },
+      "history": [
+        {
+          "name": "COMBINE",
+          "kind": "FUNCTION",
+          "site": [
+            1,
+            10,
+            9,
+            16
+          ],
+          "file": "worker.prg",
+          "conclusion": null
+        }
+      ],
+      "ambiguity": {
+        "error": "operation",
+        "reason": "perfis ambíguos; use --profile: audit, standard"
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      }
+    },
+    "commands": [
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "inventory"
+        ],
+        "bytes": 323,
+        "ms": 60.021
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "init",
+          "--hbp",
+          "standard.hbp",
+          "--package",
+          "$CORE/contrib/hbnf/hbnf.hbc",
+          "--hbmk2",
+          "$CORE/bin/linux/gcc/hbmk2"
+        ],
+        "bytes": 488,
+        "ms": 57.215
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "index",
+          "--details"
+        ],
+        "bytes": 2109,
+        "ms": 168.228
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "status",
+          "--unit",
+          "orphan.PRG"
+        ],
+        "bytes": 428,
+        "ms": 69.207
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "audit",
+          "init",
+          "--hbp",
+          "audit.hbp",
+          "--package",
+          "$CORE/contrib/hbnf/hbnf.hbc",
+          "--hbmk2",
+          "$CORE/bin/linux/gcc/hbmk2"
+        ],
+        "bytes": 482,
+        "ms": 63.173
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "audit",
+          "index",
+          "--details"
+        ],
+        "bytes": 2104,
+        "ms": 124.8
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "status"
+        ],
+        "bytes": 85,
+        "ms": 59.206
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "packages",
+          "--name",
+          "hbnf"
+        ],
+        "bytes": 537,
+        "ms": 68.07
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "functions",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 573,
+        "ms": 68.624
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "callers",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 727,
+        "ms": 68.442
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "uses",
+          "--name",
+          "ft_GCD"
+        ],
+        "bytes": 638,
+        "ms": 68.254
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "impact",
+          "--unit",
+          "app.ch"
+        ],
+        "bytes": 501,
+        "ms": 69.2
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "audit",
+          "callers",
+          "--name",
+          "Audit"
+        ],
+        "bytes": 650,
+        "ms": 67.777
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "callers",
+          "--name",
+          "Audit"
+        ],
+        "bytes": 428,
+        "ms": 69.212
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 1715,
+        "ms": 101.87
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "uses",
+          "--name",
+          "ft_GCD"
+        ],
+        "bytes": 471,
+        "ms": 69.239
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 1912,
+        "ms": 117.788
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "callees",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 879,
+        "ms": 67.853
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 1912,
+        "ms": 119.578
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "audit",
+          "status"
+        ],
+        "bytes": 1058,
+        "ms": 68.671
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 2109,
+        "ms": 125.363
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "callers",
+          "--name",
+          "BuildTwo"
+        ],
+        "bytes": 659,
+        "ms": 70.538
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 2105,
+        "ms": 129.069
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "functions",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 572,
+        "ms": 69.627
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "update",
+          "--details"
+        ],
+        "bytes": 1791,
+        "ms": 117.529
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "functions",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 428,
+        "ms": 68.013
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "callers",
+          "--name",
+          "Combine"
+        ],
+        "bytes": 640,
+        "ms": 67.273
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "functions",
+          "--name",
+          "Combine",
+          "--snapshot",
+          "1"
+        ],
+        "bytes": 575,
+        "ms": 59.362
+      },
+      {
+        "command": [
+          "$AREA/prefix/bin/hbci",
+          "--project",
+          "$AREA/app",
+          "--state-dir",
+          "$AREA/state",
+          "--profile",
+          "standard",
+          "doctor",
+          "--integrity"
+        ],
+        "bytes": 1414,
+        "ms": 61.124
+      }
+    ],
+    "database_bytes": 368640
+  },
+  "repeat": {
+    "rounds": 3,
+    "canonical_equal": true,
+    "database_bytes": [
+      368640,
+      368640,
+      368640
+    ]
+  },
+  "regression": {
+    "installation_ms": 10918.752,
+    "fixture_counts": {
+      "symbols": 7,
+      "functions_and_scopes": 10,
+      "references": 10,
+      "relations": 5,
+      "captures": 1,
+      "dependencies": 5,
+      "discovered": 3,
+      "eligible": 3,
+      "selected": 3,
+      "excluded": 0,
+      "ch_physical": 1,
+      "ch_participations": 2,
+      "attempted": 3,
+      "accepted": 3,
+      "refused": 0,
+      "reused": 0,
+      "processed": 3,
+      "collected": 3
+    },
+    "scenarios": [
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "callers",
+          "--name",
+          "Beta"
+        ],
+        "ms": 59.773,
+        "bytes": 1016,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "external_candidate",
+          "external_candidate"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "definition",
+          "--at",
+          "a.prg",
+          "8",
+          "7"
+        ],
+        "ms": 60.728,
+        "bytes": 562,
+        "state": "current",
+        "observed": 1,
+        "conclusions": [
+          "declaration_proven"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "references",
+          "--id",
+          "e07b2062bc39:1:18"
+        ],
+        "ms": 62.033,
+        "bytes": 926,
+        "state": "current",
+        "observed": 3,
+        "conclusions": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "captures",
+          "--name",
+          "NCOUNT"
+        ],
+        "ms": 59.631,
+        "bytes": 574,
+        "state": "current",
+        "observed": 1,
+        "conclusions": [
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "definition",
+          "--name",
+          "LocalOnly"
+        ],
+        "ms": 61.657,
+        "bytes": 925,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "declaration_proven",
+          "declaration_proven"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "dependencies",
+          "--unit",
+          "a.prg"
+        ],
+        "ms": 59.908,
+        "bytes": 573,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "harbour_input",
+          "harbour_input"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "impact",
+          "--unit",
+          "shared.ch"
+        ],
+        "ms": 63.491,
+        "bytes": 671,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          null,
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "uses",
+          "--name",
+          "ReservedRuntime"
+        ],
+        "ms": 63.522,
+        "bytes": 664,
+        "state": "current",
+        "observed": 1,
+        "conclusions": [
+          "runtime_dependent"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "definition",
+          "--at",
+          "b.prg",
+          "4",
+          "8"
+        ],
+        "ms": 60.503,
+        "bytes": 857,
+        "state": "current",
+        "observed": 1,
+        "conclusions": [
+          "local_compiler"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "callers",
+          "--name",
+          "Beta"
+        ],
+        "ms": 61.389,
+        "bytes": 629,
+        "state": "stale",
+        "observed": 0,
+        "conclusions": []
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "references",
+          "--id",
+          "e07b2062bc39:1:18",
+          "--snapshot",
+          "1"
+        ],
+        "ms": 57.477,
+        "bytes": 929,
+        "state": "historical",
+        "observed": 3,
+        "conclusions": [
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$LAB_TMP/fixture",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "status",
+          "--unit",
+          "bad.prg"
+        ],
+        "ms": 59.673,
+        "bytes": 808,
+        "state": "current",
+        "observed": 1,
+        "conclusions": [
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "m19",
+          "uses",
+          "--name",
+          "hb_ColorIndex",
+          "--unit",
+          "src/rtl/alert.prg"
+        ],
+        "ms": 70.497,
+        "bytes": 1020,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "external_unresolved",
+          "external_unresolved"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "m19",
+          "uses",
+          "--name",
+          "hb_ColorIndex",
+          "--unit",
+          "src/rtl/alert.prg",
+          "--details"
+        ],
+        "ms": 68.248,
+        "bytes": 6650,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "external_unresolved",
+          "external_unresolved"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "core",
+          "messages",
+          "--unit",
+          "src/rtl/tgetlist.prg",
+          "--name",
+          "SETTLE"
+        ],
+        "ms": 89.319,
+        "bytes": 1320,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          null,
+          null
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "core",
+          "classes",
+          "--unit",
+          "src/rtl/tgetlist.prg"
+        ],
+        "ms": 94.82,
+        "bytes": 5683,
+        "state": "current",
+        "observed": 32,
+        "conclusions": [
+          "class_construction_candidate",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code",
+          "method_registration_code"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "core",
+          "uses",
+          "--name",
+          "hb_ColorIndex",
+          "--unit",
+          "src/rtl/alert.prg",
+          "--build",
+          "9aebc7e0ea39fafa8a6244d546e981489530cfe5ee9eba016111bdb53bfb4426"
+        ],
+        "ms": 224.289,
+        "bytes": 1757,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "implementation_c_proven",
+          "implementation_c_proven"
+        ]
+      },
+      {
+        "command": [
+          "$LAB_TMP/prefix/bin/hbci",
+          "--project",
+          "$CORE",
+          "--state-dir",
+          "$LAB_TMP/state",
+          "--profile",
+          "core",
+          "uses",
+          "--name",
+          "hb_gtAlert",
+          "--unit",
+          "src/rtl/alert.prg",
+          "--build",
+          "9aebc7e0ea39fafa8a6244d546e981489530cfe5ee9eba016111bdb53bfb4426"
+        ],
+        "ms": 224.77,
+        "bytes": 1740,
+        "state": "current",
+        "observed": 2,
+        "conclusions": [
+          "implementation_c_proven",
+          "implementation_c_proven"
+        ]
+      }
+    ],
+    "scale": {
+      "m19": {
+        "symbols": 1556,
+        "functions_and_scopes": 937,
+        "references": 6749,
+        "relations": 3195,
+        "captures": 17,
+        "dependencies": 208,
+        "discovered": 62,
+        "eligible": 62,
+        "selected": 62,
+        "excluded": 0,
+        "ch_physical": 20,
+        "ch_participations": 143,
+        "attempted": 62,
+        "accepted": 62,
+        "refused": 0,
+        "reused": 0,
+        "processed": 62,
+        "collected": 62,
+        "update_ms": 2826.388
+      },
+      "m19_timing": {
+        "listbox.prg": {
+          "collect_ms": 28.225,
+          "import_ms": 139.515,
+          "decode_ms": 118.14,
+          "persist_ms": 19.859,
+          "stream_bytes": 1119889
+        },
+        "tbrowse.prg": {
+          "collect_ms": 52.628,
+          "import_ms": 229.56,
+          "decode_ms": 187.699,
+          "persist_ms": 39.842,
+          "stream_bytes": 1770960
+        },
+        "tget.prg": {
+          "collect_ms": 40.659,
+          "import_ms": 179.747,
+          "decode_ms": 149.846,
+          "persist_ms": 28.132,
+          "stream_bytes": 1418547
+        },
+        "tgetlist.prg": {
+          "collect_ms": 24.005,
+          "import_ms": 124.171,
+          "decode_ms": 102.242,
+          "persist_ms": 20.636,
+          "stream_bytes": 998441
+        },
+        "tscalar.prg": {
+          "collect_ms": 13.595,
+          "import_ms": 87.531,
+          "decode_ms": 74.901,
+          "persist_ms": 11.571,
+          "stream_bytes": 728116
+        }
+      },
+      "rtl": {
+        "symbols": 1896,
+        "functions_and_scopes": 1154,
+        "references": 8100,
+        "relations": 3995,
+        "captures": 25,
+        "dependencies": 248,
+        "discovered": 112,
+        "eligible": 74,
+        "selected": 74,
+        "excluded": 38,
+        "ch_physical": 21,
+        "ch_participations": 171,
+        "attempted": 74,
+        "accepted": 74,
+        "refused": 0,
+        "reused": 0,
+        "processed": 74,
+        "collected": 74,
+        "update_ms": 3916.336,
+        "invocations": 94,
+        "refusals": []
+      },
+      "core": {
+        "symbols": 3137,
+        "functions_and_scopes": 1885,
+        "references": 12854,
+        "relations": 6289,
+        "captures": 276,
+        "dependencies": 395,
+        "discovered": 112,
+        "eligible": 112,
+        "selected": 112,
+        "excluded": 0,
+        "ch_physical": 52,
+        "ch_participations": 268,
+        "attempted": 38,
+        "accepted": 112,
+        "refused": 0,
+        "reused": 74,
+        "processed": 112,
+        "collected": 38,
+        "update_ms": 1873.905,
+        "invocations": 148,
+        "refusals": []
+      },
+      "hbmk2": {
+        "origin": "planned",
+        "bytes": 995,
+        "stages": [
+          "Harbour compiler command",
+          "C/C++ compiler command",
+          "Linker command"
+        ]
+      },
+      "database_bytes": 46792704
+    }
+  },
+  "historical": {
+    "parity": {
+      "fixture-define-gc3": {
+        "compile_ms": [
+          0.908,
+          0.888,
+          0.88
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1422,
+            "sha256": "ebd93bc5f9e394f43cae3e94def3435e2c7d7105bed495952db97cbded04d738"
+          },
+          "edit.ppo": {
+            "bytes": 185,
+            "sha256": "b567748fe3dc4742e757dee40af9983644f0e2d089a04411666676d47812f0fc"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "c58dd411bc06b9981a55e091175b3ae75ba926e8590b6c74f145633b123c6f3d"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "fixture-gc0": {
+        "compile_ms": [
+          0.811,
+          0.803,
+          0.877
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1122,
+            "sha256": "094da3743044ce9b03aae6c9ae6f568d413d7c08d72c23060222774f54808f8f"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "b8a4d373aa68addbd10aa82a572b90d84a74cbf4a373c57a270478dd98318bef"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "c58dd411bc06b9981a55e091175b3ae75ba926e8590b6c74f145633b123c6f3d"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "fixture-gc3": {
+        "compile_ms": [
+          0.775,
+          0.831,
+          0.85
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1312,
+            "sha256": "63078152cbd1375e0ff180fb21ed94efbcc5988da41adaafe4a6c9ea9387f79f"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "b8a4d373aa68addbd10aa82a572b90d84a74cbf4a373c57a270478dd98318bef"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "c58dd411bc06b9981a55e091175b3ae75ba926e8590b6c74f145633b123c6f3d"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "fixture-invalida": {
+        "compile_ms": [
+          0.986,
+          0.911,
+          0.879
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "edit.ppo": {
+            "bytes": 194,
+            "sha256": "e9dc90bf4fbbab053eb1496b0a43e932c4efef89f57360dfb19a8ace5a8c1346"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "f31439bd622d15a2d79803e464a5fdb9d7ee02a80187fb7e073c3a1e221daa8c"
+          }
+        },
+        "status": 1,
+        "stderr": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+        "stdout": "\r1 error\n\nNo code generated.\n"
+      },
+      "identity-gc0": {
+        "compile_ms": [
+          0.886,
+          0.848,
+          0.853
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1113,
+            "sha256": "e53dc5bc96f8889a713061bc1cfa734aa43960ea25a26d0a09f4bb1e58fb6e01"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "identity-gc3": {
+        "compile_ms": [
+          0.912,
+          0.877,
+          0.898
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1455,
+            "sha256": "2d249685822a3db0f1886503247a7f2a3893f3749baed01dc8bc6c2d67a79c4a"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "intramodulo-gc0": {
+        "compile_ms": [
+          1.21,
+          1.046,
+          1.116
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 2834,
+            "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "intramodulo-gc3": {
+        "compile_ms": [
+          2.684,
+          1.794,
+          1.839
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 4495,
+            "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "introspect": {
+        "compile_ms": [
+          1.808,
+          1.281,
+          1.543
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "introspect.c": {
+            "bytes": 1362,
+            "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+          },
+          "introspect.ppo": {
+            "bytes": 128,
+            "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+          },
+          "introspect.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "lexical-gap": {
+        "compile_ms": [
+          0.972,
+          0.84,
+          0.851
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "lexical-gap.c": {
+            "bytes": 1042,
+            "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+          },
+          "lexical-gap.ppo": {
+            "bytes": 71,
+            "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+          },
+          "lexical-gap.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "limites-gc0": {
+        "compile_ms": [
+          0.965,
+          0.882,
+          0.886
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 1257,
+            "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "limites-gc3": {
+        "compile_ms": [
+          1.023,
+          0.928,
+          0.972
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 2013,
+            "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "menuto-reservado": {
+        "compile_ms": [
+          2.516,
+          2.441,
+          3.263
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "menuto.c": {
+            "bytes": 9093,
+            "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+          },
+          "menuto.ppo": {
+            "bytes": 5355,
+            "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+          },
+          "menuto.ppt": {
+            "bytes": 4309,
+            "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "outer-param": {
+        "compile_ms": [
+          1.778,
+          1.559,
+          1.383
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "invalid-capture.ppo": {
+            "bytes": 57,
+            "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+          },
+          "invalid-capture.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 1,
+        "stderr": "\r$ROOT/experiments/upstream-intelligence/19-project-intelligence/fixtures/invalid-capture.prg(2) Error E0005  Outer codeblock variable 'OUTER' is out of reach\n",
+        "stdout": "\r1 error\n\nNo code generated.\n"
+      },
+      "real-gc0": {
+        "compile_ms": [
+          1.54,
+          1.508,
+          1.784
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "dirscan.c": {
+            "bytes": 5907,
+            "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+          },
+          "dirscan.ppo": {
+            "bytes": 2782,
+            "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+          },
+          "dirscan.ppt": {
+            "bytes": 2350,
+            "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "reservado-gc0": {
+        "compile_ms": [
+          1.458,
+          1.38,
+          1.506
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "wait.c": {
+            "bytes": 2068,
+            "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+          },
+          "wait.ppo": {
+            "bytes": 586,
+            "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+          },
+          "wait.ppt": {
+            "bytes": 111,
+            "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "troca-local": {
+        "compile_ms": [
+          0.883,
+          0.876,
+          0.818
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "16cc98c670264401257dee2f50b9cd3f686436fe089a148a7562c6ab5d882e04"
+          },
+          "switch.ppo": {
+            "bytes": 48,
+            "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "troca-parametro": {
+        "compile_ms": [
+          0.887,
+          0.884,
+          0.741
+        ],
+        "modes": [
+          "oficial",
+          "instrumentado desligado",
+          "instrumentado ligado"
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "488cde186d4e0fdadeb52dae7e3d6795297857d5e7f9c3f903fa3a8a2051c421"
+          },
+          "switch.ppo": {
+            "bytes": 38,
+            "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "status": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    "history": {
+      "build_evidence": 9,
+      "generation": 107,
+      "project_member": 92,
+      "project_snapshot": 11
+    },
+    "scale": {
+      "coletada": 61,
+      "reutilizada": 1
+    },
+    "comparison": {
+      "query": "uses --unit src/rtl/alert.prg --name hb_ColorIndex",
+      "observed": 2,
+      "bytes": 1174,
+      "query_ms": 47.684
+    }
+  },
+  "operational_projection_equal": true
+}

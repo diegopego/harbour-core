@@ -18,7 +18,7 @@ import project
 from inventory import scan
 from queries import query
 from transport import require
-from workspace import choose, discover, identify, init, lock, read, recipes, release
+from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
     "status": "Verificar atualidade, cobertura e recusas",
@@ -162,7 +162,7 @@ def planned_builds(root, context, captures):
 
 def update(area, root, view, config, details):
     context, units = discover(root, config)
-    cfgs, failures, captures, selected = recipes(area, root, config, context, units)
+    cfgs, failures, captures, selected = prepare(area, root, config, context, units)
     def check_context():
         require(discover(root, config)[0] == context, "projeto mudou durante preparação")
 
@@ -238,7 +238,7 @@ def rebuild(area, root, view, config):
     with tempfile.TemporaryDirectory(prefix="rebuild-", dir=area) as tmp:
         candidate = Path(tmp)
         context, units = discover(root, config)
-        configs, refusals, captures, selected = recipes(area, root, config, context, units)
+        configs, refusals, captures, selected = prepare(area, root, config, context, units)
         prior = [int(p.name) for p in (area / "runs").glob("*") if p.name.isdecimal()]
         with closing(project.open_project(candidate, create=True)) as db:
             db.execute("INSERT INTO sqlite_sequence(name,seq) VALUES('ticket',?)", (max(prior, default=0),))

@@ -208,7 +208,7 @@ def query(area, root, view, config, args):
         if args.details:
             answer["context"] = context
         if stale and action not in ("status", "builds", "impact"):
-            return answer
+            return dict(answer, next_command="hbci update")
         # Build identities are separate from compiler IDs.
         semantic_id = None if action == "builds" else args.identity
         picked, by_id, gen, native_id = selection(db, snapshot, ns, args, unit, name, semantic_id)
@@ -278,4 +278,5 @@ def query(area, root, view, config, args):
                       query_ms=milliseconds(started))
         if not result and count == 0:
             answer["empty"] = "nenhum resultado observado neste recorte"
+            answer["next_command"] = "hbci builds --details" if action == "packages" else "hbci status --details"
         return answer

@@ -1,4 +1,4 @@
-# Contrato JSON do hbci 0.1
+# Contrato JSON do hbci 0.2
 
 Uma execução normal emite um objeto JSON. Sucesso de operação usa código
 0, inclusive abstenção, ambiguidade, snapshot antigo, consulta vazia e

@@ -155,7 +155,7 @@ def replay(config, invocation, module_cwd, identity):
                          environment={key: ENV[key] for key in ("LC_ALL", "TZ", "SOURCE_DATE_EPOCH")})
 
 
-def recipes(area, root, config, context, available):
+def prepare(area, root, config, context, available):
     if "hbmk" in config:
         settings = config["hbmk"]
         seen = context["hbmk"]
@@ -178,6 +178,11 @@ def recipes(area, root, config, context, available):
         return configs, failures, captures, dict(
             discovered=len(candidates), eligible=len(configs), selected=len(planned),
             excluded=len(candidates - planned.keys()))
+    configs, failures, captures = recipes(area, root, config, context, available)
+    return configs, failures, captures, context["counts"]
+
+
+def recipes(area, root, config, context, available):
     installation = json.loads((LAB / "build/build.json").read_text())
     reference = installation["binaries"]["reference"]
     if config["make"]:
@@ -230,7 +235,7 @@ def recipes(area, root, config, context, available):
                                        cwd=contained(root, config["cwd"]))
             except (ValueError, OSError) as exc:
                 failures[unit] = str(exc)
-    return configs, failures, captures, context["counts"]
+    return configs, failures, captures
 
 
 def release():

@@ -99,3 +99,7 @@ O lote abre um perfil por HBP e conserva diagnósticos individuais. Use
 `init --hbp ... --package ...` num perfil nomeado. `packages` mostra HBCs
 que o hbmk2 informou processar. Consulte as funções no perfil da
 biblioteca e as chamadas no perfil do consumidor.
+
+O [roteiro de projeto externo](examples/PROJETO-EXTERNO.md) abre uma
+aplicação em prefixo temporário, consulta dois perfis e atualiza o
+índice após uma edição.
