@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 
 from build import LAB
+import hbmk
 from capture import ENV, capture, make_identity, make_units, fingerprint
 from live import canonical, digest, recipe
 from transport import require
@@ -52,16 +53,24 @@ def init(area, root, args):
     require(root.is_dir(), "diretório do projeto indisponível")
     require(not (args.make and (args.directory or args.include or args.define or args.cwd or args.mode)),
             "perfil Make usa opções observadas; parâmetros diretos exigem outro perfil")
+    if args.hbp:
+        require(not (args.make or args.file or args.directory or args.include or args.define or
+                     args.cwd or args.mode is not None), "perfil HBP usa opções observadas")
+    else:
+        require(not (args.hbmk2 or args.harbour_include or args.package),
+                "--hbmk2, --harbour-include e --package exigem --hbp")
     if args.make:
         modules = list(dict.fromkeys(CORE if args.make == "core" else ("src/rtl",)))
         make_identity(root, modules)
     else:
         modules = []
-    require(args.make or args.directory or args.file,
-            "selecione --dir, --file ou --make")
+    require(args.make or args.directory or args.file or args.hbp,
+            "selecione --dir, --file, --make ou --hbp")
     config = dict(make=modules, files=args.file, directories=args.directory,
                   includes=args.include, defines=args.define, mode=args.mode if args.mode is not None else 3,
                   cwd=args.cwd or ".")
+    if args.hbp:
+        config["hbmk"] = hbmk.profile(root, args.hbp, args.hbmk2, args.harbour_include, args.package)
     for value in (*config["files"], *config["directories"], config["cwd"]):
         contained(root, value)
     with lock(area, writing=True, create=True):
@@ -105,6 +114,9 @@ def head(root):
 def discover(root, config):
     available = {}
     make = config["make"]
+    if "hbmk" in config:
+        observed = hbmk.inspect(config["hbmk"])
+        return dict(head=head(root), configuration=digest(config), hbmk=observed, make_files={}), {}
     if make:
         identity = make_identity(root, make)
         for module in make:
@@ -144,6 +156,28 @@ def replay(config, invocation, module_cwd, identity):
 
 
 def recipes(area, root, config, context, available):
+    if "hbmk" in config:
+        settings = config["hbmk"]
+        seen = context["hbmk"]
+        candidates = {p for p in seen["inputs"]
+                      if Path(p).suffix.lower() == ".prg"}
+        configs, failures, captures = {}, {}, []
+        try:
+            planned, capture_data, diagnostic = hbmk.capture_plan(area, settings, seen)
+            captures.append((digest(capture_data), capture_data))
+            require(not diagnostic, "receita hbmk2: " + (diagnostic or ""))
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            return {}, {}, captures, dict(
+                discovered=len(candidates), eligible=0, selected=0, excluded=len(candidates),
+                project_refusal=str(exc))
+        for unit, options in planned.items():
+            try:
+                configs[unit] = hbmk.replay(area, unit, options, settings, capture_data)
+            except (ValueError, OSError) as exc:
+                failures[unit] = "replay: " + str(exc)
+        return configs, failures, captures, dict(
+            discovered=len(candidates), eligible=len(configs), selected=len(planned),
+            excluded=len(candidates - planned.keys()))
     installation = json.loads((LAB / "build/build.json").read_text())
     reference = installation["binaries"]["reference"]
     if config["make"]:
@@ -196,7 +230,7 @@ def recipes(area, root, config, context, available):
                                        cwd=contained(root, config["cwd"]))
             except (ValueError, OSError) as exc:
                 failures[unit] = str(exc)
-    return configs, failures, captures
+    return configs, failures, captures, context["counts"]
 
 
 def release():

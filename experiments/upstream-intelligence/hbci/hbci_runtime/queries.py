@@ -197,9 +197,12 @@ def query(area, root, view, config, args):
                 state, reason = project.generation_state(db, member["generation"], validation)
                 if state != "atual":
                     diagnostics.append(dict(unit=member["unit"], state="stale", reason=reason))
+        refusal = context.get("selection_counts", {}).get("project_refusal")
+        if refusal:
+            diagnostics.append(dict(state="refused", reason=refusal))
         stale = any(d["state"] == "stale" for d in diagnostics)
         answer.update(state="historical" if history else "stale" if stale else "current",
-                      summary=context["discovery"]["counts"] | dict(accepted=len(metadata),
+                      summary=context.get("selection_counts", context["discovery"].get("counts", {})) | dict(accepted=len(metadata),
                       refused=len(members) - len(metadata)), diagnostics=diagnostics[:args.limit],
                       diagnostics_observed=len(diagnostics))
         if args.details:

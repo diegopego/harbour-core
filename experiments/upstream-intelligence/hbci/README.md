@@ -65,3 +65,20 @@ Fora de Git, percorre a árvore física sem seguir diretórios simbólicos.
 O total inclui exclusões por motivo. Testes e exemplos aninhados recebem
 famílias distintas. A presença de um CH físico não conta como inclusão em
 uma unidade compilada.
+
+## Projetos hbmk2
+
+```bash
+"$HBCI" --project "$CORE" --profile hbnf init --hbp contrib/hbnf/hbnf.hbp
+"$HBCI" --project "$CORE" --profile hbnf index
+"$HBCI" --project "$CORE" --profile hbnf builds --details
+"$HBCI" --project "$CORE" --profile hbnf explain --unit contrib/hbnf/gcd.prg --details
+```
+
+`init --hbp` opta pela captura em `index` e `update`. Use um
+executável hbmk2 de confiança por `--hbmk2` se ele estiver fora do
+checkout e do PATH. Use `--harbour-include` para indicar os headers
+quando o layout não for `bin/linux/gcc` no checkout. Repita
+`--package /caminho/pacote.hbc` para oferecer dependências revisadas à
+busca do hbmk2. Índices e produtos ficam no diretório de estado. Use uma
+receita direta para casos fora do recorte suportado.

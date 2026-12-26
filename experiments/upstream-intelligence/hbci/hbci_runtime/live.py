@@ -221,6 +221,11 @@ def import_run(area, ticket, before_commit=None):
         persistence_start = perf_counter()
         declarations, references = facts["declarations"], facts["references"]
         dependencies, evidence, gaps = facts["dependencies"], facts["evidence"], facts["gaps"]
+        if config["origin"] == "hbmk2_replay":
+            evidence["compiler_invocation"] = dict(
+                origin="replay_validated", argv=manifest["argv"], cwd=config["cwd"],
+                status=manifest["status"], products=manifest["products"],
+                plan=config["captured_recipe"])
         seal = digest(manifest)
         evidence["collection"] = manifest
         key = (config["unit"], profile)

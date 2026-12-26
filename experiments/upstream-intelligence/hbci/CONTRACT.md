@@ -53,3 +53,28 @@ indeterminados.
 comandos apropriados. Mantenha a página pequena ao consultar proveniência.
 SQLite versão 200 requer reindexação de bancos anteriores. O hbci não
 interpreta o esquema 190 como se pertencesse à versão atual.
+
+## Evidência de projeto
+
+- `inventory` enumera descritores passivamente.
+- `builds --details` com `kind=hbmk2` expõe o trace de planejamento
+  Linux/GCC, o binário identificado e o conteúdo e SHA-256 dos
+  descritores copiados para revisão. O conjunto inclui candidatos à
+  leitura. Os defines `HBMK_HAS_*` saem da receita planejada.
+- `explain --unit UNIDADE --details` expõe a receita por PRG e, se
+  validada, `provenance.compiler_invocation` com argv efetivo, cwd,
+  saída e hashes dos produtos. O replay troca o destino das saídas e
+  separa uma unidade de uma invocação originalmente agrupada, com
+  verificação dos eventos e da emissão do compilador observado.
+- `project_refusal` aparece no resumo quando a preparação do HBP é
+  recusada antes de selecionar unidades. `status` preserva a causa
+  em diagnósticos. Saídas de C e link no trace são planos do hbmk2.
+  Dependências nativas e disponibilidade de archives exigem prova
+  adicional. C, recursos e HBX ficam fora da coleta semântica PRG.
+- O gate admite um subconjunto de dados e opções de compilação e
+  descritores oficiais revisados por hash. Plugins, comandos, sintaxes
+  fora do recorte e configurações automáticas externas geram recusa.
+  A preparação usa cópias individuais dos descritores, links para
+  entradas locais e ambiente restrito. A função de gate só decide
+  admissibilidade da entrada. O hbmk2 continua decidindo condições,
+  precedências, fontes, includes e opções.

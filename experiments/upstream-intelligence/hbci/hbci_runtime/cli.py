@@ -72,6 +72,10 @@ def parser():
     inventory.add_argument("--details", action="store_true", help="listar caminhos excluídos")
     setup = actions.add_parser("init", help="Criar perfil", epilog="Exemplo: hbci --profile core init --make core")
     setup.add_argument("--make", choices=("rtl", "core"), help="descobrir e capturar Make Linux/GCC")
+    setup.add_argument("--hbp", help="selecionar descritor para captura hbmk2 explícita em index/update")
+    setup.add_argument("--hbmk2", help="caminho do executável hbmk2 confiável")
+    setup.add_argument("--harbour-include", help="diretório de headers Harbour para o planejamento")
+    setup.add_argument("--package", action="append", default=[], help="HBC revisado oferecido à busca de hbmk2")
     setup.add_argument("--dir", dest="directory", action="append", default=[], help="diretório de PRGs do perfil direto")
     setup.add_argument("--file", action="append", default=[], help="unidade do perfil direto ou filtro Make")
     setup.add_argument("-I", dest="include", action="append", default=[], help="diretório de include em ordem")
@@ -140,16 +144,19 @@ def doctor(args, area):
 
 def update(area, root, view, config, details):
     context, units = discover(root, config)
-    cfgs, failures, captures = recipes(area, root, config, context, units)
+    cfgs, failures, captures, selected = recipes(area, root, config, context, units)
     def check_context():
         require(discover(root, config)[0] == context, "projeto mudou durante preparação")
 
     check_context()
-    snapshot_context = dict(discovery=context, compiler_release=release()["release"])
+    snapshot_context = dict(discovery=context, compiler_release=release()["release"], selection_counts=selected)
     answer = project.update(area, str(root), view, cfgs, snapshot_context, failures,
                             before_publish=check_context)
     for _, document in captures:
         watched = {str(root / p): sha for p, sha in context["make_files"].items()}
+        kind = "hbmk2" if document["origin"] == "hbmk2_planned" else "make"
+        if kind == "hbmk2":
+            watched = {p: row["sha256"] for p, row in document["files"].items()}
         project.add_build(area, answer["snapshot"], "make", document, watched)
     with closing(project.open_project(area)) as db:
         g = "SELECT generation FROM project_member WHERE snapshot=? AND generation IS NOT NULL"
@@ -158,14 +165,15 @@ def update(area, root, view, config, details):
                   for name, table in (("symbols", "declaration"), ("functions_and_scopes", "scope"),
                                      ("references", "reference"), ("relations", "invocation"),
                                      ("captures", "capture"), ("dependencies", "dependency"))}
-    counts.update(context["counts"])
+    counts.update(selected)
     counts.update(accepted=answer["counts"].get("coletada", 0) + answer["counts"].get("reutilizada", 0),
                   refused=answer["counts"].get("recusada", 0), reused=answer["counts"].get("reutilizada", 0),
-                  processed=context["counts"]["selected"] - len(failures),
+                  processed=len(cfgs),
                   collected=answer["counts"].get("coletada", 0))
     return dict(project=str(root), profile=view, snapshot=answer["snapshot"], coverage="partial", summary=counts,
-                update_ms=answer["update_ms"], **(dict(units=answer["units"], discovery=context,
-                capture_invocations=sum(len(p["invocations"]) for _, p in captures)) if details else {}))
+                update_ms=answer["update_ms"], **(dict(refusal=selected["project_refusal"])
+                if "project_refusal" in selected else {}), **(dict(units=answer["units"], discovery=context,
+                capture_invocations=sum(len(p.get("invocations", [])) for _, p in captures)) if details else {}))
 
 
 def prune(area, keep):
@@ -209,15 +217,17 @@ def rebuild(area, root, view, config):
     with tempfile.TemporaryDirectory(prefix="rebuild-", dir=area) as tmp:
         candidate = Path(tmp)
         context, units = discover(root, config)
-        configs, refusals, captures = recipes(area, root, config, context, units)
+        configs, refusals, captures, selected = recipes(area, root, config, context, units)
         prior = [int(p.name) for p in (area / "runs").glob("*") if p.name.isdecimal()]
         with closing(project.open_project(candidate, create=True)) as db:
             db.execute("INSERT INTO sqlite_sequence(name,seq) VALUES('ticket',?)", (max(prior, default=0),))
         answer = project.update(candidate, str(root), view, configs,
-                                dict(discovery=context, compiler_release=release()["release"]), refusals)
+                                dict(discovery=context, compiler_release=release()["release"], selection_counts=selected), refusals)
         for _, document in captures:
-            project.add_build(candidate, answer["snapshot"], "make", document,
-                              {str(root / p): sha for p, sha in context["make_files"].items()})
+            kind = "hbmk2" if document["origin"] == "hbmk2_planned" else "make"
+            inputs = ({p: row["sha256"] for p, row in document["files"].items()} if kind == "hbmk2"
+                      else {str(root / p): sha for p, sha in context["make_files"].items()})
+            project.add_build(candidate, answer["snapshot"], "make", document, inputs)
         destination = area / "runs"
         destination.mkdir(exist_ok=True)
         for folder in (candidate / "runs").glob("*"):

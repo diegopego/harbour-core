@@ -4,3 +4,5 @@
 - Usar o inventário físico para descoberta, com classificação exclusiva. A seleção de unidades semânticas continua pertencendo a cada receita.
 - O inventário usa Git quando a raiz é um checkout, evitando ler artefatos ignorados do operador. Fora do Git, enumera arquivos físicos, sem seguir diretórios simbólicos.
 - A aprovação remota do Marco 20 foi confirmada por `git ls-remote --heads origin experiment/upstream-20-operational-tooling experiment/hbci-21-25-projects` em execução autorizada fora da restrição DNS do sandbox.
+- Usar hbmk2 local em `-traceonly`, com roteamento privado e busca HBC explícita. As receitinhas copiadas não formam um interpretador. A lista PRG e os flags vêm do trace nativo. A CLI persiste invocações efetivamente executadas pelo compilador observado separadas do trace agrupado de hbmk2.
+- Preservar recusa quando o modo de emissão observado diverge do modo da receita. A emissão de encqp.prg evidencia a lacuna de pragmas locais do validador herdado.

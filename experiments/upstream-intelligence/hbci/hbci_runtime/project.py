@@ -308,7 +308,8 @@ def observation_rows(db, snapshot, namespace, action, name, unit, identity, deta
             inputs = json.loads(build["inputs"])
             changed = changed_inputs(inputs)
             payload = json.loads(build["payload"])
-            answer = dict(id=build["id"], kind=build["kind"], module=build["generation"],
+            kind = "hbmk2" if payload["origin"] == "hbmk2_planned" else build["kind"]
+            answer = dict(id=build["id"], kind=kind, module=build["generation"],
                           origin=payload["origin"], inputs=len(inputs), changed=changed)
             if details:
                 answer.update(payload=payload, fingerprints=inputs)
