@@ -1,0 +1,26 @@
+[
+  {
+    "case": "TIPClient",
+    "attempted": "receita direta com include/",
+    "result": "recusada pelo compilador: hbssl.ch ausente",
+    "resolution": "acrescentado contrib/hbssl ao perfil privado"
+  },
+  {
+    "case": "ReadModal",
+    "attempted": "identidade nativa sem posição física própria",
+    "result": "linha da implementação não recuperada pela primeira projeção",
+    "resolution": "gatilho METHOD identificado pelo grafo do PP, excluindo o gatilho da declaração"
+  },
+  {
+    "case": "DOUBLE FirstTable->Age",
+    "attempted": "agrupamento por origem isolada",
+    "result": "duas linhas para a captura",
+    "resolution": "intervalo da captura recuperado; duas linhagens e dois eventos na mesma linha semântica"
+  },
+  {
+    "case": "hbhttpd/log.prg",
+    "attempted": "primeiro uso reservado do gabarito IsOpen",
+    "result": "aceito; implementação na linha 78",
+    "resolution": "sem ajuste específico no mecanismo"
+  }
+]

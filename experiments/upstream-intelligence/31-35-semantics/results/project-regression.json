@@ -1,0 +1,928 @@
+{
+  "22": {
+    "state": "passed",
+    "database_bytes": 23449600,
+    "controls": [
+      "real",
+      "stale",
+      "changed",
+      "refused"
+    ],
+    "commands": 19,
+    "results": {
+      "real": {
+        "hbnf": {
+          "counts": {
+            "symbols": 1079,
+            "functions_and_scopes": 380,
+            "references": 4530,
+            "relations": 2341,
+            "captures": 75,
+            "dependencies": 130,
+            "discovered": 99,
+            "eligible": 99,
+            "selected": 99,
+            "excluded": 0,
+            "ch_physical": 7,
+            "ch_participations": 31,
+            "attempted": 99,
+            "accepted": 99,
+            "refused": 0,
+            "reused": 0,
+            "processed": 99,
+            "collected": 99
+          },
+          "plan": [
+            "-n1",
+            "-w3",
+            "-es2",
+            "-D__HBEXTREQ__",
+            "-i$CORE/include"
+          ],
+          "unit": "contrib/hbnf/gcd.prg",
+          "ledger": [
+            "$CORE/contrib/hbnf/hbnf.hbc",
+            "$CORE/contrib/hbnf/hbnf.hbp"
+          ],
+          "invocation": {
+            "argv": [
+              "$AREA/prefix/lib/hbci/2d90d3f444c76714e8311dce/build/observed/harbour",
+              "$CORE/contrib/hbnf/gcd.prg",
+              "-n1",
+              "-w3",
+              "-es2",
+              "-D__HBEXTREQ__",
+              "-i$CORE/include",
+              "-o$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/runs/48/products/",
+              "-p$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/runs/48/products/",
+              "-p+"
+            ],
+            "cwd": "$CORE/contrib/hbnf",
+            "origin": "replay_validated",
+            "plan": "9fb40dea5285cdfbe4ed17b30fdb10419d453867aa0c543160af7f4a197b536a",
+            "products": {
+              "gcd.c": {
+                "bytes": 1381,
+                "sha256": "e93f293c61e10a5da3ee20b105a1b8e13ad8e329530a35adf0bc6e1b4d8a78c7"
+              },
+              "gcd.ppo": {
+                "bytes": 524,
+                "sha256": "022226f56e82696441c61f505d5dad4a67c46e48e66dfe1763b2f303942b2348"
+              },
+              "gcd.ppt": {
+                "bytes": 115,
+                "sha256": "078ecc0f43571705be3a5499bc1eda69f0216079450a27b7a4c2a956ab8ac2f0"
+              }
+            },
+            "status": 0
+          },
+          "excluded": [
+            "$CORE/contrib/hbnf/hbnf.hbx"
+          ],
+          "refusals": []
+        },
+        "hbtip": {
+          "counts": {
+            "symbols": 492,
+            "functions_and_scopes": 454,
+            "references": 4368,
+            "relations": 1442,
+            "captures": 16,
+            "dependencies": 77,
+            "discovered": 18,
+            "eligible": 18,
+            "selected": 18,
+            "excluded": 0,
+            "ch_physical": 8,
+            "ch_participations": 58,
+            "attempted": 18,
+            "accepted": 18,
+            "refused": 0,
+            "reused": 0,
+            "processed": 18,
+            "collected": 18
+          },
+          "plan": [
+            "-n1",
+            "-w3",
+            "-es2",
+            "-D__HBEXTREQ__",
+            "-DHBMK_HAS_HBUNIX=1",
+            "-DHBMK_HAS_HBSSL=1",
+            "-i$CORE/include",
+            "-i$CORE/contrib/hbunix",
+            "-i$CORE/contrib/hbssl",
+            "-u+$CORE/contrib/hbssl/hbssl.ch"
+          ],
+          "unit": "contrib/hbtip/client.prg",
+          "ledger": [
+            "$CORE/contrib/hbssl/hbssl.hbc",
+            "$CORE/contrib/hbtip/hbtip.hbc",
+            "$CORE/contrib/hbtip/hbtip.hbp",
+            "$CORE/contrib/hbunix/hbunix.hbc"
+          ],
+          "invocation": {
+            "argv": [
+              "$AREA/prefix/lib/hbci/2d90d3f444c76714e8311dce/build/observed/harbour",
+              "$CORE/contrib/hbtip/client.prg",
+              "-n1",
+              "-w3",
+              "-es2",
+              "-D__HBEXTREQ__",
+              "-DHBMK_HAS_HBUNIX=1",
+              "-DHBMK_HAS_HBSSL=1",
+              "-i$CORE/include",
+              "-i$CORE/contrib/hbunix",
+              "-i$CORE/contrib/hbssl",
+              "-u+$CORE/contrib/hbssl/hbssl.ch",
+              "-o$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/runs/102/products/",
+              "-p$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/runs/102/products/",
+              "-p+"
+            ],
+            "cwd": "$CORE/contrib/hbtip",
+            "origin": "replay_validated",
+            "plan": "b6a472dd687ecc35d0f369f24e3ffe8a56b5dcf8ca6f7c8676a564dde11bef9d",
+            "products": {
+              "client.c": {
+                "bytes": 46588,
+                "sha256": "14317dd3ca61aac6dfab9633cceb7b7f6d42f4504ca673e5e0fb7edf77be0faf"
+              },
+              "client.ppo": {
+                "bytes": 37956,
+                "sha256": "d06ec68fe8c1ef1f515b56e1013eb7b62386b36e9740f756076c62360502ec03"
+              },
+              "client.ppt": {
+                "bytes": 157065,
+                "sha256": "9041db0e6fc238287a6bbcda867a414858031faefce0f7ea21371d4053c2a4eb"
+              }
+            },
+            "status": 0
+          },
+          "excluded": [
+            "$CORE/contrib/hbtip/hbtip.hbx"
+          ],
+          "refusals": []
+        }
+      },
+      "stale": "stale",
+      "changed": {
+        "symbols": 0,
+        "functions_and_scopes": 2,
+        "references": 0,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 1,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 0,
+        "ch_participations": 0,
+        "attempted": 1,
+        "accepted": 1,
+        "refused": 0,
+        "reused": 0,
+        "processed": 1,
+        "collected": 1
+      },
+      "refused": "receita: ação ou sintaxe fora do recorte seguro: $AREA/fixture/action.hbp:2"
+    }
+  },
+  "23": {
+    "state": "passed",
+    "database_bytes": 20414464,
+    "controls": [
+      "batch",
+      "choices",
+      "missing_optional",
+      "consumer_call",
+      "consumer_package",
+      "pp_output_origin",
+      "linux_packages",
+      "homonyms",
+      "library_snapshot"
+    ],
+    "commands": 31
+  },
+  "24": {
+    "state": "passed",
+    "database_bytes": 38973440,
+    "controls": [
+      "util",
+      "inverse",
+      "definition",
+      "tests",
+      "mains",
+      "shared_ch",
+      "examples",
+      "reserved"
+    ],
+    "commands": 45
+  },
+  "24-reserved": {
+    "state": "passed",
+    "database_bytes": 3895296,
+    "controls": [
+      "contrib/hbblink/hbblink.hbp",
+      "tests/clsdata.prg",
+      "tests/clsscope.prg",
+      "tests/clsccast.prg"
+    ],
+    "commands": 15,
+    "results": {
+      "contrib/hbblink/hbblink.hbp": {
+        "index": {
+          "summary": {
+            "symbols": 68,
+            "functions_and_scopes": 64,
+            "references": 67,
+            "relations": 35,
+            "captures": 0,
+            "dependencies": 4,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 3,
+            "ch_participations": 3,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/contrib/hbblink/blinker.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 68,
+                "references": 67,
+                "scopes": 64,
+                "calls": 35,
+                "captures": 0,
+                "dependencies": 4,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "catalog": {
+          "project": "$CORE",
+          "profile": "reserved-blink",
+          "snapshot": 1,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "id": "4162bd7855c3:1:s343",
+              "name": "BLIDBGHAN",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": [
+                "$CORE/contrib/hbblink/blinker.prg",
+                87,
+                10,
+                2822,
+                2831
+              ],
+              "origin": "physical"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "1": {
+              "unit": "$CORE/contrib/hbblink/blinker.prg"
+            }
+          },
+          "query_ms": 10.691
+        }
+      },
+      "tests/clsdata.prg": {
+        "index": {
+          "summary": {
+            "symbols": 10,
+            "functions_and_scopes": 11,
+            "references": 27,
+            "relations": 10,
+            "captures": 0,
+            "dependencies": 1,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 0,
+            "ch_participations": 0,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsdata.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 10,
+                "references": 27,
+                "scopes": 11,
+                "calls": 10,
+                "captures": 0,
+                "dependencies": 1,
+                "attempts": 0
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsdata",
+          "snapshot": 2,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsdata.prg",
+              "module": 2,
+              "recipe": "7b916176b65647c00c12c1de66e19123a102357450fc90e5cb3163f5cc7f5620",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "2": {
+              "unit": "$CORE/tests/clsdata.prg"
+            }
+          },
+          "query_ms": 4.982
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsdata",
+          "snapshot": 2,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "module": 2,
+              "file": "$CORE/tests/clsdata.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "2": {
+              "unit": "$CORE/tests/clsdata.prg"
+            }
+          },
+          "query_ms": 5.167
+        }
+      },
+      "tests/clsscope.prg": {
+        "index": {
+          "summary": {
+            "symbols": 14,
+            "functions_and_scopes": 155,
+            "references": 34,
+            "relations": 44,
+            "captures": 0,
+            "dependencies": 3,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 2,
+            "ch_participations": 2,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsscope.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 14,
+                "references": 34,
+                "scopes": 155,
+                "calls": 44,
+                "captures": 0,
+                "dependencies": 3,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsscope",
+          "snapshot": 3,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsscope.prg",
+              "module": 3,
+              "recipe": "a679a9f708252928fa0abd603ad8b35d82fa4a2b644a6e2303f3456d6aed91d6",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "3": {
+              "unit": "$CORE/tests/clsscope.prg"
+            }
+          },
+          "query_ms": 5.054
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsscope",
+          "snapshot": 3,
+          "coverage": "partial",
+          "observed": 3,
+          "rows": [
+            {
+              "module": 3,
+              "file": "$CORE/include/hbclass.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 3,
+              "file": "$CORE/include/hboo.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 3,
+              "file": "$CORE/tests/clsscope.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 3,
+          "modules": {
+            "3": {
+              "unit": "$CORE/tests/clsscope.prg"
+            }
+          },
+          "query_ms": 4.447
+        }
+      },
+      "tests/clsccast.prg": {
+        "index": {
+          "summary": {
+            "symbols": 3,
+            "functions_and_scopes": 6,
+            "references": 86,
+            "relations": 56,
+            "captures": 0,
+            "dependencies": 3,
+            "discovered": 1,
+            "eligible": 1,
+            "selected": 1,
+            "excluded": 0,
+            "ch_physical": 2,
+            "ch_participations": 2,
+            "attempted": 1,
+            "accepted": 1,
+            "refused": 0,
+            "reused": 0,
+            "processed": 1,
+            "collected": 1
+          },
+          "refusal": null,
+          "units": [
+            {
+              "unit": "$CORE/tests/clsccast.prg",
+              "result": "coletada",
+              "counts": {
+                "declarations": 3,
+                "references": 86,
+                "scopes": 6,
+                "calls": 56,
+                "captures": 0,
+                "dependencies": 3,
+                "attempts": 2
+              }
+            }
+          ]
+        },
+        "status": {
+          "project": "$CORE",
+          "profile": "reserved-clsccast",
+          "snapshot": 4,
+          "coverage": "partial",
+          "observed": 1,
+          "rows": [
+            {
+              "unit": "$CORE/tests/clsccast.prg",
+              "module": 4,
+              "recipe": "8f9489ba4c8c6b2edefb3857546700033eba09b4176b0a335cf77acaec84b6f3",
+              "state": "accepted"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 1,
+          "modules": {
+            "4": {
+              "unit": "$CORE/tests/clsccast.prg"
+            }
+          },
+          "query_ms": 3.42
+        },
+        "dependencies": {
+          "project": "$CORE",
+          "profile": "reserved-clsccast",
+          "snapshot": 4,
+          "coverage": "partial",
+          "observed": 3,
+          "rows": [
+            {
+              "module": 4,
+              "file": "$CORE/include/hbclass.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 4,
+              "file": "$CORE/include/hboo.ch",
+              "kind": "harbour_input"
+            },
+            {
+              "module": 4,
+              "file": "$CORE/tests/clsccast.prg",
+              "kind": "harbour_input"
+            }
+          ],
+          "next_offset": null,
+          "state": "current",
+          "summary": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1,
+            "accepted": 1,
+            "refused": 0
+          },
+          "diagnostics": [],
+          "diagnostics_observed": 0,
+          "returned": 3,
+          "modules": {
+            "4": {
+              "unit": "$CORE/tests/clsccast.prg"
+            }
+          },
+          "query_ms": 3.653
+        }
+      }
+    }
+  },
+  "25": {
+    "state": "passed",
+    "database_bytes": 417792,
+    "controls": [
+      "canonical",
+      "reuse",
+      "prg",
+      "ch",
+      "configuration",
+      "renamed",
+      "deleted",
+      "history",
+      "ambiguity",
+      "integrity"
+    ],
+    "commands": 29,
+    "results": {
+      "canonical": {
+        "counts": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "definition": [
+          {
+            "name": "COMBINE",
+            "kind": "FUNCTION",
+            "site": [
+              1,
+              10,
+              9,
+              16
+            ],
+            "file": "worker.prg",
+            "conclusion": null
+          }
+        ],
+        "callers": [
+          {
+            "name": "COMBINE",
+            "kind": "call",
+            "site": [
+              4,
+              21,
+              56,
+              63
+            ],
+            "file": "main.prg",
+            "conclusion": "external_candidate"
+          }
+        ],
+        "library_call": [
+          {
+            "name": "FT_GCD",
+            "kind": "call",
+            "site": [
+              2,
+              11,
+              44,
+              50
+            ],
+            "file": "worker.prg",
+            "conclusion": "external_unresolved"
+          }
+        ],
+        "package_revision": "f3a48bc8754b75d403a9a49ffd5f87242220886275a756ce0213c1f55e440261"
+      },
+      "reuse": {
+        "snapshot": 1,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 0,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 2,
+          "processed": 2,
+          "collected": 0
+        },
+        "units": {
+          "main.prg": "reutilizada",
+          "worker.prg": "reutilizada"
+        }
+      },
+      "prg": {
+        "snapshot": 4,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 3,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 1,
+          "processed": 2,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "reutilizada",
+          "worker.prg": "coletada"
+        }
+      },
+      "ch": {
+        "snapshot": 5,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 3,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 1,
+          "processed": 2,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "coletada",
+          "worker.prg": "reutilizada"
+        }
+      },
+      "configuration": {
+        "snapshot": 6,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 4,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "units": {
+          "main.prg": "coletada",
+          "worker.prg": "coletada"
+        }
+      },
+      "renamed": {
+        "snapshot": 7,
+        "summary": {
+          "symbols": 5,
+          "functions_and_scopes": 8,
+          "references": 2,
+          "relations": 4,
+          "captures": 1,
+          "dependencies": 3,
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "reused": 0,
+          "processed": 2,
+          "collected": 2
+        },
+        "units": {
+          "main.prg": "coletada",
+          "math.prg": "coletada"
+        }
+      },
+      "deleted": {
+        "snapshot": 8,
+        "summary": {
+          "symbols": 3,
+          "functions_and_scopes": 6,
+          "references": 0,
+          "relations": 2,
+          "captures": 1,
+          "dependencies": 2,
+          "discovered": 2,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 1,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "reused": 0,
+          "processed": 1,
+          "collected": 1
+        },
+        "units": {
+          "main.prg": "coletada"
+        }
+      },
+      "history": [
+        {
+          "name": "COMBINE",
+          "kind": "FUNCTION",
+          "site": [
+            1,
+            10,
+            9,
+            16
+          ],
+          "file": "worker.prg",
+          "conclusion": null
+        }
+      ],
+      "ambiguity": {
+        "error": "operation",
+        "reason": "perfis ambíguos; use --profile: audit, standard"
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "equal": true,
+  "sha256": "65931543c9a11f5722b9bb04746d8eee48979c305d5a1ed59b00d72a9a904f3c",
+  "database_bytes": [
+    11481088,
+    11481088
+  ],
+  "long_query_ms": [
+    5.405,
+    5.133
+  ]
+}

@@ -128,7 +128,9 @@ STATIC FUNCTION GeneratedCall()
     assert sorted(row["site"][1] for row in physical["rows"]) == [3, 4, 5, 6, 7, 8, 10, 13], physical
     calls = cli("pp-calls", "--name", "ft_GCD", root=root)
     assert calls["observed"] == 5, calls
-    assert [row["position"] for row in calls["rows"]].count("multiple") == 2, calls
+    doubled = [row for row in calls["rows"] if row["position"] == "multiple"]
+    assert len(doubled) == 2 and doubled[0]["physical_site"] == doubled[1]["physical_site"], calls
+    assert all(row["physical_multiplicity"] == 2 and row["site"] is None for row in doubled), calls
     qout = cli("pp-calls", "--name", "QOut", root=root)
     assert qout["observed"] == 3 and all(row["site"] is None for row in qout["rows"]), qout
     history = str(qout["snapshot"])
@@ -390,8 +392,9 @@ def main():
     if requested == "compare":
         compare_clean_areas()
         return
-    run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
-         "--compiler-source", CORE], nice=False)
+    installation = run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
+                        "--compiler-source", CORE], nice=False)
+    build = json.loads((PREFIX / "lib/hbci/current/build/build.json").read_text())
     cases = {"26": headers, "27": timeline, "28": expansions, "29": impact,
              "30-reserved": reserved, "30": coordinates, "real-rule": real_rule,
              "parity": emission_parity, "pragma": pragma, "batch": batch}
@@ -399,7 +402,8 @@ def main():
               "review": {"30-reserved", "parity", "pragma", "batch"}}
     results = {key: test() for key, test in cases.items() if key in suites.get(requested, {requested})}
     assert results, requested
-    output = json.dumps(dict(results=results, database_bytes=sum(
+    output = json.dumps(dict(results=results, installation=installation,
+                             observer=build["instrument_sha256"], binaries=build["binaries"], database_bytes=sum(
         path.stat().st_size for path in STATE.rglob("index.sqlite"))), ensure_ascii=False, indent=2)
     print(output.replace(str(AREA), "$AREA").replace(str(CORE), "$CORE"))
 

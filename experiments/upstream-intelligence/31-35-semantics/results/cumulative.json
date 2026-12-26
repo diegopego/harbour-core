@@ -1,0 +1,756 @@
+{
+  "historical": {
+    "build": {
+      "base": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "source_objects": {
+        "src": "26a7f685c43692ed28e2514f4e3f0604ff3d5d51",
+        "include": "2a134b1b81e0b3d762f99a2f570c59355a0f50f7",
+        "config": "32c8deb9f869a137c6c501b807a97bc488e5b737",
+        "utils/hbmk2": "146bbc3c3af1d89309e59444a74726c35073d71f",
+        "Makefile": "81d4a97f84d24f0fae4beb865b11d51c63f5f55b",
+        "ChangeLog.txt": "6c52a684f558f2da100dcd10a4cb596ac7b52e21"
+      },
+      "parser_tables": {
+        "yytranslate": 368,
+        "yypact": 991,
+        "yydefact": 991,
+        "yypgoto": 247,
+        "yydefgoto": 247,
+        "yytable": 8222,
+        "yycheck": 8222,
+        "yystos": 991,
+        "yyr1": 657,
+        "yyr2": 657
+      },
+      "parser_token_codes": 113,
+      "binaries": {
+        "reference": {
+          "path": "$AREA/build/reference/harbour",
+          "sha256": "2a899f759963d3d70d8b77c7a7b3299600a712ee6137fdd21bfbd4533b1afd4d",
+          "version": "Harbour 3.2.1dev (r2612232314)"
+        },
+        "observed": {
+          "path": "$AREA/build/observed/harbour",
+          "sha256": "f90392dffe6d02fbf0cfd6c48623a12ac8a53e0a35f0d424e6425eb8866420dd",
+          "version": "Harbour 3.2.1dev (r2612232314)"
+        }
+      },
+      "flags": [
+        "-O2",
+        "-std=gnu99"
+      ],
+      "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+      "instrument_sha256": "082484e1160c04242f3e79a65d1f8e56c77f0ea39f956cd4c3ee56430a24999d",
+      "tools": {
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "bison": "bison (GNU Bison) 3.8.2",
+        "patch": "GNU patch 2.7.6",
+        "git": "git version 2.43.0",
+        "python3": "Python 3.12.3"
+      },
+      "build_ms": 11512.67781900242
+    },
+    "semantic_oracles": "Marco 20"
+  },
+  "current": {
+    "build": {
+      "base": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "source_objects": {
+        "src": "26a7f685c43692ed28e2514f4e3f0604ff3d5d51",
+        "include": "2a134b1b81e0b3d762f99a2f570c59355a0f50f7",
+        "config": "32c8deb9f869a137c6c501b807a97bc488e5b737",
+        "utils/hbmk2": "146bbc3c3af1d89309e59444a74726c35073d71f",
+        "Makefile": "81d4a97f84d24f0fae4beb865b11d51c63f5f55b",
+        "ChangeLog.txt": "6c52a684f558f2da100dcd10a4cb596ac7b52e21"
+      },
+      "parser_tables": {
+        "yytranslate": 368,
+        "yypact": 991,
+        "yydefact": 991,
+        "yypgoto": 247,
+        "yydefgoto": 247,
+        "yytable": 8222,
+        "yycheck": 8222,
+        "yystos": 991,
+        "yyr1": 657,
+        "yyr2": 657
+      },
+      "parser_token_codes": 113,
+      "binaries": {
+        "reference": {
+          "path": "$AREA/current/reference/harbour",
+          "sha256": "2a899f759963d3d70d8b77c7a7b3299600a712ee6137fdd21bfbd4533b1afd4d",
+          "version": "Harbour 3.2.1dev (r2612232314)"
+        },
+        "observed": {
+          "path": "$AREA/current/observed/harbour",
+          "sha256": "49d3e559336249a8c31c5b679aefe93ec9d2c70a9f6ea28fe8890f6d3876d427",
+          "version": "Harbour 3.2.1dev (r2612232314)"
+        }
+      },
+      "flags": [
+        "-O2",
+        "-std=gnu99"
+      ],
+      "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+      "instrument_sha256": "0b1443d80992b560643125f26d86476d97e06007c4b2a3e8fc34f1fa8b6c49d6",
+      "tools": {
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "bison": "bison (GNU Bison) 3.8.2",
+        "patch": "GNU patch 2.7.6",
+        "git": "git version 2.43.0",
+        "python3": "Python 3.12.3"
+      },
+      "build_ms": 11249.667086987756
+    },
+    "acceptance": "paridade e projeção léxica das mesmas receitas"
+  },
+  "recipes": {
+    "real-gc0": {
+      "status": 0,
+      "source": "$CORE/src/rtl/dirscan.prg",
+      "mode": 0,
+      "products": {
+        "dirscan.c": {
+          "bytes": 5907,
+          "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+        },
+        "dirscan.ppo": {
+          "bytes": 2782,
+          "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+        },
+        "dirscan.ppt": {
+          "bytes": 2350,
+          "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 24,
+          "references": 82,
+          "captures": 3
+        },
+        "sha256": "e2b28b248b571296166ca1b0d0045df1814c55b3cf184555907e9a8aeeca7957"
+      },
+      "historical_ms": [
+        1.791,
+        2.11,
+        2.25
+      ],
+      "current_ms": [
+        1.735,
+        1.648,
+        2.294
+      ]
+    },
+    "fixture-gc0": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 0,
+      "products": {
+        "edit.c": {
+          "bytes": 1122,
+          "sha256": "9b87f3fa7bce7ed67668de63d9a007f7b137873b76d2ba26f6d7ff6e4df1e364"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "6782348494dcb78d89c18029f3b4d6857e40c742bd10296ccefb1c9d33dc796c"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "d04397e15261a9fb2f9d36fdcc5841ae26068622c2b4bdcb674aea361b212047"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+      },
+      "historical_ms": [
+        0.929,
+        0.866,
+        0.881
+      ],
+      "current_ms": [
+        0.817,
+        0.843,
+        0.881
+      ]
+    },
+    "fixture-gc3": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 3,
+      "products": {
+        "edit.c": {
+          "bytes": 1312,
+          "sha256": "dfcd9c008faf897293f36b0870c9b8d3e3ebdaa73553bf7f8f6a8b6e2d3a9b4b"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "6782348494dcb78d89c18029f3b4d6857e40c742bd10296ccefb1c9d33dc796c"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "d04397e15261a9fb2f9d36fdcc5841ae26068622c2b4bdcb674aea361b212047"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+      },
+      "historical_ms": [
+        2.349,
+        1.68,
+        1.474
+      ],
+      "current_ms": [
+        1.516,
+        1.813,
+        1.992
+      ]
+    },
+    "fixture-define-gc3": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 3,
+      "products": {
+        "edit.c": {
+          "bytes": 1422,
+          "sha256": "84e3fe05539aabe161a219994e84222094063721e8ba8e6390718348c184ddc2"
+        },
+        "edit.ppo": {
+          "bytes": 185,
+          "sha256": "4aa0f4df9d3cfce442c808efc0cd50f3987e6b812246b24fdb67de8ed373dd7e"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "d04397e15261a9fb2f9d36fdcc5841ae26068622c2b4bdcb674aea361b212047"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 4,
+          "captures": 0
+        },
+        "sha256": "d499b1b7c18db56b28f388160f40bacdbc5db2d41849d7a81fcba3e68d4fae33"
+      },
+      "historical_ms": [
+        1.859,
+        1.178,
+        1.337
+      ],
+      "current_ms": [
+        1.178,
+        1.113,
+        1.311
+      ]
+    },
+    "fixture-invalida": {
+      "status": 1,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 0,
+      "products": {
+        "edit.ppo": {
+          "bytes": 194,
+          "sha256": "b8e6418dde219be6ef6c34638ea9c2fdcaa340062254c65e3c7515febf052147"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "43fc0a4220c88133911041b1a3beeabbe9bcdd301f9beeafc341f6333b30fbc2"
+        }
+      },
+      "lexical": null,
+      "historical_ms": [
+        0.993,
+        0.865,
+        0.852
+      ],
+      "current_ms": [
+        0.806,
+        0.82,
+        0.863
+      ]
+    },
+    "reservado-gc0": {
+      "status": 0,
+      "source": "$CORE/src/rtl/wait.prg",
+      "mode": 0,
+      "products": {
+        "wait.c": {
+          "bytes": 2068,
+          "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+        },
+        "wait.ppo": {
+          "bytes": 586,
+          "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+        },
+        "wait.ppt": {
+          "bytes": 111,
+          "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 4,
+          "references": 12,
+          "captures": 0
+        },
+        "sha256": "a3e9fdf7335cdeb659fa3589387c3d17c4d1eb64032ae039ec3d07bb15ac2d81"
+      },
+      "historical_ms": [
+        1.542,
+        1.29,
+        1.631
+      ],
+      "current_ms": [
+        1.354,
+        1.362,
+        1.908
+      ]
+    },
+    "identity-gc0": {
+      "status": 0,
+      "source": "$AREA/identity.prg",
+      "mode": 0,
+      "products": {
+        "identity.c": {
+          "bytes": 1113,
+          "sha256": "3da846aaaf1c831dc5ce882d0626e83cb1df11bf550cf961281085f120fb97af"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 6,
+          "references": 10,
+          "captures": 0
+        },
+        "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+      },
+      "historical_ms": [
+        0.948,
+        0.862,
+        0.883
+      ],
+      "current_ms": [
+        0.794,
+        0.908,
+        0.901
+      ]
+    },
+    "identity-gc3": {
+      "status": 0,
+      "source": "$AREA/identity.prg",
+      "mode": 3,
+      "products": {
+        "identity.c": {
+          "bytes": 1455,
+          "sha256": "330cadeba3989ea17ce2bcea026dc861a603c1db21bd38da829154ba9eb21e75"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 6,
+          "references": 10,
+          "captures": 0
+        },
+        "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+      },
+      "historical_ms": [
+        0.9,
+        0.848,
+        0.857
+      ],
+      "current_ms": [
+        0.807,
+        0.775,
+        0.918
+      ]
+    },
+    "limites-gc0": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/18-local-references/fixtures/limits.prg",
+      "mode": 0,
+      "products": {
+        "limits.c": {
+          "bytes": 1257,
+          "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 5,
+          "references": 11,
+          "captures": 1
+        },
+        "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+      },
+      "historical_ms": [
+        1.147,
+        0.881,
+        0.908
+      ],
+      "current_ms": [
+        0.805,
+        0.802,
+        0.889
+      ]
+    },
+    "limites-gc3": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/18-local-references/fixtures/limits.prg",
+      "mode": 3,
+      "products": {
+        "limits.c": {
+          "bytes": 2013,
+          "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 5,
+          "references": 11,
+          "captures": 1
+        },
+        "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+      },
+      "historical_ms": [
+        1.147,
+        0.89,
+        0.949
+      ],
+      "current_ms": [
+        0.755,
+        0.794,
+        0.899
+      ]
+    },
+    "troca-parametro": {
+      "status": 0,
+      "source": "$AREA/switch.prg",
+      "mode": 0,
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "ee724ab5b74bf3a7f5ee596d4c6057d195437d0d0faf9c58f2e3ccde074f035c"
+        },
+        "switch.ppo": {
+          "bytes": 38,
+          "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 1,
+          "references": 1,
+          "captures": 0
+        },
+        "sha256": "a6e607e881df5913402fed938ed8cdd4f14ba2d264a54f8ed612f0b9a89b2a71"
+      },
+      "historical_ms": [
+        2.1,
+        1.006,
+        1.17
+      ],
+      "current_ms": [
+        1.18,
+        1.082,
+        1.085
+      ]
+    },
+    "troca-local": {
+      "status": 0,
+      "source": "$AREA/switch.prg",
+      "mode": 0,
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "a2a58696267130ff64020542b0b34787e4c0118fc6be8e7e4cdada339f92fbdf"
+        },
+        "switch.ppo": {
+          "bytes": 48,
+          "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 1,
+          "references": 1,
+          "captures": 0
+        },
+        "sha256": "de1cf747f64face6ee802c0410c6bf0ddb40b9ecd636fb81440a178ed9c3ee70"
+      },
+      "historical_ms": [
+        0.982,
+        0.884,
+        0.801
+      ],
+      "current_ms": [
+        0.781,
+        0.785,
+        0.764
+      ]
+    },
+    "intramodulo-gc0": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/unit.prg",
+      "mode": 0,
+      "products": {
+        "unit.c": {
+          "bytes": 2834,
+          "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 14,
+          "references": 29,
+          "captures": 2
+        },
+        "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+      },
+      "historical_ms": [
+        1.079,
+        1.002,
+        1.109
+      ],
+      "current_ms": [
+        1.003,
+        0.977,
+        1.076
+      ]
+    },
+    "intramodulo-gc3": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/unit.prg",
+      "mode": 3,
+      "products": {
+        "unit.c": {
+          "bytes": 4495,
+          "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 14,
+          "references": 29,
+          "captures": 2
+        },
+        "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+      },
+      "historical_ms": [
+        1.77,
+        1.242,
+        1.342
+      ],
+      "current_ms": [
+        1.558,
+        1.941,
+        2.195
+      ]
+    },
+    "outer-param": {
+      "status": 1,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/invalid-capture.prg",
+      "mode": 0,
+      "products": {
+        "invalid-capture.ppo": {
+          "bytes": 57,
+          "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+        },
+        "invalid-capture.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": null,
+      "historical_ms": [
+        1.693,
+        1.593,
+        1.599
+      ],
+      "current_ms": [
+        1.024,
+        1.558,
+        1.744
+      ]
+    },
+    "introspect": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/introspect.prg",
+      "mode": 0,
+      "products": {
+        "introspect.c": {
+          "bytes": 1362,
+          "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+        },
+        "introspect.ppo": {
+          "bytes": 128,
+          "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+        },
+        "introspect.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "ce24fbaf3cf4a517e6077782db4c1f168bda4de124ba0df7287d98a37f3eecad"
+      },
+      "historical_ms": [
+        1.276,
+        1.492,
+        1.975
+      ],
+      "current_ms": [
+        1.465,
+        1.361,
+        1.278
+      ]
+    },
+    "lexical-gap": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/lexical-gap.prg",
+      "mode": 0,
+      "products": {
+        "lexical-gap.c": {
+          "bytes": 1042,
+          "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+        },
+        "lexical-gap.ppo": {
+          "bytes": 71,
+          "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+        },
+        "lexical-gap.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 0,
+          "references": 0,
+          "captures": 0
+        },
+        "sha256": "509c85407788b85d7228a81506b525319a72fddb9928a72181884496b694522e"
+      },
+      "historical_ms": [
+        1.033,
+        1.126,
+        1.005
+      ],
+      "current_ms": [
+        1.001,
+        0.961,
+        0.964
+      ]
+    },
+    "menuto-reservado": {
+      "status": 0,
+      "source": "$CORE/src/rtl/menuto.prg",
+      "mode": 0,
+      "products": {
+        "menuto.c": {
+          "bytes": 9093,
+          "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+        },
+        "menuto.ppo": {
+          "bytes": 5355,
+          "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+        },
+        "menuto.ppt": {
+          "bytes": 4309,
+          "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 34,
+          "references": 177,
+          "captures": 0
+        },
+        "sha256": "1143a284a896510ecf350b2eb8e728d980c55634bbc2f9e94e89091576be7647"
+      },
+      "historical_ms": [
+        3.455,
+        2.915,
+        6.175
+      ],
+      "current_ms": [
+        4.291,
+        2.602,
+        4.762
+      ]
+    }
+  }
+}

@@ -57,3 +57,13 @@ cada qual em cópia individual privada. Caso reservado — hbhttpd/log,
 método IsOpen, linha 78 esperada antes da primeira consulta. Bateria
 histórica e projeção léxica corrente foram executadas separadamente.
 O fechamento repete os oráculos de projetos e PP e mede a carga do Core.
+
+## Fechamento
+
+O commit de especificação é `70286e9d69`. O mecanismo foi congelado em
+`eef881ca7a`. A primeira tentativa reservada de IsOpen passou depois desse
+congelamento. Os estudos de manutenção, os controles 22–25, as baterias
+PP e operacional, as 18 receitas cumulativas e duas áreas limpas estão
+registrados em results/. Uma repetição semântica coincidiu com uma
+mudança de HEAD e foi recusada preventivamente pelo detector de
+atualidade. A execução final foi repetida com o HEAD estável.
