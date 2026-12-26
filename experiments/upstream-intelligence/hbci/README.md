@@ -125,3 +125,14 @@ de chamada cujo token passou pelo PP ou ficou sem posição no compilador.
 presente, é a rotina escolhida pelo compilador no módulo. As contagens
 de `uses` continuam sendo de posições físicas. Uma chamada com
 `position=captured` pode aparecer nas duas consultas.
+
+`hbci pp-origin --unit caminho/main.prg --node 40 --expect-snapshot 1`
+percorre os nós do resultado devolvido por `pp-calls`, incluindo
+a definição da regra quando física. Use a unidade, nó e snapshot da
+resposta anterior, ou `--snapshot` para consultar uma geração histórica.
+
+`hbci pp-impact --header caminho/regra.ch --line 1` mostra aberturas
+com impacto possível, expansões da regra nessa linha e decisões
+de chamada com trilha até a expansão. `--column` limita à coluna
+em bytes da definição. Compare dois perfis ou use `--snapshot` para
+repetir a consulta antes de uma edição.

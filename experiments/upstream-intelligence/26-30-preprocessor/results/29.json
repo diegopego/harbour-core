@@ -1,0 +1,342 @@
+{
+  "results": {
+    "29": {
+      "before": [
+        {
+          "module": 1,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 1,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit0.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCH",
+          "origin": 40,
+          "owner": "ac869eb9a57a:1:s29",
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 1,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 2,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 2,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit1.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCH",
+          "origin": 40,
+          "owner": "ac869eb9a57a:2:s29",
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 2,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 3,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        }
+      ],
+      "after": [
+        {
+          "module": 7,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 7,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit0.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCHAGAIN",
+          "origin": 40,
+          "owner": "ac869eb9a57a:7:s29",
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 7,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 8,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 39,
+          "origin": 35,
+          "rule": 25,
+          "module": 8,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "APPLY",
+          "trigger": {
+            "bytes": "4150504c59",
+            "column": 4,
+            "file": "$AREA/impact/unit1.prg",
+            "interval": [
+              59,
+              64
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "TOUCHAGAIN",
+          "origin": 40,
+          "owner": "ac869eb9a57a:8:s29",
+          "position": "composite",
+          "site": null,
+          "symbol": 46,
+          "target": null,
+          "module": 8,
+          "impact": "observed",
+          "expansions": [
+            39
+          ]
+        },
+        {
+          "module": 9,
+          "kind": "include",
+          "file": "$AREA/impact/edit.ch",
+          "impact": "possible"
+        }
+      ],
+      "origin": [
+        {
+          "expansion": 39,
+          "inputs": [
+            37,
+            35
+          ],
+          "kind": "command",
+          "node": 40,
+          "module": 1,
+          "rule": 25,
+          "name": "APPLY",
+          "exact": true,
+          "rule_site": {
+            "bytes": "4150504c59",
+            "column": 11,
+            "file": "$AREA/impact/edit.ch",
+            "interval": [
+              10,
+              15
+            ],
+            "kind": "physical",
+            "line": 1
+          }
+        },
+        {
+          "inputs": [
+            23,
+            null
+          ],
+          "kind": "literal",
+          "node": 37,
+          "module": 1
+        },
+        {
+          "bytes": "546f756368",
+          "column": 24,
+          "file": "$AREA/impact/edit.ch",
+          "interval": [
+            23,
+            28
+          ],
+          "kind": "physical",
+          "line": 1,
+          "node": 23,
+          "module": 1
+        },
+        {
+          "bytes": "4150504c59",
+          "column": 4,
+          "file": "$AREA/impact/unit0.prg",
+          "interval": [
+            59,
+            64
+          ],
+          "kind": "physical",
+          "line": 4,
+          "node": 35,
+          "module": 1
+        }
+      ],
+      "stale": [
+        {
+          "unit": "$AREA/impact/unit0.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        },
+        {
+          "unit": "$AREA/impact/unit1.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        },
+        {
+          "unit": "$AREA/impact/unit2.prg",
+          "state": "stale",
+          "reason": "revisão física alterada: $AREA/impact/edit.ch"
+        }
+      ],
+      "updated": {
+        "symbols": 3,
+        "functions_and_scopes": 6,
+        "references": 3,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 6,
+        "discovered": 3,
+        "eligible": 3,
+        "selected": 3,
+        "excluded": 0,
+        "ch_physical": 1,
+        "ch_participations": 3,
+        "attempted": 3,
+        "accepted": 3,
+        "refused": 0,
+        "reused": 0,
+        "processed": 3,
+        "collected": 3
+      },
+      "historical_equal": true
+    }
+  },
+  "database_bytes": 303104
+}

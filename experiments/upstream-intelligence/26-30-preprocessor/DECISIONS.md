@@ -23,3 +23,8 @@
   literal introduzido e multiplicidade permanecem na evidência nativa.
   A consulta de chamadas indiretas mantém a distinção entre origem e
   resolução nativa do símbolo no módulo.
+
+- Consultar impacto por posição da definição, inclusive quando regras
+  de mesma grafia se alternam. O header aberto indica impacto possível;
+  a expansão e suas decisões de chamada indicam observação no snapshot.
+  O percurso de origem requer o snapshot que forneceu a identidade.

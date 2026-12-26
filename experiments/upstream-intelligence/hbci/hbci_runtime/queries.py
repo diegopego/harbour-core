@@ -144,36 +144,104 @@ def include_rows(db, root, members, args):
             yield from sorted(shortest.values(), key=lambda row: row["ordinal"])
 
 
-def pp_call_rows(db, ns, members, name, kind):
+def provenance_rows(db, members):
     for member in members:
         generation = member["generation"]
         raw, = db.execute("SELECT provenance FROM generation WHERE id=?", (generation,)).fetchone()
-        evidence = json.loads(raw)
+        yield generation, json.loads(raw)
+
+
+def pp_call(ns, generation, call):
+    return dict(call, module=generation, owner=project.token(ns, generation, f"s{call['owner']}"),
+                target=project.token(ns, generation, f"s{call['target']}") if call["target"] else None)
+
+
+def pp_call_rows(db, ns, members, name, kind):
+    for generation, evidence in provenance_rows(db, members):
         if "pp_calls" not in evidence:
             yield dict(module=generation, position="unavailable", reason="snapshot anterior à observação de chamadas do PP")
             continue
         for call in evidence["pp_calls"]:
             if (name and call["name"] != name) or (kind and call["kind"] != kind):
                 continue
-            yield dict(call, module=generation, owner=project.token(ns, generation, f"s{call['owner']}"),
-                       target=project.token(ns, generation, f"s{call['target']}") if call["target"] else None)
+            yield pp_call(ns, generation, call)
+
+
+def graph_nodes(graph, root):
+    todo, seen = [root], set()
+    while todo:
+        node_id = todo.pop()
+        if not node_id or node_id in seen:
+            continue
+        node = graph.get(str(node_id))
+        if node is None:
+            continue
+        seen.add(node_id)
+        yield node_id, node
+        todo.extend(reversed(node.get("inputs", [])))
+
+
+def rule_index(timeline):
+    rules = {event["rule"]: event for event in timeline if event["action"] in ("install", "preexisting")}
+    expansions = {event["expansion"]: event for event in timeline if event["action"] == "expand"}
+    return rules, expansions
+
+
+def origin_rows(db, members, start):
+    for generation, evidence in provenance_rows(db, members):
+        graph = evidence["origin_graph"]
+        rules, expansions = rule_index(evidence.get("rule_timeline", []))
+        for identity, node in graph_nodes(graph, start):
+            row = dict(node, node=identity, module=generation)
+            if "expansion" in node:
+                expansion = expansions[node["expansion"]]
+                rule = rules[expansion["rule"]]
+                row.update(rule=rule["rule"], name=rule["name"], exact=expansion["exact"],
+                           rule_site=graph.get(str(rule["origin"])))
+            yield row
+
+
+def pp_impact_rows(db, ns, root, members, args):
+    header = os.path.normpath(root / args.header)
+    for generation, evidence in provenance_rows(db, members):
+        if "pp_calls" not in evidence:
+            yield dict(module=generation, kind="unavailable", reason="snapshot anterior à trilha de expansão")
+            continue
+        if any(event["kind"] == "open" and os.path.normpath(event["file"]) == header
+               for event in evidence["openings"]):
+            yield dict(module=generation, kind="include", file=header, impact="possible")
+        graph = evidence["origin_graph"]
+        rules, expansions = rule_index(evidence["rule_timeline"])
+        selected = {}
+        for identity, rule in rules.items():
+            site = graph.get(str(rule["origin"]))
+            if (site and site["kind"] == "physical" and os.path.normpath(site["file"]) == header and
+                    site["line"] == args.line and (args.column is None or site["column"] == args.column)):
+                selected[identity] = site
+        observed = {identity for identity, event in expansions.items() if event["rule"] in selected}
+        for identity in sorted(observed):
+            expansion = expansions[identity]
+            rule = expansion["rule"]
+            yield dict(expansion, module=generation, kind="expansion", impact="observed",
+                       rule_site=selected[rule], name=rules[rule]["name"],
+                       trigger=graph.get(str(expansion["origin"])))
+        if not observed:
+            continue
+        for call in evidence["pp_calls"]:
+            inherited = sorted({node.get("expansion") for _, node in graph_nodes(graph, call["origin"])} & observed)
+            if inherited:
+                yield dict(pp_call(ns, generation, call), impact="observed", expansions=inherited)
 
 
 def rule_rows(db, members, name):
-    for member in members:
-        generation = member["generation"]
-        raw, = db.execute("SELECT provenance FROM generation WHERE id=?", (generation,)).fetchone()
-        evidence = json.loads(raw)
+    for generation, evidence in provenance_rows(db, members):
         if "rule_timeline" not in evidence:
             yield dict(module=generation, action="unavailable", reason="snapshot anterior à observação de regras")
             continue
-        definitions = {}
+        definitions, _ = rule_index(evidence["rule_timeline"])
         graph = evidence["origin_graph"]
         for ordinal, event in enumerate(evidence["rule_timeline"], 1):
-            rule = event["rule"]
-            if event["action"] in ("install", "preexisting"):
-                definitions[rule] = event
-            definition = definitions[rule]
+            definition = definitions[event["rule"]]
             if name and definition["name"].upper() != name:
                 continue
             yield dict(event, module=generation, ordinal=ordinal, name=definition["name"],
@@ -298,6 +366,10 @@ def query(area, root, view, config, args):
                     for m in members if not unit or m["unit"] == unit)
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
+        elif action == "pp-origin":
+            rows = origin_rows(db, picked, args.node)
+        elif action == "pp-impact":
+            rows = pp_impact_rows(db, ns, root, picked, args)
         elif action == "pp-calls":
             rows = pp_call_rows(db, ns, picked, name, args.kind)
         elif action == "rules":

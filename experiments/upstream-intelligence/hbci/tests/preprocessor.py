@@ -135,10 +135,65 @@ STATIC FUNCTION GeneratedCall()
     return dict(physical=physical["rows"], transformed=calls["rows"], qout=qout["rows"], composed=composed)
 
 
+def impact():
+    root = AREA / "impact"
+    root.mkdir()
+    header = root / "edit.ch"
+    header.write_text("#xcommand APPLY <x> => Touch( @<x> )\n")
+    for i in range(3):
+        body = "   APPLY value\n"
+        if i == 2:
+            body = "#ifdef THIRD\n" + body + "#endif\n"
+        (root / f"unit{i}.prg").write_text(f"""#include "edit.ch"
+FUNCTION Unit{i}()
+   LOCAL value := {i}
+{body}   RETURN value
+""")
+
+    def call(*args, profile="standard", code=0):
+        return cli(*args, root=root, profile=profile, code=code)
+
+    for profile, flags in (("standard", []), ("alternate", ["-D", "THIRD"])):
+        call("init", "--dir", ".", *flags, profile=profile)
+        answer = call("index", "--details", profile=profile)
+        assert answer["summary"]["accepted"] == 3, answer
+
+    def affected(*args, profile="standard"):
+        return call("pp-impact", "--header", "edit.ch", "--line", "1", *args, profile=profile)
+
+    before = affected()
+    expected = ["include", "expansion", "call"] * 2 + ["include"]
+    assert [row["kind"] for row in before["rows"]] == expected, before
+    assert [row["kind"] for row in affected(profile="alternate")["rows"]] == expected + ["expansion", "call"]
+    snap = str(before["snapshot"])
+    left = affected("--limit", "3")
+    right = affected("--offset", str(left["next_offset"]), "--expect-snapshot", snap)
+    assert left["rows"] + right["rows"] == before["rows"]
+    first, = call("pp-calls", "--unit", "unit0.prg", "--name", "Touch")["rows"]
+    chain = call("pp-origin", "--unit", "unit0.prg", "--node", str(first["origin"]), "--expect-snapshot", snap)
+    assert any(row.get("rule_site", {}).get("file") == str(header) for row in chain["rows"] if row.get("rule_site")), chain
+    assert call("pp-calls", "--unit", "unit2.prg", "--name", "Touch")["observed"] == 0
+    header.write_text(header.read_text().replace("Touch(", "TouchAgain("))
+    stale = affected()
+    assert stale["state"] == "stale" and not stale["rows"] and stale["diagnostics_observed"] == 3, stale
+    refreshed = call("update", "--details")
+    assert refreshed["summary"]["collected"] == 3, refreshed
+    later = affected()
+    assert [row["kind"] for row in later["rows"]] == expected, later
+    assert {row["name"] for row in later["rows"] if row["kind"] == "call"} == {"TOUCHAGAIN"}, later
+    past = affected("--snapshot", snap)
+    assert past["state"] == "historical" and past["rows"] == before["rows"], past
+    refusal = call("pp-origin", "--unit", "unit0.prg", "--node", str(first["origin"]),
+                   "--expect-snapshot", snap, code=3)
+    assert "snapshot mudou" in refusal["reason"], refusal
+    return dict(before=before["rows"], after=later["rows"], origin=chain["rows"],
+                stale=stale["diagnostics"], updated=refreshed["summary"], historical_equal=True)
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    cases = {"26": headers, "27": timeline, "28": expansions}
+    cases = {"26": headers, "27": timeline, "28": expansions, "29": impact}
     requested = sys.argv[2]
     results = {key: test() for key, test in cases.items() if requested in ("all", key)}
     assert results, requested

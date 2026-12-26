@@ -33,6 +33,8 @@ HELP = {
     "messages": "Consultar seletores observados no compilador",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
+    "pp-origin": "Percorrer a origem de um resultado do PP",
+    "pp-impact": "Consultar inclusões, expansões e chamadas de uma regra de CH",
     "pp-calls": "Consultar decisões de chamada com origem indireta",
     "rules": "Consultar transições e expansões de regras do PP",
     "includes": "Consultar cadeias e buscas observadas de headers",
@@ -116,6 +118,12 @@ def parser():
         command.add_argument("--limit", type=int, default=25, help="tamanho da página (1–100)")
         command.add_argument("--offset", type=int, default=0, help="deslocamento no resultado observado")
         command.add_argument("--details", action="store_true", help="incluir proveniência e detalhes nativos")
+        if action == "pp-origin":
+            command.add_argument("--node", type=int, required=True, help="origem devolvida por pp-calls")
+        if action == "pp-impact":
+            command.add_argument("--header", type=Path, required=True, help="caminho físico do header")
+            command.add_argument("--line", type=int, required=True, help="linha da regra, base 1")
+            command.add_argument("--column", type=int, help="coluna da regra em bytes, base 1")
         if action == "includes":
             command.add_argument("--header", type=Path, help="header relativo ao projeto ou absoluto")
             command.add_argument("--all", dest="all_openings", action="store_true",
@@ -363,6 +371,12 @@ def run(args):
                         **(dict(diagnostic=payload["link"].get("diagnostic", "")[:2000])
                            if payload["link"]["status"] else {}))
         require(1 <= args.limit <= 100 and args.offset >= 0, "paginação fora do recorte")
+        if action == "pp-origin":
+            require(args.unit and args.node > 0, "pp-origin requer --unit e --node positivo")
+            require(args.snapshot is not None or args.expect_snapshot is not None,
+                    "pp-origin requer --snapshot ou --expect-snapshot da consulta de origem")
+        if action == "pp-impact":
+            require(args.line > 0 and (args.column is None or args.column > 0), "posição física inválida")
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")

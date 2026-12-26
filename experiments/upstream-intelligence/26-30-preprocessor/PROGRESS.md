@@ -54,3 +54,22 @@ gerados ficaram sem intervalo único. A concatenação em cadeia chegou
 à função STATIC GeneratedCall com alvo nativo. Reprodução:
 `./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 28`.
 Próxima ação: navegação inversa por definição física e comparação de snapshots.
+
+## 29 · Abertura
+
+Anterior: 299d09f0d7. Pergunta: quem inclui o CH, quem expande a regra
+selecionada e quais chamadas o compilador associou à expansão?
+Dependências: árvores de aberturas, DAG de origem, snapshots e paginação.
+Controles: duas unidades ativas, uma inativa, dois perfis, edição da
+regra em arquivo privado e consulta histórica. Conclusão: percurso
+da chamada à regra com evidência explícita, impacto possível e
+mudanças observadas distinguíveis.
+
+Resultado: **demonstrada**. Três inclusões, duas expansões e duas
+chamadas no perfil padrão. No alternativo, o define ativou a terceira
+expansão. Após editar o CH, todos os três dependentes ficaram stale
+pelo digest do CH, e recolheram. Somente as duas chamadas do ramo
+ativo mudaram. O snapshot anterior devolveu as mesmas linhas, e o
+pin de paginação recusou o novo snapshot com exit 3. Reprodução:
+`./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 29`.
+Próxima ação: validação independente, paridade da diretiva gc e lote.
