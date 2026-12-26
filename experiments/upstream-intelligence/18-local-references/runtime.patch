@@ -1,0 +1,403 @@
+--- a/observer.h
++++ b/observer.h
+@@ -30,2 +30,2 @@
+-void up17_param( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site );
+-void up17_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot );
++void up18_variable( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site );
++void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, int scope );
+@@ -34,0 +35,2 @@
++PHB_EXPR up18_mark( PHB_EXPR expr, char role );
++void up18_push_ref( PHB_EXPR expr, HB_COMP_DECL );
+--- a/observer.c
++++ b/observer.c
+@@ -15,0 +16 @@
++   char role;
+@@ -26 +27 @@
+-static UP17_LINK * files, * sites, * owners, * params, * expressions;
++static UP17_LINK * files, * sites, * owners, * declarations, * expressions;
+@@ -131,2 +132,2 @@
+-   const char * path = getenv( "UP17_EVENTS" );
+-   const char * run = getenv( "UP17_RUN" );
++   const char * path = getenv( "UP18_EVENTS" );
++   const char * run = getenv( "UP18_RUN" );
+@@ -137 +138 @@
+-      up17_event( "begin\t1\t%s\tcompiler-prg", run );
++      up17_event( "begin\t2\t%s\tcompiler-prg", run );
+@@ -146 +147 @@
+-      if( ! failed && ! files && ! sites && ! owners && ! params && ! expressions )
++      if( ! failed && ! files && ! sites && ! owners && ! declarations && ! expressions )
+@@ -278 +279 @@
+-void up17_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot )
++void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, int scope )
+@@ -291 +292 @@
+-      entry = function ? add( &params, var ) : NULL;
++      entry = function ? add( &declarations, var ) : NULL;
+@@ -295 +296,2 @@
+-         up17_event( "param\t%lu\t%lu\t%lu\t%d", entry->id, entry->parent, site, slot );
++         up17_event( "decl\t%lu\t%lu\t%lu\t%d\t%s", entry->id, entry->parent, site, slot,
++                     scope == HB_VSCOMP_PARAMETER ? "PARAMETER" : "LOCAL" );
+@@ -302,2 +304,3 @@
+-   if( owners )
+-      remove_link( &owners, owner );
++   unsigned long id = owners ? remove_link( &owners, owner ) : 0;
++   if( id )
++      up17_event( "owner-end\t%lu", id );
+@@ -308,2 +311,3 @@
+-   if( params )
+-      remove_link( &params, var );
++   unsigned long id = declarations ? remove_link( &declarations, var ) : 0;
++   if( id )
++      up17_event( "decl-end\t%lu", id );
+@@ -315,4 +319,3 @@
+-   UP17_LINK * function;
+-
+-   if( site && up17_enabled() && ( function = find( owners, owner ) ) != NULL )
+-   {
++   if( site && up17_enabled() )
++   {
++      UP17_LINK * function = find( owners, owner );
+@@ -322 +325 @@
+-         entry->parent = function->id;
++         entry->parent = function ? function->id : 0;
+@@ -336,0 +340,8 @@
++PHB_EXPR up18_mark( PHB_EXPR expr, char role )
++{
++   UP17_LINK * occurrence = expressions ? find( expressions, expr ) : NULL;
++   if( occurrence && ( role != 'M' || ! occurrence->role ) )
++      occurrence->role = role;
++   return expr;
++}
++
+@@ -339,6 +350,8 @@
+-   UP17_LINK * occurrence, * parameter, * function;
+-   if( expr && up17_enabled() && scope == HB_VS_LOCAL_VAR &&
+-       ( occurrence = find( expressions, expr ) ) != NULL &&
+-       ( parameter = find( params, var ) ) != NULL &&
+-       ( function = find( owners, HB_COMP_PARAM->functions.pLast ) ) != NULL &&
+-       occurrence->parent == function->id && parameter->parent == function->id &&
++   UP17_LINK * occurrence, * declaration, * function;
++   if( ! expr || ! up17_enabled() || ( occurrence = find( expressions, expr ) ) == NULL )
++      return;
++
++   declaration = find( declarations, var );
++   function = find( owners, HB_COMP_PARAM->functions.pLast );
++   if( scope == HB_VS_LOCAL_VAR && declaration && function &&
++       occurrence->parent == function->id && declaration->parent == function->id &&
+@@ -346 +359,10 @@
+-      up17_event( "bind\t%lu\t%lu\t%d\t%c", occurrence->id, parameter->id, slot, access );
++   {
++      char emitted = access;
++      if( occurrence->role == 'I' || occurrence->role == 'W' )
++         access = occurrence->role;
++      else if( occurrence->role == 'M' || ( access == 'A' && occurrence->role != 'A' ) )
++         access = 'U';
++      up17_event( "bind\t%lu\t%lu\t%d\t%c\t%c", occurrence->id, declaration->id, slot, access, emitted );
++   }
++   else
++      up17_event( "outside\t%lu\t%d", occurrence->id, scope );
+--- a/build.py
++++ b/build.py
+@@ -13 +13,3 @@
+-ROOT = LAB.parents[2]
++ROOT = Path(os.environ["UP18_ROOT"])
++PRIOR = ROOT / "experiments/upstream-intelligence/17-live-unit"
++SPIKE = PRIOR.parent / "18-local-references"
+@@ -42 +44,2 @@
+-    patch = LAB / "observer.patch"
++    patch = PRIOR / "observer.patch"
++    delta = SPIKE / "compiler.patch"
+@@ -49,0 +53 @@
++    run(["patch", "--batch", "--fuzz=0", "-p1", "-i", delta], overlay)
+@@ -93 +97 @@
+-    parser = runpy.run_path(str(LAB.parent / "07-declarations/build.py"))
++    parser = runpy.run_path(str(PRIOR.parent / "07-declarations/build.py"))
+@@ -105,2 +109,2 @@
+-                    instrument_sha256=sha(b"".join((LAB / name).read_bytes() for name in
+-                                                  ("observer.patch", "observer.c", "observer.h"))),
++                    instrument_sha256=sha(b"".join(path.read_bytes() for path in
++                                                  (patch, delta, LAB / "observer.c", LAB / "observer.h"))),
+--- a/transport.py
++++ b/transport.py
+@@ -41 +41 @@
+-    require(lines[0] == f"begin\t1\t{run}\tcompiler-prg\n".encode(), "início ou execução incompatível")
++    require(lines[0] == f"begin\t2\t{run}\tcompiler-prg\n".encode(), "versão, início ou execução incompatível")
+@@ -44 +44 @@
+-    documents, tokens, owners, params, expressions = {}, {}, {}, {}, {}
++    documents, tokens, owners, variables, expressions = {}, {}, {}, {}, {}
+@@ -45,0 +46 @@
++    open_owners, open_vars, pursued, outside = set(), set(), set(), {}
+@@ -49,2 +50,2 @@
+-              "define": 2, "config": 4, "module": 1, "token": 5, "owner": 2, "param": 4,
+-              "expr": 3, "bind": 4, "retire": 1, "emit": 2, "result": 2}
++              "define": 2, "config": 4, "module": 1, "token": 5, "owner": 2, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
++              "expr": 3, "bind": 5, "retire": 1, "emit": 2, "result": 2}
+@@ -102,5 +103,18 @@
+-            owners[new(fields[0])] = text(fields[1])
+-        elif kind == "param":
+-            entry, owner, token, slot = new(fields[0]), *map(int, fields[1:])
+-            require(owner in owners and token in tokens and slot > 0, "parâmetro pendente")
+-            params[entry] = (owner, token, slot)
++            entry = new(fields[0])
++            owners[entry] = text(fields[1])
++            open_owners.add(entry)
++        elif kind == "owner-end":
++            entry = int(fields[0])
++            require(entry in open_owners, "fim de proprietário incompatível")
++            open_owners.remove(entry)
++        elif kind == "decl":
++            entry, owner, token, slot = new(fields[0]), *map(int, fields[1:4])
++            category = fields[4]
++            require(owner in open_owners and token in tokens and slot > 0 and
++                    category in ("PARAMETER", "LOCAL"), "declaração pendente ou incompatível")
++            variables[entry] = (owner, token, slot, category)
++            open_vars.add(entry)
++        elif kind == "decl-end":
++            entry = int(fields[0])
++            require(entry in open_vars, "fim de declaração incompatível")
++            open_vars.remove(entry)
+@@ -109 +123 @@
+-            require(owner in owners and token in tokens, "expressão pendente")
++            require((not owner or owner in open_owners) and token in tokens, "expressão pendente")
+@@ -115,0 +130,4 @@
++        elif kind == "outside":
++            expression, scope = map(int, fields)
++            require(expression in live, "resolução fora do recorte sem expressão viva")
++            outside.setdefault(expression, Counter())[scope] += 1
+@@ -119,3 +137,5 @@
+-            require(expression in live and target in params and (owner, slot) == params[target][::2]
+-                    and fields[3] in ("R", "W"), "vínculo pendente ou incompatível")
+-            references.append((target, token, fields[3]))
++            require(expression in live and target in open_vars and owner in open_owners and
++                    (owner, slot) == (variables[target][0], variables[target][2]) and
++                    fields[3] in ("R", "W", "A", "I", "U") and fields[4] in ("R", "W", "A"), "vínculo pendente ou incompatível")
++            references.append((target, token, fields[3], fields[4]))
++            pursued.add(expression)
+@@ -127 +147 @@
+-    require(not live and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
++    require(not (live or open_owners or open_vars) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
+@@ -151,2 +171,14 @@
+-    declarations = {}
+-    for identity, (owner, token, _) in params.items():
++    def point_key(point):
++        return point["file"], point["start"], point["end"]
++
++    gaps = Counter()
++    positions = {}
++
++    def gap(reason, point=None):
++        gaps[reason] += 1
++        if point:
++            key = (*point_key(point), reason)
++            positions[key] = dict(point, reason=reason)
++
++    declarations, usage, initials = {}, {}, Counter()
++    for identity, (owner, token, _, category) in variables.items():
+@@ -155,3 +187,6 @@
+-            declarations[identity] = dict(point, owner=owners[owner], identity=identity)
+-    usage = {}
+-    for target, token, role in references:
++            declarations[identity] = dict(point, owner=owners[owner], identity=identity,
++                                          category=category, initialization=None)
++        else:
++            gap("declaração sem origem física")
++
++    for expression, (_, token) in expressions.items():
+@@ -159,7 +194,55 @@
+-        if point and target in declarations:
+-            require(point["name"] == declarations[target]["name"], "assinatura nativa incompatível")
+-            key = (target, point["file"], point["start"], point["end"])
+-            entry = usage.setdefault(key, dict(point, identity=target, access=set()))
+-            entry["access"].add(role)
+-    for entry in usage.values():
+-        entry["access"] = "".join(sorted(entry["access"]))
++        if not point:
++            gap("expressão sem origem física")
++        if expression in outside:
++            gap("resolução fora do recorte", point)
++        elif expression not in pursued:
++            gap("expressão sem resolução observada", point)
++
++    at_point = {}
++    for identity, point in declarations.items():
++        at_point.setdefault(point_key(point), set()).add((identity, "declaração"))
++    for target, token, role, emitted in references:
++        point = location(token)
++        if not point:
++            continue
++        if target not in declarations:
++            gap("declaração alvo sem origem física", point)
++            continue
++        decl = declarations[target]
++        require(point["name"] == decl["name"], "assinatura nativa incompatível")
++        if role == "I":
++            require(decl["category"] == "LOCAL" and point_key(decl) == point_key(point),
++                    "inicialização sem declaração correspondente")
++            initials[target] += 1
++            continue
++        key = point_key(point)
++        at_point.setdefault(key, set()).add((target, "uso"))
++        entry = usage.setdefault((target, *key), dict(point, identity=target, events=Counter(), native_events=Counter()))
++        entry["events"][role] += 1
++        entry["native_events"][emitted] += 1
++
++    ambiguous = {key for key, entries in at_point.items() if len(entries) > 1}
++    conflicting = {key[:3] for key in positions if key[3] == "resolução fora do recorte"}
++    for key in (conflicting & at_point.keys()) | ambiguous:
++        ambiguous.add(key)
++        file, start, end = key
++        location_row = next(doc for doc in documents.values() if doc["path"] == file)
++        line = bisect_right(location_row["lines"], start - 1)
++        gap("origem ambígua", dict(file=file, start=start, end=end, line=line,
++                                  column=start - location_row["lines"][line - 1]))
++
++    for identity, entry in list(declarations.items()):
++        if point_key(entry) in ambiguous:
++            del declarations[identity]
++        elif initials[identity]:
++            entry["initialization"] = initials[identity]
++    for key, entry in list(usage.items()):
++        if point_key(entry) in ambiguous or entry["identity"] not in declarations:
++            if point_key(entry) not in ambiguous:
++                gap("declaração alvo ambígua", entry)
++            del usage[key]
++            continue
++        roles = set(entry["events"])
++        entry["access"] = "".join(sorted(roles)) if roles <= {"R", "W"} or roles == {"A"} else "U"
++        if entry["access"] == "U":
++            gap("papel de acesso indeterminado")
+@@ -174,2 +257,3 @@
+-                    defines=defines, config=configs[0], standard="regras padrão embutidas", attempts=misses)
+-    return declarations, list(usage.values()), list(dependencies.values()), evidence
++                    defines=defines, config=configs[0], standard="regras padrão embutidas", attempts=misses,
++                    gaps=dict(gaps), outside_scopes=dict(sum(outside.values(), Counter())))
++    return declarations, list(usage.values()), list(dependencies.values()), evidence, list(positions.values())
+--- a/live.py
++++ b/live.py
+@@ -19 +19 @@
+-COVERAGE = "parcial: parâmetros formais e R/W diretos em funções"
++COVERAGE = "parcial"
+@@ -46,2 +46,2 @@
+-        version = 17
+-    if version != 17:
++        version = 18
++    if version != 18:
+@@ -89 +89 @@
+-        env.update(UP17_EVENTS=str(events), UP17_RUN=run)
++        env.update(UP18_EVENTS=str(events), UP18_RUN=run)
+@@ -186 +186 @@
+-        declarations, references, dependencies, evidence = decode(raw, manifest["run"], config, manifest["status"])
++        declarations, references, dependencies, evidence, gaps = decode(raw, manifest["run"], config, manifest["status"])
+@@ -207 +207 @@
+-                           ":start,:end,:name,:owner)",
++                           ":start,:end,:name,:owner,:category,:initialization)",
+@@ -209,2 +209,6 @@
+-            db.executemany("INSERT INTO reference VALUES(:generation,:identity,:file,:line,:column,:start,:end,:access)",
+-                           (dict(row, generation=ticket) for row in references))
++            db.executemany("INSERT INTO reference VALUES(:generation,:identity,:file,:line,:column,"
++                           ":start,:end,:access,:events,:native_events)",
++                           (dict(row, generation=ticket, events=canonical(row["events"]),
++                                 native_events=canonical(row["native_events"])) for row in references))
++            db.executemany("INSERT INTO position_gap VALUES(:generation,:file,:line,:column,:start,:end,:reason)",
++                           (dict(row, generation=ticket) for row in gaps))
+@@ -243,0 +248,2 @@
++    if position or identity is not None:
++        answer["binding"] = "desconhecido"
+@@ -264,0 +271,4 @@
++        if state in ("atual", "histórico"):
++            evidence = json.loads(db.execute("SELECT provenance FROM generation WHERE id=?", (g,)).fetchone()[0])
++            answer["coverage_reasons"] = dict(
++                unit=["observador de cobertura não exaustiva", *sorted(evidence["gaps"])])
+@@ -288 +298,8 @@
+-                    answer["reason"] = ("origem ambígua" if candidates else "sem vínculo observado no recorte")
++                    gaps = [row[0] for row in db.execute(
++                        "SELECT DISTINCT reason FROM position_gap WHERE generation=? AND file=? AND line=? AND "
++                        "column_number<=? AND column_number+end-start>? ORDER BY reason",
++                        (g, file, line, column, column))]
++                    answer["reason"] = ("origem ambígua" if candidates else
++                                        gaps[0] if gaps else "sem vínculo observado no recorte")
++                    if gaps:
++                        answer["coverage_reasons"]["position"] = gaps
+@@ -291,0 +309 @@
++                    answer["binding"] = "comprovado"
+@@ -293 +311 @@
+-                                                 identity=f"{g}:{identity}",
++                                                 identity=f"{g}:{identity}", category=decl["category"],
+@@ -296,3 +314,17 @@
+-                    answer["references"] = [dict(loc(row), access=row["access"]) for row in db.execute(
+-                        "SELECT * FROM reference WHERE generation=? AND identity=? ORDER BY file,start,end", (g, identity))]
+-                    answer["count"] = len(answer["references"])
++                    if decl["initialization"] is not None:
++                        answer["declaration"]["initialization"] = dict(loc(decl), access="W")
++                        if details:
++                            answer["declaration"]["initialization"]["events"] = decl["initialization"]
++                    revisions = {dep["path"]: dep["sha256"] for dep in dependencies}
++                    observed = []
++                    for row in db.execute("SELECT * FROM reference WHERE generation=? AND identity=? "
++                                          "ORDER BY file,start,end", (g, identity)):
++                        reference = dict(loc(row), access=row["access"], revision=revisions[row["file"]])
++                        if details:
++                            reference["events"] = json.loads(row["events"])
++                            reference["native_events"] = json.loads(row["native_events"])
++                        observed.append(reference)
++                    answer["references"] = observed
++                    answer["count"] = len(observed)
++                    if any(ref["access"] == "U" for ref in observed):
++                        answer["coverage_reasons"]["identity"] = ["papel de acesso indeterminado"]
+@@ -301,2 +332,0 @@
+-            if "declaration" not in answer:
+-                answer["binding"] = "desconhecido"
+@@ -342,2 +372,2 @@
+-    require(area.is_dir() and area.parent == Path("/tmp") and area.name.startswith("hb-up17."),
+-            "use a área criada por mktemp -d /tmp/hb-up17.XXXXXXXX")
++    require(area.is_dir() and area.parent == Path("/tmp") and area.name.startswith("hb-up18."),
++            "use a área criada por mktemp -d /tmp/hb-up18.XXXXXXXX")
+--- a/schema.sql
++++ b/schema.sql
+@@ -55,0 +56,2 @@
++    category TEXT NOT NULL CHECK(category IN ('PARAMETER','LOCAL')),
++    initialization INTEGER CHECK(initialization > 0),
+@@ -68 +70,3 @@
+-    access TEXT NOT NULL CHECK(access IN ('R','W','RW')),
++    access TEXT NOT NULL CHECK(access IN ('R','W','RW','A','U')),
++    events TEXT NOT NULL,
++    native_events TEXT NOT NULL,
+@@ -78 +82,14 @@
+-PRAGMA user_version = 17;
++CREATE TABLE IF NOT EXISTS position_gap (
++    generation INTEGER NOT NULL,
++    file TEXT NOT NULL,
++    line INTEGER NOT NULL CHECK(line > 0),
++    column_number INTEGER NOT NULL CHECK(column_number > 0),
++    start INTEGER NOT NULL CHECK(start >= 0),
++    end INTEGER NOT NULL CHECK(end > start),
++    reason TEXT NOT NULL,
++    PRIMARY KEY(generation, file, start, end, reason),
++    FOREIGN KEY(generation, file) REFERENCES dependency(generation, file)
++);
++CREATE INDEX IF NOT EXISTS gap_position ON position_gap(generation, file, line, column_number);
++
++PRAGMA user_version = 18;
+--- a/test_live.py
++++ b/test_live.py
+@@ -12 +12 @@
+-from build import LAB, ROOT, build, sha
++from build import LAB, PRIOR, ROOT, build, sha
+@@ -111 +111 @@
+-    tokens = {int(line.split(b"\t")[3]) for line in records if line.startswith(b"param\t")}
++    tokens = {int(line.split(b"\t")[3]) for line in records if line.startswith(b"decl\t")}
+@@ -121,2 +121 @@
+-def scenario(area, reserved):
+-    build_data = build(area / "build")
++def scenario(area, reserved, build_data):
+@@ -127 +126 @@
+-        shutil.copyfile(LAB / "fixtures" / name, fixtures / name)
++        shutil.copyfile(PRIOR / "fixtures" / name, fixtures / name)
+@@ -265 +264 @@
+-        for table in ("generation", "dependency", "missing", "declaration", "reference"):
++        for table in ("generation", "dependency", "missing", "declaration", "reference", "position_gap"):
+@@ -325 +324 @@
+-                 for table in ("generation", "active", "dependency", "missing", "declaration", "reference")}
++                 for table in ("generation", "active", "dependency", "missing", "declaration", "reference", "position_gap")}
+@@ -363 +362 @@
+-        result = scrub(scenario(area, sys.argv[2]), area)
++        result = scrub(scenario(area, sys.argv[2], build(area / "build")), area)

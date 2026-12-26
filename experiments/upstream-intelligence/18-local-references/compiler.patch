@@ -1,0 +1,79 @@
+--- a/src/compiler/harbour.y
++++ b/src/compiler/harbour.y
+@@ -375,2 +375,2 @@
+-ParamList  : IdentName AsType                { up17_param( HB_COMP_PARAM, $1, $2, @1.first ); $$ = 1; }
+-           | ParamList ',' IdentName AsType  { up17_param( HB_COMP_PARAM, $3, $4, @3.first ); $$++; }
++ParamList  : IdentName AsType                { up18_variable( HB_COMP_PARAM, $1, $2, @1.first ); $$ = 1; }
++           | ParamList ',' IdentName AsType  { up18_variable( HB_COMP_PARAM, $3, $4, @3.first ); $$++; }
+@@ -789 +789 @@
+-RefArgument : '@' IdentName    { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, hb_compExprNewVarRef( $2, HB_COMP_PARAM ) ); }
++RefArgument : '@' IdentName    { $$ = hb_compCheckPassByRef( HB_COMP_PARAM, up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVarRef( $2, HB_COMP_PARAM ), @2.first ), 'A' ) ); }
+@@ -1149 +1149 @@
+-                  hb_compVariableAdd( HB_COMP_PARAM, $1, $2 );
++                  up18_variable( HB_COMP_PARAM, $1, $2, @1.first );
+@@ -1166 +1166 @@
+-                                hb_compVariableAdd( HB_COMP_PARAM, $1, $2 );
++                                up18_variable( HB_COMP_PARAM, $1, $2, @1.first );
+@@ -1189 +1189 @@
+-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( hb_compExprNewVar( $1, HB_COMP_PARAM ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
++                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ), 'I' ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -579,2 +579,2 @@
+-            if( site && HB_COMP_PARAM->iVarScope == HB_VSCOMP_PARAMETER )
+-               up17_insert( pFunc, pVar, site, wLocal );
++            if( site )
++               up18_insert( pFunc, pVar, site, wLocal, HB_COMP_PARAM->iVarScope );
+@@ -651 +651 @@
+-void up17_param( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site )
++void up18_variable( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site )
+@@ -2916 +2916 @@
+-void hb_compGenPushVarRef( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to push a variable by reference to the virtual machine stack */
++static void up18_push_var_ref( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
+@@ -2921,0 +2922 @@
++   up17_resolved( HB_COMP_PARAM, expr, pVar, iVar, iScope, 'A' );
+@@ -2964,0 +2966,10 @@
++}
++
++void hb_compGenPushVarRef( const char * name, HB_COMP_DECL )
++{
++   up18_push_var_ref( name, NULL, HB_COMP_PARAM );
++}
++
++void up18_push_ref( PHB_EXPR expr, HB_COMP_DECL )
++{
++   up18_push_var_ref( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -759,0 +760 @@
++#if defined( HB_MACRO_SUPPORT )
+@@ -760,0 +762,3 @@
++#else
++         up18_push_ref( pSelf, HB_COMP_PARAM );
++#endif
+@@ -2939,0 +2944,5 @@
++#if ! defined( HB_MACRO_SUPPORT )
++            /* The two source occurrences have different roles.
++               The rewritten node can only carry the original assignment target. */
++            up18_mark( pSelf->value.asOperator.pLeft, 'W' );
++#endif
+@@ -4839,0 +4849,3 @@
++#if ! defined( HB_MACRO_SUPPORT )
++   up18_mark( pSelf->value.asOperator.pLeft, 'M' );
++#endif
+@@ -4991,0 +5004,3 @@
++#if ! defined( HB_MACRO_SUPPORT )
++   up18_mark( pSelf->value.asOperator.pLeft, 'M' );
++#endif
+@@ -5139,0 +5155,3 @@
++#if ! defined( HB_MACRO_SUPPORT )
++   up18_mark( pSelf->value.asOperator.pLeft, 'M' );
++#endif
+@@ -5241,0 +5260,3 @@
++#if ! defined( HB_MACRO_SUPPORT )
++   up18_mark( pSelf->value.asOperator.pLeft, 'M' );
++#endif
+@@ -5352,0 +5374,3 @@
++#if ! defined( HB_MACRO_SUPPORT )
++   up18_mark( pSelf->value.asOperator.pLeft, 'M' );
++#endif

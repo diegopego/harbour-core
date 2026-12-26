@@ -1,74 +1,76 @@
-# Upstream 17 — Do PRG editado à consulta atualizada
+# Upstream 18 — Variáveis LOCAL e limites da consulta de referências
 
-## Objetivo
+## Resultado desejado
 
-Provar o primeiro ciclo de uso do índice pelo Codex em código vivo. A partir de uma invocação real e reproduzível do compilador Harbour, localizar uma ocorrência física, consultar sua declaração e as referências dessa declaração, editar a entrada, detectar a divergência, recompilar, publicar uma nova geração atômica e consultar novamente em outro processo. Uma resposta histórica jamais pode parecer atual. Escolha o menor recorte que demonstre isso de ponta a ponta.
+Diego quer perguntar ao Codex onde uma variável é declarada e onde é usada enquanto edita o Harbour Core. Estenda o ciclo operacional do 17 a LOCAL de função ou procedimento, conservando parâmetros formais. A pergunta decisiva é se uma lista curta significa poucos usos observados ou falta de cobertura. Torne essa distinção explícita, inclusive quando a declaração é conhecida e a inversa está vazia.
 
-Leia o REPORT.md, ARCHITECTURE.md, CONTRACT.md, BASE.md e os testes do 16, consultando os spikes anteriores necessários. Preserve as distinções demonstradas ali. Este é um experimento de integração, sem implementação de produção, indexação global, piloto comparativo, servidor MCP, integração de editor ou novo estudo de ferramentas.
+Entregue uma extensão executável, consultável em processo novo e reproduzível. Não construa outro índice desconectado. Leia o contrato, código, testes e relatório do 17. Consulte 09, 11, 12 e 16 apenas onde ajudarem. Os fatos positivos precisam vir de novas execuções do compilador oficial instrumentado. Não use os resultados antigos como entrada da análise.
 
-## 1. Ambiente e limites
+## Ambiente e preservação
 
-- Trabalhe em português, sem subagentes, no checkout existente. Verifique instruções aplicáveis se presentes, estado do Git, alterações staged e locais, ignorados, remotos e destinos de push. A ausência de AGENTS.md não bloqueia a execução. Registre modelo, esforço e velocidade como declarados pelo operador.
-- Base obrigatória be24a73d1b59f364caae4abcf097731d12cb6d20 do branch experiment/upstream-16-architecture-index no fork diegopego/harbour-core. Confira o SHA remoto, relação com harbour/core em 4b1fbdf964b8520ccd3a03d710512e50df682f53 e identidade dos fontes utilizados. Crie experiment/upstream-17-live-unit na base, ou retome somente se compatível. Preserve a atualização da raiz feita por Diego. Em conflito real, preserve os dados e informe o impedimento.
-- Únicos caminhos autorizados para mudanças versionadas são SPIKE-MAIN.md e experiments/upstream-intelligence/17-live-unit/. Copie a especificação para SPEC.md nessa pasta e verifique com cmp. Preserve Core, headers, ferramentas instaladas, spikes anteriores, alterações e índice Git alheios. Não crie AGENTS.md.
-- Sem clone, worktree, archive, cópia ou exportação da árvore, laboratório oculto, stash automático, reset, clean ou rebase. Use os fontes originais por referência. Para instrumentar, mantenha patch pequeno e verificável na pasta do 17 e materialize somente arquivos individuais indispensáveis modificados em área temporária. Reaproveite receitas anteriores compatíveis. Não execute scripts que copiem a árvore. Não instale globalmente.
-- Cada rodada usa mktemp -d /tmp/hb-up17.XXXXXXXX e limpeza segura por trap em saída, falha ou sinal, preservando status. Direcione builds, saídas, bases, caches e fixtures mutáveis para essa área. Desative bytecode Python. Compare antes/depois incluindo ignorados e staging. O reprodutor padrão não modifica o checkout. Nenhum binário ou banco no commit.
-- O compilador oficial decide a semântica. Não reutilize a AST exploratória. Não reproduza em Python ou outra linguagem o lexer, PP, gramática, reduções, escopos, regras de resolução, busca de includes ou VM. Automação, transporte, hashing, persistência e consultas estruturadas são permitidos. Não execute programas do usuário. Execute apenas ferramentas necessárias e controles próprios.
+- Português, sem subagentes. Registre modelo, esforço e velocidade como declarados pelo operador. Leia instruções aplicáveis se existirem. Ausência de AGENTS.md não bloqueia. Não crie nem altere esse arquivo.
+- Confira remotos e push URLs, status, índice, ignorados e base. No checkout atual, crie experiment/upstream-18-local-references a partir de experiment/upstream-17-live-unit no commit 13419d33652dae8986913f7ae25417697c13a536 do fork diegopego/harbour-core. Retome somente se compatível. Confira proveniência dos fontes contra harbour/core 4b1fbdf964b8520ccd3a03d710512e50df682f53. Pare em divergência que impeça preservar o trabalho.
+- Únicas mudanças versionadas permitidas são SPIKE-MAIN.md da raiz atualizado por Diego e experiments/upstream-intelligence/18-local-references/. Copie a especificação para SPEC.md nessa pasta e confira com cmp. Preserve Core, headers, ferramentas instaladas, spikes anteriores, mudanças locais e staging alheio.
+- Use o checkout por referência. Sem clone, cópia da árvore, archive, worktree, laboratório oculto, reset, clean, stash automático ou rebase. Reutilize o 17 por referência onde viável. Para modificações, mantenha deltas auditáveis na pasta do 18 e materialize em /tmp só os arquivos individuais necessários. Não encadeie cópias integrais dos laboratórios. Documente como o delta é aplicado e valide sua base.
+- Por rodada use mktemp -d /tmp/hb-up18.XXXXXXXX e limpeza exclusiva dessa área em saída, erro ou sinal, preservando status. Direcione builds, caches, fixtures mutáveis, transportes e bases para lá. Desative bytecode Python. Compare inventários antes/depois incluindo ignorados e staging. Nada de binários, bancos ou caminhos privados publicados. Não execute aplicações do usuário nem instale globalmente.
+- O compilador oficial é a autoridade. Sem AST exploratória, duplicação do lexer, do PP, da gramática, de reduções, escopos ou decisões de resolução em qualquer linguagem. Python permitido para automação, transporte, validação, persistência e consultas. Não crie vínculos por nome, proximidade, contagem de tokens ou ordem de emissão. Não faça piloto de modelos, comparação com regex, MCP ou indexação integral.
 
-## 2. Recorte vertical
+## 1. Investigar antes de ampliar
 
-1. Identifique uma invocação efetivamente executada para um PRG real do Core fora da amostra do 16. Prefira uma unidade com parâmetro ou LOCAL simples, usos inequívocos e pelo menos um include. Capture a receita observada no limite do processo ou API. Se a execução foi direta, rotule-a como direta e documente o que falta para representar o build oficial. Não invente perfil a partir de um arquivo nem alegue captura de hbmk2 sem tê-la feito.
-2. Exercite também uma pequena fixture editável PRG + CH e uma segunda unidade de controle independente. Mantenha nomes, gabaritos, caminhos e coordenadas esperados somente nos testes. O mecanismo deve aceitar outro PRG dentro do recorte, sem editar código, listas de hashes ou adaptadores. Demonstre com uma unidade reservada após fechar o mecanismo.
-3. Limite inicial a parâmetros formais e/ou LOCAL de função em posições físicas diretas com vínculo nativo comprovado. Inclua um homônimo de outra função. Preserve distinção entre declaração e uso, proprietário, revisão e perfil. Papéis R/W somente se observados. Informe limites de cobertura e causas de abstenção. Não prometa renomeação segura. Não atribua vínculo por grafia, proximidade, ordem de emissão ou coordenada isolada.
-4. Reúna no mesmo processo de compilação os pontos nativos mínimos de origem, declaração, uso e vínculo. Emita um fluxo versionado opcional, com início, identificadores locais à coleta, diagnóstico, contagens, integridade e encerramento verificável. Não junte por heurística IDs de execuções independentes dos spikes anteriores. Evite mudar ABI pública. Explique custo e ciclo de vida das cópias.
-5. Use SQLite inicialmente. Reaproveite partes úteis do 16 por referência ou explique o delta de contrato em um esquema mínimo separado. Nada de alimentar a consulta com resultados publicados, listas de fixtures ou gabaritos. As respostas positivas deste spike devem vir de coletas novas.
+Registre uma linha de base executando a interface do 17 sobre um parâmetro e uma LOCAL diretamente escrita no mesmo PRG. Identifique exatamente onde o vínculo deixa de ser observado. Examine a inserção da variável, vida útil de nós e tokens, resolução nativa, geração e otimizações. Documente com arquivo, função e linha os pontos necessários. Reutilize o menor conjunto de ganchos capaz de provar origem e identidade. Não imponha arquitetura nova por antecipação.
 
-## 3. Receita, atualidade e gerações
+Diferencie três elementos ao medir resultados.
 
-- Distinga unidade lógica, receita, revisão de cada documento, execução e geração. Capture executável e versão, identidade da instrumentação, diretório, argumentos ordenados, opções efetivas relevantes, defines e ordem de includes, regras padrão, entradas lidas e hashes, resultado e diagnósticos. Considere arquivos de resposta e ambiente pertinente. Restrinja a parte reproduzível ao que puder comprovar. Não exporte segredos, ambiente completo ou caminhos privados desnecessários.
-- Registre as dependências reais do PP e a evidência necessária para detectar um include novo com precedência maior. Prefira observar tentativas de abertura no mecanismo oficial. Alternativa aceitável é invalidar conservadoramente quando diretórios de busca mudarem ou revalidar pelo próprio compilador. Documente custos e falsos positivos. Nunca simule a resolução nativa. Registre limites de caminhos, links simbólicos e configuração implícita.
-- Verifique integridade e atualidade ao importar e ao consultar. Detecte edição entre coleta e promoção, fluxo truncado ou misturado, IDs pendentes, origem incompatível e compilação inválida. Impeça promoção parcial. Se faltar prova, responda explicitamente desconhecido, desatualizado ou inválido. Documente a janela de corrida residual entre sistema de arquivos e banco.
-- Publique fatos, dependências e ponteiro ativo da unidade/perfil na mesma transação. Preserve uma geração válida anterior para consulta histórica explícita. Uma coleta antiga que termina por último não pode reativar uma revisão superada. Mantenha isolamento entre perfis e unidades. Prove reabertura em outro processo. A consulta normal precisa verificar o contexto solicitado e não escolher silenciosamente entre perfis ambíguos.
-- Registre a modalidade de emissão efetiva. Exercite -gc0 e -gc3 em uma fixture, comparando cada saída ao respectivo compilador de referência sob a mesma receita. Verifique que os contextos permanecem distinguíveis. Não exija igualdade do C entre modos. Documente -gc1 e -gc2 sem ampliar a matriz obrigatória.
-- Delimite produtor e fase. A compilação de PRG, o compilador de macros com seu próprio caminho léxico e gramatical, compilação dinâmica de programas, carga de HRB e execução na VM exigem evidências distintas. Não infira execução a partir do C ou P-code. Não extrapole a captura de LOCAL de bloco comum para macroblocks. C embutido, assembler, despacho dinâmico e escopos avançados de PP ficam fora do recorte semântico. Registre cobertura parcial quando pertinente. Não instrumente a VM nesta etapa.
+- A ocorrência física em um intervalo do fonte de uma revisão.
+- A decisão semântica sobre a declaração à qual a ocorrência pertence.
+- Os eventos de emissão, que podem repetir, combinar ou omitir operações.
 
-## 4. Interface para uso pelo Codex
+Uma mesma ocorrência física pode levar a vários eventos. Preserve a evidência e não infle a contagem de ocorrências. Se não houver prova de origem única ou papel, abstenha-se no nível apropriado. Não descarte um vínculo comprovado só porque o acesso é indeterminado.
 
-Forneça comandos copiáveis para preparar o observador, coletar/importar uma unidade, consultar por arquivo e posição, obter referências inversas por identidade, verificar atualidade, atualizar e consultar uma geração histórica. Aceite área de trabalho temporária explícita e reutilizável entre processos. Inclua um exemplo completo de sessão com criação e limpeza da área. Evite exigir que o operador descubra IDs internos manualmente.
+## 2. Implementação mínima integrada
 
-Resposta padrão curta e estruturada, com arquivo, linha e coluna em bytes base 1, intervalo, declaração, proprietário, referências ou contagem, perfil, geração, estado de atualidade, cobertura e motivo de abstenção. Detalhamento e proveniência sob demanda. Não leia o fluxo completo em cada consulta. Meça separadamente revalidação, acesso ao banco e tamanho da resposta. Sem alegações de ausência global quando a cobertura for parcial.
+- Estenda o observador opcional, transporte versionado, validador, SQLite e CLI do ciclo do 17. Declare compatibilidade ou rejeite formatos anteriores com diagnóstico. Preserve a mesma identidade entre declaração, uso e consulta inversa na geração. Separe proprietário, categoria PARAMETER ou LOCAL, unidade, perfil, geração, documento e revisão. Não atribua estabilidade de ID entre gerações.
+- Recorte obrigatório de vínculos positivos em funções ou procedimentos com parâmetros formais e LOCAL simples explícita, com e sem inicializador, incluindo lista de declarações em uma linha, leitura e atribuição simples. Trate a inicialização separadamente da declaração quando houver prova. Identifique a categoria por evento nativo. Demonstre que dois identificadores em lados distintos da mesma atribuição mantêm posições e papéis individuais.
+- Preserve a API de consulta por posição e inversa por identidade, revalidação de documentos, tentativas negativas de include, perfis, atualizações atômicas, proteção contra ticket antigo e histórico explícito. Conserve linhas e colunas em bytes base 1 e intervalos absolutos semiabertos base 0. Permita consultar um PRG adicional suportado sem editar a ferramenta.
+- Apresente em JSON compacto a atualidade da geração, estado do vínculo, declaração e proprietário, usos observados com posições e acesso, quantidade de ocorrências distintas, grau de cobertura e motivos conhecidos de lacunas. Diferencie vínculo desconhecido, acesso desconhecido e inversa parcial. Uma lista vazia nunca autoriza concluir que uma variável está sem uso. Caso o observador não consiga detectar todas as omissões, indique cobertura parcial por padrão mesmo quando nenhum motivo específico foi observado. Não prometa exaustividade, segurança de renomeação ou ausência global.
+- Para acesso por referência, separe passagem de endereço de uma alteração efetiva pelo chamado. Não classifique escrita apenas por encontrar @. Para uma operação composta, exija prova para RW. Preserve ambiguidade se aplicável. Nunca transfira referência de bloco a um homônimo externo sem prova.
+- Exponha motivos de abstenção observáveis com detalhe opcional. Se uma limitação só puder ser afirmada para a unidade ou categoria, diga isso em vez de atribuí-la a uma variável específica. Não invente detectores com análise textual paralela.
 
-## 5. Testes de aceitação
+## 3. Aceitação
 
-Registre para cada controle a entrada, o resultado esperado independente, o observado e a evidência. Classifique passou, falhou ou não demonstrado. Não mascare falha com um resultado histórico.
+Defina gabaritos manuais antes de inspecionar o resultado instrumentado dos casos escolhidos. Versione coordenadas, papéis esperados, justificativa, perfil e limites no material de testes. Mantenha nomes, listas de fixtures e expectativas fora do observador e da consulta. Compare com o fonte original dos casos. Não use a própria saída para gerar o gabarito. Para cada caso separe exigências positivas de controles de abstenção.
 
-| Controle | Evidência exigida |
+| Controle | Evidência requerida |
 | --- | --- |
-| PRG real e unidade reservada | Declaração a partir de um uso e inversa correta em processo novo, homônimo excluído, sem adaptador por arquivo. |
-| Edição do PRG temporário | Adicione ou remova um uso e desloque linhas. Antes da recompilação a resposta atual se abstém. Depois, coordenadas e conjunto de referências mudam e a consulta histórica conserva a versão anterior. |
-| Edição de CH | Mude um ramo ativo com efeito observável no PRG. Recompile e confira os vínculos. Verifique que a unidade independente continua válida. |
-| Sombreamento de include | Com dois diretórios ordenados, crie no primeiro um CH que só existia no segundo. Deixe o CH antigo intacto. Detecte a mudança antes de servir fatos como atuais e comprove a nova escolha pelo PP oficial. |
-| Perfis e emissões | Mesmo PRG com define ou ordem de includes diferente e controle -gc0/-gc3. Teste a seleção explícita e a consulta ambígua. |
-| Paridade | Compare compilador oficial sem patch, instrumentado desligado e ligado para a mesma receita. Compare status, diagnósticos e bytes dos produtos públicos em condições equivalentes. Explique divergências sem normalização que esconda defeitos. |
-| Falhas | Erro de compilação, transporte truncado e falha de escrita do observador. Não promover. Verificar saídas e diagnósticos do compilador separadamente do status da coleta. |
-| Atomicidade | Interrompa o importador após gravar e antes de confirmar. Reabra, verifique integridade e ausência de mistura. Recupere com nova coleta válida. |
-| Concorrência | Intercale deterministicamente duas unidades e uma coleta antiga que chega atrasada após edição. Comprove isolamento e proteção contra regressão. Declare se houve concorrência real ou apenas intercalamento. |
-| Repetição | Reimportação idempotente e duas rodadas limpas com projeção lógica comparável, sem esconder diferenças semânticas. |
+| Dois PRGs reais do Core | Selecione LOCAL com leitura e escrita explícitas. Cubra dois proprietários. Reserve um dos PRGs para depois de estabilizar a implementação. Mostre ida e inversa em outro processo, sem ajuste específico. Registre a receita direta como tal. |
+| Identidade | Fixture com parâmetro em uma função e LOCAL homônima em outra, variação de caixa, várias declarações na linha e uma LOCAL sem uso explícito. Nenhuma fusão. |
+| Inicialização e atribuição | Demonstre LOCAL inicializada, leitura de outra variável no inicializador e x := f( x ). Distinga declaração, inicialização e usos posteriores sem contagem dupla. |
+| Limites | Exercite incremento ou atribuição composta, @ por referência, captura em codeblock, parâmetro de bloco homônimo quando aceito pelo compilador e expansão de CH. Para cada caso, prove o vínculo ou documente a abstenção segura. Não amplie o escopo para resolver todos esses mecanismos. Se o compilador rejeitar uma construção, registre o diagnóstico e use um controle válido adicional. |
+| Edição | Em fixture temporária desloque a declaração e acrescente um uso. A consulta atual se abstém antes da atualização. Após atualizar, confira a nova inversa e a antiga explicitamente histórica. Um ID anterior nunca resolve silenciosamente para a nova geração. |
+| Troca de vínculo | Em duas revisões válidas de fixture mantenha o mesmo uso físico em posição idêntica e mude o vínculo de parâmetro para LOCAL ou vice-versa. Comprove nova categoria, declaração e identidade, preservando histórico. |
+| Perfis e paridade | Compare oficial, instrumentado desligado e ligado sob cada receita de teste representativa, incluindo -gc0 e -gc3 e um erro de sintaxe. Status, diagnósticos e produtos públicos devem coincidir dentro da mesma receita. Não normalize divergências silenciosamente. |
+| Regressão integrada | Exercite com o observador estendido os parâmetros de dirscan.prg e wait.prg, CH prioritário novo, ambiguidade de perfis, erro/truncamento, transação interrompida e coleta atrasada. Reaproveite asserções do 17. Rodar o 17 intacto separadamente não valida o 18. |
+| Repetibilidade | Duas rodadas limpas, projeção lógica determinística, integridade SQLite e chaves estrangeiras, preservação de checkout e staging. |
 
-Priorize o ciclo real completo sobre funcionalidades extras. Se um controle falhar, investigue, corrija dentro do recorte e repita. Se permanecer impedido, entregue o que for verificável, delimite exatamente o bloqueio e não declare aprovação integral. Não abra outra linha de investigação.
+Registre falsos vínculos, usos esperados mas ausentes, acessos incorretos, duplicações e abstenções por caso. Dê denominador explícito para qualquer medida de cobertura. Separe o conjunto obrigatório dos controles de fronteira. Não extrapole os dados para todo o Core. Se o caso reservado revelar erro, preserve o resultado inicial, corrija a causa geral, repita e identifique outro caso ainda não usado quando viável.
 
-## 6. Entrega e publicação
+Qualquer vínculo positivo comprovadamente errado ou resposta histórica devolvida como atual impede aprovação integral. Uma abstenção no recorte obrigatório é uma lacuna, mesmo sendo segura. Corrija o que puder no escopo, repita os testes e reporte pendências reais. Não substitua um caso difícil por outro mais fácil sem registrar o original.
 
-Em experiments/upstream-intelligence/17-live-unit/ entregue SPEC.md, README.md, REPORT.md, contrato ou delta documentado, fontes e patch necessários, fixtures, testes, reproduce.sh e resultados compactos auditáveis. Documente ferramentas, versões, base e como reproduzir em ambiente limpo. Inclua uma sessão real de consulta antes e depois da edição, comandos exatos, matriz de aceitação, tempos separados de build, coleta, ingestão, consulta e atualização, contagens e espaço em disco. Diferencie medição de inferência. Não estime desempenho global. Conclua se o ciclo já atende ao Codex no recorte e qual obstáculo resta. Não inicie etapa seguinte.
+## 4. Entrega
 
-Confira se a especificação da raiz coincide byte a byte com SPEC.md, revise arquivos novos e execute na raiz:
+Entregue SPEC.md, README.md, REPORT.md, delta de contrato, código e patches, fixtures, gabaritos, testes, reproduce.sh e evidências compactas auditáveis. Inclua instruções copiáveis para preparar uma área temporária, consultar uma LOCAL real, seguir a inversa, observar a edição, atualizar e limpar. O reprodutor padrão deve limpar automaticamente. Registre tempos de coleta, ingestão e consulta, tamanho da resposta e limites da amostra. Mostre uma resposta correta e uma abstenção exatamente como o Codex as receberia.
 
-    git add -- SPIKE-MAIN.md experiments/upstream-intelligence/17-live-unit/
-    git diff --cached --stat -- SPIKE-MAIN.md experiments/upstream-intelligence/17-live-unit/
-    git diff --cached --check -- SPIKE-MAIN.md experiments/upstream-intelligence/17-live-unit/
+Conclua com o que o Codex pode afirmar com segurança ao usar a interface e qual a limitação mais relevante encontrada. Não inicie a etapa seguinte.
 
-Revise o diff completo das entregas. Preserve staging alheio e faça um único commit:
+Na raiz confira a especificação, revise arquivos novos e execute:
 
-    git commit --only -m "Upstream 17: consulta de PRG real e atualização transacional" -- SPIKE-MAIN.md experiments/upstream-intelligence/17-live-unit/
+    cmp SPIKE-MAIN.md experiments/upstream-intelligence/18-local-references/SPEC.md
+    git add -- SPIKE-MAIN.md experiments/upstream-intelligence/18-local-references/
+    git diff --cached --stat -- SPIKE-MAIN.md experiments/upstream-intelligence/18-local-references/
+    git diff --cached --check -- SPIKE-MAIN.md experiments/upstream-intelligence/18-local-references/
 
-Confirme caminhos, identidade das duas especificações no commit e preservação do checkout. Mediante autorização no prompt, verifique destino efetivo e publique exclusivamente experiment/upstream-17-live-unit no fork diegopego/harbour-core por push explícito normal, sem force, tags ou alterações de branches anteriores. Pare em divergência. Confirme o SHA remoto e devolva links permanentes para relatório, contrato, testes, resultados e reprodução.
+Revise o diff completo das entregas e preserve staging alheio. Faça um único commit:
+
+    git commit --only -m "Upstream 18: variáveis LOCAL e cobertura de referências" -- SPIKE-MAIN.md experiments/upstream-intelligence/18-local-references/
+
+Confirme que o diff contra a base contém apenas os caminhos autorizados e que as duas especificações coincidem no commit. Mediante autorização no prompt, publique exclusivamente experiment/upstream-18-local-references por push normal explícito para o fork diegopego/harbour-core. Sem force, tags ou alteração de outros branches. Confirme o SHA remoto e devolva links permanentes do relatório, contrato, resultados, reprodução e testes.
