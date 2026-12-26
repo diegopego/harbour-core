@@ -1,0 +1,141 @@
+{
+  "cases": [
+    {
+      "unit": "tbrowse",
+      "timings": {
+        "official": {
+          "compiler_ms": 41.142
+        },
+        "old_disabled": {
+          "compiler_ms": 42.065
+        },
+        "new_disabled": {
+          "compiler_ms": 39.728
+        },
+        "old_enabled": {
+          "compiler_ms": 1591.231,
+          "read_ms": 0.447,
+          "validation_ms": 182.453
+        },
+        "new_enabled": {
+          "compiler_ms": 53.515,
+          "read_ms": 0.281,
+          "validation_ms": 184.777
+        }
+      },
+      "stream_bytes": 1770960,
+      "same_products": true,
+      "same_stream": true
+    },
+    {
+      "unit": "tget",
+      "timings": {
+        "official": {
+          "compiler_ms": 29.755
+        },
+        "old_disabled": {
+          "compiler_ms": 30.611
+        },
+        "new_disabled": {
+          "compiler_ms": 30.008
+        },
+        "old_enabled": {
+          "compiler_ms": 1173.962,
+          "read_ms": 0.216,
+          "validation_ms": 146.189
+        },
+        "new_enabled": {
+          "compiler_ms": 40.244,
+          "read_ms": 0.229,
+          "validation_ms": 144.088
+        }
+      },
+      "stream_bytes": 1418547,
+      "same_products": true,
+      "same_stream": true
+    },
+    {
+      "unit": "listbox",
+      "timings": {
+        "official": {
+          "compiler_ms": 19.424
+        },
+        "old_disabled": {
+          "compiler_ms": 19.804
+        },
+        "new_disabled": {
+          "compiler_ms": 19.854
+        },
+        "old_enabled": {
+          "compiler_ms": 699.354,
+          "read_ms": 0.175,
+          "validation_ms": 125.128
+        },
+        "new_enabled": {
+          "compiler_ms": 27.733,
+          "read_ms": 0.187,
+          "validation_ms": 110.361
+        }
+      },
+      "stream_bytes": 1119889,
+      "same_products": true,
+      "same_stream": true
+    },
+    {
+      "unit": "tgetlist",
+      "timings": {
+        "official": {
+          "compiler_ms": 16.275
+        },
+        "old_disabled": {
+          "compiler_ms": 18.745
+        },
+        "new_disabled": {
+          "compiler_ms": 16.977
+        },
+        "old_enabled": {
+          "compiler_ms": 449.094,
+          "read_ms": 0.155,
+          "validation_ms": 95.079
+        },
+        "new_enabled": {
+          "compiler_ms": 22.99,
+          "read_ms": 0.154,
+          "validation_ms": 98.676
+        }
+      },
+      "stream_bytes": 998441,
+      "same_products": true,
+      "same_stream": true
+    },
+    {
+      "unit": "tscalar",
+      "timings": {
+        "official": {
+          "compiler_ms": 7.983
+        },
+        "old_disabled": {
+          "compiler_ms": 8.203
+        },
+        "new_disabled": {
+          "compiler_ms": 8.049
+        },
+        "old_enabled": {
+          "compiler_ms": 380.152,
+          "read_ms": 0.11,
+          "validation_ms": 72.838
+        },
+        "new_enabled": {
+          "compiler_ms": 13.036,
+          "read_ms": 0.099,
+          "validation_ms": 72.036
+        }
+      },
+      "stream_bytes": 728116,
+      "same_products": true,
+      "same_stream": true
+    }
+  ],
+  "old_build_ms": 10521.252,
+  "new_build_ms": 10805.069
+}

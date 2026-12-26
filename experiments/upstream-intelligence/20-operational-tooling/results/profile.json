@@ -1,0 +1,11 @@
+{
+  "tool": "gprof, GCC -O2 -pg, original observer, one sample per 10 ms",
+  "compiler": "Harbour official 4b1fbdf964b8520ccd3a03d710512e50df682f53",
+  "self_seconds": {
+    "tbrowse": {"total": 1.56, "add": 0.59, "token_end": 0.49, "pp_step": 0.29, "pp_origin": 0.14},
+    "tget": {"total": 1.17, "add": 0.51, "token_end": 0.36, "pp_step": 0.21, "pp_origin": 0.06},
+    "listbox": {"total": 0.69, "add": 0.26, "token_end": 0.21, "pp_step": 0.11, "pp_origin": 0.07},
+    "tgetlist": {"total": 0.40, "add": 0.19, "token_end": 0.12, "pp_step": 0.04, "pp_origin": 0.03},
+    "tscalar": {"total": 0.37, "add": 0.14, "token_end": 0.07, "pp_step": 0.12, "pp_origin": 0.04}
+  }
+}

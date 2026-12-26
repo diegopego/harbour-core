@@ -11,3 +11,7 @@
 | Proveniência completa aberta para toda relação percorrida | Usar filtros SQL cedo e persistir propriedades nativas necessárias para a projeção comum. |
 | Adaptador C/ELF dependente do checkout do spike | Receber checkout e bibliotecas explicitamente. Verificar resolução C via toolchain antes de reafirmar atualidade. |
 | Testes 18B/19 importáveis do checkout | Conservar a referência de testes históricos no reprodutor. A instalação carrega exclusivamente código consolidado. |
+- O perfil Make mantém a modalidade compacta implícita das regras oficiais dos módulos fora do RTL. O replay verifica o modo efetivamente observado pelo compilador.
+- A tabela hash de sites usa apenas identidade nativa de token. IDs, ordem de eventos, regras, produtos e selos permanecem byte a byte comparáveis nos cinco PRGs medidos.
+- Um snapshot atual requer coerência de HEAD, descoberta, perfil e release. Mudanças sem alteração de receita nem documentos podem publicar outra visão reaproveitando gerações.
+- A unidade C do ensaio é compilada após duas leituras de dependências. A consulta atual repete GCC e GNU ld e conserva a prova histórica mesmo quando o contexto atual diverge.

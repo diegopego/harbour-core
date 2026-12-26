@@ -1,0 +1,534 @@
+{
+  "parity": {
+    "fixture-define-gc3": {
+      "compile_ms": [
+        0.746,
+        0.707,
+        0.791
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "edit.c": {
+          "bytes": 1422,
+          "sha256": "2f057b8f0b23bd95fbc059b0d8f612260eaa67c9eed093ee835e6ba4d9eeb0f3"
+        },
+        "edit.ppo": {
+          "bytes": 185,
+          "sha256": "66e6187501de5377c1e5c7495042e3d51ae87f82bb2ec996cce97c2f571f06df"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "a04b24948e3d88341c0456fbc83dde5257a812ae6519a9a84b0bec1b54536639"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-gc0": {
+      "compile_ms": [
+        0.784,
+        0.771,
+        0.82
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "edit.c": {
+          "bytes": 1122,
+          "sha256": "933bc9cc8729fa60a44e89f2a9ec45139f5ae7f651e164138f143c0cf63fe9cf"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "11f604774f8bff0ff2fa8c61f9484767a31dcfbc41437dd48472c826e239c4a1"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "a04b24948e3d88341c0456fbc83dde5257a812ae6519a9a84b0bec1b54536639"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-gc3": {
+      "compile_ms": [
+        0.796,
+        0.688,
+        0.726
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "edit.c": {
+          "bytes": 1312,
+          "sha256": "a49a84719d992bc5df452b1727f263aa8508c6498db2361acd39ee4e01f4bdf9"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "11f604774f8bff0ff2fa8c61f9484767a31dcfbc41437dd48472c826e239c4a1"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "a04b24948e3d88341c0456fbc83dde5257a812ae6519a9a84b0bec1b54536639"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "fixture-invalida": {
+      "compile_ms": [
+        0.907,
+        0.834,
+        0.842
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "edit.ppo": {
+          "bytes": 194,
+          "sha256": "c177f0848150f3401675237b3be92d80046095c2ef9b5a3b361f0c1997e7e7ca"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "5848d89bd998bae79ba41a56208e760fdf0eb4c9f5da99ab94b6f546e302d2a6"
+        }
+      },
+      "status": 1,
+      "stderr": "\r$AREA/fixture/edit.prg(13) Error E0020  Incomplete statement or unbalanced delimiters\n",
+      "stdout": "\r1 error\n\nNo code generated.\n"
+    },
+    "identity-gc0": {
+      "compile_ms": [
+        0.951,
+        0.793,
+        0.886
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "identity.c": {
+          "bytes": 1113,
+          "sha256": "acdbcc5f94ee00bf8ba420ae39f7824c24053cd2dcee7e9c19fb00cd76092645"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "identity-gc3": {
+      "compile_ms": [
+        0.914,
+        0.738,
+        0.842
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "identity.c": {
+          "bytes": 1455,
+          "sha256": "379d74fb73aadc580c0a7fb412a62a9673bb564ffedd8eed4756d0dc7c045bea"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "intramodulo-gc0": {
+      "compile_ms": [
+        1.017,
+        0.956,
+        0.99
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "unit.c": {
+          "bytes": 2834,
+          "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "intramodulo-gc3": {
+      "compile_ms": [
+        1.086,
+        1.021,
+        1.027
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "unit.c": {
+          "bytes": 4495,
+          "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "introspect": {
+      "compile_ms": [
+        0.905,
+        0.915,
+        0.867
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "introspect.c": {
+          "bytes": 1362,
+          "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+        },
+        "introspect.ppo": {
+          "bytes": 128,
+          "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+        },
+        "introspect.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "lexical-gap": {
+      "compile_ms": [
+        0.902,
+        0.845,
+        0.783
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "lexical-gap.c": {
+          "bytes": 1042,
+          "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+        },
+        "lexical-gap.ppo": {
+          "bytes": 71,
+          "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+        },
+        "lexical-gap.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "limites-gc0": {
+      "compile_ms": [
+        0.956,
+        0.843,
+        0.824
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "limits.c": {
+          "bytes": 1257,
+          "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "limites-gc3": {
+      "compile_ms": [
+        1.01,
+        0.926,
+        0.889
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "limits.c": {
+          "bytes": 2013,
+          "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "menuto-reservado": {
+      "compile_ms": [
+        2.305,
+        2.199,
+        2.919
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "menuto.c": {
+          "bytes": 9093,
+          "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+        },
+        "menuto.ppo": {
+          "bytes": 5355,
+          "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+        },
+        "menuto.ppt": {
+          "bytes": 4309,
+          "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "outer-param": {
+      "compile_ms": [
+        1.15,
+        0.882,
+        0.859
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "invalid-capture.ppo": {
+          "bytes": 57,
+          "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+        },
+        "invalid-capture.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 1,
+      "stderr": "\r$ROOT/experiments/upstream-intelligence/19-project-intelligence/fixtures/invalid-capture.prg(2) Error E0005  Outer codeblock variable 'OUTER' is out of reach\n",
+      "stdout": "\r1 error\n\nNo code generated.\n"
+    },
+    "real-gc0": {
+      "compile_ms": [
+        1.44,
+        1.365,
+        1.66
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "dirscan.c": {
+          "bytes": 5907,
+          "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+        },
+        "dirscan.ppo": {
+          "bytes": 2782,
+          "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+        },
+        "dirscan.ppt": {
+          "bytes": 2350,
+          "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "reservado-gc0": {
+      "compile_ms": [
+        1.315,
+        1.197,
+        1.467
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "wait.c": {
+          "bytes": 2068,
+          "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+        },
+        "wait.ppo": {
+          "bytes": 586,
+          "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+        },
+        "wait.ppt": {
+          "bytes": 111,
+          "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "troca-local": {
+      "compile_ms": [
+        0.898,
+        0.727,
+        0.776
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "77354ed346d345adc1c129bdf5cf012d231c939077ea647fab3bfbea645a6eb5"
+        },
+        "switch.ppo": {
+          "bytes": 48,
+          "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "troca-parametro": {
+      "compile_ms": [
+        0.78,
+        0.669,
+        0.761
+      ],
+      "modes": [
+        "oficial",
+        "instrumentado desligado",
+        "instrumentado ligado"
+      ],
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "5fdd97136b524a08e3e22ce5c6d086486ddd02ee959a76f379a28040bdc3f139"
+        },
+        "switch.ppo": {
+          "bytes": 38,
+          "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "status": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "history": {
+    "build_evidence": 9,
+    "generation": 107,
+    "project_member": 92,
+    "project_snapshot": 11
+  },
+  "scale": {
+    "coletada": 61,
+    "reutilizada": 1
+  },
+  "comparison": {
+    "query": "uses --unit src/rtl/alert.prg --name hb_ColorIndex",
+    "observed": 2,
+    "bytes": 1174,
+    "query_ms": 45.927
+  }
+}
