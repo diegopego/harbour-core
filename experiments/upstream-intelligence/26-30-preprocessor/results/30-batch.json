@@ -1,0 +1,1314 @@
+{
+  "base": {
+    "projects": 74,
+    "project_states": {
+      "refused": 59,
+      "accepted": 14,
+      "excluded": 1
+    },
+    "counts": {
+      "discovered": 301,
+      "eligible": 146,
+      "selected": 146,
+      "attempted": 146,
+      "accepted": 146,
+      "refused": 0,
+      "excluded": 155,
+      "reused": 0,
+      "ch_physical": 39,
+      "ch_participations": 77
+    }
+  },
+  "current_without_packages": {
+    "projects": 74,
+    "project_states": {
+      "refused": 58,
+      "accepted": 15,
+      "excluded": 1
+    },
+    "counts": {
+      "discovered": 301,
+      "eligible": 163,
+      "selected": 163,
+      "attempted": 163,
+      "accepted": 163,
+      "refused": 0,
+      "excluded": 138,
+      "reused": 0,
+      "ch_physical": 48,
+      "ch_participations": 89
+    }
+  },
+  "current_with_packages": {
+    "projects": 74,
+    "project_states": {
+      "refused": 55,
+      "accepted": 18,
+      "excluded": 1
+    },
+    "counts": {
+      "discovered": 301,
+      "eligible": 226,
+      "selected": 226,
+      "attempted": 226,
+      "accepted": 226,
+      "refused": 0,
+      "excluded": 75,
+      "reused": 0,
+      "ch_physical": 91,
+      "ch_participations": 257
+    },
+    "projects_detail": [
+      {
+        "path": "contrib/gtalleg/gtalleg.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+      },
+      {
+        "path": "contrib/gtalleg/gtallegs.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+      },
+      {
+        "path": "contrib/gtqtc/gtqtc.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtqtc/gtqtc.hbc:3"
+      },
+      {
+        "path": "contrib/gtwvg/gtwvg.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 28,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 28,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvg/gtwvg.hbc:3"
+      },
+      {
+        "path": "contrib/gtwvw/gtwvw.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvw/gtwvw.hbc:1"
+      },
+      {
+        "path": "contrib/hbamf/hbamf.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 2,
+          "ch_participations": 2
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbblat/hbblat.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbblat/hbblat.hbc:3"
+      },
+      {
+        "path": "contrib/hbbmp/hbbmp.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbmp/hbbmp.hbc:5"
+      },
+      {
+        "path": "contrib/hbbz2/hbbz2.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2/hbbz2.hbp:8"
+      },
+      {
+        "path": "contrib/hbbz2io/hbbz2io.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2io/hbbz2io.hbp:15"
+      },
+      {
+        "path": "contrib/hbcairo/hbcairo.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcairo/hbcairo.hbc:10"
+      },
+      {
+        "path": "contrib/hbcomio/hbcomio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+      },
+      {
+        "path": "contrib/hbcomm/hbcomm.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 1,
+          "ch_participations": 1
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbct/hbct.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 17,
+          "eligible": 17,
+          "selected": 17,
+          "attempted": 17,
+          "accepted": 17,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 9,
+          "ch_participations": 12
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbcups/hbcups.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcups/hbcups.hbp:8"
+      },
+      {
+        "path": "contrib/hbcurl/hbcurl.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+      },
+      {
+        "path": "contrib/hbcurl/hbcurls.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+      },
+      {
+        "path": "contrib/hbdoc/hbdoc.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 5,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 5,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbdoc/hbdoc.hbp:7"
+      },
+      {
+        "path": "contrib/hbexpat/hbexpat.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbexpat/hbexpat.hbc:9"
+      },
+      {
+        "path": "contrib/hbfbird/hbfbird.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfbird/hbfbird.hbc:8"
+      },
+      {
+        "path": "contrib/hbfimage/hbfimage.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfimage/hbfimage.hbc:3"
+      },
+      {
+        "path": "contrib/hbformat/hbformat.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 3,
+          "eligible": 2,
+          "selected": 2,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 4,
+          "ch_participations": 4
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbformat/utils/hbformat.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbformat/utils/hbformat.hbp:11"
+      },
+      {
+        "path": "contrib/hbfoxpro/hbfoxpro.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 3,
+          "eligible": 3,
+          "selected": 3,
+          "attempted": 3,
+          "accepted": 3,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 3,
+          "ch_participations": 3
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbfship/hbfship.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 3,
+          "eligible": 3,
+          "selected": 3,
+          "attempted": 3,
+          "accepted": 3,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 1,
+          "ch_participations": 1
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbgd/hbgd.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 5,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 5,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgd/hbgd.hbc:12"
+      },
+      {
+        "path": "contrib/hbgs/hbgs.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgs/hbgs.hbc:3"
+      },
+      {
+        "path": "contrib/hbgt/hbgt.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+      },
+      {
+        "path": "contrib/hbgzio/hbgzio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgzio/hbgzio.hbp:13"
+      },
+      {
+        "path": "contrib/hbhpdf/hbhpdf.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 2,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 2,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbhpdf/hbhpdf.hbp:8"
+      },
+      {
+        "path": "contrib/hbhttpd/hbhttpd.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 3,
+          "eligible": 3,
+          "selected": 3,
+          "attempted": 3,
+          "accepted": 3,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 7,
+          "ch_participations": 13
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hblzf/hblzf.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hblzf/hblzf.hbp:8"
+      },
+      {
+        "path": "contrib/hbmagic/hbmagic.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmagic/hbmagic.hbc:10"
+      },
+      {
+        "path": "contrib/hbmemio/hbmemio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+      },
+      {
+        "path": "contrib/hbmisc/hbmisc.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 12,
+          "eligible": 12,
+          "selected": 12,
+          "attempted": 12,
+          "accepted": 12,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 12,
+          "ch_participations": 18
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbmlzo/hbmlzo.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8"
+      },
+      {
+        "path": "contrib/hbmxml/hbmxml.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmxml/hbmxml.hbp:8"
+      },
+      {
+        "path": "contrib/hbmysql/hbmysql.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 2,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 2,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmysql/hbmysql.hbc:10"
+      },
+      {
+        "path": "contrib/hbmzip/hbmzip.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmzip/hbmzip.hbp:9"
+      },
+      {
+        "path": "contrib/hbnetio/hbnetio.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 4,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 3,
+          "reused": 0,
+          "ch_physical": 1,
+          "ch_participations": 1
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbnetio/utils/hbnetio/hbnetio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 3,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 3,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/hbnetio.hbp:1"
+      },
+      {
+        "path": "contrib/hbnetio/utils/hbnetio/modules.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 3,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 3,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/modules.hbp:1"
+      },
+      {
+        "path": "contrib/hbnf/hbnf.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 99,
+          "eligible": 99,
+          "selected": 99,
+          "attempted": 99,
+          "accepted": 99,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 7,
+          "ch_participations": 31
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbodbc/hbodbc.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 2,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 2,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbodbc/hbodbc.hbp:7"
+      },
+      {
+        "path": "contrib/hboslib/hboslib.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 1,
+          "ch_participations": 1
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbpgsql/hbpgsql.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbpgsql/hbpgsql.hbc:11"
+      },
+      {
+        "path": "contrib/hbpipeio/hbpipeio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+      },
+      {
+        "path": "contrib/hbrun/hbrun.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbrun/hbrun.hbp:1"
+      },
+      {
+        "path": "contrib/hbsms/hbsms.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbsqlit3/hbsqlit3.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 2,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 2,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbsqlit3/hbsqlit3.hbc:8"
+      },
+      {
+        "path": "contrib/hbssl/hbssl.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+      },
+      {
+        "path": "contrib/hbssl/hbssls.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+      },
+      {
+        "path": "contrib/hbtcpio/hbtcpio.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+      },
+      {
+        "path": "contrib/hbtest/hbtest.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "attempted": 1,
+          "accepted": 1,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 1,
+          "ch_participations": 1
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbtinymt/hbtinymt.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbtinymt/hbtinymt.hbp:10"
+      },
+      {
+        "path": "contrib/hbtip/hbtip.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 18,
+          "eligible": 18,
+          "selected": 18,
+          "attempted": 18,
+          "accepted": 18,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 8,
+          "ch_participations": 58
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbtpathy/hbtpathy.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 2,
+          "eligible": 2,
+          "selected": 2,
+          "attempted": 2,
+          "accepted": 2,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 2,
+          "ch_participations": 2
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbunix/hbunix.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbunix/hbunix.hbp:8"
+      },
+      {
+        "path": "contrib/hbwin/hbwin.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 8,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 8,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbwin/hbolesrv.hbc:1"
+      },
+      {
+        "path": "contrib/hbxdiff/hbxdiff.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbxdiff/hbxdiff.hbp:8"
+      },
+      {
+        "path": "contrib/hbxpp/hbxpp.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 16,
+          "eligible": 16,
+          "selected": 16,
+          "attempted": 16,
+          "accepted": 16,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 4,
+          "ch_participations": 12
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/hbzebra/hbzebra.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbzebra/hbzebra.hbc:7"
+      },
+      {
+        "path": "contrib/hbziparc/hbziparc.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 1,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 1,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbmzip.hbc"
+      },
+      {
+        "path": "contrib/rddads/rddads.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddads/rddads.hbc:6"
+      },
+      {
+        "path": "contrib/rddbm/rddbm.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 3,
+          "eligible": 3,
+          "selected": 3,
+          "attempted": 3,
+          "accepted": 3,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": null
+      },
+      {
+        "path": "contrib/rddsql/rddsql.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddsql/rddsql.hbp:8"
+      },
+      {
+        "path": "contrib/sddfb/sddfb.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddfb/sddfb.hbc:6"
+      },
+      {
+        "path": "contrib/sddmy/sddmy.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddmy/sddmy.hbc:6"
+      },
+      {
+        "path": "contrib/sddoci/sddoci.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddoci/sddoci.hbp:10"
+      },
+      {
+        "path": "contrib/sddodbc/sddodbc.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddodbc/sddodbc.hbp:7"
+      },
+      {
+        "path": "contrib/sddpg/sddpg.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddpg/sddpg.hbc:7"
+      },
+      {
+        "path": "contrib/sddsqlt3/sddsqlt3.hbp",
+        "state": "refused",
+        "counts": {
+          "discovered": 0,
+          "eligible": 0,
+          "selected": 0,
+          "attempted": 0,
+          "accepted": 0,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 0,
+          "ch_participations": 0
+        },
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddsqlt3/sddsqlt3.hbc:4"
+      },
+      {
+        "path": "contrib/xhb/xhb.hbp",
+        "state": "accepted",
+        "counts": {
+          "discovered": 42,
+          "eligible": 42,
+          "selected": 42,
+          "attempted": 42,
+          "accepted": 42,
+          "refused": 0,
+          "excluded": 0,
+          "reused": 0,
+          "ch_physical": 28,
+          "ch_participations": 97
+        },
+        "reason": null
+      }
+    ]
+  },
+  "offered": [
+    "hbct",
+    "hbtip",
+    "hbunix",
+    "hbssl",
+    "hbfship",
+    "hbxpp"
+  ],
+  "reserved": "contrib/hbblink/hbblink.hbp"
+}

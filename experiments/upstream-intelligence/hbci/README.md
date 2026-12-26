@@ -136,3 +136,10 @@ com impacto possível, expansões da regra nessa linha e decisões
 de chamada com trilha até a expansão. `--column` limita à coluna
 em bytes da definição. Compare dois perfis ou use `--snapshot` para
 repetir a consulta antes de uma edição.
+
+Use `--details` em `pp-origin` para ver o texto capturado e o
+resultado renderizado pelo PP. As linhas de texto têm limites
+explícitos. Para o lote HBP, use `index-projects --package caminho.hbc`
+uma vez por pacote oferecido. O hbmk2 decide quais HBCs são usados.
+Um perfil existente com outra lista de pacotes requer outra área de
+estado para comparar os planos.

@@ -1,9 +1,12 @@
 {
-  "contrib/hbtip/hbtip.hbp": "931b6a77bda190d4dc3ec10f52fbaf5fced0ca0d7a722c18f5f8294a2451db81",
-  "contrib/hbtip/hbtip.hbc": "9a2f55f837a70edce6791bbb830bef2e02ff7d4c646a4d759cba6f7df0cc1f45",
+  "contrib/hbct/hbct.hbp": "8516ed7e33c17734622dbeb7f8420b8b09b0d0487945363bcdb6e7fa9bf4c70a",
   "contrib/hbhttpd/hbhttpd.hbp": "1379b72ce8af93eb1f7a1328790472bcd6ed0aa88bc6498c20199aba0c0cf07b",
   "contrib/hbssl/hbssl.hbc": "403cc13535f16537535d2bfd6f21d970bd244737b645652d5d1b88672ac5841e",
+  "contrib/hbtip/hbtip.hbc": "9a2f55f837a70edce6791bbb830bef2e02ff7d4c646a4d759cba6f7df0cc1f45",
+  "contrib/hbtip/hbtip.hbp": "931b6a77bda190d4dc3ec10f52fbaf5fced0ca0d7a722c18f5f8294a2451db81",
   "contrib/hbunix/hbunix.hbc": "3e1f572d7aadd7f653cd5572a83b77ca353b8591ca65fa1c3916a17db57a90f6",
-  "utils/hbmk2/hbmk2.hbp": "73e0a7cd6f9927845dbf4e3844602af4bf23d41e9f0eaa67a9a20875650e2053",
-  "utils/hbi18n/hbi18n.hbp": "a5343f46a1bc92b6479ec8f65648d32ba265ed1d221681722382ed2d53719e15"
+  "contrib/xhb/xhb.hbc": "e7022401555d85f12ea04af78f8595ab3e13ae6e423c1e507f90e802a06553e6",
+  "contrib/xhb/xhb.hbp": "c833704803bafb2bf7f9879ff0da5c1251e3f4248ca98ba37eb6e689610ac0cc",
+  "utils/hbi18n/hbi18n.hbp": "a5343f46a1bc92b6479ec8f65648d32ba265ed1d221681722382ed2d53719e15",
+  "utils/hbmk2/hbmk2.hbp": "73e0a7cd6f9927845dbf4e3844602af4bf23d41e9f0eaa67a9a20875650e2053"
 }

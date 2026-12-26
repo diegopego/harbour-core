@@ -8,6 +8,7 @@ import re
 import sqlite3
 import stat
 import subprocess
+import tempfile
 from time import perf_counter
 from uuid import uuid4
 
@@ -96,6 +97,30 @@ def invoke(config, binary, products, run=None, events=None):
     elapsed = milliseconds(started)
     artifacts = {path.name: path.read_bytes() for path in sorted(products.iterdir())}
     return process, artifacts, argv, elapsed
+
+
+def verify_pragma_parity(folder, config, products, manifest):
+    build_data = json.loads((LAB / "build/build.json").read_text())
+    reference = build_data["binaries"]["reference"]
+    require(sha(Path(reference["path"]).read_bytes()) == reference["sha256"],
+            "compilador oficial de referência alterado")
+    destination = os.fsencode(folder / "products")
+    diagnostics = {key: (folder / key).read_bytes() for key in ("stdout", "stderr")}
+    require(all(sha(data) == manifest["diagnostics"][key] for key, data in diagnostics.items()),
+            "diagnósticos observados alterados durante teste de paridade")
+    expected = {key: data.replace(destination, b"$OUTPUT") for key, data in diagnostics.items()}
+    with tempfile.TemporaryDirectory(prefix="verify-gc-", dir=folder) as tmp:
+        for variant, binary in (("official", reference), ("observer_off", config["compiler"])):
+            output = Path(tmp) / variant
+            status, artifacts, _, _ = invoke(config, binary["path"], output)
+            candidate = {name: dict(sha256=sha(data), bytes=len(data)) for name, data in artifacts.items()}
+            require(status.returncode == manifest["status"], f"pragma de emissão sem paridade de status ({variant})")
+            require(candidate == products, f"pragma de emissão sem paridade de produtos ({variant})")
+            require(all(data.replace(os.fsencode(output), b"$OUTPUT") == expected[key]
+                        for key, data in (("stdout", status.stdout), ("stderr", status.stderr))),
+                    f"pragma de emissão sem paridade de diagnósticos ({variant})")
+    return dict(variants=["official", "observer_off", "observer_on"], products=products,
+                diagnostic_normalization="output_directory")
 
 
 def collect(area, config, sink=None):
@@ -221,6 +246,8 @@ def import_run(area, ticket, before_commit=None):
         persistence_start = perf_counter()
         declarations, references = facts["declarations"], facts["references"]
         dependencies, evidence, gaps = facts["dependencies"], facts["evidence"], facts["gaps"]
+        if evidence["emission_mode"]["directives"]:
+            evidence["emission_mode"]["parity"] = verify_pragma_parity(folder, config, products, manifest)
         if config["origin"] == "hbmk2_replay":
             evidence["compiler_invocation"] = dict(
                 origin="replay_validated", argv=manifest["argv"], cwd=config["cwd"],

@@ -182,6 +182,10 @@ def capture_plan(area, config, seen):
                 if re.match(r"^hbmk2(?:\[[^]]+\])?: Processing: ", line)]
         require(all(path in ledger for path in used), "receita: hbmk2 abriu HBC fora do conjunto revisado")
         document["processed_packages"] = [p for p in dict.fromkeys(used) if p.lower().endswith(".hbc")]
+        missing = re.findall(r"(?im)^hbmk2(?:\[[^]]+\])?: Warning: Cannot find ([^ ]+\.hbc)(?: \(|$)", combined)
+        if missing:
+            document["missing_packages"] = sorted(set(missing))
+            return {}, document, "ambiente: HBC não localizado pelo hbmk2: " + ", ".join(document["missing_packages"])
         if run.returncode or re.search(r"(?im)warning:.*(?:cannot|not found|missing)|error:|not found", combined):
             return {}, document, normalize(stderr or stdout)[:1100] or f"ambiente: hbmk2 encerrou com código {run.returncode}"
         lines = [line for line in stdout.splitlines() if line.startswith("(") and ") " in line]

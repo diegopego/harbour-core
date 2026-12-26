@@ -96,6 +96,7 @@ def parser():
                        help="excluir um projeto explicitamente")
     batch.add_argument("--hbmk2", help="executável hbmk2 confiável")
     batch.add_argument("--harbour-include", help="diretório de headers Harbour")
+    batch.add_argument("--package", action="append", default=[], help="oferecer HBC revisado à busca de cada plano")
     for action in ("index", "update"):
         index = actions.add_parser(action, help="Publicar snapshot reaproveitando gerações atuais")
         index.add_argument("--details", action="store_true", help="métricas por unidade e diagnósticos")
@@ -287,7 +288,7 @@ def index_projects(area, root, args):
             rows.append(dict(path=path, state="excluded", reason="exclusão explícita"))
             continue
         settings = SimpleNamespace(hbp=path, hbmk2=args.hbmk2, harbour_include=args.harbour_include,
-                                   package=[], make=None, file=[], directory=[], include=[], define=[],
+                                   package=args.package, make=None, file=[], directory=[], include=[], define=[],
                                    cwd=None, mode=None, profile=view, replace=False)
         try:
             with lock(area, writing=True, create=True):
@@ -305,6 +306,9 @@ def index_projects(area, root, args):
                 if args.harbour_include:
                     require(Path(config["hbmk"]["include"]) == Path(args.harbour_include).resolve(),
                             "perfil de lote existente usa outro diretório de headers")
+                if args.package:
+                    require(config["hbmk"]["packages"] == [str(Path(p).resolve()) for p in args.package],
+                            "perfil de lote existente usa outros HBCs; use uma área de estado independente")
                 answer = update(area, root, view, config, True)
             counts = answer["summary"]
             conflicts = [dict(unit=row["unit"], cause=row["cause"], reason=row["diagnostic"]) for row in answer["units"]

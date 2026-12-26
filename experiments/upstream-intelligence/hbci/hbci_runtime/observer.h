@@ -29,6 +29,8 @@ unsigned long up26_rule( const void * rule, PHB_PP_TOKEN match, const char * kin
 void up26_rule_end( const void * rule, const char * action, PHB_PP_TOKEN site );
 unsigned long up26_expand( const void * rule, PHB_PP_TOKEN match, const char * kind,
                            unsigned long trigger, int exact, int line );
+void up26_pp_preview( unsigned long expansion, const char * kind, unsigned int marker,
+                      unsigned int partition, const char * value );
 void up26_pp_clone( PHB_PP_TOKEN result, PHB_PP_TOKEN source );
 unsigned long up18_pp_origin( PHB_PP_TOKEN token );
 void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, unsigned long right, unsigned long expansion );

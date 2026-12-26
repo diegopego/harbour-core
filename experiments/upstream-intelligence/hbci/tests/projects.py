@@ -45,12 +45,12 @@ def open_hbp(path, profile, *args, root=CORE):
 def capture22():
     real = {}
     for lib, packages, expected in (("hbnf", [], 99),
-                                    ("hbtip", package("hbunix") + package("hbssl"), 17)):
+                                    ("hbtip", package("hbunix") + package("hbssl"), 18)):
         index = open_hbp(f"contrib/{lib}/{lib}.hbp", lib, *packages)
         assert index["summary"]["accepted"] == expected, index
         refusals = [(Path(r["unit"]).name, r["diagnostic"]) for r in index["units"]
                     if r["result"] == "recusada"]
-        assert refusals == ([("encqp.prg", "modalidade de emissão incompatível")] if lib == "hbtip" else [])
+        assert not refusals
         plan, = cli("builds", "--details", profile=lib)["rows"]
         plan = plan["payload"]
         unit = "contrib/hbnf/gcd.prg" if lib == "hbnf" else "contrib/hbtip/client.prg"
@@ -105,7 +105,7 @@ def libraries23():
         assert found["observed"] == 1 and found["rows"][0]["site"][1] == line, found
         choices[lib] = dict(summary=index["summary"], definition=found["rows"][0])
     missing = open_hbp("contrib/hbhttpd/hbhttpd.hbp", "httpd-no-ssl")
-    assert "Cannot find hbssl.hbc" in missing["refusal"], missing
+    assert "HBC não localizado pelo hbmk2: hbssl.hbc" in missing["refusal"], missing
     assert cli("packages", "--name", "hbssl", profile="hbhttpd")["observed"] == 1
 
     root = AREA / "consumer"
@@ -119,7 +119,7 @@ def libraries23():
     linux_packages = cli("packages", root=root, profile="tip")["rows"]
     assert {Path(row["file"]).name for row in linux_packages} == {"hbtip.hbc", "hbunix.hbc"}, linux_packages
     pp_gap = cli("callers", "--name", "ft_GCD", root=root, profile="app")
-    assert pp_gap["state"] == "current" and pp_gap["observed"] == 1 and pp_gap["rows"][0]["site"][1:] == [2, 6], pp_gap
+    assert pp_gap["state"] == "current" and pp_gap["observed"] == 1 and pp_gap["rows"][0]["site"][1:3] == [2, 6], pp_gap
     (root / "main.prg").write_text("PROCEDURE Main()\n   LOCAL nResult := ft_GCD( 6, 9 )\n   ? nResult\n   RETURN\n")
     assert cli("update", root=root, profile="app")["summary"]["collected"] == 1
     uses = cli("callers", "--name", "ft_GCD", root=root, profile="app")

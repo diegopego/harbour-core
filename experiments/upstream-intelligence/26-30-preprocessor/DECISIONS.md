@@ -28,3 +28,17 @@
   de mesma grafia se alternam. O header aberto indica impacto possível;
   a expansão e suas decisões de chamada indicam observação no snapshot.
   O percurso de origem requer o snapshot que forneceu a identidade.
+
+- Para verificar alterações de emissão, registrar o modo no callback
+  oficial de compilador do PP e exigir cadeia coerente até a emissão.
+  Se houver diretiva, comparar bytes de C, PPO e PPT e demais produtos
+  com o compilador oficial e a variante observadora desligada.
+  Normalizar apenas a pasta de saída em diagnósticos.
+- Suportar HBCs oferecidos explicitamente em lote por meio dos caminhos
+  de busca do hbmk2. O aviso oficial de busca ausente ganha categoria
+  de ambiente. Os novos casos complexos revisados são aceitos por
+  hash do descritor. O gate estrutural para descritores arbitrários
+  conserva o mesmo recorte. O hbmk2 avalia filtros, macros e precedência.
+- Registrar uma prévia da renderização oficial e dos marcadores
+  capturados na expansão. O percurso da origem física continua
+  separado da prévia e da decisão semântica.

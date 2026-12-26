@@ -1,0 +1,406 @@
+{
+  "coordinates": {
+    "sites": [
+      [
+        "$AREA/coordinates/lines.prg",
+        2,
+        17,
+        33,
+        38
+      ],
+      [
+        "$AREA/coordinates/lines.prg",
+        3,
+        9,
+        52,
+        57
+      ]
+    ],
+    "page_bytes": 1394,
+    "query_ms": 5.235,
+    "long_page": {
+      "observed": 240,
+      "returned": 7,
+      "next_offset": 7
+    },
+    "stripped_cr": {
+      "kind": "call",
+      "name": "PROBE",
+      "origin": null,
+      "owner": "e62a168df092:3:s21",
+      "position": "unavailable",
+      "site": null,
+      "symbol": 24,
+      "target": null,
+      "module": 3
+    },
+    "integrity": {
+      "version": "0.3.0",
+      "release": "900a1a824f0ebcaf0c4f9819",
+      "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "tools": {
+        "required": {
+          "gcc": {
+            "path": "/bin/gcc",
+            "version": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+            "sha256": "d32b775cee11c3940d0ae8ca0cac87a0ff7d0506792b036100172134e8c0337c"
+          },
+          "ld": {
+            "path": "/bin/ld",
+            "version": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+            "sha256": "41e1b3cc98a1248d89ed85d25eb2b89cc198e6b84827d4ca0d11c08c57a90426"
+          },
+          "bison": {
+            "path": "/bin/bison",
+            "version": "bison (GNU Bison) 3.8.2",
+            "sha256": "b67826f519b3bc9c6cc4fb50d03bf6c362ba3f202b32a553c7256a801f4c985e"
+          },
+          "patch": {
+            "path": "/bin/patch",
+            "version": "GNU patch 2.7.6",
+            "sha256": "fddc0deb3d3ddc0ab68670b10b1da2d32ff36d1218a214595ddb7f5a33a2ab86"
+          },
+          "git": {
+            "path": "/bin/git",
+            "version": "git version 2.43.0",
+            "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+          },
+          "make": {
+            "path": "/bin/make",
+            "version": "GNU Make 4.3",
+            "sha256": "d78b8f1d099fbcfb6f2f49ab87223b9b68fb3956642f92d6ec6de812e8afa965"
+          }
+        },
+        "optional": {
+          "clang": "/bin/clang",
+          "readelf": "/bin/readelf",
+          "ar": "/bin/ar",
+          "hbmk2": null,
+          "gprof": "/bin/gprof"
+        },
+        "python": "3.12.3",
+        "sqlite": "3.45.1"
+      },
+      "compilers": {
+        "reference": true,
+        "observed": true
+      },
+      "optional": {
+        "clang": "/usr/bin/clang",
+        "readelf": "/usr/bin/readelf",
+        "ar": "/usr/bin/ar",
+        "ld": "/usr/bin/ld",
+        "make": "/usr/bin/make",
+        "hbmk2": null,
+        "gcc": "/usr/bin/gcc"
+      },
+      "database": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      },
+      "hbmk2_checkout": null
+    }
+  },
+  "compare_clean": {
+    "equal": true,
+    "sha256": "5a4e0dab4423965ed84ec015ae6452923876f987098c6ee1841e6b058eee71e3",
+    "database_bytes": [
+      11370496,
+      11370496
+    ],
+    "long_query_ms": [
+      5.049,
+      4.808
+    ]
+  },
+  "real_rule": {
+    "module": "tests/clsicast.prg",
+    "call": {
+      "kind": "call",
+      "name": "__CLSLOCKDEF",
+      "origin": 6125,
+      "owner": "71c80d9b2cdf:1:s6169",
+      "position": "composite",
+      "site": null,
+      "symbol": 6184,
+      "target": null,
+      "module": 1
+    },
+    "path": [
+      {
+        "expansion": 6109,
+        "inputs": [
+          6084,
+          6067
+        ],
+        "kind": "command",
+        "node": 6125,
+        "module": 1,
+        "rule": 631,
+        "name": "CLASS",
+        "exact": true,
+        "rule_site": {
+          "bytes": "434c415353",
+          "column": 11,
+          "file": "$CORE/include/hbclass.ch",
+          "interval": [
+            9976,
+            9981
+          ],
+          "kind": "physical",
+          "line": 233
+        }
+      },
+      {
+        "inputs": [
+          598,
+          null
+        ],
+        "kind": "literal",
+        "node": 6084,
+        "module": 1
+      },
+      {
+        "bytes": "5f5f636c734c6f636b446566",
+        "column": 32,
+        "file": "$CORE/include/hbclass.ch",
+        "interval": [
+          10436,
+          10448
+        ],
+        "kind": "physical",
+        "line": 241,
+        "node": 598,
+        "module": 1
+      },
+      {
+        "expansion": 6066,
+        "inputs": [
+          6064,
+          6061
+        ],
+        "kind": "command",
+        "node": 6067,
+        "module": 1,
+        "rule": 2157,
+        "name": "CREATE",
+        "exact": true,
+        "rule_site": {
+          "bytes": "435245415445",
+          "column": 14,
+          "file": "$CORE/include/hbclass.ch",
+          "interval": [
+            27401,
+            27407
+          ],
+          "kind": "physical",
+          "line": 446
+        }
+      },
+      {
+        "inputs": [
+          2154,
+          null
+        ],
+        "kind": "literal",
+        "node": 6064,
+        "module": 1
+      },
+      {
+        "bytes": "434c415353",
+        "column": 55,
+        "file": "$CORE/include/hbclass.ch",
+        "interval": [
+          27442,
+          27447
+        ],
+        "kind": "physical",
+        "line": 446,
+        "node": 2154,
+        "module": 1
+      },
+      {
+        "bytes": "637265617465",
+        "column": 1,
+        "file": "$CORE/tests/clsicast.prg",
+        "interval": [
+          4577,
+          4583
+        ],
+        "kind": "physical",
+        "line": 134,
+        "node": 6061,
+        "module": 1
+      }
+    ],
+    "impact_counts": {
+      "include": 1,
+      "expansion": 4,
+      "call": 8
+    }
+  },
+  "mode": {
+    "encqp": {
+      "directives": [
+        {
+          "effective": 3,
+          "file": "$CORE/contrib/hbtip/encqp.prg",
+          "line": 47,
+          "previous": 0
+        }
+      ],
+      "initial": 0,
+      "observed": 3,
+      "parity": {
+        "diagnostic_normalization": "output_directory",
+        "products": {
+          "encqp.c": {
+            "bytes": 13265,
+            "sha256": "e8b2959503949f045793aa8341d2a5a61b7d3bb0deff4e5b98eebbc59538f795"
+          },
+          "encqp.ppo": {
+            "bytes": 3107,
+            "sha256": "cf9f2951055d5ab1963f4863e8c1ee8594b1367e8d88fa215acb61869e478ad8"
+          },
+          "encqp.ppt": {
+            "bytes": 14567,
+            "sha256": "7d0678f1684e587723f0347632e7fac31b006538d485fd5a970103f379922b5e"
+          }
+        },
+        "variants": [
+          "official",
+          "observer_off",
+          "observer_on"
+        ]
+      },
+      "requested": 0
+    },
+    "sequence": {
+      "directives": [
+        {
+          "effective": 3,
+          "file": "$AREA/mode/sequence.prg",
+          "line": 4,
+          "previous": 0
+        },
+        {
+          "effective": 0,
+          "file": "$AREA/mode/sequence.prg",
+          "line": 5,
+          "previous": 3
+        }
+      ],
+      "initial": 0,
+      "observed": 0,
+      "parity": {
+        "diagnostic_normalization": "output_directory",
+        "products": {
+          "sequence.c": {
+            "bytes": 791,
+            "sha256": "1ccde8f239490faceff98063f5d4c6758927cefaeee7e0e94fbdf1229627f479"
+          },
+          "sequence.ppo": {
+            "bytes": 37,
+            "sha256": "47c7f6412a6896fc10fcd70d2599f667beb72df2d6ce366c69cea1df2fe768d3"
+          },
+          "sequence.ppt": {
+            "bytes": 32,
+            "sha256": "04e444e702bfba20b474be7f1f4ced1b82174dcc8d575f4ddc95659a955503e5"
+          }
+        },
+        "variants": [
+          "official",
+          "observer_off",
+          "observer_on"
+        ]
+      },
+      "requested": 0
+    }
+  },
+  "parity": {
+    "combo.prg-gc0": {
+      "status": 0,
+      "products": {
+        "combo.ppt": {
+          "bytes": 279,
+          "sha256": "720cfe7f45d7fa5ba4c33d68dec0876d3710675ef738614957d15475a276808a"
+        },
+        "combo.ppo": {
+          "bytes": 135,
+          "sha256": "4f4eded5bcc14d3472dd1e3e2cc52dea15cf1e9c802d26e9a71bf070a125461c"
+        },
+        "combo.c": {
+          "bytes": 1150,
+          "sha256": "cfe200e47dca4c56dce398337d2adf2c9f8276117cb9604b5822431081aaf06b"
+        }
+      }
+    },
+    "combo.prg-gc3": {
+      "status": 0,
+      "products": {
+        "combo.ppt": {
+          "bytes": 279,
+          "sha256": "720cfe7f45d7fa5ba4c33d68dec0876d3710675ef738614957d15475a276808a"
+        },
+        "combo.ppo": {
+          "bytes": 135,
+          "sha256": "4f4eded5bcc14d3472dd1e3e2cc52dea15cf1e9c802d26e9a71bf070a125461c"
+        },
+        "combo.c": {
+          "bytes": 1576,
+          "sha256": "5e1099ed8ceb642a11fe715b3f39da96e44556dc7ef3d3dc29b9d9f867416aed"
+        }
+      }
+    },
+    "invalid.prg-gc3": {
+      "status": 1,
+      "products": {
+        "invalid.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "invalid.ppo": {
+          "bytes": 31,
+          "sha256": "0de15009c4a78acca4d195d7ec8ced6afa197c22d3b545080314d75e053f323a"
+        }
+      }
+    },
+    "clsicast.prg-gc3": {
+      "status": 0,
+      "products": {
+        "clsicast.c": {
+          "bytes": 56398,
+          "sha256": "3d3fd3055ac1f0de9c2b53f8b64d5369d16e3cab3cc351565561301af0e0588f"
+        },
+        "clsicast.ppt": {
+          "bytes": 49396,
+          "sha256": "e7ee4a7598a819a77432b7741c0f837e2a68b3a0382a3fa247f9dcc5eea86f1e"
+        },
+        "clsicast.ppo": {
+          "bytes": 9770,
+          "sha256": "4222b24f3736d685d51ba754174a568bf3c2984cdc47c4cf5ef3339a94bea4ae"
+        }
+      }
+    },
+    "fileread.prg-gc0": {
+      "status": 0,
+      "products": {
+        "fileread.c": {
+          "bytes": 12833,
+          "sha256": "b9c4d40709a435eae4736a574dcb89513c4127ff2f1d9203e65cad677ce4b7f8"
+        },
+        "fileread.ppo": {
+          "bytes": 7312,
+          "sha256": "fb635da689978250dde7c38aba0a691e1404f083bc5b4abe1ce74ce8247c94f8"
+        },
+        "fileread.ppt": {
+          "bytes": 60074,
+          "sha256": "fa2241ba9e66e7061136e2ef6d28f4b8866c807fe620651b3307ebaede2f3f4d"
+        }
+      }
+    }
+  },
+  "review_database_bytes": 82886656
+}

@@ -492,7 +492,19 @@
 @@ -47 +47 @@
 -#include "hbcomp.h"
 +#include "observer.h"
-@@ -407,0 +408,3 @@
+@@ -318,0 +319,8 @@
++            {
++               if( up17_enabled() )
++               {
++                  PHB_PP_STATE pp = HB_COMP_PARAM->pLex->pPP;
++                  up17_event( "pragma-gc\t%d\t%d\t%s\t%d",
++                              HB_COMP_PARAM->iGenCOutput, iValue,
++                              up17_hex( hb_pp_fileName( pp ) ), hb_pp_line( pp ) );
++               }
+@@ -319,0 +328 @@
++            }
+@@ -407,0 +417,4 @@
++      up17_event( "mode-initial\t%d", HB_COMP_PARAM->iGenCOutput );
 +      up17_event( "config\t%d\t%d\t%d\t%lu",
 +                  HB_COMP_PARAM->fSingleModule, HB_COMP_PARAM->iStartProc,
 +                  HB_COMP_PARAM->iSyntaxCheckOnly, ( unsigned long ) HB_COMP_PARAM->supported );
@@ -516,26 +528,26 @@
 +   up17_token_end( pToken );
 @@ -496,0 +502 @@
 +   up17_token_end( pToken );
-@@ -663,0 +670,4 @@
+@@ -663,0 +670,6 @@
++   HB_BOOL observedCR = HB_FALSE;
++
 +   s_up17_line_start = up17_enabled() && pState->pFile->file_in &&
 +                       ! pState->pFile->pLineBuf && hb_membufLen( pState->pBuffer ) == 0 ?
 +                       ftell( pState->pFile->file_in ) : -1;
 +
-@@ -702,0 +713,2 @@
+@@ -686,0 +699,3 @@
++      if( observedCR && ch != '\r' && ch != '\n' && ch != '\x1a' )
++         s_up17_line_start = -1;
++      observedCR = ch == '\r';
+@@ -702,0 +718,2 @@
 +            {
 +               s_up17_line_start = -1;
-@@ -704,2 +716,5 @@
--         }
--      }
+@@ -703,0 +721 @@
 +            }
-+         }
-+      }
-+      else
-+         s_up17_line_start = -1;
-@@ -1357,0 +1373,2 @@
+@@ -1357,0 +1376,2 @@
 +               {
 +                  PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
-@@ -1358,0 +1376,10 @@
+@@ -1358,0 +1379,10 @@
 +                  if( s_up17_line_start >= 0 )
 +                  {
 +                     PHB_PP_TOKEN keyword = *slot;
@@ -546,9 +558,9 @@
 +                                pBuffer, n );
 +                  }
 +               }
-@@ -1490,0 +1518 @@
+@@ -1490,0 +1521 @@
 +               PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
-@@ -1494,0 +1523,11 @@
+@@ -1494,0 +1526,11 @@
 +               if( s_up17_line_start >= 0 &&
 +                   ( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_LEFT_CB ||
 +                     ( *pBuffer == '?' && ( n == 1 || ( n == 2 && pBuffer[ 1 ] == '?' ) ) ) ) )
@@ -560,47 +572,59 @@
 +                             s_up17_line_start + ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
 +                             pBuffer, n );
 +               }
-@@ -1808,0 +1848 @@
+@@ -1497,0 +1540 @@
++               PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
+@@ -1498,0 +1542,9 @@
++               if( s_up17_line_start >= 0 && ch == '?' )
++               {
++                  PHB_PP_TOKEN trigger = *slot;
++                  if( HB_PP_TOKEN_ISEOC( trigger ) )
++                     trigger = trigger->pNext;
++                  up17_site( trigger, pState->pFile->file_in,
++                             s_up17_line_start + ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
++                             pBuffer, n );
++               }
+@@ -1808,0 +1861 @@
 +   up26_rule_end( pRule, "release", NULL );
-@@ -1901,0 +1942,2 @@
+@@ -1901,0 +1955,2 @@
 +      up26_rule( pRule, pRule->pMatch, "define", "preexisting" );
 +      up26_rule_end( pRule, "replace", pMatch );
-@@ -1920,0 +1963 @@
+@@ -1920,0 +1976 @@
 +   up26_rule( pRule, pRule->pMatch, "define", "install" );
-@@ -1933,0 +1977,2 @@
+@@ -1933,0 +1990,2 @@
 +         up26_rule( pRule, pRule->pMatch, "define", "preexisting" );
 +         up26_rule_end( pRule, "remove", pToken );
-@@ -1951,0 +1997,2 @@
+@@ -1951,0 +2010,2 @@
 +   FILE * parent = pfNested && pState->pFile ? pState->pFile->file_in : NULL;
 +   int line = parent ? pState->pFile->iCurrentLine : 0;
-@@ -1979 +2026 @@
+@@ -1979 +2039 @@
 -               file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
 +               file_in = up17_open( szFileName, fBinary ? "rb" : "r", parent, line );
-@@ -2000 +2047 @@
+@@ -2000 +2060 @@
 -                  file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
 +                  file_in = up17_open( szFileName, fBinary ? "rb" : "r", parent, line );
-@@ -2022 +2069 @@
+@@ -2022 +2082 @@
 -                  file_in = hb_fopen( szFileNameBuf, fBinary ? "rb" : "r" );
 +                  file_in = up17_open( szFileNameBuf, fBinary ? "rb" : "r", parent, line );
-@@ -2057,0 +2105 @@
+@@ -2057,0 +2118 @@
 +   up17_file( file_in, szFileName, parent, line );
-@@ -2084,0 +2133 @@
+@@ -2084,0 +2146 @@
 +      up17_close( pFile->file_in );
-@@ -3403,0 +3453,2 @@
+@@ -3403,0 +3466,2 @@
 +            up26_rule( pRule, pRule->pMatch, fCommand ? "command" : "translate", "preexisting" );
 +            up26_rule_end( pRule, "remove", pMatch );
-@@ -3610,0 +3662 @@
+@@ -3610,0 +3675 @@
 +            up26_rule( pRule, pRule->pMatch, fCommand ? "command" : "translate", "install" );
-@@ -4143,0 +4196 @@
+@@ -4143,0 +4209 @@
 +               up26_pp_clone( *pResultPtr, pToken );
-@@ -4192,0 +4246 @@
+@@ -4192,0 +4259 @@
 +               up26_pp_clone( *pResultPtr, pToken );
-@@ -4265,0 +4320 @@
+@@ -4265,0 +4333 @@
 +               up26_pp_clone( *pResultPtr, pToken );
-@@ -4399,0 +4455,2 @@
+@@ -4399,0 +4468,2 @@
 +         if( HB_PP_TOKEN_TYPE( pResultPattern->type ) == HB_PP_TOKEN_KEYWORD )
 +            up18_pp_step( *pResultPtr, "literal", up18_pp_origin( pResultPattern ), 0, 0 );
-@@ -4438,0 +4496,13 @@
+@@ -4438,0 +4509,37 @@
 +   if( up17_enabled() )
 +   {
 +      PHB_PP_TOKEN token;
@@ -608,17 +632,41 @@
 +      unsigned long expansion = up26_expand( pRule, pRule->pMatch, szType, trigger,
 +               HB_PP_CMP_MODE( pRule->mode ) == HB_PP_CMP_STD,
 +               pState->pFile ? pState->pFile->iCurrentLine : 0 );
++      PHB_MEM_BUFFER preview = hb_membufNew();
++      unsigned int marker, count = 0;
++      up26_pp_preview( expansion, "matched", 0, 0,
++                       hb_pp_tokenListStr( pSource, pRule->pNextExpr, HB_TRUE,
++                                           preview, HB_TRUE, HB_FALSE ) );
++      up26_pp_preview( expansion, "result", 0, 0,
++                       hb_pp_tokenListStr( pFinalResult, *pResultPtr, HB_TRUE,
++                                           preview, HB_TRUE, HB_FALSE ) );
++      for( marker = 0; marker < pRule->markers; ++marker )
++      {
++         PHB_PP_RESULT capture = pRule->pMarkers[ marker ].pResult;
++         unsigned int partition = 0;
++         for( ; capture; capture = capture->pNext )
++         {
++            ++count;
++            ++partition;
++            if( count <= 16 )
++               up26_pp_preview( expansion, "capture", marker + 1, partition,
++                                hb_pp_tokenListStr( capture->pFirstToken, capture->pNextExpr,
++                                                    HB_TRUE, preview, HB_TRUE, HB_FALSE ) );
++         }
++      }
++      up17_event( "pp-capture-count\t%lu\t%u", expansion, count );
++      hb_membufFree( preview );
 +      for( token = pFinalResult; token; token = token->pNext )
 +      {
 +         if( HB_PP_TOKEN_TYPE( token->type ) == HB_PP_TOKEN_KEYWORD || up18_pp_origin( token ) )
 +            up18_pp_step( token, szType, up18_pp_origin( token ), trigger, expansion );
 +      }
 +   }
-@@ -4713,0 +4784 @@
+@@ -4713,0 +4821 @@
 +         unsigned long left = up18_pp_origin( pToken ), right = up18_pp_origin( pNext );
-@@ -4729,0 +4801 @@
+@@ -4729,0 +4838 @@
 +         up18_pp_step( pToken, "join", left, right, 0 );
-@@ -5670,0 +5743,7 @@
+@@ -5670,0 +5780,7 @@
 +   if( up17_enabled() )
 +   {
 +      HB_PATHNAMES * path;

@@ -1,4 +1,4 @@
-# Contrato JSON do hbci 0.2
+# Contrato JSON do hbci 0.3
 
 Uma execução normal emite um objeto JSON. Sucesso de operação usa código
 0, inclusive abstenção, ambiguidade, snapshot antigo, consulta vazia e
@@ -91,3 +91,29 @@ Os resumos de indexação registram `attempted` para coletas tentadas,
 geração–CH. `processed` inclui receitas submetidas à avaliação,
 inclusive reaproveitadas. Uma recusa anterior à seleção aparece
 no nível do projeto.
+
+## Pré-processador
+
+| Consulta | Unidade observada |
+| --- | --- |
+| `includes` | Cadeia mais curta por caminho e geração. Com `--all`, cada tentativa e abertura, em ordem. A linha pertence à inclusão observada pelo PP. |
+| `rules` | Instância de regra instalada ou encontrada, selecionada, substituída, removida ou descartada. `preexisting` registra regra disponível quando vista pela primeira vez. |
+| `pp-calls` | Evento nativo de chamada ou referência com origem indireta. Limites de origem ficam em `position`. `target` só é preenchido quando o compilador associa a rotina ao símbolo. |
+| `pp-origin` | Nós do percurso com `node` e `inputs` da geração. Fixe o snapshot ao usar o número de `origin`. `--details` inclui trechos renderizados pelo PP. |
+| `pp-impact` | Aberturas do CH (`impact=possible`), expansões da definição selecionada e decisões de chamada correspondentes (`impact=observed`). |
+
+A posição da definição na trilha tem linha e coluna em bytes, base 1.
+A identidade do nó e a identidade da regra só têm sentido no
+`module` do snapshot. O grafo aponta para o primeiro token observado
+do gatilho e para componentes de identificadores. O renderizado oficial
+dos marcadores tem até 256 bytes por trecho e 16 capturas por expansão.
+`truncated` e `capture_total` registram os limites do recorte. Texto
+renderizado representa o PP e pode normalizar a grafia ou o espaço.
+Snapshots existentes sem esses eventos continuam consultáveis e
+podem informar proveniência indisponível.
+
+Em `explain --details`, `emission_mode` registra o modo C solicitado,
+o inicial, as transições aceitas do fonte e o modo observado na emissão.
+Havendo diretiva, a geração só é publicada após comparar os produtos
+com o compilador oficial e o observador desligado. Os diagnósticos são
+comparados após normalizar o diretório de saída de cada invocação.

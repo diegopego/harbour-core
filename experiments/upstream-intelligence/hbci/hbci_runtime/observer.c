@@ -353,6 +353,19 @@ unsigned long up26_expand( const void * rule, PHB_PP_TOKEN match, const char * k
    return 0;
 }
 
+void up26_pp_preview( unsigned long expansion, const char * kind, unsigned int marker,
+                      unsigned int partition, const char * value )
+{
+   if( expansion && up17_enabled() )
+   {
+      char encoded[ 513 ];
+      size_t length = strlen( value );
+      hex( encoded, value, length > 256 ? 256 : length );
+      up17_event( "pp-preview\t%lu\t%s\t%u\t%u\t%zu\t%s",
+                  expansion, kind, marker, partition, length, encoded );
+   }
+}
+
 unsigned long up17_token( PHB_PP_TOKEN token, const char * name )
 {
    if( up17_enabled() )

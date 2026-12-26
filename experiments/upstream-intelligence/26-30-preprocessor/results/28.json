@@ -3,7 +3,7 @@
     "28": {
       "physical": [
         {
-          "id": "afce843031e1:1:dad21aee34480a0b3c5e",
+          "id": "30cf6a4478dd:1:80f0fdbb738ab76f0ea1",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -14,12 +14,12 @@
             59,
             65
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:e4162b7b120452b50bae",
+          "id": "30cf6a4478dd:1:3cb13fd2eea2a6750440",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -30,12 +30,12 @@
             96,
             102
           ],
-          "owner": "afce843031e1:1:s78",
+          "owner": "30cf6a4478dd:1:s78",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:1b8392d4aa2ae4ce9b42",
+          "id": "30cf6a4478dd:1:8c2fec2d3ee55ffb6217",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -46,12 +46,12 @@
             118,
             124
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:77fc31981ce28c7c3d1a",
+          "id": "30cf6a4478dd:1:a8d56fda3db893491f4a",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -62,12 +62,12 @@
             139,
             145
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:59f275770b79b885aac2",
+          "id": "30cf6a4478dd:1:73ac7ba21b58047cdd84",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -78,12 +78,12 @@
             171,
             177
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:08d5e10f54e91a1a6b47",
+          "id": "30cf6a4478dd:1:881f144d2a5b131e5ff0",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -94,12 +94,12 @@
             202,
             208
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:2d7e29cd54f85240aabd",
+          "id": "30cf6a4478dd:1:3d501ea4e7beed2d09d0",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -110,12 +110,12 @@
             257,
             263
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         },
         {
-          "id": "afce843031e1:1:bc2c60ae9bc99cb21b9d",
+          "id": "30cf6a4478dd:1:2eab6d8e42e2a90a2f45",
           "module": 1,
           "name": "FT_GCD",
           "kind": "call",
@@ -126,7 +126,7 @@
             333,
             339
           ],
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "state": "external_unresolved",
           "conclusion": "external_unresolved"
         }
@@ -135,8 +135,8 @@
         {
           "kind": "call",
           "name": "FT_GCD",
-          "origin": 85,
-          "owner": "afce843031e1:1:s57",
+          "origin": 86,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "captured",
           "site": {
             "column": 6,
@@ -152,8 +152,8 @@
         {
           "kind": "call",
           "name": "FT_GCD",
-          "origin": 108,
-          "owner": "afce843031e1:1:s57",
+          "origin": 109,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "captured",
           "site": {
             "column": 15,
@@ -169,19 +169,8 @@
         {
           "kind": "call",
           "name": "FT_GCD",
-          "origin": 120,
-          "owner": "afce843031e1:1:s57",
-          "position": "multiple",
-          "site": null,
-          "symbol": 66,
-          "target": null,
-          "module": 1
-        },
-        {
-          "kind": "call",
-          "name": "FT_GCD",
           "origin": 121,
-          "owner": "afce843031e1:1:s57",
+          "owner": "30cf6a4478dd:1:s57",
           "position": "multiple",
           "site": null,
           "symbol": 66,
@@ -191,8 +180,19 @@
         {
           "kind": "call",
           "name": "FT_GCD",
-          "origin": 134,
-          "owner": "afce843031e1:1:s57",
+          "origin": 122,
+          "owner": "30cf6a4478dd:1:s57",
+          "position": "multiple",
+          "site": null,
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 135,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "captured",
           "site": {
             "column": 13,
@@ -210,49 +210,117 @@
         {
           "kind": "call",
           "name": "QOUT",
-          "origin": 84,
-          "owner": "afce843031e1:1:s57",
+          "origin": 85,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "composite",
           "site": null,
-          "symbol": 90,
+          "symbol": 91,
           "target": null,
           "module": 1
         },
         {
           "kind": "call",
           "name": "QOUT",
-          "origin": 107,
-          "owner": "afce843031e1:1:s57",
+          "origin": 108,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "composite",
           "site": null,
-          "symbol": 90,
+          "symbol": 91,
           "target": null,
           "module": 1
         },
         {
           "kind": "call",
           "name": "QOUT",
-          "origin": 119,
-          "owner": "afce843031e1:1:s57",
+          "origin": 120,
+          "owner": "30cf6a4478dd:1:s57",
           "position": "composite",
           "site": null,
-          "symbol": 90,
+          "symbol": 91,
           "target": null,
           "module": 1
+        }
+      ],
+      "output_origin": [
+        {
+          "expansion": 84,
+          "inputs": [
+            81,
+            79
+          ],
+          "kind": "command",
+          "node": 85,
+          "module": 1,
+          "rule": 83,
+          "name": "?",
+          "exact": false,
+          "rule_site": null
+        },
+        {
+          "inputs": [
+            null,
+            null
+          ],
+          "kind": "literal",
+          "node": 81,
+          "module": 1
+        },
+        {
+          "bytes": "3f",
+          "column": 4,
+          "file": "$AREA/expansions/mixed.prg",
+          "interval": [
+            116,
+            117
+          ],
+          "kind": "physical",
+          "line": 5,
+          "node": 79,
+          "module": 1
+        },
+        {
+          "bytes": 16,
+          "capture_total": 1,
+          "kind": "matched",
+          "marker": null,
+          "partition": null,
+          "text": "? ft_GCD( 6, 9 )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
+        },
+        {
+          "bytes": 22,
+          "kind": "result",
+          "marker": null,
+          "partition": null,
+          "text": "QOut( ft_GCD( 6, 9 ) )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
+        },
+        {
+          "bytes": 14,
+          "kind": "capture",
+          "marker": 1,
+          "partition": 1,
+          "text": "ft_GCD( 6, 9 )",
+          "truncated": false,
+          "module": 1,
+          "expansion": 84
         }
       ],
       "composed": {
         "kind": "call",
         "name": "GENERATEDCALL",
-        "origin": 155,
-        "owner": "afce843031e1:1:s57",
+        "origin": 156,
+        "owner": "30cf6a4478dd:1:s57",
         "position": "composite",
         "site": null,
-        "symbol": 160,
-        "target": "afce843031e1:1:s179",
+        "symbol": 161,
+        "target": "30cf6a4478dd:1:s180",
         "module": 1
       }
     }
-  },
-  "database_bytes": 229376
+  }
 }

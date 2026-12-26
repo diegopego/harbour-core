@@ -1,0 +1,223 @@
+{
+  "contrib/hbmlzo/hbmlzo.hbp": {
+    "summary": {
+      "symbols": 0,
+      "functions_and_scopes": 0,
+      "references": 0,
+      "relations": 0,
+      "captures": 0,
+      "dependencies": 0,
+      "discovered": 0,
+      "eligible": 0,
+      "selected": 0,
+      "excluded": 0,
+      "project_refusal": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8",
+      "ch_physical": 0,
+      "ch_participations": 0,
+      "attempted": 0,
+      "accepted": 0,
+      "refused": 0,
+      "reused": 0,
+      "processed": 0,
+      "collected": 0
+    },
+    "refusal": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8"
+  },
+  "utils/hbtest/rt_class.prg": {
+    "summary": {
+      "symbols": 30,
+      "functions_and_scopes": 943,
+      "references": 91,
+      "relations": 359,
+      "captures": 859,
+      "dependencies": 6,
+      "discovered": 1,
+      "eligible": 1,
+      "selected": 1,
+      "excluded": 0,
+      "ch_physical": 5,
+      "ch_participations": 5,
+      "attempted": 1,
+      "accepted": 1,
+      "refused": 0,
+      "reused": 0,
+      "processed": 1,
+      "collected": 1
+    },
+    "units": [
+      {
+        "unit": "$CORE/utils/hbtest/rt_class.prg",
+        "result": "coletada",
+        "collect_ms": 32.377,
+        "import_ms": 335.293,
+        "decode_ms": 274.626,
+        "persist_ms": 57.702,
+        "counts": {
+          "declarations": 30,
+          "references": 91,
+          "scopes": 943,
+          "calls": 359,
+          "captures": 859,
+          "dependencies": 6,
+          "attempts": 2
+        },
+        "stream_bytes": 2444031
+      }
+    ],
+    "headers": [
+      {
+        "entry": 19,
+        "file": "$CORE/utils/hbtest/rt_main.ch",
+        "kind": "open",
+        "line": 47,
+        "parent": 16,
+        "module": 1,
+        "ordinal": 2,
+        "chain": [
+          "$CORE/utils/hbtest/rt_class.prg",
+          "$CORE/utils/hbtest/rt_main.ch"
+        ]
+      },
+      {
+        "entry": 58,
+        "file": "$CORE/utils/hbtest/rt_vars.ch",
+        "kind": "open",
+        "line": 50,
+        "parent": 16,
+        "module": 1,
+        "ordinal": 3,
+        "chain": [
+          "$CORE/utils/hbtest/rt_class.prg",
+          "$CORE/utils/hbtest/rt_vars.ch"
+        ]
+      },
+      {
+        "entry": 232,
+        "file": "$CORE/include/hbclass.ch",
+        "kind": "open",
+        "line": 53,
+        "parent": 16,
+        "module": 1,
+        "ordinal": 5,
+        "chain": [
+          "$CORE/utils/hbtest/rt_class.prg",
+          "$CORE/include/hbclass.ch"
+        ]
+      }
+    ]
+  },
+  "tests/clsicast.prg": {
+    "summary": {
+      "symbols": 3,
+      "functions_and_scopes": 6,
+      "references": 47,
+      "relations": 28,
+      "captures": 0,
+      "dependencies": 3,
+      "discovered": 1,
+      "eligible": 1,
+      "selected": 1,
+      "excluded": 0,
+      "ch_physical": 2,
+      "ch_participations": 2,
+      "attempted": 1,
+      "accepted": 1,
+      "refused": 0,
+      "reused": 0,
+      "processed": 1,
+      "collected": 1
+    },
+    "units": [
+      {
+        "unit": "$CORE/tests/clsicast.prg",
+        "result": "coletada",
+        "collect_ms": 7.232,
+        "import_ms": 59.473,
+        "decode_ms": 47.791,
+        "persist_ms": 10.92,
+        "counts": {
+          "declarations": 3,
+          "references": 47,
+          "scopes": 6,
+          "calls": 28,
+          "captures": 0,
+          "dependencies": 3,
+          "attempts": 2
+        },
+        "stream_bytes": 476397
+      }
+    ],
+    "headers": [
+      {
+        "entry": 33,
+        "file": "$CORE/include/hbclass.ch",
+        "kind": "open",
+        "line": 12,
+        "parent": 16,
+        "module": 2,
+        "ordinal": 3,
+        "chain": [
+          "$CORE/tests/clsicast.prg",
+          "$CORE/include/hbclass.ch"
+        ]
+      },
+      {
+        "entry": 40,
+        "file": "$CORE/include/hboo.ch",
+        "kind": "open",
+        "line": 54,
+        "parent": 33,
+        "module": 2,
+        "ordinal": 5,
+        "chain": [
+          "$CORE/tests/clsicast.prg",
+          "$CORE/include/hbclass.ch",
+          "$CORE/include/hboo.ch"
+        ]
+      }
+    ]
+  },
+  "contrib/hbct/showtime.prg": {
+    "summary": {
+      "symbols": 7,
+      "functions_and_scopes": 3,
+      "references": 15,
+      "relations": 6,
+      "captures": 6,
+      "dependencies": 1,
+      "discovered": 1,
+      "eligible": 1,
+      "selected": 1,
+      "excluded": 0,
+      "ch_physical": 0,
+      "ch_participations": 0,
+      "attempted": 1,
+      "accepted": 1,
+      "refused": 0,
+      "reused": 0,
+      "processed": 1,
+      "collected": 1
+    },
+    "units": [
+      {
+        "unit": "$CORE/contrib/hbct/showtime.prg",
+        "result": "coletada",
+        "collect_ms": 1.179,
+        "import_ms": 6.77,
+        "decode_ms": 1.347,
+        "persist_ms": 4.991,
+        "counts": {
+          "declarations": 7,
+          "references": 15,
+          "scopes": 3,
+          "calls": 6,
+          "captures": 6,
+          "dependencies": 1,
+          "attempts": 0
+        },
+        "stream_bytes": 12265
+      }
+    ],
+    "headers": []
+  }
+}

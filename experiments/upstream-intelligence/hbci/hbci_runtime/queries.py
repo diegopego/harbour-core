@@ -187,18 +187,24 @@ def rule_index(timeline):
     return rules, expansions
 
 
-def origin_rows(db, members, start):
+def origin_rows(db, members, start, details):
     for generation, evidence in provenance_rows(db, members):
         graph = evidence["origin_graph"]
         rules, expansions = rule_index(evidence.get("rule_timeline", []))
+        expanded = set()
         for identity, node in graph_nodes(graph, start):
             row = dict(node, node=identity, module=generation)
             if "expansion" in node:
                 expansion = expansions[node["expansion"]]
+                expanded.add(node["expansion"])
                 rule = rules[expansion["rule"]]
                 row.update(rule=rule["rule"], name=rule["name"], exact=expansion["exact"],
                            rule_site=graph.get(str(rule["origin"])))
             yield row
+        if details:
+            for expansion in sorted(expanded):
+                for preview in evidence.get("pp_previews", {}).get(str(expansion), []):
+                    yield dict(preview, module=generation, expansion=expansion)
 
 
 def pp_impact_rows(db, ns, root, members, args):
@@ -367,7 +373,7 @@ def query(area, root, view, config, args):
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
         elif action == "pp-origin":
-            rows = origin_rows(db, picked, args.node)
+            rows = origin_rows(db, picked, args.node, args.details)
         elif action == "pp-impact":
             rows = pp_impact_rows(db, ns, root, picked, args)
         elif action == "pp-calls":

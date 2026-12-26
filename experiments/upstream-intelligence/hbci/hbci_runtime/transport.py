@@ -48,11 +48,12 @@ def decode(payload, run, recipe, status):
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
-    openings, timeline = [], []
+    openings, timeline, initial_modes, mode_changes = [], [], [], []
     rules, active_rules, expansions = {}, set(), {}
+    previews = {}
     widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
-              "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5,
-              "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
+              "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5, "pp-preview": 6, "pp-capture-count": 2,
+              "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
 
@@ -108,6 +109,15 @@ def decode(payload, run, recipe, status):
             defines.append([text(fields[0]), text(fields[1])])
         elif kind == "config":
             configs.append(list(map(int, fields)))
+        elif kind == "mode-initial":
+            initial_modes.append(int(fields[0]))
+        elif kind == "pragma-gc":
+            previous, effective, line = int(fields[0]), int(fields[1]), int(fields[3])
+            path = absolute(recipe["cwd"], text(fields[2]))
+            require(effective in range(4) and line > 0 and
+                    any(doc["path"] == path and not doc["closed"] for doc in documents.values()),
+                    "pragma de emissão sem contexto de fonte observado")
+            mode_changes.append(dict(file=path, line=line, previous=previous, effective=effective))
         elif kind == "module":
             modules.append(absolute(recipe["cwd"], text(fields[0])))
         elif kind == "pp-rule":
@@ -136,6 +146,24 @@ def decode(payload, run, recipe, status):
             expansions[event] = dict(expansion=event, rule=rule, action="expand", origin=site or None,
                                     exact=bool(exact), compiler_line=line or None)
             timeline.append(expansions[event])
+        elif kind == "pp-preview":
+            expansion, label, marker, partition, length, value = fields
+            expansion, marker, partition, length = map(int, (expansion, marker, partition, length))
+            raw_value = bytes.fromhex(value)
+            require(expansion in expansions and length >= 0 and len(raw_value) == min(256, length) and
+                    ((label == "capture" and marker > 0 and partition > 0) or
+                     (label in ("matched", "result") and marker == partition == 0)),
+                    "prévia de expansão incompatível")
+            previews.setdefault(expansion, []).append(dict(kind=label, marker=marker or None,
+                partition=partition or None, text=raw_value.decode("utf-8", errors="backslashreplace"),
+                bytes=length, truncated=len(raw_value) < length))
+        elif kind == "pp-capture-count":
+            expansion, total = map(int, fields)
+            records = previews.get(expansion, [])
+            require([record["kind"] for record in records[:2]] == ["matched", "result"] and total >= 0 and
+                    len(records) == min(total, 16) + 2 and all(record["kind"] == "capture" for record in records[2:]),
+                    "contagem de marcadores incompatível")
+            records[0]["capture_total"] = total
         elif kind == "pp-leaf":
             entry, file_id, offset = new(fields[0]), int(fields[1]), int(fields[2])
             raw_bytes = bytes.fromhex(fields[3])
@@ -312,7 +340,12 @@ def decode(payload, run, recipe, status):
     require(not (live or open_owners or open_vars or open_captures or active_rules or
                  any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
     require(status == 0 and reports == [[0, 0]], "compilação inválida")
-    require(emissions == [[0, recipe["mode"]]], "modalidade de emissão incompatível")
+    mode = recipe["mode"]
+    require(initial_modes == [mode], "modalidade C solicitada difere da configuração inicial")
+    for transition in mode_changes:
+        require(transition["previous"] == mode, "transição de modalidade C incompatível")
+        mode = transition["effective"]
+    require(emissions == [[0, mode]], "modalidade de emissão sem transição comprovada")
     require(len(configs) == 1 and configs[0][:3] == recipe.get("effective_config", [1, 1, 0]), "opções efetivas incompatíveis")
     require([os.path.normpath(path) for path in include_paths] == recipe["includes"],
             "ordem efetiva de includes incompatível")
@@ -551,6 +584,8 @@ def decode(payload, run, recipe, status):
                     defines=defines, config=configs[0], standard="regras padrão embutidas", attempts=misses,
                     gaps=dict(gaps), outside_scopes=dict(sum(outside.values(), Counter())))
     evidence["openings"] = openings
+    evidence["emission_mode"] = dict(requested=recipe["mode"], initial=initial_modes[0],
+                                     directives=mode_changes, observed=mode)
     evidence["symbols"] = symbols
     for message in messages:
         token = message.pop("token")
@@ -569,6 +604,7 @@ def decode(payload, run, recipe, status):
     evidence["incomplete_origins"] = incomplete
     evidence["rule_timeline"] = timeline
     evidence["pp_calls"] = pp_calls
+    evidence["pp_previews"] = previews
     roots.update(event["origin"] for event in timeline if event["origin"])
     needed = {}
     while roots:
