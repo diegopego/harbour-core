@@ -16,7 +16,7 @@ from transport import require
 
 PATH = r"[A-Za-z0-9_./+-]+"
 NAME = r"[A-Za-z_][A-Za-z0-9_]*(?:=[A-Za-z0-9_]+)?"
-PRG_OPTION = rf"(?:-[dD]{NAME}|-q[012]?|-w[0-3]?|-es[012]|-kmo|-l|-u|-gc[03]|-i-)"
+PRG_OPTION = rf"(?:-[dD]{NAME}|-q[012]?|-w[0-3]?|-es[012]|-kmo|-l|-u|-gc[0-3]|-i-)"
 INPUTS = {".prg", ".ch", ".hbx", ".h", ".c", ".cpp", ".rc", ".po"}
 DESCRIPTORS = {".hbc", ".hbm"}
 REVIEWED = {Path(p).name: revision for p, revision in
@@ -118,6 +118,77 @@ def inspect(config):
                                      if Path(p).exists()])
 
 
+def native_commands(trace, normalize):
+    """Record official argv by phase without evaluating the shell trace."""
+    phases = {
+        "C/C++ compiler command": "compile",
+        "Linker command": "link",
+        "Lib command": "archive",
+        "Dynamic lib link command": "shared_link",
+    }
+    commands = []
+    lines = trace.splitlines()
+    for index, line in enumerate(lines[:-1]):
+        match = re.fullmatch(r"hbmk2(?:\[[^]]+\])?: (.+?)(?: job #\d+)?:", line)
+        if match and match[1] in phases:
+            try:
+                argv = list(map(normalize, shlex.split(lines[index + 1])))
+            except ValueError:
+                commands.append(dict(phase=phases[match[1]], state="unparsed", raw=normalize(lines[index + 1])))
+            else:
+                commands.append(dict(phase=phases[match[1]], argv=argv,
+                                     state="response_required" if any(a.startswith("@") for a in argv)
+                                     else "traceonly"))
+    return commands
+
+
+def native_replay(plan):
+    """Project the reviewed Linux/GCC compiler input subset from trace-only argv."""
+    sources, options = [], []
+    workspace = Path(plan["cwd"])
+    capture = Path("/$CAPTURE/work")
+    compile_steps = [step for step in plan.get("native_commands", ()) if step["phase"] == "compile"]
+    require(compile_steps, "plano hbmk2 sem compilação C; execute hbci update")
+    for step in compile_steps:
+        argv = step.get("argv", [])
+        require(step["state"] == "traceonly" and argv[:2] == ["gcc", "-c"],
+                "replay nativo exige invocação GCC direta sem arquivo de resposta")
+        flags = []
+        for arg in argv[2:]:
+            if re.fullmatch(r"-O[0-3s]|-W|-Wall|-pipe", arg):
+                flags.append(arg)
+            elif re.fullmatch(r"-I/[A-Za-z0-9_./+-]+", arg):
+                flags.append(arg)
+            elif not arg.startswith("-") and Path(arg).suffix == ".c":
+                path = Path(arg)
+                if not path.is_absolute():
+                    path = Path(os.path.normpath(capture / path))
+                    # A path that escapes the staging root cannot be reconstructed
+                    # without knowing the temporary overlay layout.
+                    require(path.is_relative_to(capture), "entrada C relativa fora da área do plano")
+                if not str(path).startswith(("/$CAPTURE/", "$CAPTURE/")):
+                    require(path.is_relative_to(workspace), "entrada C fora do HBP revisado")
+                    sources.append(path)
+            else:
+                raise ValueError(f"opção C fora do replay hbmk2: {arg}")
+        options.append(tuple(flags))
+    require(len(set(options)) == 1, "plano nativo com opções C por unidade")
+    link = [step for step in plan["native_commands"] if step["phase"] == "link"]
+    require(len(link) == 1 and link[0]["state"] == "traceonly", "plano hbmk2 sem uma etapa de link direta")
+    argv = link[0]["argv"]
+    require(argv and argv[0] == "gcc", "link hbmk2 fora do recorte GCC")
+    libs = []
+    for arg in argv[1:]:
+        if re.fullmatch(r"-l[A-Za-z0-9_]+", arg):
+            libs.append(arg[2:])
+        elif not (arg.startswith(("-o", "-L")) or arg in ("-Wl,--start-group", "-Wl,--end-group")
+                  or Path(arg).suffix == ".o" and not arg.startswith("-")):
+            raise ValueError(f"opção de link fora do replay hbmk2: {arg}")
+    require(libs and argv.count("-Wl,--start-group") == argv.count("-Wl,--end-group") == 1,
+            "plano hbmk2 sem grupo de bibliotecas reconhecido")
+    return list(dict.fromkeys(sources)), options[0], libs
+
+
 def capture_plan(area, config, seen):
     require(seen["tool"], "ambiente: hbmk2 desapareceu")
     require(not seen["automatic_locations"], "ambiente: busca automática externa: " + ", ".join(seen["automatic_locations"]))
@@ -181,6 +252,15 @@ def capture_plan(area, config, seen):
         used = [normalize(line.split("Processing: ", 1)[1].strip()) for line in stdout.splitlines()
                 if re.match(r"^hbmk2(?:\[[^]]+\])?: Processing: ", line)]
         require(all(path in ledger for path in used), "receita: hbmk2 abriu HBC fora do conjunto revisado")
+        document["native_commands"] = native_commands(stdout, normalize)
+        for step, original in zip(document["native_commands"], native_commands(stdout, str), strict=True):
+            if step["phase"] != "compile" or step["state"] != "traceonly":
+                continue
+            # Linux/GCC emits C operands relative to the configured work directory.
+            for pos, arg in enumerate(original["argv"]):
+                if not arg.startswith("-") and Path(arg).suffix == ".c":
+                    absolute = os.path.normpath(private / "work" / arg)
+                    step["argv"][pos] = normalize(absolute)
         document["processed_packages"] = [p for p in dict.fromkeys(used) if p.lower().endswith(".hbc")]
         missing = re.findall(r"(?im)^hbmk2(?:\[[^]]+\])?: Warning: Cannot find ([^ ]+\.hbc)(?: \(|$)", combined)
         if missing:

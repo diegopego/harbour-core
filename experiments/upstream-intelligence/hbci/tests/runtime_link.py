@@ -1,4 +1,5 @@
 """Exercise the installed CLI against original PRGs and two native providers."""
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -69,9 +70,14 @@ assert not uses(missing["build"], "CycleProvider", profile="gc0")["link"]["selec
 core = dict(root=CORE, profile="core-fixtures")
 cli("init", "--make", "rtl", "--file", "src/rtl/alert.prg", **core)
 cli("index", **core)
-alert = cli("observe-link", "--unit", "src/rtl/alert.prg", **core)
+alert = cli("observe-link", "--unit", "src/rtl/alert.prg", "--prove-source", **core)
 observed = {name: uses(alert["build"], name, **core)["link"] for name in ("hb_ColorIndex", "hb_gtAlert")}
 assert all(item["archive_candidates"] and item["selection"] for item in observed.values()), observed
+for label, filename in (("hb_ColorIndex", "colorind.c"), ("hb_gtAlert", "gtfunc.c")):
+    selection = observed[label]["selection"]
+    proof = selection["provider_source_proof"]
+    assert proof["state"] == "source_by_exact_make_replay" and Path(proof["file"]).name == filename, proof
+    assert proof["object_sha256"] == selection["object_sha256"] and proof["line"] > 0, proof
 (early / "cycle4.h").write_text("#define OFFSET 10\n")
 old = cli("uses", "--unit", "caller.prg", "--name", "CycleProvider",
           "--build", first["link"]["build"], profile="gc3")
@@ -147,11 +153,28 @@ reserve_args = dict(profile="reserve")
 cli("init", "--file", "reserve.prg", **reserve_args)
 assert cli("index", **reserve_args)["summary"]["accepted"] == 1
 reserve = cli("observe-link", "--unit", "reserve.prg", "--lib-dir", libdir,
-              "-I", CORE / "include", **reserve_args)
+              "-I", CORE / "include", "--prove-source", **reserve_args)
 assert reserve["link_status"] == 0, reserve
 reserve_call = uses(reserve["build"], "HB_ATX", **reserve_args)["link"]
 assert any(candidate["member"] == "hbregex.o" for candidate in reserve_call["archive_candidates"]), reserve_call
 assert reserve_call["selection"]["member"] == "hbregex.o", reserve_call
+assert reserve_call["selection"]["provider_source"].endswith("/src/rtl/hbregex.c"), reserve_call
+assert reserve_call["selection"]["provider_line"] > 0, reserve_call
+
+(project / "hybrid.prg").write_text("PROCEDURE Hybrid()\n   ? PlannedNative()\n   RETURN\n")
+(project / "planned.c").write_text('#include "hbapi.h"\nHB_FUNC( PLANNEDNATIVE ) { hb_retni( 27 ); }\n')
+(project / "hybrid.hbp").write_text("hybrid.prg\nplanned.c\n")
+hybrid = dict(profile="hybrid")
+cli("init", "--hbp", "hybrid.hbp", "--hbmk2", CORE / "bin/linux/gcc/hbmk2",
+    "--harbour-include", CORE / "include", **hybrid)
+assert cli("index", **hybrid)["summary"]["accepted"] == 1
+plan = cli("builds", "--details", **hybrid)["rows"][0]
+assert {step["phase"] for step in plan["payload"]["native_commands"]} >= {"compile", "link"}, plan
+planned = cli("observe-link", "--unit", "hybrid.prg", "--lib-dir", libdir, "--from-hbmk-plan", **hybrid)
+assert planned["link_status"] == 0, planned
+planned_call = uses(planned["build"], "PlannedNative", **hybrid)["link"]
+assert planned_call["selection"]["provider_source"] == "planned.c", planned_call
+assert planned_call["selection"]["provider_debug"]["state"] == "debug_line", planned_call
 
 probe = cli("observe-runtime", "--allow-fixtures", root=CORE)
 assert probe["execution"]["status"] == 0 and not probe["execution"]["stderr"], probe
@@ -165,10 +188,19 @@ for expected in ("chain 22", "captures 34 35 35", "macro 12 13 14", "macro-api 5
 again = cli("observe-runtime", "--allow-fixtures", root=CORE)
 assert again["session"] != probe["session"] and again["virtual_programs"] == probe["virtual_programs"], again
 assert again["execution"]["stdout"] == probe["execution"]["stdout"], again
+send_call, = cli("uses", "--name", "__OBJSENDMSG", "--unit", "classes.prg", **dynamic_args)["rows"]
+dispatches = probe["dispatch_paths"]
+assert [send["entered"]["body_marker"] for send in dispatches] == [
+    "Child.Result", "Other.Result", "Parent.Result"], dispatches
+assert all(send["site"]["line"] == send_call["site"][1] for send in dispatches), dispatches
+assert all(send["site"]["revision"] == hashlib.sha256((project / "classes.prg").read_bytes()).hexdigest()
+           for send in dispatches), dispatches
+assert [send["result"] for send in dispatches] == [31, 12, 11]
 print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observed,
                       current=old["build"]["state"], history=history["build"]["state"],
                       paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
                       static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
-                      reserve=reserve_call, class_limits={key: deep[key] for key in
+                      reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call),
+                      send_call=send_call, class_limits={key: deep[key] for key in
                         ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))

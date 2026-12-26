@@ -21,6 +21,40 @@ def limits():
         resource.setrlimit(kind, (limit, limit))
 
 
+def dispatch_paths(stdout, session, fixture):
+    """Read the explicit synchronous brackets emitted by the reviewed fixture."""
+    paths, pending = [], None
+    for line in stdout.splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        marker = fields[0]
+        if marker == "send-begin":
+            require(pending is None and len(fields) == 6, "início de envio inválido na fixture")
+            _, ordinal, file, line_number, receiver, selector = fields
+            require(file == "classes.prg" and ordinal.isdecimal() and line_number.isdecimal(),
+                    "origem de envio inválida na fixture")
+            pending = dict(id=f"{session}:send:{ordinal}", selector=selector, receiver=receiver,
+                           site=dict(file=file, line=int(line_number), revision=fixture[file]["sha256"]),
+                           method_entries=[])
+        elif marker == "method":
+            require(pending is not None and len(fields) == 3, "entrada de método fora de envio")
+            pending["method_entries"].append(dict(body_marker=fields[1], vm_frame=fields[2]))
+        elif marker == "dispatch":
+            require(pending is not None and len(fields) == 2, "retorno fora de envio")
+            pending["result"] = int(fields[1])
+        elif marker == "send-end":
+            require(pending is not None and len(fields) == 2 and pending["id"].endswith(":" + fields[1])
+                    and "result" in pending, "fim de envio inválido na fixture")
+            entries = pending["method_entries"]
+            pending["entered"] = entries[0] if entries else None
+            pending["first_missing"] = "vm_dispatch_selection" if entries else "vm_body_entry"
+            paths.append(pending)
+            pending = None
+    require(pending is None, "envio incompleto na fixture")
+    return paths
+
+
 def observe(root):
     bin_dir = root / "bin/linux/gcc"
     tools = [bin_dir / name for name in ("hbmk2", "harbour")]
@@ -92,10 +126,11 @@ def observe(root):
                 steps=[dict(phase=phase, value=value, state="fixture_observed" if value else "missing")
                        for phase, value in stages],
                 first_missing=next((phase for phase, value in stages if not value), None))
-        return dict(scope="fixture_observed", session=uuid.uuid4().hex, checkout=revision,
+        session = uuid.uuid4().hex
+        return dict(scope="fixture_observed", session=session, checkout=revision,
                     core_sources=OFFICIAL, native_artifact_origin="local_existing",
                     tools=tool_ids, archives=loaded_archives, fixture=fixtures, recipe=command,
-                    virtual_programs=programs,
+                    virtual_programs=programs, dispatch_paths=dispatch_paths(stdout, session, fixtures),
                     build=dict(product=product, map_sha256=sha(build_map.read_bytes()), ms=build_ms,
                                log=compiler_log.replace(scratch, "$AREA"), status=build.returncode),
                     execution=dict(argv=["./fixture"], stdin="empty", status=execution.returncode,

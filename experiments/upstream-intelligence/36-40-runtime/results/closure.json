@@ -1,0 +1,2631 @@
+{
+  "modes": {
+    "gc0": {
+      "snapshot": 1,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/first.c",
+          "line": 3,
+          "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/second.c",
+          "line": 3,
+          "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 44,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc1": {
+      "snapshot": 2,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/first.c",
+          "line": 3,
+          "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/second.c",
+          "line": 3,
+          "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 52,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc2": {
+      "snapshot": 3,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/first.c",
+          "line": 3,
+          "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/second.c",
+          "line": 3,
+          "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 53,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc3": {
+      "snapshot": 4,
+      "first": {
+        "address": 58160,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58160,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/first.c",
+          "line": 3,
+          "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58160,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58160,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_debug": {
+          "absolute": true,
+          "file": "/experiment/second.c",
+          "line": 3,
+          "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+          "offset": 0,
+          "section": ".text",
+          "state": "debug_line"
+        },
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 50,
+        "language": "C_embutido",
+        "line": 7
+      }
+    }
+  },
+  "missing": 1,
+  "alert": {
+    "hb_ColorIndex": {
+      "state": "atual",
+      "build": "e25d20abca8c6ed8c181fb99fe117a97493f3fa496147983e8e6ee684b65c6a5",
+      "slot": 5,
+      "c_symbol": "HB_FUN_HB_COLORINDEX",
+      "selection": {
+        "address": 461072,
+        "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+        "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+        "caller": "caller.o",
+        "contribution": [
+          461072,
+          286,
+          "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "colorind.o",
+        "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+        "provider": "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)",
+        "provider_debug": {
+          "elf_file_symbols": [
+            "colorind.c"
+          ],
+          "reason": "no_debug_coordinate",
+          "state": "missing"
+        },
+        "provider_line": 50,
+        "provider_source": "$CORE/src/rtl/colorind.c",
+        "provider_source_proof": {
+          "command": [
+            "/bin/gcc",
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include",
+            "-MD",
+            "-ocolorind.o",
+            "-c",
+            "$CORE/src/rtl/colorind.c"
+          ],
+          "coordinate_evidence": "matching_section_and_symbol_plus_debug_line",
+          "cwd": "$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/bridge-t2jqglnu/rtl-source-1lv3ehbs/make",
+          "debug_command": [
+            "/bin/gcc",
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include",
+            "-g",
+            "-o",
+            "coordinate.o",
+            "-c",
+            "$CORE/src/rtl/colorind.c"
+          ],
+          "dependencies": [
+            "$CORE/include/hbapi.h",
+            "$CORE/include/hbdefs.h",
+            "$CORE/include/hbsetup.ch",
+            "$CORE/include/hbsetup.h",
+            "$CORE/include/hbtrace.h",
+            "$CORE/include/hbver.h",
+            "$CORE/include/hbvmpub.h",
+            "$CORE/src/rtl/colorind.c",
+            "/usr/include/alloca.h",
+            "/usr/include/endian.h",
+            "/usr/include/features-time64.h",
+            "/usr/include/features.h",
+            "/usr/include/limits.h",
+            "/usr/include/linux/limits.h",
+            "/usr/include/stdc-predef.h",
+            "/usr/include/stdint.h",
+            "/usr/include/stdio.h",
+            "/usr/include/stdlib.h",
+            "/usr/include/string.h",
+            "/usr/include/strings.h",
+            "/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h",
+            "/usr/include/x86_64-linux-gnu/bits/byteswap.h",
+            "/usr/include/x86_64-linux-gnu/bits/endian.h",
+            "/usr/include/x86_64-linux-gnu/bits/endianness.h",
+            "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+            "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+            "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+            "/usr/include/x86_64-linux-gnu/bits/local_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+            "/usr/include/x86_64-linux-gnu/bits/posix1_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/posix2_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h",
+            "/usr/include/x86_64-linux-gnu/bits/select-decl.h",
+            "/usr/include/x86_64-linux-gnu/bits/select.h",
+            "/usr/include/x86_64-linux-gnu/bits/select2.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+            "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+            "/usr/include/x86_64-linux-gnu/bits/strings_fortified.h",
+            "/usr/include/x86_64-linux-gnu/bits/struct_mutex.h",
+            "/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h",
+            "/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h",
+            "/usr/include/x86_64-linux-gnu/bits/time64.h",
+            "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+            "/usr/include/x86_64-linux-gnu/bits/types.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/clock_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/locale_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/time_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+            "/usr/include/x86_64-linux-gnu/bits/uintn-identity.h",
+            "/usr/include/x86_64-linux-gnu/bits/waitflags.h",
+            "/usr/include/x86_64-linux-gnu/bits/waitstatus.h",
+            "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+            "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+            "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+            "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+            "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+            "/usr/include/x86_64-linux-gnu/sys/select.h",
+            "/usr/include/x86_64-linux-gnu/sys/types.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h"
+          ],
+          "file": "$CORE/src/rtl/colorind.c",
+          "flags": [
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include"
+          ],
+          "line": 50,
+          "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+          "source_sha256": "8f07b6aaf873ac235f350e1a856b40b05bd38b0a327a7e3bcdad73203b7b10ea",
+          "state": "source_by_exact_make_replay"
+        },
+        "symbol": "HB_FUN_HB_COLORINDEX",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "candidates": [],
+      "archive_candidates": [
+        {
+          "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+          "evidence": "archive_symbol",
+          "member": "colorind.o",
+          "nm_type": "T",
+          "symbol": "HB_FUN_HB_COLORINDEX"
+        }
+      ],
+      "table_entry": {
+        "c_symbol": "HB_FUN_HB_COLORINDEX",
+        "declarations": [
+          {
+            "expanded": "extern void HB_FUN_HB_COLORINDEX ( void );",
+            "generated": "HB_FUNC_EXTERN( HB_COLORINDEX );",
+            "macro": "HB_FUNC_EXTERN",
+            "site": {
+              "column": 1,
+              "line": 18,
+              "range": [
+                381,
+                395
+              ]
+            }
+          }
+        ],
+        "elf_symbol": {
+          "bind": "GLOBAL",
+          "kind": "NOTYPE",
+          "name": "HB_FUN_HB_COLORINDEX",
+          "section": "UND",
+          "size": 0,
+          "value": 0,
+          "visibility": "DEFAULT"
+        },
+        "expanded": "{ \"HB_COLORINDEX\", {0x0001}, {HB_FUN_HB_COLORINDEX}, ((void *)0) },",
+        "generated": "{ \"HB_COLORINDEX\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_COLORINDEX )}, NULL },",
+        "line": 43,
+        "name": "HB_COLORINDEX",
+        "relocation": {
+          "addend": 0,
+          "index": 228,
+          "kind": "R_X86_64_64",
+          "offset": 176,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "target": ".data.rel"
+        },
+        "slot": 5
+      },
+      "wrapper_internal": []
+    },
+    "hb_gtAlert": {
+      "state": "atual",
+      "build": "e25d20abca8c6ed8c181fb99fe117a97493f3fa496147983e8e6ee684b65c6a5",
+      "slot": 13,
+      "c_symbol": "HB_FUN_HB_GTALERT",
+      "selection": {
+        "address": 526496,
+        "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+        "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+        "caller": "caller.o",
+        "contribution": [
+          525536,
+          1481,
+          "$CORE/lib/linux/gcc/libhbrtl.a(gtfunc.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "gtfunc.o",
+        "object_sha256": "16931dbceadeb1acdbe5d72744da575a37e08e4a92f02eb0b303adafaed6e2e3",
+        "provider": "$CORE/lib/linux/gcc/libhbrtl.a(gtfunc.o)",
+        "provider_debug": {
+          "elf_file_symbols": [
+            "gtfunc.c"
+          ],
+          "reason": "no_debug_coordinate",
+          "state": "missing"
+        },
+        "provider_line": 115,
+        "provider_source": "$CORE/src/rtl/gtfunc.c",
+        "provider_source_proof": {
+          "command": [
+            "/bin/gcc",
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include",
+            "-MD",
+            "-ogtfunc.o",
+            "-c",
+            "$CORE/src/rtl/gtfunc.c"
+          ],
+          "coordinate_evidence": "matching_section_and_symbol_plus_debug_line",
+          "cwd": "$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/bridge-t2jqglnu/rtl-source-8yn6mrwg/make",
+          "debug_command": [
+            "/bin/gcc",
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include",
+            "-g",
+            "-o",
+            "coordinate.o",
+            "-c",
+            "$CORE/src/rtl/gtfunc.c"
+          ],
+          "dependencies": [
+            "$CORE/include/error.ch",
+            "$CORE/include/hbapi.h",
+            "$CORE/include/hbapicdp.h",
+            "$CORE/include/hbapierr.h",
+            "$CORE/include/hbapigt.h",
+            "$CORE/include/hbapiitm.h",
+            "$CORE/include/hbdefs.h",
+            "$CORE/include/hbgtinfo.ch",
+            "$CORE/include/hbinit.h",
+            "$CORE/include/hbsetup.ch",
+            "$CORE/include/hbsetup.h",
+            "$CORE/include/hbtrace.h",
+            "$CORE/include/hbver.h",
+            "$CORE/include/hbvmpub.h",
+            "$CORE/include/inkey.ch",
+            "$CORE/include/setcurs.ch",
+            "$CORE/src/rtl/gtfunc.c",
+            "/usr/include/alloca.h",
+            "/usr/include/endian.h",
+            "/usr/include/features-time64.h",
+            "/usr/include/features.h",
+            "/usr/include/limits.h",
+            "/usr/include/linux/limits.h",
+            "/usr/include/stdc-predef.h",
+            "/usr/include/stdint.h",
+            "/usr/include/stdio.h",
+            "/usr/include/stdlib.h",
+            "/usr/include/string.h",
+            "/usr/include/strings.h",
+            "/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h",
+            "/usr/include/x86_64-linux-gnu/bits/byteswap.h",
+            "/usr/include/x86_64-linux-gnu/bits/endian.h",
+            "/usr/include/x86_64-linux-gnu/bits/endianness.h",
+            "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+            "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+            "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+            "/usr/include/x86_64-linux-gnu/bits/local_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+            "/usr/include/x86_64-linux-gnu/bits/posix1_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/posix2_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h",
+            "/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h",
+            "/usr/include/x86_64-linux-gnu/bits/select-decl.h",
+            "/usr/include/x86_64-linux-gnu/bits/select.h",
+            "/usr/include/x86_64-linux-gnu/bits/select2.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+            "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+            "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+            "/usr/include/x86_64-linux-gnu/bits/strings_fortified.h",
+            "/usr/include/x86_64-linux-gnu/bits/struct_mutex.h",
+            "/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h",
+            "/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h",
+            "/usr/include/x86_64-linux-gnu/bits/time64.h",
+            "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+            "/usr/include/x86_64-linux-gnu/bits/types.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/clock_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/locale_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/time_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h",
+            "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+            "/usr/include/x86_64-linux-gnu/bits/uintn-identity.h",
+            "/usr/include/x86_64-linux-gnu/bits/waitflags.h",
+            "/usr/include/x86_64-linux-gnu/bits/waitstatus.h",
+            "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+            "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+            "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+            "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+            "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+            "/usr/include/x86_64-linux-gnu/sys/select.h",
+            "/usr/include/x86_64-linux-gnu/sys/types.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h",
+            "/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h"
+          ],
+          "file": "$CORE/src/rtl/gtfunc.c",
+          "flags": [
+            "-I.",
+            "-I$CORE/src/rtl/../../include",
+            "-W",
+            "-Wall",
+            "-O3",
+            "-DHB_HAS_PCRE",
+            "-I/usr/include",
+            "-DHB_HAS_ZLIB",
+            "-I/usr/include"
+          ],
+          "line": 115,
+          "object_sha256": "16931dbceadeb1acdbe5d72744da575a37e08e4a92f02eb0b303adafaed6e2e3",
+          "source_sha256": "4c28d38867898c15e51e98b106d79601a47c0e30d9874488ce08d486758cf018",
+          "state": "source_by_exact_make_replay"
+        },
+        "symbol": "HB_FUN_HB_GTALERT",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "candidates": [],
+      "archive_candidates": [
+        {
+          "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+          "evidence": "archive_symbol",
+          "member": "gtfunc.o",
+          "nm_type": "T",
+          "symbol": "HB_FUN_HB_GTALERT"
+        }
+      ],
+      "table_entry": {
+        "c_symbol": "HB_FUN_HB_GTALERT",
+        "declarations": [
+          {
+            "expanded": "extern void HB_FUN_HB_GTALERT ( void );",
+            "generated": "HB_FUNC_EXTERN( HB_GTALERT );",
+            "macro": "HB_FUNC_EXTERN",
+            "site": {
+              "column": 1,
+              "line": 26,
+              "range": [
+                601,
+                615
+              ]
+            }
+          }
+        ],
+        "elf_symbol": {
+          "bind": "GLOBAL",
+          "kind": "NOTYPE",
+          "name": "HB_FUN_HB_GTALERT",
+          "section": "UND",
+          "size": 0,
+          "value": 0,
+          "visibility": "DEFAULT"
+        },
+        "expanded": "{ \"HB_GTALERT\", {0x0001}, {HB_FUN_HB_GTALERT}, ((void *)0) },",
+        "generated": "{ \"HB_GTALERT\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_GTALERT )}, NULL },",
+        "line": 51,
+        "name": "HB_GTALERT",
+        "relocation": {
+          "addend": 0,
+          "index": 236,
+          "kind": "R_X86_64_64",
+          "offset": 432,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "target": ".data.rel"
+        },
+        "slot": 13
+      },
+      "wrapper_internal": []
+    }
+  },
+  "current": "desatualizado",
+  "history": "hist\u00f3rico",
+  "paths": {
+    "c": {
+      "project": "$CORE",
+      "profile": "core-fixtures",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 1,
+      "rows": [
+        {
+          "id": "fb89a13fd1f5:1:801840afc646ea1ca3c5",
+          "module": 1,
+          "name": "HB_COLORINDEX",
+          "kind": "call",
+          "site": [
+            "$CORE/src/rtl/alert.prg",
+            57,
+            21,
+            1356,
+            1369
+          ],
+          "owner": "fb89a13fd1f5:1:s1300",
+          "state": "external_unresolved",
+          "target": null,
+          "candidates": [],
+          "reason": "nenhuma declara\u00e7\u00e3o p\u00fablica candidata na vis\u00e3o",
+          "link": {
+            "state": "atual",
+            "build": "e25d20abca8c6ed8c181fb99fe117a97493f3fa496147983e8e6ee684b65c6a5",
+            "slot": 5,
+            "c_symbol": "HB_FUN_HB_COLORINDEX",
+            "selection": {
+              "address": 461072,
+              "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+              "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+              "caller": "caller.o",
+              "contribution": [
+                461072,
+                286,
+                "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)"
+              ],
+              "language": "C",
+              "map": true,
+              "member": "colorind.o",
+              "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+              "provider": "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)",
+              "provider_debug": {
+                "elf_file_symbols": [
+                  "colorind.c"
+                ],
+                "reason": "no_debug_coordinate",
+                "state": "missing"
+              },
+              "provider_line": 50,
+              "provider_source": "$CORE/src/rtl/colorind.c",
+              "provider_source_proof": {
+                "command": [
+                  "/bin/gcc",
+                  "-I.",
+                  "-I$CORE/src/rtl/../../include",
+                  "-W",
+                  "-Wall",
+                  "-O3",
+                  "-DHB_HAS_PCRE",
+                  "-I/usr/include",
+                  "-DHB_HAS_ZLIB",
+                  "-I/usr/include",
+                  "-MD",
+                  "-ocolorind.o",
+                  "-c",
+                  "$CORE/src/rtl/colorind.c"
+                ],
+                "coordinate_evidence": "matching_section_and_symbol_plus_debug_line",
+                "cwd": "$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/bridge-t2jqglnu/rtl-source-1lv3ehbs/make",
+                "debug_command": [
+                  "/bin/gcc",
+                  "-I.",
+                  "-I$CORE/src/rtl/../../include",
+                  "-W",
+                  "-Wall",
+                  "-O3",
+                  "-DHB_HAS_PCRE",
+                  "-I/usr/include",
+                  "-DHB_HAS_ZLIB",
+                  "-I/usr/include",
+                  "-g",
+                  "-o",
+                  "coordinate.o",
+                  "-c",
+                  "$CORE/src/rtl/colorind.c"
+                ],
+                "dependencies": [
+                  "$CORE/include/hbapi.h",
+                  "$CORE/include/hbdefs.h",
+                  "$CORE/include/hbsetup.ch",
+                  "$CORE/include/hbsetup.h",
+                  "$CORE/include/hbtrace.h",
+                  "$CORE/include/hbver.h",
+                  "$CORE/include/hbvmpub.h",
+                  "$CORE/src/rtl/colorind.c",
+                  "/usr/include/alloca.h",
+                  "/usr/include/endian.h",
+                  "/usr/include/features-time64.h",
+                  "/usr/include/features.h",
+                  "/usr/include/limits.h",
+                  "/usr/include/linux/limits.h",
+                  "/usr/include/stdc-predef.h",
+                  "/usr/include/stdint.h",
+                  "/usr/include/stdio.h",
+                  "/usr/include/stdlib.h",
+                  "/usr/include/string.h",
+                  "/usr/include/strings.h",
+                  "/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h",
+                  "/usr/include/x86_64-linux-gnu/bits/byteswap.h",
+                  "/usr/include/x86_64-linux-gnu/bits/endian.h",
+                  "/usr/include/x86_64-linux-gnu/bits/endianness.h",
+                  "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+                  "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+                  "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+                  "/usr/include/x86_64-linux-gnu/bits/local_lim.h",
+                  "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+                  "/usr/include/x86_64-linux-gnu/bits/posix1_lim.h",
+                  "/usr/include/x86_64-linux-gnu/bits/posix2_lim.h",
+                  "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h",
+                  "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h",
+                  "/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h",
+                  "/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h",
+                  "/usr/include/x86_64-linux-gnu/bits/select-decl.h",
+                  "/usr/include/x86_64-linux-gnu/bits/select.h",
+                  "/usr/include/x86_64-linux-gnu/bits/select2.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+                  "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+                  "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+                  "/usr/include/x86_64-linux-gnu/bits/strings_fortified.h",
+                  "/usr/include/x86_64-linux-gnu/bits/struct_mutex.h",
+                  "/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h",
+                  "/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h",
+                  "/usr/include/x86_64-linux-gnu/bits/time64.h",
+                  "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/clock_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/locale_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/time_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h",
+                  "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+                  "/usr/include/x86_64-linux-gnu/bits/uintn-identity.h",
+                  "/usr/include/x86_64-linux-gnu/bits/waitflags.h",
+                  "/usr/include/x86_64-linux-gnu/bits/waitstatus.h",
+                  "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+                  "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+                  "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+                  "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+                  "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+                  "/usr/include/x86_64-linux-gnu/sys/select.h",
+                  "/usr/include/x86_64-linux-gnu/sys/types.h",
+                  "/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h",
+                  "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h",
+                  "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+                  "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h",
+                  "/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h"
+                ],
+                "file": "$CORE/src/rtl/colorind.c",
+                "flags": [
+                  "-I.",
+                  "-I$CORE/src/rtl/../../include",
+                  "-W",
+                  "-Wall",
+                  "-O3",
+                  "-DHB_HAS_PCRE",
+                  "-I/usr/include",
+                  "-DHB_HAS_ZLIB",
+                  "-I/usr/include"
+                ],
+                "line": 50,
+                "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+                "source_sha256": "8f07b6aaf873ac235f350e1a856b40b05bd38b0a327a7e3bcdad73203b7b10ea",
+                "state": "source_by_exact_make_replay"
+              },
+              "symbol": "HB_FUN_HB_COLORINDEX",
+              "trace_definition": true,
+              "trace_reference": true
+            },
+            "candidates": [],
+            "archive_candidates": [
+              {
+                "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+                "evidence": "archive_symbol",
+                "member": "colorind.o",
+                "nm_type": "T",
+                "symbol": "HB_FUN_HB_COLORINDEX"
+              }
+            ],
+            "table_entry": {
+              "c_symbol": "HB_FUN_HB_COLORINDEX",
+              "declarations": [
+                {
+                  "expanded": "extern void HB_FUN_HB_COLORINDEX ( void );",
+                  "generated": "HB_FUNC_EXTERN( HB_COLORINDEX );",
+                  "macro": "HB_FUNC_EXTERN",
+                  "site": {
+                    "column": 1,
+                    "line": 18,
+                    "range": [
+                      381,
+                      395
+                    ]
+                  }
+                }
+              ],
+              "elf_symbol": {
+                "bind": "GLOBAL",
+                "kind": "NOTYPE",
+                "name": "HB_FUN_HB_COLORINDEX",
+                "section": "UND",
+                "size": 0,
+                "value": 0,
+                "visibility": "DEFAULT"
+              },
+              "expanded": "{ \"HB_COLORINDEX\", {0x0001}, {HB_FUN_HB_COLORINDEX}, ((void *)0) },",
+              "generated": "{ \"HB_COLORINDEX\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_COLORINDEX )}, NULL },",
+              "line": 43,
+              "name": "HB_COLORINDEX",
+              "relocation": {
+                "addend": 0,
+                "index": 228,
+                "kind": "R_X86_64_64",
+                "offset": 176,
+                "section": ".rela.data.rel",
+                "symbol": "HB_FUN_HB_COLORINDEX",
+                "target": ".data.rel"
+              },
+              "slot": 5
+            },
+            "wrapper_internal": []
+          },
+          "conclusion": "implementation_c_proven",
+          "compiler": {
+            "id": "fb89a13fd1f5:1:1402",
+            "closed": true,
+            "deferred": false,
+            "has_native": false,
+            "local": false,
+            "name": "HB_COLORINDEX",
+            "slot": 5,
+            "target": null
+          },
+          "pp": null,
+          "expression": {
+            "kind": "call",
+            "symbol": "fb89a13fd1f5:1:1402"
+          },
+          "recipe": "5ed7fb9e75b69fea479b2ed6b369b641cb975e02d4d73aed64431f70ed31aead",
+          "first_missing": "preprocessing",
+          "steps": [
+            {
+              "phase": "physical_source",
+              "state": "static",
+              "evidence": [
+                "$CORE/src/rtl/alert.prg",
+                57,
+                21,
+                1356,
+                1369
+              ]
+            },
+            {
+              "phase": "preprocessing",
+              "state": "missing",
+              "evidence": null,
+              "reason": "sem cadeia PP comprovada para este uso"
+            },
+            {
+              "phase": "expression",
+              "state": "static",
+              "evidence": {
+                "kind": "call",
+                "symbol": "fb89a13fd1f5:1:1402"
+              }
+            },
+            {
+              "phase": "semantic_resolution",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "pcode",
+              "state": "missing",
+              "evidence": null,
+              "reason": "sem endere\u00e7o de instru\u00e7\u00e3o associado ao uso"
+            },
+            {
+              "phase": "c_generation",
+              "state": "static",
+              "evidence": {
+                "requested_mode": 3,
+                "slot": 5
+              }
+            },
+            {
+              "phase": "c_compilation",
+              "state": "static",
+              "evidence": {
+                "bytes": 182000,
+                "sha256": "20946ad60a9695fd80030684392c3d36546ee0d46866935b70eb4b1a3e1f6cbc"
+              }
+            },
+            {
+              "phase": "object_relocation",
+              "state": "static",
+              "evidence": {
+                "addend": 0,
+                "index": 228,
+                "kind": "R_X86_64_64",
+                "offset": 176,
+                "section": ".rela.data.rel",
+                "symbol": "HB_FUN_HB_COLORINDEX",
+                "target": ".data.rel"
+              }
+            },
+            {
+              "phase": "linker_selection",
+              "state": "selected",
+              "evidence": {
+                "address": 461072,
+                "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+                "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+                "caller": "caller.o",
+                "contribution": [
+                  461072,
+                  286,
+                  "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)"
+                ],
+                "language": "C",
+                "map": true,
+                "member": "colorind.o",
+                "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+                "provider": "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)",
+                "provider_debug": {
+                  "elf_file_symbols": [
+                    "colorind.c"
+                  ],
+                  "reason": "no_debug_coordinate",
+                  "state": "missing"
+                },
+                "provider_line": 50,
+                "provider_source": "$CORE/src/rtl/colorind.c",
+                "provider_source_proof": {
+                  "command": [
+                    "/bin/gcc",
+                    "-I.",
+                    "-I$CORE/src/rtl/../../include",
+                    "-W",
+                    "-Wall",
+                    "-O3",
+                    "-DHB_HAS_PCRE",
+                    "-I/usr/include",
+                    "-DHB_HAS_ZLIB",
+                    "-I/usr/include",
+                    "-MD",
+                    "-ocolorind.o",
+                    "-c",
+                    "$CORE/src/rtl/colorind.c"
+                  ],
+                  "coordinate_evidence": "matching_section_and_symbol_plus_debug_line",
+                  "cwd": "$AREA/state/68b5de68cd808ed5ee7ed6e052e75c1ce8c4134d210feff30c2227a238e5113d/bridge-t2jqglnu/rtl-source-1lv3ehbs/make",
+                  "debug_command": [
+                    "/bin/gcc",
+                    "-I.",
+                    "-I$CORE/src/rtl/../../include",
+                    "-W",
+                    "-Wall",
+                    "-O3",
+                    "-DHB_HAS_PCRE",
+                    "-I/usr/include",
+                    "-DHB_HAS_ZLIB",
+                    "-I/usr/include",
+                    "-g",
+                    "-o",
+                    "coordinate.o",
+                    "-c",
+                    "$CORE/src/rtl/colorind.c"
+                  ],
+                  "dependencies": [
+                    "$CORE/include/hbapi.h",
+                    "$CORE/include/hbdefs.h",
+                    "$CORE/include/hbsetup.ch",
+                    "$CORE/include/hbsetup.h",
+                    "$CORE/include/hbtrace.h",
+                    "$CORE/include/hbver.h",
+                    "$CORE/include/hbvmpub.h",
+                    "$CORE/src/rtl/colorind.c",
+                    "/usr/include/alloca.h",
+                    "/usr/include/endian.h",
+                    "/usr/include/features-time64.h",
+                    "/usr/include/features.h",
+                    "/usr/include/limits.h",
+                    "/usr/include/linux/limits.h",
+                    "/usr/include/stdc-predef.h",
+                    "/usr/include/stdint.h",
+                    "/usr/include/stdio.h",
+                    "/usr/include/stdlib.h",
+                    "/usr/include/string.h",
+                    "/usr/include/strings.h",
+                    "/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h",
+                    "/usr/include/x86_64-linux-gnu/bits/byteswap.h",
+                    "/usr/include/x86_64-linux-gnu/bits/endian.h",
+                    "/usr/include/x86_64-linux-gnu/bits/endianness.h",
+                    "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+                    "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+                    "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+                    "/usr/include/x86_64-linux-gnu/bits/local_lim.h",
+                    "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+                    "/usr/include/x86_64-linux-gnu/bits/posix1_lim.h",
+                    "/usr/include/x86_64-linux-gnu/bits/posix2_lim.h",
+                    "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h",
+                    "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h",
+                    "/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h",
+                    "/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h",
+                    "/usr/include/x86_64-linux-gnu/bits/select-decl.h",
+                    "/usr/include/x86_64-linux-gnu/bits/select.h",
+                    "/usr/include/x86_64-linux-gnu/bits/select2.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+                    "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+                    "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+                    "/usr/include/x86_64-linux-gnu/bits/strings_fortified.h",
+                    "/usr/include/x86_64-linux-gnu/bits/struct_mutex.h",
+                    "/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h",
+                    "/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h",
+                    "/usr/include/x86_64-linux-gnu/bits/time64.h",
+                    "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/clock_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/locale_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/time_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h",
+                    "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+                    "/usr/include/x86_64-linux-gnu/bits/uintn-identity.h",
+                    "/usr/include/x86_64-linux-gnu/bits/waitflags.h",
+                    "/usr/include/x86_64-linux-gnu/bits/waitstatus.h",
+                    "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+                    "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+                    "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+                    "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+                    "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+                    "/usr/include/x86_64-linux-gnu/sys/select.h",
+                    "/usr/include/x86_64-linux-gnu/sys/types.h",
+                    "/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h",
+                    "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h",
+                    "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+                    "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h",
+                    "/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h"
+                  ],
+                  "file": "$CORE/src/rtl/colorind.c",
+                  "flags": [
+                    "-I.",
+                    "-I$CORE/src/rtl/../../include",
+                    "-W",
+                    "-Wall",
+                    "-O3",
+                    "-DHB_HAS_PCRE",
+                    "-I/usr/include",
+                    "-DHB_HAS_ZLIB",
+                    "-I/usr/include"
+                  ],
+                  "line": 50,
+                  "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+                  "source_sha256": "8f07b6aaf873ac235f350e1a856b40b05bd38b0a327a7e3bcdad73203b7b10ea",
+                  "state": "source_by_exact_make_replay"
+                },
+                "symbol": "HB_FUN_HB_COLORINDEX",
+                "trace_definition": true,
+                "trace_reference": true
+              }
+            },
+            {
+              "phase": "loading",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "symbol_registration",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "vm_execution",
+              "state": "missing",
+              "evidence": null,
+              "reason": "observe-runtime exercita somente fixtures distribu\u00eddas"
+            }
+          ]
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 112,
+        "eligible": 74,
+        "excluded": 111,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "build": {
+        "id": "e25d20abca8c6ed8c181fb99fe117a97493f3fa496147983e8e6ee684b65c6a5",
+        "state": "atual",
+        "changed": []
+      },
+      "returned": 1,
+      "modules": {
+        "1": {
+          "unit": "$CORE/src/rtl/alert.prg"
+        }
+      },
+      "query_ms": 202.416
+    },
+    "harbour": {
+      "project": "$AREA/project",
+      "profile": "chain",
+      "snapshot": 6,
+      "coverage": "partial",
+      "observed": 1,
+      "rows": [
+        {
+          "id": "fea46e9575aa:10:11016dc1374c3680f6f3",
+          "module": 10,
+          "name": "MYFUNC",
+          "kind": "call",
+          "site": [
+            "$AREA/project/chain.prg",
+            3,
+            15,
+            48,
+            54
+          ],
+          "owner": "fea46e9575aa:10:s21",
+          "state": "external_candidate",
+          "target": null,
+          "candidates": [
+            "fea46e9575aa:12:s22"
+          ],
+          "reason": "declara\u00e7\u00e3o p\u00fablica compat\u00edvel, sem prova de sele\u00e7\u00e3o",
+          "link": {
+            "state": "atual",
+            "build": "63cfa6985fa42a7b4c32a1798abab5249b94efeb5d697fbb2ac73f09c33a1e38",
+            "slot": 1,
+            "c_symbol": "HB_FUN_MYFUNC",
+            "selection": {
+              "address": 62416,
+              "caller": "caller.o",
+              "contribution": [
+                62416,
+                119,
+                "harbour-0.o"
+              ],
+              "language": "Harbour",
+              "map": true,
+              "object_sha256": "a91789c1f09ab36e5497b7179b5ec4d88ab2e4771b66ff1a59d4dd4a31ed7aaa",
+              "provider": "harbour-0.o",
+              "provider_generation": 12,
+              "provider_scope": 22,
+              "symbol": "HB_FUN_MYFUNC",
+              "trace_definition": true,
+              "trace_reference": true
+            },
+            "candidates": [],
+            "archive_candidates": [],
+            "table_entry": {
+              "c_symbol": "HB_FUN_MYFUNC",
+              "declarations": [
+                {
+                  "expanded": "extern void HB_FUN_MYFUNC ( void );",
+                  "generated": "HB_FUNC_EXTERN( MYFUNC );",
+                  "macro": "HB_FUNC_EXTERN",
+                  "site": {
+                    "column": 1,
+                    "line": 14,
+                    "range": [
+                      235,
+                      249
+                    ]
+                  }
+                }
+              ],
+              "elf_symbol": {
+                "bind": "GLOBAL",
+                "kind": "NOTYPE",
+                "name": "HB_FUN_MYFUNC",
+                "section": "UND",
+                "size": 0,
+                "value": 0,
+                "visibility": "DEFAULT"
+              },
+              "expanded": "{ \"MYFUNC\", {0x0001}, {HB_FUN_MYFUNC}, ((void *)0) },",
+              "generated": "{ \"MYFUNC\", {HB_FS_PUBLIC}, {HB_FUNCNAME( MYFUNC )}, NULL },",
+              "line": 20,
+              "name": "MYFUNC",
+              "relocation": {
+                "addend": 0,
+                "index": 184,
+                "kind": "R_X86_64_64",
+                "offset": 48,
+                "section": ".rela.data.rel",
+                "symbol": "HB_FUN_MYFUNC",
+                "target": ".data.rel"
+              },
+              "slot": 1
+            },
+            "wrapper_internal": []
+          },
+          "conclusion": "linker_selected",
+          "compiler": {
+            "id": "fea46e9575aa:10:38",
+            "closed": true,
+            "deferred": false,
+            "has_native": false,
+            "local": false,
+            "name": "MYFUNC",
+            "slot": 1,
+            "target": null
+          },
+          "pp": null,
+          "expression": {
+            "kind": "call",
+            "symbol": "fea46e9575aa:10:38"
+          },
+          "recipe": "1775ecda1fac732ed049a1b775f26f1b5bb7ceff952d61f3148ebec227577efa",
+          "first_missing": "preprocessing",
+          "steps": [
+            {
+              "phase": "physical_source",
+              "state": "static",
+              "evidence": [
+                "$AREA/project/chain.prg",
+                3,
+                15,
+                48,
+                54
+              ]
+            },
+            {
+              "phase": "preprocessing",
+              "state": "missing",
+              "evidence": null,
+              "reason": "sem cadeia PP comprovada para este uso"
+            },
+            {
+              "phase": "expression",
+              "state": "static",
+              "evidence": {
+                "kind": "call",
+                "symbol": "fea46e9575aa:10:38"
+              }
+            },
+            {
+              "phase": "semantic_resolution",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "pcode",
+              "state": "missing",
+              "evidence": null,
+              "reason": "sem endere\u00e7o de instru\u00e7\u00e3o associado ao uso"
+            },
+            {
+              "phase": "c_generation",
+              "state": "static",
+              "evidence": {
+                "requested_mode": 3,
+                "slot": 1
+              }
+            },
+            {
+              "phase": "c_compilation",
+              "state": "static",
+              "evidence": {
+                "bytes": 147064,
+                "sha256": "3442a68a5e562988c10e49e149856e336478aadf6e33001d2835dbf6632ade57"
+              }
+            },
+            {
+              "phase": "object_relocation",
+              "state": "static",
+              "evidence": {
+                "addend": 0,
+                "index": 184,
+                "kind": "R_X86_64_64",
+                "offset": 48,
+                "section": ".rela.data.rel",
+                "symbol": "HB_FUN_MYFUNC",
+                "target": ".data.rel"
+              }
+            },
+            {
+              "phase": "linker_selection",
+              "state": "selected",
+              "evidence": {
+                "address": 62416,
+                "caller": "caller.o",
+                "contribution": [
+                  62416,
+                  119,
+                  "harbour-0.o"
+                ],
+                "language": "Harbour",
+                "map": true,
+                "object_sha256": "a91789c1f09ab36e5497b7179b5ec4d88ab2e4771b66ff1a59d4dd4a31ed7aaa",
+                "provider": "harbour-0.o",
+                "provider_generation": 12,
+                "provider_scope": 22,
+                "symbol": "HB_FUN_MYFUNC",
+                "trace_definition": true,
+                "trace_reference": true
+              }
+            },
+            {
+              "phase": "loading",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "symbol_registration",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "vm_execution",
+              "state": "missing",
+              "evidence": null,
+              "reason": "observe-runtime exercita somente fixtures distribu\u00eddas"
+            }
+          ]
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 3,
+        "eligible": 3,
+        "excluded": 0,
+        "selected": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "build": {
+        "id": "63cfa6985fa42a7b4c32a1798abab5249b94efeb5d697fbb2ac73f09c33a1e38",
+        "state": "atual",
+        "changed": []
+      },
+      "returned": 1,
+      "modules": {
+        "10": {
+          "unit": "$AREA/project/chain.prg"
+        },
+        "12": {
+          "unit": "$AREA/project/middle.prg"
+        }
+      },
+      "query_ms": 107.506
+    },
+    "message": {
+      "id": "fea46e9575aa:6:m29",
+      "module": 6,
+      "argument": null,
+      "dynamic_target": null,
+      "explicit_receiver": true,
+      "name": "RESULT",
+      "origin": 4717,
+      "owner": "fea46e9575aa:6:s4704",
+      "receiver": {
+        "kind": "expression",
+        "name": null
+      },
+      "reference": null,
+      "site": {
+        "column": 29,
+        "end": 955,
+        "file": "$AREA/project/classes.prg",
+        "line": 38,
+        "name": "RESULT",
+        "start": 949
+      },
+      "slot": 23,
+      "member_candidates": [
+        {
+          "id": "fea46e9575aa:6:m5",
+          "implementation": null,
+          "class_name": "Parent",
+          "paths": [],
+          "reason": "selector_observed_in_same_unit"
+        },
+        {
+          "id": "fea46e9575aa:6:m11",
+          "implementation": null,
+          "class_name": "Other",
+          "paths": [],
+          "reason": "selector_observed_in_same_unit"
+        },
+        {
+          "id": "fea46e9575aa:6:m22",
+          "implementation": "fea46e9575aa:6:s4704",
+          "class_name": "Child",
+          "paths": [],
+          "reason": "selector_observed_in_same_unit"
+        }
+      ],
+      "candidates_observed": 3,
+      "candidate_offset": 0,
+      "next_candidate_offset": null,
+      "candidates_incomplete": false,
+      "candidate_scope": "unit",
+      "paths_truncated": false,
+      "reason": "seletor compilado; despacho indeterminado",
+      "pp": 4717,
+      "expression": {
+        "kind": "message",
+        "selector": "RESULT"
+      },
+      "recipe": "34fbee7c9d848a61960cab8cc9e033615610f1b46511865c7c9de78bc512e8fe",
+      "first_missing": "semantic_resolution",
+      "steps": [
+        {
+          "phase": "physical_source",
+          "state": "static",
+          "evidence": {
+            "column": 29,
+            "end": 955,
+            "file": "$AREA/project/classes.prg",
+            "line": 38,
+            "name": "RESULT",
+            "start": 949
+          }
+        },
+        {
+          "phase": "preprocessing",
+          "state": "static",
+          "evidence": 4717
+        },
+        {
+          "phase": "expression",
+          "state": "static",
+          "evidence": {
+            "kind": "message",
+            "selector": "RESULT"
+          }
+        },
+        {
+          "phase": "semantic_resolution",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "pcode",
+          "state": "missing",
+          "evidence": null,
+          "reason": "sem endere\u00e7o de instru\u00e7\u00e3o associado ao uso"
+        },
+        {
+          "phase": "c_generation",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "c_compilation",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "object_relocation",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "linker_selection",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "loading",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "symbol_registration",
+          "state": "missing",
+          "evidence": null
+        },
+        {
+          "phase": "vm_execution",
+          "state": "missing",
+          "evidence": null,
+          "reason": "observe-runtime exercita somente fixtures distribu\u00eddas"
+        }
+      ]
+    },
+    "invalidated": {
+      "project": "$AREA/project",
+      "profile": "gc3",
+      "snapshot": 4,
+      "coverage": "partial",
+      "observed": 1,
+      "rows": [
+        {
+          "id": "fea46e9575aa:4:66eb09570bdf0ba9be63",
+          "module": 4,
+          "name": "CYCLEPROVIDER",
+          "kind": "call",
+          "site": [
+            "$AREA/project/caller.prg",
+            2,
+            6,
+            22,
+            35
+          ],
+          "owner": "fea46e9575aa:4:s21",
+          "state": "external_unresolved",
+          "target": null,
+          "candidates": [],
+          "reason": "nenhuma declara\u00e7\u00e3o p\u00fablica candidata na vis\u00e3o",
+          "link": {
+            "state": "desatualizado",
+            "build": "c45b512431471efef2985a75f5050e6510416d7d30030a4bc5df087bf2245fa3",
+            "reason": "evid\u00eancia desatualizada ou s\u00edmbolo sem slot comprovado neste contexto"
+          },
+          "conclusion": "external_unresolved",
+          "compiler": {
+            "id": "fea46e9575aa:4:40",
+            "closed": true,
+            "deferred": false,
+            "has_native": false,
+            "local": false,
+            "name": "CYCLEPROVIDER",
+            "slot": 2,
+            "target": null
+          },
+          "pp": [
+            31
+          ],
+          "expression": {
+            "kind": "call",
+            "symbol": "fea46e9575aa:4:40"
+          },
+          "recipe": "0bbb681b324bd003e9fefa5ac2530c94c22de41e3122392ea8f100ce6b69a13e",
+          "first_missing": "semantic_resolution",
+          "steps": [
+            {
+              "phase": "physical_source",
+              "state": "static",
+              "evidence": [
+                "$AREA/project/caller.prg",
+                2,
+                6,
+                22,
+                35
+              ]
+            },
+            {
+              "phase": "preprocessing",
+              "state": "static",
+              "evidence": [
+                31
+              ]
+            },
+            {
+              "phase": "expression",
+              "state": "static",
+              "evidence": {
+                "kind": "call",
+                "symbol": "fea46e9575aa:4:40"
+              }
+            },
+            {
+              "phase": "semantic_resolution",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "pcode",
+              "state": "missing",
+              "evidence": null,
+              "reason": "sem endere\u00e7o de instru\u00e7\u00e3o associado ao uso"
+            },
+            {
+              "phase": "c_generation",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "c_compilation",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "object_relocation",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "linker_selection",
+              "state": "missing",
+              "evidence": null,
+              "reason": "build desatualizado"
+            },
+            {
+              "phase": "loading",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "symbol_registration",
+              "state": "missing",
+              "evidence": null
+            },
+            {
+              "phase": "vm_execution",
+              "state": "missing",
+              "evidence": null,
+              "reason": "observe-runtime exercita somente fixtures distribu\u00eddas"
+            }
+          ]
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 1,
+        "eligible": 1,
+        "excluded": 0,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "build": {
+        "id": "c45b512431471efef2985a75f5050e6510416d7d30030a4bc5df087bf2245fa3",
+        "state": "desatualizado",
+        "changed": [
+          "$AREA/project/first.c",
+          "$AREA/project/second.c"
+        ]
+      },
+      "returned": 1,
+      "modules": {
+        "4": {
+          "unit": "$AREA/project/caller.prg"
+        }
+      },
+      "query_ms": 113.104
+    }
+  },
+  "static": {
+    "project": "$AREA/project",
+    "profile": "runtime",
+    "snapshot": 5,
+    "coverage": "partial",
+    "summary": {
+      "symbols": 40,
+      "functions_and_scopes": 31,
+      "references": 35,
+      "relations": 46,
+      "captures": 6,
+      "dependencies": 9,
+      "discovered": 5,
+      "eligible": 5,
+      "selected": 5,
+      "excluded": 0,
+      "ch_physical": 2,
+      "ch_participations": 4,
+      "attempted": 5,
+      "accepted": 5,
+      "refused": 0,
+      "reused": 0,
+      "processed": 5,
+      "collected": 5
+    },
+    "update_ms": 121.663
+  },
+  "runtime": {
+    "scope": "fixture_observed",
+    "session": "0332c779223e4148a747709e955d8e6a",
+    "checkout": "0dbf03541861a1421d6e42e6e74126451331bf10",
+    "core_sources": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "native_artifact_origin": "local_existing",
+    "tools": {
+      "$CORE/bin/linux/gcc/hbmk2": {
+        "sha256": "071f11dbf6c8eb1b0508f884135eb9b3052e8a53b7bd300b4fc2f679e1599a81",
+        "bytes": 6267792
+      },
+      "$CORE/bin/linux/gcc/harbour": {
+        "sha256": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+        "bytes": 1223592
+      }
+    },
+    "archives": {
+      "libhbextern.a": {
+        "sha256": "5773621b6598feb5ec1f22511ec98d0b186de3801a9027efa667234dd1b17f5a",
+        "bytes": 236886
+      },
+      "libhbdebug.a": {
+        "sha256": "757f416efe52527bdc68edff600dbb8d274954a0c1afa194df22897ec2fd48e5",
+        "bytes": 371298
+      },
+      "libhbvm.a": {
+        "sha256": "14227e6e0c26d345c0418fac94b92e388e6563501a15e5777ab933d59ac43818",
+        "bytes": 982868
+      },
+      "libhbrtl.a": {
+        "sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+        "bytes": 5068722
+      },
+      "libhblang.a": {
+        "sha256": "59be015422a7d9b24eae993f88a224884e8ee6e10e61cab65b85a4b370226e03",
+        "bytes": 325242
+      },
+      "libhbcpage.a": {
+        "sha256": "5d6c7252e8559ddf0f30b56e3a67bf9f6aff618c9579507da9f937cea37b232d",
+        "bytes": 814520
+      },
+      "libgtcgi.a": {
+        "sha256": "0428c74906451013da0ba61fa90001e0729272d28946a3214d484b834b347beb",
+        "bytes": 8542
+      },
+      "libgtpca.a": {
+        "sha256": "8cea285c9c65c58c75dd91cfd079cbd774506c02e278c147e57abf029aa71020",
+        "bytes": 20118
+      },
+      "libgtstd.a": {
+        "sha256": "97526deca186f41f5f04a016c2075c03747c072e164aaef644831497dbdcdaba",
+        "bytes": 11982
+      },
+      "libgttrm.a": {
+        "sha256": "9f39ee30aa7ae2c6144ff0c0d7cf84ea0daf17395f2378e198168d1931543ab6",
+        "bytes": 83230
+      },
+      "libhbrdd.a": {
+        "sha256": "2826fc0e252e0d0cce4b1fc77e799a24ca2795df76dbdace0886c6028a893f38",
+        "bytes": 486428
+      },
+      "libhbuddall.a": {
+        "sha256": "e3bba8c436a69a905e7e2ff503ef1f9c8fbf184df24e8ba2d73c8577b85e5b07",
+        "bytes": 96618
+      },
+      "libhbusrrdd.a": {
+        "sha256": "7d60cd964be2956a1bb43bb00ce55d399c651697319fae517384956575aae1f4",
+        "bytes": 137980
+      },
+      "librddntx.a": {
+        "sha256": "54997856f5716bd75ba489092532cf9e3c081bd6054e99667e83116f5c620566",
+        "bytes": 142798
+      },
+      "librddcdx.a": {
+        "sha256": "f244fe369e2659f477937c5c04d993fec62481d2cd14eebd88564f1a1b72f8ee",
+        "bytes": 338812
+      },
+      "librddnsx.a": {
+        "sha256": "ce97dfc04cb3daf6cfc21b0cd0c3f190c234956745756fea2bf1e0f7e45c14f7",
+        "bytes": 148094
+      },
+      "librddfpt.a": {
+        "sha256": "8d4ba6c29f49e5bcc1a63276ba2636fcc36edebd5255e9883fc80a9803e6d488",
+        "bytes": 79534
+      },
+      "libhbhsx.a": {
+        "sha256": "c1790fb4625eccad9356c4ab579c38e1c601c288dd288fc36d9e56636e193352",
+        "bytes": 39622
+      },
+      "libhbsix.a": {
+        "sha256": "169bd89af4a0e59f3e61327653a6051411531f52dcaf877a0252d9204c1eeeff",
+        "bytes": 99030
+      },
+      "libhbmacro.a": {
+        "sha256": "a11d7a3dca011c3a13f782a82d37f665fcfdd928161d016306253898c61564b6",
+        "bytes": 129076
+      },
+      "libhbcplr.a": {
+        "sha256": "397f93f719cab0852122e198ec05f364d65c210faeed29c8c25c001ffea427ac",
+        "bytes": 688080
+      },
+      "libhbpp.a": {
+        "sha256": "101e22208f26fc077d5a8c7ae42858a92501e3c08edac53a6586ee0321f2d05b",
+        "bytes": 750696
+      },
+      "libhbcommon.a": {
+        "sha256": "ec42dfdb8870953a314873353dde3e4a5436dd3713ba52571aafc31ce12aa3f0",
+        "bytes": 197176
+      }
+    },
+    "fixture": {
+      "main.prg": {
+        "sha256": "29df29955ccb9822d056e5301825c0339be6c1bdf1263a8bcf61e0c17afd6d48",
+        "bytes": 2343
+      },
+      "middle.prg": {
+        "sha256": "c53bab6973d6df15ef9a289600de7dc8e602c9697fdec9c50476d8006df12312",
+        "bytes": 60
+      },
+      "leaf.prg": {
+        "sha256": "550155701874721e8b24593c787ecc793825694323eebf4eb48a45a854e76295",
+        "bytes": 38
+      },
+      "classes.prg": {
+        "sha256": "8b0d27060e3e4ca3564de151de45158cc2c9ad3fe522058c3f6c3dbd3ee4c704",
+        "bytes": 1062
+      },
+      "virtual_file.prg": {
+        "sha256": "bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+        "bytes": 42
+      }
+    },
+    "recipe": [
+      "$CORE/bin/linux/gcc/hbmk2",
+      "-trace",
+      "-run-",
+      "-gtstd",
+      "-ldflag=-Wl,-Map,fixture.map",
+      "main.prg",
+      "middle.prg",
+      "leaf.prg",
+      "classes.prg",
+      "-ofixture"
+    ],
+    "virtual_programs": {
+      "constant": {
+        "source_id": "fixture:constant:ee569dc33f1453e87fe77f4b881a3cf073e499f787ee0ff9553b1f92d3f0ec60",
+        "producer": "HB_COMPILEFROMBUF",
+        "load_api": "HB_HRBLOAD",
+        "load_mode": "default",
+        "steps": [
+          {
+            "phase": "source",
+            "value": "ee569dc33f1453e87fe77f4b881a3cf073e499f787ee0ff9553b1f92d3f0ec60",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "compilation",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "hrb",
+            "value": "703c920734255ee52e27c06539be395eeee98ddea100f37dc4fd6b933b121c61",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "loading",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "module_function_list",
+            "value": "VIRTUALLEAF",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "execution",
+            "value": "13",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "unload_return",
+            "value": true,
+            "state": "fixture_observed"
+          }
+        ],
+        "first_missing": null
+      },
+      "constructed": {
+        "source_id": "fixture:constructed:b71c0acd986ef811cc9f6fb3aca7a482f208f611e7153e1c903b4a3f6d2cc",
+        "producer": "HB_COMPILEFROMBUF",
+        "load_api": "HB_HRBLOAD",
+        "load_mode": "default",
+        "steps": [
+          {
+            "phase": "source",
+            "value": "b71c0acd986ef811cc9f6fb3aca7a482f208f611e7153e1c903b4a3f6d2cc",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "compilation",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "hrb",
+            "value": "b3855e090fb0c9852470cf5e804eca18beed989ad5de951d1039bd521a6c47c9",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "loading",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "module_function_list",
+            "value": "VIRTUALLEAF",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "execution",
+            "value": "14",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "unload_return",
+            "value": true,
+            "state": "fixture_observed"
+          }
+        ],
+        "first_missing": null
+      },
+      "file": {
+        "source_id": "fixture:file:bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+        "producer": "HB_COMPILEBUF",
+        "load_api": "HB_HRBLOAD",
+        "load_mode": "default",
+        "steps": [
+          {
+            "phase": "source",
+            "value": "bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "compilation",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "hrb",
+            "value": "6c60d14d4067fb355bfef24595c3d5401b6f292310809689b6c7c07ceaeca90e",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "loading",
+            "value": true,
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "module_function_list",
+            "value": "VIRTUALLEAF",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "execution",
+            "value": "15",
+            "state": "fixture_observed"
+          },
+          {
+            "phase": "unload_return",
+            "value": true,
+            "state": "fixture_observed"
+          }
+        ],
+        "first_missing": null
+      }
+    },
+    "dispatch_paths": [
+      {
+        "id": "0332c779223e4148a747709e955d8e6a:send:1",
+        "selector": "Result",
+        "receiver": "CHILD",
+        "site": {
+          "file": "classes.prg",
+          "line": 10,
+          "revision": "8b0d27060e3e4ca3564de151de45158cc2c9ad3fe522058c3f6c3dbd3ee4c704"
+        },
+        "method_entries": [
+          {
+            "body_marker": "Child.Result",
+            "vm_frame": "CHILD:RESULT"
+          },
+          {
+            "body_marker": "Parent.Result",
+            "vm_frame": "PARENT:RESULT"
+          }
+        ],
+        "result": 31,
+        "entered": {
+          "body_marker": "Child.Result",
+          "vm_frame": "CHILD:RESULT"
+        },
+        "first_missing": "vm_dispatch_selection"
+      },
+      {
+        "id": "0332c779223e4148a747709e955d8e6a:send:2",
+        "selector": "Result",
+        "receiver": "OTHER",
+        "site": {
+          "file": "classes.prg",
+          "line": 10,
+          "revision": "8b0d27060e3e4ca3564de151de45158cc2c9ad3fe522058c3f6c3dbd3ee4c704"
+        },
+        "method_entries": [
+          {
+            "body_marker": "Other.Result",
+            "vm_frame": "OTHER:RESULT"
+          }
+        ],
+        "result": 12,
+        "entered": {
+          "body_marker": "Other.Result",
+          "vm_frame": "OTHER:RESULT"
+        },
+        "first_missing": "vm_dispatch_selection"
+      },
+      {
+        "id": "0332c779223e4148a747709e955d8e6a:send:3",
+        "selector": "Result",
+        "receiver": "MIDDLE",
+        "site": {
+          "file": "classes.prg",
+          "line": 10,
+          "revision": "8b0d27060e3e4ca3564de151de45158cc2c9ad3fe522058c3f6c3dbd3ee4c704"
+        },
+        "method_entries": [
+          {
+            "body_marker": "Parent.Result",
+            "vm_frame": "MIDDLE:RESULT"
+          }
+        ],
+        "result": 11,
+        "entered": {
+          "body_marker": "Parent.Result",
+          "vm_frame": "MIDDLE:RESULT"
+        },
+        "first_missing": "vm_dispatch_selection"
+      }
+    ],
+    "build": {
+      "product": {
+        "sha256": "42eb147911843a625b7c81a76b7b5fb5bf1c5d1cf6d55fafd57a080d6c8fca37",
+        "bytes": 2624056
+      },
+      "map_sha256": "0125ed9387eae765908e495c434998ce84c9bcc2fe99aaa57ec894ac24980219",
+      "ms": 322.1390430117026,
+      "log": "hbmk2: Harbour compiler command (built-in):\n('$CORE/bin/linux/gcc/harbour') -n2 main.prg middle.prg leaf.prg classes.prg -o$AREA/hbmk_vnrv04.dir/ -i$CORE/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nCompiling 'main.prg'...\n\rLines 74, Functions/Procedures 7\nGenerating C source output to '$AREA/hbmk_vnrv04.dir/main.c'... Done.\nCompiling 'middle.prg'...\n\rLines 3, Functions/Procedures 1\nGenerating C source output to '$AREA/hbmk_vnrv04.dir/middle.c'... Done.\nCompiling 'leaf.prg'...\n\rLines 2, Functions/Procedures 1\nGenerating C source output to '$AREA/hbmk_vnrv04.dir/leaf.c'... Done.\nCompiling 'classes.prg'...\n\r100\r\r100\r\r200\r\r300\r\r400\r\r500\r\rLines 755, Functions/Procedures 8\nGenerating C source output to '$AREA/hbmk_vnrv04.dir/classes.c'... Done.\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'$CORE/include' '$AREA/hbmk_vnrv04.dir/main.c' '$AREA/hbmk_vnrv04.dir/middle.c' '$AREA/hbmk_vnrv04.dir/leaf.c' '$AREA/hbmk_vnrv04.dir/classes.c' '$AREA/hbmk_6j0w21.c'\nhbmk2: Linker command:\ngcc '$AREA/hbmk_vnrv04.dir/main.o' '$AREA/hbmk_vnrv04.dir/middle.o' '$AREA/hbmk_vnrv04.dir/leaf.o' '$AREA/hbmk_vnrv04.dir/classes.o' '$AREA/hbmk_vnrv04.dir/hbmk_6j0w21.o'   -Wl,-Map,fixture.map -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -ofixture -L'$CORE/lib/linux/gcc'\n",
+      "status": 0
+    },
+    "execution": {
+      "argv": [
+        "./fixture"
+      ],
+      "stdin": "empty",
+      "status": 0,
+      "stdout": "\nchain         22\ncaptures         34         35         35\nmacro         12         13         14\nmacro-api          5\nscope         40          7\nmacro-private NVALUE\nsource constant ee569dc33f1453e87fe77f4b881a3cf073e499f787ee0ff9553b1f92d3f0ec60\n\ncompile constant .T.\nhrb constant 703c920734255ee52e27c06539be395eeee98ddea100f37dc4fd6b933b121c61\nloaded constant .T.\nsymbol constant VIRTUALLEAF\nexecute constant         13\nunloaded constant\nsource constructed b71c0acd986ef811cc9f6fb3aca7a482f208f611e7153e1c903b4a3f6d2cc\n053\ncompile constructed .T.\nhrb constructed b3855e090fb0c9852470cf5e804eca18beed989ad5de951d1039bd521a6c47c9\n\nloaded constructed .T.\nsymbol constructed VIRTUALLEAF\nexecute constructed         14\nunloaded constructed\ncompile file .T.\nhrb file 6c60d14d4067fb355bfef24595c3d5401b6f292310809689b6c7c07ceaeca90e\nloaded file .T.\nsymbol file VIRTUALLEAF\nexecute file         15\nunloaded file\nsend-begin          1 classes.prg         10 CHILD Result\nmethod Child.Result CHILD:RESULT\nmethod Parent.Result PARENT:RESULT\ndispatch         31\nsend-end          1\nsend-begin          2 classes.prg         10 OTHER Result\nmethod Other.Result OTHER:RESULT\ndispatch         12\nsend-end          2\nsend-begin          3 classes.prg         10 MIDDLE Result\nmethod Parent.Result MIDDLE:RESULT\ndispatch         11\nsend-end          3",
+      "stderr": "",
+      "ms": 2.9318910092115402
+    }
+  },
+  "repeat_ms": 2.7107149362564087,
+  "reserve": {
+    "state": "atual",
+    "build": "260d479cb93edca56238d4dd5f4b6a9876361f2dd5c5875414abe4dac2274c8c",
+    "slot": 2,
+    "c_symbol": "HB_FUN_HB_ATX",
+    "selection": {
+      "address": 567136,
+      "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+      "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+      "caller": "caller.o",
+      "contribution": [
+        563376,
+        4587,
+        "$CORE/lib/linux/gcc/libhbrtl.a(hbregex.o)"
+      ],
+      "language": "C",
+      "map": true,
+      "member": "hbregex.o",
+      "object_sha256": "2a49a55fa0e3a18a5dcc514755b84bb092cd26cf31c6c475561b97d54ce5b744",
+      "provider": "$CORE/lib/linux/gcc/libhbrtl.a(hbregex.o)",
+      "provider_debug": {
+        "elf_file_symbols": [
+          "hbregex.c"
+        ],
+        "reason": "no_debug_coordinate",
+        "state": "missing"
+      },
+      "provider_line": 189,
+      "provider_source": "$CORE/src/rtl/hbregex.c",
+      "provider_source_proof": {
+        "command": [
+          "/bin/gcc",
+          "-I.",
+          "-I$CORE/src/rtl/../../include",
+          "-W",
+          "-Wall",
+          "-O3",
+          "-DHB_HAS_PCRE",
+          "-I/usr/include",
+          "-DHB_HAS_ZLIB",
+          "-I/usr/include",
+          "-MD",
+          "-ohbregex.o",
+          "-c",
+          "$CORE/src/rtl/hbregex.c"
+        ],
+        "coordinate_evidence": "matching_section_and_symbol_plus_debug_line",
+        "cwd": "$AREA/state/fd9949fcd5847b904ed1e05419ae90336aaf404c208c3738168a0eb1ac51eb21/bridge-xbs45fby/rtl-source-yix9wh22/make",
+        "debug_command": [
+          "/bin/gcc",
+          "-I.",
+          "-I$CORE/src/rtl/../../include",
+          "-W",
+          "-Wall",
+          "-O3",
+          "-DHB_HAS_PCRE",
+          "-I/usr/include",
+          "-DHB_HAS_ZLIB",
+          "-I/usr/include",
+          "-g",
+          "-o",
+          "coordinate.o",
+          "-c",
+          "$CORE/src/rtl/hbregex.c"
+        ],
+        "dependencies": [
+          "$CORE/include/error.ch",
+          "$CORE/include/hbapi.h",
+          "$CORE/include/hbapicdp.h",
+          "$CORE/include/hbapierr.h",
+          "$CORE/include/hbapiitm.h",
+          "$CORE/include/hbdefs.h",
+          "$CORE/include/hbinit.h",
+          "$CORE/include/hbregex.h",
+          "$CORE/include/hbsetup.ch",
+          "$CORE/include/hbsetup.h",
+          "$CORE/include/hbtrace.h",
+          "$CORE/include/hbver.h",
+          "$CORE/include/hbvmpub.h",
+          "$CORE/src/rtl/hbregex.c",
+          "/usr/include/alloca.h",
+          "/usr/include/endian.h",
+          "/usr/include/features-time64.h",
+          "/usr/include/features.h",
+          "/usr/include/limits.h",
+          "/usr/include/linux/limits.h",
+          "/usr/include/pcre.h",
+          "/usr/include/stdc-predef.h",
+          "/usr/include/stdint.h",
+          "/usr/include/stdio.h",
+          "/usr/include/stdlib.h",
+          "/usr/include/string.h",
+          "/usr/include/strings.h",
+          "/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h",
+          "/usr/include/x86_64-linux-gnu/bits/byteswap.h",
+          "/usr/include/x86_64-linux-gnu/bits/endian.h",
+          "/usr/include/x86_64-linux-gnu/bits/endianness.h",
+          "/usr/include/x86_64-linux-gnu/bits/floatn-common.h",
+          "/usr/include/x86_64-linux-gnu/bits/floatn.h",
+          "/usr/include/x86_64-linux-gnu/bits/libc-header-start.h",
+          "/usr/include/x86_64-linux-gnu/bits/local_lim.h",
+          "/usr/include/x86_64-linux-gnu/bits/long-double.h",
+          "/usr/include/x86_64-linux-gnu/bits/posix1_lim.h",
+          "/usr/include/x86_64-linux-gnu/bits/posix2_lim.h",
+          "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h",
+          "/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h",
+          "/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h",
+          "/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h",
+          "/usr/include/x86_64-linux-gnu/bits/select-decl.h",
+          "/usr/include/x86_64-linux-gnu/bits/select.h",
+          "/usr/include/x86_64-linux-gnu/bits/select2.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdint-intn.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdint-least.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdio.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdio2.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdio_lim.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdlib-float.h",
+          "/usr/include/x86_64-linux-gnu/bits/stdlib.h",
+          "/usr/include/x86_64-linux-gnu/bits/string_fortified.h",
+          "/usr/include/x86_64-linux-gnu/bits/strings_fortified.h",
+          "/usr/include/x86_64-linux-gnu/bits/struct_mutex.h",
+          "/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h",
+          "/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h",
+          "/usr/include/x86_64-linux-gnu/bits/time64.h",
+          "/usr/include/x86_64-linux-gnu/bits/timesize.h",
+          "/usr/include/x86_64-linux-gnu/bits/types.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/FILE.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__FILE.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/clock_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/locale_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/time_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/types/timer_t.h",
+          "/usr/include/x86_64-linux-gnu/bits/typesizes.h",
+          "/usr/include/x86_64-linux-gnu/bits/uintn-identity.h",
+          "/usr/include/x86_64-linux-gnu/bits/waitflags.h",
+          "/usr/include/x86_64-linux-gnu/bits/waitstatus.h",
+          "/usr/include/x86_64-linux-gnu/bits/wchar.h",
+          "/usr/include/x86_64-linux-gnu/bits/wordsize.h",
+          "/usr/include/x86_64-linux-gnu/gnu/stubs-64.h",
+          "/usr/include/x86_64-linux-gnu/gnu/stubs.h",
+          "/usr/include/x86_64-linux-gnu/sys/cdefs.h",
+          "/usr/include/x86_64-linux-gnu/sys/select.h",
+          "/usr/include/x86_64-linux-gnu/sys/types.h",
+          "/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h",
+          "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h",
+          "/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h",
+          "/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h",
+          "/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h"
+        ],
+        "file": "$CORE/src/rtl/hbregex.c",
+        "flags": [
+          "-I.",
+          "-I$CORE/src/rtl/../../include",
+          "-W",
+          "-Wall",
+          "-O3",
+          "-DHB_HAS_PCRE",
+          "-I/usr/include",
+          "-DHB_HAS_ZLIB",
+          "-I/usr/include"
+        ],
+        "line": 189,
+        "object_sha256": "2a49a55fa0e3a18a5dcc514755b84bb092cd26cf31c6c475561b97d54ce5b744",
+        "source_sha256": "6780766cdc688b870e815d715a7a07eab81bbd4ec8c036f108d04bc11bb0b76c",
+        "state": "source_by_exact_make_replay"
+      },
+      "symbol": "HB_FUN_HB_ATX",
+      "trace_definition": true,
+      "trace_reference": true
+    },
+    "candidates": [],
+    "archive_candidates": [
+      {
+        "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+        "evidence": "archive_symbol",
+        "member": "hbregex.o",
+        "nm_type": "T",
+        "symbol": "HB_FUN_HB_ATX"
+      }
+    ],
+    "table_entry": {
+      "c_symbol": "HB_FUN_HB_ATX",
+      "declarations": [
+        {
+          "expanded": "extern void HB_FUN_HB_ATX ( void );",
+          "generated": "HB_FUNC_EXTERN( HB_ATX );",
+          "macro": "HB_FUNC_EXTERN",
+          "site": {
+            "column": 1,
+            "line": 15,
+            "range": [
+              263,
+              277
+            ]
+          }
+        }
+      ],
+      "elf_symbol": {
+        "bind": "GLOBAL",
+        "kind": "NOTYPE",
+        "name": "HB_FUN_HB_ATX",
+        "section": "UND",
+        "size": 0,
+        "value": 0,
+        "visibility": "DEFAULT"
+      },
+      "expanded": "{ \"HB_ATX\", {0x0001}, {HB_FUN_HB_ATX}, ((void *)0) }",
+      "generated": "{ \"HB_ATX\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_ATX )}, NULL }",
+      "line": 21,
+      "name": "HB_ATX",
+      "relocation": {
+        "addend": 0,
+        "index": 183,
+        "kind": "R_X86_64_64",
+        "offset": 80,
+        "section": ".rela.data.rel",
+        "symbol": "HB_FUN_HB_ATX",
+        "target": ".data.rel"
+      },
+      "slot": 2
+    },
+    "wrapper_internal": []
+  },
+  "planned": {
+    "plan": "2b9b7f37a312adaad7532f35316f70ce988802d3566f40014e06337cca677d96",
+    "call": {
+      "state": "atual",
+      "build": "27001818b8d7923afa565cd01e212ece966303c2a012de72998c9880522ef115",
+      "slot": 2,
+      "c_symbol": "HB_FUN_PLANNEDNATIVE",
+      "selection": {
+        "address": 58048,
+        "caller": "caller.o",
+        "contribution": [
+          58048,
+          14,
+          "native-0-0.o"
+        ],
+        "language": "C",
+        "map": true,
+        "object_sha256": "f868e6cd2ed5c689e8f08133d62757cceff5a981109ba5cb6f69094a4ef41fad",
+        "provider": "native-0-0.o",
+        "provider_debug": {
+          "file": "planned.c",
+          "line": 2,
+          "object_sha256": "f868e6cd2ed5c689e8f08133d62757cceff5a981109ba5cb6f69094a4ef41fad",
+          "state": "debug_line"
+        },
+        "provider_line": 2,
+        "provider_source": "planned.c",
+        "symbol": "HB_FUN_PLANNEDNATIVE",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "candidates": [
+        {
+          "source": "planned.c",
+          "site": {
+            "column": 1,
+            "line": 2,
+            "range": [
+              19,
+              26
+            ]
+          },
+          "archive": null,
+          "object": "native-0-0.o"
+        }
+      ],
+      "archive_candidates": [],
+      "table_entry": {
+        "c_symbol": "HB_FUN_PLANNEDNATIVE",
+        "declarations": [
+          {
+            "expanded": "extern void HB_FUN_PLANNEDNATIVE ( void );",
+            "generated": "HB_FUNC_EXTERN( PLANNEDNATIVE );",
+            "macro": "HB_FUNC_EXTERN",
+            "site": {
+              "column": 1,
+              "line": 13,
+              "range": [
+                221,
+                235
+              ]
+            }
+          }
+        ],
+        "elf_symbol": {
+          "bind": "GLOBAL",
+          "kind": "NOTYPE",
+          "name": "HB_FUN_PLANNEDNATIVE",
+          "section": "UND",
+          "size": 0,
+          "value": 0,
+          "visibility": "DEFAULT"
+        },
+        "expanded": "{ \"PLANNEDNATIVE\", {0x0001}, {HB_FUN_PLANNEDNATIVE}, ((void *)0) }",
+        "generated": "{ \"PLANNEDNATIVE\", {HB_FS_PUBLIC}, {HB_FUNCNAME( PLANNEDNATIVE )}, NULL }",
+        "line": 19,
+        "name": "PLANNEDNATIVE",
+        "relocation": {
+          "addend": 0,
+          "index": 169,
+          "kind": "R_X86_64_64",
+          "offset": 80,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_PLANNEDNATIVE",
+          "target": ".data.rel"
+        },
+        "slot": 2
+      },
+      "wrapper_internal": [
+        [
+          {
+            "defined_in_object": null,
+            "name": "hb_retni",
+            "relocations": [
+              {
+                "addend": -4,
+                "index": 154,
+                "kind": "R_X86_64_PLT32",
+                "offset": 10,
+                "section": ".rela.text",
+                "symbol": "hb_retni",
+                "target": ".text"
+              }
+            ],
+            "site": {
+              "column": 28,
+              "line": 2,
+              "range": [
+                46,
+                54
+              ]
+            },
+            "type": "void (int)"
+          }
+        ]
+      ]
+    }
+  },
+  "send_call": {
+    "id": "fea46e9575aa:6:7e81a3a33b39e4919940",
+    "module": 6,
+    "name": "__OBJSENDMSG",
+    "kind": "call",
+    "site": [
+      "$AREA/project/classes.prg",
+      10,
+      18,
+      232,
+      244
+    ],
+    "owner": "fea46e9575aa:6:s3028",
+    "state": "external_unresolved",
+    "conclusion": "external_unresolved"
+  },
+  "class_limits": {
+    "paths_truncated": true,
+    "candidates_observed": 105,
+    "candidates_incomplete": true,
+    "next_candidate_offset": 1
+  }
+}

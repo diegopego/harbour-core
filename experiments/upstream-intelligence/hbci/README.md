@@ -37,7 +37,11 @@ Core existentes em Linux/GCC. A tabela de símbolos dos archives da receita
 oferece candidatos sem indicar os arquivos C. Use `--archive` para acrescentar
 fontes explícitas e `-I` para configurar os headers C. A descoberta por
 archive identifica membros e símbolos. Para navegar até o corpo C físico,
-a unidade C precisa de evidência adicional.
+o adaptador tenta DWARF no membro selecionado. `--prove-source`
+também permite conferir membros sem DWARF contra uma reconstrução pelo Make
+oficial do RTL. O vínculo físico exige identidade byte a byte com o membro
+selecionado. A coordenada usa uma compilação de diagnóstico, com verificação
+da seção e do símbolo.
 
 ```bash
 "$HBCI" --project "$CORE" --profile core observe-link --unit src/rtl/alert.prg
@@ -53,6 +57,13 @@ a unidade C precisa de evidência adicional.
 corrente, envie `--expect-snapshot N --offset OFFSET` com o valor devolvido
 em `next_offset`. `--details` pode incluir metadados extensos. Comece
 pelo resultado padrão e abra o detalhe sobre uma unidade ou relação.
+
+Para um perfil executável HBP Linux/GCC já indexado, `builds --details`
+lista os comandos C, archive e link apresentados por hbmk2 em `-traceonly`.
+Use `observe-link --from-hbmk-plan --unit ARQUIVO --lib-dir BIBLIOTECAS`
+para aproveitar as unidades, opções C e sequência de bibliotecas da receita
+compatível. O link de prova tem comandos e identidade próprios. O adaptador
+recusa flags e bibliotecas fora do subconjunto revisado.
 
 ## Percursos e controles de execução
 
@@ -80,6 +91,8 @@ confiável do Core com `harbour`, `hbmk2` e archives locais em Linux/GCC.
 O ensaio usa diretório temporário, ambiente reduzido e limites de CPU,
 memória, arquivo e tempo para a execução. A saída identifica receita,
 produtos, sessão e as chamadas observadas na fixture, incluindo os HRBs.
+`dispatch_paths` fornece a revisão, linha do envio, receptor, seletor,
+entradas de corpos, frames e resultado de cada envio síncrono exercitado.
 A indexação estática continua pelo fluxo `init` e `index`.
 
 ## Diagnóstico e descoberta passiva

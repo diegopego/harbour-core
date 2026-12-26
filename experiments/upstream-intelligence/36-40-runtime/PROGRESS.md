@@ -39,3 +39,12 @@ Pergunta: por posição ou ID, é possível explicar a prova existente sem mistu
 Commit anterior 162d9a7c77. A CLI instalada devolveu percursos para Alert, MyFunc e RESULT. A primeira tentativa de ligar o PRG inteiro da investigação de runtime usou uma receita sem o compilador convencional na lista de archives e ficou sem seleção. O controle de link foi reduzido à cadeia de chamadas de três PRGs, sem a dependência de compilação dinâmica. A saída da VM permanece associada ao executável do ensaio próprio.
 
 Cumulativa: primeira tentativa recusada pelo nome da área. Repetição com o prefixo histórico passou 18/18. Baterias Core, contrib, PP e semântica passaram nos recortes registrados. A consulta de classes preservou contagem em 105 classes e mostrou a candidata entre unidades de um snapshot. O reprodutor repetiu as fixtures em duas áreas limpas.
+
+### Complemento autorizado de 36 e 40
+
+Base 0dbf035418. Controles: HBP híbrido com C descoberto pelo plano oficial,
+prova física por reprodução exata de membros RTL e correlação de envios
+calculados pela revisão e linha da fixture. A primeira tentativa de consulta
+da prova Make invalidou o próprio contexto porque a ordem bruta do depfile
+divergia da ordem canônica do replay. Corrigida a normalização. O relatório
+registra as fronteiras que continuam sem cobertura fora dos controles.

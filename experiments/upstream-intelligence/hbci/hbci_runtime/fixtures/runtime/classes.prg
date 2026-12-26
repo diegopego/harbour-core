@@ -3,11 +3,19 @@
 PROCEDURE CheckClasses()
    LOCAL a := { Child():New(), Other():New(), Middle():New() }
    LOCAL cSelector := "Result"
-   LOCAL o
+   LOCAL o, xResult
+   LOCAL nSend := 0
    FOR EACH o IN a
-      ? "dispatch", __objSendMsg( o, cSelector )
+      nSend++
+      xResult := __objSendMsg( BeginSend( o, cSelector, nSend, __FILE__, __LINE__ ), cSelector )
+      ? "dispatch", xResult
+      ? "send-end", nSend
    NEXT
    RETURN
+
+STATIC FUNCTION BeginSend( o, cSelector, nSend, cFile, nLine )
+   ? "send-begin", nSend, cFile, nLine, o:ClassName(), cSelector
+   RETURN o
 
 CREATE CLASS Parent
    METHOD Result() INLINE ( TraceMethod( "Parent.Result", 11 ) )

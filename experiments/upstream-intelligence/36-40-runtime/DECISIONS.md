@@ -13,3 +13,20 @@ A execução controlada confirma captura convencional e acesso à PRIVATE ativa.
 ## 39–40
 
 O comando dinâmico usa somente as fixtures distribuídas e exige habilitação explícita. Marcas de programa e APIs públicas mostram o que aconteceu naquela sessão. O ensaio registra hashes do compilador e archives usados e a origem local pré-existente desses produtos. As fontes oficiais conferidas têm identidade independente. Uma lista de símbolos do HRB é uma observação da API depois da carga. A marca de descarga comprova retorno da chamada, com efeitos posteriores sem observação específica. A consulta estática conserva snapshot, build e razões de parada.
+
+## Complemento
+
+O plano hbmk2 preserva as etapas nativas obtidas por `-traceonly`. O
+replay usa somente o subconjunto de GCC aceito e liga os C do HBP como
+objetos. O build experimental conserva sua própria seleção e não é uma
+afirmação sobre o executável original do HBP.
+
+Para membros sem coordenadas DWARF, a prova opcional do RTL distingue
+reconstrução exata e compilação de diagnóstico. A coordenada só é
+apresentada se o membro original for reproduzido byte a byte e o símbolo
+e os bytes de sua seção coincidirem na variante de diagnóstico.
+
+O controle de despacho associa os marcadores de corpo a um único envio
+síncrono e ao mesmo hash e linha da ocorrência estática. Isso mantém
+observáveis distintos para o corpo marcado, o frame da VM e a ordem de
+envios, inclusive a entrada aninhada via SUPER.

@@ -150,6 +150,10 @@ def parser():
     observe.add_argument("--harbour", action="append", default=[], help="outra unidade indexada a ligar")
     observe.add_argument("--lib-dir", help="diretório das bibliotecas Core existentes")
     observe.add_argument("-I", dest="include", action="append", default=[], help="include C, em ordem")
+    observe.add_argument("--prove-source", action="store_true",
+                         help="reproduzir membros RTL sem DWARF pelo Make oficial e comparar bytes")
+    observe.add_argument("--from-hbmk-plan", action="store_true",
+                         help="usar insumos C e bibliotecas do plano hbmk2 Linux/GCC do snapshot")
     observe.add_argument("--reverse", action="store_true", help="observar também a ordem reversa dos archives")
     prune = actions.add_parser("prune", help="Descartar história antiga e recompactar o SQLite")
     prune.add_argument("--keep", type=int, required=True, help="snapshots a reter por perfil")
@@ -380,12 +384,34 @@ def run(args):
                                                 (snapshot,)).fetchone()[0])
                 require(discover(root, config)[0] == current["discovery"] and
                         release()["release"] == current.get("compiler_release"), "perfil desatualizado")
+                planned = None
+                if args.from_hbmk_plan:
+                    require("hbmk" in config and not (args.archive or args.harbour or args.include or args.reverse),
+                            "--from-hbmk-plan requer perfil HBP e receita sem sobreposição manual")
+                    from hbmk import native_replay
+                    from bridge import LIBRARIES
+
+                    record = db.execute("SELECT id,payload FROM build_evidence WHERE snapshot=? AND kind='make'",
+                                        (snapshot,)).fetchone()
+                    require(record is not None, "snapshot sem plano hbmk2")
+                    plan = json.loads(record["payload"])
+                    sources, cflags, libraries = native_replay(plan)
+                    require(set(map(str, sources)) <= set(current["discovery"]["hbmk"]["inputs"]),
+                            "plano nativo contém fontes C fora do inventário revisado")
+                    require(set(libraries) <= set(LIBRARIES) | {"hbcpage", "hbcplr"},
+                            "plano requer bibliotecas fora da receita nativa suportada")
+                    planned = dict(id=record["id"], cflags=cflags, libraries=libraries, files=plan["files"])
             groups = [[contained(root, p) for p in group] for group in args.archive]
+            harbour = [contained(root, p) for p in args.harbour]
+            if planned:
+                groups = [[source] for source in sources]
+                unit_path = str(contained(root, args.unit))
+                harbour = [contained(root, unit) for unit in plan["planned_units"] if unit != unit_path]
             libdir = (root / (args.lib_dir or "lib/linux/gcc")).resolve()
             require(libdir.is_dir(), "bibliotecas Core indisponíveis; use --lib-dir")
             identity, payload = investigate(area, snapshot, contained(root, args.unit), groups, root, libdir,
-                                            [contained(root, p) for p in args.harbour], args.reverse,
-                                            [(root / p).resolve() for p in args.include])
+                                            harbour, args.reverse,
+                                            [(root / p).resolve() for p in args.include], planned, args.prove_source)
             return dict(snapshot=snapshot, build=identity, alternate=payload.get("alternate"),
                         link_status=payload["link"]["status"], selected=len(payload["link"]["selected"]),
                         **(dict(diagnostic=payload["link"].get("diagnostic", "")[:2000])

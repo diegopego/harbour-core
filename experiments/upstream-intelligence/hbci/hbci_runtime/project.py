@@ -268,7 +268,7 @@ def relation_rows(db, snapshot, namespace, action, name, unit, identity, details
                 if selection:
                     link["selection"] = {key: selection[key] for key in
                                          ("symbol", "language", "provider", "provider_source",
-                                          "provider_line", "provider_generation", "provider_scope")
+                                          "provider_line", "provider_generation", "provider_scope", "provider_debug", "provider_source_proof")
                                          if key in selection}
                 candidates = link.pop("candidates", [])
                 if candidates and not selection:

@@ -8,11 +8,11 @@ Base aprovada `ae3f422865caacd0eee391019edf44e1e9adf9c5`. O observador parte da 
 
 | Etapa | Estado | Evidência e limite |
 |---|---|---|
-| 36 | Parcial | Alert sem `--archive` e reserva HB_ATX em `hbregex.o`. O teste identificou C embutido e seleção nos quatro modos gc0 a gc3. A busca automática se limita aos archives ofertados pela receita experimental. Os planos registrados de Make/hbmk2 permanecem distintos. Falta derivar uma receita C completa de contextos hbmk2 adicionais e associar automaticamente o membro a uma coordenada C física. |
+| 36 | Demonstrada no recorte após o complemento | Alert sem `--archive` e reserva HB_ATX em `hbregex.o`. O teste identificou C embutido e seleção nos quatro modos gc0 a gc3. A busca automática se limita aos archives ofertados pela receita experimental. O ensaio complementar reaproveitou a receita C de um HBP híbrido e ligou membros do RTL aos respectivos fontes com igualdade de bytes. |
 | 37 | Demonstrada no recorte | O mesmo objeto de chamada selecionou `first.c` ou `second.c` conforme a ordem de archives. Sem os provedores o link falhou e a seleção ficou vazia. Um novo header prioritário invalidou o build atual e preservou a consulta local e a prova histórica. |
 | 38 | Demonstrada no recorte | Blocos comum, estendido e aninhado usados depois do retorno produziram 34, 35 e 35. Macro produzida por texto constante e calculado, avaliação da expressão e API HB_MACROBLOCK produziram 13, 12, 14 e 5. O LOCAL hospedeiro não foi resolvido na avaliação do controle negativo. As rotas e os descritores foram conferidos nas fontes oficiais. |
 | 39 | Demonstrada no recorte | HB_COMPILEFROMBUF produziu dois HRBs com fontes virtuais distintas. HB_COMPILEBUF leu a fixture fonte física e retornou HRB em memória. A carga devolveu um handle, a lista expôs VIRTUALLEAF, a execução produziu 13, 14 e 15 e a chamada de descarga retornou. |
-| 40 | Parcial | Percursos por posição e ID para PRG→C, PRG→PRG e envio com seletor compilado. O ensaio HRB retorna uma trilha separada para fonte virtual com identidade de sessão. Falta correlação automática entre uma ocorrência estática de despacho calculado e cada entrada observada da VM. |
+| 40 | Demonstrada no recorte após o complemento | Percursos por posição e ID para PRG→C, PRG→PRG e envio com seletor compilado. O ensaio HRB retorna uma trilha separada para fonte virtual com identidade de sessão. O complemento correlacionou três envios calculados com as respectivas entradas da VM pela identidade da fixture e pela linha compilada. |
 
 [Resultados de link](results/link.json) · [Percursos e ensaios da VM](results/runtime.json) · [Decisões](DECISIONS.md)
 
@@ -71,3 +71,37 @@ A indexação dos cinco PRGs da amostra estática levou 120.5 ms. O build nativo
 - `26223728c0` rotas de macro e capturas.
 - `162d9a7c77` execução explícita de fixtures e HRB.
 - O fechamento da etapa 40 inclui este relatório e as trilhas consolidadas.
+
+## Complemento das etapas 36 e 40
+
+O perfil HBP híbrido reuniu PRG e C em Linux/GCC. O comando oficial
+`hbmk2 -traceonly` forneceu separadamente os argumentos C e link.
+`observe-link --from-hbmk-plan` reaproveitou as unidades revisadas, opções C
+e a sequência admitida de bibliotecas. O linker da receita experimental
+selecionou o objeto de `planned.c`. O build guarda o identificador do plano
+e seus próprios comandos. Archive, link compartilhado e arquivos de resposta
+podem aparecer no planejamento. O replay deste complemento cobre executáveis
+GCC com argumentos diretos e bibliotecas admitidas. Entradas incompatíveis
+recebem diagnóstico.
+
+Alert e HB_ATX passaram pela prova adicional `--prove-source`. A receita
+Make oficial reproduziu os bytes dos membros sem DWARF. A compilação de
+diagnóstico confirmou o símbolo e os bytes da seção antes de usar a tabela
+de linhas para localizar `colorind.c`, `gtfunc.c` e `hbregex.c`.
+Para archives com DWARF o observador também consulta diretamente a seção e o
+endereço do símbolo no membro selecionado. Se um archive não tiver DWARF e
+a reprodução byte a byte não estiver disponível, a prova fica no membro
+selecionado, com o motivo registrado.
+
+A fixture de mensagens passou a emitir um identificador antes de cada
+envio calculado e a fechá-lo após o retorno. `__FILE__` e `__LINE__`
+marcam o sítio na própria expressão. O teste conferiu o mesmo hash
+de fonte e a linha da ocorrência de `__objSendMsg` no índice instalado.
+Cada envio vinculou receptor e seletor às entradas de corpo e à identidade
+de frame informada por `hb_methodName`. O envio Child observou ainda a
+entrada aninhada via SUPER. O controle Middle manteve o frame
+`MIDDLE:RESULT` e o corpo INLINE de Parent. Essa evidência é da fixture
+síncrona, delimitada por sessão. A instrução interna de seleção da VM e
+aplicações arbitrárias continuam fora do ensaio.
+
+[Resultado do complemento](results/closure.json)
