@@ -121,7 +121,7 @@
       "kind": "call",
       "name": "__CLSLOCKDEF",
       "origin": 6125,
-      "owner": "71c80d9b2cdf:1:s6169",
+      "owner": "3d8438ca3784:1:s6169",
       "position": "composite",
       "site": null,
       "symbol": 6184,
@@ -238,7 +238,8 @@
     "impact_counts": {
       "include": 1,
       "expansion": 4,
-      "call": 8
+      "call": 8,
+      "function_ref": 10
     }
   },
   "mode": {

@@ -230,9 +230,10 @@ def real_rule():
     inverse = cli("pp-impact", "--header", "include/hbclass.ch", "--line", "233", "--unit", unit,
                   "--limit", "100", profile=profile)
     assert any(item.get("name") == "__CLSLOCKDEF" and item["kind"] == "call" for item in inverse["rows"]), inverse
-    return dict(module=unit, call=first, path=path["rows"],
-                impact_counts={kind: sum(r["kind"] == kind for r in inverse["rows"])
-                               for kind in ("include", "expansion", "call")})
+    counts = {kind: sum(row["kind"] == kind for row in inverse["rows"])
+              for kind in ("include", "expansion", "call", "function_ref")}
+    assert sum(counts.values()) == inverse["observed"] == 23, inverse
+    return dict(module=unit, call=first, path=path["rows"], impact_counts=counts)
 
 
 def coordinates():

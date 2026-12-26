@@ -106,3 +106,11 @@ As relações físicas passaram de 6.289 a 6.464. Passaram os oráculos
 22 a 25, a reserva anterior, o oráculo operacional e a linha histórica.
 Reprodução e resultados nos arquivos `30*.json`. Próxima ação:
 consolidar relatório, verificar os caminhos e publicar o branch.
+
+## Fechamento
+
+A etapa 30 está em d20ca462e6. O roteiro publicado foi executado como
+escrito e emitiu seis respostas JSON válidas. O percurso encontrou
+hbclass.ch:233 e a inversa paginada contabilizou 23 linhas de evidência, incluindo dez tomadas de referência.
+O plano diretor e as fontes oficiais conferiram com a base.
+A especificação ativa e SPEC.md conferiram byte a byte.
