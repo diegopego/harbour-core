@@ -1,0 +1,28 @@
+{
+  "project": "core",
+  "view": "rtl-gc3",
+  "defaults": {"includes": ["../../../include"], "mode": 3},
+  "units": [
+    "../../../src/rtl/achoice.prg", "../../../src/rtl/adir.prg", "../../../src/rtl/alert.prg",
+    "../../../src/rtl/altd.prg", "../../../src/rtl/browdb.prg", "../../../src/rtl/browse.prg",
+    "../../../src/rtl/cdpdet.prg", "../../../src/rtl/checkbox.prg", "../../../src/rtl/color53.prg",
+    "../../../src/rtl/dbedit.prg", "../../../src/rtl/devoutp.prg", "../../../src/rtl/dircmd.prg",
+    "../../../src/rtl/dirscan.prg", "../../../src/rtl/errsys.prg", "../../../src/rtl/getlist.prg",
+    "../../../src/rtl/getsys.prg", "../../../src/rtl/getsys53.prg", "../../../src/rtl/getsyshb.prg",
+    "../../../src/rtl/gui.prg", "../../../src/rtl/hbfilehi.prg", "../../../src/rtl/hbi18n2.prg",
+    "../../../src/rtl/hbini.prg", "../../../src/rtl/input.prg", "../../../src/rtl/langlgcy.prg",
+    "../../../src/rtl/libname.prg", "../../../src/rtl/listbox.prg", "../../../src/rtl/memoedit.prg",
+    "../../../src/rtl/memvarhb.prg", "../../../src/rtl/menuto.prg", "../../../src/rtl/menusys.prg",
+    "../../../src/rtl/objfunc.prg", "../../../src/rtl/perfuncs.prg", "../../../src/rtl/pushbtn.prg",
+    "../../../src/rtl/radiobhb.prg", "../../../src/rtl/radiogrp.prg", "../../../src/rtl/readkey.prg",
+    "../../../src/rtl/readvar.prg", "../../../src/rtl/savebuff.prg", "../../../src/rtl/scrollbr.prg",
+    "../../../src/rtl/setfunc.prg", "../../../src/rtl/tbcolumn.prg", "../../../src/rtl/tbrowse.prg",
+    "../../../src/rtl/tbrowsys.prg", "../../../src/rtl/text.prg", "../../../src/rtl/tget.prg",
+    "../../../src/rtl/tgethb.prg", "../../../src/rtl/tgetint.prg", "../../../src/rtl/tgetlist.prg",
+    "../../../src/rtl/tlabel.prg", "../../../src/rtl/tmenuitm.prg", "../../../src/rtl/tmenusys.prg",
+    "../../../src/rtl/tobject.prg", "../../../src/rtl/tpersist.prg", "../../../src/rtl/tpopup.prg",
+    "../../../src/rtl/tpopuphb.prg", "../../../src/rtl/tscalar.prg", "../../../src/rtl/tsymbol.prg",
+    "../../../src/rtl/ttopbar.prg", "../../../src/rtl/typefile.prg", "../../../src/rtl/valtoexp.prg",
+    "../../../src/rtl/vfilehi.prg", "../../../src/rtl/wait.prg"
+  ]
+}

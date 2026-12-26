@@ -1,0 +1,69 @@
+#ifndef UP17_OBSERVER_H
+#define UP17_OBSERVER_H
+
+#include "hbcomp.h"
+#include "hbpp.h"
+
+typedef struct
+{
+   unsigned long first, last;
+} UP17_LOCATION;
+
+#define YYLLOC_DEFAULT( current, rhs, count ) \
+   do { \
+      ( current ).first = ( count ) ? YYRHSLOC( rhs, 1 ).first : 0; \
+      ( current ).last = ( count ) ? YYRHSLOC( rhs, count ).last : 0; \
+   } while( 0 )
+
+void up17_start( void );
+void up17_module( const char * path );
+void up17_finish( int status );
+HB_BOOL up17_enabled( void );
+void up17_event( const char * format, ... );
+const char * up17_hex( const char * text );
+FILE * up17_open( const char * path, const char * mode );
+void up17_file( FILE * file, const char * path );
+void up17_close( FILE * file );
+void up17_site( PHB_PP_TOKEN token, FILE * file, long offset, const char * bytes, HB_SIZE len );
+unsigned long up18_pp_origin( PHB_PP_TOKEN token );
+void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, unsigned long right );
+void up17_token_end( PHB_PP_TOKEN token );
+unsigned long up17_token( PHB_PP_TOKEN token, const char * name );
+void up18_variable( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site );
+void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, int scope );
+void up17_owner_end( PHB_HFUNC owner );
+void up17_var_end( PHB_HVAR var );
+PHB_EXPR up17_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long site );
+PHB_EXPR up18_mark( PHB_EXPR expr, char role );
+void up18_push_ref( PHB_EXPR expr, HB_COMP_DECL );
+void up17_expr_end( PHB_EXPR expr );
+void up17_resolved( HB_COMP_DECL, PHB_EXPR expr, PHB_HVAR var, int slot, int scope, char access );
+void up17_push( PHB_EXPR expr, HB_COMP_DECL );
+void up17_pop( PHB_EXPR expr, HB_COMP_DECL );
+
+void up18_function( HB_COMP_DECL, const char *, HB_SYMBOLSCOPE, int, unsigned long );
+void up18_owner( PHB_HFUNC, unsigned long, PHB_HFUNC, const char * );
+PHB_EXPR up18_block( PHB_EXPR, unsigned long );
+void up18_block_syntax_end( PHB_EXPR );
+void up18_block_start( HB_COMP_DECL, PHB_EXPR, int );
+PHB_EXPR up18_parameter( HB_COMP_DECL, PHB_EXPR, const char *, HB_BYTE, unsigned long );
+unsigned long up18_parameter_site( PHB_CBVAR );
+void up18_materialize( HB_COMP_DECL, PHB_CBVAR );
+void up18_parameters_end( PHB_CBVAR );
+void up18_capture( PHB_HFUNC, PHB_HVAR, PHB_HVAR, int );
+void up18_capture_slot( PHB_HVAR, int );
+void up18_capture_end( PHB_HVAR );
+PHB_HVAR up18_find_expr( HB_COMP_DECL, PHB_EXPR, int *, int *, char );
+void up18_rewrite( PHB_EXPR, PHB_EXPR );
+PHB_EXPR up18_call( HB_COMP_DECL, PHB_EXPR, unsigned long );
+void up18_funref( PHB_EXPR, PHB_EXPR );
+void up18_push_call( HB_COMP_DECL, PHB_EXPR );
+void up18_push_funref( HB_COMP_DECL, PHB_EXPR );
+void up18_selected( HB_COMP_DECL, PHB_EXPR, PHB_HSYMBOL );
+void up18_symbols_end( void );
+
+void up19_emit_symbol( PHB_HSYMBOL, unsigned int );
+void up19_message( HB_COMP_DECL, const char *, HB_USHORT, HB_BOOL );
+PHB_EXPR up19_site( HB_COMP_DECL, PHB_EXPR, unsigned long );
+void up19_message_expr( HB_COMP_DECL, PHB_EXPR, const char *, HB_BOOL, HB_BOOL );
+#endif
