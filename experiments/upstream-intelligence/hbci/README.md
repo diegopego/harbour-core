@@ -143,3 +143,34 @@ explícitos. Para o lote HBP, use `index-projects --package caminho.hbc`
 uma vez por pacote oferecido. O hbmk2 decide quais HBCs são usados.
 Um perfil existente com outra lista de pacotes requer outra área de
 estado para comparar os planos.
+
+## Classes, escopos dinâmicos e campos
+
+No perfil já indexado, o catálogo de classes mostra as construções e
+instalações observadas com a trilha do PP. Use o ID `implementation`
+em `functions --id` para recuperar a rotina e em `classes --id` para
+voltar às instalações que a referenciam.
+
+```bash
+"$HBCI" --project "$CORE" --profile core classes --unit src/rtl/tgetlist.prg --name Settle --details
+"$HBCI" --project "$CORE" --profile core messages --unit src/rtl/tgetlist.prg --name Settle
+"$HBCI" --project "$CORE" --profile aliases init --file tests/aliasrt.prg -I include
+"$HBCI" --project "$CORE" --profile aliases index
+"$HBCI" --project "$CORE" --profile aliases fields --name Age --alias TEST
+"$HBCI" --project "$CORE" --profile aliases variables --name Age
+```
+
+`messages` lista candidatos na unidade e pode devolver caminhos por
+referências aos nomes dos construtores. A ausência de caminho indica que
+a consulta não comprovou uma relação com aquele receptor. O destino em
+execução permanece indeterminado.
+
+`variables` mostra declarações e decisões de compilação fora da projeção
+lexical. Use `definition`, `symbols`, `references` e `captures` para os
+vínculos lexicais. `fields` inclui alias nomeado, área numérica, área
+corrente e alias calculado. O campo `runtime_target` fica vazio. O filtro
+`--alias` seleciona apenas o nome ou número observado. `events` conta
+operações agrupadas na linha da consulta e `origins` preserva as trilhas
+quando um mesmo trecho produziu mais de uma operação. A quantidade de
+linhas mede os registros semânticos devolvidos. Para contagem física,
+use os intervalos distintos de `site`.

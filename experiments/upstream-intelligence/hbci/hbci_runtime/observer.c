@@ -159,7 +159,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t4\t%s\tcompiler-prg", run );
+      up17_event( "begin\t5\t%s\tcompiler-prg", run );
    }
 }
 
@@ -698,7 +698,8 @@ void up17_resolved( HB_COMP_DECL, PHB_EXPR expr, PHB_HVAR var, int slot, int sco
                   captured ? captured->id : 0, scope );
    }
    else
-      up17_event( "outside\t%lu\t%d", occurrence->id, scope );
+      up17_event( "outside\t%lu\t%d\t%c\t%s", occurrence->id, scope, access,
+                  up17_hex( var && ( scope == HB_VS_LOCAL_FIELD || scope == HB_VS_GLOBAL_FIELD ) ? var->szAlias : NULL ) );
 }
 
 void up18_selected( HB_COMP_DECL, PHB_EXPR expr, PHB_HSYMBOL symbol )
@@ -780,6 +781,38 @@ void up19_message_expr( HB_COMP_DECL, PHB_EXPR expr, const char * name,
    message_expr = NULL;
 }
 
+static void class_operands( const char * selector, PHB_EXPR arg )
+{
+   PHB_EXPR value, element;
+   unsigned int position, index = 0;
+   const char * role;
+   if( strcmp( selector, "NEW" ) == 0 )
+   {
+      position = 1;
+      role = "base-reference";
+   }
+   else if( strcmp( selector, "ADDMULTIDATA" ) == 0 || strcmp( selector, "ADDMULTICLSDATA" ) == 0 )
+   {
+      position = 3;
+      role = "data-name";
+   }
+   else
+      return;
+   for( value = arg; value && position; --position )
+      value = value->pNext;
+   if( value && value->ExprType == HB_ET_ARRAY )
+   {
+      for( element = value->value.asList.pExprList; element; element = element->pNext, ++index )
+      {
+         if( role[ 0 ] == 'b' && element->ExprType == HB_ET_FUNREF )
+            up17_event( "message-operand\t%s\t%u\t%s", role, index, up17_hex( element->value.asSymbol.name ) );
+         if( role[ 0 ] == 'd' && element->ExprType == HB_ET_STRING &&
+             strlen( element->value.asString.string ) == element->nLength )
+            up17_event( "message-operand\t%s\t%u\t%s", role, index, up17_hex( element->value.asString.string ) );
+      }
+   }
+}
+
 void up19_message( HB_COMP_DECL, const char * name, HB_USHORT slot, HB_BOOL object )
 {
    if( up17_enabled() )
@@ -796,9 +829,77 @@ void up19_message( HB_COMP_DECL, const char * name, HB_USHORT slot, HB_BOOL obje
                            strlen( arg->value.asString.string ) == arg->nLength ?
                            arg->value.asString.string : "";
       if( frame )
+      {
+         PHB_EXPR receiver = message_expr ? message_expr->value.asMessage.pObject : NULL;
+         PHB_EXPR fun = receiver && receiver->ExprType == HB_ET_FUNCALL ?
+                        receiver->value.asFunCall.pFunName : NULL;
+         const char * receiver_name = fun && fun->ExprType == HB_ET_FUNNAME ?
+                                      fun->value.asSymbol.name : "";
+         const char * receiver_kind = ! receiver ? "implicit" :
+                                       receiver->ExprType == HB_ET_SELF ? "self" :
+                                       fun ? "call-result" : "expression";
+         PHB_EXPR scope = arg && arg->pNext ? arg->pNext->pNext : NULL;
          up17_event( "message\t%lu\t%u\t%d\t%s\t%lu\t%lu\t%s", frame->id,
                      ( unsigned int ) slot, object != 0, up17_hex( name ? name : "" ),
                      origin ? origin->site : 0, reference && reference->role == 'F' ? reference->id : 0,
                      up17_hex( label ) );
+         up17_event( "message-receiver\t%s\t%s", receiver_kind, up17_hex( receiver_name ) );
+         if( name && arg )
+         {
+            class_operands( name, arg );
+            if( ( strcmp( name, "ADDMETHOD" ) == 0 || strcmp( name, "ADDINLINE" ) == 0 ||
+                  strcmp( name, "ADDMULTIDATA" ) == 0 || strcmp( name, "ADDMULTICLSDATA" ) == 0 ) &&
+                scope && scope->ExprType == HB_ET_NUMERIC && scope->value.asNum.NumType == HB_ET_LONG )
+               up17_event( "message-scope\t%jd", ( intmax_t ) scope->value.asNum.val.l );
+         }
+      }
+   }
+}
+
+void up33_dynamic_decl( PHB_HFUNC owner, unsigned long site, int scope, const char * name )
+{
+   UP17_LINK * frame;
+   if( site && up17_enabled() && ( frame = owner_for( owner ) ) != NULL &&
+       scope != HB_VSCOMP_LOCAL && scope != HB_VSCOMP_STATIC && scope != HB_VSCOMP_PARAMETER )
+      up17_event( "variable-declaration\t%lu\t%lu\t%d\t%s", frame->id, site, scope, up17_hex( name ) );
+}
+
+static PHB_EXPR aliased_expr;
+
+void up34_alias_begin( PHB_EXPR expr )
+{
+   if( up17_enabled() )
+      aliased_expr = expr;
+}
+
+void up34_alias_end( void )
+{
+   aliased_expr = NULL;
+}
+
+void up34_alias_opcode( HB_COMP_DECL, HB_BYTE opcode, const char * name )
+{
+   if( aliased_expr )
+   {
+      UP17_LINK * frame = owner_for( HB_COMP_PARAM->functions.pLast );
+      PHB_EXPR alias = aliased_expr->value.asAlias.pAlias;
+      UP17_LINK * var_site = find( expressions, aliased_expr->value.asAlias.pVar );
+      const char * kind;
+      switch( opcode )
+      {
+         case HB_P_PUSHMEMVAR: case HB_P_POPMEMVAR: case HB_P_PUSHMEMVARREF: kind = "memvar"; break;
+         case HB_P_PUSHFIELD: case HB_P_POPFIELD: kind = "current_field"; break;
+         case HB_P_PUSHALIASEDFIELD: case HB_P_POPALIASEDFIELD: kind = "aliased_field"; break;
+         case HB_P_PUSHALIASEDVAR: case HB_P_POPALIASEDVAR: kind = "computed_alias"; break;
+         default: return;
+      }
+      if( frame )
+         up17_event( "alias-access\t%lu\t%lu\t%s\t%s\t%s\t%s\t%jd\t%u",
+                     frame->id, var_site ? var_site->site : 0, kind, up17_hex( name ),
+                     up17_hex( alias->ExprType == HB_ET_ALIAS ? alias->value.asSymbol.name : "" ),
+                     alias->ExprType == HB_ET_NUMERIC ? "number" :
+                     alias->ExprType == HB_ET_ALIAS ? "name" : "expression",
+                     ( intmax_t ) ( alias->ExprType == HB_ET_NUMERIC ? alias->value.asNum.val.l : 0 ),
+                     ( unsigned int ) opcode );
    }
 }

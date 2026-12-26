@@ -117,3 +117,24 @@ o inicial, as transições aceitas do fonte e o modo observado na emissão.
 Havendo diretiva, a geração só é publicada após comparar os produtos
 com o compilador oficial e o observador desligado. Os diagnósticos são
 comparados após normalizar o diretório de saída de cada invocação.
+
+### Transporte 5
+
+`classes` retorna identidades separadas para instalação e rotina.
+`implementation_site` é a posição física do símbolo da rotina, quando
+existe. `implementation_trigger` pode apontar para o comando que
+produziu uma rotina de nome composto. `class_association` qualifica uma
+associação pelo quadro compilado. Bases registradas são referências a
+nomes observadas na construção. `messages` apresenta até 25 candidatos
+da unidade por envio e até 100 passos de busca em caminhos por
+referências aos nomes dos construtores. `candidates_observed` e
+`paths_truncated` delimitam esse recorte. A ordem dos candidatos não
+determina precedência da VM.
+
+`variables` e `fields` devolvem a decisão de compilação, alias
+observado quando disponível e `runtime_target: null`. `events` preserva
+multiplicidade. `site` identifica o intervalo físico recuperado, inclusive
+quando várias saídas do PP capturaram o mesmo trecho. `origins` preserva
+as raízes do PP disponíveis. Quando há mais de uma, consulte cada ID
+separadamente em `pp-origin`. Snapshots com fluxo anterior à versão 5
+respondem `kind: unavailable` para essas duas consultas.

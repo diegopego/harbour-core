@@ -255,6 +255,32 @@ def rule_rows(db, members, name):
                        rule_site=graph.get(str(definition["origin"])))
 
 
+def variable_rows(db, namespace, members, name, alias, fields):
+    scopes = {0: "undeclared", 4: "local_memvar", 8: "local_field",
+              36: "module_memvar", 40: "module_field"}
+    declarations = {4: "FIELD", 18: "THREAD STATIC", 64: "PRIVATE", 72: "PARAMETERS",
+                    128: "PUBLIC", 192: "MEMVAR"}
+    for generation, evidence in provenance_rows(db, members):
+        if "dynamic_variables" not in evidence:
+            yield dict(module=generation, kind="unavailable", reason="transporte anterior à observação dinâmica")
+            continue
+        for row in evidence["dynamic_variables"]:
+            kind = row["kind"]
+            scope = row.get("scope")
+            field = kind in ("current_field", "aliased_field", "computed_alias") or (
+                kind == "resolution" and scope in (0, 8, 40)) or (kind == "declaration" and scope == 4)
+            if fields and not field or name and row["name"].upper() != name:
+                continue
+            if alias is not None and (row.get("alias") is None or str(row["alias"]).upper() != alias.upper()):
+                continue
+            owner = row["owner"]
+            labels = declarations if kind == "declaration" else scopes
+            yield dict(row, module=generation, native_scope=scope, scope_label=labels.get(scope),
+                       owner=project.token(namespace, generation, f"s{owner}") if owner else None,
+                       runtime_target=None,
+                       reason="decisão compilada; armazenamento depende do contexto em execução")
+
+
 def inventory(db, ns, args, members, name, gen, native_id):
     for member in members:
         g = member["generation"]
@@ -382,6 +408,8 @@ def query(area, root, view, config, args):
             rows = rule_rows(db, picked, name)
         elif action == "includes":
             rows = include_rows(db, root, picked, args)
+        elif action in ("variables", "fields"):
+            rows = variable_rows(db, ns, picked, name, getattr(args, "alias", None), action == "fields")
         elif action in ("symbols", "captures", "dependencies", "explain"):
             rows = inventory(db, ns, args, picked, name, gen, native_id)
         else:

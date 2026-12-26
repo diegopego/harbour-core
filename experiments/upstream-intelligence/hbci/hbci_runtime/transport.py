@@ -38,7 +38,8 @@ def decode(payload, run, recipe, status):
     footer = lines[-1].decode("ascii").strip().split("\t")
     require(footer == ["end", str(len(lines) - 1), checksum(b"".join(lines[:-1])), str(status)],
             "fim, contagem, checksum ou status incompatível")
-    require(lines[0] == f"begin\t4\t{run}\tcompiler-prg\n".encode(), "versão, início ou execução incompatível")
+    version = next((v for v in (4, 5) if lines[0] == f"begin\t{v}\t{run}\tcompiler-prg\n".encode()), None)
+    require(version is not None, "versão, início ou execução incompatível")
 
     ids, origin_graph = set(), {}
     documents, tokens, owners, variables, expressions = {}, {}, {}, {}, {}
@@ -51,9 +52,12 @@ def decode(payload, run, recipe, status):
     openings, timeline, initial_modes, mode_changes = [], [], [], []
     rules, active_rules, expansions = {}, set(), {}
     previews = {}
+    dynamic, dynamic_uses = [], Counter()
     widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
               "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5, "pp-preview": 6, "pp-capture-count": 2,
-              "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
+              "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 4 if version == 5 else 2,
+              "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
+              "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
 
@@ -241,9 +245,29 @@ def decode(payload, run, recipe, status):
             require(entry in live, "fim de expressão incompatível")
             live.remove(entry)
         elif kind == "outside":
-            expression, scope = map(int, fields)
+            expression, scope = map(int, fields[:2])
             require(expression in live, "resolução fora do recorte sem expressão viva")
             outside.setdefault(expression, Counter())[scope] += 1
+            if version == 5:
+                access = fields[2]
+                require(access in "RWAMQ" and len(access) == 1, "papel de variável incompatível")
+                dynamic_uses[expression, scope, access, text(fields[3])] += 1
+        elif kind == "variable-declaration":
+            owner, token, scope = map(int, fields[:3])
+            require(version == 5 and owner in open_owners and token in tokens,
+                    "declaração dinâmica incompatível")
+            dynamic.append(dict(owner=owner, token=token, kind="declaration", scope=scope,
+                                name=text(fields[3])))
+        elif kind == "alias-access":
+            owner, token = map(int, fields[:2])
+            category, name, alias, form, number, opcode = fields[2:]
+            require(version == 5 and owner in open_owners and (not token or token in tokens) and
+                    form in ("number", "name", "expression") and category in
+                    ("memvar", "current_field", "aliased_field", "computed_alias"),
+                    "acesso por alias incompatível")
+            dynamic.append(dict(kind=category, owner=owner, token=token, name=text(name),
+                                alias=text(alias) if form == "name" else int(number) if form == "number" else None,
+                                alias_form=form, opcode=int(opcode)))
         elif kind == "rewrite":
             left, read = map(int, fields)
             require(left in live and read in live and left != read and left not in rewrites and
@@ -316,6 +340,22 @@ def decode(payload, run, recipe, status):
             messages.append(dict(owner=owner, slot=slot if name else None, name=name or None,
                                  explicit_receiver=bool(explicit), dynamic_target=None,
                                  token=token, reference=reference, argument=bytes.fromhex(fields[6]).decode("utf-8", "replace") or None))
+        elif kind == "message-receiver":
+            require(version == 5 and messages and "receiver" not in messages[-1] and
+                    fields[0] in ("implicit", "self", "call-result", "expression"),
+                    "receptor incompatível")
+            messages[-1]["receiver"] = dict(kind=fields[0], name=text(fields[1]) or None)
+        elif kind == "message-operand":
+            role, ordinal, value = fields
+            require(version == 5 and messages and "receiver" in messages[-1] and
+                    role in ("data-name", "base-reference") and int(ordinal) >= 0,
+                    "operando incompatível")
+            messages[-1].setdefault("operands", []).append(dict(role=role, ordinal=int(ordinal),
+                                                               name=bytes.fromhex(value).decode("utf-8", "replace")))
+        elif kind == "message-scope":
+            require(version == 5 and messages and "receiver" in messages[-1] and
+                    "scope_flags" not in messages[-1], "escopo de membro incompatível")
+            messages[-1]["scope_flags"] = int(fields[0])
         elif kind == "symbol-end":
             entry, target, has_native = map(int, fields)
             symbol = symbols[entry]
@@ -502,6 +542,7 @@ def decode(payload, run, recipe, status):
             unique = point and call_sites[point_key(point)] == 1
             pp_calls.append(dict(kind=role, name=symbol["name"], owner=frame, target=target,
                                  symbol=native_symbol, origin=origin or None, site=point if unique else None,
+                                 physical_site=point, physical_multiplicity=call_sites[point_key(point)] if point else None,
                                  position="captured" if unique else "multiple" if point else
                                  "composite" if origin else "unavailable"))
             if not unique:
@@ -586,6 +627,33 @@ def decode(payload, run, recipe, status):
     evidence["openings"] = openings
     evidence["emission_mode"] = dict(requested=recipe["mode"], initial=initial_modes[0],
                                      directives=mode_changes, observed=mode)
+    evidence["transport"] = version
+    if version == 5:
+        for (expr, scope, access, alias), count in dynamic_uses.items():
+            owner, token = expressions[expr]
+            dynamic.append(dict(owner=owner, token=token, scope=scope, access=access, events=count,
+                                kind="resolution", alias=alias or None, name=text(tokens[token][3].hex())))
+        grouped = {}
+        for fact in dynamic:
+            token = fact.pop("token")
+            point = (location(token) or argument_location(token)) if token else None
+            if point:
+                point = dict(point, name=fact["name"].upper())
+            origin = tokens[token][-1] if token else 0
+            if origin:
+                roots.add(origin)
+            row = dict(fact, site=point, origin=origin or None)
+            count = row.pop("events", 1)
+            # Keep operations without a common physical or PP origin separate.
+            key = repr(fact | dict(site=point)) if point else repr(row) if origin else len(grouped)
+            item = grouped.setdefault(key, dict(row, events=0, origins=[]))
+            item["events"] += count
+            if origin and origin not in item["origins"]:
+                item["origins"].append(origin)
+        for item in grouped.values():
+            if len(item["origins"]) > 1:
+                item["origin"] = None
+        evidence["dynamic_variables"] = list(grouped.values())
     evidence["symbols"] = symbols
     for message in messages:
         token = message.pop("token")

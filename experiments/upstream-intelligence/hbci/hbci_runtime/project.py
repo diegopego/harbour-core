@@ -341,48 +341,142 @@ def observation_rows(db, snapshot, namespace, action, name, unit, identity, deta
             value = db.execute("SELECT provenance FROM generation WHERE id=?", (g,)).fetchone()[0]
             data = json.loads(value)
             if action == "classes":
-                yield from class_rows(data, g, namespace, name, details, root)
+                yield from class_rows(db, data, g, namespace, name, identity, details)
             elif action == "messages":
-                for ordinal, event in enumerate(data["messages"]):
-                    if not name or event["name"] == name:
-                        yield dict(id=token(namespace, g, f"m{ordinal}"), module=g,
-                                   **(event | dict(owner=token(namespace, g, f"s{event['owner']}"))),
-                                   reason="seletor compilado; receptor e despacho em execução indeterminados")
+                yield from message_rows(db, data, g, namespace, name, identity)
             elif action == "evidence":
                 yield dict(module=g, **(data if details else
                            {key: data[key] for key in ("counts", "config", "emissions", "gaps")}))
 
 
-def class_rows(data, generation, namespace, name, details, root):
+def class_rows(db, data, generation, namespace, name, identity, details):
+    from queries import graph_nodes, rule_index
+
     graph = data["origin_graph"]
-    for event in data["messages"]:
-        if event["name"] not in ("NEW", "ADDMETHOD") or not event["argument"] or not event["origin"]:
+    rules, expansions = rule_index(data.get("rule_timeline", []))
+    scopes = {row["identity"]: row for row in db.execute(
+        "SELECT * FROM scope WHERE generation=?", (generation,))}
+    records = []
+    classes = {}
+    manual_owners = {event["owner"] for event in data["messages"]
+                     if event["name"] == "NEW" and event["argument"] and
+                     (event.get("receiver") or {}).get("name") == "HBCLASS"}
+    bases = {}
+    indirect_scopes = {row["target"]: row["origin"] for row in data.get("incomplete_origins", [])
+                       if row["kind"] == "escopo"}
+    for ordinal, event in enumerate(data["messages"]):
+        selector = event["name"]
+        if selector not in ("NEW", "ADDMETHOD", "ADDCLSMETHOD", "ADDINLINE", "ADDMULTIDATA", "ADDMULTICLSDATA",
+                            "ADDDELEGATE", "ADDVIRTUAL", "ADDDATA", "ADDCLASSDATA"):
             continue
-        frontier, seen, source = [str(event["origin"])], set(), []
-        while frontier:
-            key = frontier.pop()
-            if key in seen:
-                continue
-            seen.add(key)
-            node = graph[key]
-            if node["kind"] == "physical":
-                source.append(node)
-            else:
-                frontier.extend(str(x) for x in node["inputs"] if x)
-        if not any(Path(n["file"]).resolve() == root / "include/hbclass.ch" for n in source):
+        applied = []
+        for _, node in graph_nodes(graph, event["origin"]):
+            expansion = expansions.get(node.get("expansion"))
+            rule = rules.get(expansion["rule"]) if expansion else None
+            rule_site = rule and graph.get(str(rule["origin"]))
+            if rule_site and Path(rule_site["file"]).name == "hbclass.ch":
+                applied.append((expansion, rule_site))
+        owner = event["owner"]
+        if not applied and owner not in manual_owners:
             continue
-        if name and event["argument"].upper() != name:
+        if not applied and selector == "NEW" and (event.get("receiver") or {}).get("name") != "HBCLASS":
             continue
+        operands = event.get("operands", [])
+        if selector == "NEW" and event["argument"]:
+            classes.setdefault(owner, set()).add(event["argument"])
+            bases[owner] = [item for item in operands if item["role"] == "base-reference"]
+        records.append((ordinal, event, applied))
+
+    for ordinal, event, applied in records:
+        owner = event["owner"]
+        class_names = sorted(classes.get(owner, ()))
+        cls = class_names[0] if len(class_names) == 1 else None
         ref = event["reference"]
         target = ref["target"] if ref else None
-        answer = dict(kind="class_construction_candidate" if event["name"] == "NEW" else
-                           "method_registration_code", argument=event["argument"],
-                      owner=token(namespace, generation, f"s{event['owner']}"), module=generation,
-                      implementation=token(namespace, generation, f"s{target}") if target is not None else None,
-                      class_association=None, dynamic_target=None, origin=event["origin"])
+        data_names = [item["name"] for item in event.get("operands", []) if item["role"] == "data-name"]
+        label = event["argument"] if event["name"] not in ("ADDMULTIDATA", "ADDMULTICLSDATA") else None
+        member = token(namespace, generation, f"m{ordinal}")
+        implementation = token(namespace, generation, f"s{target}") if target else None
+        constructor = token(namespace, generation, f"s{owner}")
+        if identity and identity not in (member, implementation, constructor):
+            continue
+        if name and name not in {v.upper() for v in (label, cls, *data_names) if v}:
+            continue
+        sites = [graph.get(str(expansion["origin"])) for expansion, _ in applied if expansion["origin"]]
+        sites = [point for point in sites if point and point["kind"] == "physical"]
+        impl_origin = indirect_scopes.get(target)
+        declaration = sites[-1] if sites else event["site"]
+        implementation_triggers = [node for _, node in graph_nodes(graph, impl_origin)
+                                   if node["kind"] == "physical" and node["file"] == declaration["file"] and
+                                   node["line"] != declaration["line"] and
+                                   bytes.fromhex(node["bytes"]).upper() in (b"METHOD", b"ACCESS", b"ASSIGN")
+                                   ] if declaration else []
+        trigger = implementation_triggers[0] if len(implementation_triggers) == 1 else None
+        answer = dict(id=member, kind="class_construction_candidate" if event["name"] == "NEW"
+                      else "method_registration_code" if event["name"] == "ADDMETHOD"
+                      else "member_installation_code", name=label, argument=label, class_name=cls,
+                      class_association="same_compiler_owner" if cls else None, owner=constructor,
+                      module=generation, installation=event["name"], implementation=implementation,
+                      implementation_site=site(scopes[target]) if target in scopes else None,
+                      implementation_origin=impl_origin, implementation_trigger=trigger,
+                      implementation_line=trigger["line"] if trigger else None,
+                      constructor_name=scopes[owner]["name"] if owner in scopes else None,
+                      bases=bases.get(owner, []), data_names=data_names,
+                      scope_flags=event.get("scope_flags"),
+                      declaration_site=declaration, evidence="pp_rule" if applied else "compiler_receiver_candidate",
+                      dynamic_target=None, origin=event["origin"])
         if details:
-            answer.update(fragments=source, selector=event, provenance="PP e argumentos nativos do envio")
+            answer.update(selector=event, expansions=[
+                dict(expansion=expansion["expansion"], trigger=graph.get(str(expansion["origin"])), rule_site=rule_site)
+                for expansion, rule_site in applied])
         yield answer
+
+
+def message_rows(db, data, generation, namespace, name, identity):
+    matches = [(ordinal, event) for ordinal, event in enumerate(data["messages"])
+               if (not name or event["name"] == name) and
+               (not identity or identity == token(namespace, generation, f"m{ordinal}"))]
+    if not matches:
+        return
+    constructors = {}
+    members = {}
+    for row in class_rows(db, data, generation, namespace, None, None, False):
+        if row["kind"] == "class_construction_candidate" and row["constructor_name"]:
+            constructors.setdefault(row["constructor_name"], []).append(row)
+        elif row["name"]:
+            members.setdefault(row["name"].upper(), []).append(row)
+        else:
+            for label in row["data_names"]:
+                members.setdefault(label.upper(), []).append(row)
+
+    for ordinal, event in matches:
+        receiver = event.get("receiver") or {}
+        roots = constructors.get(receiver.get("name"), ())
+        paths, pending = {}, [(root, ()) for root in roots]
+        # Bound the graph walk in the presence of diamonds and malformed cycles.
+        steps = 0
+        while pending and steps < 100:
+            row, prefix = pending.pop()
+            owner = row["owner"]
+            if any(edge["owner"] == owner for edge in prefix):
+                continue
+            path = [*prefix, dict(owner=owner, name=row["constructor_name"], origin=row["origin"])]
+            paths.setdefault(owner, []).append(path)
+            for edge in reversed(row["bases"]):
+                for base in constructors.get(edge["name"], ()):
+                    pending.append((base, path[:-1] + [dict(path[-1], base=edge)]))
+            steps += 1
+        candidates = members.get(event["name"], ())
+        details = [dict(id=row["id"], implementation=row["implementation"],
+                        class_name=row["class_name"], paths=paths.get(row["owner"], []),
+                        reason="compiler_constructor_reference_path" if row["owner"] in paths else
+                               "selector_observed_in_same_unit")
+                   for row in candidates[:25]]
+        yield dict(id=token(namespace, generation, f"m{ordinal}"), module=generation,
+                   **(event | dict(owner=token(namespace, generation, f"s{event['owner']}"))),
+                   member_candidates=details, candidates_observed=len(candidates),
+                   paths_truncated=bool(pending),
+                   reason="seletor compilado; candidatos da unidade; despacho indeterminado")
 
 
 def changed_inputs(inputs):

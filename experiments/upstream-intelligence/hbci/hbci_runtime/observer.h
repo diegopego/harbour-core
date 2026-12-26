@@ -73,4 +73,8 @@ void up19_emit_symbol( PHB_HSYMBOL, unsigned int );
 void up19_message( HB_COMP_DECL, const char *, HB_USHORT, HB_BOOL );
 PHB_EXPR up19_site( HB_COMP_DECL, PHB_EXPR, unsigned long );
 void up19_message_expr( HB_COMP_DECL, PHB_EXPR, const char *, HB_BOOL, HB_BOOL );
+void up33_dynamic_decl( PHB_HFUNC, unsigned long, int, const char * );
+void up34_alias_begin( PHB_EXPR );
+void up34_alias_end( void );
+void up34_alias_opcode( HB_COMP_DECL, HB_BYTE, const char * );
 #endif

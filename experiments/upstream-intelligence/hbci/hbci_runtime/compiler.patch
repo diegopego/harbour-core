@@ -683,3 +683,141 @@
 +      unsigned int observedSlot = 0;
 @@ -289,0 +291 @@
 +         up19_emit_symbol( pSym, observedSlot++ );
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -892,5 +892,11 @@
+             {
+                /* @M-> @MEMVAR-> or @MEMVA-> or @MEMV-> */
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_begin( pExp );
++#endif
+                HB_GEN_FUNC1( PushMemvarRef, pExp->value.asAlias.pVar->value.asSymbol.name );
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_end();
++#endif
+                break;
+             }
+@@ -1440,5 +1446,11 @@
+                      hb_compExprIsMemvarAlias( pList->value.asAlias.pAlias->value.asSymbol.name ) )
+             {
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_begin( pList );
++#endif
+                HB_GEN_FUNC1( PushMemvarRef, pList->value.asAlias.pVar->value.asSymbol.name );
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_end();
++#endif
+             }
+             else if( pList->ExprType == HB_ET_SEND )
+@@ -1521,5 +1533,11 @@
+                      hb_compExprIsMemvarAlias( pList->value.asAlias.pAlias->value.asSymbol.name ) )
+             {
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_begin( pList );
++#endif
+                HB_GEN_FUNC1( PushMemvarRef, pList->value.asAlias.pVar->value.asSymbol.name );
++#if ! defined( HB_MACRO_SUPPORT )
++               up34_alias_end();
++#endif
+             }
+             else if( pList->ExprType == HB_ET_SEND )
+@@ -2270,4 +2288,14 @@
+ /* handler for expression->identifier syntax
+  */
++#ifdef HB_MACRO_SUPPORT
++#define UP34_ALIAS( op, name, push, alias, area ) HB_GEN_FUNC4( op##AliasedVar, name, push, alias, area )
++#else
++#define UP34_ALIAS( op, name, push, alias, area ) do { \
++   up34_alias_begin( pSelf ); \
++   hb_compGen##op##AliasedVar( name, push, alias, area, HB_COMP_PARAM ); \
++   up34_alias_end(); \
++} while( 0 )
++#endif
++
+ static HB_EXPR_FUNC( hb_compExprUseAliasVar )
+ {
+@@ -2324,5 +2352,5 @@
+              * NOTE: HB_TRUE = push also alias
+              */
+-            HB_GEN_FUNC4( PushAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, pAlias->value.asSymbol.name, 0 );
++            UP34_ALIAS( Push, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, pAlias->value.asSymbol.name, 0 );
+          }
+          else if( pAlias->ExprType == HB_ET_NUMERIC )
+@@ -2334,5 +2362,5 @@
+              */
+             if( pAlias->value.asNum.NumType == HB_ET_LONG )
+-               HB_GEN_FUNC4( PushAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, NULL, pAlias->value.asNum.val.l );
++               UP34_ALIAS( Push, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, NULL, pAlias->value.asNum.val.l );
+             else
+                hb_compErrorAlias( HB_COMP_PARAM, pAlias );
+@@ -2346,5 +2374,5 @@
+              */
+             HB_EXPR_USE( pAlias, HB_EA_PUSH_PCODE );
+-            HB_GEN_FUNC4( PushAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_FALSE, NULL, 0 );
++            UP34_ALIAS( Push, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_FALSE, NULL, 0 );
+          }
+          else
+@@ -2371,5 +2399,5 @@
+              * MEMVAR->var
+              */
+-            HB_GEN_FUNC4( PopAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, pAlias->value.asSymbol.name, 0 );
++            UP34_ALIAS( Pop, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, pAlias->value.asSymbol.name, 0 );
+          }
+          else if( pAlias->ExprType == HB_ET_NUMERIC )
+@@ -2381,5 +2409,5 @@
+              */
+             if( pAlias->value.asNum.NumType == HB_ET_LONG )
+-               HB_GEN_FUNC4( PopAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, NULL, pAlias->value.asNum.val.l );
++               UP34_ALIAS( Pop, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_TRUE, NULL, pAlias->value.asNum.val.l );
+             else
+                hb_compErrorAlias( HB_COMP_PARAM, pAlias );
+@@ -2393,5 +2421,5 @@
+              */
+             HB_EXPR_USE( pAlias, HB_EA_PUSH_PCODE );
+-            HB_GEN_FUNC4( PopAliasedVar, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_FALSE, NULL, 0 );
++            UP34_ALIAS( Pop, pSelf->value.asAlias.pVar->value.asSymbol.name, HB_FALSE, NULL, 0 );
+          }
+          else
+--- a/src/compiler/harbour.y
++++ b/src/compiler/harbour.y
+@@ -699,5 +699,5 @@
+                ;
+
+-AliasId     : IdentName       { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
++AliasId     : IdentName       { $$ = up19_site( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ); }
+             | MacroAny
+             ;
+@@ -1214,6 +1214,6 @@
+            ;
+
+-FieldList  : IdentName AsType                { $$ = hb_compFieldsCount( HB_COMP_PARAM ); hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ); }
+-           | FieldList ',' IdentName AsType  { hb_compVariableAdd( HB_COMP_PARAM, $3, $4 ); }
++FieldList  : IdentName AsType                { $$ = hb_compFieldsCount( HB_COMP_PARAM ); up18_variable( HB_COMP_PARAM, $1, $2, @1.first ); }
++           | FieldList ',' IdentName AsType  { up18_variable( HB_COMP_PARAM, $3, $4, @3.first ); }
+            ;
+
+@@ -1225,6 +1225,6 @@
+            ;
+
+-MemvarList : IdentName AsType                   { hb_compVariableAdd( HB_COMP_PARAM, $1, $2 ); }
+-           | MemvarList ',' IdentName AsType    { hb_compVariableAdd( HB_COMP_PARAM, $3, $4 ); }
++MemvarList : IdentName AsType                   { up18_variable( HB_COMP_PARAM, $1, $2, @1.first ); }
++           | MemvarList ',' IdentName AsType    { up18_variable( HB_COMP_PARAM, $3, $4, @3.first ); }
+            ;
+
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -459,4 +459,6 @@
+
+    hb_compCheckDuplVars( HB_COMP_PARAM, pFunc->pLocals, szVarName );
++
++   up33_dynamic_decl( pFunc, site, HB_COMP_PARAM->iVarScope, szVarName );
+
+    pVar = ( PHB_HVAR ) hb_xgrab( sizeof( HB_HVAR ) );
+@@ -2640,4 +2642,6 @@
+     */
+    pSym = hb_compSymbolFind( HB_COMP_PARAM, szVarName, &wVar, HB_SYM_MEMVAR );
++   up34_alias_opcode( HB_COMP_PARAM, bPCode, szVarName );
++
+    if( ! pSym )
+       pSym = hb_compSymbolAdd( HB_COMP_PARAM, szVarName, &wVar, HB_SYM_MEMVAR );

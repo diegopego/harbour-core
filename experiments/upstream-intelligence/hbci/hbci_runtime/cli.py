@@ -30,6 +30,8 @@ HELP = {
     "callees": "Consultar usos emitidos pelas rotinas selecionadas",
     "uses": "Consultar chamadas e tomadas de referência",
     "captures": "Consultar capturas nativas em codeblocks",
+    "variables": "Consultar declarações e decisões não lexicais do compilador",
+    "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
@@ -119,6 +121,8 @@ def parser():
         command.add_argument("--limit", type=int, default=25, help="tamanho da página (1–100)")
         command.add_argument("--offset", type=int, default=0, help="deslocamento no resultado observado")
         command.add_argument("--details", action="store_true", help="incluir proveniência e detalhes nativos")
+        if action == "fields":
+            command.add_argument("--alias", help="alias nominal ou número de área observado")
         if action == "pp-origin":
             command.add_argument("--node", type=int, required=True, help="origem devolvida por pp-calls")
         if action == "pp-impact":
