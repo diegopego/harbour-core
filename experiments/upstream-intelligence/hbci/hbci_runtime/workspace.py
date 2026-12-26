@@ -143,7 +143,7 @@ def discover(root, config):
 
 def replay(config, invocation, module_cwd, identity):
     options = invocation["argv"][2:]
-    modes = [opt for opt in options if opt in ("-gc0", "-gc3")]
+    modes = [opt for opt in options if opt in ("-gc0", "-gc1", "-gc2", "-gc3")]
     fixed = ("-n1", "-q0", "-w3", "-es2", "-kmo", "-i-", "-l", *modes)
     includes = [os.path.normpath(opt[2:]) for opt in options if opt.startswith("-i/")]
     require(invocation["status"] == 0 and not invocation["response_files"] and len(modes) <= 1 and

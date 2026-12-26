@@ -1,9 +1,6 @@
-# Especificação executável · HBCI 31–35
+# Especificação executável · HBCI 36–40
 
-Base aprovada `17c01c3fd8d48580b06b60c7ec2acbdff333a677` em
-`experiment/hbci-26-30-preprocessor`. Publicação autorizada apenas para
-`experiment/hbci-31-35-semantics` em `diegopego/harbour-core`.
-Evidências em `experiments/upstream-intelligence/31-35-semantics/`.
+Base aprovada `ae3f422865caacd0eee391019edf44e1e9adf9c5` em `experiment/hbci-31-35-semantics`. Publicação exclusiva em `diegopego/harbour-core`, branch `experiment/hbci-36-40-runtime`.
 
 ## Base e organização permanente
 
@@ -34,51 +31,51 @@ Antes de ajustar o mecanismo, fixe exemplos com expectativas independentes, coor
 
 Use os gabaritos para medir separadamente vínculos corretos, falsos positivos, omissões, abstenções, duplicações e erros de papel. Para cada evolução relevante mostre pelo menos uma resposta correta e um limite real da CLI. Se não houver evidência para uma conclusão, devolva motivo e próximo comando seguro. Uma lista vazia não comprova ausência global. Nenhuma etapa promete refatoração automática segura.
 
-# Ciclo 3 · Semântica de aplicações Harbour
+# Ciclo 4 · Fronteiras entre linguagens e execução
 
-Pergunta de revisão — Quais vínculos de classes, variáveis e dados o compilador consegue provar? Em quais pontos o Codex deve investigar a execução?
+Pergunta de revisão — Até onde a evidência acompanha uma chamada desde o PRG e em que ponto a execução passa a determinar o resultado?
 
-### 31 · Catálogo de classes e membros
+### 36 · Descoberta de provedores Harbour/C
 
-Integre origem do PP, construção de classe, declaração, implementação, visibilidade e código de instalação observado. Mantenha identidades diferentes para o seletor e a rotina gerada. Diferencie classe declarada, referência ao construtor e evidência de execução. Cubra ao menos duas famílias de código além das fixtures.
+Use os perfis capturados para identificar unidades C, C emitido, regiões embutidas, objetos e provedores candidatos relevantes. Reduza a necessidade de indicar manualmente cada C a observe-link. Aproveite o mecanismo do 20. Preserve a origem da receita e não atribua prova de seleção a uma lista de candidatos. Compare gc0 e gc3 e inclua gc1/gc2 em controles de emissão.
 
-**Aceite.** Navegue em ambos os sentidos entre declaração e implementação de um método em tgetlist.prg e em outra classe independente. Distinga mensagens homônimas de classes distintas. Registre o que só é candidato.
+**Aceite.** Reproduza Alert e encontre um provedor adicional reservado. Demonstre uma definição embutida em PRG e diferencie a região C do PRG hospedeiro. Documente condições nas quais ainda é preciso fornecer uma receita ou arquivo explicitamente.
 
-### 32 · Herança, mensagens e candidatos
+### 37 · Prova do build e invalidação das relações externas
 
-Investigue a evidência nativa disponível sobre classes base, métodos herdados, sobreposições, acessores e receptores. Modele relacionamentos observáveis, preserve incerteza e associe justificativa a cada candidato. Não implemente uma segunda regra de despacho.
+Siga seleção de objetos e bibliotecas por evidência real da toolchain. Verifique objetos compartilhados, ordem de bibliotecas, headers C, opções e entradas de link. Mantenha o contexto de link experimental separado do contexto do usuário. Ofereça explicação de cada elo observado e do primeiro elo desconhecido.
 
-**Aceite.** Controle com método herdado, sobrescrito e duas classes com o mesmo seletor. Compare receptor de origem demonstrável com receptor desconhecido. Uma mensagem dinâmica não pode virar destino definitivo por haver uma única candidata no índice.
+**Aceite.** Mesmo objeto com dois provedores, um contexto alterado, um histórico e um sem seleção. Exercite header C prioritário novo. Confirme que consultas locais válidas sobrevivem à invalidação posterior. Não deduza despacho de VM do mapa do linker.
 
-### 33 · Escopos dinâmicos e acesso a variáveis
+### 38 · Compilador de macros e blocos
 
-Mapeie decisões oficiais sobre MEMVAR, PRIVATE, PUBLIC, PARAMETERS e identificadores ambíguos. Distinga declaração, qualificação explícita, resolução de compilação e valor determinado em execução. Inclua endereçamento, passagem de referência e colisão com LOCAL ou STATIC quando aceitos.
+Investigue as rotas do compilador de macros em src/macro e src/vm. Identifique lexer, gramática, código compartilhado e seleção efetiva na configuração estudada. Separe bloco comum, bloco criado pelo macrocompilador e outras construções que envolvam macros. Teste explicitamente, sem assumir a conclusão, a hipótese de detached locals em caminhos distintos.
 
-**Aceite.** Gabaritos independentes em testes do repositório e fixtures próprias com mesma grafia em diferentes escopos. Demonstre uma decisão estática e uma abstenção por dependência dinâmica. Preserve a regressão de parâmetros formais, capturas e homônimos.
+**Aceite.** Compare casos mínimos com texto constante e dependente de dados. Registre descritores, vínculos e efeitos observados por rota, ou delimite por que permanecem desconhecidos. Não generalize a partir de um único construtor. Uma consulta de indexação estática não pode compilar e executar texto arbitrário encontrado no projeto.
 
-### 34 · Campos, aliases e áreas de trabalho
+### 39 · Compilação de programas em execução e VM
 
-Investigue FIELD, acessos qualificados, aliases expressos por nomes ou expressões e operações de banco expandidas pelo PP. Relacione ocorrências a operações demonstradas no compilador. Separe dependência de nome de campo, alias e área efetivamente selecionada. Não abra bases do operador.
+Investigue separadamente compilação de texto de programa, geração e carga de HRB, execução de bloco e avaliação de macro. Defina identidade de fonte virtual e vínculo entre produtor, revisão, contexto de carga e evento observado. Comece por eventos oficiais disponíveis. Instrumente o mínimo necessário apenas se existir uma pergunta concreta sem resposta. Sem execução automática na indexação.
 
-**Aceite.** Mesmo campo em dois aliases, um acesso dinâmico e um comando expandido em projeto real. Consulte por campo e por alias sem afirmar qual DBF ou registro está ativo sem prova. Dê coordenadas e evidências disponíveis.
+**Aceite.** Em fixtures próprias autorizadas, separe criação, compilação, carga e execução. Demonstre que um evento observado em uma execução não se torna verdade universal. Se executar não for autorizado ou viável, entregue a parte estática e registre os elos pendentes. Compare com uma consulta normal sem runtime.
 
-### 35 · Estudos completos de manutenção
+### 40 · Consulta de percurso e limites da prova
 
-Selecione pelo menos três problemas de manutenção em projetos distintos entre Core, biblioteca, utilitário e testes. Inclua uma mudança de método, uma de variável e uma de campo ou comando. Gere relatório pré-edição, execute uma edição equivalente em fixture temporária, reindexe e compare. Não aplique refatoração aos originais.
+Integre os resultados em consulta compacta por posição ou identidade, com nível de evidência por elo, caminhos alternativos e motivo de parada. Diferencie fonte, PP, declaração, emissão, objeto, link, carga e execução. Evite misturar builds, sessões ou perfis. Preserve uso da CLI sem dependências nativas opcionais.
 
-**Aceite.** Demonstre pela CLI instalada quais referências foram confirmadas, quais são candidatas e quais decisões ainda exigem revisão humana. Reserve um caso novo após congelar o mecanismo. Registre custos e omissões. Publique e pare antes da etapa 36.
+**Aceite.** Um percurso PRG→C, um PRG→PRG, um envio dinâmico e um caso de fonte virtual. Exercite configuração incompleta e invalidação de uma etapa intermediária. Registre custo adicional e limites. Publique e pare antes da etapa 41.
 
-## Ajustes da revisão Astra
+## Controles da revisão
 
-- Reproduzir separadamente a bateria histórica de 18 receitas e adaptar seus controles ao observador corrente. Identificar e registrar hashes dos componentes e preservar todos os controles do Ciclo 2.
-- Reaproveitar proveniência do PP em classes, herança e membros. Investigar clsicast, clsdata, clsscope, tgetlist, hbclass.ch, contrib e casos independentes. Tratar instalação, receptores, SELF, SUPER, acessores e caminhos de herança como evidência com limites explícitos.
-- Separar ocorrência física, multiplicidade de expansões, origens compostas, operação sem intervalo editável e decisão sem posição. Usar DOUBLE e CLASS como controles.
-- Usar a matriz de escopos de HBCI-CONSOLIDACAO.md. Incluir parâmetros, codeblocks, capturas, argumentos omitidos, referência e variádicos como controles de fronteira.
-- Observar FIELD, aliases, áreas e MEMVAR via decisões oficiais do compilador, incluindo acesso calculado e comandos do PP. Trabalhar sem bases reais.
-- Preservar evidência útil para futuras análises de fluxo, efeitos, tipos e contratos dentro do escopo atual.
-- Isolar três estudos reais de edição e verificar separadamente vínculo, compilação e comportamento.
-- Medir eventos, coleta, ingestão, consultas e banco em recorte comparável. Preservar admissibilidade e controles de hbmk2 e conferir referência de 226 PRGs em 301.
+Preservar as fases fonte físico, PP, expressão, resolução, P-code, geração de C, compilação C, relocações, link, carga, registro e execução. Identificar revisão, receita, build, sessão, fixture e entradas. Localizar o primeiro elo desconhecido e qualificar conflitos, fatos oficiais, inferências e premissas.
 
+Reaproveitar Marcos 15, 19 e 20. Conferir gc0 a gc3, C embutido e reserva. Preservar candidatos, seleção e destino observado. Examinar limites de caminhos e detalhe de classes, candidatas entre unidades e despacho oficial.
+
+Examinar blocos comuns, estendidos, aninhados, retornados, capturas de local e parâmetro, macrocompilação e texto de bloco. Distinguir diagnósticos de compilação de efeitos de execução. Conferir HB_COMPILEBUF, HB_COMPILEFROMBUF e ciclo de vida HRB com fontes virtuais constantes e dados sintéticos. Comparar a cadeia Main/MyFunc/MyFunc1 entre PRGs com o controle 22, sem antecipar análise de fluxo.
+
+Executar exclusivamente fixtures originais revisadas, em área privada, com limites e autorização explícita. Sem dados reais, credenciais ou rede durante experimentos. A indexação permanece estática. Estudos de edição devem partir de posições justificadas do índice e validar fixture com gabarito independente.
+
+Preservar as 18 receitas cumulativas, Core 112, universo contrib 301, PP, classes, variáveis, campos, atualização, perfis, SQLite, link e produtos. Medir estática e dinâmica separadamente. Registrar configuração declarada, verificável e medições disponíveis. Documentar analisabilidade gradual e fronteiras confiáveis, efeitos não locais, lacunas de instrumentação e prioridades futuras sem introduzir novos sistemas de análise ou sintaxe.
 ## Formato do relatório a cada cinco etapas
 
 1. Decisão técnica em uma página, incluindo o que Diego consegue fazer agora.

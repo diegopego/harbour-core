@@ -65,7 +65,7 @@ def recipe(area, source, includes, defines, mode, *, installation, cwd):
     require(all(re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*(?:=[a-zA-Z_0-9]+)?", item)
                 for item in defines) and len(set(names)) == len(names) and
             not set(names) & {item.split("=")[0] for item in FIXED_DEFINES}, "defines fora do recorte")
-    require(mode in (0, 3), "modalidade fora do recorte")
+    require(mode in (0, 1, 2, 3), "modalidade fora do recorte")
     build_data = json.loads((installation / "build/build.json").read_text())
     compiler = build_data["binaries"]["observed"]
     return dict(unit=source, cwd=str(cwd), includes=directories, defines=[*defines, *FIXED_DEFINES],

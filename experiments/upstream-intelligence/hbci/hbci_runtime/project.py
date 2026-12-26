@@ -238,6 +238,8 @@ def relation_rows(db, snapshot, namespace, action, name, unit, identity, details
                 link["candidates"] = [dict(source=c["source"], site=c["invocation"],
                                             archive=c["archive"], object=c["object"])
                                       for c in payload["candidates"] if c["symbol"]["name"] == candidate_name]
+                link["archive_candidates"] = [c for c in payload.get("archive_candidates", ())
+                                              if c["symbol"] == candidate_name]
                 if details:
                     link["table_entry"] = slot
                     link["wrapper_internal"] = [c["calls"] for c in payload["candidates"]

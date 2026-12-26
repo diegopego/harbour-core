@@ -90,7 +90,7 @@ def parser():
     setup.add_argument("-I", dest="include", action="append", default=[], help="diretório de include em ordem")
     setup.add_argument("-D", dest="define", action="append", default=[], help="define de perfil direto")
     setup.add_argument("--cwd", help="diretório de compilação relativo ao projeto")
-    setup.add_argument("--mode", type=int, choices=(0, 3), help="modalidade C de perfil direto")
+    setup.add_argument("--mode", type=int, choices=(0, 1, 2, 3), help="modalidade C de perfil direto")
     setup.add_argument("--replace", action="store_true", help="substituir a configuração do perfil")
     batch = actions.add_parser("index-projects", help="Indexar HBPs encontrados por família, com recusas independentes")
     batch.add_argument("--family", required=True, help="família conforme inventory")
@@ -359,7 +359,7 @@ def run(args):
         if action == "observe-link":
             from bridge import investigate
             from workspace import contained
-            require(all(shutil.which(t, path=os.defpath) for t in ("gcc", "clang", "ar", "ld", "readelf")),
+            require(all(shutil.which(t, path=os.defpath) for t in ("gcc", "clang", "ar", "ld", "readelf", "nm")),
                     "ensaio nativo exige GCC, Clang e binutils")
             with closing(project.open_project(area)) as db:
                 snapshot = project.snapshot_of(db, str(root), view, None)

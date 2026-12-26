@@ -44,6 +44,26 @@ def compile_c(source, target, inputs, root, flags):
                 dependencies=dependencies, cwd=str(cwd), source=str(source), flags=flags)
 
 
+def archive_candidates(folder, libdir, symbols, inputs):
+    """Read candidate definitions from the archives named by this recipe."""
+    remember(inputs, [shutil.which("nm")])
+    candidates = []
+    for name in dict.fromkeys(LIBRARIES):
+        archive = libdir / f"lib{name}.a"
+        if not archive.is_file():
+            continue
+        remember(inputs, [archive])
+        listing = run(["nm", "-A", "-g", "--defined-only", "-P", archive], folder)
+        prefix = f"{archive}["
+        for line in listing.stdout.decode("utf-8", "replace").splitlines():
+            location, sep, definition = line.rpartition("]: ")
+            fields = definition.split()
+            if sep and location.startswith(prefix) and len(fields) >= 2 and fields[0] in symbols:
+                candidates.append(dict(archive=str(archive), member=location[len(prefix):],
+                                       symbol=fields[0], nm_type=fields[1], evidence="archive_symbol"))
+    return candidates
+
+
 def link(folder, objects, libraries, watches, inputs, label, libdir):
     paths = [p for p in libdir.glob("*.a") if p.stem.removeprefix("lib") in LIBRARIES]
     remember(inputs, paths)
@@ -177,6 +197,8 @@ def investigate(area, snapshot, unit, archives, root, libdir, harbour=(), revers
     for obj in extra_objects:
         proven_candidates.update(s["name"] for s in native.elf(folder / obj["object"], folder)[0].values()
                                  if s["kind"] == "FUNC" and s["bind"] == "GLOBAL" and s["section"] != "UND")
+    installed_candidates = archive_candidates(folder, libdir, by_c_symbol, inputs)
+    proven_candidates.update(c["symbol"] for c in installed_candidates)
     watches = {name: "caller.o" for name in by_c_symbol.keys() & proven_candidates}
     for candidate in candidates:
         if candidate["symbol"]["name"] in watches:
@@ -206,7 +228,7 @@ def investigate(area, snapshot, unit, archives, root, libdir, harbour=(), revers
                     claim.update(language="Harbour" if target is not None else "Harbour_ou_C_embutido",
                                  provider_generation=provider_row["id"], provider_scope=target)
         return dict(origin="receita_experimental_reproduzida", mode=json.loads(row["recipe"])["mode"],
-                       abi=abi, objects=products, archives=libraries, link=result, candidates=candidates)
+                       abi=abi, objects=products, archives=libraries, link=result, candidates=candidates, archive_candidates=installed_candidates)
     order = [archive["archive"] for archive in libraries]
     payload = collect_link(order, "linked")
     if reverse:

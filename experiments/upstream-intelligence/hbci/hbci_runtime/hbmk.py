@@ -213,7 +213,7 @@ def replay(area, unit, options, config, plan):
     for opt in options:
         if opt in ("-n", "-n0", "-n1", "-n2", "-n-"):
             starts.append(2 if opt == "-n2" else 0 if opt == "-n-" else 1)
-        elif opt in ("-gc0", "-gc3"):
+        elif opt in ("-gc0", "-gc1", "-gc2", "-gc3"):
             modes.append(int(opt[-1]))
         elif re.fullmatch(rf"-[dD]{NAME}", opt):
             defines.append(opt[2:])
