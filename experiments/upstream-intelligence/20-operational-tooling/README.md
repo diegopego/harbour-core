@@ -1,0 +1,52 @@
+# hbci · Harbour Code Intelligence
+
+Ferramenta experimental para indexar, atualizar e consultar fontes Harbour
+com o compilador oficial instrumentado. A interface principal devolve JSON.
+O [guia de instalação](INSTALL.md) cobre versões, prefixo, dados e manutenção.
+O [contrato](CONTRACT.md) explica alcance e interpretação de resultados.
+O [guia para Codex](AGENTS-HBCI.md) pode ser incorporado ao AGENTS.md do operador.
+
+```bash
+HBCI="$HOME/.local/bin/hbci"
+CORE=/caminho/para/harbour-core
+"$HBCI" doctor
+"$HBCI" --project "$CORE" --profile core init --make core
+"$HBCI" --project "$CORE" --profile core index
+"$HBCI" --project "$CORE" --profile core status
+"$HBCI" --project "$CORE" --profile core functions --name Alert
+"$HBCI" --project "$CORE" --profile core callers --name Alert --kind call
+"$HBCI" --project "$CORE" --profile core dependencies --unit src/rtl/tgetlist.prg
+"$HBCI" --project "$CORE" --profile core impact --unit include/hbclass.ch
+```
+
+Use `--project`, `--state-dir` e `--profile` antes do subcomando. Para um
+projeto externo, selecione `init --dir src -I include` e acrescente apenas
+defines que pertençam à receita. Use perfis separados para receitas diferentes.
+A presença de um PRG em um diretório selecionado autoriza a tentativa na
+receita direta daquele perfil. Cada recusa aparece no relatório do índice.
+
+```bash
+"$HBCI" --project "$CORE" --profile core definition --at src/rtl/alert.prg 51 13
+"$HBCI" --project "$CORE" --profile core messages --name Settle --unit src/rtl/tgetlist.prg
+"$HBCI" --project "$CORE" --profile core classes --unit src/rtl/tgetlist.prg
+"$HBCI" explain --state external_ambiguous
+```
+
+Para um contexto C experimental, aponte a ferramenta para bibliotecas
+Core existentes em Linux/GCC e selecione os corpos C que quer observar.
+
+```bash
+"$HBCI" --project "$CORE" --profile core observe-link --unit src/rtl/alert.prg \
+  --archive src/rtl/colorind.c src/rtl/gtfunc.c src/rtl/strrepl.c
+"$HBCI" --project "$CORE" --profile core builds
+# Substitua BUILD pelo ID devolvido por observe-link.
+"$HBCI" --project "$CORE" --profile core uses --unit src/rtl/alert.prg \
+  --name hb_ColorIndex --build BUILD
+"$HBCI" --project "$CORE" --profile core uses --unit src/rtl/alert.prg \
+  --name hb_gtAlert --build BUILD --details
+```
+
+`--snapshot N` abre a história explicitamente. Para paginar uma visão
+corrente, envie `--expect-snapshot N --offset OFFSET` com o valor devolvido
+em `next_offset`. `--details` pode incluir metadados extensos. Comece
+pelo resultado padrão e abra o detalhe sobre uma unidade ou relação.
