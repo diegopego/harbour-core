@@ -1,0 +1,369 @@
+{
+  "modes": {
+    "gc0": {
+      "snapshot": 1,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 44,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc1": {
+      "snapshot": 2,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 52,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc2": {
+      "snapshot": 3,
+      "first": {
+        "address": 58064,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58064,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58064,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 53,
+        "language": "C_embutido",
+        "line": 7
+      }
+    },
+    "gc3": {
+      "snapshot": 4,
+      "first": {
+        "address": 58160,
+        "archive": "providers-0.a",
+        "archive_sha256": "4cdd47a17b8b4e2ffa8885fce62ed19f0ca55ad21b3238e23e98bd97b2e1ff42",
+        "caller": "caller.o",
+        "contribution": [
+          58160,
+          14,
+          "providers-0.a(native-0-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-0-0.o",
+        "object_sha256": "54d4cc4a1bfac074c333deff627058697b4f0c468854f8e88891201cd1924a0d",
+        "provider": "providers-0.a(native-0-0.o)",
+        "provider_line": 3,
+        "provider_source": "first.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "second": {
+        "address": 58160,
+        "archive": "providers-1.a",
+        "archive_sha256": "ddfd7d39af6da6e669dd8ad101c85e04d5883f952ad550bf740a21723e6eeed1",
+        "caller": "caller.o",
+        "contribution": [
+          58160,
+          14,
+          "providers-1.a(native-1-0.o)"
+        ],
+        "language": "C",
+        "map": true,
+        "member": "native-1-0.o",
+        "object_sha256": "8dab9711947a6c2a92af5a74c1dfd5849139c5c860761a88e3b9b863f5fc125d",
+        "provider": "providers-1.a(native-1-0.o)",
+        "provider_line": 3,
+        "provider_source": "second.c",
+        "symbol": "HB_FUN_CYCLEPROVIDER",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "embedded": {
+        "column": 1,
+        "file": "$AREA/project/caller.prg",
+        "generated_line": 50,
+        "language": "C_embutido",
+        "line": 7
+      }
+    }
+  },
+  "missing": 1,
+  "alert": {
+    "hb_ColorIndex": {
+      "state": "atual",
+      "build": "e2ea9caf043d2cc65a415f06354dde9d1d7fea17070175a4bad85bc873ebda72",
+      "slot": 5,
+      "c_symbol": "HB_FUN_HB_COLORINDEX",
+      "selection": {
+        "address": 461072,
+        "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+        "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+        "caller": "caller.o",
+        "contribution": [
+          461072,
+          286,
+          "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)"
+        ],
+        "map": true,
+        "member": "colorind.o",
+        "object_sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006",
+        "provider": "$CORE/lib/linux/gcc/libhbrtl.a(colorind.o)",
+        "symbol": "HB_FUN_HB_COLORINDEX",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "candidates": [],
+      "archive_candidates": [
+        {
+          "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+          "evidence": "archive_symbol",
+          "member": "colorind.o",
+          "nm_type": "T",
+          "symbol": "HB_FUN_HB_COLORINDEX"
+        }
+      ],
+      "table_entry": {
+        "c_symbol": "HB_FUN_HB_COLORINDEX",
+        "declarations": [
+          {
+            "expanded": "extern void HB_FUN_HB_COLORINDEX ( void );",
+            "generated": "HB_FUNC_EXTERN( HB_COLORINDEX );",
+            "macro": "HB_FUNC_EXTERN",
+            "site": {
+              "column": 1,
+              "line": 18,
+              "range": [
+                381,
+                395
+              ]
+            }
+          }
+        ],
+        "elf_symbol": {
+          "bind": "GLOBAL",
+          "kind": "NOTYPE",
+          "name": "HB_FUN_HB_COLORINDEX",
+          "section": "UND",
+          "size": 0,
+          "value": 0,
+          "visibility": "DEFAULT"
+        },
+        "expanded": "{ \"HB_COLORINDEX\", {0x0001}, {HB_FUN_HB_COLORINDEX}, ((void *)0) },",
+        "generated": "{ \"HB_COLORINDEX\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_COLORINDEX )}, NULL },",
+        "line": 43,
+        "name": "HB_COLORINDEX",
+        "relocation": {
+          "addend": 0,
+          "index": 228,
+          "kind": "R_X86_64_64",
+          "offset": 176,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_COLORINDEX",
+          "target": ".data.rel"
+        },
+        "slot": 5
+      },
+      "wrapper_internal": []
+    },
+    "hb_gtAlert": {
+      "state": "atual",
+      "build": "e2ea9caf043d2cc65a415f06354dde9d1d7fea17070175a4bad85bc873ebda72",
+      "slot": 13,
+      "c_symbol": "HB_FUN_HB_GTALERT",
+      "selection": {
+        "address": 526496,
+        "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+        "archive_sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24",
+        "caller": "caller.o",
+        "contribution": [
+          525536,
+          1481,
+          "$CORE/lib/linux/gcc/libhbrtl.a(gtfunc.o)"
+        ],
+        "map": true,
+        "member": "gtfunc.o",
+        "object_sha256": "16931dbceadeb1acdbe5d72744da575a37e08e4a92f02eb0b303adafaed6e2e3",
+        "provider": "$CORE/lib/linux/gcc/libhbrtl.a(gtfunc.o)",
+        "symbol": "HB_FUN_HB_GTALERT",
+        "trace_definition": true,
+        "trace_reference": true
+      },
+      "candidates": [],
+      "archive_candidates": [
+        {
+          "archive": "$CORE/lib/linux/gcc/libhbrtl.a",
+          "evidence": "archive_symbol",
+          "member": "gtfunc.o",
+          "nm_type": "T",
+          "symbol": "HB_FUN_HB_GTALERT"
+        }
+      ],
+      "table_entry": {
+        "c_symbol": "HB_FUN_HB_GTALERT",
+        "declarations": [
+          {
+            "expanded": "extern void HB_FUN_HB_GTALERT ( void );",
+            "generated": "HB_FUNC_EXTERN( HB_GTALERT );",
+            "macro": "HB_FUNC_EXTERN",
+            "site": {
+              "column": 1,
+              "line": 26,
+              "range": [
+                601,
+                615
+              ]
+            }
+          }
+        ],
+        "elf_symbol": {
+          "bind": "GLOBAL",
+          "kind": "NOTYPE",
+          "name": "HB_FUN_HB_GTALERT",
+          "section": "UND",
+          "size": 0,
+          "value": 0,
+          "visibility": "DEFAULT"
+        },
+        "expanded": "{ \"HB_GTALERT\", {0x0001}, {HB_FUN_HB_GTALERT}, ((void *)0) },",
+        "generated": "{ \"HB_GTALERT\", {HB_FS_PUBLIC}, {HB_FUNCNAME( HB_GTALERT )}, NULL },",
+        "line": 51,
+        "name": "HB_GTALERT",
+        "relocation": {
+          "addend": 0,
+          "index": 236,
+          "kind": "R_X86_64_64",
+          "offset": 432,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_HB_GTALERT",
+          "target": ".data.rel"
+        },
+        "slot": 13
+      },
+      "wrapper_internal": []
+    }
+  },
+  "current": "desatualizado",
+  "history": "hist\u00f3rico"
+}

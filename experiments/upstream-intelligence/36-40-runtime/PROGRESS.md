@@ -17,3 +17,7 @@ Pergunta: onde cada rota cria a tabela de capturas? Controle de escape após ret
 ## 39
 
 Pergunta: quais fases são observáveis com APIs públicas e marcadores da fixture? Controle comparativo de HRB de arquivo e memória, descarga, classe e cadeia inter-PRG.
+
+### Resultado 36–37
+
+Implementação inicial em 27e30fc3cd. O controle instalado em `results/link.json` encontrou Alert sem fontes C manuais, selecionou dois archives em ordens diferentes com o mesmo PRG, provou C embutido nos quatro modos e preservou o histórico após novo header prioritário. A ausência de provedor deixou o link sem seleção. Primeira tentativa do reprodutor errou a raiz do checkout. A seguinte passou nos quatro modos e recusou Alert sem a receita Make. Corrigidos os dois parâmetros. A configuração Make/RTL é necessária para reproduzir o perfil deste controle.
