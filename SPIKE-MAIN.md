@@ -1,4 +1,10 @@
-# Especificação executável · HBCI 21–25
+# Especificação executável · HBCI 26–30
+
+Base aprovada: `057e5291fcbcbbc1d7535937130f6ce1f75e6078` em
+`experiment/hbci-21-25-projects`. Publicação autorizada apenas para
+`experiment/hbci-26-30-preprocessor` em `diegopego/harbour-core`.
+Evidências em `experiments/upstream-intelligence/26-30-preprocessor/`.
+`HBCI-CONSOLIDACAO.md` integra o histórico do ciclo por autorização de Diego.
 
 ## Base e organização permanente
 
@@ -29,39 +35,58 @@ Antes de ajustar o mecanismo, fixe exemplos com expectativas independentes, coor
 
 Use os gabaritos para medir separadamente vínculos corretos, falsos positivos, omissões, abstenções, duplicações e erros de papel. Para cada evolução relevante mostre pelo menos uma resposta correta e um limite real da CLI. Se não houver evidência para uma conclusão, devolva motivo e próximo comando seguro. Uma lista vazia não comprova ausência global. Nenhuma etapa promete refatoração automática segura.
 
-# Ciclo 1 · Projetos reais além do Core
+# Ciclo 2 · Pré-processador e proveniência
 
-Pergunta de revisão — Um programador pode apontar o HBCI para uma biblioteca ou utilitário Harbour e receber respostas úteis sem preparar à mão uma lista extensa de PRGs?
+Pergunta de revisão — O Codex consegue explicar de onde surgiu um identificador e quais usos de uma regra mudariam com a edição de um CH?
 
-### 21 · Consolidar a ferramenta e inventariar o repositório
+### 26 · Dependências contextualizadas de headers
 
-Estabeleça a árvore permanente, instale-a em prefixo privado e valide o comportamento herdado. Gere inventário reproduzível do checkout por famílias, incluindo src, include, contrib, utils, tests e outros diretórios relevantes encontrados. Considere extensões sem distinção de caixa, .prg, .ch, .hbp, .hbc, .hbm, .c e .h. Exclua experimentos, gerados e dependências vendorizadas das métricas principais com razões explícitas. Separe testes e exemplos aninhados em contrib das unidades de biblioteca.
+Estenda o índice com inclusões diretas e transitivas, entradas repetidas, ordem, arquivos homônimos, ausências relevantes e perfil ativo. Aproveite os eventos reais do PP. Mostre a cadeia de inclusão mais curta e as demais sob demanda.
 
-**Aceite.** Reproduza o perfil Make Core do 20 e explique diferenças frente aos 112 PRGs publicados. Compare fatos canônicos e consultas conhecidas. Gere inventário por família sem dupla contagem, registre ferramentas ausentes e fixe os conjuntos de desenvolvimento e reserva. Entregue comando único de diagnóstico e inventário reproduzível.
+**Aceite.** Dois projetos reais e uma fixture com nomes iguais em diretórios distintos. Criação de CH prioritário, remoção e troca de ordem devem alterar o resultado sem contaminar outro perfil. Mostre um caso de inclusão repetida e o limite do que foi observado.
 
-### 22 · Descobrir projetos e capturar receitas hbmk2
+### 27 · Linha do tempo das regras
 
-Investigue o que o hbmk2 instalado consegue expor sobre .hbp, .hbc, .hbm, configuração, diretórios, flags, defines, includes, dependências e condições de plataforma. Distinga planejamento, invocação capturada, replay verificado e configuração direta. Mantenha descoberta passiva como padrão. Permita captura explícita de receitas revisadas. Registre identidade e conteúdo dos arquivos de configuração que afetam a receita. Se hbmk2 estiver ausente, investigue construção local com insumos oficiais disponíveis. Documente o limite e preserve os perfis diretos se necessário.
+Instrumente o ciclo de vida de definições, remoções, redefinições e escopos efetivamente suportados pelo PP oficial. Selecione casos reais no inventário. Identifique por evento a regra ativa em determinada ocorrência e as transições que justificam a escolha.
 
-**Aceite.** Em dois projetos reais com estruturas diferentes, mostre origem das opções e explique discrepâncias entre receita planejada e observada. Em fixture, modifique uma dependência .hbc ou opção de perfil e demonstre invalidação. Um projeto com ação externa não autorizada deve ser recusado ou permanecer em descoberta passiva. Não escrever um interpretador paralelo dos arquivos de projeto.
+**Aceite.** Mesma grafia ligada a regras diferentes em pontos diferentes, com pelo menos uma redefinição e uma remoção. Confronte com produtos oficiais PPO/PPT quando aplicável. Não associe uma regra globalmente apenas por nome.
 
-### 23 · Indexar bibliotecas e consumidores em perfis separados
+### 28 · Comandos, traduções e identificadores compostos
 
-Use contrib/hbnf/hbnf.hbp, contrib/hbtip/hbtip.hbp e contrib/hbhttpd/hbhttpd.hbp como sementes. Verifique a condição Linux em hbtip.hbc e a dependência hbssl.hbc de hbhttpd. Escolha pelo menos uma biblioteca adicional pelo inventário. Amplie a coleta para todos os projetos elegíveis com receita verificável, registrando falhas em lote sem interromper os demais. Evite misturar testes com a biblioteca. Permita indexar um projeto por caminho e consultar seu catálogo pela CLI instalada.
+Siga #command, #xcommand, #translate e #xtranslate conforme recursos encontrados. Represente gatilho, partes literais, parâmetros capturados, concatenação, expansões encadeadas e multiplicidade de resultados. Preserve a relação entre origem, entidade semântica e ponto onde uma edição teria efeito.
 
-**Aceite.** Demonstre duas bibliotecas reais com consultas positivas e um caso de dependência opcional ausente ou incompatível com diagnóstico. Isole símbolos homônimos de projetos não relacionados. Mostre uma relação consumidor–biblioteca com nível de prova explícito. Alteração no consumidor não deve invalidar gratuitamente outra biblioteca. Mantenha a lista de recusas e de exclusões.
+**Aceite.** Um comando real e um controle original que gerem chamadas sem a grafia da função no PRG. Prove origem composta de pelo menos um símbolo e trate sem ambiguidade expansão de um para muitos e de muitos para um. Não invente um intervalo físico único.
 
-### 24 · Utilitários, testes e casos reservados
+### 29 · Consultas inversas e impacto de edição de CH
 
-Trate utils/hbtest/hbtest.hbp, utils/hbmk2/hbmk2.prg e tests/cls.prg como candidatos reais. Inclua outros utilitários, testes de linguagem e exemplos em contrib. Localize casos negativos e dependências condicionais. Analise com o compilador sem rodar os programas. Classifique falhas de ambiente, receita, fonte, ausência de suporte ou observador. Use uma biblioteca e um conjunto de testes ainda não empregados como reserva. Se um exemplo real exigir ambiente indisponível, preserve o diagnóstico e selecione alternativa adicional.
+Ofereça pela CLI consultas de origem e consumidores de uma regra específica. Separe arquivos que incluem o header, expansões de fato observadas e chamadas resultantes. Faça paginação estável. Mostre diferenças entre duas configurações sem executar ramos inativos como se fossem ativos.
 
-**Aceite.** Valide pela CLI pelo menos um utilitário real, um grupo de testes e um caso reservado de contrib. Demonstre localização e inversa de símbolos, isolamento entre programas com Main homônimos e consultas sobre um CH compartilhado. Relate o resultado bruto da primeira tentativa reservada. Uma unidade recusada não pode induzir resposta de cobertura completa.
+**Aceite.** Altere uma regra em fixture consumida por três unidades, uma delas com ramo inativo. Compare relacionamentos antes e depois, conserve o snapshot anterior e explique cada invalidação. Distinga impacto possível de impacto observado.
 
-### 25 · Abrir um projeto externo de ponta a ponta
+### 30 · Validação do PP em bibliotecas independentes
 
-Empacote o fluxo de descoberta, seleção, indexação, atualização e consulta em comandos estáveis. Monte em /tmp uma pequena aplicação original com dois módulos, dois perfis, um CH próprio e uma dependência real elegível do repositório. Instale em prefixo independente. Faça alterações controladas no PRG, CH e configuração. Valide exclusão e renomeação de arquivo, perfil ambíguo e atualização sem alteração. Inclua uma unidade sem receita confiável.
+Congele a implementação e confronte-a com famílias reservadas de contrib, utils e tests, incluindo hbclass.ch quando pertinente. Valide integridade de posições em arquivos com tabs, CRLF, caracteres multibyte e finais de linha distintos. Use coordenadas em bytes base 1. Teste contenção do tamanho de respostas longas.
 
-**Aceite.** Entregue um roteiro de cinco minutos com comandos copiáveis e sem edição de JSON interno. Execute as consultas em processos distintos, preserve o histórico e confirme que somente dependentes são invalidados, ou justifique invalidação mais ampla. Publique tabela por família, erros por causa e regressões. Demonstre o que um programador de aplicação já consegue fazer. Feche e publique o ciclo 1. Pare antes da etapa 26.
+**Aceite.** Regressão das etapas 21–29, matriz por construção e perfil, exemplos de consulta e diagnóstico de origens perdidas. Inclua reprodução que parte de um uso gerado e chega à regra real. Publique e pare antes da etapa 31.
+
+## Ajustes da revisão Astra
+
+- Medir novamente o lote contrib com os mesmos denominadores e a mesma reserva.
+  Investigar xhb.hbc, gtwvg.hbc, hbct.hbp, hbtip.hbp e hbhttpd.hbp.
+  Distinguir plataforma, ambiente, limite do HBCI, restrição de execução e
+  projetos nativos. Investigar planejamento oficial sem ações, plugins ou
+  comandos de projeto e sem duplicar a linguagem do hbmk2.
+- Usar encqp.prg e seu `#pragma -gc3` para distinguir modo solicitado,
+  configuração inicial, transição no fonte e emissão observada. Validar
+  a paridade ou conservar recusa com diagnóstico preciso.
+- Fixar regressão de `? ft_GCD( 6, 9 )` e do controle em LOCAL.
+  Testar saída, condição, retorno, argumentos, blocos, comandos, traduções e
+  expansões em cadeia. Expor evidência semântica sem intervalo único sem
+  aumentar a contagem de ocorrências físicas.
+- Selecionar combinações de HBCI-CONSOLIDACAO.md, inclusive passagem por
+  referência em regra de CH. Editar apenas fixtures privadas e comparar
+  impacto. Preservar evidências aproveitáveis em estudos de argumentos,
+  retornos e chamadas. Tipos, contratos e Ciclo 3 ficam para futura revisão.
 
 ## Formato do relatório a cada cinco etapas
 

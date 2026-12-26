@@ -1,0 +1,195 @@
+{
+  "results": {
+    "26": {
+      "fixture": [
+        {
+          "entry": 4,
+          "file": "$AREA/headers/top.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 1,
+          "module": 1,
+          "ordinal": 2,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch"
+          ]
+        },
+        {
+          "errno": 2,
+          "file": "$AREA/headers/a/choice.ch",
+          "kind": "miss",
+          "line": 1,
+          "parent": 4,
+          "module": 1,
+          "ordinal": 3,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/a/choice.ch"
+          ]
+        },
+        {
+          "entry": 8,
+          "file": "$AREA/headers/b/choice.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 4,
+          "module": 1,
+          "ordinal": 4,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/b/choice.ch"
+          ]
+        },
+        {
+          "entry": 12,
+          "file": "$AREA/headers/top.ch",
+          "kind": "open",
+          "line": 2,
+          "parent": 1,
+          "module": 1,
+          "ordinal": 5,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch"
+          ]
+        },
+        {
+          "errno": 2,
+          "file": "$AREA/headers/a/choice.ch",
+          "kind": "miss",
+          "line": 1,
+          "parent": 12,
+          "module": 1,
+          "ordinal": 6,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/a/choice.ch"
+          ]
+        },
+        {
+          "entry": 16,
+          "file": "$AREA/headers/b/choice.ch",
+          "kind": "open",
+          "line": 1,
+          "parent": 12,
+          "module": 1,
+          "ordinal": 7,
+          "chain": [
+            "$AREA/headers/main.prg",
+            "$AREA/headers/top.ch",
+            "$AREA/headers/b/choice.ch"
+          ]
+        }
+      ],
+      "real": {
+        "hbnf": {
+          "counts": {
+            "symbols": 1079,
+            "functions_and_scopes": 380,
+            "references": 4530,
+            "relations": 2315,
+            "captures": 75,
+            "dependencies": 130,
+            "discovered": 99,
+            "eligible": 99,
+            "selected": 99,
+            "excluded": 0,
+            "ch_physical": 7,
+            "ch_participations": 31,
+            "attempted": 99,
+            "accepted": 99,
+            "refused": 0,
+            "reused": 0,
+            "processed": 99,
+            "collected": 99
+          },
+          "openings": 31,
+          "examples": [
+            {
+              "entry": 4,
+              "file": "$CORE/include/box.ch",
+              "kind": "open",
+              "line": 40,
+              "parent": 1,
+              "module": 15,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbnf/aredit.prg",
+                "$CORE/include/box.ch"
+              ]
+            },
+            {
+              "entry": 63,
+              "file": "$CORE/include/inkey.ch",
+              "kind": "open",
+              "line": 41,
+              "parent": 1,
+              "module": 15,
+              "ordinal": 5,
+              "chain": [
+                "$CORE/contrib/hbnf/aredit.prg",
+                "$CORE/include/inkey.ch"
+              ]
+            }
+          ]
+        },
+        "hbmisc": {
+          "counts": {
+            "symbols": 329,
+            "functions_and_scopes": 109,
+            "references": 1214,
+            "relations": 448,
+            "captures": 1,
+            "dependencies": 30,
+            "discovered": 12,
+            "eligible": 12,
+            "selected": 12,
+            "excluded": 0,
+            "ch_physical": 12,
+            "ch_participations": 18,
+            "attempted": 12,
+            "accepted": 12,
+            "refused": 0,
+            "reused": 0,
+            "processed": 12,
+            "collected": 12
+          },
+          "openings": 18,
+          "examples": [
+            {
+              "entry": 4,
+              "file": "$CORE/include/hbdyn.ch",
+              "kind": "open",
+              "line": 47,
+              "parent": 1,
+              "module": 100,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbmisc/calldll.prg",
+                "$CORE/include/hbdyn.ch"
+              ]
+            },
+            {
+              "entry": 4,
+              "file": "$CORE/include/rddsys.ch",
+              "kind": "open",
+              "line": 58,
+              "parent": 1,
+              "module": 101,
+              "ordinal": 3,
+              "chain": [
+                "$CORE/contrib/hbmisc/fcomma.prg",
+                "$CORE/include/rddsys.ch"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "database_bytes": 7368704
+}

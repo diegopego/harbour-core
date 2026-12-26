@@ -559,25 +559,28 @@
 +                             s_up17_line_start + ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
 +                             pBuffer, n );
 +               }
-@@ -1979 +2017 @@
+@@ -1951,0 +1990,2 @@
++   FILE * parent = pfNested && pState->pFile ? pState->pFile->file_in : NULL;
++   int line = parent ? pState->pFile->iCurrentLine : 0;
+@@ -1979 +2019 @@
 -               file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
-+               file_in = up17_open( szFileName, fBinary ? "rb" : "r" );
-@@ -2000 +2038 @@
++               file_in = up17_open( szFileName, fBinary ? "rb" : "r", parent, line );
+@@ -2000 +2040 @@
 -                  file_in = hb_fopen( szFileName, fBinary ? "rb" : "r" );
-+                  file_in = up17_open( szFileName, fBinary ? "rb" : "r" );
-@@ -2022 +2060 @@
++                  file_in = up17_open( szFileName, fBinary ? "rb" : "r", parent, line );
+@@ -2022 +2062 @@
 -                  file_in = hb_fopen( szFileNameBuf, fBinary ? "rb" : "r" );
-+                  file_in = up17_open( szFileNameBuf, fBinary ? "rb" : "r" );
-@@ -2057,0 +2096 @@
-+   up17_file( file_in, szFileName );
-@@ -2084,0 +2124 @@
++                  file_in = up17_open( szFileNameBuf, fBinary ? "rb" : "r", parent, line );
+@@ -2057,0 +2098 @@
++   up17_file( file_in, szFileName, parent, line );
+@@ -2084,0 +2126 @@
 +      up17_close( pFile->file_in );
-@@ -4265,0 +4306 @@
+@@ -4265,0 +4308 @@
 +               up18_pp_step( *pResultPtr, "argument", up18_pp_origin( pToken ), 0 );
-@@ -4399,0 +4441,2 @@
+@@ -4399,0 +4443,2 @@
 +         if( HB_PP_TOKEN_TYPE( pResultPattern->type ) == HB_PP_TOKEN_KEYWORD )
 +            up18_pp_step( *pResultPtr, "literal", up18_pp_origin( pResultPattern ), 0 );
-@@ -4438,0 +4482,10 @@
+@@ -4438,0 +4484,10 @@
 +   if( up17_enabled() )
 +   {
 +      PHB_PP_TOKEN token;
@@ -588,11 +591,11 @@
 +            up18_pp_step( token, szType, up18_pp_origin( token ), trigger );
 +      }
 +   }
-@@ -4713,0 +4767 @@
+@@ -4713,0 +4769 @@
 +         unsigned long left = up18_pp_origin( pToken ), right = up18_pp_origin( pNext );
-@@ -4729,0 +4784 @@
+@@ -4729,0 +4786 @@
 +         up18_pp_step( pToken, "join", left, right );
-@@ -5670,0 +5726,7 @@
+@@ -5670,0 +5728,7 @@
 +   if( up17_enabled() )
 +   {
 +      HB_PATHNAMES * path;

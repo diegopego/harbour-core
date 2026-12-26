@@ -33,6 +33,7 @@ HELP = {
     "messages": "Consultar seletores observados no compilador",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
+    "includes": "Consultar cadeias e buscas observadas de headers",
     "impact": "Consultar dependentes observados e candidatos afetados por um documento",
     "builds": "Listar evidências de Make, hbmk2 e linkedição",
     "packages": "Consultar HBCs processados no planejamento oficial",
@@ -113,6 +114,10 @@ def parser():
         command.add_argument("--limit", type=int, default=25, help="tamanho da página (1–100)")
         command.add_argument("--offset", type=int, default=0, help="deslocamento no resultado observado")
         command.add_argument("--details", action="store_true", help="incluir proveniência e detalhes nativos")
+        if action == "includes":
+            command.add_argument("--header", type=Path, help="header relativo ao projeto ou absoluto")
+            command.add_argument("--all", dest="all_openings", action="store_true",
+                                 help="incluir aberturas repetidas e tentativas ausentes")
         if action == "explain":
             command.add_argument("--state", choices=REASONS, help="explicar estado de resolução")
     observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")

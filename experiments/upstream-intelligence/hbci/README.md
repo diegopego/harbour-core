@@ -103,3 +103,12 @@ biblioteca e as chamadas no perfil do consumidor.
 O [roteiro de projeto externo](examples/PROJETO-EXTERNO.md) abre uma
 aplicação em prefixo temporário, consulta dois perfis e atualiza o
 índice após uma edição.
+
+### Cadeias de inclusão
+
+`hbci includes --unit caminho/main.prg` mostra a cadeia observada mais
+curta de cada header. Use `--all` para percorrer as aberturas em ordem,
+inclusive inclusões repetidas e buscas ausentes, e `--header caminho.ch`
+para filtrar pelo caminho físico. Entradas pré-carregadas podem iniciar
+cadeias próprias. Use `--limit` e `--expect-snapshot` na paginação.
+Um resultado vazio cobre apenas as aberturas observadas naquele perfil.

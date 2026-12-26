@@ -159,7 +159,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t3\t%s\tcompiler-prg", run );
+      up17_event( "begin\t4\t%s\tcompiler-prg", run );
    }
 }
 
@@ -179,13 +179,17 @@ void up17_finish( int status )
    }
 }
 
-FILE * up17_open( const char * path, const char * mode )
+FILE * up17_open( const char * path, const char * mode, FILE * parent, int line )
 {
    FILE * file = hb_fopen( path, mode );
    int saved = errno;
 
    if( ! file && up17_enabled() )
-      up17_event( "miss\t%s\t%d", up17_hex( path ), saved );
+   {
+      UP17_LINK * context = parent ? find( files, parent ) : NULL;
+      up17_event( "miss\t%s\t%d\t%lu\t%d", up17_hex( path ), saved,
+                  context ? context->id : 0, line );
+   }
    errno = saved;
    return file;
 }
@@ -195,13 +199,14 @@ static HB_BOOL stamp( FILE * file, struct stat * result )
    return fstat( fileno( file ), result ) == 0 && S_ISREG( result->st_mode );
 }
 
-void up17_file( FILE * file, const char * path )
+void up17_file( FILE * file, const char * path, FILE * parent, int line )
 {
    if( up17_enabled() )
    {
       UP17_LINK * entry = file ? add( &files, file ) : NULL;
       off_t offset = 0;
       struct stat * st;
+      UP17_LINK * context = parent ? find( files, parent ) : NULL;
 
       if( ! entry || ! stamp( file, &entry->stamp ) || entry->stamp.st_size > 16 * 1024 * 1024 )
       {
@@ -209,11 +214,12 @@ void up17_file( FILE * file, const char * path )
          return;
       }
       st = &entry->stamp;
-      up17_event( "file\t%lu\t%s\t%ju\t%ju\t%jd\t%jd\t%ld\t%jd\t%ld",
+      up17_event( "file\t%lu\t%s\t%ju\t%ju\t%jd\t%jd\t%ld\t%jd\t%ld\t%lu\t%d",
                   entry->id, up17_hex( path ), ( uintmax_t ) st->st_dev,
                   ( uintmax_t ) st->st_ino, ( intmax_t ) st->st_size,
                   ( intmax_t ) st->st_mtim.tv_sec, st->st_mtim.tv_nsec,
-                  ( intmax_t ) st->st_ctim.tv_sec, st->st_ctim.tv_nsec );
+                  ( intmax_t ) st->st_ctim.tv_sec, st->st_ctim.tv_nsec,
+                  context ? context->id : 0, line );
       while( up17_enabled() && offset < st->st_size )
       {
          char bytes[ 1024 ], encoded[ 2049 ];

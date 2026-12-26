@@ -38,7 +38,7 @@ def decode(payload, run, recipe, status):
     footer = lines[-1].decode("ascii").strip().split("\t")
     require(footer == ["end", str(len(lines) - 1), checksum(b"".join(lines[:-1])), str(status)],
             "fim, contagem, checksum ou status incompatível")
-    require(lines[0] == f"begin\t3\t{run}\tcompiler-prg\n".encode(), "versão, início ou execução incompatível")
+    require(lines[0] == f"begin\t4\t{run}\tcompiler-prg\n".encode(), "versão, início ou execução incompatível")
 
     ids, origin_graph = set(), {}
     documents, tokens, owners, variables, expressions = {}, {}, {}, {}, {}
@@ -48,7 +48,8 @@ def decode(payload, run, recipe, status):
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
-    widths = {"file": 9, "bytes": 3, "close": 1, "miss": 2, "include-path": 1,
+    openings = []
+    widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
               "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 4, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
@@ -64,6 +65,13 @@ def decode(payload, run, recipe, status):
             child = owners[child]["parent"]
         return child == parent
 
+    def context(fields):
+        parent, line = map(int, fields)
+        require((parent == line == 0) or
+                (parent in documents and not documents[parent]["closed"] and line > 0),
+                "contexto de abertura do PP incompatível")
+        return dict(parent=parent or None, line=line or None)
+
     for raw in lines[1:-1]:
         kind, *fields = raw[:-1].decode("ascii").split("\t")
         require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
@@ -71,7 +79,8 @@ def decode(payload, run, recipe, status):
         if kind == "file":
             entry = new(fields[0])
             path = absolute(recipe["cwd"], text(fields[1]))
-            stamp = list(map(int, fields[2:]))
+            stamp = list(map(int, fields[2:9]))
+            openings.append(dict(kind="open", entry=entry, file=path, **context(fields[9:])))
             documents[entry] = dict(path=path, stamp=stamp, data=bytearray(), closed=False)
         elif kind == "bytes":
             entry, offset = map(int, fields[:2])
@@ -90,6 +99,7 @@ def decode(payload, run, recipe, status):
             path, error = absolute(recipe["cwd"], text(fields[0])), int(fields[1])
             require(error in (errno.ENOENT, errno.ENOTDIR), "abertura do PP sem prova de ausência")
             misses.append(dict(path=path, errno=error))
+            openings.append(dict(kind="miss", file=path, errno=error, **context(fields[2:])))
         elif kind == "include-path":
             include_paths.append(absolute(recipe["cwd"], text(fields[0])))
         elif kind == "define":
@@ -471,6 +481,7 @@ def decode(payload, run, recipe, status):
     evidence = dict(counts=dict(counters), emissions=emissions, include_paths=include_paths,
                     defines=defines, config=configs[0], standard="regras padrão embutidas", attempts=misses,
                     gaps=dict(gaps), outside_scopes=dict(sum(outside.values(), Counter())))
+    evidence["openings"] = openings
     evidence["symbols"] = symbols
     for message in messages:
         token = message.pop("token")

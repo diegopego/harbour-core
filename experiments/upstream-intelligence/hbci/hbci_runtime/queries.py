@@ -2,6 +2,7 @@
 from contextlib import closing
 from itertools import islice
 import json
+import os
 from subprocess import SubprocessError
 from time import perf_counter
 
@@ -106,6 +107,41 @@ def local_items(db, snapshot, ns, args, root, members, gen, native_id, name):
                            events=json.loads(row["native_events"]), captures=json.loads(row["captures"]))
             yield ref
     return references(), dict(declaration=item)
+
+
+def include_rows(db, root, members, args):
+    selected = os.path.normpath(root / args.header) if args.header else None
+    for member in members:
+        generation = member["generation"]
+        raw, = db.execute("SELECT provenance FROM generation WHERE id=?", (generation,)).fetchone()
+        evidence = json.loads(raw)
+        if "openings" not in evidence:
+            yield dict(module=generation, kind="unavailable", reason="snapshot anterior aos eventos de inclusão")
+            continue
+        chains, shortest = {None: []}, {}
+        rows = []
+        for ordinal, event in enumerate(evidence["openings"], 1):
+            path = event["file"]
+            chain = [*chains[event["parent"]], path]
+            if event["kind"] == "open":
+                chains[event["entry"]] = chain
+            else:
+                if args.all_openings and (selected is None or selected == os.path.normpath(path)):
+                    rows.append(dict(event, module=generation, ordinal=ordinal, chain=chain))
+                continue
+            if event["parent"] is None and not path.lower().endswith(".ch"):
+                continue
+            key = os.path.normpath(path)
+            if selected is not None and selected != key:
+                continue
+            row = dict(event, module=generation, ordinal=ordinal, chain=chain)
+            rows.append(row)
+            if key not in shortest or len(chain) < len(shortest[key]["chain"]):
+                shortest[key] = row
+        if args.all_openings:
+            yield from rows
+        else:
+            yield from sorted(shortest.values(), key=lambda row: row["ordinal"])
 
 
 def inventory(db, ns, args, members, name, gen, native_id):
@@ -225,6 +261,8 @@ def query(area, root, view, config, args):
                     for m in members if not unit or m["unit"] == unit)
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
+        elif action == "includes":
+            rows = include_rows(db, root, picked, args)
         elif action in ("symbols", "captures", "dependencies", "explain"):
             rows = inventory(db, ns, args, picked, name, gen, native_id)
         else:
