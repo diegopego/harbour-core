@@ -33,6 +33,7 @@ HELP = {
     "messages": "Consultar seletores observados no compilador",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
+    "pp-calls": "Consultar decisões de chamada com origem indireta",
     "rules": "Consultar transições e expansões de regras do PP",
     "includes": "Consultar cadeias e buscas observadas de headers",
     "impact": "Consultar dependentes observados e candidatos afetados por um documento",

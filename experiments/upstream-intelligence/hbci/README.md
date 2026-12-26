@@ -117,3 +117,11 @@ Um resultado vazio cobre apenas as aberturas observadas naquele perfil.
 seleções, substituições, remoções e descarte do contexto de PP. O campo
 `rule` identifica a instância na geração `module`. Regras embutidas são
 observadas quando usadas e podem aparecer sem posição da definição.
+
+`hbci pp-calls --unit caminho/main.prg --name Funcao` lista decisões
+de chamada cujo token passou pelo PP ou ficou sem posição no compilador.
+`position=captured` indica uma origem física recuperada. `multiple`,
+`composite` e `unavailable` mantêm a posição vazia. O alvo, quando
+presente, é a rotina escolhida pelo compilador no módulo. As contagens
+de `uses` continuam sendo de posições físicas. Uma chamada com
+`position=captured` pode aparecer nas duas consultas.

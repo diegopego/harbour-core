@@ -15,3 +15,11 @@
   selecionadas, com origem física indisponível. O fechamento registra
   descarte do contexto da unidade. Isso evita atribuir escopo lexical
   às regras de um CH.
+
+- Reaproveitar os clones oficiais de marcadores e ligar cada resultado
+  de PP à instância de regra selecionada. Para chamadas, promover somente
+  uma captura cuja trilha termina em bytes com a mesma grafia e cuja
+  posição possui um único evento de chamada observado. Concatenação,
+  literal introduzido e multiplicidade permanecem na evidência nativa.
+  A consulta de chamadas indiretas mantém a distinção entre origem e
+  resolução nativa do símbolo no módulo.

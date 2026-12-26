@@ -93,10 +93,52 @@ FUNCTION Main()
     return dict(local=rows, official_ppo=ppo, official_ppt=ppt, class_rule=class_rules["rows"][:3])
 
 
+def expansions():
+    root = AREA / "expansions"
+    root.mkdir()
+    (root / "generated.ch").write_text("""#command DISPLAY <e> => QOut( <e> )
+#xcommand DOUBLE <e> => QOut( <e>, <e> )
+#translate WALK( <e> ) => Outer( <e> )
+#xtranslate JOIN( <a>, <b> ) => <a><b>
+#xtranslate CHAIN( <a>, <b> ) => JOIN( <a>, <b> )()
+""")
+    (root / "mixed.prg").write_text("""#include "generated.ch"
+FUNCTION Main()
+   LOCAL result := ft_GCD( 6, 9 )
+   LOCAL block := {|| ft_GCD( 6, 9 ) }
+   ? ft_GCD( 6, 9 )
+   IF ft_GCD( 6, 9 ) > 0
+      Outer( ft_GCD( 6, 9 ) )
+      DISPLAY ft_GCD( 6, 9 )
+      DOUBLE ft_GCD( 6, 9 )
+      WALK( ft_GCD( 6, 9 ) )
+      Outer( CHAIN( Generated, Call ) )
+   ENDIF
+   RETURN ft_GCD( 6, 9 ) + result + Eval( block )
+
+STATIC FUNCTION GeneratedCall()
+   RETURN 1
+""")
+    cli("init", "--file", "mixed.prg", root=root)
+    index = cli("index", "--details", root=root)
+    assert index["summary"]["accepted"] == 1, index
+    physical = cli("uses", "--name", "ft_GCD", root=root)
+    assert sorted(row["site"][1] for row in physical["rows"]) == [3, 4, 5, 6, 7, 8, 10, 13], physical
+    calls = cli("pp-calls", "--name", "ft_GCD", root=root)
+    assert calls["observed"] == 5, calls
+    assert [row["position"] for row in calls["rows"]].count("multiple") == 2, calls
+    qout = cli("pp-calls", "--name", "QOut", root=root)
+    assert qout["observed"] == 3 and all(row["site"] is None for row in qout["rows"]), qout
+    composed, = cli("pp-calls", "--name", "GeneratedCall", root=root)["rows"]
+    assert composed["position"] == "composite" and composed["target"] and composed["origin"], composed
+    assert cli("uses", "--name", "GeneratedCall", root=root)["observed"] == 0
+    return dict(physical=physical["rows"], transformed=calls["rows"], qout=qout["rows"], composed=composed)
+
+
 def main():
     run([sys.executable, "-B", TOOL / "install.py", "install", "--prefix", PREFIX,
          "--compiler-source", CORE], nice=False)
-    cases = {"26": headers, "27": timeline}
+    cases = {"26": headers, "27": timeline, "28": expansions}
     requested = sys.argv[2]
     results = {key: test() for key, test in cases.items() if requested in ("all", key)}
     assert results, requested

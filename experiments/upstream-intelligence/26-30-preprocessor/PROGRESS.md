@@ -34,3 +34,23 @@ de hbclass.ch apareceu em uso real no tests/cls.prg. O primeiro controle
 de CLASS omitiu -I include e registrou F0029. Repetido com receita
 explícita. Reprodução: `./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 27`.
 Próxima ação: acompanhar os resultados das expansões até o compilador.
+
+## 28 · Abertura
+
+Anterior: 6b841cc59b. Pergunta: quais expansões produzem uma decisão de
+chamada, e quando sua origem física pode ser recuperada? Dependências:
+clones de marcadores, substituição e concatenação do PP oficial, callback
+de símbolo do compilador. Controles: saída e LOCAL com ft_GCD, condicionais,
+retornos, argumentos, blocos, regras CH, traduções, encadeamento,
+concatenação e duplicação. Conclusão: ligação nativa e trilha navegáveis
+com contagens físicas conservadoras.
+
+Resultado: **demonstrada**. A regressão instalada confirmou oito
+posições físicas de ft_GCD. O clone do marcador regular perdia o
+vínculo físico quando era envolvido pela substituição da regra de
+saída. A trilha agora segue cópia e expansão, promove o token capturado
+quando único e mantém dois eventos sem posição para DOUBLE. Três QOut
+gerados ficaram sem intervalo único. A concatenação em cadeia chegou
+à função STATIC GeneratedCall com alvo nativo. Reprodução:
+`./experiments/upstream-intelligence/26-30-preprocessor/reproduce.sh 28`.
+Próxima ação: navegação inversa por definição física e comparação de snapshots.

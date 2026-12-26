@@ -294,7 +294,7 @@ unsigned long up18_pp_origin( PHB_PP_TOKEN token )
    return entry ? entry->id : 0;
 }
 
-void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, unsigned long right )
+void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, unsigned long right, unsigned long expansion )
 {
    if( up17_enabled() )
    {
@@ -302,8 +302,15 @@ void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, un
       up17_token_end( token );
       entry = add_site( token );
       if( entry )
-         up17_event( "pp-step\t%lu\t%s\t%lu\t%lu", entry->id, kind, left, right );
+         up17_event( "pp-step\t%lu\t%s\t%lu\t%lu\t%lu", entry->id, kind, left, right, expansion );
    }
+}
+
+void up26_pp_clone( PHB_PP_TOKEN result, PHB_PP_TOKEN source )
+{
+   unsigned long origin = up18_pp_origin( source );
+   if( origin )
+      up18_pp_step( result, "argument", origin, 0, 0 );
 }
 
 unsigned long up26_rule( const void * rule, PHB_PP_TOKEN match, const char * kind, const char * action )
@@ -333,11 +340,17 @@ void up26_rule_end( const void * rule, const char * action, PHB_PP_TOKEN site )
    }
 }
 
-void up26_expand( const void * rule, PHB_PP_TOKEN match, const char * kind, unsigned long trigger )
+unsigned long up26_expand( const void * rule, PHB_PP_TOKEN match, const char * kind,
+                           unsigned long trigger, int exact, int line )
 {
    unsigned long id = up26_rule( rule, match, kind, "preexisting" );
    if( id )
-      up17_event( "pp-expand\t%lu\t%lu\t%lu", ++next_id, id, trigger );
+   {
+      unsigned long event = ++next_id;
+      up17_event( "pp-expand\t%lu\t%lu\t%lu\t%d\t%d", event, id, trigger, exact, line );
+      return event;
+   }
+   return 0;
 }
 
 unsigned long up17_token( PHB_PP_TOKEN token, const char * name )

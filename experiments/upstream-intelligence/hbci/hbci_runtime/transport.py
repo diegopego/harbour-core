@@ -49,10 +49,10 @@ def decode(payload, run, recipe, status):
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
     openings, timeline = [], []
-    rules, active_rules = {}, set()
+    rules, active_rules, expansions = {}, set(), {}
     widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
-              "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 3,
-              "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 4, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
+              "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5,
+              "define": 2, "config": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 2,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
 
@@ -130,8 +130,12 @@ def decode(payload, run, recipe, status):
             timeline.append(dict(rule=rule, action=action, origin=site or None))
         elif kind == "pp-expand":
             event, rule, site = new(fields[0]), int(fields[1]), int(fields[2])
-            require(rule in active_rules and (not site or site in origin_graph), "expansão de regra incompatível")
-            timeline.append(dict(expansion=event, rule=rule, action="expand", origin=site or None))
+            exact, line = map(int, fields[3:])
+            require(rule in active_rules and (not site or site in origin_graph) and exact in (0, 1) and line >= 0,
+                    "expansão de regra incompatível")
+            expansions[event] = dict(expansion=event, rule=rule, action="expand", origin=site or None,
+                                    exact=bool(exact), compiler_line=line or None)
+            timeline.append(expansions[event])
         elif kind == "pp-leaf":
             entry, file_id, offset = new(fields[0]), int(fields[1]), int(fields[2])
             raw_bytes = bytes.fromhex(fields[3])
@@ -140,11 +144,17 @@ def decode(payload, run, recipe, status):
             origin_graph[entry] = dict(kind="physical", source=file_id, offset=offset, bytes=fields[3])
         elif kind == "pp-step":
             entry, left, right = new(fields[0]), int(fields[2]), int(fields[3])
-            step = fields[1]
+            step, expansion = fields[1], int(fields[4])
             require(step in ("argument", "literal", "define", "translate", "command", "join") and
                     all(not child or child in origin_graph for child in (left, right)) and
                     (step not in ("argument", "literal") or not right), "aresta de origem do PP incompatível")
-            origin_graph[entry] = dict(kind=step, inputs=[left or None, right or None])
+            if step in ("define", "translate", "command"):
+                require(expansion in expansions and (right or None) == expansions[expansion]["origin"] and
+                        step == rules[expansions[expansion]["rule"]]["category"], "expansão de origem incompatível")
+            else:
+                require(not expansion, "identidade de expansão inesperada")
+            origin_graph[entry] = dict(kind=step, inputs=[left or None, right or None],
+                                       **(dict(expansion=expansion) if expansion else {}))
         elif kind == "token":
             entry = new(fields[0])
             file_id, offset = map(int, fields[1:3])
@@ -423,19 +433,51 @@ def decode(payload, run, recipe, status):
                      category=frame["category"])
         scopes[identity] = dict(frame, identity=identity, position=point)
 
-    invocations = {}
+    def argument_location(token):
+        if not token:
+            return None
+        name, origin = tokens[token][3:]
+        while origin:
+            node = origin_graph[origin]
+            if node["kind"] == "physical":
+                if bytes.fromhex(node["bytes"]).upper() != name.upper():
+                    return None
+                return dict(file=node["file"], line=node["line"], column=node["column"],
+                            start=node["interval"][0], end=node["interval"][1])
+            if node["kind"] not in ("argument", "define", "translate", "command"):
+                break
+            origin = node["inputs"][0]
+        return None
+
+    invocations, pp_calls, call_sites = {}, [], Counter()
+    call_points = []
     for token, frame, native_symbol, role in calls:
-        point = location(token)
-        target = symbols[native_symbol]["target"]
-        if not point:
-            indirect("call" if role == "C" else "function_ref", token,
-                     target=target, owner=frame, symbol=native_symbol)
-            continue
+        direct = location(token) if token else None
+        point = direct or argument_location(token)
+        if point:
+            call_sites[point_key(point)] += 1
+        call_points.append((direct, point))
+
+    for (token, frame, native_symbol, role), (direct, point) in zip(calls, call_points, strict=True):
+        symbol = symbols[native_symbol]
+        target = symbol["target"]
+        role = "call" if role == "C" else "function_ref"
+        if not direct:
+            origin = tokens[token][-1] if token else 0
+            if origin:
+                roots.add(origin)
+            unique = point and call_sites[point_key(point)] == 1
+            pp_calls.append(dict(kind=role, name=symbol["name"], owner=frame, target=target,
+                                 symbol=native_symbol, origin=origin or None, site=point if unique else None,
+                                 position="captured" if unique else "multiple" if point else
+                                 "composite" if origin else "unavailable"))
+            if not unique:
+                indirect(role, token, target=target, owner=frame, symbol=native_symbol)
+                continue
         key = point_key(point)
         at_point.setdefault(key, set()).add((native_symbol, frame, role))
         entry = invocations.setdefault(key, dict(point, owner_id=frame, symbol=native_symbol,
-                                                 target=target, kind="call" if role == "C" else "function_ref",
-                                                 name=symbols[native_symbol]["name"], events=0))
+                                                 target=target, kind=role, name=symbol["name"], events=0))
         entry["events"] += 1
 
     # These positions locate the native rewrite trigger. A trigger need
@@ -494,6 +536,9 @@ def decode(payload, run, recipe, status):
         frame.pop("token")
     for key in ambiguous:
         invocations.pop(key, None)
+    for call in pp_calls:
+        if call["site"] and point_key(call["site"]) in ambiguous:
+            call.update(site=None, position="multiple")
     retained_captures = [entry for entry in captures.values() if entry["target"] in declarations]
 
     dependencies = {}
@@ -523,6 +568,7 @@ def decode(payload, run, recipe, status):
     evidence["messages"] = messages
     evidence["incomplete_origins"] = incomplete
     evidence["rule_timeline"] = timeline
+    evidence["pp_calls"] = pp_calls
     roots.update(event["origin"] for event in timeline if event["origin"])
     needed = {}
     while roots:

@@ -119,7 +119,7 @@ def libraries23():
     linux_packages = cli("packages", root=root, profile="tip")["rows"]
     assert {Path(row["file"]).name for row in linux_packages} == {"hbtip.hbc", "hbunix.hbc"}, linux_packages
     pp_gap = cli("callers", "--name", "ft_GCD", root=root, profile="app")
-    assert pp_gap["state"] == "current" and pp_gap["observed"] == 0, pp_gap
+    assert pp_gap["state"] == "current" and pp_gap["observed"] == 1 and pp_gap["rows"][0]["site"][1:] == [2, 6], pp_gap
     (root / "main.prg").write_text("PROCEDURE Main()\n   LOCAL nResult := ft_GCD( 6, 9 )\n   ? nResult\n   RETURN\n")
     assert cli("update", root=root, profile="app")["summary"]["collected"] == 1
     uses = cli("callers", "--name", "ft_GCD", root=root, profile="app")
@@ -144,7 +144,7 @@ def libraries23():
     assert before["snapshot"] == after["snapshot"] and after["state"] == "current"
     assert cli("update", profile="hbnf")["summary"]["reused"] == 99
     return dict(batch=batch, choices=choices, missing_optional=missing["refusal"], consumer_call=call,
-                consumer_package=hbnf_package, pp_origin_gap=pp_gap, linux_packages=linux_packages, homonyms=mains,
+                consumer_package=hbnf_package, pp_output_origin=pp_gap, linux_packages=linux_packages, homonyms=mains,
                 library_snapshot=after["snapshot"])
 
 

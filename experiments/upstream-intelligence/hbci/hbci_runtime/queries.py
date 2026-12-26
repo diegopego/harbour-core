@@ -144,6 +144,21 @@ def include_rows(db, root, members, args):
             yield from sorted(shortest.values(), key=lambda row: row["ordinal"])
 
 
+def pp_call_rows(db, ns, members, name, kind):
+    for member in members:
+        generation = member["generation"]
+        raw, = db.execute("SELECT provenance FROM generation WHERE id=?", (generation,)).fetchone()
+        evidence = json.loads(raw)
+        if "pp_calls" not in evidence:
+            yield dict(module=generation, position="unavailable", reason="snapshot anterior à observação de chamadas do PP")
+            continue
+        for call in evidence["pp_calls"]:
+            if (name and call["name"] != name) or (kind and call["kind"] != kind):
+                continue
+            yield dict(call, module=generation, owner=project.token(ns, generation, f"s{call['owner']}"),
+                       target=project.token(ns, generation, f"s{call['target']}") if call["target"] else None)
+
+
 def rule_rows(db, members, name):
     for member in members:
         generation = member["generation"]
@@ -283,6 +298,8 @@ def query(area, root, view, config, args):
                     for m in members if not unit or m["unit"] == unit)
         elif action in ("definition", "references"):
             rows, extra = local_items(db, snapshot, ns, args, root, picked, gen, native_id, name)
+        elif action == "pp-calls":
+            rows = pp_call_rows(db, ns, picked, name, args.kind)
         elif action == "rules":
             rows = rule_rows(db, picked, name)
         elif action == "includes":

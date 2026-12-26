@@ -1,0 +1,258 @@
+{
+  "results": {
+    "28": {
+      "physical": [
+        {
+          "id": "afce843031e1:1:dad21aee34480a0b3c5e",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            3,
+            20,
+            59,
+            65
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:e4162b7b120452b50bae",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            4,
+            23,
+            96,
+            102
+          ],
+          "owner": "afce843031e1:1:s78",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:1b8392d4aa2ae4ce9b42",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            5,
+            6,
+            118,
+            124
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:77fc31981ce28c7c3d1a",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            6,
+            7,
+            139,
+            145
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:59f275770b79b885aac2",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            7,
+            14,
+            171,
+            177
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:08d5e10f54e91a1a6b47",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            8,
+            15,
+            202,
+            208
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:2d7e29cd54f85240aabd",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            10,
+            13,
+            257,
+            263
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        },
+        {
+          "id": "afce843031e1:1:bc2c60ae9bc99cb21b9d",
+          "module": 1,
+          "name": "FT_GCD",
+          "kind": "call",
+          "site": [
+            "$AREA/expansions/mixed.prg",
+            13,
+            11,
+            333,
+            339
+          ],
+          "owner": "afce843031e1:1:s57",
+          "state": "external_unresolved",
+          "conclusion": "external_unresolved"
+        }
+      ],
+      "transformed": [
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 85,
+          "owner": "afce843031e1:1:s57",
+          "position": "captured",
+          "site": {
+            "column": 6,
+            "end": 124,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 5,
+            "start": 118
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 108,
+          "owner": "afce843031e1:1:s57",
+          "position": "captured",
+          "site": {
+            "column": 15,
+            "end": 208,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 8,
+            "start": 202
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 120,
+          "owner": "afce843031e1:1:s57",
+          "position": "multiple",
+          "site": null,
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 121,
+          "owner": "afce843031e1:1:s57",
+          "position": "multiple",
+          "site": null,
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "FT_GCD",
+          "origin": 134,
+          "owner": "afce843031e1:1:s57",
+          "position": "captured",
+          "site": {
+            "column": 13,
+            "end": 263,
+            "file": "$AREA/expansions/mixed.prg",
+            "line": 10,
+            "start": 257
+          },
+          "symbol": 66,
+          "target": null,
+          "module": 1
+        }
+      ],
+      "qout": [
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 84,
+          "owner": "afce843031e1:1:s57",
+          "position": "composite",
+          "site": null,
+          "symbol": 90,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 107,
+          "owner": "afce843031e1:1:s57",
+          "position": "composite",
+          "site": null,
+          "symbol": 90,
+          "target": null,
+          "module": 1
+        },
+        {
+          "kind": "call",
+          "name": "QOUT",
+          "origin": 119,
+          "owner": "afce843031e1:1:s57",
+          "position": "composite",
+          "site": null,
+          "symbol": 90,
+          "target": null,
+          "module": 1
+        }
+      ],
+      "composed": {
+        "kind": "call",
+        "name": "GENERATEDCALL",
+        "origin": 155,
+        "owner": "afce843031e1:1:s57",
+        "position": "composite",
+        "site": null,
+        "symbol": 160,
+        "target": "afce843031e1:1:s179",
+        "module": 1
+      }
+    }
+  },
+  "database_bytes": 229376
+}
