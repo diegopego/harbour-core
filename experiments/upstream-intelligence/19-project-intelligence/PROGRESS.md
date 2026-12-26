@@ -10,3 +10,4 @@
 - O observador agora registra slots e seletores e preserva evidência de origem para instalações e envios observados.
 - Duas rodadas reproduziram os vínculos, a escala e o inventário com os controles gc0/gc3, Harbour/C e C embutido.
 - Os gabaritos exercitam impactos candidatos de declarações públicas e invalidação de evidências por C, header, objeto e archive.
+- A revisão validada em 49043c175c reúne o índice, as integrações e a reprodução. As duas rodadas finais registram paridade, escala, histórico e invalidação, com relatórios e exemplos versionados.

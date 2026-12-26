@@ -1,0 +1,9 @@
+Origem: configuração planejada, não executada (-traceonly -run- -gtstd)
+Ambiente controlado e caminhos de checkout, área e nome temporário normalizados.
+
+hbmk2: Harbour compiler command (built-in):
+('$ROOT/bin/linux/gcc/harbour') -n2 $ROOT/experiments/upstream-intelligence/19-project-intelligence/fixtures/choice.prg -o$AREA/work/ -i$ROOT/include
+hbmk2: C/C++ compiler command:
+gcc -c -O3  -W -Wall -pipe -I'$ROOT/include' '$AREA/work/choice.c' '$AREA/hbmk_TEMP.c'
+hbmk2: Linker command:
+gcc '$AREA/work/choice.o' '$AREA/work/hbmk_TEMP.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -o'$AREA/fixture' -L'$ROOT/lib/linux/gcc'

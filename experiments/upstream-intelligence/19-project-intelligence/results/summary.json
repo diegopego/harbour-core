@@ -1,0 +1,176 @@
+{
+  "checkout_identical": true,
+  "implementation": "49043c175c9f8c35f075b74fa90a7e1fd47193d8",
+  "inventory_files": {
+    "ignored": 869,
+    "visible": 4316
+  },
+  "projection_identical": true,
+  "projection_sha256": "758af2edc3c99aac04c75997ea4f5565a38df6ec64225485c5d2179a9614f9a4",
+  "rounds": [
+    {
+      "alert_native_ms": 1189.696,
+      "build_ms": 10640.082,
+      "child_peak_rss_kib": 86696,
+      "database_bytes": 17428480,
+      "fixtures": {
+        "declaration_edit": 19.593,
+        "initial": 1,
+        "removal": 8.31,
+        "shadow": 28.752,
+        "shared_header": 28.338
+      },
+      "history": {
+        "build_evidence": 9,
+        "generation": 107,
+        "project_member": 92,
+        "project_snapshot": 11
+      },
+      "make_invocations": 26,
+      "make_products": 46,
+      "make_replay_c_equal": true,
+      "parity_recipes": 18,
+      "python_peak_rss_kib": 74736,
+      "scale": {
+        "collect_ms": {
+          "p50": 2.967,
+          "p95": 504.328
+        },
+        "facts": {
+          "attempts": 141,
+          "calls": 3155,
+          "captures": 17,
+          "declarations": 1539,
+          "dependencies": 202,
+          "references": 6667,
+          "scopes": 933
+        },
+        "import_ms": {
+          "p50": 16.989,
+          "p95": 128.129
+        },
+        "index": {
+          "coletada": 61,
+          "reutilizada": 1
+        },
+        "invocations": 3195,
+        "query_ms": {
+          "n": 21,
+          "p50": 101.875,
+          "p95": 122.892
+        },
+        "refusals": [],
+        "response_bytes": {
+          "p50": 1017,
+          "p95": 3487
+        },
+        "slowest_collection": [
+          {
+            "ms": 1658.335,
+            "unit": "$ROOT/src/rtl/tbrowse.prg"
+          },
+          {
+            "ms": 1203.738,
+            "unit": "$ROOT/src/rtl/tget.prg"
+          },
+          {
+            "ms": 665.048,
+            "unit": "$ROOT/src/rtl/listbox.prg"
+          },
+          {
+            "ms": 504.328,
+            "unit": "$ROOT/src/rtl/tgetlist.prg"
+          },
+          {
+            "ms": 394.795,
+            "unit": "$ROOT/src/rtl/tscalar.prg"
+          }
+        ],
+        "transport_bytes": 15656698,
+        "update_ms": 9385.405
+      }
+    },
+    {
+      "alert_native_ms": 1251.942,
+      "build_ms": 10841.941,
+      "child_peak_rss_kib": 86716,
+      "database_bytes": 17428480,
+      "fixtures": {
+        "declaration_edit": 19.538,
+        "initial": 1,
+        "removal": 8.04,
+        "shadow": 27.437,
+        "shared_header": 27.863
+      },
+      "history": {
+        "build_evidence": 9,
+        "generation": 107,
+        "project_member": 92,
+        "project_snapshot": 11
+      },
+      "make_invocations": 26,
+      "make_products": 46,
+      "make_replay_c_equal": true,
+      "parity_recipes": 18,
+      "python_peak_rss_kib": 74900,
+      "scale": {
+        "collect_ms": {
+          "p50": 2.773,
+          "p95": 447.834
+        },
+        "facts": {
+          "attempts": 141,
+          "calls": 3155,
+          "captures": 17,
+          "declarations": 1539,
+          "dependencies": 202,
+          "references": 6667,
+          "scopes": 933
+        },
+        "import_ms": {
+          "p50": 17.067,
+          "p95": 118.004
+        },
+        "index": {
+          "coletada": 61,
+          "reutilizada": 1
+        },
+        "invocations": 3195,
+        "query_ms": {
+          "n": 21,
+          "p50": 105.213,
+          "p95": 132.557
+        },
+        "refusals": [],
+        "response_bytes": {
+          "p50": 1017,
+          "p95": 3487
+        },
+        "slowest_collection": [
+          {
+            "ms": 1657.773,
+            "unit": "$ROOT/src/rtl/tbrowse.prg"
+          },
+          {
+            "ms": 1169.372,
+            "unit": "$ROOT/src/rtl/tget.prg"
+          },
+          {
+            "ms": 757.192,
+            "unit": "$ROOT/src/rtl/listbox.prg"
+          },
+          {
+            "ms": 447.834,
+            "unit": "$ROOT/src/rtl/tgetlist.prg"
+          },
+          {
+            "ms": 366.979,
+            "unit": "$ROOT/src/rtl/tscalar.prg"
+          }
+        ],
+        "transport_bytes": 15656698,
+        "update_ms": 9300.335
+      }
+    }
+  ]
+}
