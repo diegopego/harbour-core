@@ -46,3 +46,18 @@ e reaberto, e permaneceu após a remoção. A instalação recusou colisão e
 artefato ausente. A execução recusou fixture alterada antes de invocar
 os binários do checkout. Inventário e nós de teste em
 [distribution.json](results/distribution.json).
+
+## 44 · Uso de manutenção
+
+Base: `7d2333ef09`. Gabaritos anteriores à coleta em
+[adoption.py](../hbci/tests/adoption.py). Questões distribuídas por RTL,
+hbnf, hbtest e aplicação original. As respostas são capturadas pela
+interface pública com tamanho, comando, evidência e resultado inicial.
+
+Resultado demonstrado. A primeira passagem encontrou três atritos.
+O campo do catálogo é `class_name`, a consulta por header usava
+`--unit`, e chamadas geradas precisavam de `pp-calls`. A CLI passou a
+aceitar `impact --header`. Corrigimos a leitura do campo e registramos
+o comando de origem indireta no guia. A repetição resolveu 12/12.
+A candidata externa em hbnf ainda requer verificação de link.
+[Primeira passagem](results/adoption-first.json) · [Repetição](results/adoption.json)

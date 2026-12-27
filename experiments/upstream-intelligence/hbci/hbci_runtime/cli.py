@@ -106,7 +106,8 @@ def parser():
     for action, help_text in HELP.items():
         command = actions.add_parser(action, help=help_text,
                                      epilog=f"Exemplo: hbci --project /src/core {action} --unit src/rtl/alert.prg")
-        command.add_argument("--unit", help="caminho de unidade ou documento relativo ao projeto")
+        unit_options = ("--unit", "--header") if action == "impact" else ("--unit",)
+        command.add_argument(*unit_options, help="caminho de unidade ou documento relativo ao projeto")
         command.add_argument("--name", help="nome observado, sem distinção de caixa")
         command.add_argument("--id", dest="identity", help="identidade opaca devolvida pela CLI")
         command.add_argument("--recipe", help="digest da receita local exibida em status")

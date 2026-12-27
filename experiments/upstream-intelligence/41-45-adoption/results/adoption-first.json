@@ -1,0 +1,563 @@
+{
+  "questions": [
+    {
+      "profile": "core",
+      "question": "Qual construtor é declarado em tgetlist.prg, sem informar o nome?",
+      "expected": "HBGETLIST, declaração CREATE CLASS na linha 71",
+      "command": [
+        "functions",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--limit",
+        "100"
+      ],
+      "status": 0,
+      "reply_bytes": 5092,
+      "queries": 1,
+      "observed": 32,
+      "returned": 32,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:1:s4242",
+          "name": "HBGETLIST",
+          "module": 1,
+          "kind": "FUNCTION",
+          "visibility": "public",
+          "site": null,
+          "origin": "incomplete"
+        },
+        {
+          "id": "af1c12cecfd2:1:s19031",
+          "name": "HBGETLIST_ACCELERATOR",
+          "module": 1,
+          "kind": "FUNCTION",
+          "visibility": "static",
+          "site": null,
+          "origin": "incomplete"
+        },
+        {
+          "id": "af1c12cecfd2:1:s15652",
+          "name": "HBGETLIST_DATEMSG",
+          "module": 1,
+          "kind": "FUNCTION",
+          "visibility": "static",
+          "site": null,
+          "origin": "incomplete"
+        }
+      ]
+    },
+    {
+      "profile": "core",
+      "question": "Onde o método GetReadVar é registrado?",
+      "expected": "GetReadVar associado ao catálogo de HBGetList",
+      "command": [
+        "classes",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--name",
+        "GetReadVar",
+        "--details"
+      ],
+      "status": 0,
+      "reply_bytes": 2822,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": false,
+      "result": "first_attempt_mismatch",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:1:m10",
+          "kind": "method_registration_code",
+          "name": "GetReadVar",
+          "argument": "GetReadVar",
+          "class_name": "HBGetList",
+          "class_association": "same_compiler_owner",
+          "owner": "af1c12cecfd2:1:s4242",
+          "module": 1,
+          "installation": "ADDMETHOD",
+          "implementation": "af1c12cecfd2:1:s15082",
+          "implementation_site": null,
+          "implementation_origin": 15080,
+          "implementation_trigger": {
+            "bytes": "4d4554484f44",
+            "column": 1,
+            "file": "$CORE/src/rtl/tgetlist.prg",
+            "interval": [
+              16794,
+              16800
+            ],
+            "kind": "physical",
+            "line": 755
+          },
+          "implementation_line": 755,
+          "constructor_name": "HBGETLIST",
+          "bases": [
+            {
+              "name": "HBOBJECT",
+              "ordinal": 0,
+              "role": "base-reference"
+            }
+          ],
+          "data_names": [],
+          "scope_flags": null,
+          "declaration_site": {
+            "bytes": "4d4554484f44",
+            "column": 4,
+            "file": "$CORE/src/rtl/tgetlist.prg",
+            "interval": [
+              3117,
+              3123
+            ],
+            "kind": "physical",
+            "line": 89
+          },
+          "evidence": "pp_rule",
+          "dynamic_target": null,
+          "origin": 6112,
+          "selector": {
+            "argument": "GetReadVar",
+            "dynamic_target": null,
+            "explicit_receiver": true,
+            "name": "ADDMETHOD",
+            "origin": 6112,
+            "owner": 4242,
+            "receiver": {
+              "kind": "expression",
+              "name": null
+            },
+            "reference": {
+              "symbol": 6238,
+              "target": 15082
+            },
+            "site": null,
+            "slot": 6
+          },
+          "expansions": [
+            {
+              "expansion": 6103,
+              "trigger": {
+                "expansion": 6074,
+                "inputs": [
+                  6071,
+                  6069
+                ],
+                "kind": "command"
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  12687,
+                  12693
+                ],
+                "kind": "physical",
+                "line": 281
+              }
+            },
+            {
+              "expansion": 6074,
+              "trigger": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$CORE/src/rtl/tgetlist.prg",
+                "interval": [
+                  3117,
+                  3123
+                ],
+                "kind": "physical",
+                "line": 89
+              },
+              "rule_site": {
+                "bytes": "4d4554484f44",
+                "column": 11,
+                "file": "$CORE/include/hbclass.ch",
+                "interval": [
+                  14601,
+                  14607
+                ],
+                "kind": "physical",
+                "line": 300
+              }
+            }
+          ]
+        }
+      ],
+      "reply": "{\"project\":\"$CORE\",\"profile\":\"core\",\"snapshot\":1,\"coverage\":\"partial\",\"observed\":1,\"rows\":[{\"id\":\"af1c12cecfd2:1:m10\",\"kind\":\"method_registration_code\",\"name\":\"GetReadVar\",\"argument\":\"GetReadVar\",\"class_name\":\"HBGetList\",\"class_association\":\"same_compiler_owner\",\"owner\":\"af1c12cecfd2:1:s4242\",\"module\":1,\"installation\":\"ADDMETHOD\",\"implementation\":\"af1c12cecfd2:1:s15082\",\"implementation_site\":null,\"implementation_origin\":15080,\"implementation_trigger\":{\"bytes\":\"4d4554484f44\",\"column\":1,\"file\":\"$CORE/src/rtl/tgetlist.prg\",\"interval\":[16794,16800],\"kind\":\"physical\",\"line\":755},\"implementation_line\":755,\"constructor_name\":\"HBGETLIST\",\"bases\":[{\"name\":\"HBOBJECT\",\"ordinal\":0,\"role\":\"base-reference\"}],\"data_names\":[],\"scope_flags\":null,\"declaration_site\":{\"bytes\":\"4d4554484f44\",\"column\":4,\"file\":\"$CORE/src/rtl/tgetlist.prg\",\"interval\":[3117,3123],\"kind\":\"physical\",\"line\":89},\"evidence\":\"pp_rule\",\"dynamic_target\":null,\"origin\":6112,\"selector\":{\"argument\":\"GetReadVar\",\"dynamic_target\":null,\"explicit_receiver\":true,\"name\":\"ADDMETHOD\",\"origin\":6112,\"owner\":4242,\"receiver\":{\"kind\":\"expression\",\"name\":null},\"reference\":{\"symbol\":6238,\"target\":15082},\"site\":null,\"slot\":6},\"expansions\":[{\"expansion\":6103,\"trigger\":{\"expansion\":6074,\"inputs\":[6071,6069],\"kind\":\"command\"},\"rule_site\":{\"bytes\":\"4d4554484f44\",\"column\":11,\"file\":\"$CORE/include/hbclass.ch\",\"interval\":[12687,12693],\"kind\":\"physical\",\"line\":281}},{\"expansion\":6074,\"trigger\":{\"bytes\":\"4d4554484f44\",\"column\":4,\"file\":\"$CORE/src/rtl/tgetlist.prg\",\"interval\":[3117,3123],\"kind\":\"physical\",\"line\":89},\"rule_site\":{\"bytes\":\"4d4554484f44\",\"column\":11,\"file\":\"$CORE/include/hbclass.ch\",\"interval\":[14601,14607],\"kind\":\"physical\",\"line\":300}}]}],\"next_offset\":null,\"state\":\"current\",\"summary\":{\"discovered\":1,\"eligible\":1,\"excluded\":0,\"selected\":1,\"accepted\":1,\"refused\":0},\"diagnostics\":[],\"diagnostics_observed\":0,\"context\":{\"compiler_release\":\"08cd24a84f6557f6039b138d\",\"discovery\":{\"configuration\":\"268059ca84919e1b2d05e571770728c7e4e7114cc6636fc3beb13444ca999a59\",\"counts\":{\"discovered\":1,\"eligible\":1,\"excluded\":0,\"selected\":1},\"head\":\"7d2333ef092738495c22b8e4107d8a7175b7f187\",\"make_files\":{},\"units\":[\"$CORE/src/rtl/tgetlist.prg\"]},\"selection_counts\":{\"discovered\":1,\"eligible\":1,\"excluded\":0,\"selected\":1}},\"returned\":1,\"modules\":{\"1\":{\"unit\":\"$CORE/src/rtl/tgetlist.prg\",\"recipe\":\"66cfc203804bec392ed6950a4e71edab18a722c4b7c0685b5286b8f47ad56e81\"}},\"query_ms\":20.595}\n"
+    },
+    {
+      "profile": "core",
+      "question": "Qual header fornece GETEXIT para a unidade?",
+      "expected": "include/getexit.ch na cadeia direta de tgetlist.prg",
+      "command": [
+        "includes",
+        "--unit",
+        "src/rtl/tgetlist.prg",
+        "--header",
+        "include/getexit.ch"
+      ],
+      "status": 0,
+      "reply_bytes": 762,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "entry": 3189,
+          "file": "$CORE/include/getexit.ch",
+          "kind": "open",
+          "line": 51,
+          "parent": 16,
+          "module": 1,
+          "ordinal": 9,
+          "chain": [
+            "$CORE/src/rtl/tgetlist.prg",
+            "$CORE/include/getexit.ch"
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "library",
+      "question": "Onde está a implementação pública de ft_AAvg?",
+      "expected": "contrib/hbnf/aavg.prg:24",
+      "command": [
+        "functions",
+        "--name",
+        "ft_AAvg"
+      ],
+      "status": 0,
+      "reply_bytes": 664,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:2:s36",
+          "name": "FT_AAVG",
+          "module": 2,
+          "kind": "FUNCTION",
+          "visibility": "public",
+          "site": [
+            "$CORE/contrib/hbnf/aavg.prg",
+            24,
+            10,
+            519,
+            526
+          ],
+          "origin": "physical"
+        }
+      ]
+    },
+    {
+      "profile": "library",
+      "question": "ft_AAvg chama a implementação da soma no outro PRG?",
+      "expected": "Uso na linha 36 com ft_ASum como candidato externo",
+      "command": [
+        "uses",
+        "--unit",
+        "contrib/hbnf/aavg.prg",
+        "--name",
+        "ft_ASum"
+      ],
+      "status": 0,
+      "reply_bytes": 853,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": true,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:2:87d15e65465814aaa3b0",
+          "module": 2,
+          "name": "FT_ASUM",
+          "kind": "call",
+          "site": [
+            "$CORE/contrib/hbnf/aavg.prg",
+            36,
+            7,
+            856,
+            863
+          ],
+          "owner": "af1c12cecfd2:2:s36",
+          "state": "external_candidate",
+          "candidates": [
+            "af1c12cecfd2:3:s46"
+          ],
+          "conclusion": "external_candidate"
+        }
+      ]
+    },
+    {
+      "profile": "library",
+      "question": "Quais parâmetros declaram nStartIndex na rotina de média?",
+      "expected": "Uma declaração na linha 24 de aavg.prg",
+      "command": [
+        "symbols",
+        "--unit",
+        "contrib/hbnf/aavg.prg",
+        "--name",
+        "nStartIndex"
+      ],
+      "status": 0,
+      "reply_bytes": 655,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:2:40",
+          "module": 2,
+          "name": "NSTARTINDEX",
+          "kind": "PARAMETER",
+          "site": [
+            "$CORE/contrib/hbnf/aavg.prg",
+            24,
+            27,
+            536,
+            547
+          ],
+          "owner": "af1c12cecfd2:2:s36"
+        }
+      ]
+    },
+    {
+      "profile": "utility",
+      "question": "Onde o conversor privado ListToNArray recebe a lista?",
+      "expected": "Definição estática em hbtest.prg:664",
+      "command": [
+        "functions",
+        "--name",
+        "ListToNArray"
+      ],
+      "status": 0,
+      "reply_bytes": 680,
+      "queries": 1,
+      "observed": 1,
+      "returned": 1,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:4:s3541",
+          "name": "LISTTONARRAY",
+          "module": 4,
+          "kind": "FUNCTION",
+          "visibility": "static",
+          "site": [
+            "$CORE/utils/hbtest/hbtest.prg",
+            664,
+            17,
+            20226,
+            20238
+          ],
+          "origin": "physical"
+        }
+      ]
+    },
+    {
+      "profile": "utility",
+      "question": "Quais caminhos de opção de exclusão chamam ListToNArray?",
+      "expected": "Duas chamadas em hbtest.prg:232 e :234",
+      "command": [
+        "callers",
+        "--name",
+        "ListToNArray"
+      ],
+      "status": 0,
+      "reply_bytes": 1081,
+      "queries": 1,
+      "observed": 2,
+      "returned": 2,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "id": "af1c12cecfd2:4:0c0856e822b5cd1138e2",
+          "module": 4,
+          "name": "LISTTONARRAY",
+          "kind": "call",
+          "site": [
+            "$CORE/utils/hbtest/hbtest.prg",
+            232,
+            19,
+            7001,
+            7013
+          ],
+          "owner": "af1c12cecfd2:4:s1284",
+          "state": "local_compiler",
+          "target": "af1c12cecfd2:4:s3541",
+          "conclusion": "local_compiler"
+        },
+        {
+          "id": "af1c12cecfd2:4:749f913f0b5f77040984",
+          "module": 4,
+          "name": "LISTTONARRAY",
+          "kind": "call",
+          "site": [
+            "$CORE/utils/hbtest/hbtest.prg",
+            234,
+            22,
+            7111,
+            7123
+          ],
+          "owner": "af1c12cecfd2:4:s1284",
+          "state": "local_compiler",
+          "target": "af1c12cecfd2:4:s3541",
+          "conclusion": "local_compiler"
+        }
+      ]
+    },
+    {
+      "profile": "application",
+      "question": "Qual unidade precisa ser revista se report.ch mudar?",
+      "expected": "Apenas main.prg inclui report.ch",
+      "command": [
+        "impact",
+        "--header",
+        "report.ch"
+      ],
+      "status": 2,
+      "reply_bytes": 75,
+      "queries": 1,
+      "observed": null,
+      "returned": null,
+      "source_confirmation": false,
+      "result": "first_attempt_mismatch",
+      "rows": [],
+      "reply": "{\"error\": \"usage\", \"reason\": \"unrecognized arguments: --header report.ch\"}\n"
+    },
+    {
+      "profile": "application",
+      "question": "Que chamada vem da regra REPORT VALUE?",
+      "expected": "REPORT VALUE expande uma chamada de ReportValue",
+      "command": [
+        "pp-impact",
+        "--header",
+        "report.ch",
+        "--line",
+        "1"
+      ],
+      "status": 0,
+      "reply_bytes": 1239,
+      "queries": 1,
+      "observed": 3,
+      "returned": 3,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": [
+        {
+          "module": 1,
+          "kind": "include",
+          "file": "$AREA/app/report.ch",
+          "impact": "possible"
+        },
+        {
+          "action": "expand",
+          "compiler_line": 4,
+          "exact": true,
+          "expansion": 32,
+          "origin": 29,
+          "rule": 24,
+          "module": 1,
+          "kind": "expansion",
+          "impact": "observed",
+          "rule_site": {
+            "bytes": "5245504f5254",
+            "column": 11,
+            "file": "$AREA/app/report.ch",
+            "interval": [
+              10,
+              16
+            ],
+            "kind": "physical",
+            "line": 1
+          },
+          "name": "REPORT",
+          "trigger": {
+            "bytes": "5245504f5254",
+            "column": 4,
+            "file": "$AREA/app/main.prg",
+            "interval": [
+              42,
+              48
+            ],
+            "kind": "physical",
+            "line": 4
+          }
+        },
+        {
+          "kind": "call",
+          "name": "REPORTVALUE",
+          "origin": 33,
+          "owner": "c3dc667ffeb6:1:s28",
+          "physical_multiplicity": null,
+          "physical_site": null,
+          "position": "composite",
+          "site": null,
+          "symbol": 36,
+          "target": null,
+          "module": 1,
+          "impact": "observed",
+          "expansions": [
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "profile": "application",
+      "question": "A consulta avisa que o índice anterior está desatualizado?",
+      "expected": "Estado stale e próximo comando update",
+      "command": [
+        "uses",
+        "--name",
+        "ReportValue"
+      ],
+      "status": 0,
+      "reply_bytes": 510,
+      "queries": 1,
+      "observed": 0,
+      "returned": null,
+      "source_confirmation": false,
+      "result": "matched",
+      "rows": []
+    },
+    {
+      "profile": "application",
+      "question": "Depois da edição, qual chamada passou a ser observada?",
+      "expected": "NewReportValue em uma ocorrência, com candidato externo",
+      "command": [
+        "uses",
+        "--name",
+        "NewReportValue"
+      ],
+      "status": 0,
+      "reply_bytes": 443,
+      "queries": 1,
+      "observed": 0,
+      "returned": 0,
+      "source_confirmation": false,
+      "result": "first_attempt_mismatch",
+      "rows": [],
+      "reply": "{\"project\":\"$AREA/app\",\"profile\":\"application\",\"snapshot\":2,\"coverage\":\"partial\",\"observed\":0,\"rows\":[],\"next_offset\":null,\"state\":\"current\",\"summary\":{\"discovered\":2,\"eligible\":2,\"excluded\":0,\"selected\":2,\"accepted\":2,\"refused\":0},\"diagnostics\":[],\"diagnostics_observed\":0,\"returned\":0,\"modules\":{},\"query_ms\":3.616,\"empty\":\"nenhum resultado observado neste recorte\",\"next_command\":\"hbci status --details\"}\n"
+    }
+  ],
+  "mismatches": [
+    "Onde o método GetReadVar é registrado?",
+    "Qual unidade precisa ser revista se report.ch mudar?",
+    "Depois da edição, qual chamada passou a ser observada?"
+  ],
+  "query_count": 12,
+  "reply_bytes": 14876
+}

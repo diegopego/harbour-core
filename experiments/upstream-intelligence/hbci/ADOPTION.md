@@ -1,0 +1,54 @@
+# Guia de adoção por projeto
+
+Instale o HBCI em prefixo privado e defina uma base de estado fora do
+projeto. Reutilize essa base entre processos. Uma investigação inicial
+pode começar com duas unidades revisadas.
+
+```bash
+HBCI="$PREFIX/bin/hbci"
+"$HBCI" version
+"$HBCI" --state-dir "$STATE" --project "$CORE" --profile review \
+  init --file contrib/hbnf/aavg.prg --file contrib/hbnf/asum.prg -I include
+"$HBCI" --state-dir "$STATE" --project "$CORE" --profile review index --details
+"$HBCI" --state-dir "$STATE" --project "$CORE" --profile review \
+  uses --unit contrib/hbnf/aavg.prg --name ft_ASum
+```
+
+O resultado de ft_ASum aponta uma ocorrência e uma candidata pública
+na biblioteca. Revise a receita de link quando a pergunta depender de
+qual provedor foi selecionado. Para Core completo em Linux/GCC, use
+`init --make core` com regras verificadas. Para aplicação própria, use
+`init --file main.prg --file worker.prg -I include` ou um diretório
+revisado. A captura de HBP é explícita e pressupõe revisão da receita.
+
+Depois de editar, use `update --details` para ver o que foi recolhido
+ou reutilizado. Use `status --details` para cobertura e recusas.
+Consulte páginas sucessivas com `--offset` e `--expect-snapshot`.
+Use `--snapshot` para examinar uma revisão histórica explicitamente.
+
+```bash
+"$HBCI" --state-dir "$STATE" --project "$APP" --profile default \
+  impact --header include/report.ch
+"$HBCI" --state-dir "$STATE" --project "$APP" --profile default \
+  pp-calls --name NewReportValue
+"$HBCI" --state-dir "$STATE" --project "$APP" doctor --integrity
+```
+
+Se um comando retornar `stale`, confira a raiz, o perfil e a versão e
+atualize o índice. Se uma unidade foi recusada, consulte os detalhes
+de indexação antes de ampliar a pesquisa. Para recuperar um banco
+incompatível ou corrompido, use `rebuild --replace-index` somente quando
+puder substituir a história daquele projeto. Para reversão e remoção,
+siga os comandos do [guia de instalação](INSTALL.md).
+
+## Clientes programáticos
+
+A interface JSON da CLI pode servir como primeiro cliente de processos
+Harbour. Um cliente nativo deve chamar o executável em processo separado,
+preservar argv, status, stdout e stderr, validar campos obrigatórios e
+carregar identidade de instalação, projeto, perfil e snapshot. O
+primeiro recorte pode cobrir `version`, `status`, `functions` e
+`uses`, com paginação. Um contrato versionado de respostas públicas
+facilitaria a evolução desse cliente. SQLite permanece detalhe interno.
+O cliente pode apresentar resultados ao Codex ou a interfaces Harbour
+sem reproduzir gramática ou semântica da linguagem.
