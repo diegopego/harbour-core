@@ -1,0 +1,13 @@
+# Mapa de investigação do Harbour Core
+Para desenvolvedores, GPT e Codex localizarem decisões antes de editar ou diagnosticar. Comece pelo [índice físico](INDEX.md), siga os README das pastas e procure símbolos ou caminhos em manifest.jsonl. O título de cada entrada reproduz o nome local. _details aprofunda assuntos, _audit guarda a calibração. Consulte [progresso](PROGRESS.md) e [validação](VALIDATION.md) antes de assumir cobertura.
+
+## Autoridade
+Base oficial adotada harbour/core em 4b1fbdf964b8520ccd3a03d710512e50df682f53, sem pressupor atualidade. Confira sempre o link permanente e o blob do TSV antes de decidir. Na pasta do kit use `git -C .. show SHA:caminho` e `git -C .. ls-tree SHA -- caminho` com o SHA completo acima. Para outro ambiente confirme a revisão efetiva e suas receitas, flags e artefatos. Nunca execute fontes para manter este mapa.
+
+Por padrão o texto relata fatos de leitura estática, incluindo intenção quando atribuída a manual ou comentário. Observação experimental exigiria comando, ambiente, revisão e resultado e só valeria naquela execução. Inferência liga fatos, hipótese exige teste, desconhecido indica ausência de prova. Conflito exige registrar ambas as localizações e suspender a conclusão até verificar a receita efetiva e o código correspondente. Desatualizado indica evidência invalidada. Uma IA pode omitir condições, confundir geração com distribuição ou inventar causalidade. Nenhum resumo confirma outro.
+
+## Continuidade
+Reconcilie o último bloco salvo com inventario.tsv e o manifesto antes de retomar. Confira o isolamento Git, rode os dois verificadores e examine divergências e leituras parciais antes de continuar do último símbolo anotado. Preserve entradas anteriores ao ampliar uma pasta. Registre evidências, relações com blobs, lacunas e revisão a cada bloco. Só use revisado com outro revisor identificado. Em nova revisão autorizada compare ls-tree -r -t por caminho e hash, incluindo remoções e adições. Preserve o histórico, marque desatualizados os registros alterados, propague pelas dependencies em sentido inverso até estabilizar e refaça índices ancestrais. Faça o mesmo para correções materiais. Reconfirme nos fontes antes de restabelecer o estado.
+
+## Versionamento compartilhado
+Por autorização posterior de Diego, a restrição original do plano sobre escrita Git tem uma exceção para commits locais exclusivos de MAPA-HARBOUR/ no branch compartilhado com HBCI. Confira branch e índice antes de escrever. Use caminhos explícitos em `git add --` e `git commit --only --`, confira o commit e preserve o índice alheio. Evite operações simultâneas de escrita. Não troque de branch, não faça reset, stash ou push. O código investigado continua restrito à leitura da revisão oficial fixada.
