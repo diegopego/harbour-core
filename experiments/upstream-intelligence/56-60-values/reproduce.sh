@@ -5,7 +5,7 @@ root=$(git -C "$lab" rev-parse --show-toplevel)
 area=$(mktemp -d /tmp/hbci-values.XXXXXXXX)
 trap 'rm -rf -- "$area"' EXIT
 export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp "$lab/SPEC.md" "$root/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" "${lab##*/}"
 hbmk=${HBMK2:-$root/bin/linux/gcc/hbmk2}
 case "${1:-values}" in
     values)

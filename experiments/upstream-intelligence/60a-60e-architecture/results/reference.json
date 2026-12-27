@@ -1,0 +1,414 @@
+{
+  "reference": {
+    "version": "0.8.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "release": "41f9804108c92afb985023a9",
+    "observer_abi": 9,
+    "readable_abis": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "compiler": {
+      "sha256": "7d4d340992b2127cd195568dd911cfd56e980dfb921479c0279e41b9dc483d68",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "values": {
+    "index_ms": 146.159,
+    "warm_update_ms": 78.765,
+    "leaf_update_ms": 88.974,
+    "query_samples": [
+      {
+        "process_ms": 117.81,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.221,
+        "value_construction_ms": 0.819,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.139,
+        "rss_kib": 27844,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 119.179,
+        "bytes": 20612,
+        "serialization_replay_ms": 0.227,
+        "value_construction_ms": 0.91,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.152,
+        "rss_kib": 27788,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 121.702,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.209,
+        "value_construction_ms": 0.612,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.107,
+        "rss_kib": 27732,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 120.303,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.136,
+        "value_construction_ms": 0.923,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.164,
+        "rss_kib": 27580,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 128.695,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.235,
+        "value_construction_ms": 0.997,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.178,
+        "rss_kib": 27664,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 126.647,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.129,
+        "value_construction_ms": 0.848,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.226,
+        "rss_kib": 27760,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 114.239,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.26,
+        "value_construction_ms": 0.894,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.147,
+        "rss_kib": 27724,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 98.489,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.126,
+        "value_construction_ms": 0.563,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.098,
+        "rss_kib": 27780,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 86.126,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.205,
+        "value_construction_ms": 0.584,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.099,
+        "rss_kib": 27804,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 82.542,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.127,
+        "value_construction_ms": 0.726,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.126,
+        "rss_kib": 27704,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 80.341,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.124,
+        "value_construction_ms": 0.503,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.095,
+        "rss_kib": 27696,
+        "generations_read": 3
+      },
+      {
+        "process_ms": 83.325,
+        "bytes": 20613,
+        "serialization_replay_ms": 0.125,
+        "value_construction_ms": 0.553,
+        "build_relationship_ms": 0,
+        "traversal_ms": 0.109,
+        "rss_kib": 27796,
+        "generations_read": 3
+      }
+    ],
+    "startup_samples_ms": [
+      70.01,
+      77.031,
+      70.886,
+      66.794,
+      72.29,
+      84.386,
+      72.656,
+      80.5,
+      77.761,
+      70.324,
+      70.069,
+      75.206
+    ],
+    "state_bytes": 5693538,
+    "first_snapshot": 1,
+    "leaf_update": {
+      "symbols": 24,
+      "functions_and_scopes": 21,
+      "references": 37,
+      "relations": 14,
+      "captures": 0,
+      "dependencies": 5,
+      "discovered": 4,
+      "eligible": 4,
+      "selected": 4,
+      "excluded": 0,
+      "ch_physical": 1,
+      "ch_participations": 1,
+      "attempted": 1,
+      "accepted": 4,
+      "refused": 0,
+      "reused": 3,
+      "processed": 4,
+      "collected": 1
+    },
+    "build_relationships_ms": {
+      "main": 3.076,
+      "middle": 2.545
+    },
+    "real": {
+      "index": {
+        "symbols": 84,
+        "functions_and_scopes": 22,
+        "references": 404,
+        "relations": 190,
+        "captures": 0,
+        "dependencies": 15,
+        "discovered": 4,
+        "eligible": 4,
+        "selected": 4,
+        "excluded": 0,
+        "ch_physical": 7,
+        "ch_participations": 11,
+        "attempted": 4,
+        "accepted": 4,
+        "refused": 0,
+        "reused": 0,
+        "processed": 4,
+        "collected": 4
+      },
+      "cases": [
+        {
+          "unit": "src/rtl/alert.prg",
+          "routine": "Alert",
+          "status": "current",
+          "nodes": 8,
+          "missing": 1,
+          "diagnostics": []
+        },
+        {
+          "unit": "contrib/hbnf/calendar.prg",
+          "routine": "JDOY",
+          "status": "current",
+          "nodes": 53,
+          "missing": 2,
+          "diagnostics": []
+        },
+        {
+          "unit": "utils/hbi18n/hbi18n.prg",
+          "routine": "HBRawVersion",
+          "status": "current",
+          "nodes": 36,
+          "missing": 6,
+          "diagnostics": []
+        },
+        {
+          "unit": "extras/hbxlsxml/tests/example2.prg",
+          "routine": "Main",
+          "status": "current",
+          "nodes": 365,
+          "missing": 47,
+          "diagnostics": []
+        }
+      ]
+    },
+    "primary_path": [
+      {
+        "source": "write",
+        "target": "read",
+        "relation": "reaching_definition",
+        "state": "possible"
+      },
+      {
+        "source": "read",
+        "target": "actual",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "actual",
+        "target": "formal",
+        "relation": "actual_to_formal",
+        "state": "possible_provider"
+      },
+      {
+        "source": "formal",
+        "target": "read",
+        "relation": "reaching_definition",
+        "state": "possible"
+      },
+      {
+        "source": "read",
+        "target": "actual",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "actual",
+        "target": "formal",
+        "relation": "actual_to_formal",
+        "state": "possible_provider"
+      },
+      {
+        "source": "formal",
+        "target": "read",
+        "relation": "reaching_definition",
+        "state": "possible"
+      },
+      {
+        "source": "read",
+        "target": "binary",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "binary",
+        "target": "return",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "return",
+        "target": "call_result",
+        "relation": "return_to_result",
+        "state": "possible_provider"
+      },
+      {
+        "source": "call_result",
+        "target": "write",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "write",
+        "target": "read",
+        "relation": "reaching_definition",
+        "state": "possible"
+      },
+      {
+        "source": "read",
+        "target": "return",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "return",
+        "target": "call_result",
+        "relation": "return_to_result",
+        "state": "possible_provider"
+      },
+      {
+        "source": "call_result",
+        "target": "write",
+        "relation": "data",
+        "state": "derived"
+      },
+      {
+        "source": "write",
+        "target": "read",
+        "relation": "reaching_definition",
+        "state": "possible"
+      },
+      {
+        "source": "read",
+        "target": "binary",
+        "relation": "data",
+        "state": "derived"
+      }
+    ],
+    "cases": [
+      "independent",
+      "nested",
+      "same_line",
+      "CH",
+      "overwrite",
+      "branches_loops",
+      "dead",
+      "binding",
+      "callback",
+      "recursion",
+      "missing",
+      "gc3",
+      "two_callers",
+      "client",
+      "history",
+      "clean_comparison",
+      "ambiguous_binding",
+      "CH_three_units"
+    ]
+  },
+  "runtime": [
+    {
+      "fixture": "exact",
+      "session": "d6f90a906e0e4d88bea7e80cf1c32896",
+      "sha256": "e9ffb06d7200f2bff981c3bceee987b6ac2512ab307c48191c2c1380ec258396",
+      "output": [
+        "22"
+      ]
+    },
+    {
+      "fixture": "checkpoints",
+      "session": "79c191cb5ff94b8792f423193b7bbb45",
+      "sha256": "bf0bc7f8c13d7ac8295c0a21c6ea4ee203ccadf3f7e08803aa643f55fabaa0f7",
+      "output": [
+        "1 2 2 22",
+        "3:U:U|1:N:U|2:N:N"
+      ]
+    }
+  ],
+  "upgrade": {
+    "historical_snapshot": 1,
+    "historical_call_relationships": 2,
+    "historical_gap": "final_instructions_unavailable",
+    "upgraded_snapshot": 2,
+    "upgraded_nodes": 31,
+    "updated": {
+      "symbols": 5,
+      "functions_and_scopes": 6,
+      "references": 4,
+      "relations": 2,
+      "captures": 0,
+      "dependencies": 3,
+      "discovered": 3,
+      "eligible": 3,
+      "selected": 3,
+      "excluded": 0,
+      "ch_physical": 0,
+      "ch_participations": 0,
+      "attempted": 3,
+      "accepted": 3,
+      "refused": 0,
+      "reused": 0,
+      "processed": 3,
+      "collected": 3
+    }
+  },
+  "baseline": "37ca197f380ec376ba3cae009e69be593e02efa0"
+}
