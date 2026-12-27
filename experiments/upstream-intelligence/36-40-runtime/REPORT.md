@@ -41,6 +41,14 @@ No controle de classes, um seletor calculado chamou os corpos marcados Child.Res
 | Atualidade, perfis e integridade | Atualização incremental, perfil independente, instalação temporária e controles SQLite da bateria operacional completados |
 | Experimentos complementares | Os estudos históricos de manutenção foram reexecutados. A etapa não implementou geração de proposta a partir do índice nem classificação de nomes dinâmicos em strings para edição |
 
+Para a regressão acumulada herdada pelo ciclo 5, execute
+`experiments/upstream-intelligence/36-40-runtime/reproduce.sh all`.
+O comando executa as sete baterias abaixo em áreas temporárias
+independentes e reúne os resultados JSON. A bateria `runtime` inclui os
+complementos das etapas 36 e 40 e requer os binários e archives locais
+Linux/GCC usados pelo ensaio. O modo `cumulative` mantém o replay das
+18 receitas históricas.
+
 ```bash
 lab=experiments/upstream-intelligence/36-40-runtime
 "$lab/reproduce.sh" cumulative

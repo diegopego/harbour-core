@@ -44,3 +44,34 @@ O adaptador registra o PC de HB_P_PUSHFUNCSYM, o slot, a chamada calculada,
 a seleção após hb_objGetMethod e a entrada no corpo marcado. As duas
 últimas ocorrências são validadas em ordem na mesma saída de instrumentação.
 O identificador é local à sessão e ao envio síncrono da fixture.
+
+### Transporte dos eventos da VM
+
+A instrumentação da VM privada emite os registros `hbci-pcode`,
+`hbci-select` e `hbci-enter` em stderr, em linhas com campos separados
+por espaços. O adaptador usa o ordinal do envio para ligar os registros
+às marcas da fixture em stdout. Confere símbolo, slot e offset com o
+P-code final observado e exige que cada entrada tenha uma seleção
+anterior. Registros inválidos ou inesperados causam erro. Uma cadeia
+incompleta fica com o elo de correlação pendente.
+
+O formato depende da gramática implícita dos campos e do uso exclusivo
+de stderr durante o ensaio. Diagnósticos misturados aos eventos podem
+interromper a leitura. Os registros carregam o ordinal local, enquanto
+o resultado da CLI associa a sessão e a identidade dos artefatos. O
+fluxo síncrono permite essa associação no recorte atual.
+
+Uma evolução possível é um canal dedicado com registros estruturados,
+por exemplo JSON Lines, e um cabeçalho com versão do esquema, identidade
+da sessão, build e produto compilado. Tipos de evento explícitos,
+sequência monotônica e identificadores de envio e de seleção permitiriam
+validar ordem, lacunas e pares seleção–entrada. Um registro de fim de
+sessão permitiria detectar truncamento. A migração exigiria definir o
+tratamento de versões incompatíveis e registros inválidos e comparar a
+projeção das mesmas fixtures. Uma investigação futura de concorrência
+exigiria identidade de thread e regras explícitas de correlação.
+
+O protocolo transportaria observações produzidas nos mesmos pontos da
+VM. As marcas da fixture continuariam servindo como controle de contexto
+e resultado. A seleção, o opcode e o slot continuariam vindo da
+instrumentação.

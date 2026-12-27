@@ -189,6 +189,42 @@ Integre os resultados em consulta compacta por posição ou identidade, com nív
 
 Pergunta de revisão — O HBCI pode acompanhar a manutenção de um checkout em evolução e de uma aplicação independente sem exigir que o programador conheça os experimentos?
 
+### Base experimental herdada do ciclo 4
+
+Os complementos aprovados das etapas 36 e 40 integram a regressão
+acumulada da etapa 45. Execute
+`experiments/upstream-intelligence/36-40-runtime/reproduce.sh all` para
+repetir as baterias anteriores e os ensaios complementares pela CLI
+instalada em área temporária. O ensaio nativo requer a toolchain local
+Linux/GCC e os artefatos indicados no relatório do ciclo 4.
+
+Preserve os seguintes resultados no recorte das receitas e fixtures:
+
+- Descoberta de provedores nativos, reprodução exata de objetos e
+  associação ao fonte com evidência de seção e linha.
+- Correlação entre emissão do compilador e offset final do P-code,
+  com observação do opcode e do slot de símbolo pela VM instrumentada.
+- Seleção de métodos em envios calculados e correlação com a entrada no
+  corpo na mesma sessão síncrona.
+- Disponibilidade do símbolo público HRB antes da carga, durante a
+  carga e após a descarga, valores observados entre PRGs e
+  comportamento misto de codeblocks, macros e locais destacados.
+
+Os resultados são demonstrações controladas. Permanecem limites de
+pesquisa na descoberta arbitrária de provedores Harbour/C, no mapeamento
+completo fonte–P-code dentro de blocos embutidos, na resolução geral de
+despacho dinâmico, na instrumentação de aplicações arbitrárias e na
+correlação concorrente ou multithread. Os valores da fixture sustentam
+afirmações sobre a execução observada. Rastreamento interprocedural
+estático completo, verificação geral de tipos explícitos e prova geral
+de segurança de refatoração seguem fora da cobertura demonstrada.
+
+Na etapa 41, considere a dependência de transporte dos eventos da VM
+descrita nas [decisões do ciclo 4](experiments/upstream-intelligence/36-40-runtime/DECISIONS.md#transporte-dos-eventos-da-vm).
+Mantenha a instrumentação da VM como origem dos fatos de execução.
+A adoção de um protocolo novo e a eliminação dos limites de pesquisa
+ficam fora dos critérios de aceite do ciclo 5.
+
 ### 41 · Compatibilidade e evolução do observador
 
 Diferencie versão da ferramenta, ABI do transporte, revisão do compilador e revisão do projeto. Investigue pelo menos duas revisões locais disponíveis ou um delta controlado e documentado quando a segunda não estiver disponível. Demonstre como adaptar ou recusar mudanças no compilador, headers e regras Make. Não relaxe validações para aceitar uma revisão incompatível.
