@@ -25,7 +25,7 @@ trap 'exit 130' INT
 trap 'exit 143' TERM
 cd -- "$root"
 export PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp SPIKE-MAIN.md "$lab/SPEC.md"
+"$lab/../verify-spec.sh" "$lab"
 python3 -B "$inventory" > "$parent/before.json"
 for round in 1 2; do
     area=$(mktemp -d /tmp/hb-up19.XXXXXXXX)

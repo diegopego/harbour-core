@@ -38,7 +38,7 @@ for round in a b; do
 done
 python3 -B "$lab/snapshot.py" > "$area/after"
 cmp "$area/before" "$area/after"
-cmp SPIKE-MAIN.md "$lab/SPEC.md"
+"$lab/../verify-spec.sh" "$lab"
 for file in verification.json comparison.json; do
     cmp "$area/a/$file" "$area/b/$file"
     if [[ ${1:-} != --record ]]; then

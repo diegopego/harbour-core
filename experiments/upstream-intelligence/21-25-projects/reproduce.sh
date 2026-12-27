@@ -13,7 +13,7 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 export TMPDIR="$area" TMP="$area" TEMP="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp "$root/SPIKE-MAIN.md" "$lab/SPEC.md"
+"$lab/../verify-spec.sh" "$lab"
 case "${1:-}" in
     21)
         python3 -B "$tool/tests/regression.py" "$area"

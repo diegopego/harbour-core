@@ -27,7 +27,7 @@ second=$(mktemp -d /tmp/hb-up18.XXXXXXXX)
 
 cd -- "$root"
 export PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp SPIKE-MAIN.md "$lab/SPEC.md"
+"$lab/../verify-spec.sh" "$lab"
 python3 -B "$inventory" > "$first/before.json"
 for area in "$first" "$second"; do
     TMPDIR="$area" TMP="$area" TEMP="$area" XDG_CACHE_HOME="$area/cache" \
