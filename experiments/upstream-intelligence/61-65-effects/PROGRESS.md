@@ -1,4 +1,4 @@
-Etapa 65. Próximo teste de fechamento dos recibos e publicação. Sem impedimento corrente. Último commit HBCI confirmado c2856bcc59.
+Etapa 65 encerrada. Próximo teste de publicação e igualdade dos SHAs. Sem impedimentos locais. Último commit de implementação confirmado 5a33f22a604805a3e20247209f60e3e264e7a0da. SHA de fechamento no relatório da sessão.
 
 Base conferida com histórico, native, project, summaries, values, runtime e upgrade. Controle de adulteração recusado. Seis eventos integrados à referência instalada, duas execuções isoladas. AGENTS.md ausente no checkout. Mapa independente consultado somente para navegação.
 
