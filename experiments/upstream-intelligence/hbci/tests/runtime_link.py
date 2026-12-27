@@ -62,7 +62,13 @@ for mode in range(4):
     assert first["link"]["selection"]["provider_source"] == "first.c", first
     assert second["link"]["selection"]["provider_source"] == "second.c", second
     assert embedded["conclusion"] == "implementation_c_proven", embedded
-    modes[profile] = dict(snapshot=indexed["snapshot"], first=first["link"]["selection"],
+    provenance = cli("path", "--id", first["id"], "--build", native["build"], **args)["rows"][0]
+    stages = {edge["phase"]: edge for edge in provenance["steps"]}
+    generated = stages["c_generation"]["evidence"]
+    assert generated["requested_mode"] == mode and generated["product"]["name"] == "caller.c", generated
+    assert stages["native_source"]["evidence"]["provider_source"] == "first.c", stages
+    assert stages["vm_execution"]["state"] == "missing", stages
+    modes[profile] = dict(generated=generated, snapshot=indexed["snapshot"], first=first["link"]["selection"],
                           second=second["link"]["selection"], embedded=embedded["link"]["object_destination"])
 missing = cli("observe-link", "--unit", "caller.prg", "--lib-dir", libdir, "-I", CORE / "include", profile="gc0")
 assert missing["link_status"] != 0, missing
@@ -165,7 +171,9 @@ assert reserve_call["selection"]["member"] == "hbregex.o", reserve_call
 assert reserve_call["selection"]["provider_source"].endswith("/src/rtl/hbregex.c"), reserve_call
 assert reserve_call["selection"]["provider_line"] > 0, reserve_call
 
-(project / "hybrid.prg").write_text("PROCEDURE Hybrid()\n   ? PlannedNative()\n   RETURN\n")
+(project / "hybrid.ch").write_text("#command SHOW NATIVE <call> => ? <call>\n")
+(project / "hybrid.prg").write_text(
+    '#include "hybrid.ch"\nPROCEDURE Hybrid()\n   SHOW NATIVE PlannedNative()\n   RETURN\n')
 (project / "planned.c").write_text('#include "hbapi.h"\nHB_FUNC( PLANNEDNATIVE ) { hb_retni( 27 ); }\n')
 (project / "hybrid.hbp").write_text("hybrid.prg\nplanned.c\n")
 hybrid = dict(profile="hybrid")
@@ -176,7 +184,14 @@ plan = cli("builds", "--details", **hybrid)["rows"][0]
 assert {step["phase"] for step in plan["payload"]["native_commands"]} >= {"compile", "link"}, plan
 planned = cli("observe-link", "--unit", "hybrid.prg", "--lib-dir", libdir, "--from-hbmk-plan", **hybrid)
 assert planned["link_status"] == 0, planned
-planned_call = uses(planned["build"], "PlannedNative", **hybrid)["link"]
+hybrid_site = [str(project / "hybrid.prg"), 3, 16]
+hybrid_path = cli("path", "--at", *hybrid_site, "--build", planned["build"],
+                  "--details", **hybrid)["rows"][0]
+planned_call = hybrid_path["link"]
+assert hybrid_path["site"][:3] == hybrid_site, hybrid_path
+assert any(item["definition"] for item in hybrid_path["pp_origin"]["expansions"].values()), hybrid_path
+assert any(node.get("file", "").endswith("/hybrid.ch") for node in hybrid_path["pp_origin"]["nodes"].values()), hybrid_path
+
 assert planned_call["selection"]["provider_source"] == "planned.c", planned_call
 assert planned_call["selection"]["provider_debug"]["state"] == "debug_line", planned_call
 
@@ -240,7 +255,7 @@ print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observe
                       current=old["build"]["state"], history=history["build"]["state"],
                       paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
                       static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
-                      reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call),
+                      reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call, path=hybrid_path),
                       send_call=send_call, observed_vm=again, mutation_results=mutation_results, emission_path=position, class_limits={key: deep[key] for key in
                         ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))

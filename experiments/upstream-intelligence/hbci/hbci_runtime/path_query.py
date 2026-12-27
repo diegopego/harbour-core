@@ -1,6 +1,6 @@
 """Evidence traversal over the current snapshot or explicitly selected history."""
 import project
-from queries import local_items, provenance_rows
+from queries import graph_nodes, local_items, provenance_rows, rule_index
 from transport import require
 from workspace import contained
 
@@ -18,6 +18,17 @@ def chain(item, recipe, build):
     fresh_build = build if live else None
     obj = fresh_build["payload"]["objects"][0] if fresh_build else None
     pp = item.get("pp")
+    source_proof = native.get("object_destination")
+    if selection and selection.get("language") == "C":
+        source_proof = selection.get("provider_source_proof") or {
+            key: selection[key] for key in ("provider_source", "provider_line", "object_sha256")
+            if key in selection
+        }
+    c_generation = None
+    if entry:
+        c_generation = dict(requested_mode=fresh_build["payload"]["mode"], slot=entry["slot"],
+                            c_symbol=entry["c_symbol"], table_line=entry["line"],
+                            product=obj.get("c_product"), hbmk2_plan=fresh_build["payload"].get("hbmk2_plan"))
     steps = [
         step("physical_source", item.get("site"), reason=None if item.get("site") else "posição não preservada"),
         step("preprocessing", pp, reason=None if pp else "sem cadeia PP comprovada para este uso"),
@@ -27,15 +38,15 @@ def chain(item, recipe, build):
              reason=None if item.get("pcode_emission") else "emissão sem posição correlacionada"),
         step("pcode_final", item.get("pcode_final"),
              reason=None if item.get("pcode_final") else "sem remapeamento após otimização"),
-        step("c_generation", {"requested_mode": fresh_build["payload"]["mode"], "slot": entry["slot"]}
-             if entry else None),
+        step("c_generation", c_generation),
         step("c_compilation", obj["fingerprint"] if obj else None),
         step("object_relocation", entry.get("relocation")),
         step("linker_selection", selection, level="selected",
              reason="build desatualizado" if native.get("state") == "desatualizado" else None),
+        step("native_source", source_proof),
         step("loading"),
         step("symbol_registration"),
-        step("vm_execution", reason="observe-runtime exercita somente fixtures distribuídas"),
+        step("vm_execution", reason="ausente neste build; observe-runtime cobre as fixtures distribuídas"),
     ]
     first = next((edge["phase"] for edge in steps if edge["state"] == "missing"), None)
     return dict(item, recipe=recipe, first_missing=first, steps=steps)
@@ -47,7 +58,13 @@ def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
     options = copy(args)
     options.action = "definition"
     options.details = True
-    entries, _ = local_items(db, snapshot, ns, options, root, members, gen, native_id, name)
+    if name:
+        selected_generations = {member["generation"] for member in members}
+        entries = (item for item in project.relation_rows(
+            db, snapshot, ns, "uses", name, None, None, True, args.build_context)
+                   if item["module"] in selected_generations)
+    else:
+        entries, _ = local_items(db, snapshot, ns, options, root, members, gen, native_id, name)
     at = args.at
     if at:
         at = (str(contained(root, at[0])), int(at[1]), int(at[2]))
@@ -68,6 +85,18 @@ def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
                      and item["owner"] == project.token(ns, item["module"], f"s{fact['owner']}")]
         origins.extend(fact["origin"] for fact in emissions if fact["origin"])
         item["pp"] = sorted(set(filter(None, origins))) or None
+        if args.details and item["pp"]:
+            nodes = {identity: node for origin in item["pp"]
+                     for identity, node in graph_nodes(group["origin_graph"], origin)}
+            rules, expansions = rule_index(group.get("rule_timeline", ()))
+            related = {
+                identity: dict(expansions[identity], definition=rules.get(expansions[identity]["rule"]))
+                for identity in sorted({node.get("expansion") for node in nodes.values()} & expansions.keys())
+            }
+            for expansion in related.values():
+                definition = expansion.get("definition") or {}
+                nodes.update(graph_nodes(group["origin_graph"], definition.get("origin")))
+            item["pp_origin"] = dict(nodes=nodes, expansions=related)
         if emissions:
             item["pcode_emission"] = [dict(owner=item["owner"], buffer_offset=fact["buffer_offset"],
                                           stage="before_optimizer",
@@ -75,7 +104,8 @@ def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
                                           else "push_function_reference")
                                      for fact in emissions]
             final = [dict(owner=item["owner"], buffer_offset=fact["final_offset"],
-                          opcode="HB_P_PUSHFUNCSYM", stage="after_optimizer")
+                          opcode="HB_P_PUSHFUNCSYM", stage="after_optimizer",
+                          **({"block": fact["final_block"]} if "final_block" in fact else {}))
                      for fact in emissions if fact.get("final_offset") is not None]
             if final:
                 item["pcode_final"] = final

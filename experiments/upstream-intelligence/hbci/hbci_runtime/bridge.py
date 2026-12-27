@@ -231,7 +231,8 @@ def generated(area, folder, row, provenance, filename, abi, inputs, root, flags)
                 if slot["c_symbol"] in table["embedded"] and slot["relocation"] and slot["elf_symbol"] and
                 slot["elf_symbol"]["section"] != "UND"}
     return product | dict(source=str(source), language="C_gerado_Harbour", embedded=embedded,
-                          generation=row["id"], table=table["table"], selected_slots=selected,
+                          generation=row["id"], c_product=dict(name=source.name, **fingerprint(source)),
+                          table=table["table"], selected_slots=selected,
                           gc3_pushes=table["pushes"])
 
 
@@ -332,7 +333,7 @@ def investigate(area, snapshot, unit, archives, root, libdir, harbour=(), revers
             if confirmed:
                 claim.update(language="C", provider_source=confirmed[0]["source"],
                              provider_line=confirmed[0]["invocation"]["line"])
-                if planned:
+                if planned and confirmed[0].get("dwarf"):
                     claim["provider_debug"] = dict(state="debug_line", file=confirmed[0]["source"],
                                                    line=confirmed[0]["dwarf"]["line"],
                                                    object_sha256=claim["object_sha256"])
