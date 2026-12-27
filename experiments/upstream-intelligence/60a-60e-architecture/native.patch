@@ -1,0 +1,53 @@
+--- a/include/hbcompdf.h
++++ b/include/hbcompdf.h
+@@ -850,6 +850,7 @@
+    HB_BOOL           fNoArchDefs;         /* do not define architecture dependent macros: __PLATFORM__*, __ARCH??BIT__, __*_ENDIAN__ */
+    HB_BOOL           fMeaningful;         /* do not generate warnings about meaningless expression usage */
+    HB_BOOL           fINCLUDE;            /* use INCLUDE envvar as header path (default) */
++   struct hbci8b * hbci8b;
+ } HB_COMP, * PHB_COMP;
+ 
+ typedef struct
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -33,6 +33,7 @@
+ 
+ #include "hbcomp.h"
+ #include "hbset.h"
++#include "native.h"
+ 
+ static int hb_compCompile( HB_COMP_DECL, const char * szPrg, const char * szBuffer, int iStartLine );
+ static HB_BOOL hb_compRegisterFunc( HB_COMP_DECL, PHB_HFUNC pFunc, HB_BOOL fError );
+@@ -1927,6 +1928,7 @@
+             hb_compFixFuncPCode( HB_COMP_PARAM, pFunc );
+          }
+ 
++         hbci8b_before( HB_COMP_PARAM );
+          hb_compPCodeTraceOptimizer( HB_COMP_PARAM );
+          hb_compOptimizeJumps( HB_COMP_PARAM );
+       }
+@@ -4215,6 +4217,8 @@
+    PHB_FNAME pFileName = NULL;
+    PHB_MODULE pModule;
+    HB_BOOL fGenCode = HB_TRUE;
++   struct hbci8b observation = { 0, 0, 0, NULL, 0 };
++   HB_COMP_PARAM->hbci8b = getenv( "HBCI8B" ) ? &observation : NULL;
+ 
+    HB_TRACE( HB_TR_DEBUG, ( "hb_compCompile(%s,%p,%d)", szPrg, ( const void * ) szBuffer, iStartLine ) );
+ 
+@@ -4534,6 +4538,7 @@
+          }
+ 
+          hb_compGenOutput( HB_COMP_PARAM, HB_COMP_PARAM->iLanguage );
++         hbci8b_export( HB_COMP_PARAM );
+       }
+       else
+          fGenCode = HB_FALSE;
+@@ -4551,6 +4556,7 @@
+        HB_COMP_PARAM->iSyntaxCheckOnly == 0 )
+       hb_compOutStd( HB_COMP_PARAM, "\nNo code generated.\n" );
+ 
++   HB_COMP_PARAM->hbci8b = NULL;
+    hb_compCompileEnd( HB_COMP_PARAM );
+    hb_compRestoreSwitches( HB_COMP_PARAM, &switches );
+ 

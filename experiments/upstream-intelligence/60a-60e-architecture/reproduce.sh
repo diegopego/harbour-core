@@ -20,5 +20,12 @@ case "${1:-historical}" in
             "$lab/../56-60-values/reproduce.sh" "$mode"
         done
         ;;
+    native)
+        area=$(mktemp -d /tmp/hbci-8b-native.XXXXXXXX)
+        trap 'rm -rf -- "$area"' EXIT
+        python3 -B "$lab/build_native.py" "$area/build" "$root"
+        python3 -B "$lab/test_native.py" "$area/check" "$area/build/harbour" \
+            "$area/build/baseline/reference/harbour"
+        ;;
     *) exit 2 ;;
 esac

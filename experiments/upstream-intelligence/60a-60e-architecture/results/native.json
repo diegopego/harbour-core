@@ -1,0 +1,58 @@
+{
+  "product_and_diagnostics_equal": [
+    "controls",
+    "middle",
+    "alert"
+  ],
+  "failure_equal": true,
+  "two_units_one_process": true,
+  "overwrite_writes": [
+    8,
+    15
+  ],
+  "overwrite_reaching": [
+    [
+      20,
+      1,
+      15
+    ]
+  ],
+  "independent_calls": [
+    {
+      "function": "INDEPENDENT:0",
+      "offset": 11,
+      "slot": 1,
+      "line": 4,
+      "target": "DOUBLEVALUE:0",
+      "static": true,
+      "local": true
+    },
+    {
+      "function": "INDEPENDENT:0",
+      "offset": 23,
+      "slot": 1,
+      "line": 5,
+      "target": "DOUBLEVALUE:0",
+      "static": true,
+      "local": true
+    }
+  ],
+  "stats": {
+    "controls": {
+      "before": 14,
+      "final": 13,
+      "instructions": 174
+    },
+    "middle": {
+      "before": 2,
+      "final": 1,
+      "instructions": 10
+    },
+    "alert": {
+      "before": 4,
+      "final": 4,
+      "instructions": 357
+    }
+  },
+  "alert_calls_before_boundary": []
+}
