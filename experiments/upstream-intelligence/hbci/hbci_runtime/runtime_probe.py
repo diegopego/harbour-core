@@ -119,42 +119,37 @@ def compile_observed_fixture(root, folder):
     return products / "classes.c", proof
 
 
-def attach_selections(stdout_paths, stderr, emission):
+def attach_selections(stdout_paths, stderr, emission, session, artifact):
+    from vm_transport import decode_vm
+
     by_id = {int(path["id"].rsplit(":", 1)[1]): path for path in stdout_paths}
-    for path in stdout_paths:
-        path["vm_selections"] = []
-    active = {}
-    for line in stderr.splitlines():
-        fields = line.split()
-        require(len(fields) >= 2 and fields[1].isdecimal() and int(fields[1]) in by_id,
-                "identidade de seleção da VM inválida")
-        ordinal = int(fields[1])
-        path = by_id[ordinal]
-        if fields[0] == "hbci-pcode" and len(fields) == 5:
-            _, _, symbol, slot, offset = fields
-            require("runtime_instruction" not in path and symbol == emission["symbol"]
-                    and slot.isdecimal() and int(slot) == emission["slot"]
-                    and offset.isdecimal() and int(offset) == emission["final_offset"],
-                    "P-code interpretado diverge do produto observado")
-            path["runtime_instruction"] = dict(opcode="HB_P_PUSHFUNCSYM", symbol=symbol,
-                                               slot=int(slot), offset=int(offset))
-        elif fields[0] == "hbci-select" and len(fields) == 6:
-            _, _, selector, symbol, vm_class, method = fields
-            require(ordinal not in active and vm_class.isdecimal() and method.isdecimal() and
-                    path["selector"].upper() == selector, "seleção inesperada da VM: " + line + "\n" + stderr[-1800:])
-            active[ordinal] = dict(symbol=symbol, class_id=int(vm_class), method_index=int(method))
-        elif fields[0] == "hbci-enter" and len(fields) == 4:
-            _, _, body, frame = fields
-            require(ordinal in active, "entrada de corpo sem seleção anterior da VM")
-            path["vm_selections"].append(active.pop(ordinal) |
-                                         dict(entry=dict(body_marker=body, vm_frame=frame)))
-        else:
-            raise ValueError("saída inesperada do observador da VM: " + line[:200])
+    require(len(by_id) == len(stdout_paths), "VM: envios duplicados na fixture")
+    records = decode_vm(stderr, session, artifact, list(by_id))
+    observations = {}
     for ordinal, path in by_id.items():
-        entries = [selection["entry"] for selection in path["vm_selections"]]
-        path["first_missing"] = (None if "runtime_instruction" in path and ordinal not in active and entries
-                                 and entries == path["method_entries"]
-                                 else "selection_entry_correlation")
+        events = [(kind, fields) for kind, send, fields in records
+                  if send == ordinal and kind not in {"send-begin", "send-end"}]
+        expected = ["pcode", *(kind for _ in path["method_entries"]
+                                for kind in ("selection", "body", "frame"))]
+        require(path["method_entries"] and [kind for kind, _ in events] == expected,
+                "VM: correlação de seleção, corpo e frame incompleta")
+        _, opcode = events[0]
+        require(opcode == [emission["symbol"], str(emission["slot"]), str(emission["final_offset"])],
+                "VM: P-code interpretado diverge do produto observado")
+        selections = []
+        for index, entry in enumerate(path["method_entries"]):
+            select, body, frame = [fields for _, fields in events[1 + index * 3:4 + index * 3]]
+            require(len(select) == 4 and select[0] == path["selector"].upper()
+                    and select[2].isdecimal() and select[3].isdecimal()
+                    and body == [entry["body_marker"]] and frame == [entry["vm_frame"]],
+                    "VM: seleção, corpo ou frame divergente")
+            selections.append(dict(symbol=select[1], class_id=int(select[2]),
+                                   method_index=int(select[3]), entry=entry.copy()))
+        observations[ordinal] = selections
+    for ordinal, path in by_id.items():
+        path.update(first_missing=None, vm_selections=observations[ordinal],
+                    runtime_instruction=dict(opcode="HB_P_PUSHFUNCSYM", symbol=emission["symbol"],
+                                             slot=emission["slot"], offset=emission["final_offset"]))
 
 
 def observe(root, trace_vm=False):
@@ -213,8 +208,15 @@ def observe(root, trace_vm=False):
                     loaded_archives[path.name] = current
         require(loaded_archives, "mapa sem archives do Harbour identificados")
         require(all(fingerprint(path) == tool_ids[str(path)] for path in tools), "ferramenta alterada")
+        session = uuid.uuid4().hex
+        env.update(HBCI_VM_SESSION=session, HBCI_VM_ARTIFACT=product["sha256"])
+        # The outer namespace isolates the network without configuring loopback.
+        command_prefix = ["unshare", "-Urn", "bwrap", "--unshare-pid", "--die-with-parent",
+                          "--ro-bind", "/usr/lib", "/usr/lib", "--ro-bind", "/usr/lib64", "/usr/lib64",
+                          "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
+                          "--bind", scratch, "/fixture", "--chdir", "/fixture", "--"]
         start = perf_counter()
-        execution = subprocess.run(["./fixture"], cwd=folder, env=env, stdin=subprocess.DEVNULL,
+        execution = subprocess.run([*command_prefix, "./fixture"], cwd=folder, env=env, stdin=subprocess.DEVNULL,
                                    capture_output=True, timeout=5, preexec_fn=limits)
         execution_ms = (perf_counter() - start) * 1000
         stdout = execution.stdout.decode("utf-8", "replace").replace(scratch + "/", "")
@@ -246,14 +248,15 @@ def observe(root, trace_vm=False):
                 steps=[dict(phase=phase, value=value, state="fixture_observed" if value else "missing")
                        for phase, value in stages],
                 first_missing=next((phase for phase, value in stages if not value), None))
-        session = uuid.uuid4().hex
+        require(execution.returncode == 0, "fixture isolada falhou: " + stderr[-1500:])
         paths = dispatch_paths(stdout, session, fixtures)
         if trace_vm and execution.returncode == 0:
             emission = vm_instrumentation["compiled_fixture"]["emission"]
             require(all(path["site"]["line"] == emission["line"] and
                         path["site"]["revision"] == emission["source"] for path in paths),
                     "origem da ocorrência diverge da fixture executada")
-            attach_selections(paths, stderr, emission)
+            attach_selections(paths, stderr, emission, session, product["sha256"])
+            vm_instrumentation["event_protocol"] = 1
         return dict(scope="fixture_observed", session=session, checkout=revision,
                     core_sources=OFFICIAL, native_artifact_origin="local_existing",
                     tools=tool_ids, archives=loaded_archives, fixture=fixtures,

@@ -200,6 +200,34 @@ assert [[entry["symbol"] for entry in send["vm_selections"]] for send in vm_send
     ["CHILD_RESULT", "__msgEvalInline"], ["__msgEvalInline"], ["__msgEvalInline"]], vm_sends
 assert again["session"] != probe["session"] and again["virtual_programs"] == probe["virtual_programs"], again
 assert again["execution"]["stdout"] == probe["execution"]["stdout"], again
+# Replay only copies; the installed observation above was produced by the private VM.
+from copy import deepcopy
+
+sys.path.insert(0, str(TOOL / "hbci_runtime"))
+from runtime_probe import attach_selections
+from transport import Rejected
+
+events = again["execution"]["stderr"].splitlines()
+artifact = again["build"]["product"]["sha256"]
+mutation_results = {}
+for label, mutated in {
+    "loss": events[:2] + events[3:],
+    "duplicate": events[:2] + events[1:],
+    "reorder": events[:1] + [events[2], events[1]] + events[3:],
+    "mixed_session": events[:2] + [events[2].replace(again["session"], probe["session"])] + events[3:],
+    "missing_end": events[:-1],
+}.items():
+    paths = deepcopy(probe["dispatch_paths"])
+    before = deepcopy(paths)
+    try:
+        attach_selections(paths, "\n".join(mutated), again["vm_instrumentation"]["compiled_fixture"]["emission"],
+                          again["session"], artifact)
+    except Rejected as error:
+        assert paths == before
+        mutation_results[label] = str(error)
+    else:
+        raise AssertionError(f"VM accepted {label}")
+
 send_call, = cli("uses", "--name", "__OBJSENDMSG", "--unit", "classes.prg", **dynamic_args)["rows"]
 dispatches = probe["dispatch_paths"]
 assert [send["entered"]["body_marker"] for send in dispatches] == [
@@ -213,6 +241,6 @@ print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observe
                       paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
                       static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
                       reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call),
-                      send_call=send_call, observed_vm=again, emission_path=position, class_limits={key: deep[key] for key in
+                      send_call=send_call, observed_vm=again, mutation_results=mutation_results, emission_path=position, class_limits={key: deep[key] for key in
                         ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))

@@ -5,6 +5,9 @@ PROCEDURE CheckClasses()
    LOCAL cSelector := "Result"
    LOCAL o, xResult
    LOCAL nSend := 0
+#ifdef HBCI_TRACE_FIXTURE
+   HBCI_FIXTURE_TRACE( .T. )
+#endif
    FOR EACH o IN a
       nSend++
       MarkSend( nSend )
@@ -13,6 +16,9 @@ PROCEDURE CheckClasses()
       ? "send-end", nSend
       MarkSend( 0 )
    NEXT
+#ifdef HBCI_TRACE_FIXTURE
+   HBCI_FIXTURE_TRACE( .F. )
+#endif
    RETURN
 
 STATIC FUNCTION BeginSend( o, cSelector, nSend, cFile, nLine )
