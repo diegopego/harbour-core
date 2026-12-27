@@ -147,6 +147,7 @@ pin = subprocess.run([cli, "--state-dir", state, "--project", root, "--profile",
                       "--expect-snapshot", str(walk["snapshot"])], capture_output=True, timeout=30)
 assert pin.returncode != 0 and "snapshot mudou" in pin.stderr.decode(), pin
 
+provider_counts = {}
 for profile, providers, expected in [("missing", (), "external_unresolved"),
                                      ("single", ("first.prg",), "external_candidate"),
                                      ("ambiguous", ("first.prg", "second.prg"), "external_ambiguous")]:
@@ -155,6 +156,7 @@ for profile, providers, expected in [("missing", (), "external_unresolved"),
     edges = [edge for edge in graph("callees", "Main", profile=profile)["rows"] if edge["name"] == "CHOOSE"]
     assert len(edges) == 1 and edges[0]["state"] == expected, edges
     assert len(edges[0]["candidates"]) == len(providers)
+    provider_counts[profile] = dict(state=expected, candidates=edges[0]["candidates"])
 
 native = """#include "hbapi.h"
 HB_FUNC( CHOOSE ) { hb_retni( %s ); }
@@ -172,10 +174,13 @@ assert selected["state"] == "build_selected" and selected["destination"] in sele
 archives = invoke(*link_options, "--archive", "first.c", "--archive", "second.c", "--reverse",
                   profile="ambiguous")[0]
 assert archives["link_status"] == 0, archives
+archive_selections = []
 for context, source in ((archives["build"], "first.c"), (archives["alternate"], "second.c")):
     edge = graph("callees", "Main", "--build", context, "--details", profile="ambiguous")["rows"][0]
     assert edge["state"] == "build_selected" and edge["destination"] is None, edge
-    assert edge["occurrences"][0]["link"]["selection"]["provider_source"] == source, edge
+    claim = edge["occurrences"][0]["link"]["selection"]
+    assert claim["provider_source"] == source, edge
+    archive_selections.append(dict(build=context, source=source, object_sha256=claim["object_sha256"]))
 
 embedded, _, _ = init("embedded", "embedded.prg", "embedded_other.prg")
 assert embedded["summary"]["accepted"] == 2
@@ -200,4 +205,17 @@ print(json.dumps(dict(cold_ms=cold, warm_ms=warm, query_samples=samples,
                       storage_bytes=sum(p.stat().st_size for p in state.rglob("*") if p.is_file()),
                       invalidation_ms=invalidation_ms, update_summary=changed["summary"],
                       walk_relationships=len(rows), moved_impact=len(moved["rows"]),
-                      core_relationships=alert["observed"], core_impact=core_callers["observed"]), indent=2))
+                      core_relationships=alert["observed"], core_impact=core_callers["observed"],
+                      evidence=dict(
+                          snapshots=dict(before=walk["snapshot"], after=moved["snapshot"]),
+                          statics=[local["id"], other["id"]],
+                          calls=[dict(id=site["id"], position=site["site"][1:3] if site["site"] else None,
+                                      pp_origin=site.get("preprocessing", {}).get("origin")) for site in sites],
+                          common_path=[dict(id=identity, caller=by_id[identity]["caller"],
+                                            destination=by_id[identity]["destination"])
+                                       for identity in first_common["path"]],
+                          argument_roles=[dict(ordinal=fact["ordinal"], role=fact["role"]) for fact in arguments],
+                          providers=provider_counts, archive_selections=archive_selections,
+                          harbour_selection=dict(build=single["build"], destination=selected["destination"]),
+                          native_local=dict(state=edge["state"], candidates=edge["candidates"]),
+                          client_matches=["callees", "callers", "impact"])), indent=2))

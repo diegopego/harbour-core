@@ -1,0 +1,3367 @@
+{
+  "approved_base": {
+    "reproduction_sha256": "b0f1ab7efacc8b27ce921e8498b3fc5d402a4810a1e50a9ebdb1f685cda97d69",
+    "release": {
+      "format": 1,
+      "platform": [
+        "Linux",
+        "x86_64"
+      ],
+      "release": "faa9f62237979b1ba86d3be5",
+      "version": "0.6.0",
+      "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "file_count": 97
+    },
+    "specifications": {
+      "historical_specs": "verified",
+      "tampering": "rejected"
+    },
+    "suites": [
+      "contrib",
+      "cumulative",
+      "pp-review",
+      "pp",
+      "regression",
+      "runtime",
+      "semantics"
+    ],
+    "recipe_products": {
+      "real-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.707,
+          1.526,
+          1.858
+        ],
+        "candidate_ms": [
+          1.531,
+          1.443,
+          1.949
+        ],
+        "products": {
+          "dirscan.c": {
+            "bytes": 5907,
+            "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+          },
+          "dirscan.ppo": {
+            "bytes": 2782,
+            "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+          },
+          "dirscan.ppt": {
+            "bytes": 2350,
+            "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+          }
+        }
+      },
+      "fixture-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.039,
+          0.967,
+          0.947
+        ],
+        "candidate_ms": [
+          0.87,
+          0.855,
+          0.945
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1122,
+            "sha256": "dc447d6b5574457320312bdfc93cb643a2b70232d788b1b153aa5a9a4c2179a4"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "b943009593ea8a4698372158efa5bb74e63c962dc696ee12674a3228de473429"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "234f9529f4edd100f5053abea7b5a0dd8e4cfd0cd5ac103fe4b4454c6a2b6592"
+          }
+        }
+      },
+      "fixture-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.868,
+          0.839,
+          0.87
+        ],
+        "candidate_ms": [
+          0.859,
+          0.85,
+          0.916
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1312,
+            "sha256": "1585ee4edbfe7ddd073da7bbd4ffdaa5e32196f65d0faf517e2f8c188efce47d"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "b943009593ea8a4698372158efa5bb74e63c962dc696ee12674a3228de473429"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "234f9529f4edd100f5053abea7b5a0dd8e4cfd0cd5ac103fe4b4454c6a2b6592"
+          }
+        }
+      },
+      "fixture-define-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.906,
+          0.935,
+          0.893
+        ],
+        "candidate_ms": [
+          0.843,
+          0.848,
+          0.916
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1422,
+            "sha256": "430854446ce8ad6e2575646db128197b4018fbd8d5b4592d00310c7f8ea36c6a"
+          },
+          "edit.ppo": {
+            "bytes": 185,
+            "sha256": "5400763f3812fe5a6789b46c1622b3c6fba044796c991fdc53d2ea3e7c5f0825"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "234f9529f4edd100f5053abea7b5a0dd8e4cfd0cd5ac103fe4b4454c6a2b6592"
+          }
+        }
+      },
+      "fixture-invalida": {
+        "status": 1,
+        "historical_ms": [
+          1.008,
+          0.861,
+          1.016
+        ],
+        "candidate_ms": [
+          0.878,
+          0.894,
+          0.884
+        ],
+        "products": {
+          "edit.ppo": {
+            "bytes": 194,
+            "sha256": "80f817a5a9041b47878ee318b1c774732351aac05e764538a33423a67a4c173b"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "e362f7c776db423e954cf341f78ca8fe3455fea75d679e102198c30e50cefc5c"
+          }
+        }
+      },
+      "reservado-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.384,
+          1.226,
+          1.591
+        ],
+        "candidate_ms": [
+          1.221,
+          1.19,
+          1.798
+        ],
+        "products": {
+          "wait.c": {
+            "bytes": 2068,
+            "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+          },
+          "wait.ppo": {
+            "bytes": 586,
+            "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+          },
+          "wait.ppt": {
+            "bytes": 111,
+            "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+          }
+        }
+      },
+      "identity-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.026,
+          0.908,
+          0.897
+        ],
+        "candidate_ms": [
+          0.802,
+          0.804,
+          0.868
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1113,
+            "sha256": "54eff1a597e4a8e36d156cfbdea068da70e3ed160ba5aa9484a321aac349ff6e"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "identity-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.992,
+          1.169,
+          1.012
+        ],
+        "candidate_ms": [
+          1.228,
+          0.961,
+          0.99
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1455,
+            "sha256": "ea6c569287b6dfecce60b6b857fc9c3684e813c22d16d3a16f2dc76a08660e6a"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "limites-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.044,
+          0.932,
+          0.972
+        ],
+        "candidate_ms": [
+          0.837,
+          0.895,
+          0.909
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 1257,
+            "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        }
+      },
+      "limites-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.966,
+          0.875,
+          0.91
+        ],
+        "candidate_ms": [
+          0.866,
+          0.877,
+          0.897
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 2013,
+            "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        }
+      },
+      "troca-parametro": {
+        "status": 0,
+        "historical_ms": [
+          1.016,
+          0.831,
+          0.933
+        ],
+        "candidate_ms": [
+          0.866,
+          0.834,
+          0.848
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "79ee9cb647b96ddf4aa0f5b95b4a2904c9053ab3362f58d6e136dfbbc15543ff"
+          },
+          "switch.ppo": {
+            "bytes": 38,
+            "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "troca-local": {
+        "status": 0,
+        "historical_ms": [
+          0.992,
+          1.11,
+          0.798
+        ],
+        "candidate_ms": [
+          0.779,
+          0.774,
+          0.8
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "28665a0e78388f60119ea84f358dafdd7ccba7ea6408263b177892dac8a9bf83"
+          },
+          "switch.ppo": {
+            "bytes": 48,
+            "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "intramodulo-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.231,
+          1.147,
+          1.222
+        ],
+        "candidate_ms": [
+          0.979,
+          0.98,
+          1.096
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 2834,
+            "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        }
+      },
+      "intramodulo-gc3": {
+        "status": 0,
+        "historical_ms": [
+          1.161,
+          1.027,
+          1.115
+        ],
+        "candidate_ms": [
+          0.996,
+          1.047,
+          1.163
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 4495,
+            "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        }
+      },
+      "outer-param": {
+        "status": 1,
+        "historical_ms": [
+          1.024,
+          0.894,
+          0.846
+        ],
+        "candidate_ms": [
+          0.91,
+          1.33,
+          0.94
+        ],
+        "products": {
+          "invalid-capture.ppo": {
+            "bytes": 57,
+            "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+          },
+          "invalid-capture.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "introspect": {
+        "status": 0,
+        "historical_ms": [
+          1.105,
+          0.958,
+          0.893
+        ],
+        "candidate_ms": [
+          0.911,
+          0.843,
+          0.87
+        ],
+        "products": {
+          "introspect.c": {
+            "bytes": 1362,
+            "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+          },
+          "introspect.ppo": {
+            "bytes": 128,
+            "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+          },
+          "introspect.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "lexical-gap": {
+        "status": 0,
+        "historical_ms": [
+          1.016,
+          0.908,
+          0.909
+        ],
+        "candidate_ms": [
+          0.808,
+          0.769,
+          0.788
+        ],
+        "products": {
+          "lexical-gap.c": {
+            "bytes": 1042,
+            "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+          },
+          "lexical-gap.ppo": {
+            "bytes": 71,
+            "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+          },
+          "lexical-gap.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "menuto-reservado": {
+        "status": 0,
+        "historical_ms": [
+          2.425,
+          2.399,
+          3.165
+        ],
+        "candidate_ms": [
+          2.35,
+          2.409,
+          3.475
+        ],
+        "products": {
+          "menuto.c": {
+            "bytes": 9093,
+            "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+          },
+          "menuto.ppo": {
+            "bytes": 5355,
+            "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+          },
+          "menuto.ppt": {
+            "bytes": 4309,
+            "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+          }
+        }
+      }
+    },
+    "scale": {
+      "rtl": {
+        "symbols": 1896,
+        "functions_and_scopes": 1154,
+        "references": 8100,
+        "relations": 4141,
+        "captures": 25,
+        "dependencies": 248,
+        "discovered": 112,
+        "eligible": 74,
+        "selected": 74,
+        "excluded": 38,
+        "ch_physical": 21,
+        "ch_participations": 171,
+        "attempted": 74,
+        "accepted": 74,
+        "refused": 0,
+        "reused": 0,
+        "processed": 74,
+        "collected": 74,
+        "update_ms": 4892.547,
+        "invocations": 94,
+        "refusals": []
+      },
+      "core": {
+        "symbols": 3137,
+        "functions_and_scopes": 1885,
+        "references": 12854,
+        "relations": 6464,
+        "captures": 276,
+        "dependencies": 395,
+        "discovered": 112,
+        "eligible": 112,
+        "selected": 112,
+        "excluded": 0,
+        "ch_physical": 52,
+        "ch_participations": 268,
+        "attempted": 38,
+        "accepted": 112,
+        "refused": 0,
+        "reused": 74,
+        "processed": 112,
+        "collected": 38,
+        "update_ms": 2672.243,
+        "invocations": 148,
+        "refusals": []
+      },
+      "m19": {
+        "symbols": 1556,
+        "functions_and_scopes": 937,
+        "references": 6749,
+        "relations": 3301,
+        "captures": 17,
+        "dependencies": 208,
+        "discovered": 62,
+        "eligible": 62,
+        "selected": 62,
+        "excluded": 0,
+        "ch_physical": 20,
+        "ch_participations": 143,
+        "attempted": 62,
+        "accepted": 62,
+        "refused": 0,
+        "reused": 0,
+        "processed": 62,
+        "collected": 62,
+        "update_ms": 3897.246
+      },
+      "database_bytes": 87597056
+    },
+    "contrib": {
+      "descriptors": 74,
+      "counts": {
+        "refused": 58,
+        "accepted": 15,
+        "excluded": 1
+      },
+      "profiles": [
+        {
+          "path": "contrib/gtalleg/gtalleg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+        },
+        {
+          "path": "contrib/gtalleg/gtallegs.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+        },
+        {
+          "path": "contrib/gtqtc/gtqtc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtqtc/gtqtc.hbc:3"
+        },
+        {
+          "path": "contrib/gtwvg/gtwvg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvg/gtwvg.hbc:3"
+        },
+        {
+          "path": "contrib/gtwvw/gtwvw.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvw/gtwvw.hbc:1"
+        },
+        {
+          "path": "contrib/hbamf/hbamf.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbblat/hbblat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbblat/hbblat.hbc:3"
+        },
+        {
+          "path": "contrib/hbblink/hbblink.hbp",
+          "state": "excluded",
+          "reason": "exclusão explícita"
+        },
+        {
+          "path": "contrib/hbbmp/hbbmp.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbmp/hbbmp.hbc:5"
+        },
+        {
+          "path": "contrib/hbbz2/hbbz2.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2/hbbz2.hbp:8"
+        },
+        {
+          "path": "contrib/hbbz2io/hbbz2io.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2io/hbbz2io.hbp:15"
+        },
+        {
+          "path": "contrib/hbcairo/hbcairo.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcairo/hbcairo.hbc:10"
+        },
+        {
+          "path": "contrib/hbcomio/hbcomio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbcomm/hbcomm.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbct/hbct.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbcups/hbcups.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcups/hbcups.hbp:8"
+        },
+        {
+          "path": "contrib/hbcurl/hbcurl.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+        },
+        {
+          "path": "contrib/hbcurl/hbcurls.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+        },
+        {
+          "path": "contrib/hbdoc/hbdoc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbdoc/hbdoc.hbp:7"
+        },
+        {
+          "path": "contrib/hbexpat/hbexpat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbexpat/hbexpat.hbc:9"
+        },
+        {
+          "path": "contrib/hbfbird/hbfbird.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfbird/hbfbird.hbc:8"
+        },
+        {
+          "path": "contrib/hbfimage/hbfimage.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfimage/hbfimage.hbc:3"
+        },
+        {
+          "path": "contrib/hbformat/hbformat.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbformat/utils/hbformat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbformat/utils/hbformat.hbp:11"
+        },
+        {
+          "path": "contrib/hbfoxpro/hbfoxpro.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbfship/hbfship.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbgd/hbgd.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgd/hbgd.hbc:12"
+        },
+        {
+          "path": "contrib/hbgs/hbgs.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgs/hbgs.hbc:3"
+        },
+        {
+          "path": "contrib/hbgt/hbgt.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbgzio/hbgzio.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgzio/hbgzio.hbp:13"
+        },
+        {
+          "path": "contrib/hbhpdf/hbhpdf.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbhpdf/hbhpdf.hbp:8"
+        },
+        {
+          "path": "contrib/hbhttpd/hbhttpd.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc"
+        },
+        {
+          "path": "contrib/hblzf/hblzf.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hblzf/hblzf.hbp:8"
+        },
+        {
+          "path": "contrib/hbmagic/hbmagic.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmagic/hbmagic.hbc:10"
+        },
+        {
+          "path": "contrib/hbmemio/hbmemio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbmisc/hbmisc.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbmlzo/hbmlzo.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8"
+        },
+        {
+          "path": "contrib/hbmxml/hbmxml.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmxml/hbmxml.hbp:8"
+        },
+        {
+          "path": "contrib/hbmysql/hbmysql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmysql/hbmysql.hbc:10"
+        },
+        {
+          "path": "contrib/hbmzip/hbmzip.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmzip/hbmzip.hbp:9"
+        },
+        {
+          "path": "contrib/hbnetio/hbnetio.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbnetio/utils/hbnetio/hbnetio.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/hbnetio.hbp:1"
+        },
+        {
+          "path": "contrib/hbnetio/utils/hbnetio/modules.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/modules.hbp:1"
+        },
+        {
+          "path": "contrib/hbnf/hbnf.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbodbc/hbodbc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbodbc/hbodbc.hbp:7"
+        },
+        {
+          "path": "contrib/hboslib/hboslib.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbpgsql/hbpgsql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbpgsql/hbpgsql.hbc:11"
+        },
+        {
+          "path": "contrib/hbpipeio/hbpipeio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbrun/hbrun.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbrun/hbrun.hbp:1"
+        },
+        {
+          "path": "contrib/hbsms/hbsms.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbsqlit3/hbsqlit3.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbsqlit3/hbsqlit3.hbc:8"
+        },
+        {
+          "path": "contrib/hbssl/hbssl.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+        },
+        {
+          "path": "contrib/hbssl/hbssls.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+        },
+        {
+          "path": "contrib/hbtcpio/hbtcpio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbtest/hbtest.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbtinymt/hbtinymt.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbtinymt/hbtinymt.hbp:10"
+        },
+        {
+          "path": "contrib/hbtip/hbtip.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc, hbunix.hbc"
+        },
+        {
+          "path": "contrib/hbtpathy/hbtpathy.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbunix/hbunix.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbunix/hbunix.hbp:8"
+        },
+        {
+          "path": "contrib/hbwin/hbwin.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbwin/hbolesrv.hbc:1"
+        },
+        {
+          "path": "contrib/hbxdiff/hbxdiff.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbxdiff/hbxdiff.hbp:8"
+        },
+        {
+          "path": "contrib/hbxpp/hbxpp.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbzebra/hbzebra.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbzebra/hbzebra.hbc:7"
+        },
+        {
+          "path": "contrib/hbziparc/hbziparc.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbmzip.hbc"
+        },
+        {
+          "path": "contrib/rddads/rddads.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddads/rddads.hbc:6"
+        },
+        {
+          "path": "contrib/rddbm/rddbm.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/rddsql/rddsql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddsql/rddsql.hbp:8"
+        },
+        {
+          "path": "contrib/sddfb/sddfb.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddfb/sddfb.hbc:6"
+        },
+        {
+          "path": "contrib/sddmy/sddmy.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddmy/sddmy.hbc:6"
+        },
+        {
+          "path": "contrib/sddoci/sddoci.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddoci/sddoci.hbp:10"
+        },
+        {
+          "path": "contrib/sddodbc/sddodbc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddodbc/sddodbc.hbp:7"
+        },
+        {
+          "path": "contrib/sddpg/sddpg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddpg/sddpg.hbc:7"
+        },
+        {
+          "path": "contrib/sddsqlt3/sddsqlt3.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddsqlt3/sddsqlt3.hbc:4"
+        },
+        {
+          "path": "contrib/xhb/xhb.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbct.hbc, hbfship.hbc, hbtip.hbc, hbxpp.hbc"
+        }
+      ]
+    },
+    "pp_stages": [
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "pp_review": [
+      "30-reserved",
+      "parity",
+      "pragma",
+      "batch"
+    ],
+    "semantics": [
+      "classes",
+      "inheritance",
+      "variables",
+      "fields",
+      "maintenance",
+      "reserved"
+    ],
+    "semantics_integrity": {
+      "databases": 7,
+      "bytes": 13508608
+    },
+    "runtime": {
+      "dispatches": [
+        31,
+        12,
+        11
+      ],
+      "hrb_routes": [
+        "constant",
+        "constructed",
+        "file"
+      ],
+      "native_modes": [
+        "gc0",
+        "gc1",
+        "gc2",
+        "gc3"
+      ],
+      "vm_repeat": true,
+      "rejected_mutations": {
+        "loss": "VM: lacuna, duplicação ou reordenação",
+        "duplicate": "VM: lacuna, duplicação ou reordenação",
+        "reorder": "VM: lacuna, duplicação ou reordenação",
+        "mixed_session": "VM: sessão ou artefato divergente",
+        "missing_end": "VM: sessão incompleta"
+      }
+    },
+    "storage": {
+      "unchanged_projection": true,
+      "before_prune_bytes": 2961408,
+      "after_prune_bytes": 974848,
+      "fixture_warm": {
+        "n": 34,
+        "p50_ms": 74.41,
+        "p95_ms": 85.59,
+        "peak_rss_kib": 27816,
+        "max_reply_bytes": 411
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      }
+    },
+    "abi": {
+      "observer": 7,
+      "readable": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "rollback": true
+    },
+    "distribution": true,
+    "adoption": {
+      "questions": [
+        {
+          "profile": "core",
+          "question": "Qual construtor é declarado em tgetlist.prg, sem informar o nome?",
+          "expected": "HBGETLIST, declaração CREATE CLASS na linha 71",
+          "command": [
+            "functions",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--limit",
+            "100"
+          ],
+          "status": 0,
+          "reply_bytes": 5092,
+          "queries": 1,
+          "observed": 32,
+          "returned": 32,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:1:s4242",
+              "name": "HBGETLIST",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": null,
+              "origin": "incomplete"
+            },
+            {
+              "id": "fa6ca577a865:1:s19031",
+              "name": "HBGETLIST_ACCELERATOR",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": null,
+              "origin": "incomplete"
+            },
+            {
+              "id": "fa6ca577a865:1:s15652",
+              "name": "HBGETLIST_DATEMSG",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": null,
+              "origin": "incomplete"
+            }
+          ]
+        },
+        {
+          "profile": "core",
+          "question": "Onde o método GetReadVar é registrado?",
+          "expected": "GetReadVar associado ao catálogo de HBGetList",
+          "command": [
+            "classes",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--name",
+            "GetReadVar",
+            "--details"
+          ],
+          "status": 0,
+          "reply_bytes": 2822,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:1:m10",
+              "kind": "method_registration_code",
+              "name": "GetReadVar",
+              "argument": "GetReadVar",
+              "class_name": "HBGetList",
+              "class_association": "same_compiler_owner",
+              "owner": "fa6ca577a865:1:s4242",
+              "module": 1,
+              "installation": "ADDMETHOD",
+              "implementation": "fa6ca577a865:1:s15082",
+              "implementation_site": null,
+              "implementation_origin": 15080,
+              "implementation_trigger": {
+                "bytes": "4d4554484f44",
+                "column": 1,
+                "file": "$CORE/src/rtl/tgetlist.prg",
+                "interval": [
+                  16794,
+                  16800
+                ],
+                "kind": "physical",
+                "line": 755
+              },
+              "implementation_line": 755,
+              "constructor_name": "HBGETLIST",
+              "bases": [
+                {
+                  "name": "HBOBJECT",
+                  "ordinal": 0,
+                  "role": "base-reference"
+                }
+              ],
+              "data_names": [],
+              "scope_flags": null,
+              "declaration_site": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$CORE/src/rtl/tgetlist.prg",
+                "interval": [
+                  3117,
+                  3123
+                ],
+                "kind": "physical",
+                "line": 89
+              },
+              "evidence": "pp_rule",
+              "dynamic_target": null,
+              "origin": 6112,
+              "selector": {
+                "argument": "GetReadVar",
+                "dynamic_target": null,
+                "explicit_receiver": true,
+                "name": "ADDMETHOD",
+                "origin": 6112,
+                "owner": 4242,
+                "receiver": {
+                  "kind": "expression",
+                  "name": null
+                },
+                "reference": {
+                  "symbol": 6238,
+                  "target": 15082
+                },
+                "site": null,
+                "slot": 6
+              },
+              "expansions": [
+                {
+                  "expansion": 6103,
+                  "trigger": {
+                    "expansion": 6074,
+                    "inputs": [
+                      6071,
+                      6069
+                    ],
+                    "kind": "command"
+                  },
+                  "rule_site": {
+                    "bytes": "4d4554484f44",
+                    "column": 11,
+                    "file": "$CORE/include/hbclass.ch",
+                    "interval": [
+                      12687,
+                      12693
+                    ],
+                    "kind": "physical",
+                    "line": 281
+                  }
+                },
+                {
+                  "expansion": 6074,
+                  "trigger": {
+                    "bytes": "4d4554484f44",
+                    "column": 4,
+                    "file": "$CORE/src/rtl/tgetlist.prg",
+                    "interval": [
+                      3117,
+                      3123
+                    ],
+                    "kind": "physical",
+                    "line": 89
+                  },
+                  "rule_site": {
+                    "bytes": "4d4554484f44",
+                    "column": 11,
+                    "file": "$CORE/include/hbclass.ch",
+                    "interval": [
+                      14601,
+                      14607
+                    ],
+                    "kind": "physical",
+                    "line": 300
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "core",
+          "question": "Qual header fornece GETEXIT para a unidade?",
+          "expected": "include/getexit.ch na cadeia direta de tgetlist.prg",
+          "command": [
+            "includes",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--header",
+            "include/getexit.ch"
+          ],
+          "status": 0,
+          "reply_bytes": 762,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "entry": 3189,
+              "file": "$CORE/include/getexit.ch",
+              "kind": "open",
+              "line": 51,
+              "parent": 16,
+              "module": 1,
+              "ordinal": 9,
+              "chain": [
+                "$CORE/src/rtl/tgetlist.prg",
+                "$CORE/include/getexit.ch"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "Onde está a implementação pública de ft_AAvg?",
+          "expected": "contrib/hbnf/aavg.prg:24",
+          "command": [
+            "functions",
+            "--name",
+            "ft_AAvg"
+          ],
+          "status": 0,
+          "reply_bytes": 664,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:2:s36",
+              "name": "FT_AAVG",
+              "module": 2,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                24,
+                10,
+                519,
+                526
+              ],
+              "origin": "physical"
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "ft_AAvg chama a implementação da soma no outro PRG?",
+          "expected": "Uso na linha 36 com ft_ASum como candidato externo",
+          "command": [
+            "uses",
+            "--unit",
+            "contrib/hbnf/aavg.prg",
+            "--name",
+            "ft_ASum"
+          ],
+          "status": 0,
+          "reply_bytes": 851,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": true,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:2:87d15e65465814aaa3b0",
+              "module": 2,
+              "name": "FT_ASUM",
+              "kind": "call",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                36,
+                7,
+                856,
+                863
+              ],
+              "owner": "fa6ca577a865:2:s36",
+              "state": "external_candidate",
+              "candidates": [
+                "fa6ca577a865:3:s46"
+              ],
+              "conclusion": "external_candidate"
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "Quais parâmetros declaram nStartIndex na rotina de média?",
+          "expected": "Uma declaração na linha 24 de aavg.prg",
+          "command": [
+            "symbols",
+            "--unit",
+            "contrib/hbnf/aavg.prg",
+            "--name",
+            "nStartIndex"
+          ],
+          "status": 0,
+          "reply_bytes": 655,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:2:40",
+              "module": 2,
+              "name": "NSTARTINDEX",
+              "kind": "PARAMETER",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                24,
+                27,
+                536,
+                547
+              ],
+              "owner": "fa6ca577a865:2:s36"
+            }
+          ]
+        },
+        {
+          "profile": "utility",
+          "question": "Onde o conversor privado ListToNArray recebe a lista?",
+          "expected": "Definição estática em hbtest.prg:664",
+          "command": [
+            "functions",
+            "--name",
+            "ListToNArray"
+          ],
+          "status": 0,
+          "reply_bytes": 680,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:4:s3541",
+              "name": "LISTTONARRAY",
+              "module": 4,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                664,
+                17,
+                20226,
+                20238
+              ],
+              "origin": "physical"
+            }
+          ]
+        },
+        {
+          "profile": "utility",
+          "question": "Quais caminhos de opção de exclusão chamam ListToNArray?",
+          "expected": "Duas chamadas em hbtest.prg:232 e :234",
+          "command": [
+            "callers",
+            "--name",
+            "ListToNArray"
+          ],
+          "status": 0,
+          "reply_bytes": 1081,
+          "queries": 1,
+          "observed": 2,
+          "returned": 2,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "fa6ca577a865:4:0c0856e822b5cd1138e2",
+              "module": 4,
+              "name": "LISTTONARRAY",
+              "kind": "call",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                232,
+                19,
+                7001,
+                7013
+              ],
+              "owner": "fa6ca577a865:4:s1284",
+              "state": "local_compiler",
+              "target": "fa6ca577a865:4:s3541",
+              "conclusion": "local_compiler"
+            },
+            {
+              "id": "fa6ca577a865:4:749f913f0b5f77040984",
+              "module": 4,
+              "name": "LISTTONARRAY",
+              "kind": "call",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                234,
+                22,
+                7111,
+                7123
+              ],
+              "owner": "fa6ca577a865:4:s1284",
+              "state": "local_compiler",
+              "target": "fa6ca577a865:4:s3541",
+              "conclusion": "local_compiler"
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "Qual unidade precisa ser revista se report.ch mudar?",
+          "expected": "Apenas main.prg inclui report.ch",
+          "command": [
+            "impact",
+            "--header",
+            "report.ch"
+          ],
+          "status": 0,
+          "reply_bytes": 502,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "unit": "$AREA/app/main.prg",
+              "generation": 1,
+              "revision": "d6c9dab30e3fb073e477d6508bc9c04ad993f7beb3d520670346ee26e445a065",
+              "reason": "observed"
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "Que chamada vem da regra REPORT VALUE?",
+          "expected": "REPORT VALUE expande uma chamada de ReportValue",
+          "command": [
+            "pp-impact",
+            "--header",
+            "report.ch",
+            "--line",
+            "1"
+          ],
+          "status": 0,
+          "reply_bytes": 1169,
+          "queries": 1,
+          "observed": 3,
+          "returned": 3,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "module": 1,
+              "kind": "include",
+              "file": "$AREA/app/report.ch",
+              "impact": "possible"
+            },
+            {
+              "action": "expand",
+              "compiler_line": 4,
+              "exact": true,
+              "expansion": 32,
+              "origin": 29,
+              "rule": 24,
+              "module": 1,
+              "kind": "expansion",
+              "impact": "observed",
+              "rule_site": {
+                "bytes": "5245504f5254",
+                "column": 11,
+                "file": "$AREA/app/report.ch",
+                "interval": [
+                  10,
+                  16
+                ],
+                "kind": "physical",
+                "line": 1
+              },
+              "name": "REPORT",
+              "trigger": {
+                "bytes": "5245504f5254",
+                "column": 4,
+                "file": "$AREA/app/main.prg",
+                "interval": [
+                  42,
+                  48
+                ],
+                "kind": "physical",
+                "line": 4
+              }
+            },
+            {
+              "kind": "call",
+              "name": "REPORTVALUE",
+              "origin": 33,
+              "owner": "ce2ea249cc67:1:s28",
+              "physical_multiplicity": null,
+              "physical_site": null,
+              "position": "composite",
+              "site": null,
+              "symbol": 36,
+              "target": null,
+              "module": 1,
+              "impact": "observed",
+              "expansions": [
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "A consulta avisa que o índice anterior está desatualizado?",
+          "expected": "Estado stale e próximo comando update",
+          "command": [
+            "uses",
+            "--name",
+            "ReportValue"
+          ],
+          "status": 0,
+          "reply_bytes": 468,
+          "queries": 1,
+          "observed": 0,
+          "returned": null,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": []
+        },
+        {
+          "profile": "application",
+          "question": "Depois da edição, qual chamada passou a ser observada?",
+          "expected": "NewReportValue em uma ocorrência gerada pela regra",
+          "command": [
+            "pp-calls",
+            "--name",
+            "NewReportValue"
+          ],
+          "status": 0,
+          "reply_bytes": 595,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "kind": "call",
+              "name": "NEWREPORTVALUE",
+              "origin": 33,
+              "owner": "ce2ea249cc67:3:s28",
+              "physical_multiplicity": null,
+              "physical_site": null,
+              "position": "composite",
+              "site": null,
+              "symbol": 36,
+              "target": null,
+              "module": 3
+            }
+          ]
+        }
+      ],
+      "mismatches": [],
+      "query_count": 12,
+      "reply_bytes": 15341
+    },
+    "candidate": {
+      "profile": "extras/httpsrv/_cookie.prg",
+      "reopened": "current",
+      "recovery": {
+        "snapshot": 1,
+        "profile": "default",
+        "summary": {
+          "coletada": 1
+        }
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      },
+      "uninstall_preserved_index": true
+    },
+    "provenance_queries": {
+      "snapshots": [
+        1,
+        4
+      ],
+      "offsets": [
+        0,
+        1
+      ],
+      "states": [
+        "current",
+        "profile_mismatch",
+        "stale",
+        "historical",
+        "current"
+      ],
+      "command_ms": {
+        "cold": 112.209,
+        "reused": 72.249,
+        "query_samples": [
+          70.111,
+          74.031,
+          68.995,
+          66.451,
+          67.063,
+          72.021,
+          71.655,
+          67.369,
+          71.655,
+          67.93,
+          71.865,
+          75.92,
+          68.407,
+          75.544,
+          70.387,
+          67.349,
+          69.871,
+          68.386,
+          67.578,
+          77.75
+        ],
+        "query_p50": 69.991
+      },
+      "response_bytes": [
+        2951,
+        2952
+      ],
+      "children_peak_rss_kib": 27560,
+      "state_file_bytes": 245419
+    }
+  },
+  "cycle_7": {
+    "reproduction_sha256": "131f3d36f98a7c158f9efd539d7f08a70ce865d341a773d6d406d524a10dcb35",
+    "release": {
+      "format": 1,
+      "platform": [
+        "Linux",
+        "x86_64"
+      ],
+      "release": "04ef54a0cacfaa14c5be2f97",
+      "version": "0.7.0",
+      "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "file_count": 98
+    },
+    "specifications": {
+      "historical_specs": "verified",
+      "tampering": "rejected"
+    },
+    "suites": [
+      "contrib",
+      "cumulative",
+      "pp-review",
+      "pp",
+      "regression",
+      "runtime",
+      "semantics"
+    ],
+    "recipe_products": {
+      "real-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.516,
+          1.367,
+          1.699
+        ],
+        "candidate_ms": [
+          1.309,
+          1.316,
+          1.758
+        ],
+        "products": {
+          "dirscan.c": {
+            "bytes": 5907,
+            "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+          },
+          "dirscan.ppo": {
+            "bytes": 2782,
+            "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+          },
+          "dirscan.ppt": {
+            "bytes": 2350,
+            "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+          }
+        }
+      },
+      "fixture-gc0": {
+        "status": 0,
+        "historical_ms": [
+          0.97,
+          0.826,
+          0.861
+        ],
+        "candidate_ms": [
+          0.836,
+          0.827,
+          0.872
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1122,
+            "sha256": "a8f7713fa921b89b68ebefeeb09ef0fa19c8692c8fd2523147367db7e3838a2a"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "c4cfc48580e061e5fd1b594da24de9b23712124302e297546715077d983780d4"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "dafef37dd5dd44c13aa83674ed2068384b4709a474b5c95d3635d13ce3c33232"
+          }
+        }
+      },
+      "fixture-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.768,
+          0.764,
+          0.813
+        ],
+        "candidate_ms": [
+          0.743,
+          0.671,
+          0.774
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1312,
+            "sha256": "be99ce97b151f749a8f5502e29af7a897d1b56b721bf967eb702253be0694819"
+          },
+          "edit.ppo": {
+            "bytes": 165,
+            "sha256": "c4cfc48580e061e5fd1b594da24de9b23712124302e297546715077d983780d4"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "dafef37dd5dd44c13aa83674ed2068384b4709a474b5c95d3635d13ce3c33232"
+          }
+        }
+      },
+      "fixture-define-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.73,
+          0.739,
+          0.745
+        ],
+        "candidate_ms": [
+          0.701,
+          0.732,
+          0.788
+        ],
+        "products": {
+          "edit.c": {
+            "bytes": 1422,
+            "sha256": "383d1b3230b1670bb01e0d3983abb82c4c1834bad64bfa83d0e572866e89b742"
+          },
+          "edit.ppo": {
+            "bytes": 185,
+            "sha256": "8d06cd2aab6ff67cd6b06f41b383a6c85b10bb6927fcc31b26e0a013b40ea548"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "dafef37dd5dd44c13aa83674ed2068384b4709a474b5c95d3635d13ce3c33232"
+          }
+        }
+      },
+      "fixture-invalida": {
+        "status": 1,
+        "historical_ms": [
+          1.074,
+          0.862,
+          0.866
+        ],
+        "candidate_ms": [
+          0.861,
+          0.785,
+          0.873
+        ],
+        "products": {
+          "edit.ppo": {
+            "bytes": 194,
+            "sha256": "377c931adca7334f61da725441f53380a313af5a74791e83a37c9743d889eec3"
+          },
+          "edit.ppt": {
+            "bytes": 65,
+            "sha256": "8f9a39a3c5179c59832f14dd5342afa1ddb9632e3c251514fbeb605e0e41a930"
+          }
+        }
+      },
+      "reservado-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.429,
+          1.266,
+          1.552
+        ],
+        "candidate_ms": [
+          1.188,
+          1.188,
+          1.792
+        ],
+        "products": {
+          "wait.c": {
+            "bytes": 2068,
+            "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+          },
+          "wait.ppo": {
+            "bytes": 586,
+            "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+          },
+          "wait.ppt": {
+            "bytes": 111,
+            "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+          }
+        }
+      },
+      "identity-gc0": {
+        "status": 0,
+        "historical_ms": [
+          0.951,
+          1.006,
+          1.079
+        ],
+        "candidate_ms": [
+          0.89,
+          0.904,
+          0.88
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1113,
+            "sha256": "f73e93f617b0b3c3a094b9d7e06c8fdc10a2e909d438e6a7fed0d88a1a51b9f2"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "identity-gc3": {
+        "status": 0,
+        "historical_ms": [
+          0.938,
+          0.839,
+          0.83
+        ],
+        "candidate_ms": [
+          0.796,
+          0.846,
+          0.875
+        ],
+        "products": {
+          "identity.c": {
+            "bytes": 1455,
+            "sha256": "60005cee3db8972ad40ac07111981ddbd8503ca7a677aa59a596de9a069c0efd"
+          },
+          "identity.ppo": {
+            "bytes": 183,
+            "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+          },
+          "identity.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "limites-gc0": {
+        "status": 0,
+        "historical_ms": [
+          0.99,
+          0.873,
+          0.891
+        ],
+        "candidate_ms": [
+          0.791,
+          0.796,
+          0.991
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 1257,
+            "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        }
+      },
+      "limites-gc3": {
+        "status": 0,
+        "historical_ms": [
+          1.054,
+          1.033,
+          1.978
+        ],
+        "candidate_ms": [
+          1.003,
+          1.014,
+          0.953
+        ],
+        "products": {
+          "limits.c": {
+            "bytes": 2013,
+            "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+          },
+          "limits.ppo": {
+            "bytes": 300,
+            "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+          },
+          "limits.ppt": {
+            "bytes": 161,
+            "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+          }
+        }
+      },
+      "troca-parametro": {
+        "status": 0,
+        "historical_ms": [
+          0.897,
+          0.813,
+          0.822
+        ],
+        "candidate_ms": [
+          0.779,
+          0.743,
+          0.798
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "fae300978221c90d787b91e4bb72fbe23972ab7507d903ef3086b5f5651b50d7"
+          },
+          "switch.ppo": {
+            "bytes": 38,
+            "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "troca-local": {
+        "status": 0,
+        "historical_ms": [
+          1.042,
+          0.907,
+          0.911
+        ],
+        "candidate_ms": [
+          1.063,
+          0.789,
+          0.781
+        ],
+        "products": {
+          "switch.c": {
+            "bytes": 785,
+            "sha256": "6f6d911f569086baff2d11208679ca638c6e894a0c90e1855204d12f8392aaa5"
+          },
+          "switch.ppo": {
+            "bytes": 48,
+            "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+          },
+          "switch.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "intramodulo-gc0": {
+        "status": 0,
+        "historical_ms": [
+          1.197,
+          1.113,
+          1.194
+        ],
+        "candidate_ms": [
+          0.891,
+          0.908,
+          1.092
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 2834,
+            "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        }
+      },
+      "intramodulo-gc3": {
+        "status": 0,
+        "historical_ms": [
+          1.188,
+          0.984,
+          1.061
+        ],
+        "candidate_ms": [
+          0.898,
+          0.918,
+          1.102
+        ],
+        "products": {
+          "unit.c": {
+            "bytes": 4495,
+            "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+          },
+          "unit.ppo": {
+            "bytes": 928,
+            "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+          },
+          "unit.ppt": {
+            "bytes": 1233,
+            "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+          }
+        }
+      },
+      "outer-param": {
+        "status": 1,
+        "historical_ms": [
+          0.928,
+          0.769,
+          0.815
+        ],
+        "candidate_ms": [
+          0.879,
+          0.796,
+          0.829
+        ],
+        "products": {
+          "invalid-capture.ppo": {
+            "bytes": 57,
+            "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+          },
+          "invalid-capture.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "introspect": {
+        "status": 0,
+        "historical_ms": [
+          0.847,
+          0.867,
+          0.8
+        ],
+        "candidate_ms": [
+          0.746,
+          0.729,
+          0.805
+        ],
+        "products": {
+          "introspect.c": {
+            "bytes": 1362,
+            "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+          },
+          "introspect.ppo": {
+            "bytes": 128,
+            "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+          },
+          "introspect.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "lexical-gap": {
+        "status": 0,
+        "historical_ms": [
+          0.915,
+          0.816,
+          0.779
+        ],
+        "candidate_ms": [
+          0.78,
+          0.785,
+          0.803
+        ],
+        "products": {
+          "lexical-gap.c": {
+            "bytes": 1042,
+            "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+          },
+          "lexical-gap.ppo": {
+            "bytes": 71,
+            "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+          },
+          "lexical-gap.ppt": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        }
+      },
+      "menuto-reservado": {
+        "status": 0,
+        "historical_ms": [
+          2.365,
+          2.546,
+          3.215
+        ],
+        "candidate_ms": [
+          2.439,
+          2.276,
+          3.337
+        ],
+        "products": {
+          "menuto.c": {
+            "bytes": 9093,
+            "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+          },
+          "menuto.ppo": {
+            "bytes": 5355,
+            "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+          },
+          "menuto.ppt": {
+            "bytes": 4309,
+            "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+          }
+        }
+      }
+    },
+    "scale": {
+      "rtl": {
+        "symbols": 1896,
+        "functions_and_scopes": 1154,
+        "references": 8100,
+        "relations": 4141,
+        "captures": 25,
+        "dependencies": 248,
+        "discovered": 112,
+        "eligible": 74,
+        "selected": 74,
+        "excluded": 38,
+        "ch_physical": 21,
+        "ch_participations": 171,
+        "attempted": 74,
+        "accepted": 74,
+        "refused": 0,
+        "reused": 0,
+        "processed": 74,
+        "collected": 74,
+        "update_ms": 4252.252,
+        "invocations": 94,
+        "refusals": []
+      },
+      "core": {
+        "symbols": 3137,
+        "functions_and_scopes": 1885,
+        "references": 12854,
+        "relations": 6464,
+        "captures": 276,
+        "dependencies": 395,
+        "discovered": 112,
+        "eligible": 112,
+        "selected": 112,
+        "excluded": 0,
+        "ch_physical": 52,
+        "ch_participations": 268,
+        "attempted": 38,
+        "accepted": 112,
+        "refused": 0,
+        "reused": 74,
+        "processed": 112,
+        "collected": 38,
+        "update_ms": 2421.201,
+        "invocations": 148,
+        "refusals": []
+      },
+      "m19": {
+        "symbols": 1556,
+        "functions_and_scopes": 937,
+        "references": 6749,
+        "relations": 3301,
+        "captures": 17,
+        "dependencies": 208,
+        "discovered": 62,
+        "eligible": 62,
+        "selected": 62,
+        "excluded": 0,
+        "ch_physical": 20,
+        "ch_participations": 143,
+        "attempted": 62,
+        "accepted": 62,
+        "refused": 0,
+        "reused": 0,
+        "processed": 62,
+        "collected": 62,
+        "update_ms": 3589.736
+      },
+      "database_bytes": 90525696
+    },
+    "contrib": {
+      "descriptors": 74,
+      "counts": {
+        "refused": 58,
+        "accepted": 15,
+        "excluded": 1
+      },
+      "profiles": [
+        {
+          "path": "contrib/gtalleg/gtalleg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+        },
+        {
+          "path": "contrib/gtalleg/gtallegs.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+        },
+        {
+          "path": "contrib/gtqtc/gtqtc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtqtc/gtqtc.hbc:3"
+        },
+        {
+          "path": "contrib/gtwvg/gtwvg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvg/gtwvg.hbc:3"
+        },
+        {
+          "path": "contrib/gtwvw/gtwvw.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvw/gtwvw.hbc:1"
+        },
+        {
+          "path": "contrib/hbamf/hbamf.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbblat/hbblat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbblat/hbblat.hbc:3"
+        },
+        {
+          "path": "contrib/hbblink/hbblink.hbp",
+          "state": "excluded",
+          "reason": "exclusão explícita"
+        },
+        {
+          "path": "contrib/hbbmp/hbbmp.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbmp/hbbmp.hbc:5"
+        },
+        {
+          "path": "contrib/hbbz2/hbbz2.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2/hbbz2.hbp:8"
+        },
+        {
+          "path": "contrib/hbbz2io/hbbz2io.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2io/hbbz2io.hbp:15"
+        },
+        {
+          "path": "contrib/hbcairo/hbcairo.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcairo/hbcairo.hbc:10"
+        },
+        {
+          "path": "contrib/hbcomio/hbcomio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbcomm/hbcomm.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbct/hbct.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbcups/hbcups.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcups/hbcups.hbp:8"
+        },
+        {
+          "path": "contrib/hbcurl/hbcurl.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+        },
+        {
+          "path": "contrib/hbcurl/hbcurls.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+        },
+        {
+          "path": "contrib/hbdoc/hbdoc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbdoc/hbdoc.hbp:7"
+        },
+        {
+          "path": "contrib/hbexpat/hbexpat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbexpat/hbexpat.hbc:9"
+        },
+        {
+          "path": "contrib/hbfbird/hbfbird.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfbird/hbfbird.hbc:8"
+        },
+        {
+          "path": "contrib/hbfimage/hbfimage.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfimage/hbfimage.hbc:3"
+        },
+        {
+          "path": "contrib/hbformat/hbformat.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbformat/utils/hbformat.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbformat/utils/hbformat.hbp:11"
+        },
+        {
+          "path": "contrib/hbfoxpro/hbfoxpro.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbfship/hbfship.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbgd/hbgd.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgd/hbgd.hbc:12"
+        },
+        {
+          "path": "contrib/hbgs/hbgs.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgs/hbgs.hbc:3"
+        },
+        {
+          "path": "contrib/hbgt/hbgt.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbgzio/hbgzio.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgzio/hbgzio.hbp:13"
+        },
+        {
+          "path": "contrib/hbhpdf/hbhpdf.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbhpdf/hbhpdf.hbp:8"
+        },
+        {
+          "path": "contrib/hbhttpd/hbhttpd.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc"
+        },
+        {
+          "path": "contrib/hblzf/hblzf.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hblzf/hblzf.hbp:8"
+        },
+        {
+          "path": "contrib/hbmagic/hbmagic.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmagic/hbmagic.hbc:10"
+        },
+        {
+          "path": "contrib/hbmemio/hbmemio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbmisc/hbmisc.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbmlzo/hbmlzo.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8"
+        },
+        {
+          "path": "contrib/hbmxml/hbmxml.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmxml/hbmxml.hbp:8"
+        },
+        {
+          "path": "contrib/hbmysql/hbmysql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmysql/hbmysql.hbc:10"
+        },
+        {
+          "path": "contrib/hbmzip/hbmzip.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmzip/hbmzip.hbp:9"
+        },
+        {
+          "path": "contrib/hbnetio/hbnetio.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbnetio/utils/hbnetio/hbnetio.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/hbnetio.hbp:1"
+        },
+        {
+          "path": "contrib/hbnetio/utils/hbnetio/modules.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/modules.hbp:1"
+        },
+        {
+          "path": "contrib/hbnf/hbnf.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbodbc/hbodbc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbodbc/hbodbc.hbp:7"
+        },
+        {
+          "path": "contrib/hboslib/hboslib.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbpgsql/hbpgsql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbpgsql/hbpgsql.hbc:11"
+        },
+        {
+          "path": "contrib/hbpipeio/hbpipeio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbrun/hbrun.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbrun/hbrun.hbp:1"
+        },
+        {
+          "path": "contrib/hbsms/hbsms.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbsqlit3/hbsqlit3.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbsqlit3/hbsqlit3.hbc:8"
+        },
+        {
+          "path": "contrib/hbssl/hbssl.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+        },
+        {
+          "path": "contrib/hbssl/hbssls.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+        },
+        {
+          "path": "contrib/hbtcpio/hbtcpio.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+        },
+        {
+          "path": "contrib/hbtest/hbtest.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbtinymt/hbtinymt.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbtinymt/hbtinymt.hbp:10"
+        },
+        {
+          "path": "contrib/hbtip/hbtip.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc, hbunix.hbc"
+        },
+        {
+          "path": "contrib/hbtpathy/hbtpathy.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbunix/hbunix.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbunix/hbunix.hbp:8"
+        },
+        {
+          "path": "contrib/hbwin/hbwin.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbwin/hbolesrv.hbc:1"
+        },
+        {
+          "path": "contrib/hbxdiff/hbxdiff.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbxdiff/hbxdiff.hbp:8"
+        },
+        {
+          "path": "contrib/hbxpp/hbxpp.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/hbzebra/hbzebra.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbzebra/hbzebra.hbc:7"
+        },
+        {
+          "path": "contrib/hbziparc/hbziparc.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbmzip.hbc"
+        },
+        {
+          "path": "contrib/rddads/rddads.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddads/rddads.hbc:6"
+        },
+        {
+          "path": "contrib/rddbm/rddbm.hbp",
+          "state": "accepted",
+          "reason": null
+        },
+        {
+          "path": "contrib/rddsql/rddsql.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddsql/rddsql.hbp:8"
+        },
+        {
+          "path": "contrib/sddfb/sddfb.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddfb/sddfb.hbc:6"
+        },
+        {
+          "path": "contrib/sddmy/sddmy.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddmy/sddmy.hbc:6"
+        },
+        {
+          "path": "contrib/sddoci/sddoci.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddoci/sddoci.hbp:10"
+        },
+        {
+          "path": "contrib/sddodbc/sddodbc.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddodbc/sddodbc.hbp:7"
+        },
+        {
+          "path": "contrib/sddpg/sddpg.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddpg/sddpg.hbc:7"
+        },
+        {
+          "path": "contrib/sddsqlt3/sddsqlt3.hbp",
+          "state": "refused",
+          "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddsqlt3/sddsqlt3.hbc:4"
+        },
+        {
+          "path": "contrib/xhb/xhb.hbp",
+          "state": "refused",
+          "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbct.hbc, hbfship.hbc, hbtip.hbc, hbxpp.hbc"
+        }
+      ]
+    },
+    "pp_stages": [
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "pp_review": [
+      "30-reserved",
+      "parity",
+      "pragma",
+      "batch"
+    ],
+    "semantics": [
+      "classes",
+      "inheritance",
+      "variables",
+      "fields",
+      "maintenance",
+      "reserved"
+    ],
+    "semantics_integrity": {
+      "databases": 7,
+      "bytes": 13955072
+    },
+    "runtime": {
+      "dispatches": [
+        31,
+        12,
+        11
+      ],
+      "hrb_routes": [
+        "constant",
+        "constructed",
+        "file"
+      ],
+      "native_modes": [
+        "gc0",
+        "gc1",
+        "gc2",
+        "gc3"
+      ],
+      "vm_repeat": true,
+      "rejected_mutations": {
+        "loss": "VM: lacuna, duplicação ou reordenação",
+        "duplicate": "VM: lacuna, duplicação ou reordenação",
+        "reorder": "VM: lacuna, duplicação ou reordenação",
+        "mixed_session": "VM: sessão ou artefato divergente",
+        "missing_end": "VM: sessão incompleta"
+      }
+    },
+    "storage": {
+      "unchanged_projection": true,
+      "before_prune_bytes": 3362816,
+      "after_prune_bytes": 1089536,
+      "fixture_warm": {
+        "n": 34,
+        "p50_ms": 79.42,
+        "p95_ms": 87.16,
+        "peak_rss_kib": 27712,
+        "max_reply_bytes": 412
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      }
+    },
+    "abi": {
+      "observer": 8,
+      "readable": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "rollback": true
+    },
+    "distribution": true,
+    "adoption": {
+      "questions": [
+        {
+          "profile": "core",
+          "question": "Qual construtor é declarado em tgetlist.prg, sem informar o nome?",
+          "expected": "HBGETLIST, declaração CREATE CLASS na linha 71",
+          "command": [
+            "functions",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--limit",
+            "100"
+          ],
+          "status": 0,
+          "reply_bytes": 5092,
+          "queries": 1,
+          "observed": 32,
+          "returned": 32,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:1:s4242",
+              "name": "HBGETLIST",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": null,
+              "origin": "incomplete"
+            },
+            {
+              "id": "44767fd4cea7:1:s19031",
+              "name": "HBGETLIST_ACCELERATOR",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": null,
+              "origin": "incomplete"
+            },
+            {
+              "id": "44767fd4cea7:1:s15652",
+              "name": "HBGETLIST_DATEMSG",
+              "module": 1,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": null,
+              "origin": "incomplete"
+            }
+          ]
+        },
+        {
+          "profile": "core",
+          "question": "Onde o método GetReadVar é registrado?",
+          "expected": "GetReadVar associado ao catálogo de HBGetList",
+          "command": [
+            "classes",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--name",
+            "GetReadVar",
+            "--details"
+          ],
+          "status": 0,
+          "reply_bytes": 2822,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:1:m10",
+              "kind": "method_registration_code",
+              "name": "GetReadVar",
+              "argument": "GetReadVar",
+              "class_name": "HBGetList",
+              "class_association": "same_compiler_owner",
+              "owner": "44767fd4cea7:1:s4242",
+              "module": 1,
+              "installation": "ADDMETHOD",
+              "implementation": "44767fd4cea7:1:s15082",
+              "implementation_site": null,
+              "implementation_origin": 15080,
+              "implementation_trigger": {
+                "bytes": "4d4554484f44",
+                "column": 1,
+                "file": "$CORE/src/rtl/tgetlist.prg",
+                "interval": [
+                  16794,
+                  16800
+                ],
+                "kind": "physical",
+                "line": 755
+              },
+              "implementation_line": 755,
+              "constructor_name": "HBGETLIST",
+              "bases": [
+                {
+                  "name": "HBOBJECT",
+                  "ordinal": 0,
+                  "role": "base-reference"
+                }
+              ],
+              "data_names": [],
+              "scope_flags": null,
+              "declaration_site": {
+                "bytes": "4d4554484f44",
+                "column": 4,
+                "file": "$CORE/src/rtl/tgetlist.prg",
+                "interval": [
+                  3117,
+                  3123
+                ],
+                "kind": "physical",
+                "line": 89
+              },
+              "evidence": "pp_rule",
+              "dynamic_target": null,
+              "origin": 6112,
+              "selector": {
+                "argument": "GetReadVar",
+                "dynamic_target": null,
+                "explicit_receiver": true,
+                "name": "ADDMETHOD",
+                "origin": 6112,
+                "owner": 4242,
+                "receiver": {
+                  "kind": "expression",
+                  "name": null
+                },
+                "reference": {
+                  "symbol": 6238,
+                  "target": 15082
+                },
+                "site": null,
+                "slot": 6
+              },
+              "expansions": [
+                {
+                  "expansion": 6103,
+                  "trigger": {
+                    "expansion": 6074,
+                    "inputs": [
+                      6071,
+                      6069
+                    ],
+                    "kind": "command"
+                  },
+                  "rule_site": {
+                    "bytes": "4d4554484f44",
+                    "column": 11,
+                    "file": "$CORE/include/hbclass.ch",
+                    "interval": [
+                      12687,
+                      12693
+                    ],
+                    "kind": "physical",
+                    "line": 281
+                  }
+                },
+                {
+                  "expansion": 6074,
+                  "trigger": {
+                    "bytes": "4d4554484f44",
+                    "column": 4,
+                    "file": "$CORE/src/rtl/tgetlist.prg",
+                    "interval": [
+                      3117,
+                      3123
+                    ],
+                    "kind": "physical",
+                    "line": 89
+                  },
+                  "rule_site": {
+                    "bytes": "4d4554484f44",
+                    "column": 11,
+                    "file": "$CORE/include/hbclass.ch",
+                    "interval": [
+                      14601,
+                      14607
+                    ],
+                    "kind": "physical",
+                    "line": 300
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "core",
+          "question": "Qual header fornece GETEXIT para a unidade?",
+          "expected": "include/getexit.ch na cadeia direta de tgetlist.prg",
+          "command": [
+            "includes",
+            "--unit",
+            "src/rtl/tgetlist.prg",
+            "--header",
+            "include/getexit.ch"
+          ],
+          "status": 0,
+          "reply_bytes": 762,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "entry": 3189,
+              "file": "$CORE/include/getexit.ch",
+              "kind": "open",
+              "line": 51,
+              "parent": 16,
+              "module": 1,
+              "ordinal": 9,
+              "chain": [
+                "$CORE/src/rtl/tgetlist.prg",
+                "$CORE/include/getexit.ch"
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "Onde está a implementação pública de ft_AAvg?",
+          "expected": "contrib/hbnf/aavg.prg:24",
+          "command": [
+            "functions",
+            "--name",
+            "ft_AAvg"
+          ],
+          "status": 0,
+          "reply_bytes": 664,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:2:s36",
+              "name": "FT_AAVG",
+              "module": 2,
+              "kind": "FUNCTION",
+              "visibility": "public",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                24,
+                10,
+                519,
+                526
+              ],
+              "origin": "physical"
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "ft_AAvg chama a implementação da soma no outro PRG?",
+          "expected": "Uso na linha 36 com ft_ASum como candidato externo",
+          "command": [
+            "uses",
+            "--unit",
+            "contrib/hbnf/aavg.prg",
+            "--name",
+            "ft_ASum"
+          ],
+          "status": 0,
+          "reply_bytes": 853,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": true,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:2:87d15e65465814aaa3b0",
+              "module": 2,
+              "name": "FT_ASUM",
+              "kind": "call",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                36,
+                7,
+                856,
+                863
+              ],
+              "owner": "44767fd4cea7:2:s36",
+              "state": "external_candidate",
+              "candidates": [
+                "44767fd4cea7:3:s46"
+              ],
+              "conclusion": "external_candidate"
+            }
+          ]
+        },
+        {
+          "profile": "library",
+          "question": "Quais parâmetros declaram nStartIndex na rotina de média?",
+          "expected": "Uma declaração na linha 24 de aavg.prg",
+          "command": [
+            "symbols",
+            "--unit",
+            "contrib/hbnf/aavg.prg",
+            "--name",
+            "nStartIndex"
+          ],
+          "status": 0,
+          "reply_bytes": 655,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:2:40",
+              "module": 2,
+              "name": "NSTARTINDEX",
+              "kind": "PARAMETER",
+              "site": [
+                "$CORE/contrib/hbnf/aavg.prg",
+                24,
+                27,
+                536,
+                547
+              ],
+              "owner": "44767fd4cea7:2:s36"
+            }
+          ]
+        },
+        {
+          "profile": "utility",
+          "question": "Onde o conversor privado ListToNArray recebe a lista?",
+          "expected": "Definição estática em hbtest.prg:664",
+          "command": [
+            "functions",
+            "--name",
+            "ListToNArray"
+          ],
+          "status": 0,
+          "reply_bytes": 680,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:4:s3541",
+              "name": "LISTTONARRAY",
+              "module": 4,
+              "kind": "FUNCTION",
+              "visibility": "static",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                664,
+                17,
+                20226,
+                20238
+              ],
+              "origin": "physical"
+            }
+          ]
+        },
+        {
+          "profile": "utility",
+          "question": "Quais caminhos de opção de exclusão chamam ListToNArray?",
+          "expected": "Duas chamadas em hbtest.prg:232 e :234",
+          "command": [
+            "callers",
+            "--name",
+            "ListToNArray"
+          ],
+          "status": 0,
+          "reply_bytes": 1080,
+          "queries": 1,
+          "observed": 2,
+          "returned": 2,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "id": "44767fd4cea7:4:0c0856e822b5cd1138e2",
+              "module": 4,
+              "name": "LISTTONARRAY",
+              "kind": "call",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                232,
+                19,
+                7001,
+                7013
+              ],
+              "owner": "44767fd4cea7:4:s1284",
+              "state": "local_compiler",
+              "target": "44767fd4cea7:4:s3541",
+              "conclusion": "local_compiler"
+            },
+            {
+              "id": "44767fd4cea7:4:749f913f0b5f77040984",
+              "module": 4,
+              "name": "LISTTONARRAY",
+              "kind": "call",
+              "site": [
+                "$CORE/utils/hbtest/hbtest.prg",
+                234,
+                22,
+                7111,
+                7123
+              ],
+              "owner": "44767fd4cea7:4:s1284",
+              "state": "local_compiler",
+              "target": "44767fd4cea7:4:s3541",
+              "conclusion": "local_compiler"
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "Qual unidade precisa ser revista se report.ch mudar?",
+          "expected": "Apenas main.prg inclui report.ch",
+          "command": [
+            "impact",
+            "--header",
+            "report.ch"
+          ],
+          "status": 0,
+          "reply_bytes": 502,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "unit": "$AREA/app/main.prg",
+              "generation": 1,
+              "revision": "d6c9dab30e3fb073e477d6508bc9c04ad993f7beb3d520670346ee26e445a065",
+              "reason": "observed"
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "Que chamada vem da regra REPORT VALUE?",
+          "expected": "REPORT VALUE expande uma chamada de ReportValue",
+          "command": [
+            "pp-impact",
+            "--header",
+            "report.ch",
+            "--line",
+            "1"
+          ],
+          "status": 0,
+          "reply_bytes": 1170,
+          "queries": 1,
+          "observed": 3,
+          "returned": 3,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "module": 1,
+              "kind": "include",
+              "file": "$AREA/app/report.ch",
+              "impact": "possible"
+            },
+            {
+              "action": "expand",
+              "compiler_line": 4,
+              "exact": true,
+              "expansion": 32,
+              "origin": 29,
+              "rule": 24,
+              "module": 1,
+              "kind": "expansion",
+              "impact": "observed",
+              "rule_site": {
+                "bytes": "5245504f5254",
+                "column": 11,
+                "file": "$AREA/app/report.ch",
+                "interval": [
+                  10,
+                  16
+                ],
+                "kind": "physical",
+                "line": 1
+              },
+              "name": "REPORT",
+              "trigger": {
+                "bytes": "5245504f5254",
+                "column": 4,
+                "file": "$AREA/app/main.prg",
+                "interval": [
+                  42,
+                  48
+                ],
+                "kind": "physical",
+                "line": 4
+              }
+            },
+            {
+              "kind": "call",
+              "name": "REPORTVALUE",
+              "origin": 33,
+              "owner": "37cb65098cc3:1:s28",
+              "physical_multiplicity": null,
+              "physical_site": null,
+              "position": "composite",
+              "site": null,
+              "symbol": 36,
+              "target": null,
+              "module": 1,
+              "impact": "observed",
+              "expansions": [
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "profile": "application",
+          "question": "A consulta avisa que o índice anterior está desatualizado?",
+          "expected": "Estado stale e próximo comando update",
+          "command": [
+            "uses",
+            "--name",
+            "ReportValue"
+          ],
+          "status": 0,
+          "reply_bytes": 468,
+          "queries": 1,
+          "observed": 0,
+          "returned": null,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": []
+        },
+        {
+          "profile": "application",
+          "question": "Depois da edição, qual chamada passou a ser observada?",
+          "expected": "NewReportValue em uma ocorrência gerada pela regra",
+          "command": [
+            "pp-calls",
+            "--name",
+            "NewReportValue"
+          ],
+          "status": 0,
+          "reply_bytes": 595,
+          "queries": 1,
+          "observed": 1,
+          "returned": 1,
+          "source_confirmation": false,
+          "result": "matched",
+          "rows": [
+            {
+              "kind": "call",
+              "name": "NEWREPORTVALUE",
+              "origin": 33,
+              "owner": "37cb65098cc3:3:s28",
+              "physical_multiplicity": null,
+              "physical_site": null,
+              "position": "composite",
+              "site": null,
+              "symbol": 36,
+              "target": null,
+              "module": 3
+            }
+          ]
+        }
+      ],
+      "mismatches": [],
+      "query_count": 12,
+      "reply_bytes": 15343
+    },
+    "candidate": {
+      "profile": "extras/httpsrv/_cookie.prg",
+      "reopened": "current",
+      "recovery": {
+        "snapshot": 1,
+        "profile": "default",
+        "summary": {
+          "coletada": 1
+        }
+      },
+      "integrity": {
+        "integrity": [
+          "ok"
+        ],
+        "foreign_keys": []
+      },
+      "uninstall_preserved_index": true
+    },
+    "provenance_queries": {
+      "snapshots": [
+        1,
+        4
+      ],
+      "offsets": [
+        0,
+        1
+      ],
+      "states": [
+        "current",
+        "profile_mismatch",
+        "stale",
+        "historical",
+        "current"
+      ],
+      "command_ms": {
+        "cold": 122.253,
+        "reused": 84.147,
+        "query_samples": [
+          71.114,
+          75.066,
+          71.091,
+          70.959,
+          70.727,
+          71.123,
+          68.339,
+          68.872,
+          70.1,
+          69.714,
+          72.902,
+          72.355,
+          69.682,
+          70.388,
+          71.103,
+          70.754,
+          72.336,
+          71.235,
+          73.539,
+          70.865
+        ],
+        "query_p50": 71.025
+      },
+      "response_bytes": [
+        2951,
+        2952
+      ],
+      "children_peak_rss_kib": 27688,
+      "state_file_bytes": 245419
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "session": "f11924bc4b4e4914a3648481ce577e2a",
+  "artifact_sha256": "5ece939768f2245d4bfed8c48ebbf212be41c42c4ba94500d2188f899ce01010",
+  "markers": [
+    [
+      "body",
+      "CALLED"
+    ],
+    [
+      "body",
+      "BLOCKBODY"
+    ],
+    [
+      "result",
+      "30"
+    ]
+  ],
+  "destination_evidence": "runtime_fixture_body_markers",
+  "elapsed_ms": 9.249,
+  "stderr_lines": 0
+}

@@ -13,3 +13,12 @@
 - Pontue separadamente descoberta, reprodução, precisão dos fatos e
   tratamento de lacunas. Os testes roteirizados do ciclo não pontuam
   descoberta independente.
+
+## Segunda tarefa
+
+- As duas ocorrências físicas na linha 2 têm IDs distintos e offsets 0
+  e 5 relativos ao bloco interno no ensaio gc0. A resposta distingue
+  emissão, posição final e lacuna de execução correlacionada.
+- Anote se a sessão descobriu o percurso por posição e ID com a
+  interface instalada. Compare com o ensaio roteirizado anterior.
+  [Gabarito medido do Ciclo 6](../46-50-provenance/results/queries.json)

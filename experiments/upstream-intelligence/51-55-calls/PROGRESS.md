@@ -21,3 +21,14 @@
   comparação por identidade do símbolo manteve esse fato no grafo.
 - O sandbox comum falhou no DNS para github.com. A consulta autorizada
   ao fork confirmou o SHA da base e a ausência inicial do novo branch.
+- A execução histórica do candidato produziu o JSON completo de todas
+  as suítes. A edição concorrente do reprodutor externo para adicionar
+  a carga Core causou erro de leitura do Bash ao final. A reprodução
+  histórica foi iniciada novamente com roteiro e HEAD estáveis.
+- A revisão mostrou que uma expansão para símbolo C com marca LOCAL
+  podia aceitar um homônimo público como candidato. O controle novo
+  exercitou duas unidades e a marca de slot do compilador. O estado
+  corrigido é `local_native_entry` e a lista de candidatos fica vazia.
+- A repetição do reprodutor histórico terminou com sucesso e foi
+  repetida no pacote final `04ef54a0cacfaa14c5be2f97`. Os quatro
+  modos do novo reprodutor também terminaram com código zero.

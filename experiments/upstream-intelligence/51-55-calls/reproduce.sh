@@ -16,6 +16,10 @@ case "${1:-calls}" in
         "${HBMK2:-$root/bin/linux/gcc/hbmk2}" "$lab/fixtures/callback.prg" "-o$area/callback" -gtcgi -quiet -w3 -es2 >&2
         python3 -B "$lab/runtime_callback.py" "$area/callback"
         ;;
+    core)
+        python3 -B "$lab/../hbci/install.py" install --prefix "$area/install" --compiler-source "$root" >&2
+        python3 -B "$lab/core_bench.py" "$area" "$area/install/bin/hbci" "$root"
+        ;;
     historical) "$lab/../46-50-provenance/reproduce.sh" all ;;
-    *) printf 'Uso: %s {calls|runtime|historical}\n' "$0" >&2; exit 2 ;;
+    *) printf 'Uso: %s {calls|runtime|core|historical}\n' "$0" >&2; exit 2 ;;
 esac
