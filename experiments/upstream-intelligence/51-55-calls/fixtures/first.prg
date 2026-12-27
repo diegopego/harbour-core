@@ -1,0 +1,2 @@
+FUNCTION Choose()
+   RETURN 1

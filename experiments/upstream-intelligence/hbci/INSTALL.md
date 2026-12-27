@@ -127,3 +127,13 @@ A opção `observe-runtime --allow-fixtures --trace-vm` usa Linux, namespaces
 de usuário e rede e `bwrap`, além dos produtos locais do Harbour.
 A reprodução da VM monta a área privada e as bibliotecas de sistema.
 Uma falha de contenção interrompe a observação.
+
+## Candidato 0.7.0
+
+O observador emite ABI 8. O leitor aceita ABI 4 a 8. O formato SQLite
+permanece em uso e preserva snapshots legíveis. Atualize o perfil para
+coletar as evidências novas. Para voltar, instale o pacote anterior
+e rode `update` nos perfis ativos. Consulte o histórico de uma
+geração ABI 8 com o candidato que oferece esse leitor.
+A resposta `hbci.call-graph` versão 1 é experimental.
+O [reprodutor e cliente](../51-55-calls/HARBOUR.md) usam prefixos privados.

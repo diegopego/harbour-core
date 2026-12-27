@@ -81,4 +81,39 @@ A tarefa reproduzível usa `ReservedLeaf` na linha 2 de
 `../46-50-provenance/reproduce.sh provenance` a partir deste diretório
 para conferir coordenadas, IDs, paginação, perfil divergente e histórico
 depois de editar a folha. Os processos de consulta usam a CLI instalada.
-O cliente Harbour fica para a etapa 55.
+
+## Grafo de chamadas e impacto
+
+Copie `main.prg`, `other.prg` e `graph.ch` das fixtures do Ciclo 7
+para `$project` em uma área privada. Defina `hbci` como o executável
+instalado e `state` como a raiz de estado externa.
+
+```bash
+h() { "$hbci" --project "$project" --state-dir "$state" --profile app "$@"; }
+h init --mode 0 --file main.prg --file other.prg
+h index
+h call-graph --direction callees --name Walk --depth 5 --details
+h call-graph --direction callers --name Common --depth 5 --details
+h call-graph --direction impact --name Common --depth 5 --details
+```
+
+Use `functions --name LocalLeaf` para descobrir IDs das declarações
+estáticas homônimas. Consulte `call-graph --direction callers --id ID`
+com o ID escolhido. Abra `--details` para ver as ocorrências e as
+evidências físicas, PP e da compilação. Passe `--build ID` quando
+houver evidência explícita de link vinculada ao snapshot.
+
+Depois de mover Common, rode `update` com a configuração revisada e
+repita a consulta. Use `--snapshot ID` para examinar a resposta histórica.
+Com paginação, envie `next_offset` em `--offset` e o snapshot original
+em `--expect-snapshot`. Trate `truncated` e a paginação separadamente.
+`schema` é `hbci.call-graph` e `version` é 1.
+
+`direct` afirma associação da ocorrência e destino pelo compilador.
+`candidate` e os estados externos registram possíveis destinos.
+`build_selected` conserva a seleção observada no contexto solicitado.
+`reference_only` registra tomada de referência. `unresolved_dynamic`
+conserva seletor compilado com despacho em aberto. A direção `impact`
+percorre as mesmas relações reversas de `callers` e expressa impacto
+potencial. O [guia para Codex](AGENTS-HBCI.md) e o
+[cliente Harbour](../51-55-calls/HARBOUR.md) cobrem as mesmas perguntas.

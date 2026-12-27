@@ -1,0 +1,46 @@
+# Consultas de manutenção em Harbour
+
+O cliente experimental Linux usa `hb_processRun()` de Harbour Core.
+A chamada captura stdout, stderr e código de saída em separado.
+O decodificador `hb_jsonDecode()` retorna o objeto e o número de
+bytes consumidos. O cliente confere `hbci.call-graph` versão 1 e
+fixa o snapshot corrente em cada página subsequente. Os argumentos são
+passados pelo decodificador de argumentos de Harbour em Unix.
+Aspas e barras invertidas internas são escapadas para esse decodificador.
+
+Compile no checkout Harbour com as bibliotecas Core disponíveis.
+
+```bash
+lab=experiments/upstream-intelligence/51-55-calls
+area=$(mktemp -d /tmp/hbci-harbour.XXXXXXXX)
+bin/linux/gcc/hbmk2 "$lab/client.prg" "-o$area/client" -gtcgi -quiet -w3 -es2
+```
+
+Com `hbci`, `project` e `state` apontando para o executável instalado,
+a raiz da aplicação e a área de estado externa, abra o perfil `app`
+criado pelo roteiro de [CLI](../hbci/ADOPTION.md).
+
+```bash
+"$area/client" "$hbci" "$project" "$state" app callees Walk 5
+"$area/client" "$hbci" "$project" "$state" app callers Common 5
+```
+
+Para investigar o impacto local de uma mudança em Common, passe
+`impact Common 5`. As mesmas perguntas estão no
+[guia para Codex](../hbci/AGENTS-HBCI.md).
+
+O JSON agregado preserva raiz, snapshot, sinal de truncamento,
+relacionamentos, IDs de caminho e detalhes de todas as páginas.
+O código 3 indica símbolo desconhecido, 4 indica estado incompatível com
+a leitura corrente, 5 indica protocolo ou página inválidos e 6 indica
+falha do processo instalado. Uma falha de execução inclui stderr.
+O exemplo consulta por nome e seleciona projetos já indexados.
+A CLI oferece também IDs, histórico e contexto de link. O demonstrador
+acumula páginas em memória e usa o limite de percurso da CLI.
+A compilação de uma receita direta admite espaços nos caminhos.
+A captura Make observada ainda requer área de estado sem espaços.
+O teste separa essa restrição da validação de transporte byte a byte
+de aspas, barras invertidas, espaços e metacaracteres.
+
+Execute `reproduce.sh calls` para conferir os mesmos IDs pelos dois
+processos, com tamanho de página 1 no cliente. [Fonte completa](client.prg)

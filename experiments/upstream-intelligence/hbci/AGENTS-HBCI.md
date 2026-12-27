@@ -32,3 +32,15 @@ fixe o snapshot. Para retomar depois de uma edição, use `update` e faça
 a busca por coordenada novamente. Preserve IDs antigos para consultas
 históricas. O gabarito automatizado fica em
 `46-50-provenance/reproduce.sh provenance`.
+
+## Manutenção pelo grafo de chamadas
+
+> No perfil app, siga os chamados de Walk e os chamadores de Common
+> até cinco níveis. Identifique chamadas repetidas e expansões de CH
+> com os respectivos IDs. Se eu mover Common para outro PRG, compare
+> o snapshot anterior e o atual e indique quais referências precisam de
+> prova de link. Registre perfil, limites e evidências em cada resposta.
+
+O [guia da CLI](ADOPTION.md) e o
+[cliente Harbour](../51-55-calls/HARBOUR.md) usam essas mesmas perguntas.
+A [sessão independente](../51-55-calls/DISCOVERY.md) tem entrada própria.
