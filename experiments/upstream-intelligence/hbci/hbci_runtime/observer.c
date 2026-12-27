@@ -900,10 +900,28 @@ static void up56_instructions( PHB_HFUNC function )
             operation = "send";
             operand = HB_PCODE_MKUSHORT( code + 1 );
             break;
+         case HB_P_ARRAYGEN:
+         case HB_P_HASHGEN:
+            operation = code[ 0 ] == HB_P_ARRAYGEN ? "array" : "hash";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_ARRAYPUSH:
+            operation = "element";
+            break;
+         case HB_P_ARRAYPOP:
+            operation = "mutate";
+            break;
+         case HB_P_PUSHSTATIC:
+         case HB_P_POPSTATIC:
+            operation = code[ 0 ] == HB_P_PUSHSTATIC ? "static_read" : "static_write";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_PUSHFIELD:
          case HB_P_PUSHVARIABLE:
          case HB_P_PUSHMEMVAR:
             operation = "dynamic_read";
             break;
+         case HB_P_POPFIELD:
          case HB_P_POPVARIABLE:
          case HB_P_POPMEMVAR:
             operation = "dynamic_write";

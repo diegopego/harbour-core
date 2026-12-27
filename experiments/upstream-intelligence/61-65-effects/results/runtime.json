@@ -1,0 +1,42 @@
+{
+  "shared": {
+    "session": "f49c0b327e0241e8b40ee6c58ae04094",
+    "product": "39ae0e44dcace31990424dce1eebadfb596419f5f3fc3d119a1f53368a5747eb",
+    "observed": [
+      "9",
+      "1",
+      "1",
+      "8",
+      "7"
+    ]
+  },
+  "scopes": {
+    "session": "4554919362fa417bbf3f190eb614dffb",
+    "product": "12352e558c7bf5546688633a5cb4d1ea8b11eff91bc81ff4475c1caf4ec42785",
+    "observed": [
+      "6",
+      "3",
+      "1",
+      "2",
+      "1",
+      "1",
+      "2",
+      "11",
+      "12",
+      "11",
+      "1",
+      "2",
+      "1"
+    ]
+  },
+  "blocks": {
+    "session": "cde771af25d54f1e891095de9a618916",
+    "product": "a2e9649a9b888f76e4bff5589c8e889532b82576d969e1fa4d8bbba7f2533e0d",
+    "observed": [
+      "1",
+      "2",
+      "1",
+      "3"
+    ]
+  }
+}

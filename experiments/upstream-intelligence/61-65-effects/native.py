@@ -23,7 +23,15 @@ with (overlay / "native.patch").open("a") as patch:
 """)
 with (overlay / "native.h").open("a") as header:
     header.write("void reference_event( const char *, int, const char * );\n")
-with (overlay / "native.c").open("a") as source:
+# Independent of B's stack interpreter, including after its first gap.
+implementation = overlay / "native.c"
+text = implementation.read_text()
+point = "      if( active )"
+assert text.count(point) == 1
+implementation.write_text(text.replace(point, """      if( code[ 0 ] == HB_P_POPSTATIC )
+         emit( context, 'Z', offset, HB_PCODE_MKUSHORT( code + 1 ), line, NULL );
+""" + point))
+with implementation.open("a") as source:
     source.write((lab / "reference.c").read_text())
 build_native.LAB = overlay
 build_native.native(area / "bin", lab.parents[2])
