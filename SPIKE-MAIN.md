@@ -1,6 +1,10 @@
-# Especificação executável · HBCI 36–40
+# Especificação executável · HBCI 41–45
 
-Base aprovada `ae3f422865caacd0eee391019edf44e1e9adf9c5` em `experiment/hbci-31-35-semantics`. Publicação exclusiva em `diegopego/harbour-core`, branch `experiment/hbci-36-40-runtime`.
+Base aprovada `2b548e74ef31b72ecf3cf9e75e2be99e4becd8d1` em
+`experiment/hbci-36-40-runtime`. Publicação exclusivamente no fork
+`diegopego/harbour-core` nos dois branches autorizados pelo operador.
+Configuração declarada pelo operador: GPT-6.2 Sol, raciocínio Light,
+velocidade Standard, sem subagentes.
 
 ## Base e organização permanente
 
@@ -31,51 +35,76 @@ Antes de ajustar o mecanismo, fixe exemplos com expectativas independentes, coor
 
 Use os gabaritos para medir separadamente vínculos corretos, falsos positivos, omissões, abstenções, duplicações e erros de papel. Para cada evolução relevante mostre pelo menos uma resposta correta e um limite real da CLI. Se não houver evidência para uma conclusão, devolva motivo e próximo comando seguro. Uma lista vazia não comprova ausência global. Nenhuma etapa promete refatoração automática segura.
 
-# Ciclo 4 · Fronteiras entre linguagens e execução
+# Ciclo 5 · Distribuição, desempenho e adoção
 
-Pergunta de revisão — Até onde a evidência acompanha uma chamada desde o PRG e em que ponto a execução passa a determinar o resultado?
+Pergunta de revisão — O HBCI pode acompanhar a manutenção de um checkout em evolução e de uma aplicação independente sem exigir que o programador conheça os experimentos?
 
-### 36 · Descoberta de provedores Harbour/C
+### Base experimental herdada do ciclo 4
 
-Use os perfis capturados para identificar unidades C, C emitido, regiões embutidas, objetos e provedores candidatos relevantes. Reduza a necessidade de indicar manualmente cada C a observe-link. Aproveite o mecanismo do 20. Preserve a origem da receita e não atribua prova de seleção a uma lista de candidatos. Compare gc0 e gc3 e inclua gc1/gc2 em controles de emissão.
+Os complementos aprovados das etapas 36 e 40 integram a regressão
+acumulada da etapa 45. Execute
+`experiments/upstream-intelligence/36-40-runtime/reproduce.sh all` para
+repetir as baterias anteriores e os ensaios complementares pela CLI
+instalada em área temporária. O ensaio nativo requer a toolchain local
+Linux/GCC e os artefatos indicados no relatório do ciclo 4.
 
-**Aceite.** Reproduza Alert e encontre um provedor adicional reservado. Demonstre uma definição embutida em PRG e diferencie a região C do PRG hospedeiro. Documente condições nas quais ainda é preciso fornecer uma receita ou arquivo explicitamente.
+Preserve os seguintes resultados no recorte das receitas e fixtures:
 
-### 37 · Prova do build e invalidação das relações externas
+- Descoberta de provedores nativos, reprodução exata de objetos e
+  associação ao fonte com evidência de seção e linha.
+- Correlação entre emissão do compilador e offset final do P-code,
+  com observação do opcode e do slot de símbolo pela VM instrumentada.
+- Seleção de métodos em envios calculados e correlação com a entrada no
+  corpo na mesma sessão síncrona.
+- Disponibilidade do símbolo público HRB antes da carga, durante a
+  carga e após a descarga, valores observados entre PRGs e
+  comportamento misto de codeblocks, macros e locais destacados.
 
-Siga seleção de objetos e bibliotecas por evidência real da toolchain. Verifique objetos compartilhados, ordem de bibliotecas, headers C, opções e entradas de link. Mantenha o contexto de link experimental separado do contexto do usuário. Ofereça explicação de cada elo observado e do primeiro elo desconhecido.
+Os resultados são demonstrações controladas. Permanecem limites de
+pesquisa na descoberta arbitrária de provedores Harbour/C, no mapeamento
+completo fonte–P-code dentro de blocos embutidos, na resolução geral de
+despacho dinâmico, na instrumentação de aplicações arbitrárias e na
+correlação concorrente ou multithread. Os valores da fixture sustentam
+afirmações sobre a execução observada. Rastreamento interprocedural
+estático completo, verificação geral de tipos explícitos e prova geral
+de segurança de refatoração seguem fora da cobertura demonstrada.
 
-**Aceite.** Mesmo objeto com dois provedores, um contexto alterado, um histórico e um sem seleção. Exercite header C prioritário novo. Confirme que consultas locais válidas sobrevivem à invalidação posterior. Não deduza despacho de VM do mapa do linker.
+Na etapa 41, considere a dependência de transporte dos eventos da VM
+descrita nas [decisões do ciclo 4](experiments/upstream-intelligence/36-40-runtime/DECISIONS.md#transporte-dos-eventos-da-vm).
+Mantenha a instrumentação da VM como origem dos fatos de execução.
+A adoção de um protocolo novo e a eliminação dos limites de pesquisa
+ficam fora dos critérios de aceite do ciclo 5.
 
-### 38 · Compilador de macros e blocos
+### 41 · Compatibilidade e evolução do observador
 
-Investigue as rotas do compilador de macros em src/macro e src/vm. Identifique lexer, gramática, código compartilhado e seleção efetiva na configuração estudada. Separe bloco comum, bloco criado pelo macrocompilador e outras construções que envolvam macros. Teste explicitamente, sem assumir a conclusão, a hipótese de detached locals em caminhos distintos.
+Diferencie versão da ferramenta, ABI do transporte, revisão do compilador e revisão do projeto. Investigue pelo menos duas revisões locais disponíveis ou um delta controlado e documentado quando a segunda não estiver disponível. Demonstre como adaptar ou recusar mudanças no compilador, headers e regras Make. Não relaxe validações para aceitar uma revisão incompatível.
 
-**Aceite.** Compare casos mínimos com texto constante e dependente de dados. Registre descritores, vínculos e efeitos observados por rota, ou delimite por que permanecem desconhecidos. Não generalize a partir de um único construtor. Uma consulta de indexação estática não pode compilar e executar texto arbitrário encontrado no projeto.
+**Aceite.** Branch com PRG modificado, regra Make divergente e observador incompatível têm diagnósticos distintos. Demonstre upgrade de versão e retorno à anterior em prefixo privado. Um usuário de aplicação deve poder identificar exatamente qual compilador analisou seu código.
 
-### 39 · Compilação de programas em execução e VM
+### 42 · Desempenho e armazenamento em uso prolongado
 
-Investigue separadamente compilação de texto de programa, geração e carga de HRB, execução de bloco e avaliação de macro. Defina identidade de fonte virtual e vínculo entre produtor, revisão, contexto de carga e evento observado. Comece por eventos oficiais disponíveis. Instrumente o mínimo necessário apenas se existir uma pergunta concreta sem resposta. Sem execução automática na indexação.
+Meça os projetos dos ciclos anteriores, custo de validação Python, documentos repetidos, consultas com muitos chamadores, revalidação de dependências e indexação sem mudanças. Simule várias revisões em fixtures. Faça profiling antes de otimizar. Avalie retenção, paginação e deduplicação preservando histórico explícito e integridade.
 
-**Aceite.** Em fixtures próprias autorizadas, separe criação, compilação, carga e execução. Demonstre que um evento observado em uma execução não se torna verdade universal. Se executar não for autorizado ou viável, entregue a parte estática e registre os elos pendentes. Compare com uma consulta normal sem runtime.
+**Aceite.** Antes/depois sobre as mesmas cargas, separando frio e quente, número de medições e p50/p95 quando úteis. Verifique paridade da projeção, pico de memória e tamanho do índice após as revisões. Teste limpeza segura em área descartável com arquivos sentinela alheios.
 
-### 40 · Consulta de percurso e limites da prova
+### 43 · Distribuição experimental independente
 
-Integre os resultados em consulta compacta por posição ou identidade, com nível de evidência por elo, caminhos alternativos e motivo de parada. Diferencie fonte, PP, declaração, emissão, objeto, link, carga e execução. Evite misturar builds, sessões ou perfis. Preserve uso da CLI sem dependências nativas opcionais.
+Prepare uma distribuição local reproduzível para a plataforma demonstrada. Teste uso sem árvore de experimentos e, quando tecnicamente e juridicamente viável, sem exigir do consumidor final os fontes completos do compilador. Inventarie componentes e licenças, sem publicar binários nem garantir permissões não verificadas. Preserve a alternativa de construção local. Separe dependências obrigatórias das opcionais.
 
-**Aceite.** Um percurso PRG→C, um PRG→PRG, um envio dinâmico e um caso de fonte virtual. Exercite configuração incompleta e invalidação de uma etapa intermediária. Registre custo adicional e limites. Publique e pare antes da etapa 41.
+**Aceite.** Instalação, diagnóstico, projeto externo, atualização e desinstalação em dois prefixos isolados. Demonstre proteção contra colisão com executável alheio, caminhos com espaços e dependências ausentes. Documente claramente o que ainda depende do checkout oficial. Nenhuma instalação permanente nesse ciclo.
 
-## Controles da revisão
+### 44 · Experiência real do Codex
 
-Preservar as fases fonte físico, PP, expressão, resolução, P-code, geração de C, compilação C, relocações, link, carga, registro e execução. Identificar revisão, receita, build, sessão, fixture e entradas. Localizar o primeiro elo desconhecido e qualificar conflitos, fatos oficiais, inferências e premissas.
+Aplique a CLI instalada a pelo menos dez perguntas inéditas de manutenção distribuídas entre Core, biblioteca, utilitário e aplicação temporária. Inclua pergunta sem alvo conhecido, dependência de CH, classe, variável, impacto, vínculo externo e uma consulta após edição. Use gabaritos definidos previamente. Registre quantidade e tamanho das respostas, número de consultas e necessidade de confirmação no fonte. Não compare modelos ou regex.
 
-Reaproveitar Marcos 15, 19 e 20. Conferir gc0 a gc3, C embutido e reserva. Preservar candidatos, seleção e destino observado. Examinar limites de caminhos e detalhe de classes, candidatas entre unidades e despacho oficial.
+**Aceite.** Resolva as perguntas usando a interface pública, sem SQL manual nem leitura de logs internos para perguntas comuns. Corrija atritos comprovados e repita. Entregue AGENTS-HBCI.md conciso, guia de adoção por projeto e exemplos com comandos reais. Não altere as instruções instaladas do operador.
 
-Examinar blocos comuns, estendidos, aninhados, retornados, capturas de local e parâmetro, macrocompilação e texto de bloco. Distinguir diagnósticos de compilação de efeitos de execução. Conferir HB_COMPILEBUF, HB_COMPILEFROMBUF e ciclo de vida HRB com fontes virtuais constantes e dados sintéticos. Comparar a cadeia Main/MyFunc/MyFunc1 entre PRGs com o controle 22, sem antecipar análise de fluxo.
+### 45 · Candidato de entrega e decisão de adoção
 
-Executar exclusivamente fixtures originais revisadas, em área privada, com limites e autorização explícita. Sem dados reais, credenciais ou rede durante experimentos. A indexação permanece estática. Estudos de edição devem partir de posições justificadas do índice e validar fixture com gabarito independente.
+Faça instalação limpa a partir do pacote consolidado, execute a regressão acumulada, reabra em outra sessão de processo, atualize e teste recuperação. Use um projeto reservado de família diferente. Classifique prontidão separadamente para manutenção do Core, aplicações PRG/CH, bibliotecas e investigação dinâmica. Registre recursos experimentais desabilitados por padrão e riscos conhecidos.
 
-Preservar as 18 receitas cumulativas, Core 112, universo contrib 301, PP, classes, variáveis, campos, atualização, perfis, SQLite, link e produtos. Medir estática e dinâmica separadamente. Registrar configuração declarada, verificável e medições disponíveis. Documentar analisabilidade gradual e fronteiras confiáveis, efeitos não locais, lacunas de instrumentação e prioridades futuras sem introduzir novos sistemas de análise ou sintaxe.
+**Aceite.** Entregue matriz final de compatibilidade e cobertura, documentação de instalação e reversão, manifesto de versão, resultados reproduzíveis e recomendação de adoção. Identifique o primeiro trabalho real apropriado para Diego e o que ainda não deve ser automatizado. Faça push apenas do branch autorizado. Não publique release, não instale permanentemente e não inicie novo ciclo.
+
 ## Formato do relatório a cada cinco etapas
 
 1. Decisão técnica em uma página, incluindo o que Diego consegue fazer agora.

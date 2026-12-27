@@ -1,0 +1,66 @@
+{
+  "previous": {
+    "version": "0.4.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "release": "0ec371ade7891cd7d8b53751"
+  },
+  "current": {
+    "version": "0.5.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "release": "824e4a23c49def6ce74c0ccb",
+    "observer_abi": 6,
+    "readable_abis": [
+      4,
+      5,
+      6
+    ],
+    "compiler": {
+      "path": "$AREA/prefix/lib/hbci/824e4a23c49def6ce74c0ccb/build/observed/harbour",
+      "sha256": "186879a3893e0edd9209d770e8476e7105ee459f471cd677e2c23f7370255e97",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "comparison": {
+    "revision": "886f68f5b2223274fb0b8780b7043a8d5c847c7e",
+    "changed": [
+      "include/hbapifs.h",
+      "src/rdd/dbf1.c",
+      "src/rdd/dbffpt/dbffpt1.c",
+      "src/rdd/workarea.c",
+      "src/rtl/filesys.c",
+      "src/rtl/gtcgi/gtcgi.c",
+      "src/rtl/gtxwc/gtxwc.c",
+      "src/rtl/hbdyn.c",
+      "src/rtl/hbproces.c",
+      "src/rtl/hbsocket.c",
+      "src/rtl/strtran.c",
+      "src/vm/hvm.c",
+      "src/vm/macro.c",
+      "src/vm/memvars.c",
+      "src/vm/runner.c"
+    ]
+  },
+  "edited": {
+    "symbols": 0,
+    "functions_and_scopes": 3,
+    "references": 0,
+    "relations": 0,
+    "captures": 0,
+    "dependencies": 1,
+    "discovered": 1,
+    "eligible": 1,
+    "selected": 1,
+    "excluded": 0,
+    "ch_physical": 0,
+    "ch_participations": 0,
+    "attempted": 1,
+    "accepted": 1,
+    "refused": 0,
+    "reused": 0,
+    "processed": 1,
+    "collected": 1
+  },
+  "make_rejection": "{\"error\": \"operation\", \"reason\": \"configuração Make diverge da revisão oficial suportada\"}",
+  "abi_rejection": "{\"error\": \"operation\", \"reason\": \"ABI do observador instalado incompatível\"}",
+  "rollback": true
+}

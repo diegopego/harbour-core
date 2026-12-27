@@ -12,6 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
+OBSERVER_ABI = 6
 
 
 def sha(data):
@@ -110,7 +111,8 @@ def build(area, root, *, profile=False):
 
     paths = ("src", "include", "config", "utils/hbmk2", "Makefile", "ChangeLog.txt")
     objects = run(["git", "rev-parse", *(f"{OFFICIAL}:{path}" for path in paths)], root)
-    manifest = dict(base=OFFICIAL, source_objects=dict(zip(paths, objects.decode().splitlines(), strict=True)), parser_tables={name: len(data) for name, data in tables.items()},
+    manifest = dict(base=OFFICIAL, observer_abi=OBSERVER_ABI,
+                    source_objects=dict(zip(paths, objects.decode().splitlines(), strict=True)), parser_tables={name: len(data) for name, data in tables.items()},
                     parser_token_codes=len(tokens), binaries=binaries, flags=FLAGS,
                     standard_sha256=sha((area / "pptable.c").read_bytes()),
                     instrument_sha256=sha(b"".join(path.read_bytes() for path in

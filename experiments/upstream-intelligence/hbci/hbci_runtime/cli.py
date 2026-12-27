@@ -17,7 +17,7 @@ from capture import fingerprint
 import project
 from inventory import scan
 from queries import query
-from transport import require
+from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
@@ -168,6 +168,7 @@ def parser():
 def doctor(args, area):
     installed = release()
     manifest = json.loads((LAB / "build/build.json").read_text())
+    require(manifest.get("observer_abi", 6) in READABLE_ABIS, "ABI do observador instalado incompatível")
     binary = {name: fingerprint(row["path"])["sha256"] == row["sha256"]
               for name, row in manifest["binaries"].items()}
     require(all(binary.values()), "compilador instalado não corresponde ao manifesto")
@@ -343,7 +344,11 @@ def index_projects(area, root, args):
 def run(args):
     action = args.action
     if action == "version":
-        return {key: release()[key] for key in ("version", "compiler_revision", "release")}
+        installed = release()
+        manifest = json.loads((LAB / "build/build.json").read_text())
+        return {key: installed[key] for key in ("version", "compiler_revision", "release")} | dict(
+            observer_abi=manifest.get("observer_abi", 6), readable_abis=READABLE_ABIS,
+            compiler=manifest["binaries"]["observed"])
     if action == "explain" and args.state:
         return dict(state=args.state, reason=REASONS[args.state])
     root = args.project.resolve()

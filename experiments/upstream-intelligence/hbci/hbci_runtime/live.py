@@ -13,7 +13,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from build import ENV, LAB, sha
-from transport import Rejected, decode, require
+from transport import READABLE_ABIS, Rejected, decode, require
 
 FIXED_DEFINES = ['__DATE__="2000-01-01"', '__TIME__="00:00:00"',
                  "__TIMESTAMP__=t\"2000-01-01 00:00:00.000\""]
@@ -67,6 +67,7 @@ def recipe(area, source, includes, defines, mode, *, installation, cwd):
             not set(names) & {item.split("=")[0] for item in FIXED_DEFINES}, "defines fora do recorte")
     require(mode in (0, 1, 2, 3), "modalidade fora do recorte")
     build_data = json.loads((installation / "build/build.json").read_text())
+    require(build_data.get("observer_abi", 6) in READABLE_ABIS, "ABI do observador instalado incompatível")
     compiler = build_data["binaries"]["observed"]
     return dict(unit=source, cwd=str(cwd), includes=directories, defines=[*defines, *FIXED_DEFINES],
                 mode=mode, environment=ENV, host=HOST, compiler=compiler,

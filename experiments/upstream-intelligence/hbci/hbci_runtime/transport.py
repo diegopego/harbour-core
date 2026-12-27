@@ -6,6 +6,8 @@ import os
 
 from build import sha
 
+READABLE_ABIS = (4, 5, 6)
+
 
 class Rejected(ValueError):
     pass
@@ -38,7 +40,7 @@ def decode(payload, run, recipe, status):
     footer = lines[-1].decode("ascii").strip().split("\t")
     require(footer == ["end", str(len(lines) - 1), checksum(b"".join(lines[:-1])), str(status)],
             "fim, contagem, checksum ou status incompatível")
-    version = next((v for v in (4, 5, 6) if lines[0] == f"begin\t{v}\t{run}\tcompiler-prg\n".encode()), None)
+    version = next((v for v in READABLE_ABIS if lines[0] == f"begin\t{v}\t{run}\tcompiler-prg\n".encode()), None)
     require(version is not None, "versão, início ou execução incompatível")
 
     ids, origin_graph = set(), {}
