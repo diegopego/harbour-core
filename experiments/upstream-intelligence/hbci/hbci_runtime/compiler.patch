@@ -489,6 +489,13 @@
 +      up18_pcode_shift( pFunc, nPos, nCount, 0 );
 @@ -3710,0 +3838,1 @@
 +         up18_capture_slot( pVar, wPos );
+@@ -3734,1 +3863,3 @@
++   if( ! pCodeblock->bError )
++      up46_pcode_embed( pCodeblock, HB_COMP_PARAM->functions.pLast );
+    hb_compGenPCodeN( pCodeblock->pCode, pCodeblock->nPCodePos, HB_COMP_PARAM );
+@@ -3813,1 +3944,2 @@
++   up18_pcode_shift( pCodeblock, 0, pCodeblock->nPCodePos, 0 );
+    pCodeblock->nPCodePos = 0;
 @@ -3832,0 +3961,1 @@
 +      up18_capture_end( pVar );
 @@ -3838,0 +3968,1 @@

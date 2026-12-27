@@ -6,7 +6,7 @@ import os
 
 from build import sha
 
-READABLE_ABIS = (4, 5, 6)
+READABLE_ABIS = (4, 5, 6, 7)
 
 
 class Rejected(ValueError):
@@ -48,7 +48,7 @@ def decode(payload, run, recipe, status):
     references, live, modules, emissions, reports = [], set(), [], [], []
     captures, open_captures, symbols, calls, rewrites = {}, set(), {}, [], {}
     block_gaps, messages, table_slots, function_refs = [], [], set(), {}
-    emission_sites, final_positions = set(), {}
+    emission_sites, final_positions, block_positions = set(), {}, {}
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
@@ -62,7 +62,7 @@ def decode(payload, run, recipe, status):
               "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
               "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
-              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "pcode-final": 5, "retire": 1, "emit": 2, "result": 2}
+              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
 
     def new(value):
         number = int(value)
@@ -387,6 +387,11 @@ def decode(payload, run, recipe, status):
             require(version >= 6 and key in emission_sites and key not in final_positions and final >= 0,
                     "posição P-code final sem emissão correspondente")
             final_positions[key] = final
+            if version >= 7:
+                block_base = int(fields[5])
+                require(0 <= block_base <= final, "base P-code de bloco incompatível")
+                if block_base:
+                    block_positions[key] = dict(base=block_base, offset=final - block_base)
         elif kind == "emit":
             emissions.append(list(map(int, fields)))
         elif kind == "result":
@@ -556,7 +561,9 @@ def decode(payload, run, recipe, status):
                 roots.add(origin)
             call_emissions.append(dict(site=point, symbol=native_symbol, owner=frame, role=role,
                                        origin=origin or None, buffer_offset=offset,
-                                       final_offset=final_positions.get(emission_key)))
+                                       final_offset=final_positions.get(emission_key),
+                                       **({"final_block": block_positions[emission_key]}
+                                          if emission_key in block_positions else {})))
         if not direct:
             if origin:
                 roots.add(origin)

@@ -25,7 +25,8 @@ typedef struct UP18_PCODE
 {
    PHB_HFUNC function;
    unsigned long expression, symbol, owner;
-   HB_SIZE initial, current;
+   HB_SIZE initial, current, block_base;
+   HB_BOOL embedded, block_location_lost;
    HB_USHORT slot;
    HB_BOOL removed;
    struct UP18_PCODE * next;
@@ -172,7 +173,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t6\t%s\tcompiler-prg", run );
+      up17_event( "begin\t7\t%s\tcompiler-prg", run );
    }
 }
 
@@ -750,7 +751,7 @@ void up18_selected( HB_COMP_DECL, PHB_EXPR expr, PHB_HSYMBOL symbol, HB_USHORT s
       PHB_HFUNC function = HB_COMP_PARAM->functions.pLast;
       up17_event( "invoke\t%lu\t%lu\t%lu\t%c\t%" HB_PFS "u", occurrence->id, selected->id,
                   frame->id, occurrence->role, function->nPCodePos );
-      if( occurrence->role == 'C' && ! function->pOwner )
+      if( occurrence->role == 'C' )
       {
          UP18_PCODE * position = ( UP18_PCODE * ) calloc( 1, sizeof( *position ) );
          if( ! position )
@@ -782,6 +783,13 @@ void up18_pcode_noops( PHB_HFUNC function, const HB_SIZE * removed, HB_SIZE coun
             ++i;
          p->removed = i < count && removed[ i ] - p->current < 3;
          p->current -= i;
+         if( p->embedded && ! p->block_location_lost )
+         {
+            i = 0;
+            while( i < count && removed[ i ] < p->block_base )
+               ++i;
+            p->block_base -= i;
+         }
       }
    }
 }
@@ -791,12 +799,36 @@ void up18_pcode_shift( PHB_HFUNC function, HB_SIZE start, HB_SIZE removed, HB_SI
    UP18_PCODE * p;
    for( p = call_positions; p; p = p->next )
    {
-      if( p->function == function && ! p->removed && p->current >= start )
+      if( p->function != function || p->removed )
+         continue;
+      if( p->embedded && ! p->block_location_lost && p->block_base >= start )
+      {
+         if( p->block_base - start < removed )
+            p->block_location_lost = HB_TRUE;
+         else
+            p->block_base = p->block_base - removed + inserted;
+      }
+      if( p->current >= start )
       {
          if( p->current - start < removed )
             p->removed = HB_TRUE;
          else
             p->current = p->current - removed + inserted;
+      }
+   }
+}
+
+void up46_pcode_embed( PHB_HFUNC block, PHB_HFUNC parent )
+{
+   UP18_PCODE * p;
+   for( p = call_positions; p; p = p->next )
+   {
+      if( p->function == block && ! p->removed )
+      {
+         p->function = parent;
+         p->block_base = parent->nPCodePos + ( p->embedded ? p->block_base : 0 );
+         p->current += parent->nPCodePos;
+         p->embedded = HB_TRUE;
       }
    }
 }
@@ -815,9 +847,10 @@ void up18_pcode_end( PHB_HFUNC function )
       if( ! p->removed && p->current <= function->nPCodePos && function->nPCodePos - p->current >= 3 )
       {
          const HB_BYTE * code = function->pCode + p->current;
-         if( code[ 0 ] == HB_P_PUSHFUNCSYM && HB_PCODE_MKUSHORT( code + 1 ) == p->slot )
-            up17_event( "pcode-final\t%lu\t%lu\t%lu\t%" HB_PFS "u\t%" HB_PFS "u",
-                        p->expression, p->symbol, p->owner, p->initial, p->current );
+         if( code[ 0 ] == HB_P_PUSHFUNCSYM && HB_PCODE_MKUSHORT( code + 1 ) == p->slot &&
+             ! p->block_location_lost )
+            up17_event( "pcode-final\t%lu\t%lu\t%lu\t%" HB_PFS "u\t%" HB_PFS "u\t%" HB_PFS "u",
+                        p->expression, p->symbol, p->owner, p->initial, p->current, p->block_base );
       }
       *link = p->next;
       free( p );

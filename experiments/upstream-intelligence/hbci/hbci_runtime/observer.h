@@ -69,6 +69,7 @@ void up18_push_funref( HB_COMP_DECL, PHB_EXPR );
 void up18_selected( HB_COMP_DECL, PHB_EXPR, PHB_HSYMBOL, HB_USHORT );
 void up18_pcode_noops( PHB_HFUNC, const HB_SIZE *, HB_SIZE );
 void up18_pcode_shift( PHB_HFUNC, HB_SIZE, HB_SIZE, HB_SIZE );
+void up46_pcode_embed( PHB_HFUNC, PHB_HFUNC );
 void up18_pcode_end( PHB_HFUNC );
 void up18_symbols_end( void );
 
