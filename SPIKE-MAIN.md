@@ -105,6 +105,17 @@ Faça instalação limpa a partir do pacote consolidado, execute a regressão ac
 
 **Aceite.** Entregue matriz final de compatibilidade e cobertura, documentação de instalação e reversão, manifesto de versão, resultados reproduzíveis e recomendação de adoção. Identifique o primeiro trabalho real apropriado para Diego e o que ainda não deve ser automatizado. Faça push apenas do branch autorizado. Não publique release, não instale permanentemente e não inicie novo ciclo.
 
+## Requisitos complementares autorizados
+
+Registre a direção arquitetural de Diego no HBCI e preserve a autoridade
+das ferramentas oficiais. Mantenha a ativação explícita dos ensaios
+dinâmicos, com fixtures verificadas e isolamento experimental
+documentado. Investigue proveniência e compatibilidade dos artefatos,
+transporte textual da VM e opções de consumo programático, inclusive
+cliente Harbour. Entregue guia de adoção, AGENTS-HBCI.md, registro de
+dívida técnica e prontidão também para manutenção assistida por IA.
+Sintaxe e flags de linguagem, tipagem e contratos ficam fora do ciclo.
+
 ## Formato do relatório a cada cinco etapas
 
 1. Decisão técnica em uma página, incluindo o que Diego consegue fazer agora.

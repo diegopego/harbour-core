@@ -1,9 +1,10 @@
 """Exercise release identity, revision controls and rollback in a private prefix."""
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import sys
+
+from replay_install import materialize
 
 TOOL = Path(__file__).resolve().parents[1]
 CORE = TOOL.parents[2]
@@ -15,6 +16,12 @@ app.mkdir()
 unit = app / "main.prg"
 unit.write_text("PROCEDURE Main()\n   RETURN\n")
 launcher = prefix / "bin/hbci"
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", app, "-c", "user.name=HBCI Fixture",
+                                    "-c", "user.email=fixture@example.invalid", *args],
+                                   text=True, timeout=10).strip()
 
 
 def run(*args, error=None):
@@ -31,13 +38,12 @@ def cli(*args, root=app, **kwargs):
 
 
 previous = area / "previous"
-shutil.copytree(TOOL / "hbci_runtime", previous / "hbci_runtime",
-                ignore=shutil.ignore_patterns("__pycache__"))
-for name in ("install.py", "hbci_runtime/build.py", "hbci_runtime/live.py",
-             "hbci_runtime/cli.py", "hbci_runtime/transport.py"):
-    tracked = (TOOL / name).relative_to(CORE)
-    (previous / name).write_bytes(subprocess.check_output(
-        ["git", "-C", CORE, "show", f"{BASE}:{tracked}"]))
+materialize(BASE, previous)
+
+git("init", "-q", "-b", "original")
+git("add", "main.prg")
+git("commit", "-qm", "Original PRG")
+original_project_revision = git("rev-parse", "HEAD")
 
 install_args = ("install", "--prefix", prefix, "--compiler-source", CORE)
 run(sys.executable, "-B", previous / "install.py", *install_args)
@@ -49,12 +55,21 @@ assert new["version"] == "0.5.0" and new["observer_abi"] == 6, new
 assert new["compiler_revision"] == old["compiler_revision"], new
 cli("init", "--file", "main.prg")
 assert cli("index")["summary"]["accepted"] == 1
+git("switch", "-qc", "edited")
 unit.write_text("PROCEDURE Main()\n   RETURN\n\nFUNCTION Added()\n   RETURN 41\n")
+git("add", "main.prg")
+git("commit", "-qm", "Edited PRG")
+edited_project_revision = git("rev-parse", "HEAD")
+assert cli("status")["state"] == "stale"
 edited = cli("update")
 assert edited["summary"]["collected"] == 1 and cli("functions", "--name", "Added")["observed"] == 1
 
 # The Make policy exits before reading or executing the divergent recipe.
 (app / "Makefile").write_text("all:\n\t@false\n")
+objects = subprocess.check_output(["git", "-C", CORE, "rev-parse", "--path-format=absolute",
+                                   "--git-path", "objects"], text=True).strip()
+(app / ".git/objects/info/alternates").write_text(objects + "\n")
+assert git("rev-parse", "--verify", new["compiler_revision"]) == new["compiler_revision"]
 make_error = run(launcher, "--state-dir", area / "state", "--project", app,
                  "--profile", "make", "init", "--make", "core",
                  error="configuração Make diverge")
@@ -75,5 +90,6 @@ changed = subprocess.check_output(["git", "-C", CORE, "diff", "--name-only",
                                   other, new["compiler_revision"], "--", "include", "src"], text=True).splitlines()
 assert "include/hbapifs.h" in changed
 print(json.dumps(dict(previous=old, current=new, comparison=dict(revision=other, changed=changed),
+                      project_revisions=[original_project_revision, edited_project_revision],
                       edited=edited["summary"], make_rejection=make_error, abi_rejection=abi_error,
                       rollback=True), ensure_ascii=False, indent=2).replace(str(area), "$AREA"))

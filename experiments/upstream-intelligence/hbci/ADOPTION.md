@@ -52,3 +52,9 @@ primeiro recorte pode cobrir `version`, `status`, `functions` e
 facilitaria a evolução desse cliente. SQLite permanece detalhe interno.
 O cliente pode apresentar resultados ao Codex ou a interfaces Harbour
 sem reproduzir gramática ou semântica da linguagem.
+
+Para atribuir uma resposta antiga à ferramenta correta, anote o ID do
+snapshot e consulte `explain --unit ARQUIVO --snapshot ID --details`.
+A receita registrada inclui o binário observado com versão e hash. O
+comando `version` descreve a instalação ativa e seu ABI, inclusive
+quando o índice ainda contém snapshots produzidos por outra instalação.

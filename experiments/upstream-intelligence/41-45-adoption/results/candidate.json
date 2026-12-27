@@ -1,0 +1,186 @@
+{
+  "manifest": {
+    "format": 1,
+    "platform": [
+      "Linux",
+      "x86_64"
+    ],
+    "release": "dda6d57ebb04f6d5c01dc0fc",
+    "version": "0.5.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "file_count": 96
+  },
+  "identity": {
+    "version": "0.5.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "release": "6c7aea68b8330abca665e0ef",
+    "observer_abi": 6,
+    "readable_abis": [
+      4,
+      5,
+      6
+    ],
+    "compiler": {
+      "path": "$AREA/test/candidate-prefix/lib/hbci/6c7aea68b8330abca665e0ef/build/observed/harbour",
+      "sha256": "186879a3893e0edd9209d770e8476e7105ee459f471cd677e2c23f7370255e97",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "profile": "extras/httpsrv/_cookie.prg",
+  "first_attempt": {
+    "project": "$CORE/extras/httpsrv",
+    "profile": "default",
+    "snapshot": 1,
+    "coverage": "partial",
+    "summary": {
+      "symbols": 16,
+      "functions_and_scopes": 13,
+      "references": 31,
+      "relations": 24,
+      "captures": 2,
+      "dependencies": 3,
+      "discovered": 1,
+      "eligible": 1,
+      "selected": 1,
+      "excluded": 0,
+      "ch_physical": 2,
+      "ch_participations": 2,
+      "attempted": 1,
+      "accepted": 1,
+      "refused": 0,
+      "reused": 0,
+      "processed": 1,
+      "collected": 1
+    },
+    "update_ms": 91.606,
+    "units": [
+      {
+        "unit": "$CORE/extras/httpsrv/_cookie.prg",
+        "result": "coletada",
+        "collect_ms": 5.886,
+        "import_ms": 48.099,
+        "decode_ms": 37.588,
+        "persist_ms": 9.78,
+        "counts": {
+          "declarations": 16,
+          "references": 31,
+          "scopes": 13,
+          "calls": 24,
+          "captures": 2,
+          "dependencies": 3,
+          "attempts": 2
+        },
+        "stream_bytes": 405515
+      }
+    ],
+    "discovery": {
+      "head": null,
+      "configuration": "87a03921a149a7ab335ccfefd094062831b0308acf8b1356415c70147bdb5af3",
+      "units": [
+        "$CORE/extras/httpsrv/_cookie.prg"
+      ],
+      "make_files": {},
+      "counts": {
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0
+      }
+    },
+    "capture_invocations": 0
+  },
+  "class_result": {
+    "id": "c41eb7172438:1:m14",
+    "kind": "method_registration_code",
+    "name": "GetCookie",
+    "argument": "GetCookie",
+    "class_name": "uhttpd_Cookie",
+    "class_association": "same_compiler_owner",
+    "owner": "c41eb7172438:1:s3166",
+    "module": 1,
+    "installation": "ADDMETHOD",
+    "implementation": "c41eb7172438:1:s6069",
+    "implementation_site": null,
+    "implementation_origin": 6067,
+    "implementation_trigger": {
+      "bytes": "4d4554484f44",
+      "column": 1,
+      "file": "$CORE/extras/httpsrv/_cookie.prg",
+      "interval": [
+        5728,
+        5734
+      ],
+      "kind": "physical",
+      "line": 169
+    },
+    "implementation_line": 169,
+    "constructor_name": "UHTTPD_COOKIE",
+    "bases": [
+      {
+        "name": "HBOBJECT",
+        "ordinal": 0,
+        "role": "base-reference"
+      }
+    ],
+    "data_names": [],
+    "scope_flags": null,
+    "declaration_site": {
+      "bytes": "4d4554484f44",
+      "column": 4,
+      "file": "$CORE/extras/httpsrv/_cookie.prg",
+      "interval": [
+        2954,
+        2960
+      ],
+      "kind": "physical",
+      "line": 70
+    },
+    "evidence": "pp_rule",
+    "dynamic_target": null,
+    "origin": 4392
+  },
+  "reopened": "current",
+  "update": {
+    "symbols": 16,
+    "functions_and_scopes": 13,
+    "references": 31,
+    "relations": 24,
+    "captures": 2,
+    "dependencies": 3,
+    "discovered": 1,
+    "eligible": 1,
+    "selected": 1,
+    "excluded": 0,
+    "ch_physical": 2,
+    "ch_participations": 2,
+    "attempted": 0,
+    "accepted": 1,
+    "refused": 0,
+    "reused": 1,
+    "processed": 1,
+    "collected": 0
+  },
+  "corrupt_refusal": {
+    "error": "sqlite",
+    "reason": "file is not a database"
+  },
+  "recovery": {
+    "snapshot": 1,
+    "profile": "default",
+    "summary": {
+      "coletada": 1
+    }
+  },
+  "integrity": {
+    "integrity": [
+      "ok"
+    ],
+    "foreign_keys": []
+  },
+  "sentinel_preserved": true,
+  "dynamic_guard": {
+    "error": "usage",
+    "reason": "the following arguments are required: --allow-fixtures"
+  },
+  "uninstall_preserved_index": true
+}

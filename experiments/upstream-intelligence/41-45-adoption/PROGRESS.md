@@ -61,3 +61,27 @@ aceitar `impact --header`. Corrigimos a leitura do campo e registramos
 o comando de origem indireta no guia. A repetição resolveu 12/12.
 A candidata externa em hbnf ainda requer verificação de link.
 [Primeira passagem](results/adoption-first.json) · [Repetição](results/adoption.json)
+
+## 45 · Candidato
+
+Base: `8a02012bcb`. Controles: instalação limpa de pacote local,
+reabertura em processo distinto, atualização, falha SQLite induzida
+em índice descartável e recuperação. Reserva predefinida: extras,
+`httpsrv/_cookie.prg`, método GetCookie (declaração 70,
+implementação 169). A regressão herdada inclui os ensaios nativos
+e as três observações de envio VM.
+
+Primeira tentativa do reprodutor interrompida antes de instalar o pacote:
+o cálculo do prefixo seguiu o symlink do launcher até o release.
+A repetição usa o caminho do launcher fornecido pelo instalador.
+
+Resultado demonstrado localmente. O candidato verificou o pacote, indexou
+a reserva sem executar o serviço e encontrou GetCookie conforme o gabarito.
+Uma sessão posterior reutilizou o snapshot. O índice descartável
+corrompido foi recusado e reconstruído com integridade, preservando um
+diretório sentinela. A CLI recusou a execução dinâmica sem habilitação
+explícita. A suíte herdada passou as sete baterias, incluindo 18 receitas
+históricas e três despachos de VM instrumentados. A compatibilidade
+foi revalidada usando dois branches da fixture PRG e uma regra Make
+divergente com a revisão oficial disponível. Os reprodutores de
+armazenamento, distribuição e adoção também passaram no fechamento.

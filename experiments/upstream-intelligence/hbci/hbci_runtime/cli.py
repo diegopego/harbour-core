@@ -296,9 +296,6 @@ def rebuild(area, root, view, config):
         for folder in (candidate / "runs").glob("*"):
             folder.rename(destination / folder.name)
         (candidate / "index.sqlite").replace(area / "index.sqlite")
-    for directory in area.glob("bridge-*"):
-        if directory.is_dir() and not directory.is_symlink():
-            shutil.rmtree(directory)
     return dict(snapshot=answer["snapshot"], profile=view, summary=answer["counts"])
 
 

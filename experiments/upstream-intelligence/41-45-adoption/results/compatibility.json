@@ -7,7 +7,7 @@
   "current": {
     "version": "0.5.0",
     "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
-    "release": "824e4a23c49def6ce74c0ccb",
+    "release": "dda6d57ebb04f6d5c01dc0fc",
     "observer_abi": 6,
     "readable_abis": [
       4,
@@ -15,7 +15,7 @@
       6
     ],
     "compiler": {
-      "path": "$AREA/prefix/lib/hbci/824e4a23c49def6ce74c0ccb/build/observed/harbour",
+      "path": "$AREA/prefix/lib/hbci/dda6d57ebb04f6d5c01dc0fc/build/observed/harbour",
       "sha256": "186879a3893e0edd9209d770e8476e7105ee459f471cd677e2c23f7370255e97",
       "version": "Harbour 3.2.1dev (r2612232314)"
     }
@@ -40,6 +40,10 @@
       "src/vm/runner.c"
     ]
   },
+  "project_revisions": [
+    "2ba6cf14deab389497e3c7850dd3b0d5da44be6f",
+    "f10be994664909a05b9b571ce1bec9a099b8dd3a"
+  ],
   "edited": {
     "symbols": 0,
     "functions_and_scopes": 3,
