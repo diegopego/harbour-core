@@ -1,0 +1,190 @@
+{
+  "before": {
+    "measurements": {
+      "fixture_cold": {
+        "n": 1,
+        "p50_ms": 288.66,
+        "p95_ms": null,
+        "peak_rss_kib": 27328,
+        "max_reply_bytes": 424
+      },
+      "fixture_warm": {
+        "n": 34,
+        "p50_ms": 78.65,
+        "p95_ms": 104.26,
+        "peak_rss_kib": 27724,
+        "max_reply_bytes": 425
+      },
+      "callers": {
+        "n": 10,
+        "p50_ms": 70.71,
+        "p95_ms": 78.22,
+        "peak_rss_kib": 27492,
+        "max_reply_bytes": 6406
+      },
+      "header_revalidation": {
+        "n": 6,
+        "p50_ms": 224.47,
+        "p95_ms": null,
+        "peak_rss_kib": 27720,
+        "max_reply_bytes": 427
+      },
+      "core_cold": {
+        "n": 1,
+        "p50_ms": 109.34,
+        "p95_ms": null,
+        "peak_rss_kib": 27496,
+        "max_reply_bytes": 416
+      },
+      "core_warm": {
+        "n": 3,
+        "p50_ms": 74.11,
+        "p95_ms": null,
+        "peak_rss_kib": 27404,
+        "max_reply_bytes": 416
+      },
+      "library_cold": {
+        "n": 1,
+        "p50_ms": 95.42,
+        "p95_ms": null,
+        "peak_rss_kib": 27416,
+        "max_reply_bytes": 420
+      },
+      "library_warm": {
+        "n": 3,
+        "p50_ms": 80.9,
+        "p95_ms": null,
+        "peak_rss_kib": 27572,
+        "max_reply_bytes": 419
+      },
+      "utility_cold": {
+        "n": 1,
+        "p50_ms": 137.5,
+        "p95_ms": null,
+        "peak_rss_kib": 30268,
+        "max_reply_bytes": 425
+      },
+      "utility_warm": {
+        "n": 3,
+        "p50_ms": 75.23,
+        "p95_ms": null,
+        "peak_rss_kib": 27532,
+        "max_reply_bytes": 424
+      }
+    },
+    "projection": "5a94c7a39410ff4b6213a055020e9494a08f542c2df80420192929cf04feee80",
+    "before_prune_bytes": 3665920,
+    "after_prune_bytes": 1036288,
+    "retention": {
+      "snapshots_removed": 5,
+      "generations_retained": 25,
+      "index_bytes": 1036288
+    },
+    "history": "historical",
+    "integrity": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_keys": []
+    },
+    "sentinels": [
+      false,
+      false
+    ],
+    "warm_profile": "Sat Dec 26 23:15:30 2026    $AREA/cold.prof\n\n         77522 function calls (76762 primitive calls) in 0.077 seconds\n\n   Ordered by: cumulative time\n   List reduced from 814 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n     38/1    0.000    0.000    0.077    0.077 {built-in method builtins.exec}\n        1    0.000    0.000    0.077    0.077 cli.py:1(<module>)\n    62/13    0.000    0.000    0.042    0.003 <frozen importlib._bootstrap>:1349(_find_and_load)\n    62/13    0.000    0.000    0.042    0.003 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)\n    52/13    0.000    0.000    0.041    0.003 <frozen importlib._bootstrap>:911(_load_unlocked)\n    36/13    0.000    0.000    0.041    0.003 <frozen importlib._bootstrap_external>:989(exec_module)\n   130/31    0.000    0.000    0.039    0.001 <frozen importlib._bootstrap>:480(_call_with_frames_removed)\n        1    0.000    0.000    0.034    0.034 cli.py:453(main)\n       36    0.000    0.000    0.027    0.001 <frozen importlib._bootstrap_external>:1062(get_code)\n        9    0.000    0.000    0.023    0.003 <frozen importlib._bootstrap_external>:1054(source_to_code)\n        9    0.023    0.003    0.023    0.003 {built-in method builtins.compile}\n        1    0.000    0.000    0.020    0.020 cli.py:344(run)\n        1    0.000    0.000    0.020    0.020 cli.py:198(update)\n        1    0.000    0.000    0.013    0.013 cli.py:70(parser)\n        1    0.000    0.000    0.011    0.011 project.py:82(update)\n        1    0.000    0.000    0.010    0.010 project.py:1(<module>)\n        3    0.000    0.000    0.009    0.003 workspace.py:114(discover)\n      351    0.001    0.000    0.008    0.000 argparse.py:1458(add_argument)\n\n\n"
+  },
+  "after": {
+    "measurements": {
+      "fixture_cold": {
+        "n": 1,
+        "p50_ms": 244.04,
+        "p95_ms": null,
+        "peak_rss_kib": 27772,
+        "max_reply_bytes": 425
+      },
+      "fixture_warm": {
+        "n": 34,
+        "p50_ms": 75.48,
+        "p95_ms": 79.4,
+        "peak_rss_kib": 27608,
+        "max_reply_bytes": 423
+      },
+      "callers": {
+        "n": 10,
+        "p50_ms": 67.47,
+        "p95_ms": 71.53,
+        "peak_rss_kib": 27516,
+        "max_reply_bytes": 6383
+      },
+      "header_revalidation": {
+        "n": 6,
+        "p50_ms": 221.21,
+        "p95_ms": null,
+        "peak_rss_kib": 27516,
+        "max_reply_bytes": 426
+      },
+      "core_cold": {
+        "n": 1,
+        "p50_ms": 109.29,
+        "p95_ms": null,
+        "peak_rss_kib": 27440,
+        "max_reply_bytes": 416
+      },
+      "core_warm": {
+        "n": 3,
+        "p50_ms": 71.95,
+        "p95_ms": null,
+        "peak_rss_kib": 27400,
+        "max_reply_bytes": 416
+      },
+      "library_cold": {
+        "n": 1,
+        "p50_ms": 82.51,
+        "p95_ms": null,
+        "peak_rss_kib": 27496,
+        "max_reply_bytes": 420
+      },
+      "library_warm": {
+        "n": 3,
+        "p50_ms": 70.98,
+        "p95_ms": null,
+        "peak_rss_kib": 27544,
+        "max_reply_bytes": 419
+      },
+      "utility_cold": {
+        "n": 1,
+        "p50_ms": 128.09,
+        "p95_ms": null,
+        "peak_rss_kib": 30364,
+        "max_reply_bytes": 425
+      },
+      "utility_warm": {
+        "n": 3,
+        "p50_ms": 71.92,
+        "p95_ms": null,
+        "peak_rss_kib": 27644,
+        "max_reply_bytes": 424
+      }
+    },
+    "projection": "5a94c7a39410ff4b6213a055020e9494a08f542c2df80420192929cf04feee80",
+    "before_prune_bytes": 3211264,
+    "after_prune_bytes": 1036288,
+    "retention": {
+      "snapshots_removed": 5,
+      "generations_retained": 25,
+      "index_bytes": 1036288
+    },
+    "history": "historical",
+    "integrity": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_keys": []
+    },
+    "sentinels": [
+      true,
+      true
+    ],
+    "warm_profile": "Sat Dec 26 23:16:14 2026    $AREA/cold.prof\n\n         77506 function calls (76746 primitive calls) in 0.069 seconds\n\n   Ordered by: cumulative time\n   List reduced from 814 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n     38/1    0.000    0.000    0.069    0.069 {built-in method builtins.exec}\n        1    0.000    0.000    0.069    0.069 cli.py:1(<module>)\n    62/13    0.000    0.000    0.037    0.003 <frozen importlib._bootstrap>:1349(_find_and_load)\n    62/13    0.000    0.000    0.037    0.003 <frozen importlib._bootstrap>:1304(_find_and_load_unlocked)\n    52/13    0.000    0.000    0.036    0.003 <frozen importlib._bootstrap>:911(_load_unlocked)\n    36/13    0.000    0.000    0.036    0.003 <frozen importlib._bootstrap_external>:989(exec_module)\n   130/31    0.000    0.000    0.035    0.001 <frozen importlib._bootstrap>:480(_call_with_frames_removed)\n        1    0.000    0.000    0.032    0.032 cli.py:459(main)\n       36    0.000    0.000    0.024    0.001 <frozen importlib._bootstrap_external>:1062(get_code)\n        9    0.000    0.000    0.021    0.002 <frozen importlib._bootstrap_external>:1054(source_to_code)\n        9    0.021    0.002    0.021    0.002 {built-in method builtins.compile}\n        1    0.000    0.000    0.018    0.018 cli.py:350(run)\n        1    0.000    0.000    0.018    0.018 cli.py:198(update)\n        1    0.000    0.000    0.013    0.013 cli.py:70(parser)\n        1    0.000    0.000    0.009    0.009 project.py:84(update)\n        1    0.000    0.000    0.009    0.009 project.py:1(<module>)\n        3    0.000    0.000    0.008    0.003 workspace.py:114(discover)\n      351    0.001    0.000    0.008    0.000 argparse.py:1458(add_argument)\n\n\n"
+  }
+}

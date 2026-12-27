@@ -41,7 +41,7 @@ def generation_state(db, generation, validation=None):
     return freshness(config, dependencies, dict(attempts=attempts), validation)
 
 
-def publish(db, job, project, view, members, context, before_commit=None, builds=()):
+def publish(db, job, project, view, members, context, configs, before_commit=None, builds=()):
     db.execute("BEGIN IMMEDIATE")
     head = db.execute("SELECT snapshot FROM project_head WHERE project=? AND view=?",
                       (project, view)).fetchone()
@@ -62,6 +62,8 @@ def publish(db, job, project, view, members, context, before_commit=None, builds
         if persisted == seal:
             db.commit()
             return head[0]
+    db.execute("UPDATE project_run SET manifest=?,context=? WHERE id=?",
+               (canonical(configs), canonical(context), job))
     db.execute("INSERT INTO project_snapshot VALUES(?,?)", (job, seal))
     db.executemany("INSERT INTO project_member VALUES(?,?,?,?,?)", ((job, *row) for row in members))
     db.execute("INSERT INTO project_head VALUES(?,?,?) ON CONFLICT(project,view) "
@@ -84,8 +86,8 @@ def update(area, project, view, configs, context, failures, before_commit=None, 
     members = [(unit, "unavailable", None, reason) for unit, reason in sorted(failures.items())]
     metrics = [dict(unit=unit, result="recusada", cause="receita", diagnostic=reason) for unit, reason in sorted(failures.items())]
     with closing(open_project(area, create=True)) as db:
-        job = db.execute("INSERT INTO project_run(project,view,manifest,context) VALUES(?,?,?,?)",
-                         (project, view, canonical(configs), canonical(context))).lastrowid
+        job = db.execute("INSERT INTO project_run(project,view,manifest,context) VALUES(?,?,'{}','{}')",
+                         (project, view)).lastrowid
         validation = Validation()
         for unit, config in sorted(configs.items()):
             profile = digest(config)
@@ -123,7 +125,7 @@ def update(area, project, view, configs, context, failures, before_commit=None, 
                                     stream_bytes=opened["stream_bytes"]))
         if before_publish:
             before_publish()
-        snapshot = publish(db, job, project, view, sorted(members), context, before_commit, builds)
+        snapshot = publish(db, job, project, view, sorted(members), context, configs, before_commit, builds)
     return dict(project=project, view=view, snapshot=snapshot, units=metrics,
                 counts=dict(Counter(row["result"] for row in metrics)), update_ms=milliseconds(start))
 

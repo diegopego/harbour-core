@@ -241,6 +241,8 @@ def prune(area, keep):
                    "FROM project_snapshot s JOIN project_run r USING(id)) WHERE ord>? "
                    "AND id NOT IN (SELECT snapshot FROM project_head)", (keep,))
         removed = db.execute("SELECT count(*) FROM dropping").fetchone()[0]
+        dropped_native = {Path(json.loads(row[0])["objects"][0]["cwd"]) for row in db.execute(
+            "SELECT payload FROM build_evidence WHERE kind='native' AND snapshot IN dropping")}
         db.execute("DELETE FROM build_evidence WHERE snapshot IN dropping")
         db.execute("DELETE FROM project_member WHERE snapshot IN dropping")
         db.execute("DELETE FROM project_snapshot WHERE id IN dropping")
@@ -249,6 +251,7 @@ def prune(area, keep):
                    "(SELECT generation FROM project_member WHERE generation IS NOT NULL)")
         db.execute("CREATE TEMP TABLE orphan AS SELECT id FROM generation WHERE id NOT IN "
                    "(SELECT generation FROM project_member WHERE generation IS NOT NULL)")
+        dropped_runs = [row[0] for row in db.execute("SELECT id FROM orphan")]
         for table in ("capture", "reference", "declaration", "invocation", "scope", "position_gap", "missing", "dependency"):
             db.execute(f"DELETE FROM {table} WHERE generation IN orphan")
         db.execute("DELETE FROM generation WHERE id IN orphan")
@@ -258,11 +261,14 @@ def prune(area, keep):
         native = {Path(json.loads(row[0])["objects"][0]["cwd"]) for row in
                   db.execute("SELECT payload FROM build_evidence WHERE kind='native'")}
         db.execute("VACUUM")
-    for folder in (area / "runs").glob("*"):
-        if folder.is_dir() and not folder.is_symlink() and folder.name.isdecimal() and folder.name not in retained:
+    runs = area / "runs"
+    for generation in dropped_runs:
+        folder = runs / str(generation)
+        if not runs.is_symlink() and folder.is_dir() and not folder.is_symlink():
             shutil.rmtree(folder)
-    for folder in area.glob("bridge-*"):
-        if folder.is_dir() and not folder.is_symlink() and folder not in native:
+    for folder in dropped_native - native:
+        if (folder.parent == area and folder.name.startswith("bridge-") and
+                folder.is_dir() and not folder.is_symlink()):
             shutil.rmtree(folder)
     return dict(snapshots_removed=removed, generations_retained=len(retained),
                 index_bytes=(area / "index.sqlite").stat().st_size)
