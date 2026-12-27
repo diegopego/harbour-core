@@ -33,6 +33,7 @@ HELP = {
     "variables": "Consultar declarações e decisões não lexicais do compilador",
     "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
+    "call-graph": "Explorar chamadores, chamados e impacto potencial",
     "path": "Percorrer evidências por posição ou identidade",
     "classes": "Consultar construção candidata e registro de métodos",
     "dependencies": "Consultar dependências Harbour de uma unidade",
@@ -123,6 +124,10 @@ def parser():
         command.add_argument("--limit", type=int, default=25, help="tamanho da página (1–100)")
         command.add_argument("--offset", type=int, default=0, help="deslocamento no resultado observado")
         command.add_argument("--details", action="store_true", help="incluir proveniência e detalhes nativos")
+        if action == "call-graph":
+            command.add_argument("--direction", choices=("callers", "callees", "impact"), required=True)
+            command.add_argument("--depth", type=int, default=1)
+            command.add_argument("--edge-budget", type=int, default=10000)
         if action == "messages":
             command.add_argument("--candidate-offset", type=int, default=0)
             command.add_argument("--candidate-limit", type=int, default=25)
@@ -444,6 +449,10 @@ def run(args):
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
         if action in ("definition", "references", "path"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
+        if action == "call-graph":
+            require(bool(args.name) != bool(args.identity), "use --name ou --id")
+            require(1 <= args.depth <= 64 and 1 <= args.edge_budget <= 100000, "limites do grafo inválidos")
+            require(args.kind is None, "use o papel de cada relação na resposta do grafo")
         if not (area / "index.sqlite").exists():
             return dict(project=str(root), profile=view, state="unknown", coverage="partial", rows=[],
                         reasons=["perfil sem índice; execute hbci index"])
@@ -460,6 +469,8 @@ def main():
     try:
         args = parser().parse_args()
         result = run(args)
+        if args.action == "call-graph":
+            result = {"schema": "hbci.call-graph", "version": 1, **result}
         if args.action == "path":
             result = {"schema": "hbci.path", "version": 1, **result}
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))

@@ -6,7 +6,7 @@ import os
 
 from build import sha
 
-READABLE_ABIS = (4, 5, 6, 7)
+READABLE_ABIS = (4, 5, 6, 7, 8)
 
 
 class Rejected(ValueError):
@@ -48,7 +48,7 @@ def decode(payload, run, recipe, status):
     references, live, modules, emissions, reports = [], set(), [], [], []
     captures, open_captures, symbols, calls, rewrites = {}, set(), {}, [], {}
     block_gaps, messages, table_slots, function_refs = [], [], set(), {}
-    emission_sites, final_positions, block_positions = set(), {}, {}
+    emission_sites, final_positions, block_positions, arguments = set(), {}, {}, {}
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
@@ -62,7 +62,7 @@ def decode(payload, run, recipe, status):
               "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
               "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
-              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
+              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "call-argument": 3, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
 
     def new(value):
         number = int(value)
@@ -82,10 +82,13 @@ def decode(payload, run, recipe, status):
                 "contexto de abertura do PP incompatível")
         return dict(parent=parent or None, line=line or None)
 
+    current_call = None
     for raw in lines[1:-1]:
         kind, *fields = raw[:-1].decode("ascii").split("\t")
         require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
         counters[kind] += 1
+        if kind != "call-argument":
+            current_call = None
         if kind == "file":
             entry = new(fields[0])
             path = absolute(recipe["cwd"], text(fields[1]))
@@ -377,10 +380,20 @@ def decode(payload, run, recipe, status):
             if fields[3] == "C" and offset is not None:
                 require(emission_key not in emission_sites, "emissão P-code repetida")
                 emission_sites.add(emission_key)
+                current_call = emission_key
             calls.append((expressions[expression][1], frame, symbol, fields[3], offset, emission_key))
             if fields[3] == "F":
                 function_refs.setdefault(expression, set()).add(symbol)
             pursued.add(expression)
+        elif kind == "call-argument":
+            ordinal, role, site = fields
+            ordinal, site = int(ordinal), int(site)
+            require(version >= 8 and current_call is not None and ordinal > 0 and
+                    role in ("function_ref", "codeblock") and (not site or site in tokens),
+                    "argumento de chamada incompatível")
+            seen = arguments.setdefault(current_call, [])
+            require(not seen or ordinal > seen[-1]["ordinal"], "argumento repetido ou fora de ordem")
+            seen.append(dict(ordinal=ordinal, role=role, token=site))
         elif kind == "pcode-final":
             key = tuple(map(int, fields[:4]))
             final = int(fields[4])
@@ -561,9 +574,19 @@ def decode(payload, run, recipe, status):
                 roots.add(origin)
             call_emissions.append(dict(site=point, symbol=native_symbol, owner=frame, role=role,
                                        origin=origin or None, buffer_offset=offset,
+                                       **({"pp_ordinal": len(pp_calls)} if not direct and version >= 8 else {}),
                                        final_offset=final_positions.get(emission_key),
+                                       **({"arguments": [
+                                           dict(ordinal=arg["ordinal"], role=arg["role"],
+                                                site=location(arg["token"]) if arg["token"] else None,
+                                                origin=(tokens[arg["token"]][-1] or None) if arg["token"] else None)
+                                           for arg in arguments[emission_key]]}
+                                          if emission_key in arguments else {}),
                                        **({"final_block": block_positions[emission_key]}
                                           if emission_key in block_positions else {})))
+        for argument in arguments.get(emission_key, ()):
+            if argument["token"] and tokens[argument["token"]][-1]:
+                roots.add(tokens[argument["token"]][-1])
         if not direct:
             if origin:
                 roots.add(origin)
@@ -659,6 +682,8 @@ def decode(payload, run, recipe, status):
     if version >= 6:
         evidence["call_emissions"] = [fact for fact in call_emissions
                                       if fact["site"] and point_key(fact["site"]) in invocations]
+    if version >= 8:
+        evidence["graph_emissions"] = call_emissions
     if version >= 5:
         for (expr, scope, access, alias), count in dynamic_uses.items():
             owner, token = expressions[expr]

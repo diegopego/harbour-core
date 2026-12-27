@@ -12,7 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
-OBSERVER_ABI = 7
+OBSERVER_ABI = 8
 
 
 def sha(data):

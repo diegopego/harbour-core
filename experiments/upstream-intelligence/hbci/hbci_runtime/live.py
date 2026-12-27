@@ -59,7 +59,7 @@ def recipe(area, source, includes, defines, mode, *, installation, cwd):
     source = normalized(source)
     directories = [normalized(entry) for entry in includes]
     require(Path(source).suffix.lower() == ".prg", "esperado um único arquivo PRG")
-    require(all(re.fullmatch(r"[A-Za-z0-9/_.+-]+", item) for item in [str(area), str(cwd), source, *directories]),
+    require(all(re.fullmatch(r"[A-Za-z0-9 /_.+-]+", item) for item in [str(area), str(cwd), source, *directories]),
             "caminho fora do alfabeto suportado nesta receita")
     names = [item.split("=", 1)[0] for item in defines]
     require(all(re.fullmatch(r"[a-zA-Z_][a-zA-Z_0-9]*(?:=[a-zA-Z_0-9]+)?", item)

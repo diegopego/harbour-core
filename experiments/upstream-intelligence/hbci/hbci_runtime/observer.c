@@ -173,7 +173,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t7\t%s\tcompiler-prg", run );
+      up17_event( "begin\t8\t%s\tcompiler-prg", run );
    }
 }
 
@@ -728,6 +728,30 @@ void up17_resolved( HB_COMP_DECL, PHB_EXPR expr, PHB_HVAR var, int slot, int sco
                   up17_hex( var && ( scope == HB_VS_LOCAL_FIELD || scope == HB_VS_GLOBAL_FIELD ) ? var->szAlias : NULL ) );
 }
 
+/* Report explicit argument expressions from the official compiler tree.
+ * The callee's behavior and subsequent value flow are separate facts. */
+static void up18_call_arguments( PHB_EXPR call )
+{
+   PHB_EXPR list = call->value.asFunCall.pParms;
+   HB_SIZE ordinal = 0;
+   PHB_EXPR arg;
+
+   if( ! list || list->ExprType != HB_ET_ARGLIST )
+      return;
+   for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
+   {
+      const char * role = arg->ExprType == HB_ET_FUNREF ? "function_ref" :
+                          arg->ExprType == HB_ET_CODEBLOCK ? "codeblock" : NULL;
+      ++ordinal;
+      if( role )
+      {
+         UP17_LINK * entry = find( expressions, arg );
+         up17_event( "call-argument\t%" HB_PFS "u\t%s\t%lu", ordinal, role,
+                     entry ? entry->site : 0 );
+      }
+   }
+}
+
 void up18_selected( HB_COMP_DECL, PHB_EXPR expr, PHB_HSYMBOL symbol, HB_USHORT slot )
 {
    UP17_LINK * occurrence, * frame, * selected;
@@ -754,6 +778,7 @@ void up18_selected( HB_COMP_DECL, PHB_EXPR expr, PHB_HSYMBOL symbol, HB_USHORT s
       if( occurrence->role == 'C' )
       {
          UP18_PCODE * position = ( UP18_PCODE * ) calloc( 1, sizeof( *position ) );
+         up18_call_arguments( expr );
          if( ! position )
             failed = HB_TRUE;
          else
