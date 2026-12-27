@@ -98,8 +98,9 @@ ocupou 5.693.538 bytes.
 A consulta sem link lê três gerações dentre quatro e reutiliza o
 resumo local entre instâncias. A consulta com build recompõe a
 projeção de seleção existente. O custo dessa fase aparece em
-build_relationship_ms e integra o tempo de construção quando presente. Os dois replays de seleção custaram 2,661 e 2,702 ms nessa fase. O processo reconstrói seu recorte a cada
-invocação. Cache derivado entre processos ficou como dívida.
+build_relationship_ms e integra o tempo de construção quando presente.
+Os dois replays de seleção custaram 2,661 e 2,702 ms nessa fase.
+O processo reconstrói seu recorte a cada invocação. Cache derivado entre processos ficou como dívida.
 
 Na carga Make Core com 112 unidades, base e candidato usaram
 62.952.580 e 69.878.916 bytes. A primeira coleta levou 13.257,418 e
@@ -109,6 +110,21 @@ de chamados de Alert, a mediana de construção do grafo passou de
 621,864 para 886,007 ms. Houve concorrência com outras baterias em
 parte da execução. [Amostras dos valores](results/values.json) ·
 [Core base](results/core-baseline.json) · [Core candidato](results/core-candidate.json)
+
+## Regressão cumulativa
+
+| Recorte | Resultado |
+|---|---|
+| Receitas e produtos históricos | 18/18 com comparação de produtos e projeções do compilador |
+| RTL, Core e m19 | RTL 74/74 elegíveis entre 112 descobertas, Core 112/112 e m19 62/62 |
+| Contrib | 74 descritores, 15 aceitos, 58 recusados e 1 excluído. O universo histórico de 301 usa outro recorte |
+| PP e semântica | Cinco etapas PP, quatro controles de revisão e seis grupos semânticos |
+| Link, VM, HRB e proveniência | gc0 a gc3, três envios, três programas virtuais, repetição de sessão e cinco mutações controladas |
+| Instalação e compatibilidade | ABI inválido e receita Make divergente recusados. Reversão, armazenamento, distribuição e adoção exercitados |
+| Recuperação | Corrupção controlada recuperada com integridade verificada |
+| Cliente Harbour | Ensaios cumulativos de chamadas e paginação direta e reversa do ciclo atual |
+
+[Resultados compactos, amostras por receita e recusas por perfil](results/regression.json)
 
 ## Protocolo e reprodução
 

@@ -22,3 +22,7 @@
   compatibilidade ainda fixava a versão 0.7.0 e ABI 8 como candidato.
   Foi atualizada para 0.8.0 e ABI 9, preservando as verificações de
   leitura anterior, rejeição e reversão. A bateria foi reiniciada.
+- A repetição cumulativa com a asserção corrigida terminou com sucesso.
+  Os resultados compactos registram os denominadores, as amostras de
+  produto e os motivos de recusa. A transição ABI 8 → 9 confirmou
+  duas relações históricas intactas e três unidades coletadas no update.

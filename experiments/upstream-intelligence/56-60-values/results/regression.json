@@ -1,0 +1,1414 @@
+{
+  "reproduction_sha256": "5427479f2c27e8bb81c38677dd92874b6b556d02568ffd6fdd9f626d54ea0e01",
+  "release": {
+    "release": "41f9804108c92afb985023a9",
+    "version": "0.8.0",
+    "observer_abi": 9,
+    "readable_abis": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "suites": [
+    "adoption",
+    "all",
+    "blocks",
+    "candidate",
+    "compatibility",
+    "distribution",
+    "integrity",
+    "queries",
+    "storage"
+  ],
+  "specifications": {
+    "historical_specs": "verified",
+    "tampering": "rejected"
+  },
+  "recipe_products": {
+    "real-gc0": {
+      "status": 0,
+      "source": "$CORE/src/rtl/dirscan.prg",
+      "mode": 0,
+      "products": {
+        "dirscan.c": {
+          "bytes": 5907,
+          "sha256": "12503e6a721ccd83dbb5bb201da10dd21796f3113989484e12b58d94aaa1927d"
+        },
+        "dirscan.ppo": {
+          "bytes": 2782,
+          "sha256": "234d2246183cb903612f053cd27335f64245652848d0732f05fc0be621b09f71"
+        },
+        "dirscan.ppt": {
+          "bytes": 2350,
+          "sha256": "b10fc885f55be425b03fea8ba7123fad8e4ecaa182aa6b16b623fbdb31a94355"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 24,
+          "references": 82,
+          "captures": 3
+        },
+        "sha256": "e2b28b248b571296166ca1b0d0045df1814c55b3cf184555907e9a8aeeca7957"
+      },
+      "historical_ms": [
+        1.775,
+        1.517,
+        2.231
+      ],
+      "current_ms": [
+        2.868,
+        2.747,
+        2.508
+      ]
+    },
+    "fixture-gc0": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 0,
+      "products": {
+        "edit.c": {
+          "bytes": 1122,
+          "sha256": "01a2b2b5f5f66edbf66d7ddd2bc4eeca14a853d40aa2775ab0c0544b5f716f6f"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "6c2130c742bb5355daae9117fe0a4ae2f4c375a361fa0c8475568650d5b2e429"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "aafe61f95f6c2527d2ea56a9c3e9a64c642b11215af822d6da42981cd97fc229"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+      },
+      "historical_ms": [
+        0.971,
+        0.953,
+        1.066
+      ],
+      "current_ms": [
+        0.887,
+        0.927,
+        1.049
+      ]
+    },
+    "fixture-gc3": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 3,
+      "products": {
+        "edit.c": {
+          "bytes": 1312,
+          "sha256": "dd2fb29ec1f736cd298958cfe7021d94fce02f31dd1e78c0084d6da36592b991"
+        },
+        "edit.ppo": {
+          "bytes": 165,
+          "sha256": "6c2130c742bb5355daae9117fe0a4ae2f4c375a361fa0c8475568650d5b2e429"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "aafe61f95f6c2527d2ea56a9c3e9a64c642b11215af822d6da42981cd97fc229"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+      },
+      "historical_ms": [
+        0.986,
+        0.878,
+        0.899
+      ],
+      "current_ms": [
+        0.772,
+        0.796,
+        0.883
+      ]
+    },
+    "fixture-define-gc3": {
+      "status": 0,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 3,
+      "products": {
+        "edit.c": {
+          "bytes": 1422,
+          "sha256": "ea29a61d5a6cbafc6c0e39a9d2f04b10b907cf2390cf7a28e1a9723be93f5bee"
+        },
+        "edit.ppo": {
+          "bytes": 185,
+          "sha256": "627bff1a65aee1e74d105c8aa4879273cdc4458ed21bfb0381e2fdbae181de25"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "aafe61f95f6c2527d2ea56a9c3e9a64c642b11215af822d6da42981cd97fc229"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 4,
+          "captures": 0
+        },
+        "sha256": "d499b1b7c18db56b28f388160f40bacdbc5db2d41849d7a81fcba3e68d4fae33"
+      },
+      "historical_ms": [
+        0.802,
+        0.825,
+        0.904
+      ],
+      "current_ms": [
+        0.805,
+        0.813,
+        0.855
+      ]
+    },
+    "fixture-invalida": {
+      "status": 1,
+      "source": "$AREA/fixture/edit.prg",
+      "mode": 0,
+      "products": {
+        "edit.ppo": {
+          "bytes": 194,
+          "sha256": "c6339d3e898a9325178fd1ba333cb52c5a8a89c9ba4be63e3aafee33f0ff3aec"
+        },
+        "edit.ppt": {
+          "bytes": 65,
+          "sha256": "d8e51a0c2703feb6f1ab40a1298ad175a34053ba34a99892f9d982917bd42b23"
+        }
+      },
+      "lexical": null,
+      "historical_ms": [
+        0.919,
+        0.873,
+        0.896
+      ],
+      "current_ms": [
+        0.853,
+        0.838,
+        0.977
+      ]
+    },
+    "reservado-gc0": {
+      "status": 0,
+      "source": "$CORE/src/rtl/wait.prg",
+      "mode": 0,
+      "products": {
+        "wait.c": {
+          "bytes": 2068,
+          "sha256": "e046d55b805a145b06b4171c12911372eb401789844402e850e18342f8c2360d"
+        },
+        "wait.ppo": {
+          "bytes": 586,
+          "sha256": "2c61a3dc648295b9a7556417fba404bc1b16aca9c7aa4e172c116b3868d6aad9"
+        },
+        "wait.ppt": {
+          "bytes": 111,
+          "sha256": "552d8957abffde2c52273a4b73f628c17e6217cb02d10a94bbc5bdb8b6673106"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 4,
+          "references": 12,
+          "captures": 0
+        },
+        "sha256": "a3e9fdf7335cdeb659fa3589387c3d17c4d1eb64032ae039ec3d07bb15ac2d81"
+      },
+      "historical_ms": [
+        1.389,
+        1.518,
+        1.909
+      ],
+      "current_ms": [
+        2.034,
+        1.83,
+        1.936
+      ]
+    },
+    "identity-gc0": {
+      "status": 0,
+      "source": "$AREA/identity.prg",
+      "mode": 0,
+      "products": {
+        "identity.c": {
+          "bytes": 1113,
+          "sha256": "9db1a68af40d5b7514819aeeef1d31f5d4dbe8170144fc66170431300c35545b"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 6,
+          "references": 10,
+          "captures": 0
+        },
+        "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+      },
+      "historical_ms": [
+        1.118,
+        1.003,
+        0.923
+      ],
+      "current_ms": [
+        0.906,
+        1.063,
+        0.868
+      ]
+    },
+    "identity-gc3": {
+      "status": 0,
+      "source": "$AREA/identity.prg",
+      "mode": 3,
+      "products": {
+        "identity.c": {
+          "bytes": 1455,
+          "sha256": "8b3d73d6d1e1625991be8410e2cf50b2b66484470a6c1aad984defeb152e723a"
+        },
+        "identity.ppo": {
+          "bytes": 183,
+          "sha256": "994298a55b805dea0e3bb2837baf748c206af8e54b9c83f44ad71b947d7a92c6"
+        },
+        "identity.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 6,
+          "references": 10,
+          "captures": 0
+        },
+        "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+      },
+      "historical_ms": [
+        0.89,
+        0.817,
+        0.839
+      ],
+      "current_ms": [
+        0.787,
+        0.809,
+        0.803
+      ]
+    },
+    "limites-gc0": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/18-local-references/fixtures/limits.prg",
+      "mode": 0,
+      "products": {
+        "limits.c": {
+          "bytes": 1257,
+          "sha256": "c8c4e5fdcdb24d4fbb92c5f37417d56bf53a650a5f588716425d9e61d96e514d"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 5,
+          "references": 11,
+          "captures": 1
+        },
+        "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+      },
+      "historical_ms": [
+        0.94,
+        0.924,
+        0.884
+      ],
+      "current_ms": [
+        0.799,
+        0.761,
+        0.827
+      ]
+    },
+    "limites-gc3": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/18-local-references/fixtures/limits.prg",
+      "mode": 3,
+      "products": {
+        "limits.c": {
+          "bytes": 2013,
+          "sha256": "35be91faf282aee8e637a61e2eaf47f88a96fea334513f09ca2193a6bd3d8dfa"
+        },
+        "limits.ppo": {
+          "bytes": 300,
+          "sha256": "8c59af8919fff2265f6cfd1b2b77d570af092a8585c9d44a06821760d817b2a6"
+        },
+        "limits.ppt": {
+          "bytes": 161,
+          "sha256": "ac1dc9984af93ad23aab3457997364a8560de5549e7600117fc45faa32805bdd"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 5,
+          "references": 11,
+          "captures": 1
+        },
+        "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+      },
+      "historical_ms": [
+        0.909,
+        0.839,
+        0.874
+      ],
+      "current_ms": [
+        0.796,
+        0.797,
+        0.843
+      ]
+    },
+    "troca-parametro": {
+      "status": 0,
+      "source": "$AREA/switch.prg",
+      "mode": 0,
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "752db88a031280d571a674660aabc3323b20b74aefa0b034bcb90f9523aa2ade"
+        },
+        "switch.ppo": {
+          "bytes": 38,
+          "sha256": "e3da6664d65a9cd02e150231b1b283e3cad4ce43426a81413778bb90b3a4dbf1"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 1,
+          "references": 1,
+          "captures": 0
+        },
+        "sha256": "a6e607e881df5913402fed938ed8cdd4f14ba2d264a54f8ed612f0b9a89b2a71"
+      },
+      "historical_ms": [
+        0.964,
+        0.817,
+        0.808
+      ],
+      "current_ms": [
+        0.825,
+        0.773,
+        0.825
+      ]
+    },
+    "troca-local": {
+      "status": 0,
+      "source": "$AREA/switch.prg",
+      "mode": 0,
+      "products": {
+        "switch.c": {
+          "bytes": 785,
+          "sha256": "911cf2b25f487d05100a8296a07882e14e034dd9ec2cdc046e5ecfa219f18764"
+        },
+        "switch.ppo": {
+          "bytes": 48,
+          "sha256": "d4157afdde6e347db517179e364ff96aa9afbbcfc900b1f7621aff9d22da8250"
+        },
+        "switch.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 1,
+          "references": 1,
+          "captures": 0
+        },
+        "sha256": "de1cf747f64face6ee802c0410c6bf0ddb40b9ecd636fb81440a178ed9c3ee70"
+      },
+      "historical_ms": [
+        0.879,
+        0.853,
+        0.781
+      ],
+      "current_ms": [
+        0.81,
+        0.822,
+        0.85
+      ]
+    },
+    "intramodulo-gc0": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/unit.prg",
+      "mode": 0,
+      "products": {
+        "unit.c": {
+          "bytes": 2834,
+          "sha256": "a659a44c490a73ca62bc1f53bf435a9dcdc79aabed7c4e9c127f68b841bb0b5e"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 14,
+          "references": 29,
+          "captures": 2
+        },
+        "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+      },
+      "historical_ms": [
+        1.71,
+        1.365,
+        1.255
+      ],
+      "current_ms": [
+        1.105,
+        0.992,
+        1.142
+      ]
+    },
+    "intramodulo-gc3": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/unit.prg",
+      "mode": 3,
+      "products": {
+        "unit.c": {
+          "bytes": 4495,
+          "sha256": "6f80c8bed419a22021dac9b3af23193f09ba2d6c3e4ea689611d530908b7ec55"
+        },
+        "unit.ppo": {
+          "bytes": 928,
+          "sha256": "35a2d6171c443f0522e46f4442e19297791c41b728124eb58b6122b0a5bb14ce"
+        },
+        "unit.ppt": {
+          "bytes": 1233,
+          "sha256": "5bef737f8866e142cef34862d84de955406d184aad121b7dd8590d65a80e041a"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 14,
+          "references": 29,
+          "captures": 2
+        },
+        "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+      },
+      "historical_ms": [
+        1.094,
+        0.977,
+        1.06
+      ],
+      "current_ms": [
+        0.904,
+        0.964,
+        1.156
+      ]
+    },
+    "outer-param": {
+      "status": 1,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/invalid-capture.prg",
+      "mode": 0,
+      "products": {
+        "invalid-capture.ppo": {
+          "bytes": 57,
+          "sha256": "1cfaf39d3722b73797b8cb85b7843896f5b3d5b490f8b460233534d6f14f0ed2"
+        },
+        "invalid-capture.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": null,
+      "historical_ms": [
+        1.015,
+        0.92,
+        0.91
+      ],
+      "current_ms": [
+        1.076,
+        0.775,
+        0.824
+      ]
+    },
+    "introspect": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/introspect.prg",
+      "mode": 0,
+      "products": {
+        "introspect.c": {
+          "bytes": 1362,
+          "sha256": "9dfdbd01401170f48fd913f063d1745561aead38f34ce5e2195403c11e5bbf52"
+        },
+        "introspect.ppo": {
+          "bytes": 128,
+          "sha256": "3ca377e63ad1bf5dfa5eace440018222e4ad76cc4eeddf9cb80f25e540780ad5"
+        },
+        "introspect.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 2,
+          "references": 3,
+          "captures": 0
+        },
+        "sha256": "ce24fbaf3cf4a517e6077782db4c1f168bda4de124ba0df7287d98a37f3eecad"
+      },
+      "historical_ms": [
+        0.892,
+        0.84,
+        0.823
+      ],
+      "current_ms": [
+        0.743,
+        0.787,
+        0.851
+      ]
+    },
+    "lexical-gap": {
+      "status": 0,
+      "source": "$CORE/experiments/upstream-intelligence/19-project-intelligence/fixtures/lexical-gap.prg",
+      "mode": 0,
+      "products": {
+        "lexical-gap.c": {
+          "bytes": 1042,
+          "sha256": "98cde59573c50c99552a2a3bb0446c2be36c77d16a8464d92832189c7e53d4aa"
+        },
+        "lexical-gap.ppo": {
+          "bytes": 71,
+          "sha256": "d7e4e8779baf5e666f8313863c1eca6b58ea6e49f1912c13a291ace34ffb3627"
+        },
+        "lexical-gap.ppt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 0,
+          "references": 0,
+          "captures": 0
+        },
+        "sha256": "509c85407788b85d7228a81506b525319a72fddb9928a72181884496b694522e"
+      },
+      "historical_ms": [
+        1.002,
+        0.838,
+        0.786
+      ],
+      "current_ms": [
+        0.781,
+        0.793,
+        0.794
+      ]
+    },
+    "menuto-reservado": {
+      "status": 0,
+      "source": "$CORE/src/rtl/menuto.prg",
+      "mode": 0,
+      "products": {
+        "menuto.c": {
+          "bytes": 9093,
+          "sha256": "b3dc23e67f084253156a9b482474134c6cbf0eea17f2f508364d956b5c6085c6"
+        },
+        "menuto.ppo": {
+          "bytes": 5355,
+          "sha256": "9456fa6cf07da6049c6e3a5d796f678c36f7c77df13e5bdb8eab88b4889e68ca"
+        },
+        "menuto.ppt": {
+          "bytes": 4309,
+          "sha256": "afd0456478a1f0fff18902fbe8af096006df46622e2b547492404ba2d966fd7b"
+        }
+      },
+      "lexical": {
+        "counts": {
+          "declarations": 34,
+          "references": 177,
+          "captures": 0
+        },
+        "sha256": "1143a284a896510ecf350b2eb8e728d980c55634bbc2f9e94e89091576be7647"
+      },
+      "historical_ms": [
+        2.504,
+        2.435,
+        3.559
+      ],
+      "current_ms": [
+        2.845,
+        2.346,
+        3.537
+      ]
+    }
+  },
+  "scale": {
+    "m19": {
+      "symbols": 1556,
+      "functions_and_scopes": 937,
+      "references": 6749,
+      "relations": 3301,
+      "captures": 17,
+      "dependencies": 208,
+      "discovered": 62,
+      "eligible": 62,
+      "selected": 62,
+      "excluded": 0,
+      "ch_physical": 20,
+      "ch_participations": 143,
+      "attempted": 62,
+      "accepted": 62,
+      "refused": 0,
+      "reused": 0,
+      "processed": 62,
+      "collected": 62,
+      "update_ms": 4111.148
+    },
+    "rtl": {
+      "symbols": 1896,
+      "functions_and_scopes": 1154,
+      "references": 8100,
+      "relations": 4141,
+      "captures": 25,
+      "dependencies": 248,
+      "discovered": 112,
+      "eligible": 74,
+      "selected": 74,
+      "excluded": 38,
+      "ch_physical": 21,
+      "ch_participations": 171,
+      "attempted": 74,
+      "accepted": 74,
+      "refused": 0,
+      "reused": 0,
+      "processed": 74,
+      "collected": 74,
+      "update_ms": 4767.966,
+      "invocations": 94,
+      "refusals": []
+    },
+    "core": {
+      "symbols": 3137,
+      "functions_and_scopes": 1885,
+      "references": 12854,
+      "relations": 6464,
+      "captures": 276,
+      "dependencies": 395,
+      "discovered": 112,
+      "eligible": 112,
+      "selected": 112,
+      "excluded": 0,
+      "ch_physical": 52,
+      "ch_participations": 268,
+      "attempted": 38,
+      "accepted": 112,
+      "refused": 0,
+      "reused": 74,
+      "processed": 112,
+      "collected": 38,
+      "update_ms": 2573.985,
+      "invocations": 148,
+      "refusals": []
+    },
+    "database_bytes": 101478400
+  },
+  "contrib": {
+    "counts": {
+      "refused": 58,
+      "accepted": 15,
+      "excluded": 1
+    },
+    "rows": [
+      {
+        "path": "contrib/gtalleg/gtalleg.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/gtalleg/gtallegs.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/gtqtc/gtqtc.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtqtc/gtqtc.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/gtwvg/gtwvg.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvg/gtwvg.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/gtwvw/gtwvw.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvw/gtwvw.hbc:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbamf/hbamf.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbblat/hbblat.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbblat/hbblat.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbblink/hbblink.hbp",
+        "state": "excluded",
+        "reason": "exclusão explícita"
+      },
+      {
+        "path": "contrib/hbbmp/hbbmp.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbmp/hbbmp.hbc:5",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbbz2/hbbz2.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2/hbbz2.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbbz2io/hbbz2io.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2io/hbbz2io.hbp:15",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcairo/hbcairo.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcairo/hbcairo.hbc:10",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcomio/hbcomio.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcomm/hbcomm.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbct/hbct.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcups/hbcups.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcups/hbcups.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcurl/hbcurl.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbcurl/hbcurls.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbdoc/hbdoc.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbdoc/hbdoc.hbp:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbexpat/hbexpat.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbexpat/hbexpat.hbc:9",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbfbird/hbfbird.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfbird/hbfbird.hbc:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbfimage/hbfimage.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfimage/hbfimage.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbformat/hbformat.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbformat/utils/hbformat.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbformat/utils/hbformat.hbp:11",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbfoxpro/hbfoxpro.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbfship/hbfship.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbgd/hbgd.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgd/hbgd.hbc:12",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbgs/hbgs.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgs/hbgs.hbc:3",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbgt/hbgt.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbgzio/hbgzio.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgzio/hbgzio.hbp:13",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbhpdf/hbhpdf.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbhpdf/hbhpdf.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbhttpd/hbhttpd.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hblzf/hblzf.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hblzf/hblzf.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmagic/hbmagic.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmagic/hbmagic.hbc:10",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmemio/hbmemio.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmisc/hbmisc.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmlzo/hbmlzo.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmxml/hbmxml.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmxml/hbmxml.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmysql/hbmysql.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmysql/hbmysql.hbc:10",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbmzip/hbmzip.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmzip/hbmzip.hbp:9",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbnetio/hbnetio.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbnetio/utils/hbnetio/hbnetio.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/hbnetio.hbp:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbnetio/utils/hbnetio/modules.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/modules.hbp:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbnf/hbnf.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbodbc/hbodbc.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbodbc/hbodbc.hbp:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hboslib/hboslib.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbpgsql/hbpgsql.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbpgsql/hbpgsql.hbc:11",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbpipeio/hbpipeio.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbrun/hbrun.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbrun/hbrun.hbp:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbsms/hbsms.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbsqlit3/hbsqlit3.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbsqlit3/hbsqlit3.hbc:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbssl/hbssl.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbssl/hbssls.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbtcpio/hbtcpio.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbtest/hbtest.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbtinymt/hbtinymt.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbtinymt/hbtinymt.hbp:10",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbtip/hbtip.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc, hbunix.hbc",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbtpathy/hbtpathy.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbunix/hbunix.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbunix/hbunix.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbwin/hbwin.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbwin/hbolesrv.hbc:1",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbxdiff/hbxdiff.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbxdiff/hbxdiff.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbxpp/hbxpp.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbzebra/hbzebra.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbzebra/hbzebra.hbc:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/hbziparc/hbziparc.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbmzip.hbc",
+        "refusals": []
+      },
+      {
+        "path": "contrib/rddads/rddads.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddads/rddads.hbc:6",
+        "refusals": []
+      },
+      {
+        "path": "contrib/rddbm/rddbm.hbp",
+        "state": "accepted",
+        "reason": null,
+        "refusals": []
+      },
+      {
+        "path": "contrib/rddsql/rddsql.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddsql/rddsql.hbp:8",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddfb/sddfb.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddfb/sddfb.hbc:6",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddmy/sddmy.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddmy/sddmy.hbc:6",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddoci/sddoci.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddoci/sddoci.hbp:10",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddodbc/sddodbc.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddodbc/sddodbc.hbp:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddpg/sddpg.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddpg/sddpg.hbc:7",
+        "refusals": []
+      },
+      {
+        "path": "contrib/sddsqlt3/sddsqlt3.hbp",
+        "state": "refused",
+        "reason": "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddsqlt3/sddsqlt3.hbc:4",
+        "refusals": []
+      },
+      {
+        "path": "contrib/xhb/xhb.hbp",
+        "state": "refused",
+        "reason": "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbct.hbc, hbfship.hbc, hbtip.hbc, hbxpp.hbc",
+        "refusals": []
+      }
+    ]
+  },
+  "pp_stages": [
+    "26",
+    "27",
+    "28",
+    "29",
+    "30"
+  ],
+  "pp_review": [
+    "30-reserved",
+    "parity",
+    "pragma",
+    "batch"
+  ],
+  "semantics": [
+    "classes",
+    "inheritance",
+    "variables",
+    "fields",
+    "maintenance",
+    "reserved"
+  ],
+  "semantics_integrity": {
+    "databases": 7,
+    "bytes": 15253504
+  },
+  "runtime": {
+    "emission_modes": [
+      "gc0",
+      "gc1",
+      "gc2",
+      "gc3"
+    ],
+    "dispatch_paths": 3,
+    "virtual_programs": 3,
+    "controlled_mutations": [
+      "loss",
+      "duplicate",
+      "reorder",
+      "mixed_session",
+      "missing_end"
+    ],
+    "session_repeat": true
+  },
+  "storage": {
+    "before": {
+      "measurements": {
+        "fixture_cold": {
+          "n": 1,
+          "p50_ms": 259.7,
+          "p95_ms": null,
+          "peak_rss_kib": 27420,
+          "max_reply_bytes": 414
+        },
+        "fixture_warm": {
+          "n": 34,
+          "p50_ms": 81.7,
+          "p95_ms": 137.33,
+          "peak_rss_kib": 27500,
+          "max_reply_bytes": 413
+        },
+        "callers": {
+          "n": 10,
+          "p50_ms": 70.08,
+          "p95_ms": 76.47,
+          "peak_rss_kib": 26316,
+          "max_reply_bytes": 6130
+        },
+        "header_revalidation": {
+          "n": 6,
+          "p50_ms": 237.14,
+          "p95_ms": null,
+          "peak_rss_kib": 27492,
+          "max_reply_bytes": 415
+        },
+        "core_cold": {
+          "n": 1,
+          "p50_ms": 112.23,
+          "p95_ms": null,
+          "peak_rss_kib": 27680,
+          "max_reply_bytes": 417
+        },
+        "core_warm": {
+          "n": 3,
+          "p50_ms": 77.62,
+          "p95_ms": null,
+          "peak_rss_kib": 27220,
+          "max_reply_bytes": 416
+        },
+        "library_cold": {
+          "n": 1,
+          "p50_ms": 90.28,
+          "p95_ms": null,
+          "peak_rss_kib": 27260,
+          "max_reply_bytes": 420
+        },
+        "library_warm": {
+          "n": 3,
+          "p50_ms": 74.91,
+          "p95_ms": null,
+          "peak_rss_kib": 27380,
+          "max_reply_bytes": 419
+        },
+        "utility_cold": {
+          "n": 1,
+          "p50_ms": 132.88,
+          "p95_ms": null,
+          "peak_rss_kib": 30208,
+          "max_reply_bytes": 424
+        },
+        "utility_warm": {
+          "n": 3,
+          "p50_ms": 74.85,
+          "p95_ms": null,
+          "peak_rss_kib": 27428,
+          "max_reply_bytes": 424
+        }
+      },
+      "before_prune_bytes": 3407872,
+      "after_prune_bytes": 974848
+    },
+    "after": {
+      "measurements": {
+        "fixture_cold": {
+          "n": 1,
+          "p50_ms": 248.13,
+          "p95_ms": null,
+          "peak_rss_kib": 27880,
+          "max_reply_bytes": 412
+        },
+        "fixture_warm": {
+          "n": 34,
+          "p50_ms": 79.26,
+          "p95_ms": 88.39,
+          "peak_rss_kib": 27780,
+          "max_reply_bytes": 412
+        },
+        "callers": {
+          "n": 10,
+          "p50_ms": 71.99,
+          "p95_ms": 73.84,
+          "peak_rss_kib": 27888,
+          "max_reply_bytes": 6107
+        },
+        "header_revalidation": {
+          "n": 6,
+          "p50_ms": 216.85,
+          "p95_ms": null,
+          "peak_rss_kib": 27880,
+          "max_reply_bytes": 414
+        },
+        "core_cold": {
+          "n": 1,
+          "p50_ms": 110.97,
+          "p95_ms": null,
+          "peak_rss_kib": 27884,
+          "max_reply_bytes": 417
+        },
+        "core_warm": {
+          "n": 3,
+          "p50_ms": 74.83,
+          "p95_ms": null,
+          "peak_rss_kib": 27728,
+          "max_reply_bytes": 416
+        },
+        "library_cold": {
+          "n": 1,
+          "p50_ms": 86.61,
+          "p95_ms": null,
+          "peak_rss_kib": 27560,
+          "max_reply_bytes": 420
+        },
+        "library_warm": {
+          "n": 3,
+          "p50_ms": 75.08,
+          "p95_ms": null,
+          "peak_rss_kib": 27872,
+          "max_reply_bytes": 419
+        },
+        "utility_cold": {
+          "n": 1,
+          "p50_ms": 146.75,
+          "p95_ms": null,
+          "peak_rss_kib": 31312,
+          "max_reply_bytes": 424
+        },
+        "utility_warm": {
+          "n": 3,
+          "p50_ms": 78.7,
+          "p95_ms": null,
+          "peak_rss_kib": 27916,
+          "max_reply_bytes": 424
+        }
+      },
+      "before_prune_bytes": 3719168,
+      "after_prune_bytes": 1191936
+    }
+  },
+  "distribution": {
+    "repeatable_manifest": true
+  },
+  "adoption": {
+    "query_count": 12,
+    "mismatches": [],
+    "reply_bytes": 15343
+  },
+  "recovery": {
+    "integrity": {
+      "integrity": [
+        "ok"
+      ],
+      "foreign_keys": []
+    },
+    "sentinel_preserved": true,
+    "uninstall_preserved_index": true
+  }
+}
