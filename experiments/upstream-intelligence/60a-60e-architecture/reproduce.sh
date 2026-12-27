@@ -20,12 +20,19 @@ case "${1:-historical}" in
             "$lab/../56-60-values/reproduce.sh" "$mode"
         done
         ;;
-    native)
+    native|project|summaries)
         area=$(mktemp -d /tmp/hbci-8b-native.XXXXXXXX)
         trap 'rm -rf -- "$area"' EXIT
+        export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
         python3 -B "$lab/build_native.py" "$area/build" "$root"
-        python3 -B "$lab/test_native.py" "$area/check" "$area/build/harbour" \
-            "$area/build/baseline/reference/harbour"
+        case "$1" in
+            native)
+                python3 -B "$lab/test_native.py" "$area/check" "$area/build/harbour" \
+                    "$area/build/baseline/reference/harbour"
+                ;;
+            project) python3 -B "$lab/test_project.py" "$area/check" "$area/build/hbmk2" ;;
+            summaries) python3 -B "$lab/test_summaries.py" "$area/check" "$area/build/hbmk2" ;;
+        esac
         ;;
     *) exit 2 ;;
 esac
