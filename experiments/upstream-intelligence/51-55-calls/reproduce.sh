@@ -5,7 +5,7 @@ root=$(git -C "$lab" rev-parse --show-toplevel)
 area=$(mktemp -d /tmp/hbci-calls.XXXXXXXX)
 trap 'rm -rf -- "$area"' EXIT
 export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp "$lab/SPEC.md" "$root/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" 51-55-calls
 case "${1:-calls}" in
     calls)
         python3 -B "$lab/../hbci/install.py" install --prefix "$area/installed cli" --compiler-source "$root" >&2

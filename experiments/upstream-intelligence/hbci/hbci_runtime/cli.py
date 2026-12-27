@@ -33,6 +33,7 @@ HELP = {
     "variables": "Consultar declarações e decisões não lexicais do compilador",
     "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
+    "value-flow": "Consultar origens e consumidores de valores",
     "call-graph": "Explorar chamadores, chamados e impacto potencial",
     "path": "Percorrer evidências por posição ou identidade",
     "classes": "Consultar construção candidata e registro de métodos",
@@ -115,7 +116,7 @@ def parser():
         command.add_argument("--snapshot", type=int, help="snapshot histórico explícito")
         command.add_argument("--expect-snapshot", type=int, help="exigir snapshot atual na paginação")
         command.add_argument("--build", help="contexto de link observado neste snapshot")
-        if action != "call-graph":
+        if action not in ("call-graph", "value-flow"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
         if action in ("definition", "references", "path"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
@@ -128,6 +129,12 @@ def parser():
         if action == "call-graph":
             command.add_argument("--direction", choices=("callers", "callees", "impact"), required=True)
             command.add_argument("--depth", type=int, default=1)
+            command.add_argument("--edge-budget", type=int, default=10000)
+        if action == "value-flow":
+            command.add_argument("--direction", choices=("forward", "backward"), default="backward")
+            command.add_argument("--value", help="ID de valor devolvido pela consulta sem --value")
+            command.add_argument("--call-depth", type=int, default=4)
+            command.add_argument("--depth", type=int, default=32)
             command.add_argument("--edge-budget", type=int, default=10000)
         if action == "messages":
             command.add_argument("--candidate-offset", type=int, default=0)
@@ -450,9 +457,11 @@ def run(args):
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
         if action in ("definition", "references", "path"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
-        if action == "call-graph":
+        if action in ("call-graph", "value-flow"):
             require(bool(args.name) != bool(args.identity), "use --name ou --id")
             require(1 <= args.depth <= 64 and 1 <= args.edge_budget <= 100000, "limites do grafo inválidos")
+        if action == "value-flow":
+            require(0 <= args.call_depth <= 8, "limite de contexto inválido")
         if not (area / "index.sqlite").exists():
             return dict(project=str(root), profile=view, state="unknown", coverage="partial", rows=[],
                         reasons=["perfil sem índice; execute hbci index"])
@@ -471,6 +480,8 @@ def main():
         result = run(args)
         if args.action == "call-graph":
             result = {"schema": "hbci.call-graph", "version": 1, **result}
+        if args.action == "value-flow":
+            result = {"schema": "hbci.value-flow", "version": 1, **result}
         if args.action == "path":
             result = {"schema": "hbci.path", "version": 1, **result}
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))

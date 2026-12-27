@@ -173,7 +173,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t8\t%s\tcompiler-prg", run );
+      up17_event( "begin\t9\t%s\tcompiler-prg", run );
    }
 }
 
@@ -728,7 +728,7 @@ void up17_resolved( HB_COMP_DECL, PHB_EXPR expr, PHB_HVAR var, int slot, int sco
                   up17_hex( var && ( scope == HB_VS_LOCAL_FIELD || scope == HB_VS_GLOBAL_FIELD ) ? var->szAlias : NULL ) );
 }
 
-/* Report explicit argument expressions from the official compiler tree.
+/* Report argument expressions from the official compiler tree before push.
  * The callee's behavior and subsequent value flow are separate facts. */
 static void up18_call_arguments( PHB_EXPR call )
 {
@@ -740,15 +740,16 @@ static void up18_call_arguments( PHB_EXPR call )
       return;
    for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
    {
+      UP17_LINK * entry = find( expressions, arg );
       const char * role = arg->ExprType == HB_ET_FUNREF ? "function_ref" :
-                          arg->ExprType == HB_ET_CODEBLOCK ? "codeblock" : NULL;
+                          arg->ExprType == HB_ET_CODEBLOCK ? "codeblock" :
+                          arg->ExprType == HB_ET_NONE ? "omitted" :
+                          arg->ExprType == HB_ET_NIL ? "nil" :
+                          arg->ExprType == HB_ET_VARREF || arg->ExprType == HB_ET_REFERENCE ? "reference" :
+                          arg->ExprType == HB_ET_ARGLIST && arg->value.asList.reference ? "variadic" : "expression";
       ++ordinal;
-      if( role )
-      {
-         UP17_LINK * entry = find( expressions, arg );
-         up17_event( "call-argument\t%" HB_PFS "u\t%s\t%lu", ordinal, role,
-                     entry ? entry->site : 0 );
-      }
+      up17_event( "call-argument\t%" HB_PFS "u\t%s\t%lu", ordinal, role,
+                  entry ? entry->site : 0 );
    }
 }
 
@@ -858,9 +859,239 @@ void up46_pcode_embed( PHB_HFUNC block, PHB_HFUNC parent )
    }
 }
 
+/* Export the post-optimizer instruction boundaries from the official decoder.
+ * Operands are in the VM's coordinate system. Unknown stack effects are explicit. */
+static void up56_instructions( PHB_HFUNC function )
+{
+   UP17_LINK * owner = find( owners, function );
+   HB_SIZE offset, slot = 0;
+   PHB_HVAR var;
+   if( ! owner )
+      return;
+   up17_event( "value-frame\t%lu\t%u\t%u\t%u", owner->id,
+               ( unsigned int ) function->wParamCount, ( unsigned int ) function->fVParams,
+               ( unsigned int ) ( ( function->funFlags & HB_FUNF_USES_LOCAL_PARAMS ) != 0 ) );
+   for( var = function->pLocals; var; var = var->pNext )
+   {
+      ++slot;
+      up17_event( "value-local\t%lu\t%" HB_PFS "u\t%s", owner->id, slot, up17_hex( var->szName ) );
+   }
+   for( offset = 0; offset < function->nPCodePos; )
+   {
+      const HB_BYTE * code = function->pCode + offset;
+      HB_ISIZ size = hb_compPCodeSize( function, offset );
+      const char * operation = "unsupported";
+      long operand = 0;
+      if( size <= 0 || ( HB_SIZE ) size > function->nPCodePos - offset )
+      {
+         failed = HB_TRUE;
+         return;
+      }
+      switch( code[ 0 ] )
+      {
+         case HB_P_MESSAGE:
+            operation = "symbol";
+            break;
+         case HB_P_SENDSHORT:
+            operation = "send";
+            operand = code[ 1 ];
+            break;
+         case HB_P_SEND:
+            operation = "send";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_PUSHVARIABLE:
+         case HB_P_PUSHMEMVAR:
+            operation = "dynamic_read";
+            break;
+         case HB_P_POPVARIABLE:
+         case HB_P_POPMEMVAR:
+            operation = "dynamic_write";
+            break;
+         case HB_P_LINE:
+            operation = "line";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_FRAME:
+         case HB_P_VFRAME:
+         case HB_P_LARGEFRAME:
+         case HB_P_LARGEVFRAME:
+         case HB_P_MODULENAME:
+         case HB_P_LOCALNAME:
+         case HB_P_NOOP:
+         case HB_P_SFRAME:
+            operation = "metadata";
+            break;
+         case HB_P_PUSHNIL:
+         case HB_P_PUSHLONGLONG:
+         case HB_P_PUSHDOUBLE:
+         case HB_P_PUSHSTR:
+         case HB_P_PUSHSTRSHORT:
+         case HB_P_PUSHSTRLARGE:
+         case HB_P_TRUE:
+         case HB_P_FALSE:
+         case HB_P_ZERO:
+         case HB_P_PUSHDATE:
+         case HB_P_PUSHTIMESTAMP:
+            operation = "literal";
+            break;
+         case HB_P_PUSHBYTE:
+            operation = "literal";
+            operand = ( signed char ) code[ 1 ];
+            break;
+         case HB_P_PUSHINT:
+            operation = "literal";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_PUSHLONG:
+            operation = "literal";
+            operand = HB_PCODE_MKLONG( code + 1 );
+            break;
+         case HB_P_ONE:
+            operation = "literal";
+            operand = 1;
+            break;
+         case HB_P_PLUS:
+         case HB_P_MINUS:
+         case HB_P_MULT:
+         case HB_P_DIVIDE:
+         case HB_P_MODULUS:
+         case HB_P_POWER:
+         case HB_P_EQUAL:
+         case HB_P_EXACTLYEQUAL:
+         case HB_P_NOTEQUAL:
+         case HB_P_LESS:
+         case HB_P_LESSEQUAL:
+         case HB_P_GREATER:
+         case HB_P_GREATEREQUAL:
+         case HB_P_AND:
+         case HB_P_OR:
+         case HB_P_INSTRING:
+            operation = "binary";
+            break;
+         case HB_P_NEGATE:
+         case HB_P_NOT:
+         case HB_P_INC:
+         case HB_P_DEC:
+            operation = "unary";
+            break;
+         case HB_P_PUSHBLOCK:
+         case HB_P_PUSHBLOCKSHORT:
+         case HB_P_PUSHBLOCKLARGE:
+            operation = "block";
+            break;
+         case HB_P_PUSHSYM:
+         case HB_P_PUSHSYMNEAR:
+            operation = "symbol";
+            break;
+         case HB_P_PUSHLOCAL:
+            operation = "read";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_PUSHLOCALNEAR:
+            operation = "read";
+            operand = ( signed char ) code[ 1 ];
+            break;
+         case HB_P_POPLOCAL:
+            operation = "write";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_POPLOCALNEAR:
+            operation = "write";
+            operand = ( signed char ) code[ 1 ];
+            break;
+         case HB_P_LOCALADDINT:
+         case HB_P_LOCALINC:
+         case HB_P_LOCALDEC:
+            operation = "update";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_LOCALNEARADDINT:
+            operation = "update";
+            operand = code[ 1 ];
+            break;
+         case HB_P_LOCALINCPUSH:
+            operation = "update_push";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_PUSHLOCALREF:
+            operation = "reference";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_PUSHFUNCSYM:
+            operation = "call_symbol";
+            break;
+         case HB_P_FUNCTION:
+            operation = "call";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_FUNCTIONSHORT:
+            operation = "call";
+            operand = code[ 1 ];
+            break;
+         case HB_P_DO:
+            operation = "procedure";
+            operand = HB_PCODE_MKUSHORT( code + 1 );
+            break;
+         case HB_P_DOSHORT:
+            operation = "procedure";
+            operand = code[ 1 ];
+            break;
+         case HB_P_RETVALUE:
+            operation = "return";
+            break;
+         case HB_P_ENDPROC:
+            operation = "end";
+            break;
+         case HB_P_POP:
+            operation = "discard";
+            break;
+         case HB_P_DUPLICATE:
+            operation = "duplicate";
+            break;
+         case HB_P_FUNCPTR:
+            operation = "function_ref";
+            break;
+         case HB_P_JUMPFALSENEAR:
+         case HB_P_JUMPTRUENEAR:
+            operation = "branch";
+            operand = ( signed char ) code[ 1 ];
+            break;
+         case HB_P_JUMPFALSE:
+         case HB_P_JUMPTRUE:
+            operation = "branch";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_JUMPFALSEFAR:
+         case HB_P_JUMPTRUEFAR:
+            operation = "branch";
+            operand = HB_PCODE_MKINT24( code + 1 );
+            break;
+         case HB_P_JUMPNEAR:
+            operation = "jump";
+            operand = ( signed char ) code[ 1 ];
+            break;
+         case HB_P_JUMP:
+            operation = "jump";
+            operand = HB_PCODE_MKSHORT( code + 1 );
+            break;
+         case HB_P_JUMPFAR:
+            operation = "jump";
+            operand = HB_PCODE_MKINT24( code + 1 );
+            break;
+      }
+      up17_event( "value-insn\t%lu\t%" HB_PFS "u\t%" HB_PFS "u\t%u\t%s\t%ld",
+                  owner->id, offset, offset + ( HB_SIZE ) size, ( unsigned int ) code[ 0 ],
+                  operation, operand );
+      offset += ( HB_SIZE ) size;
+   }
+}
+
 void up18_pcode_end( PHB_HFUNC function )
 {
    UP18_PCODE ** link = &call_positions;
+   if( up17_enabled() )
+      up56_instructions( function );
    while( *link )
    {
       UP18_PCODE * p = *link;

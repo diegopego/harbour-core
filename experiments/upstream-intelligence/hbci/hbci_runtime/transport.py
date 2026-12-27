@@ -6,7 +6,7 @@ import os
 
 from build import sha
 
-READABLE_ABIS = (4, 5, 6, 7, 8)
+READABLE_ABIS = (4, 5, 6, 7, 8, 9)
 
 
 class Rejected(ValueError):
@@ -51,6 +51,7 @@ def decode(payload, run, recipe, status):
     emission_sites, final_positions, block_positions, arguments = set(), {}, {}, {}
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
+    value_frames = {}
     counters = Counter()
     openings, timeline, initial_modes, mode_changes = [], [], [], []
     rules, active_rules, expansions = {}, set(), {}
@@ -63,6 +64,9 @@ def decode(payload, run, recipe, status):
               "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "call-argument": 3, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
+
+    if version >= 9:
+        widths.update({"value-frame": 4, "value-local": 3, "value-insn": 6})
 
     def new(value):
         number = int(value)
@@ -389,7 +393,8 @@ def decode(payload, run, recipe, status):
             ordinal, role, site = fields
             ordinal, site = int(ordinal), int(site)
             require(version >= 8 and current_call is not None and ordinal > 0 and
-                    role in ("function_ref", "codeblock") and (not site or site in tokens),
+                    role in (("function_ref", "codeblock", "omitted", "nil", "reference", "variadic", "expression")
+                             if version >= 9 else ("function_ref", "codeblock")) and (not site or site in tokens),
                     "argumento de chamada incompatível")
             seen = arguments.setdefault(current_call, [])
             require(not seen or ordinal > seen[-1]["ordinal"], "argumento repetido ou fora de ordem")
@@ -405,6 +410,23 @@ def decode(payload, run, recipe, status):
                 require(0 <= block_base <= final, "base P-code de bloco incompatível")
                 if block_base:
                     block_positions[key] = dict(base=block_base, offset=final - block_base)
+        elif kind == "value-frame":
+            owner, formals, variadic, positional_locals = map(int, fields)
+            require(owner in owners and owner not in value_frames and 0 <= formals <= 255 and
+                    variadic in (0, 1) and positional_locals in (0, 1), "frame de valores inválido")
+            value_frames[owner] = dict(formals=formals, variadic=bool(variadic), positional_locals=bool(positional_locals),
+                                       locals=[], instructions=[])
+        elif kind == "value-local":
+            owner, slot = map(int, fields[:2])
+            names = value_frames[owner]["locals"]
+            require(slot == len(names) + 1, "slot local fora de ordem")
+            names.append(text(fields[2]))
+        elif kind == "value-insn":
+            owner, offset, end, opcode = map(int, fields[:4])
+            instructions = value_frames[owner]["instructions"]
+            require(offset == (instructions[-1][1] if instructions else 0) and offset < end and
+                    0 <= opcode < 256, "posição de instrução inválida")
+            instructions.append([offset, end, opcode, fields[4], int(fields[5])])
         elif kind == "emit":
             emissions.append(list(map(int, fields)))
         elif kind == "result":
@@ -572,6 +594,9 @@ def decode(payload, run, recipe, status):
         if offset is not None:
             if origin:
                 roots.add(origin)
+            for arg in arguments.get(emission_key, ()):
+                if arg["token"] and tokens[arg["token"]][-1]:
+                    roots.add(tokens[arg["token"]][-1])
             call_emissions.append(dict(site=point, symbol=native_symbol, owner=frame, role=role,
                                        origin=origin or None, buffer_offset=offset,
                                        **({"pp_ordinal": len(pp_calls)} if not direct and version >= 8 else {}),
@@ -580,8 +605,15 @@ def decode(payload, run, recipe, status):
                                            dict(ordinal=arg["ordinal"], role=arg["role"],
                                                 site=location(arg["token"]) if arg["token"] else None,
                                                 origin=(tokens[arg["token"]][-1] or None) if arg["token"] else None)
-                                           for arg in arguments[emission_key]]}
+                                           for arg in arguments[emission_key]
+                                           if arg["role"] in ("function_ref", "codeblock")]}
                                           if emission_key in arguments else {}),
+                                       **({"actuals": [
+                                           dict(ordinal=arg["ordinal"], role=arg["role"],
+                                                site=location(arg["token"]) if arg["token"] else None,
+                                                origin=(tokens[arg["token"]][-1] or None) if arg["token"] else None)
+                                           for arg in arguments[emission_key]]}
+                                          if version >= 9 and emission_key in arguments else {}),
                                        **({"final_block": block_positions[emission_key]}
                                           if emission_key in block_positions else {})))
         for argument in arguments.get(emission_key, ()):
@@ -684,6 +716,8 @@ def decode(payload, run, recipe, status):
                                       if fact["site"] and point_key(fact["site"]) in invocations]
     if version >= 8:
         evidence["graph_emissions"] = call_emissions
+    if version >= 9:
+        evidence["value_frames"] = value_frames
     if version >= 5:
         for (expr, scope, access, alias), count in dynamic_uses.items():
             owner, token = expressions[expr]

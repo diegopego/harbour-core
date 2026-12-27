@@ -1,13 +1,14 @@
-# HBCI · Ciclo 7 · Grafo de chamadas
+# HBCI · Ciclo 8 · Fluxo de valores
 
-Base aprovada: `7ad94f5b3e714a101d98bb40629ede2c715e5fab`.
+Base aprovada em `8070bb342c7297df4cbe6066db7aef5ca5672f0d`.
 
-## Ciclo 7 · 51-55-calls
+## Ciclo 8 · 56-60-values
 
-51. Identifique chamada e função por unidade, escopo, perfil e geração. Separe homônimas STATIC em dois PRGs e nomes públicos iguais.
-52. Construa relações diretas e reversas. Compare símbolo externo sem provedor, um provedor e dois em ordens distintas. Só promova a seleção com evidência do build.
-53. Cubra referência a função, callback e bloco passado como argumento. Diferencie criação, passagem e invocação efetiva. Inclua referência nunca chamada.
-54. Percorra recursão direta, mútua e dependências compartilhadas. Demonstre término, caminho mínimo explicável, paginação sem perdas e truncamento sinalizado.
-55. Entregue chamadores e impacto no Core e numa aplicação PRG/CH. Compare antes e depois de mover uma função. Crie cliente mínimo em Harbour consumindo JSON versionado por processo, com argumentos seguros, erros e paginação. Compare IDs com a CLI.
+56. Associe argumentos posicionais, omitidos, NIL explícito, parâmetros extras e variádicos aos formais segundo eventos oficiais. Preserve a diferença entre omissão e valor.
+57. Ligue definições a usos em atribuições, ramos, laços e retornos antecipados. Mostre múltiplas origens e escrita que elimina a anterior.
+58. Modele resumos por função, retorno e consumidor. Separe duas chamadas com argumentos diferentes, inclusive em recursão limitada. Exiba dependências incompletas.
+59. Execute o gabarito Main → MyFunc → MyFunc1 em três PRGs com b, a e x locais explícitos. Confira 1, 2 e 22 na execução. Exija percurso estático argumentado até o consumidor, sem exigir cálculo constante. Repita com x ambíguo e retorno alternativo.
+60. Exponha fluxo reverso e direto na CLI e no cliente. Altere só a folha e confira invalidação, histórico e equivalência com coleta limpa. Nenhuma assinatura inferida.
 
-Aplicam-se as regras comuns e os aceites de PLANO-HBCI-2.md e a autorização específica de Diego.
+
+Aplicam-se as regras comuns de PLANO-HBCI-2.md e a autorização específica de Diego.
