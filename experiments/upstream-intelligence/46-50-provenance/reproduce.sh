@@ -19,16 +19,18 @@ case "${1:-}" in
     runtime) "$previous/reproduce.sh" runtime; exit ;;
     provenance) provenance ;;
     integrity|all)
-        cmp "$root/SPIKE-MAIN.md" "$lab/SPEC.md"
+        "$lab/../verify-spec.sh" 46-50-provenance
         while read -r revision cycle; do
             "$lab/../verify-spec.sh" "$cycle"
         done < "$lab/../historical-specs.txt"
-        cp "$previous/SPEC.md" "$area/altered.md"
-        printf '\ncontrole negativo\n' >> "$area/altered.md"
-        if "$lab/../verify-spec.sh" 41-45-adoption "$area/altered.md" > "$area/tamper.log" 2>&1; then
-            printf 'Especificação adulterada foi aceita\n' >&2
-            exit 1
-        fi
+        for cycle in 41-45-adoption 46-50-provenance; do
+            cp "$lab/../$cycle/SPEC.md" "$area/altered.md"
+            printf '\ncontrole negativo\n' >> "$area/altered.md"
+            if "$lab/../verify-spec.sh" "$cycle" "$area/altered.md" > "$area/tamper.log" 2>&1; then
+                printf 'Especificação adulterada foi aceita (%s)\n' "$cycle" >&2
+                exit 1
+            fi
+        done
         printf '{"historical_specs":"verified","tampering":"rejected"}\n' > "$area/integrity.json"
         if [[ $1 == all ]]; then
             provenance
