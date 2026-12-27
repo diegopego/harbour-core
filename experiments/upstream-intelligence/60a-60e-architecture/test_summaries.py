@@ -1,12 +1,15 @@
 """Compare incremental results with independent clean builds and bounded equations."""
 import json
+import os
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
+from time import sleep
 
 from project import LAB, fixture, manifest, run_build
-from summaries import materialize, query, solve
+from facts import read_facts
+from summaries import local_equations, materialize, query, solve
 
 
 def equation_tests():
@@ -41,6 +44,47 @@ def snapshot_data(db, snapshot):
         row = connection.execute("SELECT payload FROM snapshots WHERE id=?", (snapshot,)).fetchone()
     payload = json.loads(row[0])
     return [payload["units"], payload["equations"], payload["values"]]
+
+
+def native_equations(area, harbour):
+    source = LAB / "fixtures/graph.prg"
+    subprocess.run([harbour, source, "-n2", "-q", f"-o{area / 'graph.c'}"],
+                   env=dict(os.environ, HBCI8B="1"), capture_output=True, check=True, timeout=15)
+    facts = read_facts(area / "graph.c.hbci8b")
+    normalized = {key: json.loads(json.dumps(value))
+                  for key, value in local_equations({"graph": facts}).items()}
+    values, _ = solve(normalized)
+    expected = {"FLOWCHAIN:0": {"1"}, "FLOWDIAMOND:0": {"1", "2"},
+                "FLOWUNKNOWN:0": {"?"}, "FLOWMUTUAL:0": {"?"}, "MUTUALBRANCH:0": {"?"}}
+    assert all(values["graph", key] == value for key, value in expected.items()), values
+    return {key: sorted(values["graph", key]) for key in expected}
+
+
+def shared_header_test(area, hbmk):
+    source = area / "shared-source"
+    fixture(source)
+    middle = source / "middle.prg"
+    middle.write_text('#include "profile.ch"\n' + middle.read_text().replace("RETURN x", "RETURN x + PROFILE_VALUE"))
+    partial = area / "shared-state.db"
+    work = area / "shared-work"
+    clean = area / "shared-clean"
+    full = area / "shared-clean.db"
+
+    def build(folder, database):
+        proc, session = run_build(source, hbmk, folder)
+        assert proc.returncode == 0, session["trace"]
+        manifest(source, folder, session)
+        return session["compiled"], materialize(folder, database)["snapshot"]
+
+    build(work, partial)
+    sleep(1.05)
+    header = source / "profile.ch"
+    header.write_text(header.read_text().replace("VALUE 1", "VALUE 4"))
+    compiled, updated = build(work, partial)
+    _, collected = build(clean, full)
+    assert compiled == ["middle", "independent"], compiled
+    assert snapshot_data(partial, updated) == snapshot_data(full, collected)
+    return compiled
 
 
 def test(area, hbmk):
@@ -107,7 +151,9 @@ def test(area, hbmk):
         raise AssertionError("accepted incompatible cache")
     return {"first": first, "warm": warm, "edits": edits, "equations": equation_tests(),
             "restarted": True, "partial_refused": True, "historical": historical,
-            "incompatible_refused": incompatible}
+            "incompatible_refused": incompatible,
+            "native_equations": native_equations(area, hbmk.with_name("harbour")),
+            "shared_header_compiled_and_verified": shared_header_test(area, hbmk)}
 
 
 if __name__ == "__main__":

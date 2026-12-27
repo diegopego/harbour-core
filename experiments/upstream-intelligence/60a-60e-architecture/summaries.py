@@ -1,9 +1,10 @@
 """Finite return-dependency equations and process-persistent build snapshots."""
+import argparse
 from collections import defaultdict
+from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
-import sys
 
 from facts import calls, read_facts, LOCAL, STATIC
 from project import digest
@@ -48,7 +49,6 @@ def local_equations(units):
             elif kind == "T":
                 returns.update(terms.get(a, ()))
             elif kind == "G":
-                gaps.append([off, a, b])
                 returns.add("?")
         equations[key] = dict(arity=facts["formals"], returns=sorted(returns),
                               calls=[[sites[off], inputs[off]] for off in sites])
@@ -202,11 +202,13 @@ def materialize(work, database):
 
 
 def query(database, profile, function, *, snapshot=None, work=None):
+    state = "historical" if snapshot else "last_verified"
     if work is not None and snapshot is None:
         if not json.loads((work / "session-status.json").read_text())["complete"]:
             raise ValueError("incomplete build; request a historical snapshot explicitly")
         snapshot = json.loads((work / "receipt.json").read_text())["build"]
-    with sqlite3.connect(database) as db:
+        state = "current"
+    with closing(sqlite3.connect(database)) as db:
         if db.execute("PRAGMA user_version").fetchone()[0] != RULES:
             raise ValueError("incompatible summary schema")
         if snapshot is None:
@@ -218,17 +220,28 @@ def query(database, profile, function, *, snapshot=None, work=None):
     if row is None:
         raise ValueError("snapshot unavailable")
     payload = json.loads(row[0])
-    return {"snapshot": payload["build"], "profile": profile,
+    return {"snapshot": payload["build"], "profile": profile, "state": state,
             "rows": [[key, value] for key, value in payload["values"] if key[1] == function]}
 
 
 if __name__ == "__main__":
-    mode, *args = sys.argv[1:]
-    if mode == "materialize":
-        result = materialize(*(Path(arg) for arg in args))
-    elif mode == "query":
-        database, profile, function, *work = args
-        result = query(database, profile, function, work=Path(work[0]) if work else None)
-    else:
-        raise SystemExit("usage: summaries.py materialize WORK DATABASE | query DATABASE PROFILE FUNCTION [WORK]")
+    parser = argparse.ArgumentParser()
+    actions = parser.add_subparsers(dest="action", required=True)
+    publish = actions.add_parser("materialize")
+    publish.add_argument("work", type=Path)
+    publish.add_argument("database", type=Path)
+    inspect = actions.add_parser("query")
+    inspect.add_argument("database", type=Path)
+    inspect.add_argument("profile")
+    inspect.add_argument("function")
+    inspect.add_argument("work", type=Path, nargs="?")
+    inspect.add_argument("--snapshot")
+    args = parser.parse_args()
+    try:
+        if args.action == "materialize":
+            result = materialize(args.work, args.database)
+        else:
+            result = query(args.database, args.profile, args.function, snapshot=args.snapshot, work=args.work)
+    except (OSError, ValueError, sqlite3.Error) as err:
+        parser.exit(1, f"{err}\n")
     print(json.dumps(result))

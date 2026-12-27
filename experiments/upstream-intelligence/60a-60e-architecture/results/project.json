@@ -17,19 +17,19 @@
   },
   "manifest": {
     "commands": [
-      "('<private-area>/native6/harbour') -n2 main.prg middle.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project3/primary/ -i<core-root>/include -i.",
-      "('<private-area>/native6/harbour') -n2 leaf.prg independent.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project3/primary/ -i<core-root>/include -i.",
-      "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I../app '<private-area>/check-project3/primary/main.c' '<private-area>/check-project3/primary/middle.c' '<private-area>/check-project3/primary/leaf.c'",
-      "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I../app '<private-area>/check-project3/primary/independent.c' '<private-area>/check-project3/primary/_hbmkaut_main.c'",
-      "gcc '<private-area>/check-project3/primary/main.o' '<private-area>/check-project3/primary/middle.o' '<private-area>/check-project3/primary/leaf.o' '<private-area>/check-project3/primary/independent.o' '<private-area>/check-project3/primary/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -Wl,-Map,'<private-area>/check-project3/primary/app.map' -o'<private-area>/check-project3/primary/app' -L'<core-root>/lib/linux/gcc'"
+      "('<private-area>/native6/harbour') -n2 main.prg middle.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project-exact/primary/ -i<core-root>/include -i.",
+      "('<private-area>/native6/harbour') -n2 leaf.prg independent.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project-exact/primary/ -i<core-root>/include -i.",
+      "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I../app '<private-area>/check-project-exact/primary/main.c' '<private-area>/check-project-exact/primary/middle.c' '<private-area>/check-project-exact/primary/leaf.c'",
+      "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I../app '<private-area>/check-project-exact/primary/independent.c' '<private-area>/check-project-exact/primary/_hbmkaut_main.c'",
+      "gcc '<private-area>/check-project-exact/primary/main.o' '<private-area>/check-project-exact/primary/middle.o' '<private-area>/check-project-exact/primary/leaf.o' '<private-area>/check-project-exact/primary/independent.o' '<private-area>/check-project-exact/primary/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -Wl,-Map,'<private-area>/check-project-exact/primary/app.map' -o'<private-area>/check-project-exact/primary/app' -L'<core-root>/lib/linux/gcc'"
     ],
     "recipe": [
       "<private-area>/native6/hbmk2",
       "app.hbp",
       "-trace",
       "-map",
-      "-workdir=<private-area>/check-project3/primary",
-      "-o<private-area>/check-project3/primary/app",
+      "-workdir=<private-area>/check-project-exact/primary",
+      "-o<private-area>/check-project-exact/primary/app",
       "-jobs=2",
       "-head=full"
     ],
@@ -50,7 +50,7 @@
       "profile.ch": "8e0d2d51bc7d99b7a0e7f704597660b0f24082e958f7d09efb2152feb4b0cc02"
     },
     "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
-    "map": "b01689a25b61039cd86745526c8e2ad8b76a76dbc9bfa575a267161628c9758f",
+    "map": "35b79fc0b078806d2f398b81e6edc5e1b0a074db85c9f086283ebaa366bb9ae1",
     "units": {
       "main": {
         ".o": "be49a33356849ad4cbfdfa33cf5ae8d77a94a5f293a1ad93e2ad195de8bae62c",
@@ -73,7 +73,7 @@
         ".c.hbci8b": "76fca959d9f1d592ad51ee0b390d9d0442260883f720f8f9fce6f2dd6e9e46c6"
       }
     },
-    "build": "61b85533bec172149f6aa5f161ab90264c0a0a798413287b1ac9cd8ec4a0c58d"
+    "build": "154b2c0aeb107e6c894155f748b4426758e04960e97859ce943fbd4bc00b65c0"
   },
   "selected": [
     {
@@ -84,7 +84,7 @@
       "target": "MYFUNC:0",
       "static": false,
       "local": false,
-      "build": "61b85533bec172149f6aa5f161ab90264c0a0a798413287b1ac9cd8ec4a0c58d",
+      "build": "154b2c0aeb107e6c894155f748b4426758e04960e97859ce943fbd4bc00b65c0",
       "state": "build_selected",
       "section": ".data.rel",
       "object": "main.o",
@@ -102,7 +102,7 @@
       "target": "MYFUNC1:0",
       "static": false,
       "local": false,
-      "build": "61b85533bec172149f6aa5f161ab90264c0a0a798413287b1ac9cd8ec4a0c58d",
+      "build": "154b2c0aeb107e6c894155f748b4426758e04960e97859ce943fbd4bc00b65c0",
       "state": "build_selected",
       "section": ".data.rel",
       "object": "middle.o",
@@ -122,7 +122,7 @@
       "target": "MYFUNC:0",
       "static": false,
       "local": false,
-      "build": "0bec83bec6abefd618b4a9e711a88e321829a12d1bc5be0a73dde081e8f634c5",
+      "build": "f3c3a289a47d4719f132764a1521ce6e97fdcefeebc40b6f0370adaf3a1f380a",
       "state": "build_selected",
       "section": ".data.rel",
       "object": "main.o",
@@ -140,7 +140,7 @@
       "target": "MYFUNC1:0",
       "static": false,
       "local": false,
-      "build": "0bec83bec6abefd618b4a9e711a88e321829a12d1bc5be0a73dde081e8f634c5",
+      "build": "f3c3a289a47d4719f132764a1521ce6e97fdcefeebc40b6f0370adaf3a1f380a",
       "state": "build_selected",
       "section": ".data.rel",
       "object": "middle.o",
@@ -154,7 +154,120 @@
   "absent_provider_status": 7,
   "mixed_receipt_refused": true,
   "failed_receipt_preserved": true,
+  "runtime": {
+    "status": 0,
+    "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+    "output": [
+      "22"
+    ]
+  },
+  "exact_three_prgs": {
+    "manifest": {
+      "commands": [
+        "('<private-area>/native6/harbour') -n2 main.prg middle.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project-exact/exact-work/ -i<core-root>/include -i.",
+        "('<private-area>/native6/harbour') -n2 leaf.prg -DHBMK_HAS_APP=1 -o<private-area>/check-project-exact/exact-work/ -i<core-root>/include -i.",
+        "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I'../exact-source' '<private-area>/check-project-exact/exact-work/main.c' '<private-area>/check-project-exact/exact-work/middle.c'",
+        "gcc -c -O3  -W -Wall -pipe -I'<core-root>/include' -I'../exact-source' '<private-area>/check-project-exact/exact-work/leaf.c' '<private-area>/check-project-exact/exact-work/_hbmkaut_main.c'",
+        "gcc '<private-area>/check-project-exact/exact-work/main.o' '<private-area>/check-project-exact/exact-work/middle.o' '<private-area>/check-project-exact/exact-work/leaf.o' '<private-area>/check-project-exact/exact-work/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -Wl,-Map,'<private-area>/check-project-exact/exact-work/app.map' -o'<private-area>/check-project-exact/exact-work/app' -L'<core-root>/lib/linux/gcc'"
+      ],
+      "recipe": [
+        "<private-area>/native6/hbmk2",
+        "app.hbp",
+        "-trace",
+        "-map",
+        "-workdir=<private-area>/check-project-exact/exact-work",
+        "-o<private-area>/check-project-exact/exact-work/app",
+        "-jobs=2",
+        "-head=full"
+      ],
+      "profile": "standard",
+      "tools": {
+        "hbmk2": "a83606193fabadc0bfb8006e958d1a3f4c93584657e4aa77bd4ce54d9c1f5811",
+        "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42"
+      },
+      "inputs": {
+        "app.hbc": "40a74d6757486928a195d55167746ea6515b5ad5f5426dfe77ec62784c11cbec",
+        "app.hbm": "c2d32c11711859fe7a1909fd4b7dc6b28e06ac238750f4cdf30b473cca530e7d",
+        "app.hbp": "997af16b2b3a70817902af7f0ed15fa19e525bd8a43fa28282f594cf09e91e21",
+        "leaf.prg": "550155701874721e8b24593c787ecc793825694323eebf4eb48a45a854e76295",
+        "main.prg": "9b4a5c6a83e577d71d3e3a8b3bd71817ab60a54f055926220d1d7cad95b4b6f3",
+        "middle.prg": "cd4496b54bfcc0c89a38996a7481a8f28b79f23317674809f24b0bd1b6342acd",
+        "profile.ch": "8e0d2d51bc7d99b7a0e7f704597660b0f24082e958f7d09efb2152feb4b0cc02"
+      },
+      "product": "96a76947a50e85b2b4b0f37734c7b9ab5842dd373f2671aa59e73dd73dc65b71",
+      "map": "d806e2969c49f917a207e88454b004ce6f94c0308c52c4a7d12d35d140c9a7ca",
+      "units": {
+        "main": {
+          ".o": "be49a33356849ad4cbfdfa33cf5ae8d77a94a5f293a1ad93e2ad195de8bae62c",
+          ".c": "361fe356767beb300307b71b7483a6ba793e228f5ecc410c0cfbf8a51d12e3da",
+          ".c.hbci8b": "d38bd342a040bbaba9923f517c20d568bf1938ad092d4a23d87cdad3882cf690"
+        },
+        "middle": {
+          ".o": "5531ab2dd2169cc7584cbde453fbdc730b8c41dcb4bf3593e86830789b7d096c",
+          ".c": "aae6419deee65284aa6225c81b8ce83bcc9976229a5cdb3380b6092dd5c29cf9",
+          ".c.hbci8b": "6800e04b16a2550e1622ae179c791d1623082c77164285a5a8479a256894f8e1"
+        },
+        "leaf": {
+          ".o": "405acc492484813f6d8920c42bbede2eead7e353a76bd9849a74a5d80bb6e5d9",
+          ".c": "91abcd4fb4cc3f910550649a1e52b299f1e7e455e170402fd9373fa8f153a09e",
+          ".c.hbci8b": "88cc42738e2ba6842a5f65fe441c96fbfde58083f67a5bd62a5245859714b63e"
+        }
+      },
+      "build": "4797c1b7141a7d89ce7cb85f20141ece81dd3f6ee8c84fcbf8cd8c1391d130cf"
+    },
+    "selected": [
+      {
+        "function": "MAIN:0",
+        "offset": 17,
+        "slot": 1,
+        "line": 3,
+        "target": "MYFUNC:0",
+        "static": false,
+        "local": false,
+        "build": "4797c1b7141a7d89ce7cb85f20141ece81dd3f6ee8c84fcbf8cd8c1391d130cf",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "main.o",
+        "relocation": 48,
+        "final_slot": 1290320,
+        "provider": "middle.o",
+        "address": 62352,
+        "symbol": "HB_FUN_MYFUNC"
+      },
+      {
+        "function": "MYFUNC:0",
+        "offset": 11,
+        "slot": 1,
+        "line": 2,
+        "target": "MYFUNC1:0",
+        "static": false,
+        "local": false,
+        "build": "4797c1b7141a7d89ce7cb85f20141ece81dd3f6ee8c84fcbf8cd8c1391d130cf",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "middle.o",
+        "relocation": 48,
+        "final_slot": 1290448,
+        "provider": "leaf.o",
+        "address": 62384,
+        "symbol": "HB_FUN_MYFUNC1"
+      }
+    ],
+    "runtime": {
+      "status": 0,
+      "product": "96a76947a50e85b2b4b0f37734c7b9ab5842dd373f2671aa59e73dd73dc65b71",
+      "output": [
+        "22"
+      ]
+    }
+  },
   "make_alert_dry_run": [
     "../../../../../bin/linux/gcc/harbour ../../../alert.prg  -i../../../../../include -n1 -q0 -w3 -es2 -kmo -i- -l -gc3 "
-  ]
+  ],
+  "make_alert_replay": {
+    "before": 4,
+    "final": 4,
+    "instructions": 300
+  }
 }

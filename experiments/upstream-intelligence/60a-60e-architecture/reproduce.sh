@@ -20,7 +20,8 @@ case "${1:-historical}" in
             "$lab/../56-60-values/reproduce.sh" "$mode"
         done
         ;;
-    native|project|summaries)
+    calls|core) "$lab/../51-55-calls/reproduce.sh" "$1" ;;
+    native|project|summaries|bench|resources)
         area=$(mktemp -d /tmp/hbci-8b-native.XXXXXXXX)
         trap 'rm -rf -- "$area"' EXIT
         export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
@@ -32,6 +33,17 @@ case "${1:-historical}" in
                 ;;
             project) python3 -B "$lab/test_project.py" "$area/check" "$area/build/hbmk2" ;;
             summaries) python3 -B "$lab/test_summaries.py" "$area/check" "$area/build/hbmk2" ;;
+            bench|resources)
+                python3 -B "$lab/../hbci/install.py" install --prefix "$area/reference" \
+                    --compiler-source "$root" >&2
+                if [[ "$1" == bench ]]; then
+                    python3 -B "$lab/benchmark.py" "$area/samples" "$area/reference/bin/hbci" \
+                        "$area/build/hbmk2" "${2:-5}"
+                else
+                    python3 -B "$lab/resource_probe.py" "$area/probe" "$area/reference/bin/hbci" \
+                        "$area/build/hbmk2" "${@:2}"
+                fi
+                ;;
         esac
         ;;
     *) exit 2 ;;

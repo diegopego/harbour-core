@@ -36,6 +36,13 @@ def test(area, native, reference):
     independent = [row for row in calls(controls) if row["function"] == "INDEPENDENT:0"]
     assert len(independent) == 2 and all(row["static"] and row["local"] for row in independent), independent
     assert len({row["offset"] for row in independent}) == 2
+    events = controls["functions"]["INDEPENDENT:0"]["events"]
+    literals = {off: value for kind, off, value, _ in events if kind == "L"}
+    actuals = {off: literals[origin] for kind, off, ordinal, origin in events
+               if kind == "A" and ordinal == 1}
+    assert [actuals[row["offset"]] for row in independent] == [10, 20]
+    repeated = [row["offset"] for row in calls(controls) if row["function"] == "REPEATED:0"]
+    assert len(repeated) == len(set(repeated)) == 4
     bad = area / "bad.prg"
     bad.write_text("FUNCTION Broken(\n")
     output = area / "bad.c"
@@ -56,6 +63,7 @@ def test(area, native, reference):
     return {"product_and_diagnostics_equal": list(observations), "failure_equal": True,
             "two_units_one_process": True, "overwrite_writes": writes,
             "overwrite_reaching": reaching(controls, "OVERWRITE:0"), "independent_calls": independent,
+            "literal_per_call_offset": actuals, "nested_and_ch_call_offsets": repeated,
             "stats": {key: data["stats"] for key, data in observations.items()},
             "alert_calls_before_boundary": list(calls(observations["alert"]))}
 

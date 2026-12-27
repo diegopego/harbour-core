@@ -37,6 +37,16 @@
       "local": true
     }
   ],
+  "literal_per_call_offset": {
+    "11": 10,
+    "23": 20
+  },
+  "nested_and_ch_call_offsets": [
+    7,
+    17,
+    19,
+    27
+  ],
   "stats": {
     "controls": {
       "before": 14,

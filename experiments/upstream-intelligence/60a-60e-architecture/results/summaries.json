@@ -24,7 +24,7 @@
     ],
     "reused": [],
     "iterations": 9,
-    "snapshot": "5995815717cfe586a7af44a0847dd6577015179e55ecfe20831b82e0b923cfea",
+    "snapshot": "cf641585bb15005728354ae1cf8414f0e4700b0d8335df844d4adeff0faa94bf",
     "profile": "standard",
     "collected": [
       "main",
@@ -65,7 +65,7 @@
       ]
     ],
     "iterations": 0,
-    "snapshot": "5995815717cfe586a7af44a0847dd6577015179e55ecfe20831b82e0b923cfea",
+    "snapshot": "cf641585bb15005728354ae1cf8414f0e4700b0d8335df844d4adeff0faa94bf",
     "profile": "standard",
     "collected": [],
     "reused_units": [
@@ -102,7 +102,7 @@
         ]
       ],
       "iterations": 0,
-      "snapshot": "3a7a5654b91892eea03400697c8b9d6eb4897e0944923e9485bff421aa6850e2",
+      "snapshot": "abf2427bfcb34b48026fde8b49dded333be84c8fa49d6c583546077b405ae768",
       "profile": "standard",
       "collected": [
         "leaf"
@@ -141,7 +141,7 @@
         ]
       ],
       "iterations": 0,
-      "snapshot": "35a56244cb20aa8f07b89b77644ea241633df0f8a417c8d99600ad0574e33df8",
+      "snapshot": "1a92eacb5b53d3dbc7a886b9f483e89f404a26060501be8259619e1aa510220a",
       "profile": "standard",
       "collected": [
         "leaf"
@@ -180,7 +180,7 @@
         ]
       ],
       "iterations": 0,
-      "snapshot": "a052371d68941ced18c2b5ed323c5fe0308c47d98ec3b1b412b5746ad15bd270",
+      "snapshot": "c3af414acdcbbd49d2704475d58a0dff59962737ab8f61f94b5f98f9ab7f1c0a",
       "profile": "standard",
       "collected": [
         "independent"
@@ -220,7 +220,7 @@
         ]
       ],
       "iterations": 4,
-      "snapshot": "fef553e8afa90cc4487d7b08e359ef85533dd47c55d10be0abef59da091572fe",
+      "snapshot": "fae6a6f032739ba8a817010d11038f2f3a7818e301777c8ff54578b9f56b1c57",
       "profile": "standard",
       "collected": [
         "leaf"
@@ -260,7 +260,7 @@
         ]
       ],
       "iterations": 1,
-      "snapshot": "d1dd97a7a399ad11a52da1fa781702e3349c8f0f0adc9b7582c7cdea6360a49c",
+      "snapshot": "f4389473075116ffa386d39095033eb771f2512233edaa1e9b042d4e6208eb59",
       "profile": "standard",
       "collected": [
         "leaf"
@@ -287,8 +287,9 @@
   "restarted": true,
   "partial_refused": true,
   "historical": {
-    "snapshot": "5995815717cfe586a7af44a0847dd6577015179e55ecfe20831b82e0b923cfea",
+    "snapshot": "cf641585bb15005728354ae1cf8414f0e4700b0d8335df844d4adeff0faa94bf",
     "profile": "standard",
+    "state": "historical",
     "rows": [
       [
         [
@@ -301,5 +302,27 @@
       ]
     ]
   },
-  "incompatible_refused": true
+  "incompatible_refused": true,
+  "native_equations": {
+    "FLOWCHAIN:0": [
+      "1"
+    ],
+    "FLOWDIAMOND:0": [
+      "1",
+      "2"
+    ],
+    "FLOWUNKNOWN:0": [
+      "?"
+    ],
+    "FLOWMUTUAL:0": [
+      "?"
+    ],
+    "MUTUALBRANCH:0": [
+      "?"
+    ]
+  },
+  "shared_header_compiled_and_verified": [
+    "middle",
+    "independent"
+  ]
 }

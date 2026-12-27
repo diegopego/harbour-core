@@ -1,0 +1,254 @@
+{
+  "frontend": {
+    "jobs": 2,
+    "build_scope": "Harbour frontend only",
+    "official": {
+      "wall_ms": 110.0,
+      "cpu_ms": 50.0,
+      "rss_kib": 18004,
+      "successful_source_and_header_opens": 5,
+      "prg_opens": 4,
+      "successful_execs": 3,
+      "distinct_exec_pids": 3,
+      "executables": {
+        "hbmk2": 1,
+        "python3": 1,
+        "time": 1
+      },
+      "thread_creation_requests": 2,
+      "scope": "traced process tree including probe and GNU time"
+    },
+    "off": {
+      "wall_ms": 110.0,
+      "cpu_ms": 50.0,
+      "rss_kib": 18000,
+      "successful_source_and_header_opens": 5,
+      "prg_opens": 4,
+      "successful_execs": 3,
+      "distinct_exec_pids": 3,
+      "executables": {
+        "hbmk2": 1,
+        "python3": 1,
+        "time": 1
+      },
+      "thread_creation_requests": 2,
+      "scope": "traced process tree including probe and GNU time"
+    },
+    "B": {
+      "wall_ms": 110.0,
+      "cpu_ms": 50.0,
+      "rss_kib": 17772,
+      "successful_source_and_header_opens": 5,
+      "prg_opens": 4,
+      "successful_execs": 3,
+      "distinct_exec_pids": 3,
+      "executables": {
+        "hbmk2": 1,
+        "python3": 1,
+        "time": 1
+      },
+      "thread_creation_requests": 2,
+      "scope": "traced process tree including probe and GNU time"
+    },
+    "A_acquisition": {
+      "wall_ms": 560.0,
+      "cpu_ms": 260.0,
+      "rss_kib": 27592,
+      "successful_source_and_header_opens": 25,
+      "prg_opens": 20,
+      "successful_execs": 12,
+      "distinct_exec_pids": 11,
+      "executables": {
+        "dirname": 1,
+        "git": 3,
+        "harbour": 4,
+        "hbci": 1,
+        "python3": 1,
+        "readlink": 1,
+        "time": 1
+      },
+      "thread_creation_requests": 0,
+      "scope": "traced process tree including probe and GNU time",
+      "details": {
+        "profile": "probe",
+        "snapshot": 1,
+        "coverage": "partial",
+        "summary": {
+          "symbols": 8,
+          "functions_and_scopes": 9,
+          "references": 7,
+          "relations": 4,
+          "captures": 0,
+          "dependencies": 5,
+          "discovered": 4,
+          "eligible": 4,
+          "selected": 4,
+          "excluded": 0,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 4,
+          "accepted": 4,
+          "refused": 0,
+          "reused": 0,
+          "processed": 4,
+          "collected": 4
+        },
+        "update_ms": 304.623,
+        "discovery": {
+          "head": null,
+          "configuration": "42d4589d0297525d762a30f8b92cd68847743d49083b034f9575e74d7ce5d243",
+          "units": [
+            "<private-area>/resource-gc0-frontend/independent.prg",
+            "<private-area>/resource-gc0-frontend/leaf.prg",
+            "<private-area>/resource-gc0-frontend/main.prg",
+            "<private-area>/resource-gc0-frontend/middle.prg"
+          ],
+          "make_files": {},
+          "counts": {
+            "discovered": 4,
+            "eligible": 4,
+            "selected": 4,
+            "excluded": 0
+          }
+        },
+        "capture_invocations": 0
+      },
+      "metrics": [
+        {
+          "result": "coletada",
+          "collect_ms": 12.519,
+          "import_ms": 26.212,
+          "decode_ms": 0.869,
+          "persist_ms": 17.949,
+          "stream_bytes": 5867
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 9.468,
+          "import_ms": 22.897,
+          "decode_ms": 0.361,
+          "persist_ms": 14.92,
+          "stream_bytes": 2707
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 11.236,
+          "import_ms": 25.616,
+          "decode_ms": 0.632,
+          "persist_ms": 17.218,
+          "stream_bytes": 4227
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 9.614,
+          "import_ms": 25.775,
+          "decode_ms": 0.499,
+          "persist_ms": 17.369,
+          "stream_bytes": 3359
+        }
+      ]
+    }
+  },
+  "full": {
+    "jobs": 2,
+    "build_scope": "full build",
+    "official": {
+      "wall_ms": 300.0,
+      "cpu_ms": 420.00000000000006,
+      "rss_kib": 24648
+    },
+    "off": {
+      "wall_ms": 300.0,
+      "cpu_ms": 420.00000000000006,
+      "rss_kib": 24612
+    },
+    "B": {
+      "wall_ms": 300.0,
+      "cpu_ms": 420.00000000000006,
+      "rss_kib": 24540
+    },
+    "A_acquisition": {
+      "wall_ms": 150.0,
+      "cpu_ms": 100.0,
+      "rss_kib": 27760,
+      "details": {
+        "profile": "probe",
+        "snapshot": 1,
+        "coverage": "partial",
+        "summary": {
+          "symbols": 8,
+          "functions_and_scopes": 9,
+          "references": 7,
+          "relations": 4,
+          "captures": 0,
+          "dependencies": 5,
+          "discovered": 4,
+          "eligible": 4,
+          "selected": 4,
+          "excluded": 0,
+          "ch_physical": 1,
+          "ch_participations": 1,
+          "attempted": 4,
+          "accepted": 4,
+          "refused": 0,
+          "reused": 0,
+          "processed": 4,
+          "collected": 4
+        },
+        "update_ms": 84.449,
+        "discovery": {
+          "head": null,
+          "configuration": "42d4589d0297525d762a30f8b92cd68847743d49083b034f9575e74d7ce5d243",
+          "units": [
+            "<private-area>/resource-gc0-full/independent.prg",
+            "<private-area>/resource-gc0-full/leaf.prg",
+            "<private-area>/resource-gc0-full/main.prg",
+            "<private-area>/resource-gc0-full/middle.prg"
+          ],
+          "make_files": {},
+          "counts": {
+            "discovered": 4,
+            "eligible": 4,
+            "selected": 4,
+            "excluded": 0
+          }
+        },
+        "capture_invocations": 0
+      },
+      "metrics": [
+        {
+          "result": "coletada",
+          "collect_ms": 1.491,
+          "import_ms": 5.96,
+          "decode_ms": 0.763,
+          "persist_ms": 4.7,
+          "stream_bytes": 5843
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 0.954,
+          "import_ms": 5.592,
+          "decode_ms": 0.391,
+          "persist_ms": 4.793,
+          "stream_bytes": 2691
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 1.068,
+          "import_ms": 4.779,
+          "decode_ms": 0.565,
+          "persist_ms": 3.763,
+          "stream_bytes": 4211
+        },
+        {
+          "result": "coletada",
+          "collect_ms": 1.527,
+          "import_ms": 5.552,
+          "decode_ms": 0.522,
+          "persist_ms": 4.508,
+          "stream_bytes": 3343
+        }
+      ]
+    }
+  }
+}

@@ -31,7 +31,7 @@ def fixture(area):
         shutil.copyfile(FIXTURES / name, area / name)
 
 
-def run_build(area, hbmk, work, *, alternate=False, analysis=True, jobs=2):
+def run_build(area, hbmk, work, *, alternate=False, analysis=True, jobs=2, compiler_only=False):
     work.mkdir(exist_ok=True, parents=True)
     (work / "session-status.json").write_text(json.dumps({"complete": False}))
     before = {path.name: path.stat().st_mtime_ns for path in work.glob("*.c")}
@@ -70,6 +70,8 @@ def run_build(area, hbmk, work, *, alternate=False, analysis=True, jobs=2):
               f"-o{work / 'app'}", f"-jobs={jobs}", "-head=full"]
     if alternate:
         recipe.append("-DALTERNATE")
+    if compiler_only:
+        recipe.append("-hbraw")
     started = perf_counter()
     proc = subprocess.run(recipe, cwd=area, env=environment, capture_output=True,
                           text=True, timeout=90)
@@ -119,6 +121,8 @@ def extent(text, section, obj):
 
 
 def witness(work, receipt):
+    if identity({key: value for key, value in receipt.items() if key != "build"}) != receipt["build"]:
+        raise ValueError("inconsistent receipt identity")
     for key, file in (("product", "app"), ("map", "app.map")):
         if digest(work / file) != receipt[key]:
             raise ValueError("artifact does not belong to receipt")
@@ -143,14 +147,22 @@ def witness(work, receipt):
         call = found[0]
         symbols = readelf("-sW", caller_obj)
         table = re.search(r"^\s*\d+:\s+([0-9a-f]+)\s+(\d+)\s+OBJECT\s+LOCAL\s+DEFAULT\s+(\d+) symbols_table$", symbols, re.M)
+        if not table:
+            raise ValueError(f"symbol table unavailable: {caller_obj}")
         start, size, index = table.groups()
         sections = readelf("-SW", caller_obj)
-        section = re.search(rf"^\s*\[\s*{index}\]\s+(\S+)", sections, re.M)[1]
+        section_match = re.search(rf"^\s*\[\s*{index}\]\s+(\S+)", sections, re.M)
+        if not section_match:
+            raise ValueError(f"symbol table section unavailable: {caller_obj}")
+        section = section_match[1]
         # ELF64 Harbour HB_SYMB is 32 bytes, with its function union at 16.
         relative = int(start, 16) + 32 * call["slot"] + 16
         symbol = "HB_FUN_" + callee
         relocations = readelf("-rW", caller_obj)
-        table_relocs = relocations.split(f"Relocation section '.rela{section}'", 1)[1].split("Relocation section", 1)[0]
+        _, marker, contents = relocations.partition(f"Relocation section '.rela{section}'")
+        if not marker:
+            raise ValueError(f"symbol table relocations unavailable: {caller_obj}")
+        table_relocs = contents.split("Relocation section", 1)[0]
         if int(size) != 32 * len(source["symbols"]) or not re.search(
                 rf"^{relative:016x}\s+\S+\s+R_X86_64_64\s+\S+\s+{symbol} \+ 0$", table_relocs, re.M):
             raise ValueError(f"slot relocation unavailable: {symbol}")
