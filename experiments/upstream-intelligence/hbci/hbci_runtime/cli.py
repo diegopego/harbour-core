@@ -143,6 +143,8 @@ def parser():
     runtime = actions.add_parser("observe-runtime", help="Executar exclusivamente as fixtures distribuídas")
     runtime.add_argument("--allow-fixtures", action="store_true", required=True,
                          help="habilitar execução explícita das fixtures originais em área privada")
+    runtime.add_argument("--trace-vm", action="store_true",
+                         help="instrumentar o ponto de seleção de mensagens na VM privada da fixture")
     observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")
     observe.add_argument("--unit", required=True, help="PRG indexado")
     observe.add_argument("--archive", nargs="+", action="append", default=[], metavar="C",
@@ -348,7 +350,7 @@ def run(args):
     if action == "observe-runtime":
         from runtime_probe import observe
 
-        return observe(root)
+        return observe(root, args.trace_vm)
     area = identify(root, args.state_dir)
     if action == "inventory":
         return scan(root, args.details)

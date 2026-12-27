@@ -23,7 +23,10 @@ def chain(item, recipe, build):
         step("preprocessing", pp, reason=None if pp else "sem cadeia PP comprovada para este uso"),
         step("expression", item.get("expression")),
         step("semantic_resolution", item.get("semantic")),
-        step("pcode", None, reason="sem endereço de instrução associado ao uso"),
+        step("pcode_emission", item.get("pcode_emission"),
+             reason=None if item.get("pcode_emission") else "emissão sem posição correlacionada"),
+        step("pcode_final", item.get("pcode_final"),
+             reason=None if item.get("pcode_final") else "sem remapeamento após otimização"),
         step("c_generation", {"requested_mode": fresh_build["payload"]["mode"], "slot": entry["slot"]}
              if entry else None),
         step("c_compilation", obj["fingerprint"] if obj else None),
@@ -58,7 +61,24 @@ def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
         origins = [p["origin"] for p in group.get("pp_calls", ())
                    if p["site"] and item["site"][:3] == [p["site"][key]
                                                        for key in ("file", "line", "column")]]
-        item["pp"] = origins or None
+        emissions = [fact for fact in group.get("call_emissions", ())
+                     if item["site"][:3] == [fact["site"][key] for key in ("file", "line", "column")]
+                     and item["kind"] == fact["role"]
+                     and item["compiler"]["id"] == project.token(ns, item["module"], fact["symbol"])
+                     and item["owner"] == project.token(ns, item["module"], f"s{fact['owner']}")]
+        origins.extend(fact["origin"] for fact in emissions if fact["origin"])
+        item["pp"] = sorted(set(filter(None, origins))) or None
+        if emissions:
+            item["pcode_emission"] = [dict(owner=item["owner"], buffer_offset=fact["buffer_offset"],
+                                          stage="before_optimizer",
+                                          instruction_role="push_call_symbol" if fact["role"] == "call"
+                                          else "push_function_reference")
+                                     for fact in emissions]
+            final = [dict(owner=item["owner"], buffer_offset=fact["final_offset"],
+                          opcode="HB_P_PUSHFUNCSYM", stage="after_optimizer")
+                     for fact in emissions if fact.get("final_offset") is not None]
+            if final:
+                item["pcode_final"] = final
         item["expression"] = {"kind": item["kind"], "symbol": item["compiler"]["id"]}
         if item.get("target") or item["state"] == "local_native_entry":
             item["semantic"] = {"state": item["state"], "target": item.get("target")}

@@ -38,7 +38,7 @@ def decode(payload, run, recipe, status):
     footer = lines[-1].decode("ascii").strip().split("\t")
     require(footer == ["end", str(len(lines) - 1), checksum(b"".join(lines[:-1])), str(status)],
             "fim, contagem, checksum ou status incompatível")
-    version = next((v for v in (4, 5) if lines[0] == f"begin\t{v}\t{run}\tcompiler-prg\n".encode()), None)
+    version = next((v for v in (4, 5, 6) if lines[0] == f"begin\t{v}\t{run}\tcompiler-prg\n".encode()), None)
     require(version is not None, "versão, início ou execução incompatível")
 
     ids, origin_graph = set(), {}
@@ -46,6 +46,7 @@ def decode(payload, run, recipe, status):
     references, live, modules, emissions, reports = [], set(), [], [], []
     captures, open_captures, symbols, calls, rewrites = {}, set(), {}, [], {}
     block_gaps, messages, table_slots, function_refs = [], [], set(), {}
+    emission_sites, final_positions = set(), {}
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
     counters = Counter()
@@ -55,11 +56,11 @@ def decode(payload, run, recipe, status):
     dynamic, dynamic_uses = [], Counter()
     widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
               "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5, "pp-preview": 6, "pp-capture-count": 2,
-              "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 4 if version == 5 else 2,
+              "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 4 if version >= 5 else 2,
               "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
               "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
-              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 4, "retire": 1, "emit": 2, "result": 2}
+              "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "pcode-final": 5, "retire": 1, "emit": 2, "result": 2}
 
     def new(value):
         number = int(value)
@@ -248,20 +249,20 @@ def decode(payload, run, recipe, status):
             expression, scope = map(int, fields[:2])
             require(expression in live, "resolução fora do recorte sem expressão viva")
             outside.setdefault(expression, Counter())[scope] += 1
-            if version == 5:
+            if version >= 5:
                 access = fields[2]
                 require(access in "RWAMQ" and len(access) == 1, "papel de variável incompatível")
                 dynamic_uses[expression, scope, access, text(fields[3])] += 1
         elif kind == "variable-declaration":
             owner, token, scope = map(int, fields[:3])
-            require(version == 5 and owner in open_owners and token in tokens,
+            require(version >= 5 and owner in open_owners and token in tokens,
                     "declaração dinâmica incompatível")
             dynamic.append(dict(owner=owner, token=token, kind="declaration", scope=scope,
                                 name=text(fields[3])))
         elif kind == "alias-access":
             owner, token = map(int, fields[:2])
             category, name, alias, form, number, opcode = fields[2:]
-            require(version == 5 and owner in open_owners and (not token or token in tokens) and
+            require(version >= 5 and owner in open_owners and (not token or token in tokens) and
                     form in ("number", "name", "expression") and category in
                     ("memvar", "current_field", "aliased_field", "computed_alias"),
                     "acesso por alias incompatível")
@@ -341,19 +342,19 @@ def decode(payload, run, recipe, status):
                                  explicit_receiver=bool(explicit), dynamic_target=None,
                                  token=token, reference=reference, argument=bytes.fromhex(fields[6]).decode("utf-8", "replace") or None))
         elif kind == "message-receiver":
-            require(version == 5 and messages and "receiver" not in messages[-1] and
+            require(version >= 5 and messages and "receiver" not in messages[-1] and
                     fields[0] in ("implicit", "self", "call-result", "expression"),
                     "receptor incompatível")
             messages[-1]["receiver"] = dict(kind=fields[0], name=text(fields[1]) or None)
         elif kind == "message-operand":
             role, ordinal, value = fields
-            require(version == 5 and messages and "receiver" in messages[-1] and
+            require(version >= 5 and messages and "receiver" in messages[-1] and
                     role in ("data-name", "base-reference") and int(ordinal) >= 0,
                     "operando incompatível")
             messages[-1].setdefault("operands", []).append(dict(role=role, ordinal=int(ordinal),
                                                                name=bytes.fromhex(value).decode("utf-8", "replace")))
         elif kind == "message-scope":
-            require(version == 5 and messages and "receiver" in messages[-1] and
+            require(version >= 5 and messages and "receiver" in messages[-1] and
                     "scope_flags" not in messages[-1], "escopo de membro incompatível")
             messages[-1]["scope_flags"] = int(fields[0])
         elif kind == "symbol-end":
@@ -368,10 +369,22 @@ def decode(payload, run, recipe, status):
             expression, symbol, frame = map(int, fields[:3])
             require(expression in live and symbol in symbols and not symbols[symbol]["closed"] and
                     frame in open_owners and fields[3] in ("C", "F"), "chamada pendente ou incompatível")
-            calls.append((expressions[expression][1], frame, symbol, fields[3]))
+            offset = int(fields[4]) if version >= 6 else None
+            require(offset is None or offset >= 0, "posição P-code incompatível")
+            emission_key = (expression, symbol, frame, offset)
+            if fields[3] == "C" and offset is not None:
+                require(emission_key not in emission_sites, "emissão P-code repetida")
+                emission_sites.add(emission_key)
+            calls.append((expressions[expression][1], frame, symbol, fields[3], offset, emission_key))
             if fields[3] == "F":
                 function_refs.setdefault(expression, set()).add(symbol)
             pursued.add(expression)
+        elif kind == "pcode-final":
+            key = tuple(map(int, fields[:4]))
+            final = int(fields[4])
+            require(version >= 6 and key in emission_sites and key not in final_positions and final >= 0,
+                    "posição P-code final sem emissão correspondente")
+            final_positions[key] = final
         elif kind == "emit":
             emissions.append(list(map(int, fields)))
         elif kind == "result":
@@ -523,20 +536,26 @@ def decode(payload, run, recipe, status):
         return None
 
     invocations, pp_calls, call_sites = {}, [], Counter()
-    call_points = []
-    for token, frame, native_symbol, role in calls:
+    call_points, call_emissions = [], []
+    for token, frame, native_symbol, role, _, _ in calls:
         direct = location(token) if token else None
         point = direct or argument_location(token)
         if point:
             call_sites[point_key(point)] += 1
         call_points.append((direct, point))
 
-    for (token, frame, native_symbol, role), (direct, point) in zip(calls, call_points, strict=True):
+    for (token, frame, native_symbol, role, offset, emission_key), (direct, point) in zip(calls, call_points, strict=True):
         symbol = symbols[native_symbol]
         target = symbol["target"]
         role = "call" if role == "C" else "function_ref"
+        origin = tokens[token][-1] if token else 0
+        if offset is not None:
+            if origin:
+                roots.add(origin)
+            call_emissions.append(dict(site=point, symbol=native_symbol, owner=frame, role=role,
+                                       origin=origin or None, buffer_offset=offset,
+                                       final_offset=final_positions.get(emission_key)))
         if not direct:
-            origin = tokens[token][-1] if token else 0
             if origin:
                 roots.add(origin)
             unique = point and call_sites[point_key(point)] == 1
@@ -628,7 +647,10 @@ def decode(payload, run, recipe, status):
     evidence["emission_mode"] = dict(requested=recipe["mode"], initial=initial_modes[0],
                                      directives=mode_changes, observed=mode)
     evidence["transport"] = version
-    if version == 5:
+    if version >= 6:
+        evidence["call_emissions"] = [fact for fact in call_emissions
+                                      if fact["site"] and point_key(fact["site"]) in invocations]
+    if version >= 5:
         for (expr, scope, access, alias), count in dynamic_uses.items():
             owner, token = expressions[expr]
             dynamic.append(dict(owner=owner, token=token, scope=scope, access=access, events=count,

@@ -105,3 +105,37 @@ síncrona, delimitada por sessão. A instrução interna de seleção da VM e
 aplicações arbitrárias continuam fora do ensaio.
 
 [Resultado do complemento](results/closure.json)
+
+## Fechamento da cadeia ocorrência → P-code → VM
+
+O protocolo do observador registra a origem PP, a posição de emissão no
+buffer e, quando confirmada, a posição final de HB_P_PUSHFUNCSYM após as
+transformações do compilador. A confirmação requer que o opcode no offset
+final use o mesmo slot. A consulta `path` mostra emissão e resultado final
+em fases diferentes. O reprodutor da VM compila a fixture de classes com o
+observador em gc0 e liga esse produto C. A VM privada registra o opcode,
+o slot e o deslocamento que realmente interpretou no envio calculado.
+O teste exige correspondência com o produto coletado e com a linha e o hash
+da fixture antes de associar seleção e corpo. A prova de cada envio identifica
+sessão, executável, C gerado, revisão, seletor, slot, offset e entradas de
+método. O remapeamento de offsets dentro de codeblocks embutidos e a
+instrumentação de execuções de aplicações arbitrárias ficam fora desse
+ensaio. As restrições de receitas nativas e de archives continuam as do
+complemento anterior.
+
+VIRTUALLEAF foi observado com `hb_IsFunction` falso antes da carga,
+verdadeiro com cada HRB carregado e falso após a descarga. A prova cobre a
+disponibilidade daquele símbolo público. A retenção de entradas internas,
+efeitos de inicialização e colisões com outros módulos exigem controles
+próprios. As marcas entre PRGs registraram o parâmetro 1 nas duas funções,
+o resultado 2 na folha, o retorno intermediário 2, a atribuição de 2 no
+chamador e o consumo final 22. Isso descreve a execução do gabarito.
+
+O controle misto usou um bloco convencional retornado por uma função. O
+bloco preservou o LOCAL e o texto capturado, avaliou a expressão macro na
+invocação e atualizou o LOCAL destacado de 40 para 45 e depois 50. A rota
+puramente textual permaneceu com o controle negativo de NVALUE. Esses
+feitos observados estreitam a hipótese sem substituição das regras do
+compilador ou generalização a outras combinações.
+
+[Resultado da VM e do P-code](results/vm-closure.json)

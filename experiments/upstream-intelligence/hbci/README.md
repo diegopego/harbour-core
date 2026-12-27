@@ -72,13 +72,16 @@ recusa flags e bibliotecas fora do subconjunto revisado.
 "$HBCI" --project "$CORE" --profile core messages --unit src/rtl/tgetlist.prg \
   --name Settle --project-candidates --candidate-limit 10 --candidate-offset 0
 "$HBCI" --project "$CORE" observe-runtime --allow-fixtures
+"$HBCI" --project "$CORE" observe-runtime --allow-fixtures --trace-vm
 ```
 
 `path` aceita `--at` ou o `--id` de uma ocorrência devolvida por
 `uses` ou `messages`. Cada fase expõe sua própria evidência. A chave
 `first_missing` aponta a primeira fase com evidência ausente. Um build
 posterior pode comprovar seleção mesmo quando falta uma origem PP ou
-um endereço P-code. A execução mantém identidade e resultados próprios.
+um endereço P-code. A posição inicial e a posição após otimização aparecem
+separadas quando confirmadas pelo observador. A execução mantém identidade
+e resultados próprios.
 
 `messages` informa a contagem de candidatos, a paginação interna e se a
 travessia de caminhos atingiu o limite. `--project-candidates` inclui
@@ -93,6 +96,9 @@ memória, arquivo e tempo para a execução. A saída identifica receita,
 produtos, sessão e as chamadas observadas na fixture, incluindo os HRBs.
 `dispatch_paths` fornece a revisão, linha do envio, receptor, seletor,
 entradas de corpos, frames e resultado de cada envio síncrono exercitado.
+Com `--trace-vm`, o comando liga o C produzido pelo observador para a
+fixture e cria uma VM privada que registra o opcode interpretado e a
+seleção interna. O resultado confere slot e offset com o produto compilado.
 A indexação estática continua pelo fluxo `init` e `index`.
 
 ## Diagnóstico e descoberta passiva

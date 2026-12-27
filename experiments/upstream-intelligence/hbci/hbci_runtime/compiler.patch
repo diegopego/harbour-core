@@ -297,11 +297,11 @@
 +   up17_expr_end( pExpr );
 --- a/src/compiler/hbmain.c
 +++ b/src/compiler/hbmain.c
-@@ -35,0 +36 @@
+@@ -35,0 +36,1 @@
 +#include "observer.h"
-@@ -172,0 +174 @@
+@@ -172,0 +174,1 @@
 +   up17_event( "result\t%d\t%d", iStatus, HB_COMP_PARAM->iErrorCount );
-@@ -374 +376,2 @@
+@@ -374,1 +376,2 @@
 -void hb_compVariableAdd( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType )
 +static void up17_variable_add( HB_COMP_DECL, const char * szVarName, PHB_VARTYPE pVarType,
 +                               unsigned long site )
@@ -311,12 +311,12 @@
 @@ -592,0 +598,2 @@
 +         {
 +            HB_USHORT slot;
-@@ -594 +601,3 @@
+@@ -594,1 +601,3 @@
 -            hb_compVarListAdd( &pFunc->pStatics, pVar );
 +            slot = hb_compVarListAdd( &pFunc->pStatics, pVar );
 +            if( site )
 +               up18_insert( pFunc, pVar, site, slot, HB_VSCOMP_STATIC );
-@@ -595,0 +605 @@
+@@ -595,0 +605,1 @@
 +         }
 @@ -640,0 +651,17 @@
 +void hb_compVariableAdd( HB_COMP_DECL, const char * name, PHB_VARTYPE type )
@@ -336,13 +336,13 @@
 +                      up18_parameter_site( var ) );
 +}
 +
-@@ -685 +712,2 @@
+@@ -685,1 +712,2 @@
 -PHB_HVAR hb_compVariableFind( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope )
 +static PHB_HVAR find_variable( HB_COMP_DECL, const char * szVarName, int * piPos, int * piScope,
 +                               PHB_HVAR * capture )
-@@ -760,0 +789 @@
+@@ -760,0 +789,1 @@
 +                  PHB_HVAR original = pVar;
-@@ -775,0 +805 @@
+@@ -775,0 +805,1 @@
 +                  up18_capture( pOutBlock, pVar, original, *piPos );
 @@ -776,0 +807,2 @@
 +               if( capture )
@@ -363,36 +363,48 @@
 +   if( access )
 +      up17_resolved( HB_COMP_PARAM, expr, capture ? capture : var, *slot, *scope, access );
 +   return var;
-@@ -1911,0 +1959,6 @@
+@@ -1562,0 +1610,1 @@
++   up18_pcode_noops( HB_COMP_PARAM->functions.pLast, pNOOPs, HB_COMP_PARAM->functions.pLast->nNOOPs );
+@@ -1733,0 +1782,1 @@
++            up18_pcode_shift( pFunc, 5, 3, 0 );
+@@ -1800,0 +1850,1 @@
++            up18_pcode_shift( pFunc, 3, 0, 1 );
+@@ -1826,0 +1877,1 @@
++            up18_pcode_shift( pFunc, 0, 6, 0 );
+@@ -1831,0 +1883,1 @@
++            up18_pcode_shift( pFunc, 0, 3, 0 );
+@@ -1843,0 +1896,1 @@
++            up18_pcode_shift( pFunc, 3 + iOffset, 3, 0 );
+@@ -1911,0 +1965,6 @@
 +      if( up17_enabled() )
 +      {
 +         PHB_HVAR var;
 +         for( var = pFunc->pLocals; var; var = var->pNext )
 +            up17_var_end( var );
 +      }
-@@ -1974,0 +2028 @@
+@@ -1974,0 +2034,1 @@
 +   up17_owner_end( pFunc );
-@@ -1983,0 +2038 @@
+@@ -1983,0 +2044,1 @@
 +      up17_var_end( pVar );
-@@ -1990,0 +2046 @@
+@@ -1990,0 +2052,1 @@
 +      up17_var_end( pVar );
-@@ -2011,0 +2068 @@
+@@ -2011,0 +2074,1 @@
 +      up18_capture_end( pVar );
-@@ -2250,0 +2308,3 @@
+@@ -2250,0 +2314,3 @@
 +   up18_owner( pFunc, 0, NULL,
 +               ( iType & HB_FUNF_FILE_DECL ) != 0 ? "MODULE" : "IMPLICIT" );
 +
-@@ -2676,0 +2737,2 @@
+@@ -2676,0 +2743,2 @@
 +   up19_message( HB_COMP_PARAM, szMsgName, wSym, bIsObject );
 +
-@@ -2731 +2793 @@
+@@ -2731,1 +2799,1 @@
 -void hb_compGenPopVar( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to pop a value from the virtual machine stack onto a variable */
 +static void up17_pop_var( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
-@@ -2736 +2798,2 @@
+@@ -2736,1 +2804,2 @@
 -   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
 +   pVar = expr ? up18_find_expr( HB_COMP_PARAM, expr, &iVar, &iScope, 'W' ) :
 +                 hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
-@@ -2798,0 +2862,11 @@
+@@ -2798,0 +2868,11 @@
 +
 +void hb_compGenPopVar( const char * name, HB_COMP_DECL )
 +{
@@ -404,14 +416,14 @@
 +   up17_pop_var( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
 +}
 +
-@@ -2811 +2885 @@
+@@ -2811,1 +2891,1 @@
 -void hb_compGenPushVar( const char * szVarName, HB_COMP_DECL )
 +static void up17_push_var( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
-@@ -2816 +2890,2 @@
+@@ -2816,1 +2896,2 @@
 -   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
 +   pVar = expr ? up18_find_expr( HB_COMP_PARAM, expr, &iVar, &iScope, 'R' ) :
 +                 hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
-@@ -2869 +2944,12 @@
+@@ -2869,1 +2950,12 @@
 -void hb_compGenPushVarRef( const char * szVarName, HB_COMP_DECL ) /* generates the pcode to push a variable by reference to the virtual machine stack */
 +
 +void hb_compGenPushVar( const char * name, HB_COMP_DECL )
@@ -425,11 +437,11 @@
 +}
 +
 +static void up18_push_var_ref( const char * szVarName, PHB_EXPR expr, HB_COMP_DECL )
-@@ -2874 +2960,2 @@
+@@ -2874,1 +2966,2 @@
 -   pVar = hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
 +   pVar = expr ? up18_find_expr( HB_COMP_PARAM, expr, &iVar, &iScope, 'A' ) :
 +                 hb_compVariableFind( HB_COMP_PARAM, szVarName, &iVar, &iScope );
-@@ -2917,0 +3005,10 @@
+@@ -2917,0 +3011,10 @@
 +}
 +
 +void hb_compGenPushVarRef( const char * name, HB_COMP_DECL )
@@ -440,12 +452,12 @@
 +void up18_push_ref( PHB_EXPR expr, HB_COMP_DECL )
 +{
 +   up18_push_var_ref( expr->value.asSymbol.name, expr, HB_COMP_PARAM );
-@@ -3050 +3147 @@
+@@ -3050,1 +3153,1 @@
 -void hb_compGenPushFunCall( const char * szFunName, int iFlags, HB_COMP_DECL )
 +static void gen_call( const char * szFunName, int iFlags, PHB_EXPR expr, HB_COMP_DECL )
-@@ -3062,0 +3160 @@
-+   up18_selected( HB_COMP_PARAM, expr, pSym );
-@@ -3063,0 +3162,11 @@
+@@ -3062,0 +3166,1 @@
++   up18_selected( HB_COMP_PARAM, expr, pSym, wSym );
+@@ -3063,0 +3168,11 @@
 +}
 +
 +void hb_compGenPushFunCall( const char * name, int flags, HB_COMP_DECL )
@@ -457,12 +469,12 @@
 +{
 +   PHB_EXPR name = expr->value.asFunCall.pFunName;
 +   gen_call( name->value.asSymbol.name, name->value.asSymbol.flags, expr, HB_COMP_PARAM );
-@@ -3078 +3187 @@
+@@ -3078,1 +3193,1 @@
 -void hb_compGenPushSymbol( const char * szSymbolName, HB_BOOL bFunction, HB_COMP_DECL )
 +static void gen_symbol( const char * szSymbolName, HB_BOOL bFunction, PHB_EXPR expr, HB_COMP_DECL )
-@@ -3089,0 +3199 @@
-+   up18_selected( HB_COMP_PARAM, expr, pSym );
-@@ -3093,0 +3204,10 @@
+@@ -3089,0 +3205,1 @@
++   up18_selected( HB_COMP_PARAM, expr, pSym, wSym );
+@@ -3093,0 +3210,10 @@
 +}
 +
 +void hb_compGenPushSymbol( const char * name, HB_BOOL function, HB_COMP_DECL )
@@ -473,19 +485,23 @@
 +void up18_push_funref( HB_COMP_DECL, PHB_EXPR expr )
 +{
 +   gen_symbol( expr->value.asSymbol.name, HB_SYM_FUNCNAME, expr, HB_COMP_PARAM );
-@@ -3710,0 +3831 @@
+@@ -3249,0 +3376,1 @@
++      up18_pcode_shift( pFunc, nPos, nCount, 0 );
+@@ -3710,0 +3838,1 @@
 +         up18_capture_slot( pVar, wPos );
-@@ -3832,0 +3954 @@
+@@ -3832,0 +3961,1 @@
 +      up18_capture_end( pVar );
-@@ -3838,0 +3961 @@
+@@ -3838,0 +3968,1 @@
 +      up17_var_end( pVar );
-@@ -3970,0 +4094 @@
+@@ -3970,0 +4101,1 @@
 +   up18_symbols_end();
-@@ -4278 +4402,2 @@
+@@ -4278,1 +4409,2 @@
 -      else if( ! hb_pp_inFile( HB_COMP_PARAM->pLex->pPP, szFileName, HB_FALSE, NULL, HB_FALSE ) )
 +      else if( ( up17_module( szFileName ),
 +                 ! hb_pp_inFile( HB_COMP_PARAM->pLex->pPP, szFileName, HB_FALSE, NULL, HB_FALSE ) ) )
-@@ -4535,0 +4661 @@
+@@ -4505,0 +4638,1 @@
++               up18_pcode_end( pFunc );
+@@ -4535,0 +4669,1 @@
 +         up17_event( "emit\t%d\t%d", HB_COMP_PARAM->iLanguage, HB_COMP_PARAM->iGenCOutput );
 --- a/src/compiler/ppcomp.c
 +++ b/src/compiler/ppcomp.c

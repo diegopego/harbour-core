@@ -1,2 +1,4 @@
 FUNCTION MyFunc1( p )
-   RETURN p + 1
+   LOCAL nResult := p + 1
+   ? "chain-leaf", p, nResult
+   RETURN nResult

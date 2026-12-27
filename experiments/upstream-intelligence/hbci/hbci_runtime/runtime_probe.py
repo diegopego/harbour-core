@@ -1,6 +1,7 @@
 """Explicit runtime controls using only the original fixtures shipped with HBCI."""
 from pathlib import Path
 import os
+import re
 import resource
 import shutil
 import subprocess
@@ -32,10 +33,10 @@ def dispatch_paths(stdout, session, fixture):
         if marker == "send-begin":
             require(pending is None and len(fields) == 6, "início de envio inválido na fixture")
             _, ordinal, file, line_number, receiver, selector = fields
-            require(file == "classes.prg" and ordinal.isdecimal() and line_number.isdecimal(),
+            require(Path(file).name == "classes.prg" and ordinal.isdecimal() and line_number.isdecimal(),
                     "origem de envio inválida na fixture")
             pending = dict(id=f"{session}:send:{ordinal}", selector=selector, receiver=receiver,
-                           site=dict(file=file, line=int(line_number), revision=fixture[file]["sha256"]),
+                           site=dict(file="classes.prg", line=int(line_number), revision=fixture["classes.prg"]["sha256"]),
                            method_entries=[])
         elif marker == "method":
             require(pending is not None and len(fields) == 3, "entrada de método fora de envio")
@@ -55,7 +56,109 @@ def dispatch_paths(stdout, session, fixture):
     return paths
 
 
-def observe(root):
+def instrument_vm(root, folder):
+    """Materialize only the VM translation unit and its instrumented include."""
+    vm = root / "src/vm"
+    entry = (vm / "hvmall.c").read_bytes()
+    original = (vm / "hvm.c").read_bytes()
+    hook = (LAB / "fixtures/runtime/vm-probe.inc").read_bytes()
+    signature = b"void hb_vmSend( HB_USHORT uiParams )\n{"
+    point = (b"      HB_TRACE_PRG( ( \"Calling: %s:%s\", hb_objGetClsName( pSelf ), pSym->szName ) );"
+             b"\n\n      HB_VM_EXECUTE( pExecSym );")
+    require(original.count(signature) == 1, "entrada hb_vmSend incompatível")
+    lead, body = original.split(signature)
+    require(body.count(point) == 1, "ramo de execução hb_vmSend incompatível")
+    instrumented = lead + hook + b"\n" + signature + body.replace(
+        point, b"      hbciSelected( pSym, pExecSym, &sStackState );\n" + point)
+    vm_entry = b"void hb_vmExecute( const HB_BYTE * pCode, PHB_SYMB pSymbols )\n{\n"
+    opcode = b"         case HB_P_PUSHFUNCSYM:\n"
+    require(instrumented.count(vm_entry) == 1 and instrumented.count(opcode) == 1,
+            "entrada de interpretação P-code incompatível")
+    instrumented = instrumented.replace(hook + b"\n" + signature, signature)
+    instrumented = instrumented.replace(vm_entry, hook + b"\n" + vm_entry +
+                                        b"   const HB_BYTE * hbciCodeBase = pCode;\n")
+    instrumented = instrumented.replace(opcode, opcode +
+        b"            hbciPCode( pSymbols + HB_PCODE_MKUSHORT( &pCode[ 1 ] ),"
+        b" HB_PCODE_MKUSHORT( &pCode[ 1 ] ), ( HB_SIZE ) ( pCode - hbciCodeBase ) );\n")
+    (folder / "hvm.c").write_bytes(instrumented)
+    (folder / "hvmall.c").write_bytes(entry)
+    return dict(source=sha(original), translation_unit=sha(entry), hook=sha(hook),
+                instrumented=sha(instrumented), site="hb_vmSend:after_resolution_before_execute")
+
+
+def compile_observed_fixture(root, folder):
+    """Compile the traced PRG with the observer and link that exact C product."""
+    from live import invoke, recipe
+    from queries import graph_nodes
+    from transport import decode
+
+    unit = folder / "classes.prg"
+    config = recipe(folder, unit, [root / "include"], ["HBCI_TRACE_FIXTURE"], 0,
+                    installation=LAB, cwd=folder)
+    run_id = uuid.uuid4().hex
+    events = folder / "compiler.tsv"
+    products = folder / "observed"
+    status, artifacts, argv, _ = invoke(config, config["compiler"]["path"], products, run_id, events)
+    require(status.returncode == 0, status.stderr.decode("utf-8", "replace")[-2000:])
+    stream = events.read_bytes()
+    data = decode(stream, run_id, config, status.returncode)["evidence"]
+    calls = [fact for fact in data["call_emissions"]
+             if fact["final_offset"] is not None and data["symbols"][fact["symbol"]]["name"] == "__OBJSENDMSG"]
+    require(len(calls) == 1 and "classes.c" in artifacts, "emissão única de __objSendMsg não encontrada")
+    call, = calls
+    symbol = data["symbols"][call["symbol"]]
+    emission = dict(file="classes.prg", line=call["site"]["line"], column=call["site"]["column"],
+                    source=sha(unit.read_bytes()), slot=symbol["slot"], symbol=symbol["name"],
+                    pp_origin=call["origin"], emitted_offset=call["buffer_offset"],
+                    final_offset=call["final_offset"])
+    graph = {str(key): node for key, node in data["origin_graph"].items()}
+    proof = dict(compiler_run=run_id, trace_sha256=sha(stream), compiler=config["compiler"]["sha256"],
+                 command=[arg.replace(str(folder), "$AREA") for arg in argv],
+                 c_product=sha(artifacts["classes.c"]), emission=emission,
+                 origin=[dict(node, id=identity) for identity, node in
+                         graph_nodes(graph, call["origin"])])
+    return products / "classes.c", proof
+
+
+def attach_selections(stdout_paths, stderr, emission):
+    by_id = {int(path["id"].rsplit(":", 1)[1]): path for path in stdout_paths}
+    for path in stdout_paths:
+        path["vm_selections"] = []
+    active = {}
+    for line in stderr.splitlines():
+        fields = line.split()
+        require(len(fields) >= 2 and fields[1].isdecimal() and int(fields[1]) in by_id,
+                "identidade de seleção da VM inválida")
+        ordinal = int(fields[1])
+        path = by_id[ordinal]
+        if fields[0] == "hbci-pcode" and len(fields) == 5:
+            _, _, symbol, slot, offset = fields
+            require("runtime_instruction" not in path and symbol == emission["symbol"]
+                    and slot.isdecimal() and int(slot) == emission["slot"]
+                    and offset.isdecimal() and int(offset) == emission["final_offset"],
+                    "P-code interpretado diverge do produto observado")
+            path["runtime_instruction"] = dict(opcode="HB_P_PUSHFUNCSYM", symbol=symbol,
+                                               slot=int(slot), offset=int(offset))
+        elif fields[0] == "hbci-select" and len(fields) == 6:
+            _, _, selector, symbol, vm_class, method = fields
+            require(ordinal not in active and vm_class.isdecimal() and method.isdecimal() and
+                    path["selector"].upper() == selector, "seleção inesperada da VM: " + line + "\n" + stderr[-1800:])
+            active[ordinal] = dict(symbol=symbol, class_id=int(vm_class), method_index=int(method))
+        elif fields[0] == "hbci-enter" and len(fields) == 4:
+            _, _, body, frame = fields
+            require(ordinal in active, "entrada de corpo sem seleção anterior da VM")
+            path["vm_selections"].append(active.pop(ordinal) |
+                                         dict(entry=dict(body_marker=body, vm_frame=frame)))
+        else:
+            raise ValueError("saída inesperada do observador da VM: " + line[:200])
+    for ordinal, path in by_id.items():
+        entries = [selection["entry"] for selection in path["vm_selections"]]
+        path["first_missing"] = (None if "runtime_instruction" in path and ordinal not in active and entries
+                                 and entries == path["method_entries"]
+                                 else "selection_entry_correlation")
+
+
+def observe(root, trace_vm=False):
     bin_dir = root / "bin/linux/gcc"
     tools = [bin_dir / name for name in ("hbmk2", "harbour")]
     require(all(path.is_file() for path in tools), "ensaio exige hbmk2 e harbour locais em bin/linux/gcc")
@@ -78,6 +181,13 @@ def observe(root):
         fixtures = {name: fingerprint(folder / name) for name in FIXTURES}
         command = [str(tools[0]), "-trace", "-run-", "-gtstd", "-ldflag=-Wl,-Map,fixture.map",
                    *FIXTURES[:-1], "-ofixture"]
+        vm_instrumentation = None
+        if trace_vm:
+            vm_instrumentation = instrument_vm(root, folder)
+            generated, proof = compile_observed_fixture(root, folder)
+            vm_instrumentation["compiled_fixture"] = proof
+            command[command.index("classes.prg")] = str(generated)
+            command.extend([f"-cflag=-I{root / 'src/vm'}", "hvmall.c"])
         start = perf_counter()
         build = subprocess.run(command, cwd=folder, env=env, capture_output=True, timeout=60,
                                stdin=subprocess.DEVNULL)
@@ -101,7 +211,7 @@ def observe(root):
         execution = subprocess.run(["./fixture"], cwd=folder, env=env, stdin=subprocess.DEVNULL,
                                    capture_output=True, timeout=5, preexec_fn=limits)
         execution_ms = (perf_counter() - start) * 1000
-        stdout = execution.stdout.decode("utf-8", "replace")
+        stdout = execution.stdout.decode("utf-8", "replace").replace(scratch + "/", "")
         stderr = execution.stderr.decode("utf-8", "replace")
         programs = {}
         for label in ("constant", "constructed", "file"):
@@ -109,10 +219,13 @@ def observe(root):
             for line in stdout.splitlines():
                 fields = line.split(maxsplit=2)
                 if len(fields) >= 2 and fields[1] == label and fields[0] in (
-                        "source", "compile", "hrb", "loaded", "symbol", "execute", "unloaded"):
+                        "source", "compile", "hrb", "loaded", "symbol", "execute", "unloaded",
+                        "registry-before", "registry-loaded", "registry-after"):
                     require(fields[0] not in markers, "marcador repetido na fixture HRB")
                     markers[fields[0]] = fields[2] if len(fields) == 3 else True
             source = fixtures["virtual_file.prg"]["sha256"] if label == "file" else markers.get("source")
+            for digest in (source, markers.get("hrb")):
+                require(digest is None or re.fullmatch(r"[0-9a-f]{64}", digest), "hash incompleto na fixture HRB")
             producer = "HB_COMPILEBUF" if label == "file" else "HB_COMPILEFROMBUF"
             stages = [
                 ("source", source), ("compilation", True if markers.get("compile") == ".T." else None),
@@ -123,14 +236,23 @@ def observe(root):
             programs[label] = dict(
                 source_id=f"fixture:{label}:{source}" if source else None,
                 producer=producer, load_api="HB_HRBLOAD", load_mode="default",
+                registry={phase: markers.get("registry-" + phase) for phase in ("before", "loaded", "after")},
                 steps=[dict(phase=phase, value=value, state="fixture_observed" if value else "missing")
                        for phase, value in stages],
                 first_missing=next((phase for phase, value in stages if not value), None))
         session = uuid.uuid4().hex
+        paths = dispatch_paths(stdout, session, fixtures)
+        if trace_vm and execution.returncode == 0:
+            emission = vm_instrumentation["compiled_fixture"]["emission"]
+            require(all(path["site"]["line"] == emission["line"] and
+                        path["site"]["revision"] == emission["source"] for path in paths),
+                    "origem da ocorrência diverge da fixture executada")
+            attach_selections(paths, stderr, emission)
         return dict(scope="fixture_observed", session=session, checkout=revision,
                     core_sources=OFFICIAL, native_artifact_origin="local_existing",
-                    tools=tool_ids, archives=loaded_archives, fixture=fixtures, recipe=command,
-                    virtual_programs=programs, dispatch_paths=dispatch_paths(stdout, session, fixtures),
+                    tools=tool_ids, archives=loaded_archives, fixture=fixtures,
+                    recipe=[arg.replace(scratch, "$AREA") for arg in command],
+                    virtual_programs=programs, dispatch_paths=paths, vm_instrumentation=vm_instrumentation,
                     build=dict(product=product, map_sha256=sha(build_map.read_bytes()), ms=build_ms,
                                log=compiler_log.replace(scratch, "$AREA"), status=build.returncode),
                     execution=dict(argv=["./fixture"], stdin="empty", status=execution.returncode,

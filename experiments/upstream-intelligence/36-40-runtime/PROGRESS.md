@@ -48,3 +48,24 @@ calculados pela revisão e linha da fixture. A primeira tentativa de consulta
 da prova Make invalidou o próprio contexto porque a ordem bruta do depfile
 divergia da ordem canônica do replay. Corrigida a normalização. O relatório
 registra as fronteiras que continuam sem cobertura fora dos controles.
+
+### Fechamento de ocorrência, P-code e VM
+
+Base fa9250f881. O observador registra a posição de emissão e acompanha
+a remoção de NOOPs, ajustes de frame e outras remoções do buffer oficial.
+O opcode final e o slot são conferidos no compilador antes de publicar a
+posição. O ensaio de VM usa o C produzido pelo próprio observador com gc0,
+registra o offset lido pelo interpretador e associa cada seleção a uma
+entrada na mesma sequência de eventos. Foram adicionados controles de
+registro de VIRTUALLEAF, valores entre PRGs e macrooperador dentro de bloco
+convencional com local destacado. A primeira instrumentação tentou localizar
+a função marcadora apenas na tabela dinâmica, que ainda não continha essa
+função. A variante instrumentada agora tem referência nominal condicionada
+na fixture. Os hashes de HRB e fonte são emitidos sem quebra de coluna.
+
+O ensaio integrado passou. A ocorrência classes.prg:11, coluna 18,
+teve emissão no offset 106 e foi observada no offset final 94, slot 6,
+nas três execuções da instrução. A compilação com nome de fonte absoluto
+passava pelo limite de coluna da saída padrão. A fixture passou a emitir
+o nome local, preservando o vínculo pelo hash e a linha. A regressão
+operacional e as 18 receitas cumulativas passaram com o novo observador.

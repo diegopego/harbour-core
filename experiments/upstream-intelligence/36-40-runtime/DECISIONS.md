@@ -30,3 +30,17 @@ O controle de despacho associa os marcadores de corpo a um único envio
 síncrono e ao mesmo hash e linha da ocorrência estática. Isso mantém
 observáveis distintos para o corpo marcado, o frame da VM e a ordem de
 envios, inclusive a entrada aninhada via SUPER.
+
+## P-code final e VM privada
+
+O deslocamento de compilação acompanha as remoções em pontos onde o
+compilador real modifica o buffer. A verificação final usa o próprio opcode
+e o slot de símbolo. Chamadas em blocos embutidos e instruções descartadas
+podem ficar com a posição de emissão como última evidência. O armazenamento
+de fatos existentes continua legível a partir dos protocolos anteriores.
+
+O modo explícito `--trace-vm` vincula o C gerado pela coleta à VM privada.
+O adaptador registra o PC de HB_P_PUSHFUNCSYM, o slot, a chamada calculada,
+a seleção após hb_objGetMethod e a entrada no corpo marcado. As duas
+últimas ocorrências são validadas em ordem na mesma saída de instrumentação.
+O identificador é local à sessão e ao envio síncrono da fixture.

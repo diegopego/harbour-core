@@ -109,6 +109,10 @@ assert static["summary"]["accepted"] == 5, static
 call = cli("uses", "--name", "MyFunc", **dynamic_args)["rows"][0]
 position = cli("path", "--at", *call["site"][:3], **dynamic_args)
 assert position["rows"][0]["id"] == call["id"] and len(call["candidates"]) == 1, position
+pcode = {edge["phase"]: edge for edge in position["rows"][0]["steps"]}
+assert pcode["preprocessing"]["state"] == "static", pcode
+assert pcode["pcode_emission"]["evidence"][0]["buffer_offset"] >= 0, pcode
+assert pcode["pcode_final"]["evidence"][0]["opcode"] == "HB_P_PUSHFUNCSYM", pcode
 (project / "chain.prg").write_text("""PROCEDURE Chain()
    LOCAL b := 1
    LOCAL a := MyFunc( b )
@@ -179,13 +183,21 @@ assert planned_call["selection"]["provider_debug"]["state"] == "debug_line", pla
 probe = cli("observe-runtime", "--allow-fixtures", root=CORE)
 assert probe["execution"]["status"] == 0 and not probe["execution"]["stderr"], probe
 lines = [line.split() for line in probe["execution"]["stdout"].splitlines()]
-for expected in ("chain 22", "captures 34 35 35", "macro 12 13 14", "macro-api 5", "scope 40 7",
+for expected in ("chain-middle-in 1", "chain-leaf 1 2", "chain-middle-out 2", "chain-main 1 2",
+                 "chain 22", "mixed-capture 45 50", "captures 34 35 35", "macro 12 13 14", "macro-api 5", "scope 40 7",
                  "macro-private NVALUE", "execute constant 13", "execute constructed 14", "execute file 15",
                  "method Child.Result CHILD:RESULT", "method Parent.Result PARENT:RESULT",
                  "method Other.Result OTHER:RESULT", "method Parent.Result MIDDLE:RESULT",
                  "dispatch 31", "dispatch 12", "dispatch 11"):
     assert expected.split() in lines, (expected, lines)
-again = cli("observe-runtime", "--allow-fixtures", root=CORE)
+for module in probe["virtual_programs"].values():
+    assert module["registry"] == {"before": ".F.", "loaded": ".T.", "after": ".F."}, module
+again = cli("observe-runtime", "--allow-fixtures", "--trace-vm", root=CORE)
+assert again["vm_instrumentation"] and again["execution"]["status"] == 0, again
+vm_sends = again["dispatch_paths"]
+assert all(send["first_missing"] is None for send in vm_sends), vm_sends
+assert [[entry["symbol"] for entry in send["vm_selections"]] for send in vm_sends] == [
+    ["CHILD_RESULT", "__msgEvalInline"], ["__msgEvalInline"], ["__msgEvalInline"]], vm_sends
 assert again["session"] != probe["session"] and again["virtual_programs"] == probe["virtual_programs"], again
 assert again["execution"]["stdout"] == probe["execution"]["stdout"], again
 send_call, = cli("uses", "--name", "__OBJSENDMSG", "--unit", "classes.prg", **dynamic_args)["rows"]
@@ -201,6 +213,6 @@ print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observe
                       paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
                       static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
                       reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call),
-                      send_call=send_call, class_limits={key: deep[key] for key in
+                      send_call=send_call, observed_vm=again, emission_path=position, class_limits={key: deep[key] for key in
                         ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))

@@ -7,15 +7,25 @@ PROCEDURE CheckClasses()
    LOCAL nSend := 0
    FOR EACH o IN a
       nSend++
+      MarkSend( nSend )
       xResult := __objSendMsg( BeginSend( o, cSelector, nSend, __FILE__, __LINE__ ), cSelector )
       ? "dispatch", xResult
       ? "send-end", nSend
+      MarkSend( 0 )
    NEXT
    RETURN
 
 STATIC FUNCTION BeginSend( o, cSelector, nSend, cFile, nLine )
-   ? "send-begin", nSend, cFile, nLine, o:ClassName(), cSelector
+   ? "send-begin", nSend, hb_FNameNameExt( cFile ), nLine, o:ClassName(), cSelector
    RETURN o
+
+STATIC PROCEDURE MarkSend( nSend )
+#ifdef HBCI_TRACE_FIXTURE
+   HBCI_FIXTURE_SEND_MARK( nSend )
+#else
+   HB_SYMBOL_UNUSED( nSend )
+#endif
+   RETURN
 
 CREATE CLASS Parent
    METHOD Result() INLINE ( TraceMethod( "Parent.Result", 11 ) )
@@ -38,5 +48,9 @@ METHOD Result() CLASS Child
    RETURN ::Own() + ::Super:Result()
 
 STATIC FUNCTION TraceMethod( cName, xValue )
-   ? "method", cName, hb_methodName( 1 )
+   LOCAL cFrame := hb_methodName( 1 )
+#ifdef HBCI_TRACE_FIXTURE
+   HBCI_FIXTURE_ENTRY_MARK( cName, cFrame )
+#endif
+   ? "method", cName, cFrame
    RETURN xValue
