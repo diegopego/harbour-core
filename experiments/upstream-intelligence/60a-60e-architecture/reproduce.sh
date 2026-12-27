@@ -2,7 +2,7 @@
 set -euo pipefail
 lab=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 root=$(git -C "$lab" rev-parse --show-toplevel)
-cmp "$lab/SPEC.md" "$root/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" 60a-60e-architecture
 case "${1:-historical}" in
     historical)
         area=$(mktemp -d /tmp/hbci-8b-history.XXXXXXXX)

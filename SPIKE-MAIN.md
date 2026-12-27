@@ -1,73 +1,97 @@
-# HBCI · Ciclo 8B · Experimentos de arquitetura 60A–60E
+# HBCI · Ciclo 9 · 61–65
 
-Diego aprovou esta investigação entre as etapas 60 e 61. Execute as cinco etapas em uma sessão lógica, com retomada por PROGRESS.md. Pare para revisão antes da 61. Preserve a numeração e o conteúdo de PLANO-HBCI-2.md.
+Autorização de Diego para experiment/hbci-61-65-effects. Executar somente 61–65, sem subagentes, no checkout atual. Publicar somente este branch no fork sem force. Parar antes de 66. Configuração declarada GPT-6.2 Sol, Medium, Standard.
 
-## Decisão que o relatório deve permitir
+## Ponto de partida e objetivo
 
-Qual trabalho o Harbour pode fazer durante o build, qual precisa do projeto consolidado e qual vale adiar até a pergunta? Avalie tempo do desenvolvedor, correção, manutenção, compatibilidade e risco de divergência. A hipótese de Diego é que aproveitar as estruturas vivas do compilador, com módulos e API, pode evitar trabalho duplicado e reduzir custo. Permita que os resultados a refutem ou confirmem por carga. Diferencie leitura do fonte, compilação de unidade, percurso de representação interna, iteração até ponto fixo, serialização e processo de SO. Conte cada um separadamente quando observável.
+Base do Ciclo 9 em diegopego/harbour-core, experiment/hbci-60a-60e-architecture, SHA 9a43d6ce7b02ccb08bf6a0ad23f38eb1df8eeab7. O 8B encerrou a comparação inicial. As etapas 46–60 estão arquivadas no fim. Só o lote autorizado pelo operador pode ser executado.
 
-## Base, diretórios e autorização
+Até a etapa 95 queremos que Codex e programadores Harbour consigam explicar, modificar e verificar código real do Core e de aplicações PRG/CH. A ferramenta deverá justificar de onde vem cada conclusão e continuar útil para código tradicional sem exigir adoção das extensões opcionais propostas por Diego.
 
-- Fork diegopego/harbour-core. Base experiment/hbci-56-60-values no commit 37ca197f380ec376ba3cae009e69be593e02efa0. Novo branch experiment/hbci-60a-60e-architecture. Diretório experiments/upstream-intelligence/60a-60e-architecture.
-- Leia AGENTS.md, PLANO-HBCI-2.md, hbci/HBCI-ARCHITECTURE.md e registros do Ciclo 8 sob experiments/upstream-intelligence. Aplicam-se as regras comuns do Plano 2. Este adendo define apenas o ciclo intermediário.
-- Verifique HEAD, remotos e alterações antes de agir. O arquivo CICLO-8B.md colocado pelo operador na raiz é entrada esperada. Crie o branch no checkout existente a partir do SHA aprovado. Se já iniciado, confirme ancestralidade e retome. Sem reset, stash automático, clone, worktree ou cópia integral. Preserve trabalho alheio. Use áreas privadas em /tmp para builds, bancos, produtos e medições. Limpe apenas artefatos próprios.
-- ANTES de trocar SPIKE-MAIN.md, reproduza a base 0.8.0 e preserve uma instalação privada da referência A e sua identidade. Use os modos reais do reproduce.sh da etapa 60. Seu cmp exige a especificação antiga na raiz. Promova 56-60-values ao mecanismo histórico que usa o SHA aprovado. Prove que funciona após a troca e rejeita especificação adulterada em cópia descartável.
-- Use este adendo como SPEC.md do ciclo e copie o mesmo conteúdo para SPIKE-MAIN.md. Pode mover CICLO-8B.md recebido para SPEC.md, evitando uma terceira cópia versionada. Inclua SPEC.md e SPIKE-MAIN.md no primeiro commit com o trabalho 60A. Preserve a especificação anterior já versionada no seu diretório. Não altere as instruções do operador.
-- Faça commits por etapa. Apenas push normal do novo branch para o fork. Sem release, instalação permanente, alteração de main/master, upstream ou branches anteriores. Se não houver rede, complete trabalho local, tente novamente ao fim, informe a pendência. Diferencie SHA local e remoto.
-- Mantenha A utilizável. Isole protótipos e patches reproduzíveis, com construção numa área privada e opção desligada por padrão. Não substitua a arquitetura de produção neste ciclo. Sem AST exploratória, parser paralelo, nova VM, inferência de declarações, nova sintaxe ou sistema de contratos. Preserve a autoria e as decisões de Diego.
-- A indexação não executa aplicações. Use apenas builds revisados e execução autorizada de fixtures controladas, conforme Plano 2. Extensões externas arbitrárias, callbacks mutáveis e transformação de código ficam fora da execução. Documente possibilidades futuras.
+## Uma referência de planejamento
 
-## Desenho comum
+- Na adoção, este conteúdo substitui PLANO-HBCI-2.md na raiz. Não mantenha dois planos ativos. PLANO-HBCI.md permanece histórico. Conserve o histórico Git e todas as especificações concluídas.
+- O registro permanente em experiments/upstream-intelligence/hbci/HBCI-ARCHITECTURE.md guarda princípios e decisões aprovadas. Mantenha nele a autoria de Diego. Hipóteses, alternativas e resultados experimentais ficam em DECISIONS.md. Só registre uma escolha definitiva após a revisão correspondente.
+- O SPEC.md de cada ciclo fixa a tarefa aceita. SPIKE-MAIN.md espelha apenas a especificação ativa. Antes de substituí-lo, reproduza o ciclo anterior, fixe seu SPEC no mecanismo histórico por SHA e teste que uma alteração indevida continua sendo recusada.
+- Cada PROGRESS.md começa com etapa atual, próximo teste, impedimentos e último commit confirmado. Ao retomar, confira esses dados com Git. Cada REPORT.md termina com o que mudou, riscos transferidos, recomendação de continuidade e impacto nas etapas restantes. Não repita experimentos aprovados salvo regressão ou mudança de premissa.
+- Após 8B, anote no primeiro commit autorizado do ciclo seguinte o SHA fechado, a decisão de Diego, alternativas descartadas e evidência que motivaria reconsideração. Repita em revisões posteriores apenas para mudanças reais. Deixe o SHA de fechamento no relatório da sessão ou no commit seguinte, sem autorreferência.
 
-Compare três variantes funcionais e um controle de custo. Não confunda o compilador sem análise com um competidor que responde às consultas.
+## Ciclo 8B · 60a-60e-architecture
 
-| Variante | Trabalho realizado |
+Investigação encerrada. Consulte experiments/upstream-intelligence/60a-60e-architecture/{REPORT,AUTHORITY,DECISIONS,DEBT,SPEC}.md e results/ para o escopo das provas. Preserve a referência HBCI 0.8.0 no SHA 37ca197f380ec376ba3cae009e69be593e02efa0. O 8B é laboratório, não versão substituta.
+
+| Etapa | Decisão a fundamentar | Evidência de aceite |
+|---|---|---|
+| 60A | Quem decide cada fato e onde há duplicação? | Mapa de autoridade, contagem de compilações e referência 0.8.0 reproduzível |
+| 60B | Uma API modular somente de leitura evita reconstrução? | Dois consumidores, análise local efetiva, produtos equivalentes, isolamento e recuperação de erros |
+| 60C | Como formar a visão do projeto real? | hbmk2, HBP/HBM/HBC, Make, PRG isolado, perfis, ordem de link e prova conjunta de MyFunc/MyFunc1 ou elo ausente |
+| 60D | O que vale persistir? | Resumos entre processos, invalidação diferencial, cadeia maior que oito chamadas e recursão por ponto fixo com limites explícitos |
+| 60E | O que adotar em cada carga? | Compare controle desligado, A atual, B integrada e C incremental com 0, 1, 10 e 100 consultas, inclusive custos de edição |
+
+### Direção para 61–95, efetiva quando adotada por Diego
+
+60A e 60C demonstrados no recorte. 60B, 60D e 60E parciais. A seleção de MyFunc e MyFunc1 no mesmo produto GNU ELF foi comprovada. A composição de resumos ainda usa candidato único em parte do protótipo. Não confunda as duas evidências.
+
+Adote uma transição híbrida reversível. A continua operacional e referência de cobertura. Use B seletivamente para fatos locais emitidos pelo compilador onde a informação surge, com API de leitura por contexto. Reutilize a ideia de C para resumos e invalidação fora do frontend quando a paridade e o custo justificarem. Preserve o hbmk2 como coordenador de primeira classe e Make como caminho real do Core. Consultas refinam e explicam. Não promova o interpretador linear de B a fonte de verdade. Não fixe linguagem de implementação definitiva.
+
+**Critérios adicionais para o Ciclo 9**
+
+- 61 — Demonstre um fato local sobre referência obtido na compilação real e sua integração reversível com A. Compare com VM em fixture controlada. Se a informação já tiver sido perdida, registre em que ponto adquiri-la. Conte processos e compilações separadamente.
+- 62 — Propague relações de identidade sem fundir chamadas independentes. Exija prova no mesmo produto antes de tratar uma dependência externa como certa. Um único candidato permanece condicional. Teste candidato único sem link, link incompatível e provedor alternativo.
+- 63 — Em paralelo aos ensaios de escopo, valide atualidade para alterações no mesmo segundo, remoção de provedor e CH transitivo. Compare com rebuild limpo. Use hashes e composição efetiva da receita. Na ausência de dependência confiável, invalide conservadoramente. Não trate o timestamp ou o sucesso de uma chamada ao hbmk2 como prova isolada.
+- 64 — Use debugger e profiler do Core como fontes de investigação quando aplicável. Confira VM, macrocompilador e testes antes de criar novo mecanismo. Registre limitações. Cobertura de código permanece oportunidade futura.
+- 65 — Teste um resumo de efeito entre processos com reuso ou invalidação explicados. Verifique equivalência com coleta limpa, retorno em ramo e recursão limitada. Compare custo com mesma consulta, payload, processo e evidência. Não exija migração completa do cache. Preserve cliente Harbour, CLI e exemplos para Codex.
+
+**Disciplina até a etapa 95**
+
+Antes de introduzir um mecanismo procure precedentes nas ferramentas nativas de Harbour e C, exemplos, bibliotecas e testes. Se disponível, consulte o glossário independente em llm-knowledge como orientação e confirme cada alegação nos fontes da revisão ativa. Não espere sua conclusão nem altere seu repositório. O mapa é uma frente paralela. Não existe um 8C obrigatório nesta sequência.
+
+Na etapa 70 reavalie a paridade com Alert, blocos, perfis e um projeto real antes de habilitar propostas de edição. Na 75, 80, 85, 90 e 95 registre quais componentes permaneceram em A, quais foram integrados e como voltar atrás. Preserve um caminho para diagnóstico de incompatibilidade de receitas, perfis e versões. Não generalize as medições de ocorrências diretas para todo o Core.
+
+| Resultado aprovado | Como aplicá-lo aos ciclos 9–15 |
 |---|---|
-| Controle | Build oficial com análise desligada. Meça também o protótipo desligado para detectar custo residual ou mudanças de comportamento. |
-| A | HBCI 0.8.0 fixado. Build normal, coleta e processamento atuais. Registre se há recompilação para indexar. |
-| B | Análise local nativa modular usando estruturas da própria compilação. Exporte o resultado local e mantenha o restante comparável a A. Demonstre contagem de compilações e deixe claro se ainda houver uma segunda coleta. |
-| C | Mesmo caminho local de B mais resumos persistentes, composição no build do projeto e invalidação incremental. A consulta apenas refina e apresenta quando possível. |
+| Manter A em determinada capacidade | Continue com fatos oficiais, teste diferencial contra o compilador e isole decisões específicas que possam divergir. |
+| Adotar B | Produza os novos fatos locais durante a compilação, com contexto por unidade, API modular de leitura, erros isolados e comparação com a referência. |
+| Adotar C | Além de B quando aplicável, preserve resumos por perfil e geração, dependências reversas e invalidação até estabilizar. Compare com coleta limpa. |
+| Resultado parcial ou híbrido | Identifique a implementação por capacidade, preserve o caminho anterior e teste equivalência nas fronteiras. Não mantenha dois caminhos obrigatórios sem razão medida. |
 
-Implemente um percurso vertical real em B e C. Use no mínimo chamadores de uma STATIC e definições que alcançam uma leitura. Inclua dependência argumento–retorno em MyFunc se houver suporte e investigue sua composição em 60C–D em qualquer caso. Mesmas fontes, flags, perguntas, respostas, paginação e nível de evidência. Quando uma variante não alcançar a mesma cobertura, divulgue a lacuna e compare tempos só no subconjunto equivalente. Separe custo de troca de processo, linguagem, armazenamento e localização da análise. Evite atribuir causalidade a fatores que variaram juntos.
+Integre a primeira fatia escolhida na etapa 61 e amplie apenas com testes de paridade. Se a migração exceder o lote, registre o restante como dívida explícita. Uma escolha de linguagem de implementação, remoção de Python, daemon e extensões mutáveis permanecem decisões separadas. Extensões capazes de executar tarefas ou transformar o programa exigem investigação autorizada própria sobre ordem, invalidação, reprodutibilidade e isolamento.
 
-## 60A · Inventário e referência congelada
+## Critérios transversais para 61–95
 
-Mapeie em código e eventos oficiais o caminho PP → compilador → otimização → P-code/C → objeto → link → índice → consulta. Para cada fato registre produtor, consumidor, vida útil, transporte, persistência, perdas e regra de invalidação. Inclua binding, pilha, saltos, referências, retornos e posições físicas. Audite observer.c e value_flow.py quanto a regras reproduzidas. Separe algoritmos gerais de decisões específicas da linguagem.
+1. **Projeto e perfil.** Analise cada configuração suportada com a receita efetiva. Distinga HBP, opções HBM, dependências HBC, Make e PRG individual. Não combine evidências de produtos diferentes. Um executável pode conter bibliotecas sem fonte e dependências resolvidas só em execução.
+2. **Atualidade.** Quando o build falhar, diagnostique a falha, conserve a última visão válida como histórica e impeça que sirva de prova corrente. Não introduza parser de recuperação paralelo. Registre edições ainda não compiladas.
+3. **Custo total.** Para uma mudança representativa por ciclo meça edição até primeira resposta e consultas repetidas, separando compilação, transporte, persistência, composição, consulta e inicialização. Repita a matriz 8B ao trocar arquitetura e nas etapas 75 e 95. Registre concorrência, tamanho e resultados comparáveis antes de alegar ganho.
+4. **Precisão.** Preserve ocorrência, contexto e artefato. Teste cadeias profundas e ciclos. Limites podem restringir esforço ou apresentação. Não podem provar ausência. Quando existirem resumos, compare a resposta composta com controles diretos. Evite expansão de caminhos desnecessária.
+5. **Três interfaces.** Para a mesma pergunta publique prompt sem resposta embutida, CLI instalada copiável e fonte Harbour compilável. Mantenha exemplos com resultado esperado, diagnóstico de lacunas e custo. Evolua o cliente de processo antes de congelar uma API. Não exija SQL interno.
+6. **Uso real pelo Codex.** Prepare pergunta inédita, configuração e gabarito separado. Sem comandos indicados ao solucionador, registre descoberta, consultas, resposta e confirmação. Sem sessão realmente independente, declare o teste pendente. Não crie subagentes para simular independência.
+7. **Pendências herdadas.** Rastreie em DEBT.md cobertura de DO e variádicos, origem de expressões otimizadas, opcodes sem suporte, ligação de callbacks ao produto, custo de reconstrução, transporte concorrente da VM e seleção entre unidades. Cada ciclo atualiza evidência e destino da pendência. Não condicione os demais trabalhos ao fechamento integral.
+ 
+## Como executar
 
-Fixe antes de medir um manifesto de cargas, gabaritos, casos negativos, critérios de comparação e uma reserva inédita. Use Alert, Overwrite, chamadas repetidas com 10 e 20, programa Main/MyFunc/MyFunc1, perfil CH, aplicação PRG/CH independente e uma carga real do Core. Confirme os nomes no checkout. Preserve o resultado esperado fora das perguntas.
+Leia AGENTS.md, experiments/upstream-intelligence/hbci/HBCI-ARCHITECTURE.md, o relatório anterior, seus resultados e a seção autorizada. Para cada ciclo use o SHA aprovado pelo operador. Confira Git e ancestralidade. Trabalhe no checkout atual, em experiment/hbci-<intervalo>-<nome> conforme os títulos abaixo. Use experiments/upstream-intelligence/<intervalo>-<nome> para SPEC.md, PROGRESS.md, DECISIONS.md, REPORT.md, reproduce.sh e evidências compactas. Atualize SPIKE-MAIN.md e inclua-o no primeiro commit com SPEC.md, com a revisão do plano quando aplicável. Preserve alterações alheias, sem reset, clone, worktree ou cópia integral. Artefatos em diretório privado de /tmp, remova apenas os próprios. Registre commits incrementais. Retome uma execução interrompida pelo estado Git e PROGRESS.md.
 
-**Aceite** — relatório de autoridade por operação com referências de código, contagem de leituras e compilações observáveis, resultados brutos de A e controle, reprodutor e teste histórico negativo. Identifique quais custos ainda não são separáveis.
+Implemente, experimente e valide cada etapa. Uma limitação demonstrada é um resultado de pesquisa. Classifique o aceite como completo no recorte, parcial ou bloqueado e continue trabalhos independentes. Nunca simule a dependência de que uma etapa precisa. Pare após a quinta etapa. Publique só o branch autorizado no fork, sem force, release ou instalação permanente. Sem rede, complete o trabalho local e informe o SHA pendente. Nunca inicie outro ciclo por conta própria.
 
-## 60B · API nativa de observação e análise local
+## Regras de evidência
 
-Implemente API mínima de leitura em C com contexto por compilação, ciclo de vida, versão, propriedade de memória, erros e delimitação dos eventos antes e depois da otimização. Reaproveite ganchos existentes quando adequados. Extraia pelo menos uma relação local enquanto a estrutura oficial estiver disponível. Teste dois consumidores independentes, por exemplo coletor de fatos e contador de eventos. Proíba retenção de ponteiros expirados e mutação do programa pelos consumidores do protótipo. Avalie futura integração Harbour e pontos de transformação apenas no desenho.
+- Compilador oficial, PP, macrocompilador, VM e ferramentas reais de build fornecem os fatos. Sem AST exploratória do fork, gramática paralela, parser de Harbour em Python ou reconstrução textual das decisões da linguagem. Adaptadores podem transportar fatos e consultar grafos. Texto pode localizar candidatos. Ausência de prova nunca autoriza editar.
+- Identifique versão, perfil, unidade, geração, origem física e expandida, artefato, sessão e cobertura quando pertinentes. Separe fato estático, relação derivada, candidato, execução observada, premissa confiada, contradição, ausência e limitação da ferramenta. Mostre o primeiro elo faltante e preserve os posteriores.
+- Preserve a proposta de Diego. Analisabilidade gradual, tipos explícitos, contratos e fronteiras de confiança são opcionais. Nenhuma inferência de declarações ou assinaturas. Verificar expressões e rastrear valores continua necessário. Sem ativação, preserve fontes, identificadores, PP, diagnósticos, semântica, produtos e compatibilidade. Teste essa propriedade e meça custo. Sintaxe experimental apenas em instrumentação local do compilador oficial após demonstrar a necessidade. Nada de alterações permanentes no compilador distribuído.
+- Indexação nunca deve executar a aplicação. Execução só para fixtures sintéticas revisadas, em ambiente autorizado e isolado, sem rede, segredos ou dados reais. Limites de recursos não garantem isolamento. Se faltar isolamento necessário, registre a limitação e siga com análise estática.
 
-**Aceite** — compile e exercite B. Mostre os eventos e uma consulta equivalente a A. Compare produtos e diagnósticos contra o controle com recurso desligado e ligado. Investigue diferenças de bytes sem mascarar diferenças semânticas. Teste compilações repetidas, paralelas quando suportadas, erro seguido de sucesso e isolamento entre contextos. Sem reimplementar o frontend.
+## Aceite comum a cada lote
 
-## 60C · Sessão de projeto e prova de seleção
+Para cada etapa fixe antes do teste uma pergunta, gabarito independente, controle negativo, perfil e limite da conclusão. Use exemplos reais do Core, contrib, utils ou extras, mais fixtures mínimas para isolar o mecanismo. Reserve ao menos um caso inédito por ciclo. Registre falhas iniciais. Cada item numerado abaixo define o experimento e o resultado exigido. Disponibilize a capacidade pela interface pública quando aplicável, documente o comando e confira a resposta instalada em processo novo.
 
-Use o hbmk2 real como coordenador experimental. Capture a receita efetiva e a identidade de cada unidade, perfis, defines, includes, flags, toolchain, bibliotecas e ordem de link. Exercite PRG isolado, HBP com HBM e HBC, dois perfis condicionais, incremental e paralelo. Verifique caminho alternativo via Make do Core. Documente o que o coordenador consegue saber e o que exige linker ou runtime. Identifique unidades reaproveitadas sem exigir sua recompilação indevida.
+Ao fechar cada ciclo rode regressão cumulativa e testes novos, separando primeira execução e reaproveitamento. Preserve as 18 receitas, Core 112, RTL 74, PP, semântica, link, VM, HRB, compatibilidade, armazenamento, distribuição, adoção e recuperação. Mantenha denominadores e motivos por perfil. O lote de 74 descritores contrib e o universo anterior de 301 não são intercambiáveis. Compare apenas cargas iguais. Registre p50/p95 com número de amostras suficiente ou publique as amostras, memória, disco e tamanho das respostas. Não invente custos do modelo.
 
-Reabra a lacuna 59 em um produto único. Correlacione Main → MyFunc e MyFunc → MyFunc1 com objetos, slots, relocações, provedores e artefato final do mesmo build. Teste troca de provedor, provedor ausente e mistura de provas incompatíveis. Não some dois replays independentes. A saída 22 é observação separada.
+Entregue relatório com cinco linhas de aceite, decisão técnica, limitações, falhas, comandos reproduzíveis, matriz por perfil, mudanças de protocolo e dívida priorizada. Atualize três guias cumulativos com exemplos testados da mesma tarefa por prompt do Codex, CLI e cliente Harbour quando disponível. Registre o que pode ser usado hoje. Informe SHAs local e remoto separadamente na resposta final.
 
-**Aceite** — manifesto real por build e trilha auditável das duas chamadas ou primeiro elo faltante demonstrado. Rejeite evidências de outra configuração. Se o build falhar, preserve o último snapshot válido como histórico e sinalize os dados correntes incompletos.
+## Ciclo 9 · 61-65-effects
 
-## 60D · Resumos persistentes e atualização
-
-Implemente C. Persista relações diretas e resumos locais com identidade de função, dependências, perfil, geração, versão das regras e proveniência. Reutilize entre processos. Diferencie mudanças de conteúdo, posição, interface e resumo. Preserve a identidade de cada chamada e não misture consumidores. Para recursão, experimente composição por componentes fortemente conexos e ponto fixo em um domínio finito de dependências. Demonstre término, precisão e perda explícita. Compare uma cadeia maior que oito chamadas, recursão mútua, diamante e destino desconhecido. Não enumere todos os caminhos.
-
-**Aceite** — para cada edição compare com coleta integral limpa em área descartável, incluindo posições, estados e relações normalizadas. Mostre o conjunto invalidado e o reutilizado. Verifique que o resultado de outro perfil continua correto. Teste falha parcial, histórico, reinício e rejeição de cache incompatível. Se a propagação não convergir no orçamento, sinalize a fronteira e preserve os resultados sustentados.
-
-## 60E · Medição e decisão
-
-Execute as mesmas sessões em A, B e C. Separe build sem análise, build com análise, primeira indexação, atualização sem edição e edições isoladas em corpo de PRG, comentário que desloca linhas, CH compartilhado, assinatura, provedor e flag de perfil. Inclua edição sem mudança no resumo e outra com propagação real. Use a mesma sequência de 1, 10 e 100 consultas, repetidas e variadas. Meça também uma edição sem consultas. Não some duas vezes custos já incluídos no build.
-
-Registre ponta a ponta desde a edição até respostas verificadas, tempo até primeira resposta, CPU, memória, disco, bytes transportados, processos, unidades recompiladas, resumos reutilizados e invalidados. Separe frio e quente, registre máquina, paralelismo, caches e interferência. Alterne a ordem das variantes. Use ao menos cinco repetições nas cargas pequenas, publique amostras e mediana, p95 apenas com amostra suficiente. Sem regressões concorrendo com benchmarks. Dimensione a matriz pesada com justificativa explícita. Meça o ponto de equilíbrio por carga quando os dados permitirem.
-
-**Aceite** — matriz de paridade semântica antes de velocidade. Compare também complexidade da API, pontos de acoplamento, risco de drift, manutenção e portabilidade. Recomende manter A, adotar componentes de B/C, combinar estratégias ou investigar mais. Declare que evidência mudaria a decisão. Não promova protótipos automaticamente.
-
-## Encerramento
-
-Entregue SPEC.md, PROGRESS.md, DECISIONS.md, REPORT.md, DEBT.md, reproduce.sh, fontes, patches, testes e JSONs compactos. Preserve regressões cumulativas do Plano 2 incluindo grafo, cliente Harbour e fluxo de valores. Registre explicitamente modos executados, falhas, correções e lacunas. Exemplifique uma mesma tarefa por prompt, CLI e cliente Harbour no que estiver disponível.
-
-Na resposta final apresente cinco estados de aceite, desempenho por cenário, conclusão sobre o custo de uma aquisição integrada, resultado dos três PRGs, limites e decisão recomendada para o Ciclo 9. Informe configuração como declaração do operador quando aplicável. Pare antes da etapa 61.
+61. Compare argumento por valor e @referência, duas referências ao mesmo destino e escrita indireta. Identifique o que o chamador pode observar. Antes de ampliar operações, audite a origem de cada regra de pilha, referência e atribuição. Diferencie armazenamento certo, possível e desconhecido. Teste passagem adiante por dois PRGs e duas referências ao mesmo destino. Só elimine o valor anterior quando a escrita e o destino forem certos.
+62. Teste arrays, hashes e objetos compartilhados. Separe troca de referência de mutação do conteúdo e marque alias desconhecido. Exercite índices computados, conteúdo aninhado e duas alocações no mesmo sítio. Compare cópia explícita com compartilhamento. Um sítio de criação não identifica necessariamente uma instância.
+63. Diferencie LOCAL, STATIC, FIELD, MEMVAR, PRIVATE e PUBLIC. Exercite sombreamento, chamada aninhada, alias de banco e restauração da área em fixtures descartáveis. Inclua estado por thread quando disponível, saída antecipada, PRIVATE em função sem parâmetros e área de trabalho alterada por chamada indireta. Use banco sintético descartável.
+64. Compare bloco convencional, estendido, aninhado, destacado e macro textual. Preserve o controle 40→45→50, o erro NVALUE e duas instâncias independentes. Compare dois contadores independentes e duas referências ao mesmo contador. Modele criação, passagem, armazenamento e invocação separadamente. Vincule chamada e corpo na mesma sessão ou mostre o elo ausente.
+65. Publique efeitos de leitura, escrita, escape e estado externo por caminho. Um provedor desconhecido não pode ser classificado como puro. Teste propagação entre PRGs. Diferencie efeito obrigatório, possível e desconhecido. Reaproveite o resultado 60C ou refaça o controle das duas seleções no mesmo produto se pendente. Trocar só o provedor deve invalidar os efeitos dependentes.

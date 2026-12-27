@@ -22,3 +22,9 @@ para Harbour, com tipos explícitos, contratos e fronteiras confiáveis.
 
 O ciclo 5 trata de distribuição, desempenho e adoção. Sintaxe, sistemas de
 tipos, contratos e flags de linguagem ficam para ciclos futuros.
+
+## Decisão de Diego após 8B
+
+Fechamento em 9a43d6ce7b02ccb08bf6a0ad23f38eb1df8eeab7. Transição híbrida progressiva e reversível. A (0.8.0, 37ca197f380ec376ba3cae009e69be593e02efa0) continua referência operacional e de cobertura. Integrar seletivamente de B fatos locais onde o compilador os estabelece, via observação de leitura por contexto. Experimentar resumos de C, composição de projeto e invalidação fora do frontend. Tratar hbmk2 como coordenador de primeira classe e preservar Make.
+
+Descartadas nesta revisão a substituição integral de A (lacunas em Alert e ramos), a promoção do interpretador linear e a seleção por unicidade (60C demonstrou uma prova mais forte em ELF). Reconsiderar com paridade diferencial em perfis e projetos reais, metadados oficiais de emissão e dependências, custos comparáveis e reversão testada. Linguagem definitiva, retirada de Python, serviços persistentes e plugins mutáveis seguem abertos. Efeitos observáveis e premissas rastreáveis integram a proposta de Diego. Não inferir assinaturas de retorno ausentes.

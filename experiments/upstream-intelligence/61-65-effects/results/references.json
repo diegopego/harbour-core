@@ -1,0 +1,88 @@
+{
+  "joined": [
+    {
+      "native": [
+        "MAIN",
+        1,
+        "X"
+      ],
+      "final": 49,
+      "id": "522220a17543:2:s21.v.entry.i49"
+    },
+    {
+      "native": [
+        "MAIN",
+        1,
+        "X"
+      ],
+      "final": 52,
+      "id": "522220a17543:2:s21.v.entry.i52"
+    },
+    {
+      "native": [
+        "MAIN",
+        1,
+        "X"
+      ],
+      "final": 74,
+      "id": "522220a17543:2:s21.v.entry.i74"
+    },
+    {
+      "native": [
+        "MAIN",
+        1,
+        "X"
+      ],
+      "final": 77,
+      "id": "522220a17543:2:s21.v.entry.i77"
+    },
+    {
+      "native": [
+        "RELAY",
+        1,
+        "A"
+      ],
+      "final": 9,
+      "id": "522220a17543:3:s24.v.entry.i9"
+    },
+    {
+      "native": [
+        "RELAY",
+        2,
+        "B"
+      ],
+      "final": 12,
+      "id": "522220a17543:3:s24.v.entry.i12"
+    }
+  ],
+  "sessions": [
+    {
+      "session": "dbb3b020950d490b9f852d0f24c2701a",
+      "product": "ca15ea82bfe1490ed8118c00231d2322e470ce0e8961e5149561b8ca3172ea96",
+      "observed": [
+        "4",
+        "4",
+        "5",
+        "16"
+      ]
+    },
+    {
+      "session": "8a438aa4e9204390adacb92f55b03729",
+      "product": "ca15ea82bfe1490ed8118c00231d2322e470ce0e8961e5149561b8ca3172ea96",
+      "observed": [
+        "4",
+        "4",
+        "5",
+        "16"
+      ]
+    }
+  ],
+  "per_build": {
+    "hbmk2_processes": 1,
+    "prg_compilations": 3
+  },
+  "index": {
+    "compiler_processes": 3,
+    "prg_compilations": 3
+  }
+}
