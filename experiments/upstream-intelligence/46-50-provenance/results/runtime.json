@@ -1,0 +1,359 @@
+{
+  "protocol": 1,
+  "compiler": {
+    "compiler_run": "13ca54368e394d25990d7829a3fb9d6a",
+    "trace_sha256": "1a10419b91a6649b150f27eb878500752c16da23a1735d79fb5e3ba02e8b3c6a",
+    "compiler": "b31358b782d73f4dc56c33e44197a4f04240949f036d761768915630f8c33005",
+    "command": [
+      "$AREA/prefix/lib/hbci/faa9f62237979b1ba86d3be5/build/observed/harbour",
+      "$AREA/classes.prg",
+      "-m",
+      "-n",
+      "-q0",
+      "-gc0",
+      "-i$CORE/include",
+      "-dHBCI_TRACE_FIXTURE",
+      "-d__DATE__=\"2000-01-01\"",
+      "-d__TIME__=\"00:00:00\"",
+      "-d__TIMESTAMP__=t\"2000-01-01 00:00:00.000\"",
+      "-o$AREA/observed/",
+      "-p$AREA/observed/",
+      "-p+"
+    ],
+    "c_product": "dffba9d48f03405fa3632915a73ed7d78e2b6344e3b98c3a3ce4f7d99ea619cf",
+    "emission": {
+      "file": "classes.prg",
+      "line": 14,
+      "column": 18,
+      "source": "7b70929c24ffc0dce3b24a82dad83d58cd41e35f570b01c5f9c75eb3a4812f1f",
+      "slot": 7,
+      "symbol": "__OBJSENDMSG",
+      "pp_origin": 3100,
+      "emitted_offset": 115,
+      "final_offset": 103
+    },
+    "origin": [
+      {
+        "kind": "physical",
+        "bytes": "5f5f6f626a53656e644d7367",
+        "file": "/tmp/hbci-runtime-9an8mcno/classes.prg",
+        "line": 14,
+        "column": 18,
+        "interval": [
+          318,
+          330
+        ],
+        "id": 3100
+      }
+    ]
+  },
+  "sessions": [
+    "f09d405c54bb414c80ede73244d5b556",
+    "2450133923f44faab50d75787bed5a36"
+  ],
+  "mutation_results": {
+    "loss": "VM: lacuna, duplicação ou reordenação",
+    "duplicate": "VM: lacuna, duplicação ou reordenação",
+    "reorder": "VM: lacuna, duplicação ou reordenação",
+    "mixed_session": "VM: sessão ou artefato divergente",
+    "missing_end": "VM: sessão incompleta"
+  },
+  "dispatch_paths": [
+    {
+      "id": "f09d405c54bb414c80ede73244d5b556:send:1",
+      "selector": "Result",
+      "receiver": "CHILD",
+      "site": {
+        "file": "classes.prg",
+        "line": 14,
+        "revision": "7b70929c24ffc0dce3b24a82dad83d58cd41e35f570b01c5f9c75eb3a4812f1f"
+      },
+      "method_entries": [
+        {
+          "body_marker": "Child.Result",
+          "vm_frame": "CHILD:RESULT"
+        },
+        {
+          "body_marker": "Parent.Result",
+          "vm_frame": "PARENT:RESULT"
+        }
+      ],
+      "result": 31,
+      "entered": {
+        "body_marker": "Child.Result",
+        "vm_frame": "CHILD:RESULT"
+      },
+      "first_missing": null,
+      "vm_selections": [
+        {
+          "symbol": "CHILD_RESULT",
+          "class_id": 6,
+          "method_index": 13,
+          "entry": {
+            "body_marker": "Child.Result",
+            "vm_frame": "CHILD:RESULT"
+          }
+        },
+        {
+          "symbol": "__msgEvalInline",
+          "class_id": 4,
+          "method_index": 13,
+          "entry": {
+            "body_marker": "Parent.Result",
+            "vm_frame": "PARENT:RESULT"
+          }
+        }
+      ],
+      "runtime_instruction": {
+        "opcode": "HB_P_PUSHFUNCSYM",
+        "symbol": "__OBJSENDMSG",
+        "slot": 7,
+        "offset": 103
+      }
+    },
+    {
+      "id": "f09d405c54bb414c80ede73244d5b556:send:2",
+      "selector": "Result",
+      "receiver": "OTHER",
+      "site": {
+        "file": "classes.prg",
+        "line": 14,
+        "revision": "7b70929c24ffc0dce3b24a82dad83d58cd41e35f570b01c5f9c75eb3a4812f1f"
+      },
+      "method_entries": [
+        {
+          "body_marker": "Other.Result",
+          "vm_frame": "OTHER:RESULT"
+        }
+      ],
+      "result": 12,
+      "entered": {
+        "body_marker": "Other.Result",
+        "vm_frame": "OTHER:RESULT"
+      },
+      "first_missing": null,
+      "vm_selections": [
+        {
+          "symbol": "__msgEvalInline",
+          "class_id": 5,
+          "method_index": 13,
+          "entry": {
+            "body_marker": "Other.Result",
+            "vm_frame": "OTHER:RESULT"
+          }
+        }
+      ],
+      "runtime_instruction": {
+        "opcode": "HB_P_PUSHFUNCSYM",
+        "symbol": "__OBJSENDMSG",
+        "slot": 7,
+        "offset": 103
+      }
+    },
+    {
+      "id": "f09d405c54bb414c80ede73244d5b556:send:3",
+      "selector": "Result",
+      "receiver": "MIDDLE",
+      "site": {
+        "file": "classes.prg",
+        "line": 14,
+        "revision": "7b70929c24ffc0dce3b24a82dad83d58cd41e35f570b01c5f9c75eb3a4812f1f"
+      },
+      "method_entries": [
+        {
+          "body_marker": "Parent.Result",
+          "vm_frame": "MIDDLE:RESULT"
+        }
+      ],
+      "result": 11,
+      "entered": {
+        "body_marker": "Parent.Result",
+        "vm_frame": "MIDDLE:RESULT"
+      },
+      "first_missing": null,
+      "vm_selections": [
+        {
+          "symbol": "__msgEvalInline",
+          "class_id": 7,
+          "method_index": 13,
+          "entry": {
+            "body_marker": "Parent.Result",
+            "vm_frame": "MIDDLE:RESULT"
+          }
+        }
+      ],
+      "runtime_instruction": {
+        "opcode": "HB_P_PUSHFUNCSYM",
+        "symbol": "__OBJSENDMSG",
+        "slot": 7,
+        "offset": 103
+      }
+    }
+  ],
+  "virtual_programs": {
+    "constant": {
+      "source_id": "fixture:constant:ee569dc33f1453e87fe77f4b881a3cf073e499f787ee0ff9553b1f92d3f0ec60",
+      "producer": "HB_COMPILEFROMBUF",
+      "load_api": "HB_HRBLOAD",
+      "load_mode": "default",
+      "registry": {
+        "before": ".F.",
+        "loaded": ".T.",
+        "after": ".F."
+      },
+      "steps": [
+        {
+          "phase": "source",
+          "value": "ee569dc33f1453e87fe77f4b881a3cf073e499f787ee0ff9553b1f92d3f0ec60",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "compilation",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "hrb",
+          "value": "703c920734255ee52e27c06539be395eeee98ddea100f37dc4fd6b933b121c61",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "loading",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "module_function_list",
+          "value": "VIRTUALLEAF",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "execution",
+          "value": "13",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "unload_return",
+          "value": true,
+          "state": "fixture_observed"
+        }
+      ],
+      "first_missing": null
+    },
+    "constructed": {
+      "source_id": "fixture:constructed:b71c0acd986ef811cc9f6fb3aca7a482f208f611e7153e1c903b4a3f6d2cc053",
+      "producer": "HB_COMPILEFROMBUF",
+      "load_api": "HB_HRBLOAD",
+      "load_mode": "default",
+      "registry": {
+        "before": ".F.",
+        "loaded": ".T.",
+        "after": ".F."
+      },
+      "steps": [
+        {
+          "phase": "source",
+          "value": "b71c0acd986ef811cc9f6fb3aca7a482f208f611e7153e1c903b4a3f6d2cc053",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "compilation",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "hrb",
+          "value": "b3855e090fb0c9852470cf5e804eca18beed989ad5de951d1039bd521a6c47c9",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "loading",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "module_function_list",
+          "value": "VIRTUALLEAF",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "execution",
+          "value": "14",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "unload_return",
+          "value": true,
+          "state": "fixture_observed"
+        }
+      ],
+      "first_missing": null
+    },
+    "file": {
+      "source_id": "fixture:file:bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+      "producer": "HB_COMPILEBUF",
+      "load_api": "HB_HRBLOAD",
+      "load_mode": "default",
+      "registry": {
+        "before": ".F.",
+        "loaded": ".T.",
+        "after": ".F."
+      },
+      "steps": [
+        {
+          "phase": "source",
+          "value": "bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "compilation",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "hrb",
+          "value": "6c60d14d4067fb355bfef24595c3d5401b6f292310809689b6c7c07ceaeca90e",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "loading",
+          "value": true,
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "module_function_list",
+          "value": "VIRTUALLEAF",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "execution",
+          "value": "15",
+          "state": "fixture_observed"
+        },
+        {
+          "phase": "unload_return",
+          "value": true,
+          "state": "fixture_observed"
+        }
+      ],
+      "first_missing": null
+    }
+  },
+  "isolation": "unshare-user-net+bwrap-pid-mount",
+  "samples": {
+    "build_ms": [
+      315.18602604046464,
+      5918.581257923506
+    ],
+    "execution_ms": [
+      5.298656062223017,
+      5.459557985886931,
+      5.391536979004741
+    ],
+    "executable_bytes": [
+      2624720,
+      2629232
+    ],
+    "vm_record_bytes": 3036
+  }
+}

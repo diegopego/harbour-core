@@ -1,0 +1,50 @@
+{
+  "snapshots": [
+    1,
+    4
+  ],
+  "offsets": [
+    0,
+    1
+  ],
+  "states": [
+    "current",
+    "profile_mismatch",
+    "stale",
+    "historical",
+    "current"
+  ],
+  "command_ms": {
+    "cold": 111.827,
+    "reused": 77.217,
+    "query_samples": [
+      63.727,
+      73.266,
+      65.216,
+      69.024,
+      71.547,
+      65.276,
+      66.078,
+      66.471,
+      75.851,
+      67.046,
+      72.426,
+      65.738,
+      69.121,
+      70.538,
+      64.709,
+      63.856,
+      69.779,
+      64.966,
+      68.857,
+      65.018
+    ],
+    "query_p50": 66.7585
+  },
+  "response_bytes": [
+    2951,
+    2952
+  ],
+  "children_peak_rss_kib": 27608,
+  "state_file_bytes": 245419
+}

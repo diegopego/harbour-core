@@ -1,0 +1,91 @@
+{
+  "blocks": {
+    "BLOCKS": [
+      {
+        "site": {
+          "file": "$AREA/blocks/blocks.prg",
+          "line": 2,
+          "column": 19,
+          "start": 36,
+          "end": 45,
+          "name": "BLOCKLEAF"
+        },
+        "symbol": 37,
+        "owner": 36,
+        "role": "call",
+        "origin": 25,
+        "buffer_offset": 0,
+        "final_offset": 7,
+        "final_block": {
+          "base": 7,
+          "offset": 0
+        },
+        "slot": 1
+      },
+      {
+        "site": {
+          "file": "$AREA/blocks/blocks.prg",
+          "line": 2,
+          "column": 33,
+          "start": 50,
+          "end": 59,
+          "name": "BLOCKLEAF"
+        },
+        "symbol": 37,
+        "owner": 36,
+        "role": "call",
+        "origin": 26,
+        "buffer_offset": 5,
+        "final_offset": 12,
+        "final_block": {
+          "base": 7,
+          "offset": 5
+        },
+        "slot": 1
+      }
+    ],
+    "EXTENDED": [
+      {
+        "site": {
+          "file": "$AREA/blocks/blocks.prg",
+          "line": 7,
+          "column": 10,
+          "start": 123,
+          "end": 132,
+          "name": "BLOCKLEAF"
+        },
+        "symbol": 37,
+        "owner": 51,
+        "role": "call",
+        "origin": 45,
+        "buffer_offset": 11,
+        "final_offset": null
+      },
+      {
+        "site": {
+          "file": "$AREA/blocks/blocks.prg",
+          "line": 9,
+          "column": 14,
+          "start": 160,
+          "end": 169,
+          "name": "BLOCKLEAF"
+        },
+        "symbol": 37,
+        "owner": 51,
+        "role": "call",
+        "origin": 48,
+        "buffer_offset": 26,
+        "final_offset": 8,
+        "final_block": {
+          "base": 5,
+          "offset": 3
+        },
+        "slot": 1
+      }
+    ]
+  },
+  "gc0_sha256": "e287cee784b395a23690728d6d0efaadfd3b7955fa87e4056db4c925d20eea0c",
+  "product_bytes": 1300,
+  "compiler_ms": 1.015,
+  "dead_branch_emitted": true
+}
