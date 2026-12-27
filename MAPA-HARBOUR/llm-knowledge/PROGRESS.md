@@ -12,4 +12,4 @@ B004 integrado até contrib/hbmemio/tests/test.prg (41 acumulados). Sem entrada 
 
 B005 integrado até contrib/make.hb (66 acumulados). Sem entrada pendente no bloco. Pausa para Diego. Nenhum avanço autorizado além do lote.
 
-3.774 pendentes fora do lote. Pasta de trabalho contida no Core, sem Git próprio. Diego autorizou commits exclusivos do mapa no branch compartilhado. Kit em 04e8ba2974. Consulte a política no README. Para retomar, ler README e VALIDATION e conferir o manifesto antes de editar. Revisões abertas no [relatório](LOTE01.md).
+3.774 pendentes fora do lote. Retomar em harbour-mapa/MAPA-HARBOUR no branch mapa/main. Marco publicado do Lote 01 em b0467353c0. Consulte a política no README. Para retomar, ler README e VALIDATION e conferir o manifesto antes de editar. Revisões abertas no [relatório](LOTE01.md).
