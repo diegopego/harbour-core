@@ -23,11 +23,15 @@ REQUIRED = {"gcc": 9, "ld": 2, "bison": 3, "patch": 2, "git": 2, "make": 4}
 OPTIONAL = ("clang", "readelf", "ar", "hbmk2", "gprof")
 
 
-def tools():
+def runtime_tools():
     if sys.version_info < (3, 10) or sqlite3.sqlite_version_info < (3, 37):
         raise ValueError("Python >= 3.10 e SQLite >= 3.37 são necessários")
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise ValueError("plataforma suportada: Linux x86-64")
+
+
+def tools():
+    runtime_tools()
     required, optional = {}, {}
     for name, minimum in REQUIRED.items():
         executable = shutil.which(name, path=os.defpath)
@@ -89,15 +93,121 @@ def locked(home):
         yield
 
 
+def launcher_for(prefix):
+    launcher = prefix / "bin" / "hbci"
+    target = "../lib/hbci/current/run"
+    if os.path.lexists(launcher) and (not launcher.is_symlink() or os.readlink(launcher) != target):
+        raise ValueError(f"executável já pertence a outra instalação: {launcher}")
+    return launcher, target
+
+
+def activate(home, fingerprint, launcher, target):
+    with tempfile.TemporaryDirectory(prefix=".activate-", dir=home) as tmp:
+        link = Path(tmp) / "current"
+        link.symlink_to(fingerprint)
+        link.replace(home / "current")
+    launcher.parent.mkdir(parents=True, exist_ok=True)
+    if not launcher.is_symlink():
+        launcher.symlink_to(target)
+
+
+def tree_hashes(root):
+    hashes = {}
+    for path in sorted(root.rglob("*")):
+        relative = path.relative_to(root)
+        if "__pycache__" in relative.parts:
+            continue
+        if path.is_symlink() or not (path.is_file() or path.is_dir()):
+            raise ValueError(f"entrada de pacote inválida: {relative}")
+        if path.is_file() and relative != Path("bundle.json"):
+            hashes[relative.as_posix()] = build.sha(path.read_bytes())
+    return hashes
+
+
+def relocate(source, destination):
+    manifest = json.loads(source.read_text())
+    for name, record in manifest["binaries"].items():
+        record["path"] = str(destination / "build" / name / "harbour")
+    return manifest
+
+
+def export_bundle(prefix, destination, compiler):
+    revision = compiler_source(compiler)
+    _, home = storage(prefix, False)
+    with locked(home):
+        release = (home / "current").resolve(strict=True)
+        if release.parent != home:
+            raise ValueError("release instalado fora do prefixo")
+        installed = json.loads((release / "release.json").read_text())
+        if installed["compiler_revision"] != revision:
+            raise ValueError("revisão do pacote diverge do checkout")
+        destination.mkdir()
+        try:
+            payload = destination / "hbci_runtime"
+            shutil.copytree(release, payload, ignore=shutil.ignore_patterns("__pycache__"))
+            manifest = relocate(release / "build/build.json", Path("."))
+            manifest.pop("build_ms", None)
+            for name, binary in manifest["binaries"].items():
+                if build.sha((payload / binary["path"]).read_bytes()) != binary["sha256"]:
+                    raise ValueError(f"binário instalado diverge do manifesto: {name}")
+            (payload / "build/build.json").write_text(json.dumps(manifest, indent=2) + "\n")
+            shutil.copyfile(Path(__file__), destination / "install.py")
+            shutil.copyfile(compiler / "LICENSE.txt", destination / "LICENSE.txt")
+            shutil.copytree(compiler / "include", destination / "include",
+                            ignore=lambda folder, names: {name for name in names
+                                if not (Path(folder) / name).is_file() or Path(name).suffix != ".ch"})
+            inventory = dict(format=1, platform=["Linux", "x86_64"], release=installed["release"],
+                             version=installed["version"], compiler_revision=revision,
+                             files=tree_hashes(destination))
+            (destination / "bundle.json").write_text(json.dumps(inventory, indent=2) + "\n")
+        except BaseException:
+            shutil.rmtree(destination)
+            raise
+    return {key: value for key, value in inventory.items() if key != "files"} | dict(
+        file_count=len(inventory["files"]))
+
+
+def install_bundle(prefix, bundle):
+    runtime_tools()
+    inventory = json.loads((bundle / "bundle.json").read_text())
+    if inventory.get("format") != 1 or inventory.get("platform") != [platform.system(), platform.machine()]:
+        raise ValueError("formato ou plataforma do pacote incompatível")
+    files = tree_hashes(bundle)
+    if files != inventory.get("files"):
+        raise ValueError("conteúdo do pacote diverge do manifesto")
+    fingerprint = build.sha(json.dumps(inventory, sort_keys=True).encode())[:24]
+    prefix, home = storage(prefix, True)
+    with locked(home):
+        launcher, target = launcher_for(prefix)
+        release = home / fingerprint
+        reused = release.is_dir()
+        if not reused:
+            with tempfile.TemporaryDirectory(prefix=".install-", dir=home) as tmp:
+                stage = Path(tmp) / "release"
+                shutil.copytree(bundle / "hbci_runtime", stage, ignore=shutil.ignore_patterns("__pycache__"))
+                manifest = relocate(stage / "build/build.json", release)
+                for name, binary in manifest["binaries"].items():
+                    if build.sha((stage / "build" / name / "harbour").read_bytes()) != binary["sha256"]:
+                        raise ValueError(f"binário do pacote diverge do manifesto: {name}")
+                expected = {path.removeprefix("hbci_runtime/"): digest for path, digest in files.items()
+                            if path.startswith("hbci_runtime/")}
+                if tree_hashes(stage) != expected:
+                    raise ValueError("conteúdo do pacote mudou durante instalação")
+                (stage / "build/build.json").write_text(json.dumps(manifest, indent=2) + "\n")
+                installed = json.loads((stage / "release.json").read_text())
+                installed.update(release=fingerprint, bundle_origin=inventory["release"])
+                (stage / "release.json").write_text(json.dumps(installed) + "\n")
+                stage.rename(release)
+        activate(home, fingerprint, launcher, target)
+    return dict(version=inventory["version"], release=fingerprint, executable=str(launcher), reused=reused)
+
+
 def install(prefix, root):
     check = tools()
     revision = compiler_source(root)
     prefix, home = storage(prefix, True)
-    launcher = prefix / "bin" / "hbci"
-    target = "../lib/hbci/current/run"
     with locked(home):
-        if os.path.lexists(launcher) and (not launcher.is_symlink() or os.readlink(launcher) != target):
-            raise ValueError(f"executável já pertence a outra instalação: {launcher}")
+        launcher, target = launcher_for(prefix)
         source = Path(__file__).resolve().parent
         files = [p for p in sorted((source / "hbci_runtime").rglob("*"))
                  if p.is_file() and "__pycache__" not in p.parts]
@@ -129,19 +239,15 @@ def install(prefix, root):
                         path.unlink()
                 (stage / "build/build.json").write_text(json.dumps(manifest, indent=2) + "\n")
                 (stage / "release.json").write_text(json.dumps(dict(version=VERSION, release=fingerprint,
-                                                                    compiler_revision=revision, tools=check)))
+                    compiler_revision=revision, tools=check, runtime_fixtures={
+                        path.name: build.sha(path.read_bytes())
+                        for path in sorted((stage / "fixtures/runtime").iterdir()) if path.is_file()})))
                 (stage / "run").write_text(
                     '#!/bin/sh\nrelease=$(dirname -- "$(readlink -f -- "$0")")\n'
                     'exec /usr/bin/python3 -B "$release/cli.py" "$@"\n')
                 (stage / "run").chmod(0o755)
                 stage.rename(release)
-        with tempfile.TemporaryDirectory(prefix=".activate-", dir=home) as tmp:
-            link = Path(tmp) / "current"
-            link.symlink_to(fingerprint)
-            link.replace(home / "current")
-        launcher.parent.mkdir(parents=True, exist_ok=True)
-        if not launcher.is_symlink():
-            launcher.symlink_to(target)
+        activate(home, fingerprint, launcher, target)
     return dict(version=VERSION, release=fingerprint, executable=str(launcher), reused=reused)
 
 
@@ -165,15 +271,21 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "install", "uninstall"))
+    parser.add_argument("action", choices=("check", "install", "uninstall", "bundle"))
     parser.add_argument("--prefix", type=Path, default=Path.home() / ".local")
     parser.add_argument("--compiler-source", type=Path)
+    parser.add_argument("--bundle", type=Path)
     args = parser.parse_args()
     try:
         if args.action == "install":
-            if args.compiler_source is None:
-                parser.error("install requer --compiler-source")
-            result = install(args.prefix, args.compiler_source.resolve())
+            if (args.compiler_source is None) == (args.bundle is None):
+                parser.error("install requer --compiler-source ou --bundle")
+            result = (install_bundle(args.prefix, args.bundle.resolve()) if args.bundle else
+                      install(args.prefix, args.compiler_source.resolve()))
+        elif args.action == "bundle":
+            if args.bundle is None or args.compiler_source is None:
+                parser.error("bundle requer --bundle e --compiler-source")
+            result = export_bundle(args.prefix, args.bundle.resolve(), args.compiler_source.resolve())
         elif args.action == "uninstall":
             result = uninstall(args.prefix)
         else:

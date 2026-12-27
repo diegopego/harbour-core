@@ -15,3 +15,14 @@ usa fixtures e ambiente reduzido, com área descartável e timeout. Isso
 delimita o ensaio e não constitui contenção de processos ou sandbox de
 sistema operacional. O transporte textual instrumentado continua conforme
 as [decisões do ciclo 4](../36-40-runtime/DECISIONS.md#transporte-dos-eventos-da-vm).
+
+## Distribuição local
+
+O produtor parte do checkout verificado, empacota os dois binários e
+outros arquivos necessários a partir do prefixo privado e registra
+SHA-256 por arquivo. O caminho absoluto de instalação é reconstruído
+no destino. O instalador continua disponível para construir a partir
+do checkout. O pacote inclui a licença do projeto e os CH oficiais,
+sem binários versionados. A execução de um instalador ou binário
+requer confiar no produtor. Hashes detectam mudança relativa ao manifesto
+recebido e não autenticam a sua origem.

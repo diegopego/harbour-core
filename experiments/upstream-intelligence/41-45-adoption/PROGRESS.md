@@ -31,3 +31,18 @@ SQLite. Tentativas sem novo snapshot preservam a sequência de trabalhos
 e evitam escrever novamente receitas e contexto. O perfil quente mostrou
 custo relevante de inicialização Python e não justificou relaxar a
 validação de arquivos. Dados e amostras em [storage.json](results/storage.json).
+
+## 43 · Distribuição
+
+Base: `5fd7ddb42c`. Pergunta: um pacote local pode instalar em dois
+prefixos e indexar sem a árvore de experimentos nem o checkout?
+Controles: prefixo com espaços, instalação repetida, colisão, pacote
+incompleto, alteração de fixture e remoção com projeto e índice preservados.
+
+Resultado demonstrado. O exportador produziu dois inventários idênticos
+a partir da mesma instalação. Dois prefixos, um com espaços, instalaram
+o pacote anterior e trocaram para o novo. O índice externo foi atualizado
+e reaberto, e permaneceu após a remoção. A instalação recusou colisão e
+artefato ausente. A execução recusou fixture alterada antes de invocar
+os binários do checkout. Inventário e nós de teste em
+[distribution.json](results/distribution.json).

@@ -3,7 +3,6 @@ from pathlib import Path
 import os
 import re
 import resource
-import shutil
 import subprocess
 import tempfile
 from time import perf_counter
@@ -61,7 +60,7 @@ def instrument_vm(root, folder):
     vm = root / "src/vm"
     entry = (vm / "hvmall.c").read_bytes()
     original = (vm / "hvm.c").read_bytes()
-    hook = (LAB / "fixtures/runtime/vm-probe.inc").read_bytes()
+    hook = (folder / "vm-probe.inc").read_bytes()
     signature = b"void hb_vmSend( HB_USHORT uiParams )\n{"
     point = (b"      HB_TRACE_PRG( ( \"Calling: %s:%s\", hb_objGetClsName( pSelf ), pSym->szName ) );"
              b"\n\n      HB_VM_EXECUTE( pExecSym );")
@@ -159,6 +158,13 @@ def attach_selections(stdout_paths, stderr, emission):
 
 
 def observe(root, trace_vm=False):
+    from workspace import release
+
+    expected = release().get("runtime_fixtures", {})
+    names = (*FIXTURES, "vm-probe.inc") if trace_vm else FIXTURES
+    reviewed = {name: (LAB / "fixtures/runtime" / name).read_bytes() for name in names}
+    require(all(sha(data) == expected.get(name) for name, data in reviewed.items()),
+            "fixture de runtime diverge do manifesto da instalação")
     bin_dir = root / "bin/linux/gcc"
     tools = [bin_dir / name for name in ("hbmk2", "harbour")]
     require(all(path.is_file() for path in tools), "ensaio exige hbmk2 e harbour locais em bin/linux/gcc")
@@ -176,8 +182,8 @@ def observe(root, trace_vm=False):
     with tempfile.TemporaryDirectory(prefix="hbci-runtime-", dir="/tmp") as scratch:
         folder = Path(scratch)
         env.update(HOME=scratch, TMPDIR=scratch, TMP=scratch, TEMP=scratch)
-        for name in FIXTURES:
-            shutil.copyfile(LAB / "fixtures/runtime" / name, folder / name)
+        for name, data in reviewed.items():
+            (folder / name).write_bytes(data)
         fixtures = {name: fingerprint(folder / name) for name in FIXTURES}
         command = [str(tools[0]), "-trace", "-run-", "-gtstd", "-ldflag=-Wl,-Map,fixture.map",
                    *FIXTURES[:-1], "-ofixture"]

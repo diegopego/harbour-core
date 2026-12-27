@@ -24,6 +24,40 @@ python3 -B "$LAB/install.py" install --prefix "$PREFIX" --compiler-source "$CORE
 "$PREFIX/bin/hbci" doctor
 ```
 
+## Pacote local relocável
+
+Depois da construção local acima, gere um pacote em diretório novo.
+Transfira-o por um canal confiável junto com seu manifesto. O inventário
+detecta arquivos ausentes ou alterados e identifica a revisão oficial,
+a versão e a instalação produtora. O manifesto não é uma assinatura.
+
+```bash
+BUNDLE=/tmp/meu-pacote-hbci
+python3 -B "$LAB/install.py" bundle --prefix "$PREFIX" \
+  --compiler-source "$CORE" --bundle "$BUNDLE"
+DEST=/tmp/meu-prefixo-hbci
+python3 -B "$BUNDLE/install.py" install --prefix "$DEST" --bundle "$BUNDLE"
+"$DEST/bin/hbci" doctor
+python3 -B "$BUNDLE/install.py" uninstall --prefix "$DEST"
+```
+
+O consumidor em Linux x86-64 usa Python, SQLite, Git para identificar
+checkouts Git, utilitários de shell e as bibliotecas do ambiente dos
+binários fornecidos. O procedimento de construção exige ainda a
+toolchain listada acima. O pacote inclui os compiladores, o runtime Python
+do HBCI, os CH oficiais e o arquivo `LICENSE.txt` da revisão produtora.
+Os avisos de licença aplicáveis aos compiladores e aos CH constam dos
+insumos oficiais. A construção local preserva os fontes e o patch
+correspondentes no checkout. A demonstração usa pacote local descartável.
+
+Perfis diretos operam sem o checkout produtor. Use `-I "$BUNDLE/include"`
+para incluir os CH empacotados. Prefixos com espaços foram testados.
+Diretórios de projeto, estado e includes de receitas diretas seguem o
+alfabeto suportado pela CLI. Perfis Make, replay nativo e investigação VM
+continuam dependendo dos respectivos insumos originais e ferramentas
+opcionais. A desinstalação preserva índices e fontes. Para reverter,
+reinstale o pacote anterior no mesmo prefixo e atualize o perfil.
+
 A instalação cria `PREFIX/lib/hbci/` e `PREFIX/bin/hbci`. O instalador
 protege um executável alheio com o mesmo nome. Uma reinstalação idêntica
 reutiliza o release. Para atualizar, execute o instalador da versão nova
