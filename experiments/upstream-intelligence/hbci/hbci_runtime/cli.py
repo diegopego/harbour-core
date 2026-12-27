@@ -458,7 +458,10 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     try:
-        result = run(parser().parse_args())
+        args = parser().parse_args()
+        result = run(args)
+        if args.action == "path":
+            result = {"schema": "hbci.path", "version": 1, **result}
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
         return 0
     except KeyboardInterrupt:

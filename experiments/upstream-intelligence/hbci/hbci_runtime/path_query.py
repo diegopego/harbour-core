@@ -109,6 +109,11 @@ def path_rows(db, snapshot, ns, args, root, members, gen, native_id, name):
                      for fact in emissions if fact.get("final_offset") is not None]
             if final:
                 item["pcode_final"] = final
+        if item.get("target") and item["conclusion"] == "local_compiler" and "destination" not in item:
+            target = int(item["target"].rsplit(":s", 1)[1])
+            scope = db.execute("SELECT * FROM scope WHERE generation=? AND identity=?",
+                               (item["module"], target)).fetchone()
+            item["destination"] = project.catalog_row(scope, ns)
         item["expression"] = {"kind": item["kind"], "symbol": item["compiler"]["id"]}
         if item.get("target") or item["state"] == "local_native_entry":
             item["semantic"] = {"state": item["state"], "target": item.get("target")}

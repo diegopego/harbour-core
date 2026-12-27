@@ -17,3 +17,18 @@
    respostas ao usuário.
 
 [Guia de adoção](ADOPTION.md) · [Instalação e remoção](INSTALL.md)
+
+## Exercício de proveniência
+
+> No perfil do projeto, localize as duas chamadas de ReservedLeaf no
+> bloco aninhado do exercício do Ciclo 6. Confira cada posição física
+> com a CLI instalada e reúna os offsets finais por ID, com o snapshot
+> e o primeiro elo ausente. Explique o diagnóstico se eu abrir um ID
+> pelo outro perfil. Use somente os fatos da coleta.
+
+No relatório, separe o evento de emissão, o P-code final, o produto C,
+a seleção nativa e a observação de execução. Para páginas sucessivas,
+fixe o snapshot. Para retomar depois de uma edição, use `update` e faça
+a busca por coordenada novamente. Preserve IDs antigos para consultas
+históricas. O gabarito automatizado fica em
+`46-50-provenance/reproduce.sh provenance`.

@@ -385,6 +385,19 @@ def query(area, root, view, config, args):
         # Build identities are separate from compiler IDs.
         semantic_id = None if action == "builds" else args.identity
         picked, by_id, gen, native_id = selection(db, snapshot, ns, args, unit, name, semantic_id)
+        if action == "path" and gen is not None and gen not in metadata:
+            other_profiles = [row[0] for row in db.execute(
+                "SELECT DISTINCT r.view FROM project_member m JOIN project_run r ON r.id=m.snapshot "
+                "WHERE r.project=? AND r.view<>? AND m.generation=? ORDER BY r.view",
+                (str(root), view, gen))]
+            if other_profiles:
+                return dict(answer, state="profile_mismatch", diagnostics=[dict(
+                    state="profile_mismatch", requested=view, profiles=other_profiles,
+                    reason="a identidade pertence a uma geração de outro perfil")],
+                    diagnostics_observed=1)
+            return dict(answer, state="generation_missing", diagnostics=[dict(
+                state="generation_missing", reason="a geração da identidade não integra este snapshot")],
+                diagnostics_observed=1)
         args.build_context = context_for_build(db, area, snapshot, args.build, history) if args.build else None
         if args.build_context:
             build = args.build_context

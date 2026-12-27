@@ -58,3 +58,27 @@ snapshot e consulte `explain --unit ARQUIVO --snapshot ID --details`.
 A receita registrada inclui o binário observado com versão e hash. O
 comando `version` descreve a instalação ativa e seu ABI, inclusive
 quando o índice ainda contém snapshots produzidos por outra instalação.
+
+## Proveniência de chamada
+
+No perfil da unidade, use `path --at ARQUIVO LINHA COLUNA` e confira
+`schema: hbci.path`, `version: 1`, `snapshot` e `rows[].id`. A coluna
+é baseada nos bytes do fonte. Repita com `path --id ID` para abrir a
+mesma ocorrência. Para listar as ocorrências de um símbolo, use
+`path --name NOME --limit 1` e passe `next_offset` em `--offset` junto
+com `--expect-snapshot` até a resposta devolver `null`.
+
+Em uma chamada dentro de bloco, compare o offset de emissão, o offset
+final no buffer da função e `pcode_final[].block.offset`. Uma
+instrução removida pelo otimizador pode aparecer só na emissão.
+Em um replay nativo, passe `--build ID --details` para ver produto C,
+slot, regra PP, seleção do linker e origem C quando demonstrada.
+`first_missing` indica o primeiro elo sem prova. As etapas seguintes
+preservam os fatos disponíveis.
+
+A tarefa reproduzível usa `ReservedLeaf` na linha 2 de
+`reserved.prg`, com duas chamadas no mesmo bloco interno. Execute
+`../46-50-provenance/reproduce.sh provenance` a partir deste diretório
+para conferir coordenadas, IDs, paginação, perfil divergente e histórico
+depois de editar a folha. Os processos de consulta usam a CLI instalada.
+O cliente Harbour fica para a etapa 55.

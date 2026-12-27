@@ -209,7 +209,8 @@ def observe(root, trace_vm=False):
         require(loaded_archives, "mapa sem archives do Harbour identificados")
         require(all(fingerprint(path) == tool_ids[str(path)] for path in tools), "ferramenta alterada")
         session = uuid.uuid4().hex
-        env.update(HBCI_VM_SESSION=session, HBCI_VM_ARTIFACT=product["sha256"])
+        env.update(HBCI_VM_SESSION=session, HBCI_VM_ARTIFACT=product["sha256"],
+                   HOME="/fixture", TMPDIR="/fixture", TMP="/fixture", TEMP="/fixture")
         # The outer namespace isolates the network without configuring loopback.
         command_prefix = ["unshare", "-Urn", "bwrap", "--unshare-pid", "--die-with-parent",
                           "--ro-bind", "/usr/lib", "/usr/lib", "--ro-bind", "/usr/lib64", "/usr/lib64",
@@ -264,5 +265,6 @@ def observe(root, trace_vm=False):
                     virtual_programs=programs, dispatch_paths=paths, vm_instrumentation=vm_instrumentation,
                     build=dict(product=product, map_sha256=sha(build_map.read_bytes()), ms=build_ms,
                                log=compiler_log.replace(scratch, "$AREA"), status=build.returncode),
-                    execution=dict(argv=["./fixture"], stdin="empty", status=execution.returncode,
+                    execution=dict(argv=["./fixture"], stdin="empty", isolation="unshare-user-net+bwrap-pid-mount",
+                                   status=execution.returncode,
                                    stdout=stdout, stderr=stderr, ms=execution_ms))

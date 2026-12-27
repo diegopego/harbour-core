@@ -108,3 +108,22 @@ ao prefixo. Os dados do projeto armazenados na base externa têm vida
 própria e ficam disponíveis para uma instalação posterior. O código da
 versão instalada pode ser distribuído por cópia do diretório permanente hbci
 e a construção recebe o checkout oficial separadamente.
+
+## Proveniência no candidato 0.6.0
+
+O observador emite ABI 7 e o leitor aceita ABI 4 a 7. Instale o novo
+candidato no prefixo privado e execute `update` antes de consultar o
+perfil corrente. A troca de release pode marcar o índice anterior
+como obsoleto. O histórico continua acessível por `--snapshot` no índice
+existente. Para reverter, instale o pacote 0.5.0 previamente guardado no
+mesmo prefixo e atualize cada perfil que pretende consultar. A reprodução
+`46-50-provenance/reproduce.sh all` inclui os controles de versão,
+reinstalação, recuperação e retorno do Ciclo 5.
+
+`path` responde com o esquema JSON `hbci.path` versão 1. A resposta
+`profile_mismatch` identifica os perfis conhecidos que contêm a geração
+solicitada. `stale` pede atualização antes da consulta corrente.
+A opção `observe-runtime --allow-fixtures --trace-vm` usa Linux, namespaces
+de usuário e rede e `bwrap`, além dos produtos locais do Harbour.
+A reprodução da VM monta a área privada e as bibliotecas de sistema.
+Uma falha de contenção interrompe a observação.

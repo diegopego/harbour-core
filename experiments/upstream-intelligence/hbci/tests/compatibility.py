@@ -51,7 +51,7 @@ old = cli("version")
 assert old["version"] == "0.4.0", old
 run(sys.executable, "-B", TOOL / "install.py", *install_args)
 new = cli("version")
-assert new["version"] == "0.5.0" and new["observer_abi"] == 7, new
+assert new["version"] == "0.6.0" and new["observer_abi"] == 7, new
 assert new["compiler_revision"] == old["compiler_revision"], new
 cli("init", "--file", "main.prg")
 assert cli("index")["summary"]["accepted"] == 1

@@ -223,13 +223,19 @@ from runtime_probe import attach_selections
 from transport import Rejected
 
 events = again["execution"]["stderr"].splitlines()
+separate = cli("observe-runtime", "--allow-fixtures", "--trace-vm", root=CORE)
+assert separate["session"] != again["session"]
+assert separate["virtual_programs"] == again["virtual_programs"]
+assert [path["runtime_instruction"] for path in separate["dispatch_paths"]] == [
+    path["runtime_instruction"] for path in vm_sends]
+foreign = separate["execution"]["stderr"].splitlines()
 artifact = again["build"]["product"]["sha256"]
 mutation_results = {}
 for label, mutated in {
     "loss": events[:2] + events[3:],
     "duplicate": events[:2] + events[1:],
     "reorder": events[:1] + [events[2], events[1]] + events[3:],
-    "mixed_session": events[:2] + [events[2].replace(again["session"], probe["session"])] + events[3:],
+    "mixed_session": events[:2] + [foreign[2]] + events[3:],
     "missing_end": events[:-1],
 }.items():
     paths = deepcopy(probe["dispatch_paths"])
@@ -256,6 +262,8 @@ print(json.dumps(dict(modes=modes, missing=missing["link_status"], alert=observe
                       paths=dict(c=path, harbour=prg_path, message=message_path, invalidated=stale_path),
                       static=static, runtime=probe, repeat_ms=again["execution"]["ms"],
                       reserve=reserve_call, planned=dict(plan=plan["id"], call=planned_call, path=hybrid_path),
-                      send_call=send_call, observed_vm=again, mutation_results=mutation_results, emission_path=position, class_limits={key: deep[key] for key in
+                      send_call=send_call, observed_vm=again, mutation_results=mutation_results,
+                      vm_repeat=dict(session=separate["session"], artifact=separate["build"]["product"],
+                                     execution_ms=separate["execution"]["ms"]), emission_path=position, class_limits={key: deep[key] for key in
                         ("paths_truncated", "candidates_observed", "candidates_incomplete", "next_candidate_offset")}), indent=2)
       .replace(str(area), "$AREA").replace(str(CORE), "$CORE"))
