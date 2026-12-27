@@ -1,0 +1,19 @@
+[
+  {
+    "fixture": "exact",
+    "session": "1f2567d2912845e28fef0e95a6464809",
+    "sha256": "d940882e8c983c2b046871b7e91ebab73935aedc9dfb0c27e18bd85bc9b4cac9",
+    "output": [
+      "22"
+    ]
+  },
+  {
+    "fixture": "checkpoints",
+    "session": "3260bb2ad4af4b19933bdac5614d0d8d",
+    "sha256": "3d6f89eb505a2159d4529eb2160b27f6821e7d278a4896b9812dfa17959ba97a",
+    "output": [
+      "1 2 2 22",
+      "3:U:U|1:N:U|2:N:N"
+    ]
+  }
+]

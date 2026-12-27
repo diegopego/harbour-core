@@ -5,7 +5,7 @@ from resource import RUSAGE_SELF, getrusage
 from time import perf_counter
 
 import project
-from live import milliseconds
+from live import digest, milliseconds
 
 
 def summarize(frame):
@@ -314,16 +314,17 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
     rows, processed, truncation = [], 0, None
     if root:
         adjacency = defaultdict(list)
-        for ordinal, (source, target, kind, state) in enumerate(links):
+        for source, target, kind, state in links:
             pair = (source, target) if args.direction == "forward" else (target, source)
-            adjacency[pair[0]].append((pair[1], ordinal, source, target, kind, state))
+            edge_id = digest([source, target, kind])[:24]
+            adjacency[pair[0]].append((pair[1], edge_id, source, target, kind, state))
         queue = deque([(root, ())])
         visited = {root}
         while queue and processed < args.edge_budget:
             item, path = queue.popleft()
             for neighbor, ordinal, source, target, kind, state in adjacency[item]:
                 if len(path) == args.depth:
-                    truncation = "depth"
+                    truncation = truncation or "depth"
                     break
                 if processed == args.edge_budget:
                     truncation = "edge_budget"
@@ -335,7 +336,7 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
                 if neighbor not in visited:
                     visited.add(neighbor)
                     queue.append((neighbor, trail))
-        if queue:
+        if any(adjacency[item] for item, _ in queue):
             truncation = "edge_budget"
     else:
         rows = list(nodes.values())

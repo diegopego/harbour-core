@@ -59,3 +59,9 @@ FUNCTION Recursive( n )
 
 STATIC FUNCTION Mutual( n )
    RETURN Recursive( n )
+
+FUNCTION SelfRecursive( n )
+   IF n > 0
+      RETURN SelfRecursive( n - 1 )
+   ENDIF
+   RETURN n

@@ -1,0 +1,347 @@
+{
+  "index_ms": 170.817,
+  "warm_update_ms": 93.995,
+  "leaf_update_ms": 110.513,
+  "query_samples": [
+    {
+      "process_ms": 73.321,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.182,
+      "value_construction_ms": 0.475,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.088,
+      "rss_kib": 27712,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 78.189,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.122,
+      "value_construction_ms": 0.543,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.099,
+      "rss_kib": 27844,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 78.106,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.121,
+      "value_construction_ms": 0.644,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.127,
+      "rss_kib": 27716,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 74.715,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.124,
+      "value_construction_ms": 0.512,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.089,
+      "rss_kib": 27704,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 77.079,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.134,
+      "value_construction_ms": 0.654,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.098,
+      "rss_kib": 27812,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 76.053,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.12,
+      "value_construction_ms": 0.496,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.091,
+      "rss_kib": 27804,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 75.733,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.126,
+      "value_construction_ms": 0.512,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.096,
+      "rss_kib": 27656,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 76.828,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.121,
+      "value_construction_ms": 0.514,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.093,
+      "rss_kib": 27664,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 74.801,
+      "bytes": 20611,
+      "serialization_replay_ms": 0.122,
+      "value_construction_ms": 0.486,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.1,
+      "rss_kib": 27784,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 75.318,
+      "bytes": 20612,
+      "serialization_replay_ms": 0.122,
+      "value_construction_ms": 0.515,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.09,
+      "rss_kib": 27724,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 74.475,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.118,
+      "value_construction_ms": 0.499,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.114,
+      "rss_kib": 27740,
+      "generations_read": 3
+    },
+    {
+      "process_ms": 82.49,
+      "bytes": 20613,
+      "serialization_replay_ms": 0.121,
+      "value_construction_ms": 0.488,
+      "build_relationship_ms": 0,
+      "traversal_ms": 0.093,
+      "rss_kib": 27744,
+      "generations_read": 3
+    }
+  ],
+  "startup_samples_ms": [
+    66.906,
+    67.804,
+    68.284,
+    68.05,
+    66.445,
+    68.351,
+    65.181,
+    65.698,
+    69.748,
+    68.372,
+    66.087,
+    63.741
+  ],
+  "state_bytes": 5693538,
+  "first_snapshot": 1,
+  "leaf_update": {
+    "symbols": 24,
+    "functions_and_scopes": 21,
+    "references": 37,
+    "relations": 14,
+    "captures": 0,
+    "dependencies": 5,
+    "discovered": 4,
+    "eligible": 4,
+    "selected": 4,
+    "excluded": 0,
+    "ch_physical": 1,
+    "ch_participations": 1,
+    "attempted": 1,
+    "accepted": 4,
+    "refused": 0,
+    "reused": 3,
+    "processed": 4,
+    "collected": 1
+  },
+  "build_relationships_ms": {
+    "main": 2.661,
+    "middle": 2.702
+  },
+  "real": {
+    "index": {
+      "symbols": 84,
+      "functions_and_scopes": 22,
+      "references": 404,
+      "relations": 190,
+      "captures": 0,
+      "dependencies": 15,
+      "discovered": 4,
+      "eligible": 4,
+      "selected": 4,
+      "excluded": 0,
+      "ch_physical": 7,
+      "ch_participations": 11,
+      "attempted": 4,
+      "accepted": 4,
+      "refused": 0,
+      "reused": 0,
+      "processed": 4,
+      "collected": 4
+    },
+    "cases": [
+      {
+        "unit": "src/rtl/alert.prg",
+        "routine": "Alert",
+        "status": "current",
+        "nodes": 8,
+        "missing": 1,
+        "diagnostics": []
+      },
+      {
+        "unit": "contrib/hbnf/calendar.prg",
+        "routine": "JDOY",
+        "status": "current",
+        "nodes": 53,
+        "missing": 2,
+        "diagnostics": []
+      },
+      {
+        "unit": "utils/hbi18n/hbi18n.prg",
+        "routine": "HBRawVersion",
+        "status": "current",
+        "nodes": 36,
+        "missing": 6,
+        "diagnostics": []
+      },
+      {
+        "unit": "extras/hbxlsxml/tests/example2.prg",
+        "routine": "Main",
+        "status": "current",
+        "nodes": 365,
+        "missing": 47,
+        "diagnostics": []
+      }
+    ]
+  },
+  "primary_path": [
+    {
+      "source": "write",
+      "target": "read",
+      "relation": "reaching_definition",
+      "state": "possible"
+    },
+    {
+      "source": "read",
+      "target": "actual",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "actual",
+      "target": "formal",
+      "relation": "actual_to_formal",
+      "state": "possible_provider"
+    },
+    {
+      "source": "formal",
+      "target": "read",
+      "relation": "reaching_definition",
+      "state": "possible"
+    },
+    {
+      "source": "read",
+      "target": "actual",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "actual",
+      "target": "formal",
+      "relation": "actual_to_formal",
+      "state": "possible_provider"
+    },
+    {
+      "source": "formal",
+      "target": "read",
+      "relation": "reaching_definition",
+      "state": "possible"
+    },
+    {
+      "source": "read",
+      "target": "binary",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "binary",
+      "target": "return",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "return",
+      "target": "call_result",
+      "relation": "return_to_result",
+      "state": "possible_provider"
+    },
+    {
+      "source": "call_result",
+      "target": "write",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "write",
+      "target": "read",
+      "relation": "reaching_definition",
+      "state": "possible"
+    },
+    {
+      "source": "read",
+      "target": "return",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "return",
+      "target": "call_result",
+      "relation": "return_to_result",
+      "state": "possible_provider"
+    },
+    {
+      "source": "call_result",
+      "target": "write",
+      "relation": "data",
+      "state": "derived"
+    },
+    {
+      "source": "write",
+      "target": "read",
+      "relation": "reaching_definition",
+      "state": "possible"
+    },
+    {
+      "source": "read",
+      "target": "binary",
+      "relation": "data",
+      "state": "derived"
+    }
+  ],
+  "cases": [
+    "independent",
+    "nested",
+    "same_line",
+    "CH",
+    "overwrite",
+    "branches_loops",
+    "dead",
+    "binding",
+    "callback",
+    "recursion",
+    "missing",
+    "gc3",
+    "two_callers",
+    "client",
+    "history",
+    "clean_comparison",
+    "ambiguous_binding",
+    "CH_three_units"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "historical_snapshot": 1,
+  "historical_call_relationships": 2,
+  "historical_gap": "final_instructions_unavailable",
+  "upgraded_snapshot": 2,
+  "upgraded_nodes": 31,
+  "updated": {
+    "symbols": 5,
+    "functions_and_scopes": 6,
+    "references": 4,
+    "relations": 2,
+    "captures": 0,
+    "dependencies": 3,
+    "discovered": 3,
+    "eligible": 3,
+    "selected": 3,
+    "excluded": 0,
+    "ch_physical": 0,
+    "ch_participations": 0,
+    "attempted": 3,
+    "accepted": 3,
+    "refused": 0,
+    "reused": 0,
+    "processed": 3,
+    "collected": 3
+  }
+}

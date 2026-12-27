@@ -44,3 +44,8 @@ de aspas, barras invertidas, espaços e metacaracteres.
 
 Execute `reproduce.sh calls` para conferir os mesmos IDs pelos dois
 processos, com tamanho de página 1 no cliente. [Fonte completa](client.prg)
+
+## Fluxo de valores no ciclo seguinte
+
+O mesmo código-fonte também implementa as consultas reversa e direta do
+Ciclo 8. [Comandos, snapshots e interpretação](../56-60-values/HARBOUR.md)

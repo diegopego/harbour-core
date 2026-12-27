@@ -117,3 +117,30 @@ conserva seletor compilado com despacho em aberto. A direção `impact`
 percorre as mesmas relações reversas de `callers` e expressa impacto
 potencial. O [guia para Codex](AGENTS-HBCI.md) e o
 [cliente Harbour](../51-55-calls/HARBOUR.md) cobrem as mesmas perguntas.
+
+## Fluxo de valores
+
+Em um perfil direto `app` que indexa `main.prg`, `middle.prg`,
+`leaf.prg` e `controls.prg` das fixtures do Ciclo 8, use a CLI instalada
+com os argumentos globais do projeto e perfil.
+
+```bash
+hbci --project "$project" --state-dir "$state" --profile app value-flow --name Main
+hbci --project "$project" --state-dir "$state" --profile app value-flow \
+  --name Main --value "$consumer_id" --direction backward --details
+hbci --project "$project" --state-dir "$state" --profile app value-flow \
+  --name Main --value "$b_id" --direction forward --details
+hbci --project "$project" --state-dir "$state" --profile app value-flow \
+  --name Main --value "$consumer_id" --direction backward --snapshot "$snapshot"
+```
+
+Obtenha `consumer_id` no nó `binary` de Main e `b_id` no nó `write`
+de B. Reutilize filtros, direção, profundidade e orçamento nas páginas.
+Passe `--expect-snapshot` com o snapshot da página inicial e
+`--offset` com `next_offset`. A página padrão tem 25 linhas.
+`truncated` indica limites da travessia e `gaps` mostra fronteiras da
+construção. `--call-depth` controla quantas chamadas são abertas no
+contexto. A consulta corrente exige `update` quando as fontes mudam.
+A explicação de Branches, Binding e das fronteiras de provedor está no
+[relatório](../56-60-values/REPORT.md). A mesma manutenção está disponível
+pelo [cliente Harbour](../56-60-values/HARBOUR.md).

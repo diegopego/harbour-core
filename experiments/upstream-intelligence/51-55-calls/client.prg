@@ -1,24 +1,36 @@
 /* Experimental Linux client for the installed HBCI process interface. */
 
-PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth )
+PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cValue, cHistory, cLimit )
    LOCAL aPrefix, aQuery, hPage, hEdge
+   LOCAL lValue, cSchema, hResult
    LOCAL nOffset := 0, nSnapshot := NIL, aRecords := {}, cError
 
    IF PCount() < 6 .OR. Empty( cName )
       Fail( 2, "usage: client hbci project state profile direction name [depth]" )
    ENDIF
-   hb_default( @cDepth, "1" )
+   lValue := cDirection == "forward" .OR. cDirection == "backward"
+   cSchema := iif( lValue, "hbci.value-flow", "hbci.call-graph" )
+   hb_default( @cDepth, iif( lValue, "32", "1" ) )
+   hb_default( @cLimit, iif( lValue, "25", "1" ) )
    aPrefix := { cCLI, "--project=" + cProject, "--state-dir=" + cState, "--profile=" + cProfile }
-   aQuery := { "call-graph", "--direction=" + cDirection, "--name=" + cName, ;
-      "--depth=" + cDepth, "--details", "--limit=1" }
+   aQuery := { iif( lValue, "value-flow", "call-graph" ), "--direction=" + cDirection, ;
+      "--name=" + cName, "--depth=" + cDepth, "--details", "--limit=" + cLimit }
+   IF lValue .AND. ! Empty( cValue )
+      AAdd( aQuery, "--value=" + cValue )
+   ENDIF
+   IF ! Empty( cHistory )
+      AAdd( aQuery, "--snapshot=" + cHistory )
+   ENDIF
 
    DO WHILE .T.
-      hPage := ReadPage( aPrefix, aQuery, nOffset, nSnapshot )
+      hPage := ReadPage( aPrefix, aQuery, nOffset, nSnapshot, cSchema )
       SWITCH hPage[ "state" ]
       CASE "current"
+      CASE "historical"
          EXIT
       CASE "unknown_symbol"
-         Fail( 3, "unknown_symbol" )
+      CASE "unknown_value"
+         Fail( 3, hPage[ "state" ] )
          EXIT
       OTHERWISE
          cError := hPage[ "state" ]
@@ -42,11 +54,21 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth )
       ENDIF
       nOffset := hPage[ "next_offset" ]
    ENDDO
-   OutStd( hb_jsonEncode( { "snapshot" => nSnapshot, "root" => hPage[ "root" ], ;
-      "truncated" => hPage[ "truncated" ], "rows" => aRecords } ) + hb_eol() )
+   hResult := { "snapshot" => nSnapshot, "truncated" => hPage[ "truncated" ], "rows" => aRecords }
+   IF lValue
+      hResult[ "schema" ] := cSchema
+      hResult[ "version" ] := hPage[ "version" ]
+      hResult[ "state" ] := hPage[ "state" ]
+      hResult[ "entry" ] := hPage[ "entry" ]
+      hResult[ "gaps" ] := hPage[ "gaps" ]
+      hResult[ "gaps_observed" ] := hPage[ "gaps_observed" ]
+   ELSE
+      hResult[ "root" ] := hPage[ "root" ]
+   ENDIF
+   OutStd( hb_jsonEncode( hResult ) + hb_eol() )
    RETURN
 
-STATIC FUNCTION ReadPage( aPrefix, aQuery, nOffset, nSnapshot )
+STATIC FUNCTION ReadPage( aPrefix, aQuery, nOffset, nSnapshot, cSchema )
    LOCAL cCommand := "", cArg, cBody := "", cError := "", hResult
    LOCAL nCode, nRead
    FOR EACH cArg IN aPrefix
@@ -67,7 +89,7 @@ STATIC FUNCTION ReadPage( aPrefix, aQuery, nOffset, nSnapshot )
    IF nRead <= 0 .OR. ! HB_ISHASH( hResult )
       Fail( 5, "invalid JSON" )
    ENDIF
-   IF hb_HGetDef( hResult, "schema", "" ) != "hbci.call-graph" .OR. ;
+   IF hb_HGetDef( hResult, "schema", "" ) != cSchema .OR. ;
       hb_HGetDef( hResult, "version", NIL ) != 1 .OR. ;
       ! HB_ISSTRING( hb_HGetDef( hResult, "state", NIL ) )
       Fail( 5, "incompatible JSON interface" )

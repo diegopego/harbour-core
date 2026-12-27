@@ -44,3 +44,18 @@ históricas. O gabarito automatizado fica em
 O [guia da CLI](ADOPTION.md) e o
 [cliente Harbour](../51-55-calls/HARBOUR.md) usam essas mesmas perguntas.
 A [sessão independente](../51-55-calls/DISCOVERY.md) tem entrada própria.
+
+## Origens e consumidores de valores
+
+> No perfil app, use a interface instalada do HBCI para descobrir as
+> origens da expressão a + 20 de Main e os consumidores da escrita de b.
+> Siga os IDs de ocorrência de MyFunc e MyFunc1. Diga onde o compilador
+> estabelece a ligação e onde há apenas um provedor candidato. Depois de
+> mudar somente leaf.prg, compare o snapshot anterior e o corrente.
+> Mostre as origens possíveis de X em Branches e o primeiro elo sem prova
+> quando a folha falta ou X é dinâmico. Separe a observação 22 do percurso
+> estático.
+
+Use `value-flow --name Main` para listar os nós. Continue com `--value`
+e a direção escolhida. A [receita e os gabaritos do Ciclo 8](../56-60-values/REPORT.md)
+usam o mesmo programa de três PRGs.
