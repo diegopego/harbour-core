@@ -70,7 +70,12 @@ by_id = {edge["id"]: edge for edge in rows}
 assert all(by_id[a]["destination"] == by_id[b]["caller"]
            for edge in rows for a, b in zip(edge["path"], edge["path"][1:]))
 assert any(edge["caller"] == edge["destination"] for edge in rows)
-assert sum(edge["name"] == "COMMON" for edge in rows) >= 3
+nodes = walk["nodes"]
+pairs = {(nodes[edge["caller"]]["name"], nodes[edge["destination"]]["name"])
+         for edge in rows if edge["kind"] == "call" and edge["destination"]}
+assert {("LEFTBRANCH", "RIGHTBRANCH"), ("RIGHTBRANCH", "LEFTBRANCH"),
+        ("LEFTBRANCH", "COMMON"), ("RIGHTBRANCH", "COMMON"), ("COMMON", "COMMON")} <= pairs
+assert all(node["name"] != "DISCONNECTED" for node in nodes.values())
 assert graph("callees", "Disconnected")["rows"] == []
 assert {edge["caller"] for edge in graph("callers", other["id"])["rows"]} == {
     graph("callees", "Other")["root"]["id"]}
@@ -132,6 +137,9 @@ invoke("init", "--replace", "--mode", 0, "--file", "main.prg", "--file", "other.
 changed, invalidation_ms, _ = invoke("update", "--details")
 moved = graph("impact", "Common", "--depth", 5)
 assert {edge["state"] for edge in moved["rows"]} == {"direct", "candidate"}, moved
+harbour = hb("impact", "Common", "5")
+assert harbour.returncode == 0, harbour.stderr
+assert json.loads(harbour.stdout)["rows"] == graph("impact", "Common", "--depth", 5, "--details")["rows"]
 assert changed["summary"]["collected"] == 2 and changed["summary"]["reused"] == 1
 assert graph("callers", local["id"])["state"] == "generation_missing"
 pin = subprocess.run([cli, "--state-dir", state, "--project", root, "--profile", "app",
@@ -168,6 +176,13 @@ for context, source in ((archives["build"], "first.c"), (archives["alternate"], 
     edge = graph("callees", "Main", "--build", context, "--details", profile="ambiguous")["rows"][0]
     assert edge["state"] == "build_selected" and edge["destination"] is None, edge
     assert edge["occurrences"][0]["link"]["selection"]["provider_source"] == source, edge
+
+embedded, _, _ = init("embedded", "embedded.prg", "embedded_other.prg")
+assert embedded["summary"]["accepted"] == 2
+edge, = graph("callees", "Probe", "--details", profile="embedded")["rows"]
+assert edge["state"] == "local_native_entry" and not edge["candidates"], edge
+assert edge["occurrences"][0]["compiler"]["local"] and edge["occurrences"][0]["preprocessing"]["origin"]
+assert graph("callers", "Embedded", profile="embedded")["rows"] == []
 
 real = dict(profile="rtl", project=core, state_dir=area / "core-state")
 invoke("init", "--make", "rtl", "--file", "src/rtl/alert.prg", "--file", "src/rtl/errsys.prg", **real)

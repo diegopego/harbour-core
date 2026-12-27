@@ -115,7 +115,8 @@ def parser():
         command.add_argument("--snapshot", type=int, help="snapshot histórico explícito")
         command.add_argument("--expect-snapshot", type=int, help="exigir snapshot atual na paginação")
         command.add_argument("--build", help="contexto de link observado neste snapshot")
-        command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
+        if action != "call-graph":
+            command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
         if action in ("definition", "references", "path"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
@@ -452,7 +453,6 @@ def run(args):
         if action == "call-graph":
             require(bool(args.name) != bool(args.identity), "use --name ou --id")
             require(1 <= args.depth <= 64 and 1 <= args.edge_budget <= 100000, "limites do grafo inválidos")
-            require(args.kind is None, "use o papel de cada relação na resposta do grafo")
         if not (area / "index.sqlite").exists():
             return dict(project=str(root), profile=view, state="unknown", coverage="partial", rows=[],
                         reasons=["perfil sem índice; execute hbci index"])

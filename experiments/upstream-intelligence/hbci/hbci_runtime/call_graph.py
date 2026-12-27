@@ -41,10 +41,12 @@ def occurrences(db, snapshot, ns, members, build, public, details):
                     continue
             symbol = data["symbols"][str(call["symbol"])]
             target = call["target"]
-            candidates = [] if target is not None or symbol.get("deferred") else [
-                identity for identity in public[call["name"]] if identity.split(":")[1] != str(generation)]
+            external = target is None and not (symbol.get("deferred") or symbol.get("local"))
+            candidates = [identity for identity in public[call["name"]]
+                          if identity.split(":")[1] != str(generation)] if external else []
             state = ("local_compiler" if target is not None else
                      "runtime_dependent" if symbol.get("deferred") else
+                     "local_native_entry" if symbol.get("local") else
                      "external_candidate" if len(candidates) == 1 else
                      "external_ambiguous" if candidates else "external_unresolved")
             yield dict(id=project.token(ns, generation, f"pp{ordinal}"), module=generation,
@@ -56,7 +58,6 @@ def occurrences(db, snapshot, ns, members, build, public, details):
                        **({"origin_nodes": dict(graph_nodes(data["origin_graph"], call["origin"]))}
                           if details else {}),
                        compiler=dict(id=project.token(ns, generation, call["symbol"]), **symbol))
-
 
         for ordinal, event in enumerate(data.get("messages", ())):
             yield dict(event, id=project.token(ns, generation, f"m{ordinal}"), module=generation,
