@@ -385,7 +385,7 @@ def query(area, root, view, config, args):
         # Build identities are separate from compiler IDs.
         semantic_id = None if action == "builds" else args.identity
         picked, by_id, gen, native_id = selection(db, snapshot, ns, args, unit, name, semantic_id)
-        if action in ("path", "call-graph", "value-flow") and gen is not None and gen not in metadata:
+        if action in ("path", "call-graph", "value-flow", "effects") and gen is not None and gen not in metadata:
             other_profiles = [row[0] for row in db.execute(
                 "SELECT DISTINCT r.view FROM project_member m JOIN project_run r ON r.id=m.snapshot "
                 "WHERE r.project=? AND r.view<>? AND m.generation=? ORDER BY r.view",
@@ -402,9 +402,11 @@ def query(area, root, view, config, args):
         if args.build_context:
             build = args.build_context
             answer["build"] = {key: build[key] for key in ("id", "state", "changed")}
-        if action == "value-flow":
+        if action in ("value-flow", "effects"):
             from value_flow import value_query
 
+            if action == "effects":
+                args.summary_dir = area / "effects-v1"
             return value_query(db, snapshot, ns, args, unit, list(metadata.values()), answer)
         if action == "call-graph":
             from call_graph import graph_query

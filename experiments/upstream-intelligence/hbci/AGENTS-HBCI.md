@@ -59,3 +59,9 @@ A [sessão independente](../51-55-calls/DISCOVERY.md) tem entrada própria.
 Use `value-flow --name Main` para listar os nós. Continue com `--value`
 e a direção escolhida. A [receita e os gabaritos do Ciclo 8](../56-60-values/REPORT.md)
 usam o mesmo programa de três PRGs.
+
+## Efeitos e identidade
+
+> No perfil fx, identifique rotinas que podem alterar X em Main, argumentos modificados em Change, valores possivelmente compartilhados em Shared, estado que escapa de Counter, estado externo de Scopes e lacunas de FlowUnknown. Justifique cada conclusão com snapshot, ocorrência e caminho.
+
+[Preparação, exemplos equivalentes e limites](../61-65-effects/USAGE.md). Trate identidades de alocação como abstratas e confira gaps mesmo ao filtrar escritas.

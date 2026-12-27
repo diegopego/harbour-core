@@ -144,3 +144,7 @@ contexto. A consulta corrente exige `update` quando as fontes mudam.
 A explicação de Branches, Binding e das fronteiras de provedor está no
 [relatório](../56-60-values/REPORT.md). A mesma manutenção está disponível
 pelo [cliente Harbour](../56-60-values/HARBOUR.md).
+
+## Consultar efeitos
+
+O perfil fx do [guia do Ciclo 9](../61-65-effects/USAGE.md) compara seis perguntas na CLI e no cliente Harbour. Use `hbci_fx effects --name Main --effect write --variable X` após a preparação do guia. Verifique path, targets, first_missing e gaps_observed. Uma página vazia não prova ausência. A opção --fresh ignora a cache de resumos e mantém as mesmas regras de atualidade.

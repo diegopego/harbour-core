@@ -1,0 +1,258 @@
+{
+  "cold": {
+    "total_ms": 217.049,
+    "collect_ms": 10.589,
+    "decode_ms": 36.709,
+    "persist_ms": 37.168
+  },
+  "examples": [
+    [
+      "Main",
+      "write",
+      7
+    ],
+    [
+      "Change",
+      "argument",
+      2
+    ],
+    [
+      "Shared",
+      "alias",
+      9
+    ],
+    [
+      "Counter",
+      "escape",
+      1
+    ],
+    [
+      "Scopes",
+      "external",
+      24
+    ],
+    [
+      "FlowUnknown",
+      "unknown",
+      1
+    ]
+  ],
+  "runtime_baseline_projection": 77,
+  "startup_proxy": "version",
+  "samples": [
+    {
+      "fresh": false,
+      "version_ms": 68.716,
+      "process_ms": 84.498,
+      "bytes": 14450,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.062,
+      "construction_ms": 3.046,
+      "composition_ms": 1.629,
+      "traversal_ms": 0.01,
+      "process_peak_rss_kib": 27764,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": true,
+      "version_ms": 68.716,
+      "process_ms": 84.004,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.065,
+      "construction_ms": 3.061,
+      "composition_ms": 1.442,
+      "traversal_ms": 0.009,
+      "process_peak_rss_kib": 27828,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": true,
+      "version_ms": 68.831,
+      "process_ms": 80.476,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.057,
+      "construction_ms": 2.955,
+      "composition_ms": 1.481,
+      "traversal_ms": 0.011,
+      "process_peak_rss_kib": 27776,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": false,
+      "version_ms": 68.831,
+      "process_ms": 79.312,
+      "bytes": 14450,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.068,
+      "construction_ms": 2.68,
+      "composition_ms": 1.375,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27876,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": false,
+      "version_ms": 65.256,
+      "process_ms": 77.613,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.057,
+      "construction_ms": 3.157,
+      "composition_ms": 1.365,
+      "traversal_ms": 0.009,
+      "process_peak_rss_kib": 27768,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": true,
+      "version_ms": 65.256,
+      "process_ms": 77.13,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.056,
+      "construction_ms": 2.808,
+      "composition_ms": 1.466,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27732,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": true,
+      "version_ms": 66.268,
+      "process_ms": 82.192,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.058,
+      "construction_ms": 2.748,
+      "composition_ms": 2.192,
+      "traversal_ms": 0.014,
+      "process_peak_rss_kib": 27744,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": false,
+      "version_ms": 66.268,
+      "process_ms": 76.582,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.054,
+      "construction_ms": 2.813,
+      "composition_ms": 1.499,
+      "traversal_ms": 0.009,
+      "process_peak_rss_kib": 27904,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": false,
+      "version_ms": 66.644,
+      "process_ms": 77.567,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.057,
+      "construction_ms": 2.837,
+      "composition_ms": 1.379,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27972,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": true,
+      "version_ms": 66.644,
+      "process_ms": 78.613,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.057,
+      "construction_ms": 2.745,
+      "composition_ms": 1.448,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27764,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": true,
+      "version_ms": 68.071,
+      "process_ms": 81.696,
+      "bytes": 14450,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.058,
+      "construction_ms": 3.395,
+      "composition_ms": 1.539,
+      "traversal_ms": 0.01,
+      "process_peak_rss_kib": 27756,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": false,
+      "version_ms": 68.071,
+      "process_ms": 87.433,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.059,
+      "construction_ms": 4.935,
+      "composition_ms": 1.917,
+      "traversal_ms": 0.011,
+      "process_peak_rss_kib": 27908,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": false,
+      "version_ms": 72.924,
+      "process_ms": 79.092,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.075,
+      "construction_ms": 3.009,
+      "composition_ms": 1.502,
+      "traversal_ms": 0.009,
+      "process_peak_rss_kib": 27828,
+      "summaries_reused": 3
+    },
+    {
+      "fresh": true,
+      "version_ms": 72.924,
+      "process_ms": 80.479,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.06,
+      "construction_ms": 3.027,
+      "composition_ms": 1.528,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27760,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": true,
+      "version_ms": 70.064,
+      "process_ms": 83.827,
+      "bytes": 14450,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.065,
+      "construction_ms": 2.923,
+      "composition_ms": 1.35,
+      "traversal_ms": 0.008,
+      "process_peak_rss_kib": 27788,
+      "summaries_reused": 0
+    },
+    {
+      "fresh": false,
+      "version_ms": 70.064,
+      "process_ms": 80.164,
+      "bytes": 14451,
+      "rows_bytes": 6817,
+      "encode_rows_ms": 0.058,
+      "construction_ms": 3.287,
+      "composition_ms": 1.373,
+      "traversal_ms": 0.009,
+      "process_peak_rss_kib": 27876,
+      "summaries_reused": 3
+    }
+  ],
+  "edit_to_answer_ms": 257.276,
+  "update_ms": 101.728,
+  "reused_after_edit": 2,
+  "clean_equal": true,
+  "state_bytes": 705249,
+  "cache_bytes": 83443
+}

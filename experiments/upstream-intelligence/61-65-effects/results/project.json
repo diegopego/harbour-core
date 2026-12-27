@@ -31,7 +31,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+          "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -49,7 +49,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+          "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -60,11 +60,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+      "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
       "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 20.821,
-      "build_ms": 303.068,
+      "verify_compose_ms": 26.816,
+      "build_ms": 315.018,
       "compiled": [
         "main",
         "middle",
@@ -79,9 +79,27 @@
       },
       "clean_equal": true,
       "recipe": "9538eea92f1746673dd18ced767756f8980c0469bd14a33206b1183809ea0379",
-      "clean_ms": 302.27,
+      "clean_ms": 306.582,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 1,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 0
+      },
       "session": {
-        "session": "c9220d5844c0470883179b679c3aafc1",
+        "session": "54c6d49259d8409f9ea06a87f6d92874",
         "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
         "observed": [
           "22"
@@ -100,7 +118,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+          "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -118,7 +136,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+          "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -129,11 +147,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "bce592b3c76515e5735c214d1bb8392fb55847ac1346cf632f1370e20bb9a9cf",
+      "build": "ec5122fe2decaa4724fca94068e0a19182c02970202a8e3f1d57851a08b0d884",
       "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 23.241,
-      "build_ms": 4.405,
+      "verify_compose_ms": 20.149,
+      "build_ms": 3.908,
       "compiled": [],
       "facts": {
         "main": "d38bd342a040bbaba9923f517c20d568bf1938ad092d4a23d87cdad3882cf690",
@@ -143,7 +161,25 @@
       },
       "clean_equal": true,
       "recipe": "9538eea92f1746673dd18ced767756f8980c0469bd14a33206b1183809ea0379",
-      "clean_ms": 291.644
+      "clean_ms": 299.407,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 1,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 3
+      }
     },
     "same_effect": {
       "provider": "leaf",
@@ -157,7 +193,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "0c4b3ef06b94b10e1fd89c60fab9e2b8820ee98c161b9f9d30f5b4bdcc4a5367",
+          "build": "e10ab8b25dcfa24f6031e61ed2c5f5a0346bf9dbfa8688137c5da723a48ea507",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -175,7 +211,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "0c4b3ef06b94b10e1fd89c60fab9e2b8820ee98c161b9f9d30f5b4bdcc4a5367",
+          "build": "e10ab8b25dcfa24f6031e61ed2c5f5a0346bf9dbfa8688137c5da723a48ea507",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -186,11 +222,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "0c4b3ef06b94b10e1fd89c60fab9e2b8820ee98c161b9f9d30f5b4bdcc4a5367",
+      "build": "e10ab8b25dcfa24f6031e61ed2c5f5a0346bf9dbfa8688137c5da723a48ea507",
       "product": "a0f483f01b1bbf065cb9b0342f65671c61c692023c59eaec8499ffb4db8e084b",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 18.781,
-      "build_ms": 243.932,
+      "verify_compose_ms": 20.595,
+      "build_ms": 252.361,
       "compiled": [
         "leaf"
       ],
@@ -202,7 +238,32 @@
       },
       "clean_equal": true,
       "recipe": "9538eea92f1746673dd18ced767756f8980c0469bd14a33206b1183809ea0379",
-      "clean_ms": 297.952
+      "clean_ms": 313.965,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 3,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 2
+      },
+      "session": {
+        "session": "8d1abd0a8a5b432985eb89221f5658cc",
+        "product": "a0f483f01b1bbf065cb9b0342f65671c61c692023c59eaec8499ffb4db8e084b",
+        "observed": [
+          "23"
+        ]
+      }
     },
     "changed_effect": {
       "provider": "leaf",
@@ -223,7 +284,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "da686c0a25e90fbc83e374ce3f0ed854000d8027bfe2dcb94851119d73e45bd0",
+          "build": "dafdd715a8a2dd8828beebd86b2ad0e7eedd7bb2e33e431442db4c56a9eeb340",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -241,22 +302,22 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "da686c0a25e90fbc83e374ce3f0ed854000d8027bfe2dcb94851119d73e45bd0",
+          "build": "dafdd715a8a2dd8828beebd86b2ad0e7eedd7bb2e33e431442db4c56a9eeb340",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
           "relocation": 48,
           "final_slot": 1290448,
           "provider": "leaf.o",
-          "address": 62448,
+          "address": 62480,
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "da686c0a25e90fbc83e374ce3f0ed854000d8027bfe2dcb94851119d73e45bd0",
-      "product": "a0f483f01b1bbf065cb9b0342f65671c61c692023c59eaec8499ffb4db8e084b",
+      "build": "dafdd715a8a2dd8828beebd86b2ad0e7eedd7bb2e33e431442db4c56a9eeb340",
+      "product": "ae9e88aefa6de5ff9cdbd38ecd2c8cf0ad42449c46b64d4ee7ec9c520ae3b01a",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 19.683,
-      "build_ms": 118.554,
+      "verify_compose_ms": 24.741,
+      "build_ms": 273.047,
       "compiled": [
         "leaf"
       ],
@@ -268,7 +329,32 @@
       },
       "clean_equal": true,
       "recipe": "9538eea92f1746673dd18ced767756f8980c0469bd14a33206b1183809ea0379",
-      "clean_ms": 294.942
+      "clean_ms": 358.854,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 4,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 2
+      },
+      "session": {
+        "session": "a320d875fe764f008c168a4889ba7a31",
+        "product": "ae9e88aefa6de5ff9cdbd38ecd2c8cf0ad42449c46b64d4ee7ec9c520ae3b01a",
+        "observed": [
+          "24"
+        ]
+      }
     },
     "transitive": {
       "provider": "leaf",
@@ -289,7 +375,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "e01c2bc16ead1aa3316c1453b4030fd599398d4faf45d4aa95a7f0f8496f5978",
+          "build": "563b8bf164f23d94ed743d079ff62e2be6db80fecf98e9d08b97d00894610fb8",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -307,7 +393,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "e01c2bc16ead1aa3316c1453b4030fd599398d4faf45d4aa95a7f0f8496f5978",
+          "build": "563b8bf164f23d94ed743d079ff62e2be6db80fecf98e9d08b97d00894610fb8",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -318,11 +404,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "e01c2bc16ead1aa3316c1453b4030fd599398d4faf45d4aa95a7f0f8496f5978",
-      "product": "b514023acc62040164f7976652c70653b2a67252eb4e8868cc45cc9e502a7cdf",
+      "build": "563b8bf164f23d94ed743d079ff62e2be6db80fecf98e9d08b97d00894610fb8",
+      "product": "b10403bcc7ad3b313009dab285f9bce98cdb85a1fd2b72e3fdc915fd2b425207",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 19.248,
-      "build_ms": 295.024,
+      "verify_compose_ms": 24.17,
+      "build_ms": 316.896,
       "compiled": [
         "main",
         "middle",
@@ -337,7 +423,25 @@
       },
       "clean_equal": true,
       "recipe": "b07b7d38a76f63f3cbd0606612494b2fbd6295ddffac492af96d5a03373232f0",
-      "clean_ms": 295.443
+      "clean_ms": 322.603,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 5,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 3
+      }
     },
     "profile": {
       "provider": "leaf",
@@ -358,7 +462,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "0e6c99b2b589bffeffe94c69df082fcaff59eb53aa49a3a30fa07ee2dbd4acb0",
+          "build": "e8b920eb078570874c0d17ad2a622198e6b75be4120137e23b515709899fdb82",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -376,7 +480,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "0e6c99b2b589bffeffe94c69df082fcaff59eb53aa49a3a30fa07ee2dbd4acb0",
+          "build": "e8b920eb078570874c0d17ad2a622198e6b75be4120137e23b515709899fdb82",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -387,11 +491,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "0e6c99b2b589bffeffe94c69df082fcaff59eb53aa49a3a30fa07ee2dbd4acb0",
-      "product": "fbfb6d423c1b7aba4223731fa4e311227fd83c2d5739e784bdc8886650953943",
+      "build": "e8b920eb078570874c0d17ad2a622198e6b75be4120137e23b515709899fdb82",
+      "product": "1972477328125c2c4b1d72fe9b2183b13535babd88a363772cbc611aee60d8af",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 19.195,
-      "build_ms": 293.629,
+      "verify_compose_ms": 20.791,
+      "build_ms": 302.354,
       "compiled": [
         "main",
         "middle",
@@ -406,13 +510,31 @@
       },
       "clean_equal": true,
       "recipe": "b170b20e6b5fca141cb3e75a8e480cdd4ecd4985c55df3a8ca586706848c235c",
-      "clean_ms": 289.145
+      "clean_ms": 309.515,
+      "differential": {
+        "profile": "alternate-leaf",
+        "snapshot": 6,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 0
+      }
     },
     "removed": {
       "current": false,
       "first_missing": "HB_FUN_MYFUNC1",
       "clean_failure": true,
-      "historical": "0e6c99b2b589bffeffe94c69df082fcaff59eb53aa49a3a30fa07ee2dbd4acb0"
+      "historical": "e8b920eb078570874c0d17ad2a622198e6b75be4120137e23b515709899fdb82"
     },
     "replacement": {
       "provider": "alternate",
@@ -426,7 +548,7 @@
           "target": "MYFUNC:0",
           "static": false,
           "local": false,
-          "build": "28647f29df7f9dc1feee2f2148ec3c88ce236136b393864ceaa957c42201de8a",
+          "build": "a13c7c5c776cb81e3616aff04d27c5a905e8116eae816bc756d46653c10b49f6",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "main.o",
@@ -444,7 +566,7 @@
           "target": "MYFUNC1:0",
           "static": false,
           "local": false,
-          "build": "28647f29df7f9dc1feee2f2148ec3c88ce236136b393864ceaa957c42201de8a",
+          "build": "a13c7c5c776cb81e3616aff04d27c5a905e8116eae816bc756d46653c10b49f6",
           "state": "build_selected",
           "section": ".data.rel",
           "object": "middle.o",
@@ -455,11 +577,11 @@
           "symbol": "HB_FUN_MYFUNC1"
         }
       ],
-      "build": "28647f29df7f9dc1feee2f2148ec3c88ce236136b393864ceaa957c42201de8a",
+      "build": "a13c7c5c776cb81e3616aff04d27c5a905e8116eae816bc756d46653c10b49f6",
       "product": "b71660c4de16c8115dc86d68fd729a92f774b0d4d4fbc169ef2a041b8d41a098",
       "coverage": "direct_POPSTATIC_only",
-      "verify_compose_ms": 18.842,
-      "build_ms": 289.584,
+      "verify_compose_ms": 19.712,
+      "build_ms": 307.092,
       "compiled": [
         "main",
         "middle",
@@ -474,7 +596,32 @@
       },
       "clean_equal": true,
       "recipe": "7978e30d9b6f6db51047fecc322999779cf2bc964f89b8bf0569b344b08b87d4",
-      "clean_ms": 286.908
+      "clean_ms": 308.741,
+      "differential": {
+        "profile": "alternate-alternate",
+        "snapshot": 7,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 2
+      },
+      "session": {
+        "session": "0dac0312475745208a9e5650b7838cfa",
+        "product": "b71660c4de16c8115dc86d68fd729a92f774b0d4d4fbc169ef2a041b8d41a098",
+        "observed": [
+          "25"
+        ]
+      }
     }
   }
 }

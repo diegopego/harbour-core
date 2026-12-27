@@ -49,3 +49,13 @@ processos, com tamanho de página 1 no cliente. [Fonte completa](client.prg)
 
 O mesmo código-fonte também implementa as consultas reversa e direta do
 Ciclo 8. [Comandos, snapshots e interpretação](../56-60-values/HARBOUR.md)
+
+## Efeitos pelo mesmo cliente
+
+Compile [client.prg](client.prg) e prepare o perfil fx conforme o [roteiro com seis exemplos](../61-65-effects/USAGE.md). A chamada abaixo usa o protocolo hbci.effects versão 1 e agrega páginas de duas linhas.
+
+```bash
+"$area/client" "$cli" "$project" "$state" fx effects Main 4 write "" 2
+```
+
+Para as outras perguntas troque Main e write por Change e argument, Shared e alias, Counter e escape, Scopes e external ou FlowUnknown e unknown. Confira os destinos e os limites das hipóteses antes de usar as respostas.

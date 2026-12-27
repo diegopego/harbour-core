@@ -2,7 +2,7 @@
 
 PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cValue, cHistory, cLimit )
    LOCAL aPrefix, aQuery, hPage, hEdge
-   LOCAL lValue, cSchema, hResult
+   LOCAL lValue, cSchema, hResult, lEffects := cDirection == "effects"
    LOCAL nOffset := 0, nSnapshot := NIL, aRecords := {}, cError
 
    IF PCount() < 6 .OR. Empty( cName )
@@ -15,6 +15,13 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
    aPrefix := { cCLI, "--project=" + cProject, "--state-dir=" + cState, "--profile=" + cProfile }
    aQuery := { iif( lValue, "value-flow", "call-graph" ), "--direction=" + cDirection, ;
       "--name=" + cName, "--depth=" + cDepth, "--details", "--limit=" + cLimit }
+   IF lEffects
+      cSchema := "hbci.effects"
+      aQuery := { "effects", "--name=" + cName, "--limit=" + cLimit }
+      IF ! Empty( cValue )
+         AAdd( aQuery, "--effect=" + cValue )
+      ENDIF
+   ENDIF
    IF lValue .AND. ! Empty( cValue )
       AAdd( aQuery, "--value=" + cValue )
    ENDIF
@@ -55,7 +62,7 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
       nOffset := hPage[ "next_offset" ]
    ENDDO
    hResult := { "snapshot" => nSnapshot, "truncated" => hPage[ "truncated" ], "rows" => aRecords }
-   IF lValue
+   IF lValue .OR. lEffects
       hResult[ "schema" ] := cSchema
       hResult[ "version" ] := hPage[ "version" ]
       hResult[ "state" ] := hPage[ "state" ]

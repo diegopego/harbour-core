@@ -33,6 +33,7 @@ HELP = {
     "variables": "Consultar declarações e decisões não lexicais do compilador",
     "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
+    "effects": "Consultar leituras, escritas, aliases, escapes e lacunas",
     "value-flow": "Consultar origens e consumidores de valores",
     "call-graph": "Explorar chamadores, chamados e impacto potencial",
     "path": "Percorrer evidências por posição ou identidade",
@@ -116,7 +117,7 @@ def parser():
         command.add_argument("--snapshot", type=int, help="snapshot histórico explícito")
         command.add_argument("--expect-snapshot", type=int, help="exigir snapshot atual na paginação")
         command.add_argument("--build", help="contexto de link observado neste snapshot")
-        if action not in ("call-graph", "value-flow"):
+        if action not in ("call-graph", "value-flow", "effects"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
         if action in ("definition", "references", "path"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
@@ -136,6 +137,12 @@ def parser():
             command.add_argument("--call-depth", type=int, default=4)
             command.add_argument("--depth", type=int, default=32)
             command.add_argument("--edge-budget", type=int, default=10000)
+        if action == "effects":
+            command.add_argument("--call-depth", type=int, default=4)
+            command.add_argument("--effect", choices=("read", "write", "argument", "alias", "escape",
+                                 "external", "unknown", "capture", "create", "pass", "store", "invoke", "call"))
+            command.add_argument("--variable", help="filtrar pelo nome local ou destino")
+            command.add_argument("--fresh", action="store_true", help="recalcular sem cache de resumos")
         if action == "messages":
             command.add_argument("--candidate-offset", type=int, default=0)
             command.add_argument("--candidate-limit", type=int, default=25)
@@ -457,10 +464,11 @@ def run(args):
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
         if action in ("definition", "references", "path"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
-        if action in ("call-graph", "value-flow"):
+        if action in ("call-graph", "value-flow", "effects"):
             require(bool(args.name) != bool(args.identity), "use --name ou --id")
+        if action in ("call-graph", "value-flow"):
             require(1 <= args.depth <= 64 and 1 <= args.edge_budget <= 100000, "limites do grafo inválidos")
-        if action == "value-flow":
+        if action in ("value-flow", "effects"):
             require(0 <= args.call_depth <= 8, "limite de contexto inválido")
         if not (area / "index.sqlite").exists():
             return dict(project=str(root), profile=view, state="unknown", coverage="partial", rows=[],
@@ -480,6 +488,8 @@ def main():
         result = run(args)
         if args.action == "call-graph":
             result = {"schema": "hbci.call-graph", "version": 1, **result}
+        if args.action == "effects":
+            result = {"schema": "hbci.effects", "version": 1, **result}
         if args.action == "value-flow":
             result = {"schema": "hbci.value-flow", "version": 1, **result}
         if args.action == "path":

@@ -8,7 +8,7 @@ import project
 from live import digest, milliseconds
 
 
-def summarize(frame):
+def summarize(frame, *, weak_formals=False):
     """Join finite sets of definitions at each instruction and stack position."""
     code = {row[0]: row for row in frame["instructions"]}
     nodes, edges, calls, returns, gaps = {}, set(), {}, set(), set()
@@ -69,6 +69,10 @@ def summarize(frame):
         facts = dict(offset=offset, opcode=opcode, emitted_line=lines[offset])
         needed = {"binary": 2, "unary": 1, "write": 1, "discard": 1, "function_ref": 1,
                   "duplicate": 1, "branch": 1, "return": 1, "dynamic_write": 1}.get(operation, 0)
+        if operation in ("array", "hash"):
+            needed = operand * (2 if operation == "hash" else 1)
+        elif operation in ("element", "mutate", "static_write"):
+            needed = {"element": 2, "mutate": 3, "static_write": 1}[operation]
         if operation in ("call", "procedure", "send"):
             needed = operand + 2
         if needed > len(stack):
@@ -92,7 +96,12 @@ def summarize(frame):
             if operation == "write":
                 link(inputs[0], key)
             if operation in ("write", "update", "update_push"):
-                local[operand] = frozenset([key])
+                if weak_formals and operand <= frame["formals"]:
+                    # Other formals may point at the same caller cell.
+                    for slot in range(1, frame["formals"] + 1):
+                        local[slot] = local[slot] | frozenset([key])
+                else:
+                    local[operand] = frozenset([key])
             if operation in ("read", "reference", "update_push"):
                 stack.append(frozenset([key]))
         elif operation in ("binary", "unary", "function_ref", "discard", "return", "branch"):
@@ -131,6 +140,18 @@ def summarize(frame):
                 stack.pop()
                 result = frozenset([key])
                 end = code[end][1]
+        elif operation in ("array", "hash", "element", "mutate", "static_read", "static_write"):
+            node(key, operation, operand=operand, **facts)
+            for index, values in enumerate(inputs):
+                relation = "data"
+                if operation in ("element", "mutate"):
+                    roles = ("stored", "container", "index")
+                    relation = roles[index - needed]
+                elif operation in ("array", "hash"):
+                    relation = "member"
+                link(values, key, relation)
+            if operation not in ("mutate", "static_write"):
+                stack.append(frozenset([key]))
         elif operation == "duplicate":
             stack.extend((inputs[0], inputs[0]))
         elif operation == "jump":
@@ -179,6 +200,8 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
                     build_selections[emission["id"]] = target
         call_graph_ms = milliseconds(graph_started)
 
+    effects = args.action == "effects"
+    hits = []
     summary_cache, loaded = {}, {}
     nodes, links, gap_ids = {}, [], []
     contexts, pending = {}, deque([(roots[0], ())])
@@ -195,7 +218,11 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
         if frame is None:
             return None, evidence
         if identity not in summary_cache:
-            summary_cache[identity] = summarize(frame)
+            if effects:
+                from effects import local_summary
+                summary_cache[identity] = local_summary(args, frame, identity, row["recipe"], hits, summarize)
+            else:
+                summary_cache[identity] = summarize(frame)
         return frame, evidence
 
     def prefix(identity, context):
@@ -272,6 +299,8 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
                         state = "external_ambiguous" if candidates else "external_provider"
                 else:
                     state = "native_or_dynamic_provider"
+            if effects:
+                nodes[call].update(resolution=state, target=target)
             if target not in catalog or len(context) == args.call_depth or len(contexts) + len(pending) >= 256:
                 reason = ("context_budget" if target in catalog else state)
                 gap = add_gap(call, reason, **facts)
@@ -292,6 +321,8 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
             child = (*context, f"{row['generation']}-{row['identity']}-{key}")
             child_base = prefix(target, child)
             pending.append((target, child))
+            if effects:
+                nodes[call]["child"] = child_base
             for index in range(callee["formals"]):
                 if index < len(actuals):
                     actual = base + actuals[index]
@@ -308,6 +339,10 @@ def value_query(db, snapshot, ns, args, unit, members, answer):
                     connect(child_base + missing, call, "boundary", "unresolved")
     construction = milliseconds(started)
     started = perf_counter()
+    if effects:
+        from effects import project_effects
+        return project_effects(db, args, answer, roots[0], catalog, contexts, loaded, nodes, links,
+                               hits, construction, call_graph_ms)
     root = args.value
     if root and root not in nodes:
         return dict(answer, state="unknown_value", entry=roots[0])

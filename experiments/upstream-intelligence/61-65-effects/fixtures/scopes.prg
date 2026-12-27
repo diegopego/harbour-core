@@ -37,12 +37,12 @@ STATIC FUNCTION Ambiguous()
 
 STATIC FUNCTION Tick()
    STATIC n := 0
-   n := n + 1
+   n := NextTick( n )
    RETURN n
 
 STATIC FUNCTION PerThread()
    THREAD STATIC n := 0
-   n := n + 1
+   n := NextTick( n )
    RETURN n
 
 STATIC FUNCTION Switch9( move )
@@ -51,3 +51,6 @@ STATIC FUNCTION Switch9( move )
    now := Select()
    dbSelectArea( old )
    RETURN now
+
+STATIC FUNCTION NextTick( n )
+   RETURN n + 1
