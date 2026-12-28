@@ -25,6 +25,12 @@ N2_FIRST="$first" N2_LAB="$lab" bash "$area/baseline.sh" "${1:-894702}" \
   > "$area/baseline.jsonl"
 python3 -B "$tool/install.py" install --prefix "$area/current" --compiler-source "$root" \
   > "$area/install.json"
+python3 -B "$lab/../80a-80e-authority/test_origin.py" "$area/authority" "$area/current" \
+  > "$area/authority.json"
+parity=$(mktemp -d /tmp/hb-up19.XXXXXXXX)
+printf 'Artefatos de paridade: %s\n' "$parity"
+python3 -B "$lab/../80a-80e-authority/parity.py" "$area/current" "$parity" \
+  > "$area/parity.json"
 mkdir "$area/probe"
 python3 -B "$lab/probe.py" "$area/probe" "$area/current" > "$area/probe.json"
 for unit in src/rtl/alert.prg src/rtl/adir.prg; do
@@ -33,6 +39,8 @@ for unit in src/rtl/alert.prg src/rtl/adir.prg; do
   before=$(git hash-object "$unit")
   "${cli[@]}" init --file "$unit" -I "$root/include" > "$area/$profile.init.json"
   "${cli[@]}" index --details > "$area/$profile.index.json"
+  python3 -B -c 'import json, sys; assert json.load(sys.stdin)["summary"]["accepted"] == 1' \
+    < "$area/$profile.index.json"
   test "$before" = "$(git hash-object "$unit")"
 done
 
@@ -58,4 +66,14 @@ for test in regression runtime_link; do
   printf '%s ABI 10=%s ABI 11=%s\n' "$test" "$old_status" "$current_status"
   tail -n 5 "$area/$test-10.log"
   tail -n 5 "$area/$test-11.log"
+  test "$old_status" -eq 1 && test "$current_status" -eq 1 || exit 1
+  for abi in 10 11; do
+    if [[ $test == regression ]]; then
+      rg -q 'assert cli\("classes", "--unit", "src/rtl/tgetlist.prg"' "$area/$test-$abi.log"
+      rg -q '^AssertionError$' "$area/$test-$abi.log"
+    else
+      rg -q 'next_candidate_offset.*== 1' "$area/$test-$abi.log"
+      rg -q '^StopIteration$' "$area/$test-$abi.log"
+    fi
+  done
 done

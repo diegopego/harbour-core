@@ -30,6 +30,8 @@ do evento nativo devolveu `unknown` em índice limpo, distinta de
 em `unknown`. A adulteração de ID e ABI com checksum recalculado foi
 recusada. Reproduzidos cliente Harbour, HBP, Core sem execução e
 isolamento das matrizes históricas no ensaio de aceitação.
+O adaptador ABI 11 confirmou paridade e projeção léxica em 18/18
+receitas históricas, incluindo os dois casos inválidos esperados.
 
 Em `regression.py`, ABI 10 e 11 atingiram a mesma asserção da
 expectativa de `classes` para `src/rtl/tgetlist.prg`
@@ -37,7 +39,11 @@ expectativa de `classes` para `src/rtl/tgetlist.prg`
 atingiram `StopIteration` na linha 139, na busca de uma linha com
 paginação de candidatos de classe. São 2/2 falhas de expectativa
 herdada reobservadas em ambas as ABIs. As partes posteriores dessas
-suítes continuam sem resultado. Os testes preservam as asserções.
+suítes continuam sem resultado. Antes da primeira divergência, o
+índice confirmado em cada ABI continha 62/62 unidades M19, 112/112
+Core e 74/74 RTL. Os testes preservam as asserções. A verificação
+da autoridade instalada em ABI 11 recusou seis adulterações ou
+entradas fora do recorte e confirmou a ausência dos módulos retirados.
 
 ## Recompilação e alcance
 
