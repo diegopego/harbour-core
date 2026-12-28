@@ -176,7 +176,14 @@ verificação de retorno e origem PP completa. Manter anotações externas pende
 faltar identidade oficial. Qualquer integração de novos fatos no Core
 fica reservada a revisão de Diego. O Ciclo 15 permanece sem autorização.
 
-## Ciclo 15 · 91-95-contracts
+## Entrega nativa 1 · E1–E5
+
+Diego autorizou a consulta instalada de tipos explicitamente escritos em
+parâmetros formais e LOCAL, com evidência da decisão do compilador em
+programas inéditos. A sequência 91–95 fica suspensa. A entrega e os
+critérios de aceite estão na [especificação arquivada](experiments/upstream-intelligence/native-declarations/SPEC.md).
+
+## Ciclo 15 · 91-95-contracts (suspenso)
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
 
