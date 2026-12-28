@@ -128,6 +128,12 @@ Base 884e98b2fa134c1094012f6ac0f50d363fd51736. 80A inventário, 80B congelamento
 
 Encerrado com [aceite parcial](experiments/upstream-intelligence/80a-80e-authority/REPORT.md). Preservar consultas diretas, PP e sessões comprovadas. Bloquear expansão dependente de pilha, registro estático de classes, efeitos ou edição até fonte oficial e revisão de Diego. O controle executável é experiments/upstream-intelligence/80a-80e-authority/reproduce.sh check.
 
+## Ciclo 12C · 80f-80j-native-authority
+
+Base 8d92585d22999081a6802b18de97994b8ffa587b. [SPEC](experiments/upstream-intelligence/80f-80j-native-authority/SPEC.md) de Diego. 80F contratos de evidência, 80G pilha em VM privada, 80H cadeia entre funções, 80I registro de classes, 80J diferencial. Preservar ABI 10 e congelamento. Somente patches privados reversíveis para observar autoridades originais antes e depois de transformações.
+
+Bloqueios de 81–95 até revisão de Diego e fonte compartilhada demonstrada — propagação de confiança por efeitos, verificação de valores e retornos, inferência de caminhos ou garantias de despacho e qualquer edição dependente. Observação de sessão não habilita certificação estática. Nenhum desses lotes está autorizado.
+
 ## Ciclo 13 · 81-85-trust
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
