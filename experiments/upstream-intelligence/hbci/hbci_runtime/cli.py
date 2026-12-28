@@ -21,6 +21,7 @@ from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
+    "audit": "Auditar chamadas físicas por --unit e --name, resposta integral",
     "rename": "Propor renomeação por posição da declaração, sem escrever",
     "status": "Verificar atualidade, cobertura e recusas",
     "definition": "Consultar uma declaração ou o destino observado de uma ocorrência",
@@ -467,6 +468,10 @@ def run(args):
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
+        if action == "audit":
+            require(args.unit and args.name and args.name.isascii() and args.name.isidentifier()
+                    and not (args.identity or args.recipe or args.build or args.kind or args.offset or args.snapshot
+                             or args.limit != 25), "audit requer --unit e --name sem filtros ou paginação")
         if action == "rename":
             require(args.at and not (args.offset or args.unit or args.recipe or args.build or args.kind),
                     "use rename --at arquivo linha coluna --to destino sem filtros")
@@ -501,10 +506,15 @@ def main():
         result = run(args)
         if args.action == "call-graph":
             result = {"schema": "hbci.call-graph", "version": 1, **result}
+        if args.action == "audit":
+            result.update(schema="hbci.audit", version=1)
+            result.setdefault("gaps", ["profile.incomplete"])
         if args.action == "rename":
             result.update(schema="hbci.rename", version=1)
             if "decision" not in result:
-                result.update(decision="diagnostic", first_missing="Atualize o perfil e confira a receita e os arquivos.")
+                result.update(decision="diagnostic", rule="profile.incomplete", location=args.at,
+                              alternatives=[], evidence=result.get("diagnostics", []), action="Execute update.",
+                              first_missing="Atualize o perfil e confira a receita e os arquivos.")
         if args.action == "dispatch":
             result = {"schema": "hbci.dispatch", "version": 1, **result}
         if args.action == "effects":

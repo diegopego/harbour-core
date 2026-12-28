@@ -402,6 +402,9 @@ def query(area, root, view, config, args):
         if args.build_context:
             build = args.build_context
             answer["build"] = {key: build[key] for key in ("id", "state", "changed")}
+        if action == "audit":
+            from audit import collect
+            return collect(db, ns, picked, args, answer)
         if action == "rename":
             from rename import preview
             return preview(db, ns, root, metadata, args, answer)

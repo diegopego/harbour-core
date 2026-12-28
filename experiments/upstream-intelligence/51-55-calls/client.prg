@@ -15,6 +15,19 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
    aPrefix := { cCLI, "--project=" + cProject, "--state-dir=" + cState, "--profile=" + cProfile }
    aQuery := { iif( lValue, "value-flow", "call-graph" ), "--direction=" + cDirection, ;
       "--name=" + cName, "--depth=" + cDepth, "--details", "--limit=" + cLimit }
+   IF cDirection == "audit"
+      IF PCount() != 7
+         Fail( 2, "audit unit name" )
+      ENDIF
+      aQuery := { "audit", "--unit=" + cName, "--name=" + cDepth }
+      hPage := ReadPage( aPrefix, aQuery, 0, NIL, "hbci.audit" )
+      IF ! HB_ISARRAY( hb_HGetDef( hPage, "rows", NIL ) ) .OR. ;
+         ! HB_ISARRAY( hb_HGetDef( hPage, "gaps", NIL ) )
+         Fail( 5, "incomplete audit" )
+      ENDIF
+      OutStd( hb_jsonEncode( hPage ) + hb_eol() )
+      RETURN
+   ENDIF
    IF cDirection == "rename"
       IF PCount() != 9
          Fail( 2, "rename file line column replacement" )
