@@ -1,0 +1,181 @@
+{
+ "default": {
+  "core/reference/harbour": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.662,
+   "diagnostics": "",
+   "ppo": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "original": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.613,
+   "diagnostics": "",
+   "ppo": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "off": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 17.37,
+   "diagnostics": "",
+   "ppo": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "on": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.908,
+   "diagnostics": "",
+   "ppo": "53fa87be04bd62efe71b1202b2f48322d81b0bfec6f1672030cd593e602ed8c3",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c",
+   "events": [
+    "12C rewrite HBGETLIST_GETREADVAR 27 12 110",
+    "12C emit HBGETLIST_GETREADVAR 15 0"
+   ]
+  }
+ },
+ "declarations": {
+  "core/reference/harbour": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.164,
+   "diagnostics": "",
+   "ppo": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "original": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 15.873,
+   "diagnostics": "",
+   "ppo": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "off": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.404,
+   "diagnostics": "",
+   "ppo": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c"
+  },
+  "on": {
+   "source": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+   "code": 0,
+   "ms": 16.974,
+   "diagnostics": "",
+   "ppo": "ca850908731dd3ae7d49e5db7ff4894744ac6480f3ec2c94db333c908ffd1471",
+   "c": "041d36e6fe9046112fae9ce44a01531a5835441faef3ecab9f5dd8b0f5125d6c",
+   "events": [
+    "12C member HBGETLIST GETREADVAR 89",
+    "12C rewrite HBGETLIST_GETREADVAR 27 12 110",
+    "12C emit HBGETLIST_GETREADVAR 15 0"
+   ]
+  }
+ },
+ "classes": {
+  "core/reference/harbour": {
+   "source": "f3e4c788972dd1efc48da61cf4b787e7a05263b3dc678514e217b427510a0f1f",
+   "code": 0,
+   "ms": 2.25,
+   "diagnostics": "",
+   "ppo": "ae852561239cc0e758347d02e5c13015fb94c3e5c88ffb40810ca80f220f7998",
+   "c": "4ab4266e77afd4f3ce36db83b5e93d8292fc589dcc32180cecee05acce4d991f"
+  },
+  "original": {
+   "source": "f3e4c788972dd1efc48da61cf4b787e7a05263b3dc678514e217b427510a0f1f",
+   "code": 0,
+   "ms": 2.271,
+   "diagnostics": "",
+   "ppo": "ae852561239cc0e758347d02e5c13015fb94c3e5c88ffb40810ca80f220f7998",
+   "c": "4ab4266e77afd4f3ce36db83b5e93d8292fc589dcc32180cecee05acce4d991f"
+  },
+  "off": {
+   "source": "f3e4c788972dd1efc48da61cf4b787e7a05263b3dc678514e217b427510a0f1f",
+   "code": 0,
+   "ms": 2.269,
+   "diagnostics": "",
+   "ppo": "ae852561239cc0e758347d02e5c13015fb94c3e5c88ffb40810ca80f220f7998",
+   "c": "4ab4266e77afd4f3ce36db83b5e93d8292fc589dcc32180cecee05acce4d991f"
+  },
+  "on": {
+   "source": "f3e4c788972dd1efc48da61cf4b787e7a05263b3dc678514e217b427510a0f1f",
+   "code": 0,
+   "ms": 2.199,
+   "diagnostics": "",
+   "ppo": "ae852561239cc0e758347d02e5c13015fb94c3e5c88ffb40810ca80f220f7998",
+   "c": "4ab4266e77afd4f3ce36db83b5e93d8292fc589dcc32180cecee05acce4d991f",
+   "events": [
+    "12C member PARENT RESULT 7",
+    "12C member CHILD RESULT 12",
+    "12C emit CHILD_RESULT 18 0",
+    "12C emit RESULT 7 0"
+   ]
+  }
+ },
+ "invalid": {
+  "core/reference/harbour": {
+   "source": "f89aa7f988186f6beb91f1acd885446ee01eb0858fc6bfbaa674a2241762f318",
+   "code": 1,
+   "ms": 0.707,
+   "diagnostics": "\r1 error\n\nNo code generated.\n\r$TMP/broken.prg(1) Error E0020  Incomplete statement or unbalanced delimiters\n"
+  },
+  "original": {
+   "source": "f89aa7f988186f6beb91f1acd885446ee01eb0858fc6bfbaa674a2241762f318",
+   "code": 1,
+   "ms": 0.723,
+   "diagnostics": "\r1 error\n\nNo code generated.\n\r$TMP/broken.prg(1) Error E0020  Incomplete statement or unbalanced delimiters\n"
+  },
+  "off": {
+   "source": "f89aa7f988186f6beb91f1acd885446ee01eb0858fc6bfbaa674a2241762f318",
+   "code": 1,
+   "ms": 0.764,
+   "diagnostics": "\r1 error\n\nNo code generated.\n\r$TMP/broken.prg(1) Error E0020  Incomplete statement or unbalanced delimiters\n"
+  },
+  "on": {
+   "source": "f89aa7f988186f6beb91f1acd885446ee01eb0858fc6bfbaa674a2241762f318",
+   "code": 1,
+   "ms": 0.669,
+   "diagnostics": "\r1 error\n\nNo code generated.\n\r$TMP/broken.prg(1) Error E0020  Incomplete statement or unbalanced delimiters\n",
+   "events": []
+  }
+ },
+ "edit": {
+  "core/reference/harbour": {
+   "source": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "code": 0,
+   "ms": 0.884,
+   "diagnostics": "",
+   "ppo": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "c": "1e18c304d862358867e6782d01353822864ee0181eee3e60dcb9fdd9994123a8"
+  },
+  "original": {
+   "source": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "code": 0,
+   "ms": 0.787,
+   "diagnostics": "",
+   "ppo": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "c": "1e18c304d862358867e6782d01353822864ee0181eee3e60dcb9fdd9994123a8"
+  },
+  "off": {
+   "source": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "code": 0,
+   "ms": 0.731,
+   "diagnostics": "",
+   "ppo": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "c": "1e18c304d862358867e6782d01353822864ee0181eee3e60dcb9fdd9994123a8"
+  },
+  "on": {
+   "source": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "code": 0,
+   "ms": 0.797,
+   "diagnostics": "",
+   "ppo": "10843df99165ea4637a77880e9948f6fade14fee7b36afc6e8de1edd40e6afc7",
+   "c": "1e18c304d862358867e6782d01353822864ee0181eee3e60dcb9fdd9994123a8",
+   "events": []
+  }
+ }
+}

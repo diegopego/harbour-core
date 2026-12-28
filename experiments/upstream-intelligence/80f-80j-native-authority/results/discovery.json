@@ -1,0 +1,32 @@
+{
+ "rows": [
+  [
+   301,
+   "MERGE"
+  ],
+  [
+   318,
+   "GENHBL"
+  ],
+  [
+   337,
+   "AUTOTRANS"
+  ]
+ ],
+ "gaps": [
+  "authority.stack",
+  "coverage.position",
+  "incomplete_origins",
+  "pp_calls"
+ ],
+ "cost": [
+  [
+   77.239,
+   3119
+  ],
+  [
+   152.159,
+   3119
+  ]
+ ]
+}

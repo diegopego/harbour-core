@@ -126,13 +126,15 @@ Reservar apresentação hierárquica e diagnósticos de ambiguidades das propost
 
 Base 884e98b2fa134c1094012f6ac0f50d363fd51736. 80A inventário, 80B congelamento, 80C autoridade nativa, 80D retirada operacional, 80E validação diferencial e destino por consumidor. Ver SPEC arquivada. Prevalece a decisão permanente de Diego sobre a continuidade de A. Ao fim de 80E, réplicas herdadas somente em reprodução histórica.
 
-Encerrado com [aceite parcial](experiments/upstream-intelligence/80a-80e-authority/REPORT.md). Preservar consultas diretas, PP e sessões comprovadas. Bloquear expansão dependente de pilha, registro estático de classes, efeitos ou edição até fonte oficial e revisão de Diego. O controle executável é experiments/upstream-intelligence/80a-80e-authority/reproduce.sh check.
+Encerrado com [aceite parcial](experiments/upstream-intelligence/80a-80e-authority/REPORT.md). Preservar consultas diretas, PP e sessões comprovadas. Bloquear expansão dependente de pilha, registro estático de classes, efeitos ou edição até fonte oficial e revisão de Diego. Para a montagem histórica da SPEC, use o lançador do ciclo 12C.
 
 ## Ciclo 12C · 80f-80j-native-authority
 
 Base 8d92585d22999081a6802b18de97994b8ffa587b. [SPEC](experiments/upstream-intelligence/80f-80j-native-authority/SPEC.md) de Diego. 80F contratos de evidência, 80G pilha em VM privada, 80H cadeia entre funções, 80I registro de classes, 80J diferencial. Preservar ABI 10 e congelamento. Somente patches privados reversíveis para observar autoridades originais antes e depois de transformações.
 
 Bloqueios de 81–95 até revisão de Diego e fonte compartilhada demonstrada — propagação de confiança por efeitos, verificação de valores e retornos, inferência de caminhos ou garantias de despacho e qualquer edição dependente. Observação de sessão não habilita certificação estática. Nenhum desses lotes está autorizado.
+
+Encerrado em 80J com [aceite parcial e limites por etapa](experiments/upstream-intelligence/80f-80j-native-authority/REPORT.md). Preservar ABI 10. A declaração em -w3 não resolve o registro de GetReadVar. A cadeia gc0 demonstrada em sessão não autoriza propagação estática. Controle vigente com experiments/upstream-intelligence/80f-80j-native-authority/reproduce.sh check. Sem autorização para 81.
 
 ## Ciclo 13 · 81-85-trust
 

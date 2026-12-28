@@ -1,5 +1,11 @@
 # Consultas de manutenção em Harbour
 
+## 80J · ABI 10
+
+`"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg hb_FNameExtSetDef`
+
+[Preparação, exemplo testado, resultado e custo](../80f-80j-native-authority/USAGE.md). A consulta é estática e parcial. A VM privada e a coleta de declarações não integram a instalação. Permanecem bloqueados registro de classes, fluxo, efeitos e edição.
+
 O cliente experimental Linux usa `hb_processRun()` de Harbour Core.
 A chamada captura stdout, stderr e código de saída em separado.
 O decodificador `hb_jsonDecode()` retorna o objeto e o número de

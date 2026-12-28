@@ -1,5 +1,11 @@
 # Usando HBCI com Codex
 
+## 80J · ABI 10
+
+No perfil intl, quais rotinas do utilitário contêm chamadas físicas a hb_FNameExtSetDef? Cite linhas e limites da cobertura sem executar o programa.
+
+[Preparação, exemplo testado, resultado e custo](../80f-80j-native-authority/USAGE.md). A consulta é estática e parcial. A VM privada e a coleta de declarações não integram a instalação. Permanecem bloqueados registro de classes, fluxo, efeitos e edição.
+
 ## Vigente após 80E
 
 Pergunta para Codex — No perfil intl, em quais linhas e rotinas o compilador observou chamadas físicas de Len em hbi18n.prg? Registre limites de cobertura sem executar o aplicativo.

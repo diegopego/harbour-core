@@ -42,12 +42,17 @@ def trial(mode, files, gc):
     result = compile_c(mode, files, gc)
     product = work/'sample'
     start = perf_counter()
-    p = subprocess.run([root/'bin/linux/gcc/hbmk2', *[n+'.c' for n in files],area/('on.o' if mode == 'mutant' else mode+'.o'),
-                        '-gtcgi','-quiet','-q0','-main=MAIN','-osample','-ldflag=-no-pie','-map'],
-                       cwd=work, capture_output=True, text=True)
+    link = [root/'bin/linux/gcc/hbmk2', *[n+'.c' for n in files],area/('on.o' if mode == 'mutant' else mode+'.o'),
+                        '-gtcgi','-quiet','-q0','-main=MAIN','-osample','-ldflag=-no-pie','-map','-workdir='+str(work/'obj')]
+    p = subprocess.run([*link,'-rebuild'],cwd=work,capture_output=True,text=True)
     assert not p.returncode, p.stderr
     result.update(link_ms=elapsed(start), link_diagnostics=p.stdout+p.stderr,
                   executable_bytes=product.stat().st_size, map=digest(work/'sample.map'))
+    cold_hash = digest(product)
+    start = perf_counter()
+    subprocess.run([*link,'-inc'],cwd=work,capture_output=True,check=True)
+    result['incremental_link_ms'] = elapsed(start)
+    assert digest(product) == cold_hash
     subprocess.run(["objcopy","--strip-debug",product,work/"stripped"],check=True)
     result["stripped"] = digest(work/"stripped")
     start = perf_counter()
@@ -64,17 +69,32 @@ def trial(mode, files, gc):
         assert meta['stdout'].split() == '1 2 22 2 9 0 3 3 4 3 9caught 17'.split()
         if rows and gc == 0:
             result.update(chain.check(rows,product))
-            for missing in ('read','move','write'):
-                partial = [r for r in rows if r[2] != missing]
+            # Retain the original sequence numbers, exercise coverage separately
+            # from stream integrity. A changed storage identity must also fail.
+            main, = [f for f,info in result['frames'].items() if info[0] == 'MAIN']
+            for missing in ('wrong_storage','read','move','write'):
+                partial = list(rows)
+                for i,(n,frame,tag,args) in enumerate(rows):
+                    if frame != main:
+                        continue
+                    if missing == 'wrong_storage' and tag == 'read':
+                        partial[i] = (n,frame,tag,[*args[:-1],'unrelated'])
+                        break
+                    if tag == missing:
+                        del partial[i]
+                        break
                 try:
                     chain.check(partial,product)
-                except (ValueError,IndexError,AssertionError):
-                    continue
-                raise AssertionError(missing)
+                except ValueError:
+                    result['rejected'].append(missing if missing == 'wrong_storage' else 'missing_'+missing)
+                else:
+                    raise AssertionError(missing)
     return result
 
 
-out = dict(patch=digest(lab/'native.patch'), sources={p.name:digest(p) for p in work.glob('*.prg')})
+manifest = json.loads((area/'core/build.json').read_text())
+out = dict(core=manifest['base'], tools=manifest['tools'], reference=manifest['binaries']['reference']['sha256'],
+           patch=digest(lab/'native.patch'), sources={p.name:digest(p) for p in work.glob('*.prg')})
 modes = ['original','off','on']
 out['build'] = {m:[digest(area/m),digest(area/(m+'.o'))] for m in modes}
 assert out["build"]["original"] == out["build"]["off"]
@@ -88,6 +108,7 @@ for key, files, gc in [('split',sources,0), ('single',['single'],0), ('realC',so
         assert group['original'][field] == group['off'][field] == group['on'][field], field
     ref = compile_c('core/reference/harbour',files,gc)
     assert ref['c'] == group['original']['c'] and ref['diagnostics'] == group['original']['diagnostics']
+    assert group['original']['product'] == group['off']['product']
     assert group['original']['stripped'] == group['off']['stripped']
     assert group['on']['compiler_events'] and not group['off']['compiler_events']
 mutant = out['mutant'] = trial('mutant',sources,0)

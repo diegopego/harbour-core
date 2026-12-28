@@ -29,7 +29,11 @@ def check(rows, product):
     alt, = [f for f in calls('MYFUNC1') if frames[f][0] == main]
     assert not calls('UNSEEN') and not events(alt,'plus') and events(alt,'move')
     assert [frames[f][3] for f in calls('COUNTARGS')] == ['0','3','3']
-    assert calls('BAD')
+    bad, = calls('BAD')
+    blocks = [f for f,a in frames.items() if a[4] == 'EVAL']
+    assert any(events(f,'plus') for f in blocks)
+    assert any(frames[f][0] == bad for f in blocks)
+    assert not events(bad,'plus') and any(a[2] != '0' for a in events(bad,'after'))
     for f in calls('CHANGE'):
         a,b = events(f,'read')
         x,y = events(f,'write')
@@ -38,8 +42,9 @@ def check(rows, product):
 
     def assignment(f, index):
         local, = [a for a in events(f,'local') if a[0] == index]
-        write, = [a for a in events(f,'write') if a[:2] == local[1:]]
-        return write
+        matches = [a for a in events(f,'write') if a[:2] == local[1:]]
+        require(len(matches) == 1)
+        return matches[0]
 
     b, coincident = assignment(main,'1'), assignment(main,'3')
     assert b[1] != coincident[1] and b[2] == coincident[2] == '1'
@@ -52,6 +57,7 @@ def check(rows, product):
         # enclosing operation and a single copy at the tested source line.
         entry, = [n for n,f,k,_ in rows if f == callee and k == 'enter']
         prior = [(n,a) for n,f,k,a in rows if f == caller and k == 'read' and n < entry]
+        require(prior)
         n, read = prior[-1]
         require(read in reads and read[3] in args & targets)
         require([k for i,_,k,_ in rows if n < i < entry] == ['after','before'])
@@ -83,9 +89,13 @@ def check(rows, product):
     x, a, total = assignment(middle,'2'), assignment(main,'2'), assignment(main,'4')
     def returned(child, parent, source, dest):
         leave, = [n for n,f,k,_ in rows if f == child and k == 'leave']
-        _,f,k,push = rows[leave]
+        next_rows = [r for r in rows if r[0] == leave+1]
+        require(len(next_rows) == 1)
+        _,f,k,push = next_rows[0]
         require(f == parent and k == 'move' and push[1] == dest)
         require([source,push[0]] in events(child,'move'))
+        writes = [n for n,f,k,a in rows if f == parent and k == 'write' and a[0] == dest and n > leave]
+        require(writes and [k for n,_,k,_ in rows if leave+1 < n < writes[0]] == ['after','before','local'])
     returned(leaf,middle,plus[2],x[0])
     rx, = [r for r in events(middle,'read') if r[1] == r[2] == x[1]]
     returned(middle,main,rx[3],a[0])
@@ -100,13 +110,15 @@ def check(rows, product):
     ids = {}
     def label(v):
         return ids.setdefault(v, 'i'+str(len(ids))) if v.startswith('0x') else v
-    focus = {main,middle,leaf,second,other,alt,*calls('CHANGE'),*calls('COUNTARGS'),*calls('BAD')}
+    focus = {main,middle,leaf,second,other,alt,*calls('CHANGE'),*calls('COUNTARGS'),bad,*blocks}
     trace = []
     sites = {}
     for n,f,k,args in rows:
         if f in focus:
             if k == 'before':
                 sites[f] = [args[0],args[2],args[3],args[5],args[4],*heights[args[0]]]
+            elif k == 'leave':
+                trace.append([n,f,None,k,*map(label,args)])
             elif k != 'after':
                 trace.append([n,f,sites.get(f),k,*map(label,args)])
     return dict(frames={f:frames[f][4:] for f in sorted(focus)}, transfers=trace,

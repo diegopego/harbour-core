@@ -1,7 +1,8 @@
 #!/bin/bash
 set -eu
 lab=$(cd "$(dirname "$0")" && pwd)
-out=$1
+out=$(realpath -m "$1")
+[[ $out == /tmp/* && ! -e $out ]] || exit 2
 mkdir -p "$out"/{src/vm,src/compiler,include}
 for f in src/vm/{hvmall,hvm,classes,estack,itemapi}.c include/hbstack.h src/compiler/{hbopt,genc,hbmain}.c; do
     cp "$f" "$out/$f"
