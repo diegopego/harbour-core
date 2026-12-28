@@ -53,7 +53,7 @@ def snapshot():
     entries = {}
     for full in sorted(set(paths.decode().strip('\0').split('\0'))):
         p = ROOT / full
-        if p == LOCK or p.suffix == '.md' or (p.parent == LAB/'results' and p.name != 'universe.json'):
+        if not p.exists() or p == LOCK or p.suffix == '.md' or (p.parent == LAB/'results' and p.name != 'universe.json'):
             continue
         entries[str(Path(full).relative_to(AREA))] = hashlib.sha256(p.read_bytes()).hexdigest()
     rules = json.loads((LAB/'rules.json').read_text())

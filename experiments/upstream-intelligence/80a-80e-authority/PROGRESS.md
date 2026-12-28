@@ -5,3 +5,5 @@
 80B — 83c4f0cccd confirmado. Sete mutações recusadas, inclusive vencimento. A trava cobre o conjunto declarado e mudanças nos arquivos. Próximo controle é comparar o tamanho com as operações da VM.
 
 80C — d9f1408333 confirmado. size.c demonstrou a insuficiência do tamanho. Próximo teste é substituir nomes e retirar interpretação.
+
+80D — 42ddd5572a confirmado. ABI 10 instalada, deslocamento 40→41 confirmado. Controles de revisão, enum, truncamento e ausência passaram. Próximo teste é paridade de processos, produtos, perfis e custos.

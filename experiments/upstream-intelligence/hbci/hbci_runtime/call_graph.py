@@ -4,6 +4,7 @@ from resource import RUSAGE_SELF, getrusage
 from time import perf_counter
 
 import project
+from authority import selector
 from live import milliseconds
 from queries import graph_nodes, provenance_rows
 
@@ -107,7 +108,7 @@ def graph_query(db, snapshot, ns, args, unit, members, answer):
         "SELECT s.*,m.unit,m.profile AS recipe " + project.CATALOG + " ORDER BY m.unit,s.identity",
         (snapshot,)) for node in [dict(project.catalog_row(row, ns), unit=row["unit"], recipe=row["recipe"])]}
     roots = [node for node in nodes.values() if
-             (args.identity == node["id"] if args.identity else args.name.upper() == node["name"])
+             (args.identity == node["id"] if args.identity else selector(args.name) == node["name"])
              and (not unit or unit == node["unit"]) and (not args.recipe or args.recipe == node["recipe"])]
     if len(roots) != 1:
         return dict(answer, state="ambiguous_symbol" if roots else "unknown_symbol",

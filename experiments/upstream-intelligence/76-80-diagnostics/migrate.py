@@ -11,7 +11,8 @@ from migration import compare, pin
 
 lab = Path(__file__).resolve().parent
 root = lab.parents[2]
-area, cli, client = map(Path, sys.argv[1:])
+authority = sys.argv[4:] == ["--authority"]
+area, cli, client = map(Path, sys.argv[1:4])
 state = area / "state"
 src = area / "mixed"
 src.mkdir()
@@ -121,7 +122,12 @@ assert ask(*query)["state"] == "stale"
 ask("update")
 replacement = ask(*query)
 change = delta(replacement)
-assert len(change["removed"]) == 1 and [x["status"] for x in change["changes"]] == ["excepted","new"]
+assert [x["status"] for x in change["changes"]] == ["excepted","new"]
+if authority:
+    assert "authority.stack" in replacement["gaps"]
+    assert not change["removed"] and len(change["unconfirmed"]) == 1
+else:
+    assert len(change["removed"]) == 1
 header.write_text("#define COST 2\n")
 assert ask(*query)["state"] == "stale"
 update = ask("update")

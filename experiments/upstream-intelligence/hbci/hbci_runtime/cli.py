@@ -22,7 +22,7 @@ from workspace import choose, discover, identify, init, lock, prepare, read, rel
 
 HELP = {
     "audit": "Auditar chamadas físicas por --unit e --name, resposta integral",
-    "rename": "Propor renomeação por posição da declaração, sem escrever",
+    "rename": "Diagnosticar lacuna de revalidação de vínculos",
     "status": "Verificar atualidade, cobertura e recusas",
     "definition": "Consultar uma declaração ou o destino observado de uma ocorrência",
     "references": "Consultar referências locais de uma única declaração",
@@ -33,14 +33,14 @@ HELP = {
     "uses": "Consultar chamadas e tomadas de referência",
     "captures": "Consultar capturas nativas em codeblocks",
     "variables": "Consultar declarações e decisões não lexicais do compilador",
-    "fields": "Consultar operações de campo e alias observadas",
+    "fields": "Diagnosticar lacuna de classificação de alias",
     "messages": "Consultar seletores observados no compilador",
-    "effects": "Consultar leituras, escritas, aliases, escapes e lacunas",
-    "dispatch": "Relacionar seletor, candidatos, ocorrências e sessão explícita",
-    "value-flow": "Consultar origens e consumidores de valores",
+    "effects": "Diagnosticar lacuna de efeitos",
+    "dispatch": "Relacionar ocorrências a uma sessão explícita",
+    "value-flow": "Diagnosticar lacuna de pilha",
     "call-graph": "Explorar chamadores, chamados e impacto potencial",
     "path": "Percorrer evidências por posição ou identidade",
-    "classes": "Consultar construção candidata e registro de métodos",
+    "classes": "Diagnosticar lacuna de registro de classe",
     "dependencies": "Consultar dependências Harbour de uma unidade",
     "pp-origin": "Percorrer a origem de um resultado do PP",
     "pp-impact": "Consultar inclusões, expansões e chamadas de uma regra de CH",
@@ -469,7 +469,7 @@ def run(args):
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
         if action == "audit":
-            require(args.unit and args.name and args.name.isascii() and args.name.isidentifier()
+            require(args.unit and args.name
                     and not (args.identity or args.recipe or args.build or args.kind or args.offset or args.snapshot
                              or args.limit != 25), "audit requer --unit e --name sem filtros ou paginação")
         if action == "rename":

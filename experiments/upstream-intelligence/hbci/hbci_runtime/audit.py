@@ -7,6 +7,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from diagnostics import boundaries
+from authority import selector, spelling
 from project import digest, token
 
 
@@ -14,9 +15,10 @@ def collect(db, ns, members, args, answer):
     start = perf_counter()
     root = Path(answer["project"])
     unit = str((root / args.unit).resolve())
-    name = args.name.upper()
+    name = selector(args.name)
     rule = "call.v1." + name
     selected = [m for m in members if m["unit"] == unit]
+    answer = dict(answer, requested_name=args.name)
     gaps = []
     rows = []
     if answer["state"] != "current" or answer["diagnostics_observed"] or len(selected) != 1:
@@ -43,7 +45,7 @@ def collect(db, ns, members, args, answer):
         JOIN scope s ON s.generation=i.generation AND s.identity=i.owner_id
         WHERE i.generation=? AND i.kind='call' AND i.name=? ORDER BY i.file,i.start""", (g, name)):
         a, b = fact["start"], fact["end"]
-        if fact["file"] != unit or source[a:b].upper() != name.encode() or fact["events"] != 1:
+        if fact["file"] != unit or spelling(source[a:b]) != name.encode() or fact["events"] != 1:
             gaps.append("coverage.origin")
             continue
         # Physical bytes corroborate a native call, never discover one.
@@ -54,6 +56,8 @@ def collect(db, ns, members, args, answer):
         groups[key].append(site)
         rows.append(dict(site=site, anchor=anchor, key=key, line=fact["line"], column=fact["column_number"],
                          start=a, end=b, owner=token(ns, g, "s"+str(fact["owner_id"]))))
+    if not rows:
+        gaps.append("selector.unobserved")
     for row in rows:
         candidates = groups[row["key"]]
         unique = len(candidates) == 1

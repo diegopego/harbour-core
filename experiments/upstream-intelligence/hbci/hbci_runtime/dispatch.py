@@ -3,6 +3,7 @@ from transport import require
 
 
 def paths(events):
+    from authority import selector as project_spelling
     link = None
     classes, registrations, blocks = {}, {}, {}
     site = capture = passed = evaluated = None
@@ -18,7 +19,7 @@ def paths(events):
             classes[handle] = name
         elif kind == "register":
             handle, selector, symbol = fields
-            require(handle in classes and handle not in registrations and selector.upper() == "RESULT",
+            require(handle in classes and handle not in registrations and project_spelling(selector) == "RESULT",
                     "unexpected registration")
             registrations[handle] = symbol
         elif kind == "create":
@@ -65,7 +66,7 @@ def paths(events):
             require(stack, "unpaired body")
             row = stack.pop()
             obj, body, frame, line, value, returned = fields
-            require(row["provider"] == body.upper() and row["receiver"] == obj, "body mismatch")
+            require(row["provider"] == project_spelling(body) and row["receiver"] == obj, "body mismatch")
             rows.append(dict(row, body=body, frame=frame, body_line=line, input=value, returned=returned,
                              completion=seq))
         elif kind in ("via", "literal", "computed", "nested", "loop", "split"):
@@ -117,26 +118,21 @@ def query(db, ns, members, args, answer):
     from time import perf_counter
 
     started = perf_counter()
-    name = args.name.upper()
+    from authority import selector
+    name = selector(args.name)
     snapshot = answer["snapshot"]
     binding = project.digest([ns, answer["project"], answer["profile"], snapshot,
                               [(m["unit"], m["generation"], m["profile"]) for m in members]])
     entry = dict(name=name, binding=binding, evidence=args.evidence and args.evidence.split("@")[0])
-    rows, candidates, calls = [], [], []
+    rows, calls = [], []
     for generation, data in provenance_rows(db, members):
-        for candidate in project.class_rows(db, data, generation, ns, name, None, args.details):
-            if (candidate["name"] or "").upper() == name:
-                candidates.append(candidate)
         for ordinal, msg in enumerate(data["messages"]):
             if msg["name"] == name:
                 calls.append(dict(id=project.token(ns, generation, f"m{ordinal}"), site=msg["site"],
                                   caller=project.token(ns, generation, f"s{msg['owner']}"),
                                   receiver=msg.get("receiver"), origin=msg["origin"]))
-    dynamic = list(project.relation_rows(db, snapshot, ns, "uses", "__OBJSENDMSG", None, None, False, None))
     built = perf_counter()
-    rows.extend(dict(kind="candidate", evidence=c, first_missing="runtime_selection") for c in candidates)
     rows.extend(dict(kind="occurrence", evidence=c, first_missing="receiver_instance") for c in calls)
-    rows.extend(dict(kind="dynamic", evidence=c, first_missing="selector", relevance="unknown") for c in dynamic)
     if args.evidence:
         try:
             scope, events = load(args.evidence, binding)
@@ -156,10 +152,8 @@ def query(db, ns, members, args, answer):
                     if event.get("build_selection"):
                         require(event["build_selection"]["artifact"] == scope["artifact"], "different product")
                     sites = [c["id"] for c in calls if c["site"] and c["site"]["line"] == event["line"]]
-                    declarations = [c["id"] for c in candidates if
-                                    (c["class_name"] or "").upper() == event["provider"]]
                     rows.append(dict(kind="observed", evidence=event, occurrence_candidates=sites,
-                                     declaration_candidates=declarations,
+                                     declaration_candidates=[],
                                      first_missing="source_to_product_occurrence"))
             elif scope["kind"] == "elf":
                 require(name == "MAIN" and len(events) == 2 and events[0]["build"] == events[1]["build"]
@@ -180,7 +174,7 @@ def query(db, ns, members, args, answer):
     composed = perf_counter()
     page = rows[args.offset:args.offset + args.limit]
     end = args.offset + len(page)
-    gaps = sorted({r["first_missing"] for r in rows} | {"incomplete_dynamic_coverage"})
+    gaps = sorted({r["first_missing"] for r in rows} | {"incomplete_dynamic_coverage", "authority.class_registration"})
     filtered = perf_counter()
     size = len(json.dumps(page, separators=(",", ":"), ensure_ascii=False).encode())
     times = [started, built, composed, filtered, perf_counter()]

@@ -1,0 +1,1 @@
+{"original": 40, "shifted": 41, "rejected": ["incomplete enum", "base", "observer_abi", "constants", "authority_sha256", "truncation"], "missing": "coverage.instrumentation", "old_modules_present": false}

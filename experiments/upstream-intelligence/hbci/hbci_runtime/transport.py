@@ -5,8 +5,9 @@ import errno
 import os
 
 from build import sha
+from authority import OBSERVER_ABI, constant, spelling
 
-READABLE_ABIS = (4, 5, 6, 7, 8, 9)
+READABLE_ABIS = (OBSERVER_ABI,)
 
 
 class Rejected(ValueError):
@@ -47,7 +48,7 @@ def decode(payload, run, recipe, status):
     documents, tokens, owners, variables, expressions = {}, {}, {}, {}, {}
     references, live, modules, emissions, reports = [], set(), [], [], []
     captures, open_captures, symbols, calls, rewrites = {}, set(), {}, [], {}
-    block_gaps, messages, table_slots, function_refs = [], [], set(), {}
+    block_gaps, messages, table_slots = [], [], set()
     emission_sites, final_positions, block_positions, arguments = set(), {}, {}, {}
     open_owners, open_vars, pursued, outside = set(), set(), set(), {}
     include_paths, defines, misses, configs = [], [], [], []
@@ -61,12 +62,11 @@ def decode(payload, run, recipe, status):
               "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5, "pp-preview": 6, "pp-capture-count": 2,
               "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 4 if version >= 5 else 2,
               "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
-              "message-operand": 3, "message-scope": 1,
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "call-argument": 3, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
 
     if version >= 9:
-        widths.update({"value-frame": 4, "value-local": 3, "value-insn": 6})
+        widths.update({"value-frame": 4, "value-local": 3, "instruction": 4})
 
     def new(value):
         number = int(value)
@@ -273,7 +273,7 @@ def decode(payload, run, recipe, status):
             category, name, alias, form, number, opcode = fields[2:]
             require(version >= 5 and owner in open_owners and (not token or token in tokens) and
                     form in ("number", "name", "expression") and category in
-                    ("memvar", "current_field", "aliased_field", "computed_alias"),
+                    ("alias_observed",),
                     "acesso por alias incompatível")
             dynamic.append(dict(kind=category, owner=owner, token=token, name=text(name),
                                 alias=text(alias) if form == "name" else int(number) if form == "number" else None,
@@ -314,14 +314,14 @@ def decode(payload, run, recipe, status):
                     fields[3] in ("R", "W", "A", "I", "U", "M") and
                     fields[4] in ("R", "W", "A", "M", "Q"), "vínculo pendente ou incompatível")
             owner, _, declared_slot, category = variables[target]
-            if scope == 1:
+            if scope == constant("HB_VS_CBLOCAL_VAR"):
                 require(capture in open_captures and captures[capture]["target"] == target and
                         captures[capture]["slot"] == slot and ancestor(captures[capture]["holder"], frame), "seletor de captura incompatível")
-            elif scope == 2:
+            elif scope == constant("HB_VS_LOCAL_VAR"):
                 require(not capture and (owner, declared_slot) == (frame, slot) and
                         category in ("PARAMETER", "LOCAL", "BLOCK_PARAMETER"), "slot local incompatível")
             else:
-                require(not capture and scope in (16, 48) and slot > 0 and
+                require(not capture and scope in (constant("HB_VS_STATIC_VAR"), constant("HB_VS_GLOBAL_STATIC")) and slot > 0 and
                         category in ("FUNCTION_STATIC", "MODULE_STATIC"), "seletor STATIC incompatível")
             references.append((target, token, fields[3], fields[4], frame, capture))
             pursued.add(expression)
@@ -343,29 +343,18 @@ def decode(payload, run, recipe, status):
         elif kind == "message":
             owner, slot, explicit = map(int, fields[:3])
             name = text(fields[3])
-            token, reference = map(int, fields[4:6])
+            token = int(fields[4])
             require(owner in open_owners and 0 <= slot <= 65535 and explicit in (0, 1) and
                     (bool(name) or slot == 65535) and (not token or token in tokens) and
-                    (not reference or reference in live), "seleção de mensagem incompatível")
+                    fields[5:] == ["0", ""], "seleção de mensagem incompatível")
             messages.append(dict(owner=owner, slot=slot if name else None, name=name or None,
                                  explicit_receiver=bool(explicit), dynamic_target=None,
-                                 token=token, reference=reference, argument=bytes.fromhex(fields[6]).decode("utf-8", "replace") or None))
+                                 token=token, reference=None, argument=None))
         elif kind == "message-receiver":
             require(version >= 5 and messages and "receiver" not in messages[-1] and
                     fields[0] in ("implicit", "self", "call-result", "expression"),
                     "receptor incompatível")
             messages[-1]["receiver"] = dict(kind=fields[0], name=text(fields[1]) or None)
-        elif kind == "message-operand":
-            role, ordinal, value = fields
-            require(version >= 5 and messages and "receiver" in messages[-1] and
-                    role in ("data-name", "base-reference") and int(ordinal) >= 0,
-                    "operando incompatível")
-            messages[-1].setdefault("operands", []).append(dict(role=role, ordinal=int(ordinal),
-                                                               name=bytes.fromhex(value).decode("utf-8", "replace")))
-        elif kind == "message-scope":
-            require(version >= 5 and messages and "receiver" in messages[-1] and
-                    "scope_flags" not in messages[-1], "escopo de membro incompatível")
-            messages[-1]["scope_flags"] = int(fields[0])
         elif kind == "symbol-end":
             entry, target, has_native = map(int, fields)
             symbol = symbols[entry]
@@ -386,8 +375,6 @@ def decode(payload, run, recipe, status):
                 emission_sites.add(emission_key)
                 current_call = emission_key
             calls.append((expressions[expression][1], frame, symbol, fields[3], offset, emission_key))
-            if fields[3] == "F":
-                function_refs.setdefault(expression, set()).add(symbol)
             pursued.add(expression)
         elif kind == "call-argument":
             ordinal, role, site = fields
@@ -421,12 +408,12 @@ def decode(payload, run, recipe, status):
             names = value_frames[owner]["locals"]
             require(slot == len(names) + 1, "slot local fora de ordem")
             names.append(text(fields[2]))
-        elif kind == "value-insn":
+        elif kind == "instruction":
             owner, offset, end, opcode = map(int, fields[:4])
             instructions = value_frames[owner]["instructions"]
             require(offset == (instructions[-1][1] if instructions else 0) and offset < end and
                     0 <= opcode < 256, "posição de instrução inválida")
-            instructions.append([offset, end, opcode, fields[4], int(fields[5])])
+            instructions.append([offset, end, opcode])
         elif kind == "emit":
             emissions.append(list(map(int, fields)))
         elif kind == "result":
@@ -469,11 +456,11 @@ def decode(payload, run, recipe, status):
         doc = documents[file_id]
         end = begin + len(origin)
         require(doc["data"][begin:end] == origin, "bytes da origem incompatíveis com a revisão")
-        if origin.upper() != name.upper():
+        if spelling(origin) != spelling(name):
             return None
         line = bisect_right(doc["lines"], begin - 1)
         return dict(file=doc["path"], line=line, column=begin - doc["lines"][line - 1],
-                    start=begin, end=end, name=name.decode("ascii", errors="backslashreplace").upper())
+                    start=begin, end=end, name=spelling(name).decode("utf-8"))
 
     def point_key(point):
         return point["file"], point["start"], point["end"]
@@ -570,7 +557,7 @@ def decode(payload, run, recipe, status):
         while origin:
             node = origin_graph[origin]
             if node["kind"] == "physical":
-                if bytes.fromhex(node["bytes"]).upper() != name.upper():
+                if spelling(bytes.fromhex(node["bytes"])) != spelling(name):
                     return None
                 return dict(file=node["file"], line=node["line"], column=node["column"],
                             start=node["interval"][0], end=node["interval"][1])
@@ -730,7 +717,7 @@ def decode(payload, run, recipe, status):
             token = fact.pop("token")
             point = (location(token) or argument_location(token)) if token else None
             if point:
-                point = dict(point, name=fact["name"].upper())
+                point = dict(point, name=fact["name"])
             origin = tokens[token][-1] if token else 0
             if origin:
                 roots.add(origin)
@@ -749,17 +736,10 @@ def decode(payload, run, recipe, status):
     evidence["symbols"] = symbols
     for message in messages:
         token = message.pop("token")
-        reference = message.pop("reference")
         message["site"] = location(token) if token else None
         message["origin"] = (tokens[token][-1] or None) if token else None
         if message["origin"]:
             roots.add(message["origin"])
-        refs = function_refs.get(reference, set())
-        if len(refs) == 1:
-            selected, = refs
-            message["reference"] = dict(symbol=selected, target=symbols[selected]["target"])
-        else:
-            message["reference"] = None
     evidence["messages"] = messages
     evidence["incomplete_origins"] = incomplete
     evidence["rule_timeline"] = timeline

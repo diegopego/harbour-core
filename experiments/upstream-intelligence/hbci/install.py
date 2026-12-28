@@ -232,7 +232,7 @@ def install(prefix, root):
                     path = Path(entry["path"])
                     entry["path"] = str(release / path.relative_to(stage))
                 for path in (stage / "build").iterdir():
-                    if path.name not in {"reference", "observed", "build.json"}:
+                    if path.name not in {"reference", "observed", "build.json", "authority.so"}:
                         shutil.rmtree(path) if path.is_dir() else path.unlink()
                 for path in (stage / "build").glob("*/*"):
                     if path.name != "harbour":

@@ -31,19 +31,19 @@ def evaluate(args):
     if level == "off":
         return 0, dict(level=level)
     name, unit = rule["name"], rule["unit"]
-    if not (isinstance(name, str) and name.isascii() and name.isidentifier()
+    if not (isinstance(name, str) and name
             and isinstance(unit, str) and (project/unit).resolve().is_relative_to(project)
             and Path(unit).suffix.lower() == ".prg"):
         raise ValueError("invalid rule")
     command = [args.cli, "--project", project, "--profile", args.profile, "--state-dir", args.state,
-               "audit", "--unit", unit, "--name", name]
+               "audit", "--unit", unit, "--name="+name]
     try:
         result = subprocess.run(command, capture_output=True, check=True)
         page = json.loads(result.stdout)
         if (page["schema"] != "hbci.audit" or page["version"] != 1 or page["profile"] != args.profile
                 or page["project"] != str(project) or not isinstance(page["gaps"], list)
                 or page.get("observed", 0) != len(page["rows"])
-                or (page.get("scope") and (page["rule"] != "call.v1."+name.upper()
+                or (page.get("scope") and (page.get("requested_name") != name or page["rule"] != page["scope"]["rule"]
                     or page["scope"]["unit"] != str((project/unit).resolve().relative_to(project))))):
             raise ValueError("incompatible response")
     except (OSError, subprocess.SubprocessError, ValueError, TypeError, KeyError) as error:

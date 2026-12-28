@@ -12,7 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
-OBSERVER_ABI = 9
+OBSERVER_ABI = 10
 
 
 def sha(data):
@@ -45,11 +45,30 @@ def token_codes(header):
     return dict(re.findall(r"^\s*([A-Z][A-Z0-9_]*)\s*=\s*(-?\d+)", header.read_text(), re.M))
 
 
+def constants(area, includes):
+    # Only discover C names. GCC supplies every value, including aliases
+    # and expressions. Refuse incomplete, non-contiguous opcode domains.
+    names = []
+    for header, pattern in [('hbpcode.h', r'^\s*(HB_P_\w+)\b'),
+                            ('hbcomp.h', r'^#define\s+(HB_VS(?:COMP)?_\w+)\b')]:
+        names.extend(re.findall(pattern, (includes / header).read_text(), re.M))
+    source = area / 'constants.c'
+    source.write_text('#include "hbcomp.h"\n#include "hbpcode.h"\nint main(void){\n' +
+                      ''.join(f'printf("{n} %d\\n", (int){n});\n' for n in names) + 'return 0;}\n')
+    run(['gcc', *FLAGS, f'-I{includes}', source, '-o', area/'constants'], area)
+    values = {n:int(v) for n,v in (line.split() for line in run([area/'constants'], area).decode().splitlines())}
+    codes = [n for n in names if n.startswith('HB_P_') and n != 'HB_P_LAST_PCODE']
+    if not codes or sorted(values[n] for n in codes) != list(range(values['HB_P_LAST_PCODE'])):
+        raise ValueError('enum de instruções incompatível')
+    return values
+
+
 def build(area, root, *, profile=False):
     start = time.perf_counter()
     area.mkdir()
     for target in ["src", "include", "config", "utils/hbmk2", "Makefile", "ChangeLog.txt"]:
         run(["git", "diff", "--exit-code", OFFICIAL, "--", target], root)
+    definitions = constants(area, root/'include')
     patch = LAB / "compiler.patch"
     modified = [Path(line[6:]) for line in patch.read_text().splitlines() if line.startswith("--- a/")]
     overlay = area / "overlay"
@@ -67,9 +86,14 @@ def build(area, root, *, profile=False):
     def link(output, objects):
         run(["gcc", *(["-pg"] if profile else []), *objects, "-lm", "-lrt", "-o", output], area)
 
-    common = [cc(path, area / f"common-{path.stem}.o")
+    common = [cc(path, area / f"common-{path.stem}.o", ["-fPIC", "-ffunction-sections", "-fdata-sections"])
               for path in [*sources(root, "common"), *sources(root, "nortl")]]
-    pp = cc(root / "src/pp/ppcore.c", area / "ppcore.o")
+    pp = cc(root / "src/pp/ppcore.c", area / "ppcore.o", ["-fPIC", "-ffunction-sections", "-fdata-sections"])
+    adapter = cc(LAB/'authority.c', area/'authority.o', ['-fPIC'])
+    library = area/'authority.so'
+    (area/'exports').write_text('{ global: hbci_keyword; local: *; };')
+    run(['gcc', '-shared', '-Wl,--gc-sections,-z,defs,--version-script=exports', adapter, pp, *common,
+         '-lm', '-lrt', '-o', library], area)
     link(area / "hbpp", [cc(root / "src/pp/hbpp.c", area / "hbpp.o"),
                         *(obj for obj in common if obj.name != "common-hbverdsp.o")])
     run([area / "hbpp", root / "include/hbstdgen.ch", "-opptable.c", "-q2",
@@ -111,12 +135,14 @@ def build(area, root, *, profile=False):
 
     paths = ("src", "include", "config", "utils/hbmk2", "Makefile", "ChangeLog.txt")
     objects = run(["git", "rev-parse", *(f"{OFFICIAL}:{path}" for path in paths)], root)
-    manifest = dict(base=OFFICIAL, observer_abi=OBSERVER_ABI,
+    manifest = dict(base=OFFICIAL, constants=definitions, observer_abi=OBSERVER_ABI,
+                    constants_sha256=sha(json.dumps(definitions, sort_keys=True).encode()),
+                    authority_sha256=sha(library.read_bytes()),
                     source_objects=dict(zip(paths, objects.decode().splitlines(), strict=True)), parser_tables={name: len(data) for name, data in tables.items()},
                     parser_token_codes=len(tokens), binaries=binaries, flags=FLAGS,
                     standard_sha256=sha((area / "pptable.c").read_bytes()),
                     instrument_sha256=sha(b"".join(path.read_bytes() for path in
-                                                  (patch, LAB / "observer.c", LAB / "observer.h"))),
+                                                  (patch, LAB / "observer.c", LAB / "observer.h", LAB / "authority.c"))),
                     tools={name: run([name, "--version"], area).decode().splitlines()[0]
                            for name in ("gcc", "ld", "bison", "patch", "git", "python3")},
                     build_ms=(time.perf_counter() - start) * 1000)

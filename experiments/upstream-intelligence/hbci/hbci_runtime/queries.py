@@ -7,6 +7,7 @@ from subprocess import SubprocessError
 from time import perf_counter
 
 import project
+from authority import selector
 from live import Validation, digest, milliseconds, rows_at
 from transport import require
 from workspace import contained, discover, release
@@ -248,7 +249,7 @@ def rule_rows(db, members, name):
         graph = evidence["origin_graph"]
         for ordinal, event in enumerate(evidence["rule_timeline"], 1):
             definition = definitions[event["rule"]]
-            if name and definition["name"].upper() != name:
+            if name and selector(definition["name"]) != name:
                 continue
             yield dict(event, module=generation, ordinal=ordinal, name=definition["name"],
                        category=definition["category"], site=graph.get(str(event["origin"])),
@@ -256,26 +257,18 @@ def rule_rows(db, members, name):
 
 
 def variable_rows(db, namespace, members, name, alias, fields):
-    scopes = {0: "undeclared", 4: "local_memvar", 8: "local_field",
-              36: "module_memvar", 40: "module_field"}
-    declarations = {4: "FIELD", 18: "THREAD STATIC", 64: "PRIVATE", 72: "PARAMETERS",
-                    128: "PUBLIC", 192: "MEMVAR"}
     for generation, evidence in provenance_rows(db, members):
         if "dynamic_variables" not in evidence:
             yield dict(module=generation, kind="unavailable", reason="transporte anterior à observação dinâmica")
             continue
         for row in evidence["dynamic_variables"]:
-            kind = row["kind"]
             scope = row.get("scope")
-            field = kind in ("current_field", "aliased_field", "computed_alias") or (
-                kind == "resolution" and scope in (0, 8, 40)) or (kind == "declaration" and scope == 4)
-            if fields and not field or name and row["name"].upper() != name:
+            if name and selector(row["name"]) != name:
                 continue
-            if alias is not None and (row.get("alias") is None or str(row["alias"]).upper() != alias.upper()):
+            if alias is not None and (row.get("alias") is None or selector(str(row["alias"])) != selector(alias)):
                 continue
             owner = row["owner"]
-            labels = declarations if kind == "declaration" else scopes
-            yield dict(row, module=generation, native_scope=scope, scope_label=labels.get(scope),
+            yield dict(row, module=generation, native_scope=scope, scope_label=None,
                        owner=project.token(namespace, generation, f"s{owner}") if owner else None,
                        runtime_target=None,
                        reason="decisão compilada; armazenamento depende do contexto em execução")
@@ -336,7 +329,7 @@ def context_for_build(db, area, snapshot, identity, history):
 def query(area, root, view, config, args):
     started = perf_counter()
     unit = str(contained(root, args.unit)) if args.unit else None
-    name = args.name.upper() if args.name else None
+    name = selector(args.name) if args.name else None
     history = args.snapshot is not None
     action = args.action
     with closing(project.open_project(area)) as db:
@@ -405,18 +398,20 @@ def query(area, root, view, config, args):
         if action == "audit":
             from audit import collect
             return collect(db, ns, picked, args, answer)
-        if action == "rename":
-            from rename import preview
-            return preview(db, ns, root, metadata, args, answer)
+        if action in ("classes", "fields", "rename", "value-flow", "effects"):
+            gap = {"classes": "authority.class_registration", "fields": "authority.alias",
+                   "rename": "authority.rebinding"}.get(action, "authority.stack")
+            answer.update(gaps=[gap], gaps_observed=1, first_missing=gap,
+                          entry=dict(name=name, identity=args.identity), truncated=True)
+            if action == "rename":
+                answer.update(decision="refused", rule=gap, location=args.at, alternatives=[],
+                              evidence={}, action="Requer revalidação de vínculos pelo compilador.")
+            return answer
         if action == "dispatch":
             import dispatch
             return dispatch.query(db, ns, list(metadata.values()), args, answer)
-        if action in ("value-flow", "effects"):
-            from value_flow import value_query
-
-            if action == "effects":
-                args.summary_dir = area / "effects-v1"
-            return value_query(db, snapshot, ns, args, unit, list(metadata.values()), answer)
+        if action in ("messages", "variables"):
+            answer["gaps"] = ["authority.class_registration" if action == "messages" else "authority.alias"]
         if action == "call-graph":
             from call_graph import graph_query
 
