@@ -239,3 +239,11 @@ Pergunta central — podemos reproduzir uma correlação fonte–VM e detectar q
 60. Exponha fluxo reverso e direto na CLI e no cliente. Altere só a folha e confira invalidação, histórico e equivalência com coleta limpa. Nenhuma assinatura inferida.
 
 
+
+## Segunda entrega nativa · N2.1–N2.5
+
+Diego autorizou a investigação no branch `experiment/hbci-native-rename`,
+a partir de `6826173eb5f37b1d2b488783c6fcce369ea38b12`. A
+[especificação](experiments/upstream-intelligence/native-rename/SPEC.md)
+exige recompilação e correspondência de vínculos para liberar uma prévia.
+O bloqueio legado permanece vigente. As etapas 91–95 seguem suspensas.
