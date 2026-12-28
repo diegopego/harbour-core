@@ -1,0 +1,151 @@
+{
+  "cold_ms": 16378.31,
+  "warm_ms": 201.789,
+  "summary": {
+    "symbols": 3137,
+    "functions_and_scopes": 1885,
+    "references": 12854,
+    "relations": 6464,
+    "captures": 276,
+    "dependencies": 395,
+    "discovered": 112,
+    "eligible": 112,
+    "selected": 112,
+    "excluded": 0,
+    "ch_physical": 52,
+    "ch_participations": 268,
+    "attempted": 112,
+    "accepted": 112,
+    "refused": 0,
+    "reused": 0,
+    "processed": 112,
+    "collected": 112
+  },
+  "queries": {
+    "callees": {
+      "relationships": 13,
+      "truncated": null,
+      "samples": [
+        {
+          "process_ms": 934.093,
+          "graph_ms": 802.264,
+          "traversal_ms": 0.025,
+          "query_peak_rss_kib": 91072,
+          "response_bytes": 5907
+        },
+        {
+          "process_ms": 875.218,
+          "graph_ms": 762.702,
+          "traversal_ms": 0.017,
+          "query_peak_rss_kib": 90984,
+          "response_bytes": 5907
+        },
+        {
+          "process_ms": 882.347,
+          "graph_ms": 763.042,
+          "traversal_ms": 0.019,
+          "query_peak_rss_kib": 91064,
+          "response_bytes": 5907
+        },
+        {
+          "process_ms": 891.518,
+          "graph_ms": 772.388,
+          "traversal_ms": 0.016,
+          "query_peak_rss_kib": 91132,
+          "response_bytes": 5907
+        },
+        {
+          "process_ms": 886.248,
+          "graph_ms": 770.381,
+          "traversal_ms": 0.016,
+          "query_peak_rss_kib": 90940,
+          "response_bytes": 5907
+        },
+        {
+          "process_ms": 852.457,
+          "graph_ms": 738.72,
+          "traversal_ms": 0.022,
+          "query_peak_rss_kib": 91052,
+          "response_bytes": 5906
+        },
+        {
+          "process_ms": 864.395,
+          "graph_ms": 748.821,
+          "traversal_ms": 0.02,
+          "query_peak_rss_kib": 90988,
+          "response_bytes": 5906
+        },
+        {
+          "process_ms": 839.607,
+          "graph_ms": 720.117,
+          "traversal_ms": 0.021,
+          "query_peak_rss_kib": 91080,
+          "response_bytes": 5907
+        }
+      ]
+    },
+    "impact": {
+      "relationships": 1,
+      "truncated": null,
+      "samples": [
+        {
+          "process_ms": 807.289,
+          "graph_ms": 698.707,
+          "traversal_ms": 0.012,
+          "query_peak_rss_kib": 90940,
+          "response_bytes": 2375
+        },
+        {
+          "process_ms": 838.451,
+          "graph_ms": 724.416,
+          "traversal_ms": 0.011,
+          "query_peak_rss_kib": 91148,
+          "response_bytes": 2375
+        },
+        {
+          "process_ms": 852.857,
+          "graph_ms": 740.421,
+          "traversal_ms": 0.01,
+          "query_peak_rss_kib": 91040,
+          "response_bytes": 2374
+        },
+        {
+          "process_ms": 838.573,
+          "graph_ms": 725.187,
+          "traversal_ms": 0.012,
+          "query_peak_rss_kib": 90932,
+          "response_bytes": 2375
+        },
+        {
+          "process_ms": 837.126,
+          "graph_ms": 726.278,
+          "traversal_ms": 0.009,
+          "query_peak_rss_kib": 91028,
+          "response_bytes": 2375
+        },
+        {
+          "process_ms": 809.493,
+          "graph_ms": 695.054,
+          "traversal_ms": 0.01,
+          "query_peak_rss_kib": 90884,
+          "response_bytes": 2374
+        },
+        {
+          "process_ms": 820.33,
+          "graph_ms": 708.199,
+          "traversal_ms": 0.02,
+          "query_peak_rss_kib": 90908,
+          "response_bytes": 2374
+        },
+        {
+          "process_ms": 823.82,
+          "graph_ms": 707.377,
+          "traversal_ms": 0.012,
+          "query_peak_rss_kib": 90952,
+          "response_bytes": 2375
+        }
+      ]
+    }
+  },
+  "state_file_bytes": 68642482
+}

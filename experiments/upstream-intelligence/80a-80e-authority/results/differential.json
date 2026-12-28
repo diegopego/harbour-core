@@ -1,0 +1,258 @@
+{
+  "base": {
+    "control": {
+      "build_ms": 286.367,
+      "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
+      "stdout": "",
+      "stderr": "\rlegacy.prg(5) Warning W0003  Variable 'UNUSED' declared but not used in function 'MAIN(2)'\n"
+    },
+    "codes": {
+      "off": 0,
+      "audit": 0,
+      "warn": 0,
+      "block": 1,
+      "accepted_debt": 0,
+      "waived": 0,
+      "expired": 1,
+      "bad_pin": 3,
+      "invalid": 2,
+      "tool": 5,
+      "other_profile": 0,
+      "other_project": 0,
+      "different_rule": 0,
+      "coverage": 3,
+      "optional": 0,
+      "stale": 3,
+      "failed_build": 3,
+      "selective": 0,
+      "ordinary": 1,
+      "strict_real": 3
+    },
+    "levels": {
+      "off": 28.449,
+      "audit": 117.616,
+      "warn": 104.181,
+      "block": 106.152
+    },
+    "intl_gaps": [
+      "coverage.opcode",
+      "coverage.position",
+      "incomplete_origins",
+      "pp_calls"
+    ],
+    "cost": {
+      "edit_response_ms": 163.003,
+      "cold_ms": 40.802,
+      "warm_ms": 6.399,
+      "update_ms": 17.902,
+      "unit": {
+        "collect_ms": 0.878,
+        "import_ms": 5.119,
+        "decode_ms": 0.604,
+        "persist_ms": 4.047,
+        "stream_bytes": 4400
+      },
+      "repeats": [
+        [
+          69.234,
+          0.3188,
+          2073
+        ],
+        [
+          71.411,
+          0.3208,
+          2073
+        ],
+        [
+          71.363,
+          0.3686,
+          2073
+        ],
+        [
+          68.22,
+          0.3466,
+          2073
+        ],
+        [
+          69.39,
+          0.3239,
+          2073
+        ],
+        [
+          72.164,
+          0.3889,
+          2073
+        ]
+      ],
+      "startup": [
+        65.064,
+        62.789,
+        67.077,
+        73.198,
+        72.298,
+        70.856
+      ]
+    },
+    "rss": 28060,
+    "disk": 354979,
+    "header": [
+      "baseline.dependencies"
+    ],
+    "removed": 1,
+    "unconfirmed": 0
+  },
+  "final": {
+    "control": {
+      "build_ms": 276.43,
+      "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
+      "stdout": "",
+      "stderr": "\rlegacy.prg(5) Warning W0003  Variable 'UNUSED' declared but not used in function 'MAIN(2)'\n"
+    },
+    "codes": {
+      "off": 0,
+      "audit": 0,
+      "warn": 0,
+      "block": 1,
+      "accepted_debt": 0,
+      "waived": 0,
+      "expired": 1,
+      "bad_pin": 3,
+      "invalid": 2,
+      "tool": 5,
+      "other_profile": 0,
+      "other_project": 0,
+      "different_rule": 0,
+      "coverage": 3,
+      "optional": 0,
+      "stale": 3,
+      "failed_build": 3,
+      "selective": 0,
+      "ordinary": 1,
+      "strict_real": 3
+    },
+    "levels": {
+      "off": 27.457,
+      "audit": 111.606,
+      "warn": 109.876,
+      "block": 110.527
+    },
+    "intl_gaps": [
+      "authority.stack",
+      "coverage.position",
+      "incomplete_origins",
+      "pp_calls"
+    ],
+    "cost": {
+      "edit_response_ms": 166.6,
+      "cold_ms": 65.154,
+      "warm_ms": 5.771,
+      "update_ms": 19.937,
+      "unit": {
+        "collect_ms": 1.171,
+        "import_ms": 6.4,
+        "decode_ms": 1.067,
+        "persist_ms": 4.838,
+        "stream_bytes": 4259
+      },
+      "repeats": [
+        [
+          81.689,
+          0.4373,
+          2180
+        ],
+        [
+          78.131,
+          0.4195,
+          2180
+        ],
+        [
+          74.713,
+          0.3847,
+          2180
+        ],
+        [
+          73.571,
+          0.424,
+          2179
+        ],
+        [
+          78.017,
+          0.4207,
+          2180
+        ],
+        [
+          72.327,
+          0.4204,
+          2180
+        ]
+      ],
+      "startup": [
+        68.287,
+        73.162,
+        68.798,
+        69.198,
+        69.262,
+        68.376
+      ]
+    },
+    "rss": 28444,
+    "disk": 350778,
+    "header": [
+      "baseline.dependencies"
+    ],
+    "removed": 0,
+    "unconfirmed": 1
+  },
+  "rtl": [
+    {
+      "symbols": 1896,
+      "functions_and_scopes": 1154,
+      "references": 8100,
+      "relations": 4141,
+      "captures": 25,
+      "dependencies": 248,
+      "discovered": 112,
+      "eligible": 74,
+      "selected": 74,
+      "excluded": 38,
+      "ch_physical": 21,
+      "ch_participations": 171,
+      "attempted": 74,
+      "accepted": 74,
+      "refused": 0,
+      "reused": 0,
+      "processed": 74,
+      "collected": 74
+    },
+    {
+      "symbols": 1896,
+      "functions_and_scopes": 1154,
+      "references": 8100,
+      "relations": 4141,
+      "captures": 25,
+      "dependencies": 248,
+      "discovered": 112,
+      "eligible": 74,
+      "selected": 74,
+      "excluded": 38,
+      "ch_physical": 21,
+      "ch_participations": 171,
+      "attempted": 0,
+      "accepted": 74,
+      "refused": 0,
+      "reused": 74,
+      "processed": 74,
+      "collected": 0
+    }
+  ],
+  "adoption": [
+    "Onde o método GetReadVar é registrado?"
+  ],
+  "queries": 12,
+  "distribution": true,
+  "calls": [
+    "callees",
+    "callers",
+    "impact"
+  ]
+}

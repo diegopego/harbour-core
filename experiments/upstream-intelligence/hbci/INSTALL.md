@@ -1,5 +1,11 @@
 # Instalação de usuário
 
+## Vigente após 80E
+
+Use prefixo novo, reindexe e confira observer_abi 10. O pacote privado inclui authority.so e constantes geradas pelo GCC. Para rollback use a instalação e o índice da versão correspondente.
+
+[Preparação, três interfaces e limites](../80a-80e-authority/USAGE.md). A auditoria de Len mantém cinco sítios e cobertura parcial. Exemplos anteriores de rename, classes, fields, efeitos, fluxo e candidatos de despacho são históricos. Essas capacidades dependentes foram retiradas ou retornam lacunas. Permanecem mensagens observadas, sessões explícitas, vínculos e grafo de chamadas. Esta ressalva prevalece sobre o texto anterior abaixo.
+
 Compatibilidade demonstrada em Linux x86-64, Python 3.12, SQLite 3.45,
 GCC 13, Bison 3.8, GNU binutils 2.42, GNU Make 4.3, patch 2.7 e Git 2.43.
 O verificador exige Python 3.10, SQLite 3.37, GCC 9, Bison 3, GNU Make 4,

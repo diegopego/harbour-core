@@ -83,3 +83,9 @@ Repita com cColorHigh. Confira decision, rows e first_missing em hbci.rename v1.
 Com [intl](../76-80-diagnostics/SETUP.md), execute
 `"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg Len`.
 A resposta integral hbci.audit v1 conserva gaps, ocorrência e alternativas. [Resultado e alcance](../76-80-diagnostics/USAGE.md).
+
+## 80E · estado da interface
+
+Com a [instalação privada de intl](../76-80-diagnostics/SETUP.md), rode
+`"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg Len`.
+Os cinco sítios permanecem no protocolo v1. A ABI 10 expõe authority.stack e outras lacunas. O cliente apenas transporta a grafia. Exemplos anteriores de propostas, fluxo, efeitos e candidatos de classe dependem do [modo histórico](../80a-80e-authority/REPORT.md). Leia sempre gaps e decision.

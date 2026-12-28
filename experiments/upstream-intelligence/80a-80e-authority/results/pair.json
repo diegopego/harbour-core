@@ -1,0 +1,337 @@
+{
+  "before": {
+    "release": "aa824b7b3b184792289d4ded",
+    "abi": 9,
+    "cNormal": {
+      "decision": "review",
+      "count": 11,
+      "refs": 10
+    },
+    "nEntries": {
+      "decision": "review",
+      "count": 4,
+      "refs": 3
+    },
+    "captures": 1,
+    "macro": [
+      {
+        "owner": "21",
+        "offset": 17,
+        "opcode": 40
+      }
+    ],
+    "never": "reference_only",
+    "selection": [
+      [
+        15,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        18,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        22,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        26,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        30,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        33,
+        30,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ],
+      [
+        37,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        40,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        43,
+        40,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ],
+      [
+        49,
+        null,
+        "SPLITCLASS",
+        "SPLITCLASS",
+        "SplitClass",
+        "SPLITCLASS:RESULT"
+      ],
+      [
+        56,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        63,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        70,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        73,
+        70,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ]
+    ],
+    "candidates": 4,
+    "spelling": {
+      "Str": [
+        "call.v1.STR",
+        1
+      ],
+      "STR": [
+        "call.v1.STR",
+        1
+      ],
+      "sTr": [
+        "call.v1.STR",
+        1
+      ],
+      "_": [
+        "call.v1._",
+        0
+      ],
+      "é": "operation",
+      "a-b": "operation",
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": [
+        "call.v1.AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        0
+      ]
+    }
+  },
+  "after": {
+    "release": "f60db4754ea6fe9b82bd5b38",
+    "abi": 10,
+    "cNormal": {
+      "decision": "refused",
+      "count": 0,
+      "refs": 10
+    },
+    "nEntries": {
+      "decision": "refused",
+      "count": 0,
+      "refs": 3
+    },
+    "value-flow": "authority.stack",
+    "effects": "authority.stack",
+    "fields": "authority.alias",
+    "classes": "authority.class_registration",
+    "captures": 1,
+    "macro": [
+      {
+        "owner": "21",
+        "offset": 17,
+        "end": 19,
+        "opcode": 40,
+        "name": "HB_P_MACROPUSH"
+      }
+    ],
+    "never": "reference_only",
+    "selection": [
+      [
+        15,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        18,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        22,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        26,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        30,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        33,
+        30,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ],
+      [
+        37,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        40,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        43,
+        40,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ],
+      [
+        49,
+        null,
+        "SPLITCLASS",
+        "SPLITCLASS",
+        "SplitClass",
+        "SPLITCLASS:RESULT"
+      ],
+      [
+        56,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        63,
+        null,
+        "MIDDLE",
+        "PARENT",
+        "Parent",
+        "MIDDLE:RESULT"
+      ],
+      [
+        70,
+        null,
+        "CHILD",
+        "CHILD",
+        "Child",
+        "CHILD:RESULT"
+      ],
+      [
+        73,
+        70,
+        "CHILD",
+        "PARENT",
+        "Parent",
+        "PARENT:RESULT"
+      ]
+    ],
+    "candidates": 0,
+    "spelling": {
+      "Str": [
+        "call.v1.STR",
+        1
+      ],
+      "STR": [
+        "call.v1.STR",
+        1
+      ],
+      "sTr": [
+        "call.v1.STR",
+        1
+      ],
+      "_": [
+        "call.v1._",
+        0
+      ],
+      "é": [
+        "call.v1.é",
+        0
+      ],
+      "a-b": [
+        "call.v1.A-B",
+        0
+      ],
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": "operation"
+    }
+  },
+  "session": "2d1ad6250ff7490eac0408bb5c73024c",
+  "artifact": "357c945ddf61189863d964c850750865d6399fde2edf12f948fd2ed3e5cc8584"
+}

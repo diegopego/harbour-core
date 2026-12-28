@@ -1,5 +1,11 @@
 # hbci · Harbour Code Intelligence
 
+## Vigente após 80E
+
+Com o [cliente Harbour](../51-55-calls/client.prg) compilado, use `"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg Len`.
+
+[Preparação, três interfaces e limites](../80a-80e-authority/USAGE.md). A auditoria de Len mantém cinco sítios e cobertura parcial. Exemplos anteriores de rename, classes, fields, efeitos, fluxo e candidatos de despacho são históricos. Essas capacidades dependentes foram retiradas ou retornam lacunas. Permanecem mensagens observadas, sessões explícitas, vínculos e grafo de chamadas. Esta ressalva prevalece sobre o texto anterior abaixo.
+
 Ferramenta experimental para indexar, atualizar e consultar fontes Harbour
 com o compilador oficial instrumentado. A interface principal devolve JSON.
 O [guia de instalação](INSTALL.md) cobre versões, prefixo, dados e manutenção.

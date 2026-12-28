@@ -126,6 +126,8 @@ Reservar apresentação hierárquica e diagnósticos de ambiguidades das propost
 
 Base 884e98b2fa134c1094012f6ac0f50d363fd51736. 80A inventário, 80B congelamento, 80C autoridade nativa, 80D retirada operacional, 80E validação diferencial e destino por consumidor. Ver SPEC arquivada. Prevalece a decisão permanente de Diego sobre a continuidade de A. Ao fim de 80E, réplicas herdadas somente em reprodução histórica.
 
+Encerrado com [aceite parcial](experiments/upstream-intelligence/80a-80e-authority/REPORT.md). Preservar consultas diretas, PP e sessões comprovadas. Bloquear expansão dependente de pilha, registro estático de classes, efeitos ou edição até fonte oficial e revisão de Diego. O controle executável é experiments/upstream-intelligence/80a-80e-authority/reproduce.sh check.
+
 ## Ciclo 13 · 81-85-trust
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.

@@ -1,5 +1,11 @@
 # Usando HBCI com Codex
 
+## Vigente após 80E
+
+Pergunta para Codex — No perfil intl, em quais linhas e rotinas o compilador observou chamadas físicas de Len em hbi18n.prg? Registre limites de cobertura sem executar o aplicativo.
+
+[Preparação, três interfaces e limites](../80a-80e-authority/USAGE.md). A auditoria de Len mantém cinco sítios e cobertura parcial. Exemplos anteriores de rename, classes, fields, efeitos, fluxo e candidatos de despacho são históricos. Essas capacidades dependentes foram retiradas ou retornam lacunas. Permanecem mensagens observadas, sessões explícitas, vínculos e grafo de chamadas. Esta ressalva prevalece sobre o texto anterior abaixo.
+
 1. Registre `hbci version`, raiz, base de estado e perfil. Use um perfil
    explícito se houver mais de um. Confira `status --details` e atualize
    se o snapshot estiver desatualizado. Registre recusas.

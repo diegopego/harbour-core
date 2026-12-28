@@ -1,0 +1,384 @@
+{
+  "real-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 24,
+        "references": 82,
+        "captures": 3
+      },
+      "sha256": "e2b28b248b571296166ca1b0d0045df1814c55b3cf184555907e9a8aeeca7957"
+    },
+    "historical_ms": [
+      2.163,
+      1.691,
+      1.825
+    ],
+    "current_ms": [
+      1.432,
+      1.444,
+      1.99
+    ]
+  },
+  "fixture-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 2,
+        "references": 3,
+        "captures": 0
+      },
+      "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+    },
+    "historical_ms": [
+      1.028,
+      0.906,
+      0.893
+    ],
+    "current_ms": [
+      0.885,
+      0.82,
+      0.853
+    ]
+  },
+  "fixture-gc3": {
+    "mode": 3,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 2,
+        "references": 3,
+        "captures": 0
+      },
+      "sha256": "5dc04b0fce85002e5def1fc081b9dfda422d2bc2cf83d9c413b72e384f13a4d2"
+    },
+    "historical_ms": [
+      0.927,
+      0.921,
+      0.99
+    ],
+    "current_ms": [
+      0.873,
+      0.863,
+      0.878
+    ]
+  },
+  "fixture-define-gc3": {
+    "mode": 3,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 2,
+        "references": 4,
+        "captures": 0
+      },
+      "sha256": "d499b1b7c18db56b28f388160f40bacdbc5db2d41849d7a81fcba3e68d4fae33"
+    },
+    "historical_ms": [
+      0.888,
+      0.895,
+      0.866
+    ],
+    "current_ms": [
+      0.894,
+      0.871,
+      1.061
+    ]
+  },
+  "fixture-invalida": {
+    "mode": 0,
+    "status": 1,
+    "lexical": null,
+    "historical_ms": [
+      1.032,
+      0.887,
+      0.933
+    ],
+    "current_ms": [
+      0.793,
+      0.81,
+      0.876
+    ]
+  },
+  "reservado-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 4,
+        "references": 12,
+        "captures": 0
+      },
+      "sha256": "a3e9fdf7335cdeb659fa3589387c3d17c4d1eb64032ae039ec3d07bb15ac2d81"
+    },
+    "historical_ms": [
+      2.178,
+      1.475,
+      1.858
+    ],
+    "current_ms": [
+      3.333,
+      1.781,
+      2.222
+    ]
+  },
+  "identity-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 6,
+        "references": 10,
+        "captures": 0
+      },
+      "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+    },
+    "historical_ms": [
+      1.102,
+      1.124,
+      1.385
+    ],
+    "current_ms": [
+      1.37,
+      1.146,
+      1.064
+    ]
+  },
+  "identity-gc3": {
+    "mode": 3,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 6,
+        "references": 10,
+        "captures": 0
+      },
+      "sha256": "59142c93dcb5df0e9fab6e51094c413dc0eb5700bf604b1d875d845018f9aa5b"
+    },
+    "historical_ms": [
+      1.364,
+      1.032,
+      0.963
+    ],
+    "current_ms": [
+      0.993,
+      1.053,
+      1.07
+    ]
+  },
+  "limites-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 5,
+        "references": 11,
+        "captures": 1
+      },
+      "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+    },
+    "historical_ms": [
+      1.122,
+      1.597,
+      1.36
+    ],
+    "current_ms": [
+      0.983,
+      2.222,
+      1.163
+    ]
+  },
+  "limites-gc3": {
+    "mode": 3,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 5,
+        "references": 11,
+        "captures": 1
+      },
+      "sha256": "265463bc0c15698c0415992680d1cc8b58d46c126c92614592b9478d69261eb1"
+    },
+    "historical_ms": [
+      0.995,
+      2.847,
+      2.974
+    ],
+    "current_ms": [
+      0.999,
+      1.047,
+      1.053
+    ]
+  },
+  "troca-parametro": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 1,
+        "references": 1,
+        "captures": 0
+      },
+      "sha256": "a6e607e881df5913402fed938ed8cdd4f14ba2d264a54f8ed612f0b9a89b2a71"
+    },
+    "historical_ms": [
+      1.012,
+      0.887,
+      0.866
+    ],
+    "current_ms": [
+      0.762,
+      0.772,
+      0.843
+    ]
+  },
+  "troca-local": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 1,
+        "references": 1,
+        "captures": 0
+      },
+      "sha256": "de1cf747f64face6ee802c0410c6bf0ddb40b9ecd636fb81440a178ed9c3ee70"
+    },
+    "historical_ms": [
+      1.992,
+      1.368,
+      1.009
+    ],
+    "current_ms": [
+      1.158,
+      1.259,
+      1.395
+    ]
+  },
+  "intramodulo-gc0": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 14,
+        "references": 29,
+        "captures": 2
+      },
+      "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+    },
+    "historical_ms": [
+      1.096,
+      0.99,
+      1.043
+    ],
+    "current_ms": [
+      0.947,
+      0.947,
+      1.099
+    ]
+  },
+  "intramodulo-gc3": {
+    "mode": 3,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 14,
+        "references": 29,
+        "captures": 2
+      },
+      "sha256": "1e14a9b28b05a4c0ba608c749364fe1c05180848bc4038970828424c960f33d5"
+    },
+    "historical_ms": [
+      1.222,
+      1.148,
+      1.181
+    ],
+    "current_ms": [
+      0.972,
+      1.342,
+      3.206
+    ]
+  },
+  "outer-param": {
+    "mode": 0,
+    "status": 1,
+    "lexical": null,
+    "historical_ms": [
+      0.919,
+      0.837,
+      1.014
+    ],
+    "current_ms": [
+      0.866,
+      0.838,
+      0.854
+    ]
+  },
+  "introspect": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 2,
+        "references": 3,
+        "captures": 0
+      },
+      "sha256": "ce24fbaf3cf4a517e6077782db4c1f168bda4de124ba0df7287d98a37f3eecad"
+    },
+    "historical_ms": [
+      0.887,
+      0.84,
+      0.892
+    ],
+    "current_ms": [
+      1.102,
+      1.172,
+      1.082
+    ]
+  },
+  "lexical-gap": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 0,
+        "references": 0,
+        "captures": 0
+      },
+      "sha256": "509c85407788b85d7228a81506b525319a72fddb9928a72181884496b694522e"
+    },
+    "historical_ms": [
+      0.965,
+      0.866,
+      0.868
+    ],
+    "current_ms": [
+      0.844,
+      0.814,
+      0.855
+    ]
+  },
+  "menuto-reservado": {
+    "mode": 0,
+    "status": 0,
+    "lexical": {
+      "counts": {
+        "declarations": 34,
+        "references": 177,
+        "captures": 0
+      },
+      "sha256": "1143a284a896510ecf350b2eb8e728d980c55634bbc2f9e94e89091576be7647"
+    },
+    "historical_ms": [
+      4.976,
+      4.341,
+      7.732
+    ],
+    "current_ms": [
+      5.39,
+      3.407,
+      7.104
+    ]
+  }
+}

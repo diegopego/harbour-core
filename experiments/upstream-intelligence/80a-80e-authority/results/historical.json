@@ -1,0 +1,721 @@
+{
+  "integrity": {
+    "historical_specs": "verified",
+    "tampering": "rejected"
+  },
+  "recipes": {
+    "real-gc0": 0,
+    "fixture-gc0": 0,
+    "fixture-gc3": 0,
+    "fixture-define-gc3": 0,
+    "fixture-invalida": 1,
+    "reservado-gc0": 0,
+    "identity-gc0": 0,
+    "identity-gc3": 0,
+    "limites-gc0": 0,
+    "limites-gc3": 0,
+    "troca-parametro": 0,
+    "troca-local": 0,
+    "intramodulo-gc0": 0,
+    "intramodulo-gc3": 0,
+    "outer-param": 1,
+    "introspect": 0,
+    "lexical-gap": 0,
+    "menuto-reservado": 0
+  },
+  "scale": {
+    "m19": {
+      "symbols": 1556,
+      "functions_and_scopes": 937,
+      "references": 6749,
+      "relations": 3301,
+      "captures": 17,
+      "dependencies": 208,
+      "discovered": 62,
+      "eligible": 62,
+      "selected": 62,
+      "excluded": 0,
+      "ch_physical": 20,
+      "ch_participations": 143,
+      "attempted": 62,
+      "accepted": 62,
+      "refused": 0,
+      "reused": 0,
+      "processed": 62,
+      "collected": 62,
+      "update_ms": 3854.611
+    },
+    "rtl": {
+      "symbols": 1896,
+      "functions_and_scopes": 1154,
+      "references": 8100,
+      "relations": 4141,
+      "captures": 25,
+      "dependencies": 248,
+      "discovered": 112,
+      "eligible": 74,
+      "selected": 74,
+      "excluded": 38,
+      "ch_physical": 21,
+      "ch_participations": 171,
+      "attempted": 74,
+      "accepted": 74,
+      "refused": 0,
+      "reused": 0,
+      "processed": 74,
+      "collected": 74,
+      "update_ms": 4652.297,
+      "invocations": 94,
+      "refusals": []
+    },
+    "core": {
+      "symbols": 3137,
+      "functions_and_scopes": 1885,
+      "references": 12854,
+      "relations": 6464,
+      "captures": 276,
+      "dependencies": 395,
+      "discovered": 112,
+      "eligible": 112,
+      "selected": 112,
+      "excluded": 0,
+      "ch_physical": 52,
+      "ch_participations": 268,
+      "attempted": 38,
+      "accepted": 112,
+      "refused": 0,
+      "reused": 74,
+      "processed": 112,
+      "collected": 38,
+      "update_ms": 2410.469,
+      "invocations": 148,
+      "refusals": []
+    }
+  },
+  "contrib": {
+    "refused": 58,
+    "accepted": 15,
+    "excluded": 1
+  },
+  "descriptors": [
+    [
+      "contrib/gtalleg/gtalleg.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+    ],
+    [
+      "contrib/gtalleg/gtallegs.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtalleg/gtalleg.hbc:3"
+    ],
+    [
+      "contrib/gtqtc/gtqtc.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtqtc/gtqtc.hbc:3"
+    ],
+    [
+      "contrib/gtwvg/gtwvg.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvg/gtwvg.hbc:3"
+    ],
+    [
+      "contrib/gtwvw/gtwvw.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/gtwvw/gtwvw.hbc:1"
+    ],
+    [
+      "contrib/hbamf/hbamf.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbblat/hbblat.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbblat/hbblat.hbc:3"
+    ],
+    [
+      "contrib/hbblink/hbblink.hbp",
+      "excluded",
+      "exclusão explícita"
+    ],
+    [
+      "contrib/hbbmp/hbbmp.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbmp/hbbmp.hbc:5"
+    ],
+    [
+      "contrib/hbbz2/hbbz2.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2/hbbz2.hbp:8"
+    ],
+    [
+      "contrib/hbbz2io/hbbz2io.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbbz2io/hbbz2io.hbp:15"
+    ],
+    [
+      "contrib/hbcairo/hbcairo.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcairo/hbcairo.hbc:10"
+    ],
+    [
+      "contrib/hbcomio/hbcomio.hbp",
+      "refused",
+      "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+    ],
+    [
+      "contrib/hbcomm/hbcomm.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbct/hbct.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbcups/hbcups.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcups/hbcups.hbp:8"
+    ],
+    [
+      "contrib/hbcurl/hbcurl.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+    ],
+    [
+      "contrib/hbcurl/hbcurls.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbcurl/hbcurl.hbc:7"
+    ],
+    [
+      "contrib/hbdoc/hbdoc.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbdoc/hbdoc.hbp:7"
+    ],
+    [
+      "contrib/hbexpat/hbexpat.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbexpat/hbexpat.hbc:9"
+    ],
+    [
+      "contrib/hbfbird/hbfbird.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfbird/hbfbird.hbc:8"
+    ],
+    [
+      "contrib/hbfimage/hbfimage.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbfimage/hbfimage.hbc:3"
+    ],
+    [
+      "contrib/hbformat/hbformat.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbformat/utils/hbformat.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbformat/utils/hbformat.hbp:11"
+    ],
+    [
+      "contrib/hbfoxpro/hbfoxpro.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbfship/hbfship.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbgd/hbgd.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgd/hbgd.hbc:12"
+    ],
+    [
+      "contrib/hbgs/hbgs.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgs/hbgs.hbc:3"
+    ],
+    [
+      "contrib/hbgt/hbgt.hbp",
+      "refused",
+      "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+    ],
+    [
+      "contrib/hbgzio/hbgzio.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbgzio/hbgzio.hbp:13"
+    ],
+    [
+      "contrib/hbhpdf/hbhpdf.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbhpdf/hbhpdf.hbp:8"
+    ],
+    [
+      "contrib/hbhttpd/hbhttpd.hbp",
+      "refused",
+      "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc"
+    ],
+    [
+      "contrib/hblzf/hblzf.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hblzf/hblzf.hbp:8"
+    ],
+    [
+      "contrib/hbmagic/hbmagic.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmagic/hbmagic.hbc:10"
+    ],
+    [
+      "contrib/hbmemio/hbmemio.hbp",
+      "refused",
+      "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+    ],
+    [
+      "contrib/hbmisc/hbmisc.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbmlzo/hbmlzo.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmlzo/hbmlzo.hbp:8"
+    ],
+    [
+      "contrib/hbmxml/hbmxml.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmxml/hbmxml.hbp:8"
+    ],
+    [
+      "contrib/hbmysql/hbmysql.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmysql/hbmysql.hbc:10"
+    ],
+    [
+      "contrib/hbmzip/hbmzip.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbmzip/hbmzip.hbp:9"
+    ],
+    [
+      "contrib/hbnetio/hbnetio.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbnetio/utils/hbnetio/hbnetio.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/hbnetio.hbp:1"
+    ],
+    [
+      "contrib/hbnetio/utils/hbnetio/modules.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbnetio/utils/hbnetio/modules.hbp:1"
+    ],
+    [
+      "contrib/hbnf/hbnf.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbodbc/hbodbc.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbodbc/hbodbc.hbp:7"
+    ],
+    [
+      "contrib/hboslib/hboslib.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbpgsql/hbpgsql.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbpgsql/hbpgsql.hbc:11"
+    ],
+    [
+      "contrib/hbpipeio/hbpipeio.hbp",
+      "refused",
+      "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+    ],
+    [
+      "contrib/hbrun/hbrun.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbrun/hbrun.hbp:1"
+    ],
+    [
+      "contrib/hbsms/hbsms.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbsqlit3/hbsqlit3.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbsqlit3/hbsqlit3.hbc:8"
+    ],
+    [
+      "contrib/hbssl/hbssl.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+    ],
+    [
+      "contrib/hbssl/hbssls.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbssl/hbssl.hbm:1"
+    ],
+    [
+      "contrib/hbtcpio/hbtcpio.hbp",
+      "refused",
+      "receita hbmk2: suporte: nenhum PRG na invocação Harbour planejada"
+    ],
+    [
+      "contrib/hbtest/hbtest.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbtinymt/hbtinymt.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbtinymt/hbtinymt.hbp:10"
+    ],
+    [
+      "contrib/hbtip/hbtip.hbp",
+      "refused",
+      "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbssl.hbc, hbunix.hbc"
+    ],
+    [
+      "contrib/hbtpathy/hbtpathy.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbunix/hbunix.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbunix/hbunix.hbp:8"
+    ],
+    [
+      "contrib/hbwin/hbwin.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbwin/hbolesrv.hbc:1"
+    ],
+    [
+      "contrib/hbxdiff/hbxdiff.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbxdiff/hbxdiff.hbp:8"
+    ],
+    [
+      "contrib/hbxpp/hbxpp.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/hbzebra/hbzebra.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/hbzebra/hbzebra.hbc:7"
+    ],
+    [
+      "contrib/hbziparc/hbziparc.hbp",
+      "refused",
+      "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbmzip.hbc"
+    ],
+    [
+      "contrib/rddads/rddads.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddads/rddads.hbc:6"
+    ],
+    [
+      "contrib/rddbm/rddbm.hbp",
+      "accepted",
+      null
+    ],
+    [
+      "contrib/rddsql/rddsql.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/rddsql/rddsql.hbp:8"
+    ],
+    [
+      "contrib/sddfb/sddfb.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddfb/sddfb.hbc:6"
+    ],
+    [
+      "contrib/sddmy/sddmy.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddmy/sddmy.hbc:6"
+    ],
+    [
+      "contrib/sddoci/sddoci.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddoci/sddoci.hbp:10"
+    ],
+    [
+      "contrib/sddodbc/sddodbc.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddodbc/sddodbc.hbp:7"
+    ],
+    [
+      "contrib/sddpg/sddpg.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddpg/sddpg.hbc:7"
+    ],
+    [
+      "contrib/sddsqlt3/sddsqlt3.hbp",
+      "refused",
+      "receita: ação ou sintaxe fora do recorte seguro: $CORE/contrib/sddsqlt3/sddsqlt3.hbc:4"
+    ],
+    [
+      "contrib/xhb/xhb.hbp",
+      "refused",
+      "receita hbmk2: ambiente: HBC não localizado pelo hbmk2: hbct.hbc, hbfship.hbc, hbtip.hbc, hbxpp.hbc"
+    ]
+  ],
+  "suites": {
+    "semantics": [
+      "classes",
+      "inheritance",
+      "variables",
+      "fields",
+      "maintenance",
+      "reserved"
+    ],
+    "pp": [
+      "26",
+      "27",
+      "28",
+      "29",
+      "30"
+    ],
+    "pp-review": [
+      "30-reserved",
+      "parity",
+      "pragma",
+      "batch"
+    ]
+  },
+  "link": [
+    "gc0",
+    "gc1",
+    "gc2",
+    "gc3"
+  ],
+  "vm": {
+    "session": "ad20acfaf7724a05b0109b8ba0568cdc",
+    "hrb": [
+      "constant",
+      "constructed",
+      "file"
+    ],
+    "sends": 3,
+    "mutations": {
+      "loss": "VM: lacuna, duplicação ou reordenação",
+      "duplicate": "VM: lacuna, duplicação ou reordenação",
+      "reorder": "VM: lacuna, duplicação ou reordenação",
+      "mixed_session": "VM: sessão ou artefato divergente",
+      "missing_end": "VM: sessão incompleta"
+    }
+  },
+  "storage": {
+    "integrity": [
+      "ok"
+    ],
+    "foreign_keys": []
+  },
+  "recovery": {
+    "integrity": [
+      "ok"
+    ],
+    "foreign_keys": []
+  },
+  "rollback": true,
+  "distribution": true,
+  "adoption": {
+    "query_count": 12,
+    "mismatches": []
+  },
+  "core_calls": {
+    "cold_ms": 14965.721,
+    "warm_ms": 177.99,
+    "summary": {
+      "symbols": 3137,
+      "functions_and_scopes": 1885,
+      "references": 12854,
+      "relations": 6464,
+      "captures": 276,
+      "dependencies": 395,
+      "discovered": 112,
+      "eligible": 112,
+      "selected": 112,
+      "excluded": 0,
+      "ch_physical": 52,
+      "ch_participations": 268,
+      "attempted": 112,
+      "accepted": 112,
+      "refused": 0,
+      "reused": 0,
+      "processed": 112,
+      "collected": 112
+    }
+  },
+  "legacy_client": {
+    "release": "aa824b7b3b184792289d4ded",
+    "controls": {
+      "block": "Captura por bloco. Confira a célula e os ambientes destacados.",
+      "macro": "Confira a resolução dinâmica da macro em execução.",
+      "shadow": "Nome ocupado na unidade. Confira colisão e sombreamento neste perfil."
+    },
+    "positions": {
+      "cNormal": 11,
+      "nEntries": 4,
+      "cColorHigh": 0,
+      "static": 0
+    },
+    "headers": {
+      "direct": {
+        "snapshot": 1,
+        "records": {
+          "LeftSide.prg": {
+            "actions": [
+              "install",
+              "remove",
+              "install",
+              "expand",
+              "release"
+            ],
+            "trigger": [
+              75,
+              80
+            ],
+            "rule": [
+              189,
+              194
+            ],
+            "target": "TWICE",
+            "origin": 84,
+            "module": "1"
+          },
+          "RightSide.prg": {
+            "actions": [
+              "install",
+              "remove",
+              "install",
+              "expand",
+              "release"
+            ],
+            "trigger": [
+              95,
+              100
+            ],
+            "rule": [
+              189,
+              194
+            ],
+            "target": "FIXED",
+            "origin": 87,
+            "module": "2"
+          }
+        },
+        "missing": [],
+        "after_header": {
+          "targets": [
+            "FIXED",
+            "THIRD"
+          ],
+          "snapshot": 4,
+          "collected": 2,
+          "reused": 0
+        }
+      },
+      "alternate": {
+        "snapshot": 2,
+        "records": {
+          "LeftSide.prg": {
+            "actions": [
+              "install",
+              "remove",
+              "install",
+              "expand",
+              "release"
+            ],
+            "trigger": [
+              75,
+              80
+            ],
+            "rule": [
+              189,
+              194
+            ],
+            "target": "OTHER",
+            "origin": 85,
+            "module": "3"
+          },
+          "RightSide.prg": {
+            "actions": [
+              "install",
+              "remove",
+              "install",
+              "expand",
+              "release"
+            ],
+            "trigger": [
+              95,
+              100
+            ],
+            "rule": [
+              189,
+              194
+            ],
+            "target": "FIXED",
+            "origin": 88,
+            "module": "4"
+          }
+        },
+        "missing": [],
+        "after_header": {
+          "targets": [
+            "FIXED",
+            "OTHER"
+          ],
+          "snapshot": 5,
+          "collected": 2,
+          "reused": 0
+        }
+      },
+      "subset": {
+        "snapshot": 3,
+        "records": {
+          "LeftSide.prg": {
+            "actions": [
+              "install",
+              "remove",
+              "install",
+              "expand",
+              "release"
+            ],
+            "trigger": [
+              75,
+              80
+            ],
+            "rule": [
+              189,
+              194
+            ],
+            "target": "TWICE",
+            "origin": 84,
+            "module": "1"
+          }
+        },
+        "missing": [
+          "RightSide.prg"
+        ],
+        "after_header": {
+          "targets": [
+            "THIRD"
+          ],
+          "snapshot": 6,
+          "collected": 0,
+          "reused": 1
+        }
+      }
+    }
+  }
+}

@@ -40,3 +40,7 @@ O [inventário do Ciclo 12](../76-80-diagnostics/REPORT.md#autoridade-semântica
 ## HBCI · decisão permanente de Diego
 
 Não introduza nem amplie réplicas de regras léxicas, sintáticas ou semânticas do Harbour, inclusive em C, PRG, geradores e dados. Use a implementação oficial, fatos diretos ou fonte única compartilhada. Experimentos temporários exigem escopo, prazo e isolamento. Após 80E só reproduza réplicas herdadas como histórico. Revise inventário e consumidores de 80a-80e-authority em cada mudança. Diferencial não confere autoridade.
+
+## Encerramento experimental de 80E
+
+O [registro por consumidor](../80a-80e-authority/rules.json) e o [relatório diferencial](../80a-80e-authority/REPORT.md) delimitam o que restou operacional em A. A ABI 10 preserva decisões observadas e retira dependências de simulação. O ensaio é parcial. Diego ainda precisa decidir sobre uma eventual fonte compartilhada de transferências e registro. Nenhuma escolha de extensão, linguagem ou serviço foi feita.

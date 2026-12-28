@@ -1,5 +1,11 @@
 # Guia de adoção por projeto
 
+## Vigente após 80E
+
+Após preparar intl, use `hbci_intl audit --unit utils/hbi18n/hbi18n.prg --name Len`.
+
+[Preparação, três interfaces e limites](../80a-80e-authority/USAGE.md). A auditoria de Len mantém cinco sítios e cobertura parcial. Exemplos anteriores de rename, classes, fields, efeitos, fluxo e candidatos de despacho são históricos. Essas capacidades dependentes foram retiradas ou retornam lacunas. Permanecem mensagens observadas, sessões explícitas, vínculos e grafo de chamadas. Esta ressalva prevalece sobre o texto anterior abaixo.
+
 Instale o HBCI em prefixo privado e defina uma base de estado fora do
 projeto. Reutilize essa base entre processos. Uma investigação inicial
 pode começar com duas unidades revisadas.

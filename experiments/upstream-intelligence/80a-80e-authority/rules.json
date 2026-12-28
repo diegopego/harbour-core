@@ -14,7 +14,10 @@
     "replacement_and_exit": "nome oficial gerado e ausência explícita de semântica",
     "after": "retirado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/diagnostics.py#L2"
+    ]
   },
   "S01": {
     "owner": "frontend",
@@ -30,7 +33,10 @@
     "replacement_and_exit": "somente tamanho oficial e identificação, exigir transferência da VM",
     "after": "isolado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/observer.c#L864"
+    ]
   },
   "S02": {
     "owner": "fluxo",
@@ -46,7 +52,10 @@
     "replacement_and_exit": "transferências oficiais e paridade por caminho",
     "after": "bloqueado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/value_flow.py#L11"
+    ]
   },
   "S03": {
     "owner": "efeitos",
@@ -61,7 +70,10 @@
     "replacement_and_exit": "sucessores oficiais e efeitos comprovados",
     "after": "bloqueado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/effects.py#L12"
+    ]
   },
   "S04": {
     "owner": "8B",
@@ -77,7 +89,10 @@
     "replacement_and_exit": "remover interpretação antes de integrar B",
     "after": "isolado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/60a-60e-architecture/native.c#L54"
+    ]
   },
   "C01": {
     "owner": "classes",
@@ -94,7 +109,11 @@
     "replacement_and_exit": "registro observado ligado ao produto",
     "after": "isolado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/observer.c#L1190",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/project.py#L364"
+    ]
   },
   "C02": {
     "owner": "despacho",
@@ -109,7 +128,10 @@
     "replacement_and_exit": "hb_objGetMethod com sessão e artefato",
     "after": "bloqueado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/dispatch.py#L113"
+    ]
   },
   "N01": {
     "owner": "audit",
@@ -124,7 +146,12 @@
     "replacement_and_exit": "PP oficial e seletor opaco com lacuna se ausente",
     "after": "retirado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/cli.py#L472",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/audit.py#L17",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/76-80-diagnostics/policy.py#L34"
+    ]
   },
   "N02": {
     "owner": "transporte",
@@ -141,7 +168,11 @@
     "replacement_and_exit": "reusar PP para comparação, manter decisão nativa",
     "after": "retirado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/transport.py#L465",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/transport.py#L566"
+    ]
   },
   "N03": {
     "owner": "refatoração",
@@ -156,7 +187,10 @@
     "replacement_and_exit": "recompilação e vínculos por perfil antes de propor",
     "after": "bloqueado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/rename.py#L27"
+    ]
   },
   "V01": {
     "owner": "escopos",
@@ -172,7 +206,11 @@
     "replacement_and_exit": "constantes oficiais ou lacuna",
     "after": "retirado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/transport.py#L317",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/queries.py#L258"
+    ]
   },
   "V02": {
     "owner": "aliases",
@@ -188,7 +226,10 @@
     "replacement_and_exit": "exigir resolução no emissor",
     "after": "isolado",
     "until": "80E",
-    "class": "duplication"
+    "class": "duplication",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/observer.c#L1286"
+    ]
   },
   "I01": {
     "owner": "cliente",
@@ -203,7 +244,10 @@
     "replacement_and_exit": "manter como restrição de interface",
     "after": "derivado legítimo",
     "until": null,
-    "class": "interface"
+    "class": "interface",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/51-55-calls/client.prg#L18"
+    ]
   },
   "O01": {
     "owner": "frontend",
@@ -220,7 +264,11 @@
     "replacement_and_exit": "preservar revisão e vínculo",
     "after": "derivado legítimo",
     "until": null,
-    "class": "observation"
+    "class": "observation",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/observer.c#L692",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/observer.c#L756"
+    ]
   },
   "D01": {
     "owner": "consulta",
@@ -235,7 +283,10 @@
     "replacement_and_exit": "manter hipótese até prova de link",
     "after": "derivado legítimo",
     "until": null,
-    "class": "derivation"
+    "class": "derivation",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/call_graph.py#L110"
+    ]
   },
   "D02": {
     "owner": "política",
@@ -249,7 +300,10 @@
     "replacement_and_exit": "exigir revisão em ambiguidade",
     "after": "derivado legítimo",
     "until": null,
-    "class": "derivation"
+    "class": "derivation",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/76-80-diagnostics/migration.py#L12"
+    ]
   },
   "U01": {
     "owner": "build",
@@ -263,6 +317,10 @@
     "replacement_and_exit": "limitar ao layout medido, revisar antes de expandir",
     "after": "bloqueado para expansão",
     "until": null,
-    "class": "unknown"
+    "class": "unknown",
+    "base_evidence": [
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/native.py#L99",
+      "https://github.com/diegopego/harbour-core/blob/884e98b2fa134c1094012f6ac0f50d363fd51736/experiments/upstream-intelligence/hbci/hbci_runtime/bridge.py#L239"
+    ]
   }
 }

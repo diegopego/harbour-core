@@ -1,5 +1,11 @@
 # Contrato JSON do hbci 0.3
 
+## Vigente após 80E
+
+O envelope JSON v1 mantém os comandos. Trate gaps, first_missing, decisão refused ou truncated como limites reais. Reindexe com ABI 10. requested_name ecoa o seletor da auditoria. O marcador dynamic.macro identifica nomenclatura no enum.
+
+[Preparação, três interfaces e limites](../80a-80e-authority/USAGE.md). A auditoria de Len mantém cinco sítios e cobertura parcial. Exemplos anteriores de rename, classes, fields, efeitos, fluxo e candidatos de despacho são históricos. Essas capacidades dependentes foram retiradas ou retornam lacunas. Permanecem mensagens observadas, sessões explícitas, vínculos e grafo de chamadas. Esta ressalva prevalece sobre o texto anterior abaixo.
+
 Uma execução normal emite um objeto JSON. Sucesso de operação usa código
 0, inclusive abstenção, ambiguidade, snapshot antigo, consulta vazia e
 índice parcialmente coletado. Erro de sintaxe da CLI usa 2, configuração
