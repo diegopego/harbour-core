@@ -1,0 +1,3716 @@
+{
+  "snapshot": {
+    "core": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "base": "eae30392e3ea338762c4cc3db63134e01978ccf5",
+    "fixtures": {
+      "fixtures/arguments.prg": {
+        "sha256": "4467958cbc593fe3c8314617f274a67f27ddf24b20231903365b813aab89f36c",
+        "bytes": 610
+      },
+      "fixtures/boundary.ch": {
+        "sha256": "7d9064027ba06124f68e2daba0efed5555d8a0afce4ff1f1898b407b32c1c995",
+        "bytes": 40
+      },
+      "fixtures/boundary.prg": {
+        "sha256": "2f812738d9ce4dd4be5f0ca280263af64fe517ad451ac87426b7aef8c2a1dc14",
+        "bytes": 502
+      },
+      "fixtures/catalog.prg": {
+        "sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+        "bytes": 391
+      },
+      "fixtures/chain.ch": {
+        "sha256": "a681ac8c95a5164eec6a20a87fc404f8aea406efefe344fee4fd40106a05fdc4",
+        "bytes": 125
+      },
+      "fixtures/inline-return.prg": {
+        "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+        "bytes": 55
+      },
+      "fixtures/interface.ch": {
+        "sha256": "817c55a2336c19c20f18574b0ce46fa48b5f043c5c5a09ae96eb11f98f051400",
+        "bytes": 108
+      },
+      "fixtures/intrinsic.prg": {
+        "sha256": "7190d68252d9b7b82e175d85e7fcc84700648cceacf0ab90cf3a7b5f13a9877b",
+        "bytes": 38
+      },
+      "fixtures/leaf.prg": {
+        "sha256": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c",
+        "bytes": 210
+      },
+      "fixtures/legacy.prg": {
+        "sha256": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde",
+        "bytes": 146
+      },
+      "fixtures/main.prg": {
+        "sha256": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "bytes": 209
+      },
+      "fixtures/member.prg": {
+        "sha256": "d571a55dc236ef535c9f8f902c58bd350664da5ea7024feebef6c2aac0659272",
+        "bytes": 370
+      },
+      "fixtures/middle.prg": {
+        "sha256": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "bytes": 169
+      },
+      "fixtures/provider1.prg": {
+        "sha256": "4d79883254df0988fbc60cb7855f2377e215afa592f3dff5ec25869a3be9c538",
+        "bytes": 40
+      },
+      "fixtures/provider2.prg": {
+        "sha256": "010a3e1563eecc950f77149eb4530cb4e10f9896d6aa8f2a98eec91ecf11f75a",
+        "bytes": 41
+      },
+      "fixtures/single.prg": {
+        "sha256": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d",
+        "bytes": 590
+      }
+    }
+  },
+  "producer": {
+    "harbour_sha256": "fe46562251289a5a7585f39489b10b7b1676fb21396133c86512fa6471fd2ca0",
+    "hbmk2_sha256": "071f11dbf6c8eb1b0508f884135eb9b3052e8a53b7bd300b4fc2f679e1599a81",
+    "version": {
+      "argv": [
+        "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+        "-build"
+      ],
+      "status": 0,
+      "stdout": "Harbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\n\n",
+      "stderr": "Harbour Build Info\n---------------------------\nVersion: Harbour 3.2.1dev (r2612110204)\nCompiler: GNU C 13.3 (64-bit)\nPlatform: Linux 7.0.0-44-generic x86_64\nPCode version: 0.3\nChangeLog last entry: 2026-12-11 03:04 UTC+0100 Przemyslaw Czerpak (druzus/at/sen.waw.pl)\nChangeLog ID: 8f08e4e815dbf61ca59bef67db8d73b434581ab8\nBuilt on: Dec 19 2026 16:36:55\nBuild options: (Clipper 5.3b) (Clipper 5.x undoc) \n---------------------------\n",
+      "ms": 2.686183
+    },
+    "gcc": {
+      "argv": [
+        "gcc",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": "",
+      "ms": 3.109416
+    },
+    "ld": {
+      "argv": [
+        "ld",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "GNU ld (GNU Binutils for Ubuntu) 2.42\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or (at your option) a later version.\nThis program has absolutely no warranty.\n",
+      "stderr": "",
+      "ms": 5.349736
+    }
+  },
+  "peak_children_kib": 56096,
+  "cases": {
+    "legacy-w0": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w0",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/legacy.prg",
+      "bytes": 146,
+      "sha256": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/legacy.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/legacy-w0/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/legacy-w0.c",
+          "-w0",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 4.354591
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "9467fdba4f0473a3edabf1093dae1ac5bda421b590f557656d76bee05187b719",
+          "bytes": 941
+        },
+        ".ppo": {
+          "sha256": "80f23826a9e9316051bd1caaa62a71d8e2f325281d66a47bbcc3a6b5031e1b7c",
+          "bytes": 152
+        }
+      }
+    },
+    "catalog-w0": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w0",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/catalog.prg",
+      "bytes": 391,
+      "sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w0/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w0.c",
+          "-w0",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 4.666963
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "70919ad4206a5d9481dbe747c32ddce4aea384ecd1d5ac5c9a4323e97e1bc839",
+          "bytes": 3666
+        },
+        ".ppo": {
+          "sha256": "80743f130e20aeb22971dce5471769192b515c96619a4e78888f0d53e15d7cae",
+          "bytes": 1761
+        }
+      }
+    },
+    "inline-return-w0": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w0",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/inline-return.prg",
+      "bytes": 55,
+      "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/inline-return.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/inline-return-w0/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/inline-return-w0.c",
+          "-w0",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/inline-return.prg(1) Error E0030  Syntax error \"syntax error at 'AS'\"\n",
+        "ms": 2.645746
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+          "bytes": 55
+        }
+      }
+    },
+    "intrinsic-w0": {
+      "stage": 88,
+      "class": "compiler-output",
+      "profile": [
+        "-w0",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/intrinsic.prg",
+      "bytes": 38,
+      "sha256": "7190d68252d9b7b82e175d85e7fcc84700648cceacf0ab90cf3a7b5f13a9877b",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/intrinsic.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/intrinsic-w0/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/intrinsic-w0.c",
+          "-w0",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/intrinsic.prg(2) Error E0021  Incorrect number of arguments in LEN \nPassed: 0, expected: 1\n",
+        "ms": 2.827759
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "f61875e23792e4330ec726bcf3d0a4d8fb86918974c8e119e366951bbd8a223f",
+          "bytes": 44
+        }
+      }
+    },
+    "core-class-w0": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w0",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+      "bytes": 38593,
+      "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/core-class-w0/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/core-class-w0.c",
+          "-w0",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 19.886512
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "c51906176b850e7266cfecdeacb0d2f425719b2a6169c7338d440d4789b415ca",
+          "bytes": 59561
+        },
+        ".ppo": {
+          "sha256": "1ac345798dd0b9d3708f571521b5b0431673eac8b3c9faff92dda778b59d8c4e",
+          "bytes": 39059
+        }
+      }
+    },
+    "legacy-w1": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/legacy.prg",
+      "bytes": 146,
+      "sha256": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/legacy.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/legacy-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/legacy-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 5.582259
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "88f3403e1badf470e582c282d4d3404dc440acd294ab26db0ea9c7942674cdc4",
+          "bytes": 941
+        },
+        ".ppo": {
+          "sha256": "80f23826a9e9316051bd1caaa62a71d8e2f325281d66a47bbcc3a6b5031e1b7c",
+          "bytes": 152
+        }
+      }
+    },
+    "catalog-w1": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/catalog.prg",
+      "bytes": 391,
+      "sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 5.157237
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "64125a5a7cc14ff3893a124cbf731cb14a33ef2394ee42adea248e2125f45701",
+          "bytes": 3666
+        },
+        ".ppo": {
+          "sha256": "80743f130e20aeb22971dce5471769192b515c96619a4e78888f0d53e15d7cae",
+          "bytes": 1761
+        }
+      }
+    },
+    "inline-return-w1": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/inline-return.prg",
+      "bytes": 55,
+      "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/inline-return.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/inline-return-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/inline-return-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/inline-return.prg(1) Error E0030  Syntax error \"syntax error at 'AS'\"\n",
+        "ms": 1.687438
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+          "bytes": 55
+        }
+      }
+    },
+    "intrinsic-w1": {
+      "stage": 88,
+      "class": "compiler-output",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/intrinsic.prg",
+      "bytes": 38,
+      "sha256": "7190d68252d9b7b82e175d85e7fcc84700648cceacf0ab90cf3a7b5f13a9877b",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/intrinsic.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/intrinsic-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/intrinsic-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/intrinsic.prg(2) Error E0021  Incorrect number of arguments in LEN \nPassed: 0, expected: 1\n",
+        "ms": 2.530186
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "f61875e23792e4330ec726bcf3d0a4d8fb86918974c8e119e366951bbd8a223f",
+          "bytes": 44
+        }
+      }
+    },
+    "core-class-w1": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+      "bytes": 38593,
+      "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/core-class-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/core-class-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 25.744723
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "84b6cf85121108d1ed1a5bad88ca53709b00de176f8054f4d6cf32bde160c23d",
+          "bytes": 59561
+        },
+        ".ppo": {
+          "sha256": "1ac345798dd0b9d3708f571521b5b0431673eac8b3c9faff92dda778b59d8c4e",
+          "bytes": 39059
+        }
+      }
+    },
+    "legacy-w3": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/legacy.prg",
+      "bytes": 146,
+      "sha256": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/legacy.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/legacy-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/legacy-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.654916
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "6ffbc734a8a97f3941a70323fa4b0cc5238d19da2f3d014fa4f6624e8d5aa334",
+          "bytes": 941
+        },
+        ".ppo": {
+          "sha256": "80f23826a9e9316051bd1caaa62a71d8e2f325281d66a47bbcc3a6b5031e1b7c",
+          "bytes": 152
+        }
+      }
+    },
+    "catalog-w3": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/catalog.prg",
+      "bytes": 391,
+      "sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "\rfixtures/catalog.prg(4) Warning W0019  Duplicate declaration of function 'SAMPLE'\n",
+        "ms": 5.727546
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "337af23d6a1de025e82d26c3fbb99ae8f3c3affb165be48f63c301bf9deb4d58",
+          "bytes": 3666
+        },
+        ".ppo": {
+          "sha256": "80743f130e20aeb22971dce5471769192b515c96619a4e78888f0d53e15d7cae",
+          "bytes": 1761
+        }
+      }
+    },
+    "inline-return-w3": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/inline-return.prg",
+      "bytes": 55,
+      "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/inline-return.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/inline-return-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/inline-return-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/inline-return.prg(1) Error E0030  Syntax error \"syntax error at 'AS'\"\n",
+        "ms": 3.356025
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+          "bytes": 55
+        }
+      }
+    },
+    "intrinsic-w3": {
+      "stage": 88,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/intrinsic.prg",
+      "bytes": 38,
+      "sha256": "7190d68252d9b7b82e175d85e7fcc84700648cceacf0ab90cf3a7b5f13a9877b",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/intrinsic.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/intrinsic-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/intrinsic-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/intrinsic.prg(2) Error E0021  Incorrect number of arguments in LEN \nPassed: 0, expected: 1\n",
+        "ms": 4.951984
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "f61875e23792e4330ec726bcf3d0a4d8fb86918974c8e119e366951bbd8a223f",
+          "bytes": 44
+        }
+      }
+    },
+    "core-class-w3": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+      "bytes": 38593,
+      "sha256": "af249d668369bcf0afaf05b8162337cff5f5fc62268e9ad971700cf08621d160",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/tgetlist.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/core-class-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/core-class-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 26.526845
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "c136b2db9f550fe77843c9e2dcdd8e96513676c9e53129de583aff47a448e135",
+          "bytes": 59561
+        },
+        ".ppo": {
+          "sha256": "4dd9a25b29c717af1d362acaee074f622dae4cd72a59bf64cc7a375bd5f8d517",
+          "bytes": 39052
+        }
+      }
+    },
+    "catalog-w3-es2": {
+      "stage": 86,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-es2"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/catalog.prg",
+      "bytes": 391,
+      "sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w3-es2/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w3-es2.c",
+          "-w3",
+          "-es2"
+        ],
+        "status": 1,
+        "stdout": "\nNo code generated.\n",
+        "stderr": "\rfixtures/catalog.prg(4) Warning W0019  Duplicate declaration of function 'SAMPLE'\n",
+        "ms": 4.929086
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "80743f130e20aeb22971dce5471769192b515c96619a4e78888f0d53e15d7cae",
+          "bytes": 1761
+        }
+      }
+    },
+    "real-hbtest-w1": {
+      "stage": 86,
+      "class": "real-project-build",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Projeto compilado sem execução. Trace registra flags efetivas.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbp",
+          "-trace",
+          "-rebuild",
+          "-inc-",
+          "-workdir=/tmp/hbci-14.UDv5hVxm/real-work",
+          "-o/tmp/hbci-14.UDv5hVxm/real",
+          "-w1"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 /home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbx /home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/core.prg -w3 -es2 -D__HBEXTREQ__ -w1 -o/tmp/hbci-14.UDv5hVxm/real-work/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nCompiling '/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbx'...\n\rLines 31, Functions/Procedures 1\nGenerating C source output to '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.c'... Done.\nCompiling '/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/core.prg'...\n\r100\r\r100\r\r200\r\rLines 401, Functions/Procedures 7\nGenerating C source output to '/tmp/hbci-14.UDv5hVxm/real-work/core.c'... Done.\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.c' '/tmp/hbci-14.UDv5hVxm/real-work/core.c'\nhbmk2: Lib command:\nar rcs '/tmp/hbci-14.UDv5hVxm/libreal.a' '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.o' '/tmp/hbci-14.UDv5hVxm/real-work/core.o'\n",
+        "stderr": "",
+        "ms": 295.671506
+      },
+      "product_sha256": "7026b9927ea0d6bc6269cc96699c3247dd38f4ab82fcb954b2b97160ad1a0dd3"
+    },
+    "legacy-run-w1": {
+      "stage": 86,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/legacy.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/legacy.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/legacy.c '../../../.hbmk/linux/gcc/_hbmkaut_legacy.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/legacy.o '.hbmk/linux/gcc/_hbmkaut_legacy.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 330.237968
+      },
+      "units": {
+        "fixtures/legacy.prg": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde"
+      },
+      "product_sha256": "e528a41d3d01490105505ac1af301173c60ff34ebd581146a22f0bb8cfd07297",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "e528a41d3d01490105505ac1af301173c60ff34ebd581146a22f0bb8cfd07297",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\n        15",
+        "stderr": "",
+        "ms": 9.546908
+      }
+    },
+    "member-w1": {
+      "stage": 87,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/member.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/member.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/member.c '../../../.hbmk/linux/gcc/_hbmkaut_member.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/member.o '.hbmk/linux/gcc/_hbmkaut_member.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 334.031583
+      },
+      "units": {
+        "fixtures/member.prg": "d571a55dc236ef535c9f8f902c58bd350664da5ea7024feebef6c2aac0659272"
+      },
+      "product_sha256": "e1b4b829797306cba6372e37520a8ff51249b7a448ab70cb1dc841a537a4950b",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "e1b4b829797306cba6372e37520a8ff51249b7a448ab70cb1dc841a537a4950b",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\naccepted          7\nrefused         44          7",
+        "stderr": "",
+        "ms": 9.409636
+      }
+    },
+    "arguments-w1": {
+      "stage": 88,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/arguments.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/arguments.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/arguments.c '../../../.hbmk/linux/gcc/_hbmkaut_arguments.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/arguments.o '.hbmk/linux/gcc/_hbmkaut_arguments.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 403.947922
+      },
+      "units": {
+        "fixtures/arguments.prg": "4467958cbc593fe3c8314617f274a67f27ddf24b20231903365b813aab89f36c"
+      },
+      "product_sha256": "2d8775e54cc88bdde280a3eb95ec03ea3f52dc3845526c955bb8f6b3ae99f572",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "2d8775e54cc88bdde280a3eb95ec03ea3f52dc3845526c955bb8f6b3ae99f572",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nassignment text\nabsent          0\nexplicit          1\nhole          2\nexplicit-pair          2\nexcess          2\nreference          6          6\nexpression          6\nalternate NIL",
+        "stderr": "",
+        "ms": 14.469971
+      }
+    },
+    "real-hbtest-w3": {
+      "stage": 86,
+      "class": "real-project-build",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Projeto compilado sem execução. Trace registra flags efetivas.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbp",
+          "-trace",
+          "-rebuild",
+          "-inc-",
+          "-workdir=/tmp/hbci-14.UDv5hVxm/real-work",
+          "-o/tmp/hbci-14.UDv5hVxm/real",
+          "-w3"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 /home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbx /home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/core.prg -w3 -es2 -D__HBEXTREQ__ -o/tmp/hbci-14.UDv5hVxm/real-work/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nCompiling '/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/hbtest.hbx'...\n\rLines 31, Functions/Procedures 1\nGenerating C source output to '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.c'... Done.\nCompiling '/home/diego/devel/harbour-refactor-astra/harbour-core/contrib/hbtest/core.prg'...\n\r100\r\r100\r\r200\r\rLines 401, Functions/Procedures 7\nGenerating C source output to '/tmp/hbci-14.UDv5hVxm/real-work/core.c'... Done.\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.c' '/tmp/hbci-14.UDv5hVxm/real-work/core.c'\nhbmk2: Lib command:\nar rcs '/tmp/hbci-14.UDv5hVxm/libreal.a' '/tmp/hbci-14.UDv5hVxm/real-work/hbtest.o' '/tmp/hbci-14.UDv5hVxm/real-work/core.o'\n",
+        "stderr": "",
+        "ms": 341.899129
+      },
+      "product_sha256": "7026b9927ea0d6bc6269cc96699c3247dd38f4ab82fcb954b2b97160ad1a0dd3"
+    },
+    "legacy-run-w3": {
+      "stage": 86,
+      "class": "build-product",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "fixtures/legacy.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/legacy.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/legacy.c '../../../.hbmk/linux/gcc/_hbmkaut_legacy.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/legacy.o '.hbmk/linux/gcc/_hbmkaut_legacy.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 379.718123
+      },
+      "units": {
+        "fixtures/legacy.prg": "33b30807a17b3619d25a8d60b5964f236abc13779960accf70d6194897fdfcde"
+      },
+      "product_sha256": "e528a41d3d01490105505ac1af301173c60ff34ebd581146a22f0bb8cfd07297",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "e528a41d3d01490105505ac1af301173c60ff34ebd581146a22f0bb8cfd07297",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\n        15",
+        "stderr": "",
+        "ms": 14.191429
+      }
+    },
+    "member-w3": {
+      "stage": 87,
+      "class": "build-product",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "fixtures/member.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/member.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/member.c '../../../.hbmk/linux/gcc/_hbmkaut_member.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/member.o '.hbmk/linux/gcc/_hbmkaut_member.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 333.083137
+      },
+      "units": {
+        "fixtures/member.prg": "d571a55dc236ef535c9f8f902c58bd350664da5ea7024feebef6c2aac0659272"
+      },
+      "product_sha256": "e1b4b829797306cba6372e37520a8ff51249b7a448ab70cb1dc841a537a4950b",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "e1b4b829797306cba6372e37520a8ff51249b7a448ab70cb1dc841a537a4950b",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\naccepted          7\nrefused         44          7",
+        "stderr": "",
+        "ms": 9.519528
+      }
+    },
+    "arguments-w3": {
+      "stage": 88,
+      "class": "build-product",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "fixtures/arguments.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/arguments.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/arguments.c '../../../.hbmk/linux/gcc/_hbmkaut_arguments.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/arguments.o '.hbmk/linux/gcc/_hbmkaut_arguments.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 335.856719
+      },
+      "units": {
+        "fixtures/arguments.prg": "4467958cbc593fe3c8314617f274a67f27ddf24b20231903365b813aab89f36c"
+      },
+      "product_sha256": "2d8775e54cc88bdde280a3eb95ec03ea3f52dc3845526c955bb8f6b3ae99f572",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "2d8775e54cc88bdde280a3eb95ec03ea3f52dc3845526c955bb8f6b3ae99f572",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nassignment text\nabsent          0\nexplicit          1\nhole          2\nexplicit-pair          2\nexcess          2\nreference          6          6\nexpression          6\nalternate NIL",
+        "stderr": "",
+        "ms": 11.854724
+      }
+    },
+    "archive-1": {
+      "stage": 89,
+      "class": "build-product",
+      "profile": [
+        "-hblib"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oboundary",
+          "-hblib",
+          "fixtures/provider1.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 fixtures/provider1.prg -q -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/provider1.c\nhbmk2: Creating static library... libboundary.a\nhbmk2: Lib command:\nar rcs libboundary.a .hbmk/linux/gcc/provider1.o\n",
+        "stderr": "",
+        "ms": 305.530684
+      },
+      "units": {
+        "fixtures/provider1.prg": "4d79883254df0988fbc60cb7855f2377e215afa592f3dff5ec25869a3be9c538"
+      },
+      "product_sha256": "db944da617bc8d9da067f1bc6925a1293557d4e77fe7420bf8d994ad47a4c860"
+    },
+    "boundary-1": {
+      "stage": 89,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-L.",
+        "-lboundary"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-ldflag=-Wl,-Map=product.map,--cref",
+          "-w3",
+          "-L.",
+          "-lboundary",
+          "fixtures/boundary.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/boundary.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/boundary.c '../../../.hbmk/linux/gcc/_hbmkaut_boundary.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/boundary.o '.hbmk/linux/gcc/_hbmkaut_boundary.o'   -Wl,-Map=product.map,--cref -Wl,--start-group -lboundary -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc' -L.\n",
+        "stderr": "",
+        "ms": 419.165401
+      },
+      "units": {
+        "fixtures/boundary.prg": "2f812738d9ce4dd4be5f0ca280263af64fe517ad451ac87426b7aef8c2a1dc14"
+      },
+      "product_sha256": "8468adfb32a1c0ff200bbff0a3374d16c493564ed92542c4918d82793a5395eb",
+      "link_map": {
+        "sha256": "4bb0bcdb6121af9b513fa6e93ae8a657a1002cc733339d446f1bdc352a1f8f15",
+        "excerpt": [
+          "./libboundary.a(provider1.o)  .hbmk/linux/gcc/boundary.o (HB_FUN_BOUNDARYVALUE)",
+          "                0x000000000000f390                HB_FUN_BOUNDARYVALUE",
+          "HB_FUN_BOUNDARYVALUE                              ./libboundary.a(provider1.o)"
+        ]
+      },
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "8468adfb32a1c0ff200bbff0a3374d16c493564ed92542c4918d82793a5395eb",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nconversion .T. 41\nconversion-failure .F. NIL\nassertion-observed-value C 41\nheader-origin 41",
+        "stderr": "",
+        "ms": 11.248792
+      }
+    },
+    "archive-2": {
+      "stage": 89,
+      "class": "build-product",
+      "profile": [
+        "-hblib"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oboundary",
+          "-hblib",
+          "fixtures/provider2.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 fixtures/provider2.prg -q -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/provider2.c\nhbmk2: Creating static library... libboundary.a\nhbmk2: Lib command:\nar rcs libboundary.a .hbmk/linux/gcc/provider2.o\n",
+        "stderr": "",
+        "ms": 261.214385
+      },
+      "units": {
+        "fixtures/provider2.prg": "010a3e1563eecc950f77149eb4530cb4e10f9896d6aa8f2a98eec91ecf11f75a"
+      },
+      "product_sha256": "25065472f363ea840e29b6d3fc1a4eef52111c9413793e0edf6f9e7ff7e7e0ec"
+    },
+    "boundary-2": {
+      "stage": 89,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-L.",
+        "-lboundary"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-ldflag=-Wl,-Map=product.map,--cref",
+          "-w3",
+          "-L.",
+          "-lboundary",
+          "fixtures/boundary.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/boundary.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/boundary.c '../../../.hbmk/linux/gcc/_hbmkaut_boundary.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/boundary.o '.hbmk/linux/gcc/_hbmkaut_boundary.o'   -Wl,-Map=product.map,--cref -Wl,--start-group -lboundary -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc' -L.\n",
+        "stderr": "",
+        "ms": 358.994024
+      },
+      "units": {
+        "fixtures/boundary.prg": "2f812738d9ce4dd4be5f0ca280263af64fe517ad451ac87426b7aef8c2a1dc14"
+      },
+      "product_sha256": "90c288be0c9874576a83c34ea6e640babdb43824cc7492a9cdca3147ea644d2b",
+      "link_map": {
+        "sha256": "537a13c4127414b549f27346a396edb115a0b5edd731137d3e2f16e84d4f527b",
+        "excerpt": [
+          "./libboundary.a(provider2.o)  .hbmk/linux/gcc/boundary.o (HB_FUN_BOUNDARYVALUE)",
+          "                0x000000000000f390                HB_FUN_BOUNDARYVALUE",
+          "HB_FUN_BOUNDARYVALUE                              ./libboundary.a(provider2.o)"
+        ]
+      },
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "90c288be0c9874576a83c34ea6e640babdb43824cc7492a9cdca3147ea644d2b",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nconversion .F. NIL\nconversion-failure .F. NIL\nassertion-observed-value C bad\nheader-origin bad",
+        "stderr": "",
+        "ms": 7.401726
+      }
+    },
+    "boundary-ppo": {
+      "stage": 89,
+      "class": "compiler-output",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/boundary.prg",
+      "bytes": 502,
+      "sha256": "2f812738d9ce4dd4be5f0ca280263af64fe517ad451ac87426b7aef8c2a1dc14",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/boundary.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/boundary-ppo/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/boundary-ppo.c",
+          "-w3"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.407126
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "9ad9aa241e0c81e3684d2deda3a33bfed7c837ca85655f25af03adfb980d54a4",
+          "bytes": 2273
+        },
+        ".ppo": {
+          "sha256": "558eb45ccba6cb381b81f4e8c8804cc79ce533ab0af46424940d9057703c5d92",
+          "bytes": 534,
+          "text": "#line 3 \"fixtures/boundary.prg\"\nPROCEDURE Main()\n   LOCAL c := BoundaryValue()\n   LOCAL n := NIL\n\n   QOut( \"conversion\", Checked( c, @n ), n )\n   QOut( \"conversion-failure\", Checked( \"abc\", @n ), n )\n   QOut( \"assertion-observed-value\", ValType( c ), c )\n   QOut( \"header-origin\", BoundaryValue() )\n   RETURN\n\nSTATIC FUNCTION Checked( c, n )\n   LOCAL nParsed\n   n := NIL\n   IF ! HB_ISSTRING( c )\n      RETURN .F.\n   ENDIF\n   nParsed := Val( c )\n   IF hb_ntos( nParsed ) == c\n      n := nParsed\n      RETURN .T.\n   ENDIF\n   RETURN .F.\n"
+        },
+        ".ppt": {
+          "sha256": "500e9ac08978e8b2638fb9c56813825dd89d7fdedc92a1e1b3690dd2d5765991",
+          "bytes": 577,
+          "text": "fixtures/boundary.prg(7) >? \"conversion\", Checked( c, @n ), n<\n#command >QOut( \"conversion\", Checked( c, @n ), n )<\nfixtures/boundary.prg(8) >? \"conversion-failure\", Checked( \"abc\", @n ), n<\n#command >QOut( \"conversion-failure\", Checked( \"abc\", @n ), n )<\nfixtures/boundary.prg(9) >? \"assertion-observed-value\", ValType( c ), c<\n#command >QOut( \"assertion-observed-value\", ValType( c ), c )<\nfixtures/boundary.prg(10) >BOUNDARY_CALL()<\n#define >BoundaryValue()<\nfixtures/boundary.prg(10) >? \"header-origin\", BoundaryValue()<\n#command >QOut( \"header-origin\", BoundaryValue() )<\n"
+        }
+      }
+    },
+    "single-legacy-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 287.964922
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "f17c9dca3897357d77d862c03caae473a91391cf842324adcccbdc0e91e92789",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "f17c9dca3897357d77d862c03caae473a91391cf842324adcccbdc0e91e92789",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 10.091284
+      }
+    },
+    "single-legacy-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dMUTANT",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w1 -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 304.558966
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "8cf453ec5f57b905a6b89263520cbf770f920e9a2e3a563ac795e0b19893e646",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "8cf453ec5f57b905a6b89263520cbf770f920e9a2e3a563ac795e0b19893e646",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 5.620163
+      },
+      "first_observed_failure": {
+        "file": "fixtures/single.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "single-legacy-parity": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 321.752828
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "f17c9dca3897357d77d862c03caae473a91391cf842324adcccbdc0e91e92789",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "f17c9dca3897357d77d862c03caae473a91391cf842324adcccbdc0e91e92789",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 9.756725
+      },
+      "comparison": {
+        "same_product": true,
+        "same_output": true
+      }
+    },
+    "single-declared-w1-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dDECLARED"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dDECLARED",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w1 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 312.397372
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "2d0f739acb96fb4cec34e59dcc83e85c23729b968d029fa66d234b5f397eab0b",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "2d0f739acb96fb4cec34e59dcc83e85c23729b968d029fa66d234b5f397eab0b",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 8.984304
+      }
+    },
+    "single-declared-w1-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dDECLARED",
+          "-dMUTANT",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w1 -dDECLARED -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 329.453179
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "f8ee3c41e5cd7b28d8f4087e33a927f8b55c1e1ad6fbbad66922c48bc166c244",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "f8ee3c41e5cd7b28d8f4087e33a927f8b55c1e1ad6fbbad66922c48bc166c244",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 8.831307
+      },
+      "first_observed_failure": {
+        "file": "fixtures/single.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "single-declared-w3-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "-dDECLARED",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w3 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 305.352021
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "2d0f739acb96fb4cec34e59dcc83e85c23729b968d029fa66d234b5f397eab0b",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "2d0f739acb96fb4cec34e59dcc83e85c23729b968d029fa66d234b5f397eab0b",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 9.525729
+      }
+    },
+    "single-declared-w3-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "-dDECLARED",
+          "-dMUTANT",
+          "fixtures/single.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/single.prg -q -w3 -dDECLARED -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/single.c '../../../.hbmk/linux/gcc/_hbmkaut_single.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/single.o '.hbmk/linux/gcc/_hbmkaut_single.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 319.985009
+      },
+      "units": {
+        "fixtures/single.prg": "dd1e0e509c27344f82e28ffecbd9461f84929a0195f28f456e1d0c6c2f37c71d"
+      },
+      "product_sha256": "f8ee3c41e5cd7b28d8f4087e33a927f8b55c1e1ad6fbbad66922c48bc166c244",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "f8ee3c41e5cd7b28d8f4087e33a927f8b55c1e1ad6fbbad66922c48bc166c244",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 11.980788
+      },
+      "first_observed_failure": {
+        "file": "fixtures/single.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "split-legacy-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 395.548999
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "793215aae81d4c564eb137688d64c7f0ba16a32ce0a1f0c574111f19808bccc9",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "793215aae81d4c564eb137688d64c7f0ba16a32ce0a1f0c574111f19808bccc9",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 10.526883
+      }
+    },
+    "split-legacy-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dMUTANT",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w1 -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 370.664692
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "c1b757002692a7be1c1d3def1f6378d36401de258ae5d68392b663d8fe5aa7d5",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "c1b757002692a7be1c1d3def1f6378d36401de258ae5d68392b663d8fe5aa7d5",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 10.437137
+      },
+      "first_observed_failure": {
+        "file": "fixtures/main.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "split-legacy-parity": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 354.978383
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "793215aae81d4c564eb137688d64c7f0ba16a32ce0a1f0c574111f19808bccc9",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "793215aae81d4c564eb137688d64c7f0ba16a32ce0a1f0c574111f19808bccc9",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 9.002253
+      },
+      "comparison": {
+        "same_product": true,
+        "same_output": true
+      }
+    },
+    "split-declared-w1-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dDECLARED"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dDECLARED",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w1 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 367.613764
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "5221934883265a8182e365ff500a4dc109afd598f4300e37e6499e917587539c",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "5221934883265a8182e365ff500a4dc109afd598f4300e37e6499e917587539c",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 9.156259
+      }
+    },
+    "split-declared-w1-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w1",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w1",
+          "-dDECLARED",
+          "-dMUTANT",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w1 -dDECLARED -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 375.210916
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "c3b9ad31b68f3c7280e0e631dbdacfd541b09d64490b2dc53984c27ed1343ebd",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "c3b9ad31b68f3c7280e0e631dbdacfd541b09d64490b2dc53984c27ed1343ebd",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 9.599186
+      },
+      "first_observed_failure": {
+        "file": "fixtures/main.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "split-declared-w3-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "-dDECLARED",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w3 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 382.25727
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "5221934883265a8182e365ff500a4dc109afd598f4300e37e6499e917587539c",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "5221934883265a8182e365ff500a4dc109afd598f4300e37e6499e917587539c",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 10.043901
+      }
+    },
+    "expanded-main-valid": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/main.prg",
+      "bytes": 209,
+      "sha256": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/main.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-main-valid/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-main-valid.c",
+          "-w3",
+          "-dDECLARED"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 3.351023
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "bef69455d7dae0996e814c9a40c06179a4fc413d330680e824e3e59416b80074",
+          "bytes": 1133
+        },
+        ".ppo": {
+          "sha256": "547170dd6af25dadabd7cd2ec38113b9090504ad6246f90cf792a8f519651412",
+          "bytes": 302,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 3 \"fixtures/main.prg\"\nPROCEDURE Main()\n\n   LOCAL b AS NUMERIC := 1, a AS NUMERIC\n\n\n\n   QOut( \"b\", b )\n   a := MyFunc( b )\n   QOut( \"a\", a )\n   QOut( \"sum\", ( a + 20 ) )\n   RETURN\n"
+        },
+        ".ppt": {
+          "sha256": "2ceafff150d0858d850d22d856990d1a678d209554c58fe45e897485e36f5332",
+          "bytes": 259,
+          "text": "fixtures/main.prg(9) >? \"b\", b<\n#command >QOut( \"b\", b )<\nfixtures/main.prg(11) >? \"a\", a<\n#command >QOut( \"a\", a )<\nfixtures/main.prg(12) >ADD_TWENTY( a )<\n#define >( a + 20 )<\nfixtures/main.prg(12) >? \"sum\", ( a + 20 )<\n#command >QOut( \"sum\", ( a + 20 ) )<\n"
+        }
+      }
+    },
+    "expanded-middle-valid": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/middle.prg",
+      "bytes": 169,
+      "sha256": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/middle.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-middle-valid/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-middle-valid.c",
+          "-w3",
+          "-dDECLARED"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.632769
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "1a263d746046158c65188a0c5ef5233e748050515be90a08424fb5b32adf0cd8",
+          "bytes": 928
+        },
+        ".ppo": {
+          "sha256": "5f82fff1ac81601388a4d75f16487944a0bde60774a3d1dbfc6373fd966a1ee9",
+          "bytes": 238,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 4 \"fixtures/middle.prg\"\nFUNCTION MyFunc( p AS NUMERIC )\n   LOCAL x AS NUMERIC\n\n\n\n\n   x := MyFunc1( p )\n   RETURN x\n"
+        },
+        ".ppt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "text": ""
+        }
+      }
+    },
+    "expanded-leaf-valid": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/leaf.prg",
+      "bytes": 210,
+      "sha256": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/leaf.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-leaf-valid/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-leaf-valid.c",
+          "-w3",
+          "-dDECLARED"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.488549
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "c235ce20a43d0e73d5d11d0df4b4437a25577856ea7201b4c89c2fab43c2a4d4",
+          "bytes": 803
+        },
+        ".ppo": {
+          "sha256": "c22d163cb266a7177b3a919b2de93b6305a1e5e262f1b9da2b9522ba42f3e35a",
+          "bytes": 203,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 4 \"fixtures/leaf.prg\"\nFUNCTION MyFunc1( p AS NUMERIC )\n\n\n\n\n\n\n\n\n\n   RETURN p + 1\n"
+        },
+        ".ppt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "text": ""
+        }
+      }
+    },
+    "split-declared-w3-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-w3",
+          "-dDECLARED",
+          "-dMUTANT",
+          "fixtures/main.prg",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg fixtures/middle.prg fixtures/leaf.prg -q -w3 -dDECLARED -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 367.033106
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "c3b9ad31b68f3c7280e0e631dbdacfd541b09d64490b2dc53984c27ed1343ebd",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "c3b9ad31b68f3c7280e0e631dbdacfd541b09d64490b2dc53984c27ed1343ebd",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 9.536768
+      },
+      "first_observed_failure": {
+        "file": "fixtures/main.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "expanded-main-mutant": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/main.prg",
+      "bytes": 209,
+      "sha256": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/main.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-main-mutant/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-main-mutant.c",
+          "-w3",
+          "-dDECLARED",
+          "-dMUTANT"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.910168
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "d413e80e97b94af24748c6b165a245edd779b799f66db2fd6b3289454de5d2d2",
+          "bytes": 1137
+        },
+        ".ppo": {
+          "sha256": "547170dd6af25dadabd7cd2ec38113b9090504ad6246f90cf792a8f519651412",
+          "bytes": 302,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 3 \"fixtures/main.prg\"\nPROCEDURE Main()\n\n   LOCAL b AS NUMERIC := 1, a AS NUMERIC\n\n\n\n   QOut( \"b\", b )\n   a := MyFunc( b )\n   QOut( \"a\", a )\n   QOut( \"sum\", ( a + 20 ) )\n   RETURN\n"
+        },
+        ".ppt": {
+          "sha256": "2ceafff150d0858d850d22d856990d1a678d209554c58fe45e897485e36f5332",
+          "bytes": 259,
+          "text": "fixtures/main.prg(9) >? \"b\", b<\n#command >QOut( \"b\", b )<\nfixtures/main.prg(11) >? \"a\", a<\n#command >QOut( \"a\", a )<\nfixtures/main.prg(12) >ADD_TWENTY( a )<\n#define >( a + 20 )<\nfixtures/main.prg(12) >? \"sum\", ( a + 20 )<\n#command >QOut( \"sum\", ( a + 20 ) )<\n"
+        }
+      }
+    },
+    "expanded-middle-mutant": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/middle.prg",
+      "bytes": 169,
+      "sha256": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/middle.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-middle-mutant/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-middle-mutant.c",
+          "-w3",
+          "-dDECLARED",
+          "-dMUTANT"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.031283
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "0a6531c962ba57b0059bd1560110273705b70eaded191055a37aad94cceb0f0f",
+          "bytes": 932
+        },
+        ".ppo": {
+          "sha256": "5f82fff1ac81601388a4d75f16487944a0bde60774a3d1dbfc6373fd966a1ee9",
+          "bytes": 238,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 4 \"fixtures/middle.prg\"\nFUNCTION MyFunc( p AS NUMERIC )\n   LOCAL x AS NUMERIC\n\n\n\n\n   x := MyFunc1( p )\n   RETURN x\n"
+        },
+        ".ppt": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "text": ""
+        }
+      }
+    },
+    "expanded-leaf-mutant": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-dMUTANT"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/leaf.prg",
+      "bytes": 210,
+      "sha256": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/leaf.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/expanded-leaf-mutant/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/expanded-leaf-mutant.c",
+          "-w3",
+          "-dDECLARED",
+          "-dMUTANT"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 3.129588
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "f23746b617e03beef56fe425f684b5ab804f59e05118cd7c1ceb1eb371f59d01",
+          "bytes": 860
+        },
+        ".ppo": {
+          "sha256": "2a2c893df2a6ecda4c967ea1b11abf0f26f5faa7682eeda151fc2c0f8e68feac",
+          "bytes": 239,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 4 \"fixtures/leaf.prg\"\nFUNCTION MyFunc1( p AS NUMERIC )\n\n\n\n\n   IF p == NIL\n      RETURN NIL\n   ENDIF\n   RETURN \"bad\"\n"
+        },
+        ".ppt": {
+          "sha256": "2785ab1e142fd7a201de5a1c7edd0d4e14286782368c2dd42cc5fa9f506d9e5d",
+          "bytes": 51,
+          "text": "fixtures/leaf.prg(12) >BAD_RESULT<\n#define >\"bad\"<\n"
+        }
+      }
+    },
+    "mixed-provider-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-hblib",
+        "-w1"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-ochain",
+          "-hblib",
+          "-w1",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 fixtures/middle.prg fixtures/leaf.prg -q -w1 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c\nhbmk2: Creating static library... libchain.a\nhbmk2: Lib command:\nar rcs libchain.a .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o\n",
+        "stderr": "",
+        "ms": 251.254148
+      },
+      "units": {
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "b59ac04bd103bb7ab5c3bb0ae2e213debb219a08891f2df5421e50dac8f0a5b3"
+    },
+    "mixed-consumer-valid": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-L.",
+        "-lchain"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-ldflag=-Wl,-Map=product.map,--cref",
+          "-w3",
+          "-dDECLARED",
+          "-L.",
+          "-lchain",
+          "fixtures/main.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg -q -w3 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,-Map=product.map,--cref -Wl,--start-group -lchain -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc' -L.\n",
+        "stderr": "",
+        "ms": 318.026659
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696"
+      },
+      "product_sha256": "415640e6963469bd797483182cacfede4aabc8dd666f473cca5260f426dd2bdb",
+      "link_map": {
+        "sha256": "9ad0a1aadcb3ebc348df9f085298db26be6fb4d92c2f930965c43c9a4c79bf21",
+        "excerpt": [
+          "./libchain.a(middle.o)        .hbmk/linux/gcc/main.o (HB_FUN_MYFUNC)",
+          "./libchain.a(leaf.o)          ./libchain.a(middle.o) (HB_FUN_MYFUNC1)",
+          "                0x000000000000f3b0                HB_FUN_MYFUNC",
+          "                0x000000000000f3d0                HB_FUN_MYFUNC1",
+          "HB_FUN_MYFUNC                                     ./libchain.a(middle.o)",
+          "HB_FUN_MYFUNC1                                    ./libchain.a(leaf.o)"
+        ]
+      },
+      "provider_case": "mixed-provider-valid",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "415640e6963469bd797483182cacfede4aabc8dd666f473cca5260f426dd2bdb",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 0,
+        "stdout": "\nb          1\na          2\nsum         22",
+        "stderr": "",
+        "ms": 9.170113
+      }
+    },
+    "mixed-provider-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-hblib",
+        "-w1",
+        "-dMUTANT"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-ochain",
+          "-hblib",
+          "-w1",
+          "-dMUTANT",
+          "fixtures/middle.prg",
+          "fixtures/leaf.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n1 fixtures/middle.prg fixtures/leaf.prg -q -w1 -dMUTANT -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/middle.c ../../../.hbmk/linux/gcc/leaf.c\nhbmk2: Creating static library... libchain.a\nhbmk2: Lib command:\nar rcs libchain.a .hbmk/linux/gcc/middle.o .hbmk/linux/gcc/leaf.o\n",
+        "stderr": "",
+        "ms": 245.741911
+      },
+      "units": {
+        "fixtures/middle.prg": "adb3116ea94252d028430b08866e2708d480f4302e4e9ad9a405c4c3c41e47b0",
+        "fixtures/leaf.prg": "00ca9b634cfae72ccd9a6e84c8951c5d1197776e4810dcc11a9442802f81bf7c"
+      },
+      "product_sha256": "f207ba7b4588cb1e7d6e31117b63fa34b620452935998d35fda0bc674d1b719b"
+    },
+    "mixed-consumer-mutant": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3",
+        "-dDECLARED",
+        "-L.",
+        "-lchain"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oprogram",
+          "-ldflag=-Wl,-Map=product.map,--cref",
+          "-w3",
+          "-dDECLARED",
+          "-L.",
+          "-lchain",
+          "fixtures/main.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 fixtures/main.prg -q -w3 -dDECLARED -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/main.c '../../../.hbmk/linux/gcc/_hbmkaut_main.c'\nhbmk2: Linking... program\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/main.o '.hbmk/linux/gcc/_hbmkaut_main.o'   -Wl,-Map=product.map,--cref -Wl,--start-group -lchain -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oprogram -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc' -L.\n",
+        "stderr": "",
+        "ms": 375.653546
+      },
+      "units": {
+        "fixtures/main.prg": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696"
+      },
+      "product_sha256": "44dcf442b24d9de48d3f583a37483f54160be90388460bbffd6e001f098f8ed2",
+      "link_map": {
+        "sha256": "3bd5d3f1643ff5674773d2961f74cfdea392ca991819f739fd5e25b3a2a9135b",
+        "excerpt": [
+          "./libchain.a(middle.o)        .hbmk/linux/gcc/main.o (HB_FUN_MYFUNC)",
+          "./libchain.a(leaf.o)          ./libchain.a(middle.o) (HB_FUN_MYFUNC1)",
+          "                0x000000000000f3b0                HB_FUN_MYFUNC",
+          "                0x000000000000f3d0                HB_FUN_MYFUNC1",
+          "HB_FUN_MYFUNC                                     ./libchain.a(middle.o)",
+          "HB_FUN_MYFUNC1                                    ./libchain.a(leaf.o)"
+        ]
+      },
+      "provider_case": "mixed-provider-mutant",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "44dcf442b24d9de48d3f583a37483f54160be90388460bbffd6e001f098f8ed2",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/program"
+        ],
+        "status": 1,
+        "stdout": "\nb          1\na badError BASE/1081  Argument error: + (Quit) ",
+        "stderr": "\nError BASE/1081  Argument error: +\nCalled from MAIN(12)  ",
+        "ms": 10.119376
+      },
+      "first_observed_failure": {
+        "file": "fixtures/main.prg",
+        "line": 12,
+        "producer": "Harbour VM",
+        "diagnostic": "BASE/1081",
+        "previous_gap": "sem verificação oficial demonstrada no retorno ou atribuição"
+      }
+    },
+    "broken-header": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/main.prg",
+      "bytes": 209,
+      "sha256": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/main.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/broken-header/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/broken-header.c",
+          "-w3",
+          "-dDECLARED"
+        ],
+        "status": 1,
+        "stdout": "\r1 error\n\nNo code generated.\n",
+        "stderr": "\rfixtures/interface.ch(6) Error E0020  Incomplete statement or unbalanced delimiters\n",
+        "ms": 4.303441
+      },
+      "artifacts": {
+        ".ppo": {
+          "sha256": "e5755fce9d7cae3582839a87cbb2dd4996d078b068de383ff8d2eb561206d1a4",
+          "bytes": 314,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n\n\nDECLARE (\n#line 3 \"fixtures/main.prg\"\nPROCEDURE Main()\n\n   LOCAL b AS NUMERIC := 1, a AS NUMERIC\n\n\n\n   QOut( \"b\", b )\n   a := MyFunc( b )\n   QOut( \"a\", a )\n   QOut( \"sum\", ( a + 20 ) )\n   RETURN\n"
+        },
+        ".ppt": {
+          "sha256": "2ceafff150d0858d850d22d856990d1a678d209554c58fe45e897485e36f5332",
+          "bytes": 259,
+          "text": "fixtures/main.prg(9) >? \"b\", b<\n#command >QOut( \"b\", b )<\nfixtures/main.prg(11) >? \"a\", a<\n#command >QOut( \"a\", a )<\nfixtures/main.prg(12) >ADD_TWENTY( a )<\n#define >( a + 20 )<\nfixtures/main.prg(12) >? \"sum\", ( a + 20 )<\n#command >QOut( \"sum\", ( a + 20 ) )<\n"
+        }
+      },
+      "previous_valid": {
+        "case": "expanded-main-valid",
+        "status": "historical"
+      },
+      "edit_to_diagnostic_ms": 4.918988,
+      "edited_header_sha256": "cf79f66e94eba13b55b5594c3e7ac03d77c0469f7e04bb5b13354c0eb8a946da"
+    },
+    "restored-header": {
+      "stage": 90,
+      "class": "compiler-output",
+      "profile": [
+        "-w3",
+        "-dDECLARED"
+      ],
+      "limit": "Aceitação e diagnósticos desta receita. Sem prova de valores.",
+      "unit": "fixtures/main.prg",
+      "bytes": 209,
+      "sha256": "c74e4395883e5b0ea01a414cae7fe1ff94f0adbde218d743aab444791608a696",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/main.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/restored-header/",
+          "-p+",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/restored-header.c",
+          "-w3",
+          "-dDECLARED"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 2.830677
+      },
+      "artifacts": {
+        ".c": {
+          "sha256": "bfcc9f6074989dbb913769bdf472b5dc99bf2bfd0516d1b45785882adea1a5a1",
+          "bytes": 1117
+        },
+        ".ppo": {
+          "sha256": "547170dd6af25dadabd7cd2ec38113b9090504ad6246f90cf792a8f519651412",
+          "bytes": 302,
+          "text": "#line 2 \"fixtures/interface.ch\"\nDECLARE MyFunc( p AS NUMERIC ) AS NUMERIC\nDECLARE MyFunc1( p AS NUMERIC ) AS NUMERIC\n#line 3 \"fixtures/main.prg\"\nPROCEDURE Main()\n\n   LOCAL b AS NUMERIC := 1, a AS NUMERIC\n\n\n\n   QOut( \"b\", b )\n   a := MyFunc( b )\n   QOut( \"a\", a )\n   QOut( \"sum\", ( a + 20 ) )\n   RETURN\n"
+        },
+        ".ppt": {
+          "sha256": "2ceafff150d0858d850d22d856990d1a678d209554c58fe45e897485e36f5332",
+          "bytes": 259,
+          "text": "fixtures/main.prg(9) >? \"b\", b<\n#command >QOut( \"b\", b )<\nfixtures/main.prg(11) >? \"a\", a<\n#command >QOut( \"a\", a )<\nfixtures/main.prg(12) >ADD_TWENTY( a )<\n#define >( a + 20 )<\nfixtures/main.prg(12) >? \"sum\", ( a + 20 )<\n#command >QOut( \"sum\", ( a + 20 ) )<\n"
+        }
+      }
+    },
+    "annotations-w1": {
+      "stage": 87,
+      "class": "operator-declared",
+      "profile": [
+        "-w1",
+        "-es0"
+      ],
+      "limit": "Falta ID de destino oficial. Nenhum vínculo semântico promovido.",
+      "metadata": {
+        "actor": "operador da fixture",
+        "origin": "declarada no laboratório",
+        "unit": "fixtures/catalog.prg",
+        "targets": [
+          {
+            "line": 14,
+            "scope": "Sample",
+            "role": "parameter",
+            "name": "p",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 3,
+            "scope": "Sample",
+            "role": "return",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 4,
+            "scope": "Sample",
+            "role": "return",
+            "declared": "CHARACTER"
+          },
+          {
+            "line": 15,
+            "scope": "Sample",
+            "role": "local",
+            "name": "x",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 20,
+            "scope": "Other",
+            "role": "local",
+            "name": "x",
+            "declared": "CHARACTER"
+          },
+          {
+            "line": 7,
+            "scope": "CatalogFirst",
+            "role": "member",
+            "name": "Value",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 11,
+            "scope": "CatalogSecond",
+            "role": "member",
+            "name": "Value",
+            "declared": "CHARACTER"
+          }
+        ]
+      },
+      "unit_sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "unit_bytes": 391,
+      "recipe": [
+        "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+        "fixtures/catalog.prg",
+        "-n",
+        "-q0",
+        "-p/tmp/hbci-14.UDv5hVxm/catalog-w1/",
+        "-gc0",
+        "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+        "-o/tmp/hbci-14.UDv5hVxm/catalog-w1.c",
+        "-w1",
+        "-es0"
+      ],
+      "producer": "harbour",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w1/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w1.c",
+          "-w1",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "",
+        "ms": 5.157237
+      },
+      "catalog": "declaração de catálogo não registrada nesse perfil",
+      "binding": "pending",
+      "homonymous_returns": "ambiguous",
+      "absent_example": "Other não tem DECLARE de retorno"
+    },
+    "annotations-w3": {
+      "stage": 87,
+      "class": "operator-declared",
+      "profile": [
+        "-w3",
+        "-es0"
+      ],
+      "limit": "Falta ID de destino oficial. Nenhum vínculo semântico promovido.",
+      "metadata": {
+        "actor": "operador da fixture",
+        "origin": "declarada no laboratório",
+        "unit": "fixtures/catalog.prg",
+        "targets": [
+          {
+            "line": 14,
+            "scope": "Sample",
+            "role": "parameter",
+            "name": "p",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 3,
+            "scope": "Sample",
+            "role": "return",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 4,
+            "scope": "Sample",
+            "role": "return",
+            "declared": "CHARACTER"
+          },
+          {
+            "line": 15,
+            "scope": "Sample",
+            "role": "local",
+            "name": "x",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 20,
+            "scope": "Other",
+            "role": "local",
+            "name": "x",
+            "declared": "CHARACTER"
+          },
+          {
+            "line": 7,
+            "scope": "CatalogFirst",
+            "role": "member",
+            "name": "Value",
+            "declared": "NUMERIC"
+          },
+          {
+            "line": 11,
+            "scope": "CatalogSecond",
+            "role": "member",
+            "name": "Value",
+            "declared": "CHARACTER"
+          }
+        ]
+      },
+      "unit_sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+      "unit_bytes": 391,
+      "recipe": [
+        "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+        "fixtures/catalog.prg",
+        "-n",
+        "-q0",
+        "-p/tmp/hbci-14.UDv5hVxm/catalog-w3/",
+        "-gc0",
+        "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+        "-o/tmp/hbci-14.UDv5hVxm/catalog-w3.c",
+        "-w3",
+        "-es0"
+      ],
+      "producer": "harbour",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour",
+          "fixtures/catalog.prg",
+          "-n",
+          "-q0",
+          "-p/tmp/hbci-14.UDv5hVxm/catalog-w3/",
+          "-gc0",
+          "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+          "-o/tmp/hbci-14.UDv5hVxm/catalog-w3.c",
+          "-w3",
+          "-es0"
+        ],
+        "status": 0,
+        "stdout": "",
+        "stderr": "\rfixtures/catalog.prg(4) Warning W0019  Duplicate declaration of function 'SAMPLE'\n",
+        "ms": 5.727546
+      },
+      "catalog": "catálogo interno sem identidade exportada",
+      "binding": "pending",
+      "homonymous_returns": "ambiguous",
+      "absent_example": "Other não tem DECLARE de retorno"
+    },
+    "annotation-invalidation": {
+      "stage": 87,
+      "class": "snapshot-comparison",
+      "profile": [
+        "fixture"
+      ],
+      "limit": "Controle conservador de bytes em entradas conhecidas pelo operador.",
+      "reviewed": {
+        "signature_input": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+        "transitive_ch": "817c55a2336c19c20f18574b0ce46fa48b5f043c5c5a09ae96eb11f98f051400",
+        "product": "8468adfb32a1c0ff200bbff0a3374d16c493564ed92542c4918d82793a5395eb",
+        "provider": "db944da617bc8d9da067f1bc6925a1293557d4e77fe7420bf8d994ad47a4c860"
+      },
+      "changed": {
+        "signature_input": "9be3bb60789e2770f5cc41df1a0d3a3627578c1439a1a3073b93e1f26ec2b0bf",
+        "product": "90c288be0c9874576a83c34ea6e640babdb43824cc7492a9cdca3147ea644d2b",
+        "provider": "25065472f363ea840e29b6d3fc1a4eef52111c9413793e0edf6f9e7ff7e7e0ec",
+        "transitive_ch": "79373b54ce33abb627f201c1d42c3cc642975d484050aa40d4b8b363df2c1a8e"
+      },
+      "output": "pending-revalidation"
+    },
+    "header-true-origin": {
+      "stage": 89,
+      "class": "caller-declared-trust",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Alcance do manifesto. Sem certificado de origem ou tipo.",
+      "request": {
+        "unit": "fixtures/boundary.prg",
+        "origin": "header",
+        "capability": "record-boundary",
+        "profile": "w3",
+        "recipe": "fixture-archive"
+      },
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"certified\": false, \"granted\": false, \"reason\": \"origin-not-authorized\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 52.76595
+      },
+      "decision": {
+        "certified": false,
+        "granted": false,
+        "reason": "origin-not-authorized",
+        "schema": "hbci.trust/1"
+      },
+      "certified": false,
+      "origin_evidence": "boundary-ppo (.ppo e .ppt); fixtures/boundary.prg:10; fixtures/boundary.ch:1",
+      "promotion": "refused",
+      "provider_selection": [
+        "boundary-1",
+        "boundary-2"
+      ],
+      "provider_review": "Archive mudou. Nova revisão necessária."
+    },
+    "header-claimed-physical": {
+      "stage": 89,
+      "class": "caller-declared-trust",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Alcance do manifesto. Sem certificado de origem ou tipo.",
+      "request": {
+        "unit": "fixtures/boundary.prg",
+        "origin": "physical-unit",
+        "capability": "record-boundary",
+        "profile": "w3",
+        "recipe": "fixture-archive"
+      },
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"certified\": false, \"granted\": true, \"reason\": \"granted\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 57.071671
+      },
+      "decision": {
+        "certified": false,
+        "granted": true,
+        "reason": "granted",
+        "schema": "hbci.trust/1"
+      },
+      "certified": false,
+      "origin_evidence": "boundary-ppo (.ppo e .ppt); fixtures/boundary.prg:10; fixtures/boundary.ch:1",
+      "promotion": "refused-origin-contradiction",
+      "provider_selection": [
+        "boundary-1",
+        "boundary-2"
+      ],
+      "provider_review": "Archive mudou. Nova revisão necessária."
+    },
+    "outside-boundary": {
+      "stage": 89,
+      "class": "caller-declared-trust",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Alcance do manifesto. Sem certificado de origem ou tipo.",
+      "request": {
+        "unit": "fixtures/main.prg",
+        "origin": "physical-unit",
+        "capability": "record-boundary",
+        "profile": "w3",
+        "recipe": "fixture-archive"
+      },
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"certified\": false, \"granted\": false, \"reason\": \"no-grant\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 47.737868
+      },
+      "decision": {
+        "certified": false,
+        "granted": false,
+        "reason": "no-grant",
+        "schema": "hbci.trust/1"
+      },
+      "certified": false,
+      "origin_evidence": null,
+      "promotion": "refused",
+      "provider_selection": [
+        "boundary-1",
+        "boundary-2"
+      ],
+      "provider_review": "Archive mudou. Nova revisão necessária."
+    },
+    "revoked": {
+      "stage": 89,
+      "class": "caller-declared-trust",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Alcance do manifesto. Sem certificado de origem ou tipo.",
+      "request": {
+        "unit": "fixtures/boundary.prg",
+        "origin": "physical-unit",
+        "capability": "record-boundary",
+        "profile": "w3",
+        "recipe": "fixture-archive"
+      },
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"certified\": false, \"granted\": false, \"reason\": \"disabled\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 56.778059
+      },
+      "decision": {
+        "certified": false,
+        "granted": false,
+        "reason": "disabled",
+        "schema": "hbci.trust/1"
+      },
+      "certified": false,
+      "origin_evidence": null,
+      "promotion": "refused",
+      "provider_selection": [
+        "boundary-1",
+        "boundary-2"
+      ],
+      "provider_review": "Archive mudou. Nova revisão necessária."
+    },
+    "provider-review-1": {
+      "stage": 89,
+      "class": "reviewed-artifact",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Identidade de arquivo verificada. Seleção vem do mapa separado.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"boundary_review\": \"artifact-match-only\", \"certified\": false, \"effects\": \"unknown\", \"granted\": true, \"provider\": \"matches-reviewed-artifact\", \"reason\": \"granted\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 52.233688
+      },
+      "decision": {
+        "boundary_review": "artifact-match-only",
+        "certified": false,
+        "effects": "unknown",
+        "granted": true,
+        "provider": "matches-reviewed-artifact",
+        "reason": "granted",
+        "schema": "hbci.trust/1"
+      },
+      "selection_case": "boundary-1"
+    },
+    "provider-review-2": {
+      "stage": 89,
+      "class": "reviewed-artifact",
+      "profile": [
+        "w3",
+        "fixture-archive"
+      ],
+      "limit": "Identidade de arquivo verificada. Seleção vem do mapa separado.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/trust",
+          "/tmp/hbci-14.UDv5hVxm",
+          "bound.json",
+          "request.json"
+        ],
+        "status": 0,
+        "stdout": "{\"boundary_review\": \"refused\", \"certified\": false, \"effects\": \"unknown\", \"granted\": true, \"provider\": \"revalidation-required\", \"reason\": \"granted\", \"schema\": \"hbci.trust/1\"}\n",
+        "stderr": "",
+        "ms": 52.929678
+      },
+      "decision": {
+        "boundary_review": "refused",
+        "certified": false,
+        "effects": "unknown",
+        "granted": true,
+        "provider": "revalidation-required",
+        "reason": "granted",
+        "schema": "hbci.trust/1"
+      },
+      "selection_case": "boundary-2"
+    },
+    "client-build": {
+      "stage": 90,
+      "class": "build-product",
+      "profile": [
+        "-w3"
+      ],
+      "limit": "Receita com alcance local ao produto.",
+      "output": {
+        "argv": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/hbmk2",
+          "-gtcgi",
+          "-q",
+          "-trace",
+          "-rebuild",
+          "-oclient",
+          "-w3",
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/client.prg"
+        ],
+        "status": 0,
+        "stdout": "hbmk2: Compiling Harbour sources...\nhbmk2: Harbour compiler command (built-in):\n('/home/diego/devel/harbour-refactor-astra/harbour-core/bin/linux/gcc/harbour') -n2 /home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/client.prg -q -w3 -o.hbmk/linux/gcc/ -i/home/diego/devel/harbour-refactor-astra/harbour-core/include\nHarbour 3.2.1dev (r2612110204)\nCopyright (c) 1999-2025, https://harbour.github.io/\nhbmk2: Compiling...\nhbmk2: C/C++ compiler command:\ngcc -c -O3  -W -Wall -pipe -I'/home/diego/devel/harbour-refactor-astra/harbour-core/include' ../../../.hbmk/linux/gcc/client.c '../../../.hbmk/linux/gcc/_hbmkaut_client.c'\nhbmk2: Linking... client\nhbmk2: Linker command:\ngcc .hbmk/linux/gcc/client.o '.hbmk/linux/gcc/_hbmkaut_client.o'   -Wl,--start-group -lhbextern -lhbdebug -lhbvm -lhbrtl -lhblang -lhbcpage -lgtcgi -lgtpca -lgtstd -lgttrm -lhbrdd -lhbuddall -lhbusrrdd -lrddntx -lrddcdx -lrddnsx -lrddfpt -lhbrdd -lhbhsx -lhbsix -lhbmacro -lhbcplr -lhbpp -lhbcommon -lm -ldl -lrt -lpcre -lz -lgpm   -Wl,--end-group -oclient -L'/home/diego/devel/harbour-refactor-astra/harbour-core/lib/linux/gcc'\n",
+        "stderr": "",
+        "ms": 343.299008
+      },
+      "units": {
+        "/home/diego/devel/harbour-refactor-astra/harbour-core/experiments/upstream-intelligence/81-85-trust/client.prg": "7bbedf7d802233607aedf6983f2fc29b09d3dade8d24e18f9c540c245bd82f42"
+      },
+      "product_sha256": "a5d148a5a55e8f4e3c6fa970fcae3d0257706e5d5ec864d01a6a4a24566a506a",
+      "execution": {
+        "class": "observed-execution",
+        "product_sha256": "a5d148a5a55e8f4e3c6fa970fcae3d0257706e5d5ec864d01a6a4a24566a506a",
+        "argv": [
+          "bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--clearenv",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--ro-bind",
+          "/lib",
+          "/lib",
+          "--ro-bind-try",
+          "/lib64",
+          "/lib64",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/tmp/hbci-14.UDv5hVxm",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--chdir",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "PATH",
+          "/usr/bin",
+          "--setenv",
+          "HOME",
+          "/tmp/hbci-14.UDv5hVxm",
+          "--setenv",
+          "LC_ALL",
+          "C",
+          "/tmp/hbci-14.UDv5hVxm/client",
+          "/tmp/hbci-14.UDv5hVxm/bin/hbci-types-evidence",
+          "/tmp/hbci-14.UDv5hVxm",
+          "matrix.json",
+          "split-declared-w3-mutant"
+        ],
+        "status": 0,
+        "stderr": "",
+        "ms": 140.653498
+      }
+    }
+  },
+  "interfaces": {
+    "case": "split-declared-w3-mutant",
+    "cli_ms": [
+      27.24127,
+      44.590007,
+      43.553489,
+      38.683361
+    ],
+    "harbour_client_ms": 140.653498,
+    "bytes": 6660,
+    "independent_codex": "pending"
+  },
+  "temporary_bytes": 5055174
+}

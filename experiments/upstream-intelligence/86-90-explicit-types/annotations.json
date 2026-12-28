@@ -1,0 +1,14 @@
+{
+  "actor": "operador da fixture",
+  "origin": "declarada no laboratório",
+  "unit": "fixtures/catalog.prg",
+  "targets": [
+    {"line": 14, "scope": "Sample", "role": "parameter", "name": "p", "declared": "NUMERIC"},
+    {"line": 3, "scope": "Sample", "role": "return", "declared": "NUMERIC"},
+    {"line": 4, "scope": "Sample", "role": "return", "declared": "CHARACTER"},
+    {"line": 15, "scope": "Sample", "role": "local", "name": "x", "declared": "NUMERIC"},
+    {"line": 20, "scope": "Other", "role": "local", "name": "x", "declared": "CHARACTER"},
+    {"line": 7, "scope": "CatalogFirst", "role": "member", "name": "Value", "declared": "NUMERIC"},
+    {"line": 11, "scope": "CatalogSecond", "role": "member", "name": "Value", "declared": "CHARACTER"}
+  ]
+}

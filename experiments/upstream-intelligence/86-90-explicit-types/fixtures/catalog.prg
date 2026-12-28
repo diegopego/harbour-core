@@ -1,0 +1,22 @@
+#include "hbclass.ch"
+
+DECLARE Sample( p AS NUMERIC ) AS NUMERIC
+DECLARE Sample( p AS CHARACTER ) AS CHARACTER
+
+CREATE CLASS CatalogFirst
+   VAR Value AS NUMERIC
+ENDCLASS
+
+CREATE CLASS CatalogSecond
+   VAR Value AS CHARACTER
+ENDCLASS
+
+FUNCTION Sample( p AS NUMERIC )
+   LOCAL x AS NUMERIC
+   x := p
+   RETURN x
+
+FUNCTION Other( p AS CHARACTER )
+   LOCAL x AS CHARACTER
+   x := p
+   RETURN x

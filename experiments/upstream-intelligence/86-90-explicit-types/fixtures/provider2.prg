@@ -1,0 +1,2 @@
+FUNCTION BoundaryValue()
+   RETURN "bad"

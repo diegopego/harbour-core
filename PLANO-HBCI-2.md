@@ -168,6 +168,13 @@ Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
 89. Compare conversão explícita verificada e asserção confiada em fronteira autorizada. Teste valor incompatível e uso fora da fronteira. Teste conversão falha, asserção revogada e mudança de biblioteca. Apresente ao cliente a diferença entre fato, verificação executada e confiança.
 90. Refaça Main/MyFunc/MyFunc1 com interfaces declaradas. Mude o retorno da folha para string e localize a primeira violação sem reescrever contratos. Compare perfis mistos e execução legada. Exija relatório de paridade desligado e impacto por perfil ligado. Verifique também chamadas em PRGs distintos e origem das violações no PP.
 
+Encerramento experimental em 90. O Harbour oficial já registra declarações
+por perfil e verifica em execução o setter tipado demonstrado. A matriz
+identificou lacunas distintas para identidade exportada, verificação de
+retorno e origem PP completa. Manter anotações externas pendentes quando
+faltar identidade oficial. Qualquer integração de novos fatos no Core
+fica reservada a revisão de Diego. O Ciclo 15 permanece sem autorização.
+
 ## Ciclo 15 · 91-95-contracts
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
