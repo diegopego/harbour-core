@@ -15,6 +15,13 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
    aPrefix := { cCLI, "--project=" + cProject, "--state-dir=" + cState, "--profile=" + cProfile }
    aQuery := { iif( lValue, "value-flow", "call-graph" ), "--direction=" + cDirection, ;
       "--name=" + cName, "--depth=" + cDepth, "--details", "--limit=" + cLimit }
+   IF cDirection == "dispatch"
+      cSchema := "hbci.dispatch"
+      aQuery := { "dispatch", "--name=" + cName, "--limit=" + cLimit }
+      IF ! Empty( cValue )
+         AAdd( aQuery, "--evidence=" + cValue )
+      ENDIF
+   ENDIF
    IF lEffects
       cSchema := "hbci.effects"
       aQuery := { "effects", "--name=" + cName, "--limit=" + cLimit }
@@ -62,7 +69,7 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
       nOffset := hPage[ "next_offset" ]
    ENDDO
    hResult := { "snapshot" => nSnapshot, "truncated" => hPage[ "truncated" ], "rows" => aRecords }
-   IF lValue .OR. lEffects
+   IF lValue .OR. lEffects .OR. cDirection == "dispatch"
       hResult[ "schema" ] := cSchema
       hResult[ "version" ] := hPage[ "version" ]
       hResult[ "state" ] := hPage[ "state" ]

@@ -34,6 +34,7 @@ HELP = {
     "fields": "Consultar operações de campo e alias observadas",
     "messages": "Consultar seletores observados no compilador",
     "effects": "Consultar leituras, escritas, aliases, escapes e lacunas",
+    "dispatch": "Relacionar seletor, candidatos, ocorrências e sessão explícita",
     "value-flow": "Consultar origens e consumidores de valores",
     "call-graph": "Explorar chamadores, chamados e impacto potencial",
     "path": "Percorrer evidências por posição ou identidade",
@@ -118,7 +119,7 @@ def parser():
         command.add_argument("--snapshot", type=int, help="snapshot histórico explícito")
         command.add_argument("--expect-snapshot", type=int, help="exigir snapshot atual na paginação")
         command.add_argument("--build", help="contexto de link observado neste snapshot")
-        if action not in ("call-graph", "value-flow", "effects"):
+        if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
         if action in ("definition", "references", "path"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
@@ -138,6 +139,8 @@ def parser():
             command.add_argument("--call-depth", type=int, default=4)
             command.add_argument("--depth", type=int, default=32)
             command.add_argument("--edge-budget", type=int, default=10000)
+        if action == "dispatch":
+            command.add_argument("--evidence", help="SHA256@arquivo de uma sessão confiada")
         if action == "effects":
             command.add_argument("--call-depth", type=int, default=4)
             command.add_argument("--effect", choices=("read", "write", "argument", "alias", "escape",
@@ -465,6 +468,9 @@ def run(args):
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
         if action in ("definition", "references", "path"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
+        if action == "dispatch":
+            require(args.name and not (args.identity or args.unit or args.recipe or args.build),
+                    "dispatch requer --name no snapshot completo")
         if action in ("call-graph", "value-flow", "effects"):
             require(bool(args.name) != bool(args.identity), "use --name ou --id")
         if action in ("call-graph", "value-flow"):
@@ -489,6 +495,8 @@ def main():
         result = run(args)
         if args.action == "call-graph":
             result = {"schema": "hbci.call-graph", "version": 1, **result}
+        if args.action == "dispatch":
+            result = {"schema": "hbci.dispatch", "version": 1, **result}
         if args.action == "effects":
             result = {"schema": "hbci.effects", "version": 1, **result}
         if args.action == "value-flow":
