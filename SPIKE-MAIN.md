@@ -1,41 +1,41 @@
-# HBCI · Ciclo 13 · Fronteiras de confiança explícitas
+# HBCI · Ciclo 14 · Tipos declarados e evidência oficial
 
-Autorizadas pelo prompt do operador somente 81–85 no fork diegopego/harbour-core, base experiment/hbci-80f-80j-native-authority em 7c75c4d0669c0063ebeee2d5756d9b09aa3df0c4. Destino exclusivo experiment/hbci-81-85-trust. Laboratório experiments/upstream-intelligence/81-85-trust. Sem subagentes. Registre configuração declarada pelo operador. Não iniciar 86.
+Autorizadas exclusivamente 86–90 em diegopego/harbour-core. Base experiment/hbci-81-85-trust em eae30392e3ea338762c4cc3db63134e01978ccf5. Destino exclusivo experiment/hbci-86-90-explicit-types. Laboratório experiments/upstream-intelligence/86-90-explicit-types. Sem subagentes. Registre a configuração declarada no prompt. Não iniciar 91.
 
 ## Preparação
 
-Leia AGENTS.md, PLANO-HBCI-2.md, arquitetura, regras de congelamento de 12B, REPORT, MATRIX, DEBT, DECISIONS e limites 81–85 de 12C. Confira Git, remoto e ancestralidade. A substituição de SPIKE-MAIN.md é intencional. Confirme identidade da versão de HEAD com SPEC.md de 12C pelo Git. Crie o destino a partir da base preservando o arquivo novo ou retome destino compatível pelo progresso. Inclua SPIKE-MAIN.md e cópia idêntica em SPEC.md no primeiro commit, conferindo os blobs. Não substitua o plano ativo nem altere os documentos históricos. Use o mapa só para navegação.
+Leia AGENTS.md, PLANO-HBCI-2.md, arquitetura, registro e controles de 12B, limites de 80J e relatório, dívida e implementação trust de 81–85. Confira status, remoto e ancestralidade. A substituição de SPIKE-MAIN.md é intencional. Confirme pelo Git que a versão anterior de HEAD está arquivada na SPEC do ciclo 13. Crie o branch na base indicada mantendo o arquivo novo ou retome o destino se compatível. Primeiro commit inclui explicitamente SPIKE-MAIN.md e sua cópia idêntica em SPEC.md, verifique blobs. Preserve alterações alheias e o plano único, registrando nele somente decisões novas. Mapa apenas para navegação.
 
-## Decisão de escopo
+## Limites de autoridade
 
-Experimento externo e opcional. Preserve a instalação ABI 10 sem as sondas de 12C. Não altere Core, VM, otimizador, PP ou gramática. Não crie pragma, inferência de tipos ou verificador de contratos. Não implemente resolução de nomes, simulação da VM ou regras de semântica em paralelo. Mantenha bloqueados os caminhos sem autoridade de 12B. Proibido reintroduzir ou ampliar réplicas, prorrogar prazos ou afrouxar controles de congelamento. Reutilize somente evidências oficiais existentes. Se elas não sustentarem uma conclusão, entregue a lacuna verificável, classifique o item parcial e continue os independentes. O objetivo é rastrear quem declarou o quê, para qual provedor e com qual evidência.
+Investigue o Harbour existente e declarações explícitas opcionais. Não invente sintaxe, semântica de tipos, palavras reservadas, casts ou subtipagem. Não inferir tipos nem completar assinaturas a partir de nomes, corpo ou execução. Distinguir o que o compilador faz internamente da política externa. Sem modificação de Core, VM, PP, gramática ou ABI 10. Não instalar sondas de 12C, reativar módulos retirados ou criar réplicas de regras em outra linguagem. Preservar congelamento, testar seus controles antes e depois. Use compilador oficial, perfis, receitas e produto identificados. Uma busca textual localiza evidências para revisão e jamais decide o vínculo.
 
-## Ciclo 13 · 81-85-trust
+A autorização inclui experimentos externos isolados e reversíveis de metadados explicitamente declarados por operador. Se não houver identidade oficial de destino suficiente, mantenha a anotação pendente. Uma anotação externa não equivale a uma declaração aceita pelo compilador. Um diagnóstico pode ser atribuído ao compilador apenas quando realmente emitido. Preserve separadas as conclusões de cada perfil. Não reivindique verificação estática de fluxo, retorno, efeito ou provedor sem a cadeia oficial. Recusa fundamentada permite prosseguir nos recortes independentes.
+
+## Ciclo 14 · 86-90-explicit-types
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
 
-Reservar fronteiras de confiança explícitas para provedores, consumidores e receitas das propostas.
+Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
 
-81. Prototipe autorização por PRG físico usando manifesto externo. Tente propagação por .ch, macro e cliente. Nenhuma concessão implícita. Garanta que autorização não atravessa includes, macros, nome alternativo do arquivo ou dependência. Escopo inicial por arquivo e por capacidade sempre que justificável.
-82. Encapsule acesso dinâmico a campo e criação de HRB. Registre identidade do provedor, assinatura explícita e premissas. Recuse fronteira sem interface suficiente. Associe a promessa ao provedor efetivo e versão. Troque a biblioteca mantendo o nome e exija revalidação. Notifique efeitos externos desconhecidos.
-83. Diferencie garantia comprovada, checada em execução e assumida. Valide entrada inválida e declaração falsa deliberada. Rastreie confiança transitiva sem conceder autorização ao cliente. Compare conversão verificada com asserção assumida. Mostre na consulta do consumidor a cadeia de premissas até arquivo e declaração.
-84. Teste escape por bloco, @referência, PRIVATE e área de trabalho. Uma declaração de retorno isolada não encerra efeitos desconhecidos. Inclua argumento compartilhado e retorno de bloco que usa estado privado. Diferencie validade da interface e efeito residual desconhecido.
-85. Gere inventário de confiança e impacto ao revogar autorização ou mudar implementação. Avalie pragma nativo opcional somente se o manifesto demonstrar limites. Proteja identificadores e PP legados. Revogue uma permissão e mostre os consumidores atingidos. Se houver proposta de pragma, documente sem congelar sintaxe e sem autorizar alteração do compilador distribuído.
+86. Inventarie mecanismos existentes do Harbour, flags e declarações reconhecidas pelo compilador. Construa matriz de comportamento atual antes de propor extensões. Inclua PRGs tradicionais cujos nomes coincidam com sugestões de palavras-chave. Documente o que a implementação oficial já cobre e o que seria extensão.
+87. Vincule tipos explicitamente declarados a parâmetros, retornos, locais e membros. Ausência de declaração permanece ausência. Teste homônimos e mudanças de assinatura. Mantenha o modo tradicional como padrão. Sem modo tipado, o corpo ou o valor observado não preenche uma assinatura ausente.
+88. Verifique atribuições, expressões, chamadas, NIL, omissões e retornos por ramo conforme regras aprovadas. Onde faltar decisão, documente alternativas sem inventar semântica. Distinga argumentos omitidos e NIL no nível que ainda os preserva. Não deduza omissão a partir de PUSHNIL isolado.
+89. Compare conversão explícita verificada e asserção confiada em fronteira autorizada. Teste valor incompatível e uso fora da fronteira. Teste conversão falha, asserção revogada e mudança de biblioteca. Apresente ao cliente a diferença entre fato, verificação executada e confiança.
+90. Refaça Main/MyFunc/MyFunc1 com interfaces declaradas. Mude o retorno da folha para string e localize a primeira violação sem reescrever contratos. Compare perfis mistos e execução legada. Exija relatório de paridade desligado e impacto por perfil ligado. Verifique também chamadas em PRGs distintos e origem das violações no PP.
 
 
-## Limites vinculantes de 80J e critérios específicos
+## Testes e fronteiras de aceite
 
-Estes limites prevalecem sobre pretensões de prova geral do plano. Não é necessário recuperar fluxo estático para executar este ciclo.
+- 86. Primeiro fixe comandos, fontes, gabaritos independentes e resultados esperados por perfil. Localize as produções oficiais e seus consumidores. Contraste sintaxe aceita, informação registrada, warning, erro e execução. Teste níveis de warning incluindo -w1 e -w3 quando disponíveis, separando promoção de warning a erro. Use projetos reais PRG/CH via hbmk2 e fixtures mínimas. Registre casos negativos, inclusive construções aceitas sem checagem demonstrada.
+- 87. Compare a mesma declaração em perfis e o mesmo nome em escopos distintos. Registre unidade, bytes, receita, origem, identificador do produtor e nível de evidência. Diferencie falta de declaração, declaração não observável e identidade ambígua. Invalide anotações diante de troca de assinatura, CH transitivo, produto ou provedor. Não transfira dados de um perfil mais rico para outro.
+- 88. Exercite separadamente NIL explícito, ausência de argumento, parâmetro opcional, excesso, referência, expressão e dois ramos. Documente o primeiro ponto em que a evidência acaba. Compare decisão do compilador e resultado em fixtures isoladas sem convertê-los em verificador paralelo. Não trate ausência de warning como prova.
+- 89. Controle obrigatório herdado do 85. Compare origem declarada physical-unit com origem de macro ou CH conhecida pelo produtor oficial. O manifesto do 13 recebe origem do chamador. Se ela for contraditória ou indeterminada, recuse promoção de confiança mesmo com granted=true. Sem evidência independente classifique como declarado e não certificado. Separe identidade do arquivo revisado de seleção efetiva no produto. Use troca de biblioteca, revogação e premissa falsa. Não altere os resultados históricos.
+- 90. Controle Main com b=1, a=MyFunc(b), uso a+20, MyFunc atribui MyFunc1(p) a x e devolve x, folha devolve p+1. Compare uma unidade e PRGs separados, declaração ausente e presente, versão válida e folha que retorna string sem editar interfaces. Só atribua a primeira violação a uma etapa que a observou, exibindo arquivo, linha, perfil e evidência. Se apenas a operação final falhar, registre aí a falha observada e a lacuna anterior. Não promova 1, 2, 22 a prova estática. Preserve o denominador original de adoção e a lacuna GetReadVar.
 
-- 81. Manifesto externo versionado, padrão desligado, decisão explícita por capacidade, PRG físico, perfil e receita. Teste caminhos alternativos, links, arquivo copiado, CH compartilhado, macro, permissão duplicada, origem ausente e perfil errado. Não use nome textual como identidade suficiente. Não confunda permissão de análise com segurança de execução.
-- 82. Em fixtures mínimas, registre interface declarada e identidade observável do provedor. Compare substituição mantendo nome e assinatura. Sem provedor efetivo comprovado, marque a premissa e recuse certificação. Não execute HRB externo ou aplicação real.
-- 83. Diferencie declaração do programador, observação de uma sessão, fato demonstrado no escopo e desconhecido. Propague apenas a lista de dependências documentadas, jamais o privilégio. Mostre uma declaração deliberadamente falsa, uma execução aparentemente válida e um contraexemplo. Sem certificação de retornos gerais.
-- 84. Observe casos isolados de referência, closure, PRIVATE e área. Exponha efeitos residuais desconhecidos e o primeiro elo ausente. Não reative effects nem deduza ausência de efeitos pelo silêncio do traço.
-- 85. Simule revogação, troca de produto, edição de CH e mudança de perfil. Separe impactos diretos documentados, candidatos e desconhecidos. Demonstre reversão e funcionamento legado com política desligada. Somente registre limites de um futuro pragma. Não desenhe sintaxe definitiva.
+## Entrega
 
-## Entrega e decisão
-
-Disponibilize exemplo reproduzível da mesma autorização aceita e recusada por CLI e cliente Harbour, mais prompt para Codex. Preserve guias neutros separados da tarefa reservada e do gabarito. Teste build legado, política desligada, instalação limpa, troca de snapshot, regressões de congelamento e controles compatíveis de 12B/12C. Repita o teste de adoção com denominador original e explique diferenças. Conserve GetReadVar como lacuna enquanto faltar prova. Registre por etapa comandos, resultados, controles negativos, tentativas e retrabalho. Informe tempo, tokens e créditos somente se medidos. Destacar impedimentos que precisariam de revisão arquitetural. Não mude de modelo por conta própria.
+Matriz legível por máquina e relatório por caso com classe de evidência, produtor, perfil, saída e limites. Mostre a mesma consulta por CLI, cliente Harbour e prompt. Separe guia neutro, desafio e gabarito. Registre retrabalho, falhas iniciais, custos quando disponíveis e itens que exigiriam autorização futura para instrumentar o Core. Informe quais partes de 91–95 têm base verificável. Não desenhe contratos nesta etapa.
 
 ## Critérios transversais para 61–95
 
@@ -70,5 +70,5 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 
 ## Encerramento
 
-Use lançadores históricos compatíveis sem reinstalar réplicas na instalação final. Diferencie resultados históricos de resultados atuais. Publique apenas o destino autorizado sem force e confirme SHA remoto. Encerre em 85. Não apresente política externa como implementação de tipos, contratos ou prova de segurança.
+Use lançadores históricos compatíveis sem reinstalar réplicas na instalação final. Diferencie resultados históricos e atuais. Não execute aplicações reais. Publique somente o destino autorizado sem force e confirme SHA remoto. Pare em 90.
 
