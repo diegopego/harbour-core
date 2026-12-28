@@ -16,12 +16,13 @@ def evaluate(args):
     settings = {}
     for row in config:
         if not isinstance(row, dict) or set(row) - {
-                "project","profile","level","unit","name","require_coverage","baseline","exceptions"}:
+                "project","profile","level","unit","name","require_coverage","existing","baseline","exceptions"}:
             raise ValueError("unknown option")
         key = (row["project"], row["profile"])
         if (not isinstance(key[0], str) or str(Path(key[0]).resolve()) != key[0]
                 or not isinstance(key[1], str) or not key[1] or key in settings
                 or row["level"] not in ("off","audit","warn","block")
+                or row.get("existing", "allow") not in ("allow", "check")
                 or type(row.get("require_coverage", False)) is not bool):
             raise ValueError("invalid or duplicate setting")
         settings[key] = row
@@ -49,7 +50,10 @@ def evaluate(args):
         detail = error.stderr.decode(errors="replace") if isinstance(error, subprocess.CalledProcessError) else str(error)
         return 5, dict(error="tool", detail=detail)
     delta = compare(page, rule.get("baseline"), rule.get("exceptions", []))
-    violations = [r["site"] for r in delta["changes"] if r["status"] == "new"]
+    denied = {"new"}
+    if rule.get("existing") == "check":
+        denied.add("existing")
+    violations = [r["site"] for r in delta["changes"] if r["status"] in denied]
     review = [r["site"] for r in delta["changes"] if r["status"] == "review"]
     unavailable = bool(page["gaps"] or delta["invalid"] or review)
     # A never certifies the complete program. Coverage here is limited to

@@ -1,6 +1,6 @@
 {
   "control": {
-    "build_ms": 413.176,
+    "build_ms": 417.246,
     "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
     "stdout": "",
     "stderr": "\rlegacy.prg(5) Warning W0003  Variable 'UNUSED' declared but not used in function 'MAIN(2)'\n"
@@ -31,7 +31,7 @@
         "processed": 2,
         "collected": 2
       },
-      "update_ms": 183.883
+      "update_ms": 150.714
     },
     "warm": {
       "project": "$AREA/mixed",
@@ -58,127 +58,234 @@
         "processed": 2,
         "collected": 0
       },
-      "update_ms": 21.608
+      "update_ms": 18.633
     }
   },
   "off": {
     "code": 0,
-    "ms": 80.88,
+    "ms": 49.97,
     "bytes": 17,
     "stderr": "",
     "level": "off",
-    "build_ms": 450.837
+    "build_ms": 360.506
   },
   "audit": {
     "code": 0,
-    "ms": 242.628,
-    "bytes": 1866,
+    "ms": 222.066,
+    "bytes": 1914,
     "stderr": "",
     "level": "audit",
     "migration": {
       "invalid": [],
       "changes": [
         {
-          "site": "fa1f5f1e51a8:2:call.53.56",
-          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
           "status": "new",
           "previous": [],
           "alternatives": []
         }
       ],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [
-      "fa1f5f1e51a8:2:call.53.56"
+      "3dfb2396bf31:2:call.53.56"
     ],
     "review": [],
     "certification": "physical_inventory_only",
-    "build_ms": 468.841
+    "build_ms": 464.82
   },
   "warn": {
     "code": 0,
-    "ms": 260.002,
-    "bytes": 1865,
+    "ms": 183.269,
+    "bytes": 1914,
     "stderr": "HBCI 1 novas ocorrências physical_inventory_only\n",
     "level": "warn",
     "migration": {
       "invalid": [],
       "changes": [
         {
-          "site": "fa1f5f1e51a8:2:call.53.56",
-          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
           "status": "new",
           "previous": [],
           "alternatives": []
         }
       ],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [
-      "fa1f5f1e51a8:2:call.53.56"
+      "3dfb2396bf31:2:call.53.56"
     ],
     "review": [],
     "certification": "physical_inventory_only",
-    "build_ms": 432.525
+    "build_ms": 421.476
   },
   "block": {
     "code": 1,
-    "ms": 237.797,
-    "bytes": 1866,
+    "ms": 209.38,
+    "bytes": 1915,
     "stderr": "",
     "level": "block",
     "migration": {
       "invalid": [],
       "changes": [
         {
-          "site": "fa1f5f1e51a8:2:call.53.56",
-          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
           "status": "new",
           "previous": [],
           "alternatives": []
         }
       ],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [
-      "fa1f5f1e51a8:2:call.53.56"
+      "3dfb2396bf31:2:call.53.56"
     ],
     "review": [],
     "certification": "physical_inventory_only",
-    "build_ms": 441.412
+    "build_ms": 392.074
   },
   "accepted_debt": {
     "code": 0,
-    "ms": 174.259,
-    "bytes": 1871,
+    "ms": 179.473,
+    "bytes": 1920,
     "stderr": "",
     "level": "block",
     "migration": {
       "invalid": [],
       "changes": [
         {
-          "site": "fa1f5f1e51a8:2:call.53.56",
-          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
           "status": "existing",
           "previous": [
-            "fa1f5f1e51a8:2:call.53.56"
+            "3dfb2396bf31:2:call.53.56"
           ],
           "alternatives": []
         }
       ],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
     "review": [],
     "certification": "physical_inventory_only"
   },
+  "waived": {
+    "code": 0,
+    "ms": 155.167,
+    "bytes": 2197,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "status": "excepted",
+          "previous": [
+            "3dfb2396bf31:2:call.53.56"
+          ],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled ShowCost example",
+          "until": "2099-01-01",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "baseline": "64074c8bb1eee3a3faeeafcd7a9e63ebca7e712be05c53807ecd3612a3a22107",
+          "decision": "applied"
+        }
+      ],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "physical_inventory_only"
+  },
+  "expired": {
+    "code": 1,
+    "ms": 160.162,
+    "bytes": 2224,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "status": "existing",
+          "previous": [
+            "3dfb2396bf31:2:call.53.56"
+          ],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled ShowCost example",
+          "until": "2000-01-01",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "baseline": "64074c8bb1eee3a3faeeafcd7a9e63ebca7e712be05c53807ecd3612a3a22107",
+          "decision": "expired"
+        }
+      ],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [
+      "3dfb2396bf31:2:call.53.56"
+    ],
+    "review": [],
+    "certification": "physical_inventory_only"
+  },
+  "bad_pin": {
+    "code": 3,
+    "ms": 161.016,
+    "bytes": 1923,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [
+        "baseline.digest"
+      ],
+      "changes": [
+        {
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "status": "review",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [],
+    "review": [
+      "3dfb2396bf31:2:call.53.56"
+    ],
+    "certification": "unavailable"
+  },
   "invalid": {
     "code": 2,
-    "ms": 63.365,
+    "ms": 41.564,
     "bytes": 69,
     "stderr": "",
     "error": "configuration",
@@ -186,44 +293,45 @@
   },
   "tool": {
     "code": 5,
-    "ms": 82.078,
-    "bytes": 105,
+    "ms": 50.411,
+    "bytes": 115,
     "stderr": "",
     "error": "tool",
     "detail": "[Errno 2] No such file or directory: '$AREA/absent'"
   },
   "other_profile": {
     "code": 0,
-    "ms": 65.433,
+    "ms": 42.49,
     "bytes": 17,
     "stderr": "",
     "level": "off"
   },
   "other_project": {
     "code": 0,
-    "ms": 74.879,
+    "ms": 47.189,
     "bytes": 17,
     "stderr": "",
     "level": "off"
   },
   "different_rule": {
     "code": 0,
-    "ms": 228.144,
-    "bytes": 1105,
+    "ms": 166.61,
+    "bytes": 1153,
     "stderr": "",
     "level": "block",
     "migration": {
       "invalid": [],
       "changes": [],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
     "review": [],
     "certification": "physical_inventory_only"
   },
   "rollback": {
-    "build_ms": 400.357,
+    "build_ms": 371.643,
     "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
     "sources": {
       "legacy.prg": "2a019f8d2e0719084b0f4993e06ea62d3e3467d64cd26c36a4d074dac0eeca05",
@@ -234,15 +342,16 @@
   },
   "coverage": {
     "code": 3,
-    "ms": 246.795,
-    "bytes": 1124,
+    "ms": 179.452,
+    "bytes": 1163,
     "stderr": "",
     "level": "block",
     "migration": {
       "invalid": [],
       "changes": [],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
     "review": [],
@@ -253,15 +362,16 @@
   },
   "optional": {
     "code": 0,
-    "ms": 258.726,
-    "bytes": 1124,
+    "ms": 215.584,
+    "bytes": 1163,
     "stderr": "",
     "level": "block",
     "migration": {
       "invalid": [],
       "changes": [],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
     "review": [],
@@ -269,8 +379,8 @@
   },
   "stale": {
     "code": 3,
-    "ms": 204.636,
-    "bytes": 779,
+    "ms": 177.202,
+    "bytes": 828,
     "stderr": "",
     "level": "block",
     "migration": {
@@ -279,7 +389,8 @@
       ],
       "changes": [],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
     "review": [],
@@ -287,8 +398,8 @@
   },
   "failed_build": {
     "code": 3,
-    "ms": 196.601,
-    "bytes": 810,
+    "ms": 165.276,
+    "bytes": 859,
     "stderr": "",
     "level": "block",
     "migration": {
@@ -297,9 +408,434 @@
       ],
       "changes": [],
       "exceptions": [],
-      "removed": []
+      "removed": [],
+      "unconfirmed": []
     },
     "violations": [],
+    "review": [],
+    "certification": "unavailable"
+  },
+  "intl": {
+    "cold": {
+      "project": "$CORE",
+      "profile": "intl",
+      "snapshot": 1,
+      "coverage": "partial",
+      "summary": {
+        "symbols": 38,
+        "functions_and_scopes": 12,
+        "references": 147,
+        "relations": 105,
+        "captures": 0,
+        "dependencies": 4,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 3,
+        "ch_participations": 3,
+        "attempted": 1,
+        "accepted": 1,
+        "refused": 0,
+        "reused": 0,
+        "processed": 1,
+        "collected": 1
+      },
+      "update_ms": 156.936
+    },
+    "warm": {
+      "project": "$CORE",
+      "profile": "intl",
+      "snapshot": 1,
+      "coverage": "partial",
+      "summary": {
+        "symbols": 38,
+        "functions_and_scopes": 12,
+        "references": 147,
+        "relations": 105,
+        "captures": 0,
+        "dependencies": 4,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 3,
+        "ch_participations": 3,
+        "attempted": 0,
+        "accepted": 1,
+        "refused": 0,
+        "reused": 1,
+        "processed": 1,
+        "collected": 0
+      },
+      "update_ms": 17.305
+    },
+    "audit": {
+      "project": "$CORE",
+      "profile": "intl",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 5,
+      "rows": [
+        {
+          "site": "8e2b3944b337:1:call.2795.2798",
+          "anchor": {
+            "caller": "MAIN",
+            "category": "PROCEDURE",
+            "visibility": "public",
+            "kind": "call",
+            "name": "LEN",
+            "line_hash": "71b9db6fadb34b1dde425fa49d681d676d4bd4be3c0540c7735c85d67877a7cc"
+          },
+          "key": "2bba888d16874f982f9d5c3faad3f677d1c3c88857f25959a237b5a0c7a8f63e",
+          "line": 78,
+          "column": 18,
+          "start": 2795,
+          "end": 2798,
+          "owner": "8e2b3944b337:1:s563",
+          "occurrence": "2bba888d16874f982f9d5c3faad3f677d1c3c88857f25959a237b5a0c7a8f63e",
+          "alternatives": [],
+          "first_missing": "provider_selection",
+          "action": "Revise a chamada física."
+        },
+        {
+          "site": "8e2b3944b337:1:call.3523.3526",
+          "anchor": {
+            "caller": "MAIN",
+            "category": "PROCEDURE",
+            "visibility": "public",
+            "kind": "call",
+            "name": "LEN",
+            "line_hash": "6231d0305dc1539a63af6764ba133762fe8d27dd0d2e320263f724a2413424f1"
+          },
+          "key": "f0ce369a521a36d2ab96567dbe5823df246e603f920e189f9eadc69d502ed61b",
+          "line": 102,
+          "column": 24,
+          "start": 3523,
+          "end": 3526,
+          "owner": "8e2b3944b337:1:s563",
+          "occurrence": "f0ce369a521a36d2ab96567dbe5823df246e603f920e189f9eadc69d502ed61b",
+          "alternatives": [],
+          "first_missing": "provider_selection",
+          "action": "Revise a chamada física."
+        },
+        {
+          "site": "8e2b3944b337:1:call.4060.4063",
+          "anchor": {
+            "caller": "MAIN",
+            "category": "PROCEDURE",
+            "visibility": "public",
+            "kind": "call",
+            "name": "LEN",
+            "line_hash": "dfe01a3d823659dcf6fbb2649fba39319940e6eb0432d16f8413edbb136c0373"
+          },
+          "key": "deabc4525a662aa0c016194f748b4f74f483313702106eab2f34269e9a73c488",
+          "line": 125,
+          "column": 21,
+          "start": 4060,
+          "end": 4063,
+          "owner": "8e2b3944b337:1:s563",
+          "occurrence": "deabc4525a662aa0c016194f748b4f74f483313702106eab2f34269e9a73c488",
+          "alternatives": [],
+          "first_missing": "provider_selection",
+          "action": "Revise a chamada física."
+        },
+        {
+          "site": "8e2b3944b337:1:call.7575.7578",
+          "anchor": {
+            "caller": "LOADFILES",
+            "category": "FUNCTION",
+            "visibility": "static",
+            "kind": "call",
+            "name": "LEN",
+            "line_hash": "9325e044c370ffdeefde92f1d093def59874973d227c2722b34017b4ea48dd56"
+          },
+          "key": "e2e82a825434e50b634e8ab5911ddc7a376d078150975a1a16be39c468a25161",
+          "line": 255,
+          "column": 18,
+          "start": 7575,
+          "end": 7578,
+          "owner": "8e2b3944b337:1:s1388",
+          "occurrence": "e2e82a825434e50b634e8ab5911ddc7a376d078150975a1a16be39c468a25161",
+          "alternatives": [],
+          "first_missing": "provider_selection",
+          "action": "Revise a chamada física."
+        },
+        {
+          "site": "8e2b3944b337:1:call.7928.7931",
+          "anchor": {
+            "caller": "LOADFILESASHASH",
+            "category": "FUNCTION",
+            "visibility": "static",
+            "kind": "call",
+            "name": "LEN",
+            "line_hash": "c9a7fe37ed6a24b87f93740c98374d52aa78a37aa96695e057671a9144a272b6"
+          },
+          "key": "337952dccdeab91600fcc7e724bafea1201aea3daa0da0bf5420a2515a262622",
+          "line": 271,
+          "column": 18,
+          "start": 7928,
+          "end": 7931,
+          "owner": "8e2b3944b337:1:s1491",
+          "occurrence": "337952dccdeab91600fcc7e724bafea1201aea3daa0da0bf5420a2515a262622",
+          "alternatives": [],
+          "first_missing": "provider_selection",
+          "action": "Revise a chamada física."
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 1,
+        "eligible": 1,
+        "excluded": 0,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "rule": "call.v1.LEN",
+      "scope": {
+        "project": "$CORE",
+        "profile": "intl",
+        "unit": "utils/hbi18n/hbi18n.prg",
+        "rule": "call.v1.LEN",
+        "recipe": "bc75fc4a5e29b17120b42f03ff2459b0324fa5c68fff8a5eebf4686155768060",
+        "dependencies": {
+          "$CORE/include/directry.ch": "b629df68a915dd42565ffa967489b508dfc8dc7b7deff6e5148ddd338d53b47d",
+          "$CORE/include/hbgtinfo.ch": "2408b9d52194097c6477f5e777f6aac46157c3e62f3b5639276ad8c8f0bebdaa",
+          "$CORE/include/hbver.ch": "8177ace39697c5889ef0403fe8ede9dbe32e2dae67641bd01e7b14f0a94c7db8"
+        }
+      },
+      "execution": "6cc941822c5d46aab13f6fb6632a98d8",
+      "generation": 1,
+      "revision": "4de1065757ff9defca5895fc0199755deb9bddefd19fce4ccabd32f7eca0b1b0",
+      "gaps": [
+        "coverage.opcode",
+        "coverage.position",
+        "incomplete_origins",
+        "pp_calls"
+      ],
+      "boundaries": [
+        [
+          "coverage.opcode",
+          "Confira a cobertura de instruções no observador.",
+          [
+            {
+              "owner": "563",
+              "offset": 25,
+              "opcode": 165
+            },
+            {
+              "owner": "563",
+              "offset": 28,
+              "opcode": 165
+            },
+            {
+              "owner": "563",
+              "offset": 42,
+              "opcode": 165
+            },
+            {
+              "owner": "563",
+              "offset": 191,
+              "opcode": 165
+            },
+            {
+              "owner": "563",
+              "offset": 335,
+              "opcode": 165
+            },
+            {
+              "owner": "563",
+              "offset": 490,
+              "opcode": 133
+            },
+            {
+              "owner": "1388",
+              "offset": 15,
+              "opcode": 165
+            },
+            {
+              "owner": "1388",
+              "offset": 31,
+              "opcode": 165
+            },
+            {
+              "owner": "1388",
+              "offset": 49,
+              "opcode": 165
+            },
+            {
+              "owner": "1491",
+              "offset": 4,
+              "opcode": 165
+            }
+          ]
+        ]
+      ],
+      "composition_ms": 2.514,
+      "schema": "hbci.audit",
+      "version": 1
+    }
+  },
+  "reserved": {
+    "lines": [
+      159,
+      202,
+      276,
+      325
+    ],
+    "gaps": [
+      "coverage.opcode",
+      "coverage.position",
+      "incomplete_origins",
+      "pp_calls"
+    ]
+  },
+  "selective": {
+    "code": 0,
+    "ms": 184.276,
+    "bytes": 6047,
+    "stderr": "",
+    "level": "audit",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "8e2b3944b337:1:call.2795.2798",
+          "occurrence": "2bba888d16874f982f9d5c3faad3f677d1c3c88857f25959a237b5a0c7a8f63e",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.3523.3526",
+          "occurrence": "f0ce369a521a36d2ab96567dbe5823df246e603f920e189f9eadc69d502ed61b",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.4060.4063",
+          "occurrence": "deabc4525a662aa0c016194f748b4f74f483313702106eab2f34269e9a73c488",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.7575.7578",
+          "occurrence": "e2e82a825434e50b634e8ab5911ddc7a376d078150975a1a16be39c468a25161",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.7928.7931",
+          "occurrence": "337952dccdeab91600fcc7e724bafea1201aea3daa0da0bf5420a2515a262622",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [
+      "8e2b3944b337:1:call.2795.2798",
+      "8e2b3944b337:1:call.3523.3526",
+      "8e2b3944b337:1:call.4060.4063",
+      "8e2b3944b337:1:call.7575.7578",
+      "8e2b3944b337:1:call.7928.7931"
+    ],
+    "review": [],
+    "certification": "unavailable"
+  },
+  "ordinary": {
+    "code": 1,
+    "ms": 210.572,
+    "bytes": 1915,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3dfb2396bf31:2:call.53.56",
+          "occurrence": "27b96f4a300d41fcb22f7ae4e071a9f4c2b8a2e327e0581a953961887bb0e656",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [
+      "3dfb2396bf31:2:call.53.56"
+    ],
+    "review": [],
+    "certification": "physical_inventory_only"
+  },
+  "strict_real": {
+    "code": 3,
+    "ms": 190.157,
+    "bytes": 6048,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "8e2b3944b337:1:call.2795.2798",
+          "occurrence": "2bba888d16874f982f9d5c3faad3f677d1c3c88857f25959a237b5a0c7a8f63e",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.3523.3526",
+          "occurrence": "f0ce369a521a36d2ab96567dbe5823df246e603f920e189f9eadc69d502ed61b",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.4060.4063",
+          "occurrence": "deabc4525a662aa0c016194f748b4f74f483313702106eab2f34269e9a73c488",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.7575.7578",
+          "occurrence": "e2e82a825434e50b634e8ab5911ddc7a376d078150975a1a16be39c468a25161",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "8e2b3944b337:1:call.7928.7931",
+          "occurrence": "337952dccdeab91600fcc7e724bafea1201aea3daa0da0bf5420a2515a262622",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": [],
+      "unconfirmed": []
+    },
+    "violations": [
+      "8e2b3944b337:1:call.2795.2798",
+      "8e2b3944b337:1:call.3523.3526",
+      "8e2b3944b337:1:call.4060.4063",
+      "8e2b3944b337:1:call.7575.7578",
+      "8e2b3944b337:1:call.7928.7931"
+    ],
     "review": [],
     "certification": "unavailable"
   }

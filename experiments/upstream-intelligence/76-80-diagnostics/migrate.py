@@ -1,10 +1,13 @@
 """Controlled edits and fresh installed processes."""
+from datetime import date
 import json
 from pathlib import Path
 import resource
 import subprocess
 import sys
 from time import perf_counter
+
+from migration import compare, pin
 
 lab = Path(__file__).resolve().parent
 root = lab.parents[2]
@@ -84,14 +87,23 @@ duplicate = ask(*query)
 assert len(duplicate["rows"]) == 2 and all(not r["occurrence"] and len(r["alternatives"]) == 2
                                            for r in duplicate["rows"]), duplicate
 report["duplicates"] = duplicate["rows"]
+# Two identical physical lines produce a many-to-one ambiguity after deletion.
+file.write_text('FUNCTION PartA( n )\n' + '   OutStd( Str( n ) )\n'*2 + '   RETURN n\n')
+ask("update")
+twins = ask(*query)
+assert len(twins["rows"]) == 2 and all(not r["occurrence"] for r in twins["rows"])
+file.write_text('FUNCTION PartA( n )\n   OutStd( Str( n ) )\n   RETURN n\n')
+ask("update")
+single = ask(*query)
+merged = compare(single, dict(audit=twins, digest=pin(twins)))
+assert merged["changes"][0]["status"] == "review" and len(merged["changes"][0]["previous"]) == 2
+report["after_removal"] = merged
 edit("AB")
 init(profile="alternate")
 alt = ask(*query, profile="alternate")
 assert set(ids(alt).values()).isdisjoint(ids(base).values())
 report["shift"] = shift["rows"]
 report["alternate"] = ids(alt)
-from migration import compare, pin
-from datetime import date
 
 reference = dict(audit=base, digest=pin(base))
 exception = dict(origin="synthetic-test", reason="controlled migration of PartA", until="2027-01-01",

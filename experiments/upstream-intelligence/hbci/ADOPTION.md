@@ -159,3 +159,9 @@ Com o [perfil rtl11](../71-75-refactor/SETUP.md), compare
 `hbci_rtl rename --at src/rtl/alert.prg 28 37 --to cNormal` e
 `hbci_rtl rename --at src/rtl/alert.prg 28 37 --to cColorHigh`.
 A [prévia e a recusa](../71-75-refactor/USAGE.md) cobrem o parâmetro de Alert. Leia first_missing antes de considerar qualquer mudança.
+
+## Auditoria externa por perfil
+
+Com [intl](../76-80-diagnostics/SETUP.md), execute
+`hbci_intl audit --unit utils/hbi18n/hbi18n.prg --name Len`.
+Confira site, occurrence, alternatives e gaps. [Exemplo, níveis e reversão](../76-80-diagnostics/USAGE.md).

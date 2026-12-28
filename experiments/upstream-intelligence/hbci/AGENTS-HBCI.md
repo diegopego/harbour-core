@@ -77,3 +77,9 @@ Use o [perfil dispatch do guia](../66-70-dispatch/USAGE.md). Preserve candidatos
 > No perfil rtl11, quais bytes de Alert mudariam ao chamar seu terceiro parâmetro de cNormal? Compare com cColorHigh. Explique o destino de cada ocorrência e a primeira lacuna. Preserve o código e não execute a aplicação.
 
 [Preparação e resposta conferida](../71-75-refactor/USAGE.md). Limite a conclusão a esse perfil.
+
+## Auditoria seletiva
+
+> No perfil intl, localize chamadas físicas de Len em hbi18n.prg. Quais ocorrências são distintas e que limitações impedem concluir cobertura total? Preserve os arquivos e não execute o aplicativo.
+
+[Preparação](../76-80-diagnostics/SETUP.md) e [conferência](../76-80-diagnostics/USAGE.md). Compare IDs apenas no escopo declarado.

@@ -75,6 +75,12 @@ for level in ("off","audit","warn","block"):
         assert reply["audit"]["rows"][0]["anchor"]["caller"] == "SHOWCOST"
 baseline = dict(audit=reply["audit"], digest=pin(reply["audit"]))
 gate("accepted_debt", [dict(selected,baseline=baseline)], 0)
+check = dict(selected, baseline=baseline, existing="check")
+waiver = dict(origin="synthetic-test", reason="controlled ShowCost example", until="2099-01-01",
+              occurrence=reply["audit"]["rows"][0]["occurrence"], baseline=baseline["digest"])
+gate("waived", [dict(check, exceptions=[waiver])], 0)
+gate("expired", [dict(check, exceptions=[dict(waiver, until="2000-01-01")])], 1)
+gate("bad_pin", [dict(check, baseline=dict(baseline, digest="wrong"))], 3)
 gate("invalid", [dict(selected,level="deny")], 2)
 gate("tool", [selected], 5, tool=missing)
 gate("other_profile", [selected], 0, profile="legacy", tool=missing)
@@ -97,4 +103,23 @@ assert gate("optional", [dict(strict, require_coverage=False)], 0, macro, "dynam
 assert gate("stale", [strict], 3, macro, "dynamic")["audit"]["state"] == "stale"
 ask(macro, "dynamic", "update")
 assert not gate("failed_build", [strict], 3, macro, "dynamic")["violations"]
+descriptor = "utils/hbi18n/hbi18n.hbp"
+prg = "utils/hbi18n/hbi18n.prg"
+report["intl"] = index(root, "intl", descriptor, 1)
+real = dict(project=str(root), profile="intl", unit=prg, name="Len", level="audit")
+for name, expected in (("Len",[78,102,125,255,271]), ("hb_StrFormat",[159,202,276,325])):
+    page = ask(root, "intl", "audit", "--unit", prg, "--name", name)
+    via = json.loads(subprocess.check_output([client, cli, root, state, "intl","audit",prg,name]))
+    assert page["rows"] == via["rows"] and page["scope"] == via["scope"] and page["gaps"] == via["gaps"]
+    lines = [r["line"] for r in page["rows"]]
+    assert lines == expected, lines
+    assert any(p.endswith("/directry.ch") for p in page["scope"]["dependencies"])
+    if name == "Len":
+        report["intl"]["audit"] = page
+    else:
+        report["reserved"] = dict(lines=lines, gaps=page["gaps"])
+gate("selective", [selected,real], 0, root, "intl")
+gate("ordinary", [selected,real], 1)
+assert gate("strict_real", [dict(real,level="block",require_coverage=True)], 3,
+            root, "intl")["certification"] == "unavailable"
 print(json.dumps(report, ensure_ascii=False, indent=2).replace(str(area), "$AREA").replace(str(root), "$CORE"))

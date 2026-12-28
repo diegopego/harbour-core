@@ -77,3 +77,9 @@ Após a [preparação de rtl11](../71-75-refactor/SETUP.md), execute
 `"$area/client" "$cli" "$PWD" "$area/state" rtl11 rename src/rtl/alert.prg 28 37 cNormal`.
 Repita com cColorHigh. Confira decision, rows e first_missing em hbci.rename v1.
 [Resultados e limites](../71-75-refactor/USAGE.md).
+
+## Auditoria opcional
+
+Com [intl](../76-80-diagnostics/SETUP.md), execute
+`"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg Len`.
+A resposta integral hbci.audit v1 conserva gaps, ocorrência e alternativas. [Resultado e alcance](../76-80-diagnostics/USAGE.md).

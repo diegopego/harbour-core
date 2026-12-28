@@ -11,6 +11,16 @@ def render(page):
             page.get("rule", page["decision"]), page["first_missing"], page.get("alternatives", []),
             page.get("evidence", page.get("declaration")), page.get("action", "Recompile")))))
         return "\n".join(lines)
+    if page["schema"] == "hbci.audit":
+        for row in page["rows"]:
+            lines.append(" | ".join(map(str, (profile, (page["scope"]["unit"], row["line"], row["column"]),
+                page["rule"], row["first_missing"], row["alternatives"], row["anchor"], row["action"]))))
+        lines.append("Cobertura " + str(page["gaps"]))
+        return "\n".join(lines)
+    if page["schema"] != "hbci.dispatch":
+        raise ValueError("unsupported schema")
+    if not page.get("entry"):
+        return str((profile, page["state"], page.get("diagnostics", page.get("reasons"))))
     events = {}
     for row in page["rows"]:
         fact = row["evidence"]

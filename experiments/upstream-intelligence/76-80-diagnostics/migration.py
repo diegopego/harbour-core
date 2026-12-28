@@ -32,7 +32,7 @@ def compare(now, baseline=None, exceptions=(), today=None):
     changes, used = [], set()
     for row in now["rows"]:
         matches = previous.get(row["key"], [])
-        if not row["occurrence"] or len(matches) > 1:
+        if invalid or not row["occurrence"] or len(matches) > 1:
             status = "review"
         elif matches and matches[0]["occurrence"] == row["occurrence"]:
             status = "existing"
@@ -55,5 +55,7 @@ def compare(now, baseline=None, exceptions=(), today=None):
             targets[0]["status"] = "excepted"
             reason = "applied"
         decisions.append(dict(item, decision=reason))
+    absent = [r["site"] for k, rows in previous.items() if k not in used for r in rows]
+    uncertain = invalid or now.get("gaps")
     return dict(invalid=invalid, changes=changes, exceptions=decisions,
-                removed=[r["site"] for k, rows in previous.items() if k not in used for r in rows])
+                removed=[] if uncertain else absent, unconfirmed=absent if uncertain else [])
