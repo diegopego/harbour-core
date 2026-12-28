@@ -1,0 +1,1 @@
+80A em curso. Próximo controle é conferir inventário contra Git. Base confirmada 884e98b2fa134c1094012f6ac0f50d363fd51736, blob anterior ee95ff7c9d8ee62949bf2426557f94724e7c4d13. Configuração declarada por Diego, GPT-6.3 Astra, Medium, Standard, sem subagentes. Reprodução anterior iniciada com SPEC fixada por SHA.

@@ -36,3 +36,7 @@ Conhecimento léxico, sintático ou semântico do Harbour implementado independe
 Reutilizar a implementação oficial ou uma fonte única compartilhada. Quando um experimento autorizado depender de duplicação, identificá-la como temporária, registrar a autoridade, os consumidores e os limites da evidência. Manter os resultados existentes e evitar ampliar essas dependências. É legítimo derivar relações sobre fatos oficiais preservando origem, hipóteses e lacunas. Uma derivação que precise decidir novamente uma regra da linguagem continua sujeita à restrição.
 
 O [inventário do Ciclo 12](../76-80-diagnostics/REPORT.md#autoridade-semântica-e-risco-de-drift) registra as dependências encontradas. A auditoria sistemática e a eliminação das duplicações ficam reservadas ao Ciclo 12B, mediante autorização própria.
+
+## HBCI · decisão permanente de Diego
+
+Não introduza nem amplie réplicas de regras léxicas, sintáticas ou semânticas do Harbour, inclusive em C, PRG, geradores e dados. Use a implementação oficial, fatos diretos ou fonte única compartilhada. Experimentos temporários exigem escopo, prazo e isolamento. Após 80E só reproduza réplicas herdadas como histórico. Revise inventário e consumidores de 80a-80e-authority em cada mudança. Diferencial não confere autoridade.

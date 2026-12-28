@@ -122,7 +122,13 @@ Reservar apresentação hierárquica e diagnósticos de ambiguidades das propost
 79. Experimente níveis desligado, auditoria, aviso e bloqueio para regras selecionadas. Separe falha de política de impossibilidade de certificar. Compare produtos e diagnósticos com a referência. Teste opções independentes por projeto e por perfil. Não use falha da ferramenta para declarar o código inseguro. Não certifique um resultado incompleto.
 80. Demonstre migração de um projeto misto sem exigir mudanças no legado desativado. Documente ativação, reversão, exceções e custo. Decida se há evidência suficiente para investigar flag nativo. Demonstre adesão em um módulo com consumidores tradicionais. Registre se um ponto de extensão observado no 8B atende aos diagnósticos sem alterar a linguagem.
 
+## Ciclo 12B · 80a-80e-authority
+
+Base 884e98b2fa134c1094012f6ac0f50d363fd51736. 80A inventário, 80B congelamento, 80C autoridade nativa, 80D retirada operacional, 80E validação diferencial e destino por consumidor. Ver SPEC arquivada. Prevalece a decisão permanente de Diego sobre a continuidade de A. Ao fim de 80E, réplicas herdadas somente em reprodução histórica.
+
 ## Ciclo 13 · 81-85-trust
+
+Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
 
 Reservar fronteiras de confiança explícitas para provedores, consumidores e receitas das propostas.
 
@@ -134,6 +140,8 @@ Reservar fronteiras de confiança explícitas para provedores, consumidores e re
 
 ## Ciclo 14 · 86-90-explicit-types
 
+Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
+
 Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
 
 86. Inventarie mecanismos existentes do Harbour, flags e declarações reconhecidas pelo compilador. Construa matriz de comportamento atual antes de propor extensões. Inclua PRGs tradicionais cujos nomes coincidam com sugestões de palavras-chave. Documente o que a implementação oficial já cobre e o que seria extensão.
@@ -143,6 +151,8 @@ Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
 90. Refaça Main/MyFunc/MyFunc1 com interfaces declaradas. Mude o retorno da folha para string e localize a primeira violação sem reescrever contratos. Compare perfis mistos e execução legada. Exija relatório de paridade desligado e impacto por perfil ligado. Verifique também chamadas em PRGs distintos e origem das violações no PP.
 
 ## Ciclo 15 · 91-95-contracts
+
+Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.
 
 Reservar contratos explícitos opcionais de Diego, sem inferir assinaturas.
 

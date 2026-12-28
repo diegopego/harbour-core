@@ -1,31 +1,38 @@
-# HBCI · Ciclo 12 · Diagnósticos e adoção gradual
+# HBCI · Ciclo 12B · Autoridade semântica e retirada de duplicações
 
-Autorizadas somente as etapas 76–80 em diegopego/harbour-core. Base experiment/hbci-71-75-refactor em 912bb41468b09639ddd5e37c256c18c5c5b605fc. Destino exclusivo experiment/hbci-76-80-diagnostics. Sem subagentes. Registre configuração conforme declaração atual do operador.
+Autorizadas somente 80A–80E em diegopego/harbour-core a partir de experiment/hbci-76-80-diagnostics em 884e98b2fa134c1094012f6ac0f50d363fd51736. Destino exclusivo experiment/hbci-80a-80e-authority. Laboratório experiments/upstream-intelligence/80a-80e-authority. Sem subagentes. Registre a configuração declarada no prompt. Não iniciar 81.
 
-## Preparação e limites
+## Preparação
 
-Leia AGENTS.md, PLANO-HBCI-2.md (plano ativo), HBCI-ARCHITECTURE.md e REPORT, DEBT, DECISIONS e resultados de 71-75-refactor. Confira o SHA, remoto e estado local. A substituição de SPIKE-MAIN.md é intencional. Compare a versão de HEAD com a SPEC arquivada do 11 antes de prosseguir. Crie o branch a partir do SHA indicado preservando o arquivo novo ou retome o destino se confirmar ancestralidade e progresso. Nunca apague trabalho alheio. No primeiro commit inclua explicitamente SPIKE-MAIN.md e cópia idêntica em experiments/upstream-intelligence/76-80-diagnostics/SPEC.md. Verifique os blobs. Mantenha o plano único, sem reescrever etapas passadas. Consulte o mapa já importado apenas para navegação. Confirme no código e na receita efetiva. Não atualize o mapa neste ciclo.
+Leia AGENTS.md, PLANO-HBCI-2.md, experiments/upstream-intelligence/hbci/HBCI-ARCHITECTURE.md e os relatórios, decisões e dívidas de 8B e 9–12, especialmente o adendo de autoridade do 12. Confira remoto, status e ancestralidade. A substituição local de SPIKE-MAIN.md é intencional. Antes de criar o branch verifique que a versão da raiz no commit base equivale à SPEC de 76–80. Crie o branch na base indicada preservando o arquivo novo ou retome o destino conferindo seu histórico e progresso. Não descarte alterações alheias. Primeiro commit com SPIKE-MAIN.md e SPEC.md idênticos, conferindo os blobs. Incorpore 12B no único plano ativo e estenda a regra permanente aos critérios de 81–95, AGENTS.md e arquitetura sem substituir decisões históricas. Mapa apenas para navegação, sem atualização.
 
-Manter A e uso seletivo de fatos nativos. O objetivo é dizer ao programador por que uma análise foi limitada e permitir adoção opcional por projeto e perfil. A política experimental é externa. Nenhuma alteração permanente do compilador, da linguagem ou do comportamento padrão. Não iniciar 81, implementar pragmas de confiança, contratos ou inferência de tipos. Não aplicar propostas em programas reais.
+## Decisão vinculante
 
-## Ciclo 12 · 76-80-diagnostics
+Nenhuma réplica independente de regras do Harbour é dependência permanente aceitável, seja em Python, Harbour, C, geradores ou dados. Congele imediatamente crescimento funcional e novos consumidores dessas réplicas. Permita apenas caracterização, contenção, substituição e remoção. Não migrar tabelas manuais de linguagem para outro arquivo nem promover um observador experimental a autoridade. Priorize implementação oficial reutilizada, definição realmente compartilhada, geração de fonte única ou observação direta de decisões oficiais. Uma comparação diferencial detecta divergência nos casos testados e não transforma duas implementações em uma fonte única.
 
-Reservar apresentação hierárquica e diagnósticos de ambiguidades das propostas, preservando alternativas e o primeiro vínculo ausente.
+São legítimos transporte, persistência, visualização e algoritmos de análise sobre fatos com proveniência. Distinguir a regra concreta da linguagem das operações abstratas de junção, alcance e incerteza. Um traço de uma execução não prova todos os caminhos. Não inferir tipos ou contratos. Não mudar a linguagem, a VM distribuída ou o build legado. Modificações experimentais instrumentadas devem ser modulares, reversíveis e desligadas por padrão.
 
-76. Classifique dependência dinâmica, falta de instrumentação, perfil incompleto e conflito. O diagnóstico deve indicar origem e ação possível. Evite culpar o programa por limitação do analisador. Separe efeito dinâmico genuíno de um opcode ainda não suportado. Use a mesma fonte em dois perfis para distinguir falha de receita.
-77. Implemente auditoria externa opcional com IDs estáveis por regra e ocorrência. Verifique mudança apenas de linha e duas ocorrências iguais. Se identificadores de análise mudarem entre gerações, use evidência de correspondência e sinalize ambiguidade. Não aceite por simples contagem.
-78. Modele migração incremental. Corrigir uma violação não autoriza introduzir outra. Detecte referência desatualizada, troca de perfil e alterações em CH. Simule mudança de linha, alteração de arquivo incluído e substituição de uma dívida por outra. Registre motivo, alcance e validade de exceções.
-79. Experimente níveis desligado, auditoria, aviso e bloqueio para regras selecionadas. Separe falha de política de impossibilidade de certificar. Compare produtos e diagnósticos com a referência. Teste opções independentes por projeto e por perfil. Não use falha da ferramenta para declarar o código inseguro. Não certifique um resultado incompleto.
-80. Demonstre migração de um projeto misto sem exigir mudanças no legado desativado. Documente ativação, reversão, exceções e custo. Decida se há evidência suficiente para investigar flag nativo. Demonstre adesão em um módulo com consumidores tradicionais. Registre se um ponto de extensão observado no 8B atende aos diagnósticos sem alterar a linguagem.
+## 80A · Inventário reproduzível
 
+Enumere pelo Git todos os módulos Python do laboratório e do produto, incluindo instalador, plugins, ferramentas, testes, controles históricos e geradores. Identifique também duplicações em C, PRG, cabeçalhos, SQL e tabelas que alimentam o produto ou os experimentos. Registre universo, exclusões justificadas, arquivos inspecionados e lacunas. Separe caminho instalado, reprodução histórica e protótipo inativo. Siga produtor → transporte → armazenamento → consulta → consumidor. Busca textual só localiza candidatos. Inspecione funções e condicionais e produza inventário legível por máquina com links permanentes, revisão e escopo.
 
-## Complementos de aceite por etapa
+## 80B · Autoridade e congelamento
 
-- 76. Audite rename.py e dispatch.py antes de definir a taxonomia. Hoje uma recusa pode reunir macro, variável dinâmica e falta de cobertura. Dê códigos distintos quando houver evidência e explicite causas indistinguíveis. Classifique o limite de página, UTF-8 e filtro ASCII de 31 caracteres como restrições da interface experimental. Confira a tabela de opcodes contra a revisão oficial e detecte divergência. Não duplique semântica do compilador. Exiba localização, perfil, regra, causa, evidência, primeiro elo ausente, alternativas e ação recomendada. Mostre tabela e árvore de chamadas aninhadas preservando o JSON, inclusive duas ocorrências na mesma linha sem atribuição arbitrária.
-- 77. Separe ID da regra, ocorrência e identidade da execução. Não use linha, texto, mensagem traduzida ou número de geração como chave única. Teste deslocamento, duplicação, remoção, troca de ordem e perfis. Na falta de correspondência única, preserve alternativas e peça revisão. Inclua testes de compatibilidade dos clientes antigos.
-- 78. Teste uma linha de base com duas ocorrências, remova uma e introduza outra mantendo a contagem. Detecte a nova. Invalide exceções sem prova de correspondência após mudança de perfil ou include transitivo. Registre autor ou origem quando conhecidos, justificativa, validade e alcance. Não invente autorizações. Cache opcional deve concordar com análise limpa.
-- 79. Entregue matriz de desligado, auditoria, aviso e bloqueio com saídas, efeito no build e códigos de retorno documentados. Separe violação comprovada, cobertura insuficiente, configuração inválida e erro da ferramenta. Se a política exigir cobertura, indique quando a certificação está indisponível sem atribuir violação ao programa. Teste coexistência com warnings nativos. Desligado deve preservar o fluxo anterior e não exigir a instalação do HBCI para o build legado.
-- 80. Use um projeto real PRG/CH com receita hbmk2 e fixtures controladas. Demonstre ativação seletiva, rollback e custo. Inclua pelo menos uma regra positiva comprovada e uma limitação de cobertura. Reaproveite Alert e ADir, o conflito nTotal entre perfis, a origem compartilhada de APPLY e o caso Child/Super como regressões pertinentes. Não generalize o ensaio de Result. Avalie, sem implementar, onde caberia um flag nativo e o que depende de conhecimento do projeto.
+Para cada regra registre ID estável, evidência oficial, regra duplicada, consumidores, risco, teste, substituição, critério de saída, responsável funcional e última etapa permitida. Classifique observação, derivação, restrição de interface, duplicação ou desconhecido. Revise inclusive diagnostics.MACROS, cli.run, audit.collect, policy.evaluate, rename.preview, transport.decode, observer.c, value_flow, effects, classes, dispatch e native.c do 8B. Confira a diferença entre CLI, cliente Harbour e política. Não trate um limite de interface como gramática.
+
+Instale controle executável de regressão sobre inventário e consumidores declarados. Teste introdução de regra, novo consumidor, exceção vencida, regra removida e adulteração do inventário. Identifique o que exige revisão humana. Não alegue detecção automática completa. Prazo padrão para réplicas operacionais herdadas é o fim de 80E. Após o prazo, retire ou isole como experimento histórico fora do fluxo padrão, bloqueando a expansão dependente. Não prorrogue por conta própria. Preserve capacidades independentes e modos históricos reproduzíveis. Se a retirada exigir quebra de contrato público, conserve a interface com lacuna explícita e documente o impacto. Não apague histórico.
+
+## 80C · Investigar a autoridade nativa
+
+Prioridade para semântica de pilha. Rastreie consumo, produção, operandos variáveis, chamadas, mensagens, referências, desvios, junções e operações 76 e 104 desde emissão até execução. Compare definições oficiais, tabelas de tamanho, otimizador, VM e macrocompilador. Comprimento da instrução não é efeito de pilha. Identifique quais propriedades já têm origem única e quais exigiriam modificação do Core. Verifique também classificação de macros e canonização de identificadores por contexto. Registre alternativas, custos e motivo de descarte. Não reproduza parser, lexer, PP ou regras de opcode para facilitar a auditoria.
+
+## 80D · Substituir de fato
+
+Implemente ao menos uma retirada operacional relevante de ponta a ponta. Experimente primeiro eliminar uma família de regras de pilha se houver fonte compartilhável. Se faltar autoridade nativa adequada, demonstre o obstáculo e priorize retirar a lista numérica MACROS de todos os consumidores ativos ou eliminar a classificação duplicada de identificadores. Não basta comparar tabelas nem mover um switch para C. Teste mudança controlada na origem em fixture isolada, atualização ou recusa segura para revisão incompatível, ausência de dados, versões antigas e nenhuma dependência silenciosa da regra antiga. Se não existir substituição fiel, explicite lacuna, retire a dependência ativa e classifique a substituição como parcial. Não invente cobertura.
+
+## 80E · Validação e destino das dívidas
+
+Compare base e instalação final com entradas, perfis e receitas iguais. Meça paridade, diferenças deliberadas, custo incremental, acoplamento e manutenção. Repita a matriz 8B se mudar arquitetura. Inclua Alert, ADir, chamada sem execução, capturas, Child/Super, macros, grafias, mudança de CH e modos de política. Teste controle negativo em que o caminho antigo não está disponível. Confirme o pacote instalado em processo novo e diferencie histórico executado em versões anteriores. Sem execução de aplicações reais. Registre por ID retirado, isolado, derivado legítimo ou bloqueado. Indique quais capacidades de 81–95 podem prosseguir e quais dependem de revisão de Diego. Não promova conclusão parcial a aceite pleno.
 
 ## Critérios transversais para 61–95
 
@@ -58,11 +65,7 @@ Ao fechar cada ciclo rode regressão cumulativa e testes novos, separando primei
 
 Entregue relatório com cinco linhas de aceite, decisão técnica, limitações, falhas, comandos reproduzíveis, matriz por perfil, mudanças de protocolo e dívida priorizada. Atualize três guias cumulativos com exemplos testados da mesma tarefa por prompt do Codex, CLI e cliente Harbour quando disponível. Registre o que pode ser usado hoje. Informe SHAs local e remoto separadamente na resposta final.
 
+## Fechamento
 
-
-## Entrega
-
-Separe SETUP.md e referência operacional neutra da tarefa DISCOVERY.md e do gabarito DISCOVERY-EXPECTED.md. Não antecipe a resposta nos guias autorizados à sessão independente. Documente uma mesma consulta testada em prompt, CLI e cliente Harbour com exemplos diferentes do desafio reservado. Registre descoberta independente como pendente se não ocorreu.
-
-Entregue testes e dados reproduzíveis, resultado por etapa, compatibilidade, limites e recomendações. Confirme que o primeiro commit inclui os dois arquivos idênticos, publique somente experiment/hbci-76-80-diagnostics sem force, confira o SHA remoto e encerre na etapa 80.
+As cinco etapas são 80A–80E. Para este intervalo alfanumérico prevalecem os nomes de branch e pasta do início. Mantenha guias e gabaritos separados. Inclua inventário, teste de congelamento, receita de reprodução, relatório com cinco linhas de aceite e tabela antes/depois por regra e consumidor. Registre custos indisponíveis. Publique somente o destino autorizado sem force, confira SHA remoto e encerre após 80E mesmo se houver lacunas. Não mescle em outros branches.
 
