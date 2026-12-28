@@ -77,6 +77,7 @@ def trial(mode, files, gc):
 out = dict(patch=digest(lab/'native.patch'), sources={p.name:digest(p) for p in work.glob('*.prg')})
 modes = ['original','off','on']
 out['build'] = {m:[digest(area/m),digest(area/(m+'.o'))] for m in modes}
+assert out["build"]["original"] == out["build"]["off"]
 for key, files, gc in [('split',sources,0), ('single',['single'],0), ('realC',sources,3),
                        ('classes',['classes'],0)]:
     group = out[key] = {}
@@ -85,6 +86,8 @@ for key, files, gc in [('split',sources,0), ('single',['single'],0), ('realC',so
         group[mode] = trial(mode,files,gc)
     for field in ['c','diagnostics','link_diagnostics','stdout']:
         assert group['original'][field] == group['off'][field] == group['on'][field], field
+    ref = compile_c('core/reference/harbour',files,gc)
+    assert ref['c'] == group['original']['c'] and ref['diagnostics'] == group['original']['diagnostics']
     assert group['original']['stripped'] == group['off']['stripped']
     assert group['on']['compiler_events'] and not group['off']['compiler_events']
 mutant = out['mutant'] = trial('mutant',sources,0)

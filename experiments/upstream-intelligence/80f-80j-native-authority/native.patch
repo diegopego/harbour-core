@@ -166,3 +166,14 @@
 +                                       HBCI_MOVE( * hb_stack.pPos, &hb_stack.Return ); \
                                         if( ++hb_stack.pPos == hb_stack.pEnd ) \
                                            hb_stackIncrease(); \
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -1183,4 +1183,8 @@
+ 
+    pClass->pLastMethod = pMethod;
++#ifdef HBCI_TRACE
++   fprintf( stderr, "12C member %s %s %lu\n", pClass->szName,
++            pMethod->szName, ( unsigned long ) HB_COMP_PARAM->currLine );
++#endif
+ 
+    HB_COMP_PARAM->pLastMethod = pMethod;
