@@ -1,12 +1,21 @@
 # Instalação de usuário
 
+## Entrega nativa 1 · ABI 11
+
+A instalação privada neste branch inclui `declared-type` para consultar
+parâmetros formais e LOCAL em PRGs novos. Atualize o índice para recolher
+eventos da ABI 11. A [receita de instalação e consulta](../native-declarations/USAGE.md)
+inclui CLI por posição, perfil hbmk2, cliente Harbour e procedimento de retorno.
+
+## Histórico da ABI 10
+
 ## 80J · ABI 10
 
 `hbci_intl audit --unit utils/hbi18n/hbi18n.prg --name hb_FNameExtSetDef`
 
 [Preparação, exemplo testado, resultado e custo](../80f-80j-native-authority/USAGE.md). A consulta é estática e parcial. A VM privada e a coleta de declarações não integram a instalação. Permanecem bloqueados registro de classes, fluxo, efeitos e edição.
 
-## Vigente após 80E
+## Instalação após 80E
 
 Use prefixo novo, reindexe e confira observer_abi 10. O pacote privado inclui authority.so e constantes geradas pelo GCC. Para rollback use a instalação e o índice da versão correspondente.
 

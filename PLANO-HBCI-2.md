@@ -182,6 +182,9 @@ Diego autorizou a consulta instalada de tipos explicitamente escritos em
 parâmetros formais e LOCAL, com evidência da decisão do compilador em
 programas inéditos. A sequência 91–95 fica suspensa. A entrega e os
 critérios de aceite estão na [especificação arquivada](experiments/upstream-intelligence/native-declarations/SPEC.md).
+A ABI 11 entregou o recorte de declarações locais com consulta instalada.
+O [relatório](experiments/upstream-intelligence/native-declarations/REPORT.md)
+registra os limites de revisão e as duas suítes históricas parciais.
 
 ## Ciclo 15 · 91-95-contracts (suspenso)
 

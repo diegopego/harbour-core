@@ -43,3 +43,14 @@ for label in ("header-true-origin", "header-claimed-physical"):
         assert output == cases[label]["promotion"]
         print(json.dumps({"label": label, "facts_from": facts, "promotion": output,
                           "producer_attestation": "indeterminado"}))
+
+# The historical command accepts a changed matrix even with no Harbour source.
+with tempfile.TemporaryDirectory(prefix="hbci-history-reader-", dir="/tmp") as directory:
+    fake = {"snapshot": "unreviewed", "producer": "historical", "cases": {
+        "volatile": {"promotion": "DELIBERATELY_WRONG"}
+    }}
+    (Path(directory) / "matrix.json").write_text(json.dumps(fake))
+    answer = json.loads(subprocess.check_output(
+        ["python3", history / "evidence", directory, "matrix.json", "volatile"]))
+    assert answer["promotion"] == fake["cases"]["volatile"]["promotion"]
+    print(json.dumps({"historical_reader": answer["promotion"]}))

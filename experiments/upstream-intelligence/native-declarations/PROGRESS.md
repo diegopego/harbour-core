@@ -13,3 +13,12 @@ nativa do símbolo. O checkout do Core permanece na revisão fixada e o
 instrumento é aplicado ao overlay do compilador. O primeiro ensaio
 instalado consultou uma unidade inédita em -w1. E4 fixa o commit da
 implementação antes de gerar os casos adversariais.
+
+E4 passou as sementes 137650013 e 137650031. O teste com resultados
+e annotations.json do laboratório ocultos passou, assim como a
+supressão nativa e as adulterações do transporte.
+
+E5 confirmou reativação da ABI 10, paridade em 18 receitas, Core 112,
+RTL 74, PP e lote hbmk2 de 74 descritores. As falhas de expectativas
+de classes em duas suítes históricas foram reproduzidas na ABI 10.
+Estado, comandos e medições no REPORT.md e USAGE.md.
