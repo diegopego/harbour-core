@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""External, fixture-scoped trust policy. Never reads Harbour syntax."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import stat
+
+SCHEMA = "hbci.trust/1"
+KEY = ("unit", "capability", "profile", "recipe")
+
+
+def unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("duplicate JSON key")
+        obj[key] = value
+    return obj
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load(path):
+    manifest = json.loads(path.read_text(), object_pairs_hook=unique_object)
+    if manifest["schema"] != SCHEMA or type(manifest["enabled"]) is not bool:
+        raise ValueError("invalid manifest version or state")
+    grants = {}
+    for grant in manifest["grants"]:
+        key = tuple(grant[k] for k in KEY)
+        if key in grants or not all(isinstance(v, str) and v for v in key):
+            raise ValueError("duplicate or invalid grant")
+        grants[key] = grant
+    return manifest, grants
+
+
+def physical(root, name):
+    # Compare literal spelling before inspecting the actual filesystem entry.
+    relative = Path(name)
+    if relative.is_absolute() or name != relative.as_posix() or ".." in relative.parts:
+        raise ValueError("alternate path")
+    path = root / relative
+    if path.resolve(strict=True) != path:
+        raise ValueError("symbolic link")
+    info = path.stat()
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        raise ValueError("non-regular or hard-linked input")
+    return path
+
+
+def file_identity(path):
+    info = path.stat()
+    return [info.st_dev, info.st_ino]
+
+
+def bind(root, manifest, grants):
+    if "root" in manifest:
+        raise ValueError("manifest already bound")
+    for grant in grants.values():
+        path = physical(root, grant["unit"])
+        if digest(path) != grant["sha256"]:
+            raise ValueError("cannot bind a changed unit")
+        grant["identity"] = file_identity(path)
+    manifest["root"] = {"path": str(root), "identity": file_identity(root)}
+    return manifest
+
+
+def decide(root, manifest, grants, request):
+    if not manifest["enabled"]:
+        return "disabled"
+    if manifest.get("root") != {"path": str(root), "identity": file_identity(root)}:
+        return "scope-not-bound"
+    if request["origin"] != "physical-unit":
+        return "origin-not-authorized"
+    key = tuple(request[k] for k in KEY)
+    grant = grants.get(key)
+    if grant is None:
+        return "no-grant"
+    if not grant["actor"] or not grant["declaration"]:
+        return "missing-declaration"
+    if file_identity(physical(root, grant["unit"])) != grant.get("identity"):
+        return "physical-unit-changed"
+    for name, expected in {**grant["inputs"], grant["unit"]: grant["sha256"]}.items():
+        if digest(physical(root, name)) != expected:
+            return "input-changed"
+    return "granted"
+
+
+def chain(start, records):
+    pending = [start]
+    seen = set()
+    result = []
+    while pending:
+        item = pending.pop()
+        if item in seen:
+            continue
+        seen.add(item)
+        record = records.get(item, {"status": "unknown", "first_missing": item})
+        result.append({"id": item, **record})
+        pending.extend(reversed(record.get("depends_on", [])))
+    return result
+
+
+def impact(changed, records, candidates):
+    direct = [item for item, record in records.items()
+              if changed in record.get("depends_on", [])]
+    downstream = sorted(item for item in records if item != changed and
+                        changed in {row["id"] for row in chain(item, records)})
+    return {"direct": sorted(direct), "documented": downstream,
+            "candidates": candidates.get(changed, []),
+            "unknown": "dependências não declaradas ou sem evidência oficial"}
+
+
+def provider(root, claim, candidate):
+    if not claim or not claim.get("signature") or not claim.get("actor"):
+        return "interface-insufficient"
+    if not claim.get("artifact_sha256") or not candidate:
+        return "effective-provider-unproven"
+    if digest(physical(root, candidate)) != claim["artifact_sha256"]:
+        return "revalidation-required"
+    return "matches-reviewed-artifact"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("manifest", type=Path)
+    parser.add_argument("query", type=Path, nargs="?")
+    parser.add_argument("--bind", action="store_true")
+    args = parser.parse_args()
+    answer = {"schema": SCHEMA, "granted": False, "certified": False}
+    try:
+        manifest, grants = load(args.manifest)
+        root = args.root.resolve(strict=True)
+        if args.bind:
+            print(json.dumps(bind(root, manifest, grants), ensure_ascii=False, sort_keys=True))
+            return
+        if args.query is None:
+            parser.error("query is required")
+        query = json.loads(args.query.read_text(), object_pairs_hook=unique_object)
+        if query.get("consumer"):
+            answer["chain"] = chain(query["consumer"], manifest.get("records", {}))
+        if "changed" in query:
+            answer["impact"] = impact(query["changed"], manifest.get("records", {}),
+                                      manifest.get("candidates", {}))
+        if "claim" in query:
+            answer["provider"] = provider(root, manifest.get("claims", {}).get(query["claim"]),
+                                          query.get("product"))
+            answer["effects"] = "unknown"
+        reason = decide(root, manifest, grants, query)
+        answer.update(reason=reason, granted=reason == "granted")
+    except (OSError, ValueError, TypeError, KeyError, AttributeError) as error:
+        if args.bind:
+            parser.exit(2, str(error) + "\n")
+        answer.update(reason="invalid-or-missing-input", detail=str(error))
+    print(json.dumps(answer, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,80 @@
+{
+  "schema": "hbci.trust/1",
+  "enabled": true,
+  "grants": [
+    {
+      "unit": "fixtures/provider.prg",
+      "capability": "record-boundary",
+      "profile": "linux-gcc-fixture",
+      "recipe": "direct-v1",
+      "actor": "autor da fixture",
+      "declaration": "D-field-1",
+      "sha256": "325c6e72e58c7e462df3e73857364ce15fa26956a751786562356fe0775bd984",
+      "inputs": {
+        "fixtures/shared.ch": "428eec169565ab727dc52dec6ce5241ca9acc0455544f07576bc9ce77857775a",
+        "fixtures/recipe.json": "93ea18771419de18f0b8f19fca8e03ca9501bf992c3ca06424d7fe86f760db51"
+      }
+    }
+  ],
+  "records": {
+    "consumer": {
+      "status": "documented-dependency",
+      "file": "fixtures/consumer.prg",
+      "depends_on": [
+        "D-field-1",
+        "D-number-1",
+        "D-hrb-1"
+      ]
+    },
+    "D-field-1": {
+      "status": "assumed",
+      "actor": "autor da fixture",
+      "file": "fixtures/provider.prg",
+      "signature": "ReadBoundary(cField) -> valor ou NIL",
+      "depends_on": [
+        "provider-product",
+        "shared-header"
+      ],
+      "effects": "unknown"
+    },
+    "D-hrb-1": {
+      "status": "assumed",
+      "actor": "autor da fixture",
+      "file": "fixtures/provider.prg",
+      "signature": "MakeBoundary() -> bytes HRB ou NIL",
+      "depends_on": [
+        "provider-product"
+      ],
+      "effects": "unknown"
+    },
+    "D-number-1": {
+      "status": "assumed",
+      "actor": "autor da fixture",
+      "file": "fixtures/session.prg",
+      "signature": "AssumedNumber(xValue) -> numeric",
+      "depends_on": [
+        "session-observation"
+      ]
+    },
+    "shared-header": {
+      "status": "documented-input",
+      "file": "fixtures/shared.ch"
+    },
+    "provider-product": {
+      "status": "unknown",
+      "first_missing": "vínculo geral com o provedor efetivo"
+    },
+    "session-observation": {
+      "status": "unknown",
+      "first_missing": "sessão qualificada"
+    }
+  },
+  "candidates": {
+    "shared-header": [
+      "consumidores indiretos do CH"
+    ],
+    "provider-product": [
+      "outros chamadores do símbolo"
+    ]
+  }
+}

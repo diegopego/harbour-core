@@ -1,0 +1,1 @@
+{"profile":"linux-gcc-fixture","recipe":"direct-v1","coordinator":"hbmk2","provider":["-hblib","-quiet","-workdir=<private>","-o<private>/boundary","provider.prg","-i<fixtures>"],"session":["-quiet","-workdir=<private>","-o<private>/session","session.prg","consumer.prg","-L<private>","-lboundary","-lhbcplr"],"version_flag":"-DTRUST_VERSION=<variant>","gt":"-gtcgi"}
