@@ -6,7 +6,7 @@ area=$(mktemp -d /tmp/hbci-refactor.XXXXXXXX)
 trap 'rm -rf -- "$area"' EXIT
 export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
 unset PYTHONOPTIMIZE
-cmp "$lab/SPEC.md" "$root/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" 71-75-refactor
 previous="$lab/../66-70-dispatch"
 "$lab/../verify-spec.sh" 66-70-dispatch
 cp "$previous/SPEC.md" "$area/tampered"
