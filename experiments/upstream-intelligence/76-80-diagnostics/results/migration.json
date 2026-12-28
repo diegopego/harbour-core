@@ -1,0 +1,421 @@
+{
+  "baseline": {
+    "project": "$AREA/mixed",
+    "profile": "main",
+    "snapshot": 1,
+    "coverage": "partial",
+    "observed": 2,
+    "rows": [
+      {
+        "site": "3737ee2a4233:1:call.51.54",
+        "anchor": {
+          "caller": "PARTA",
+          "category": "FUNCTION",
+          "visibility": "public",
+          "kind": "call",
+          "name": "STR",
+          "line_hash": "33a223e29300722cb561febe73513a83813289d88a8bf636c09cd7f23e082479"
+        },
+        "key": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+        "line": 3,
+        "column": 11,
+        "start": 51,
+        "end": 54,
+        "owner": "3737ee2a4233:1:s29",
+        "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+        "alternatives": [],
+        "first_missing": "provider_selection",
+        "action": "Revise a chamada física."
+      },
+      {
+        "site": "3737ee2a4233:1:call.90.93",
+        "anchor": {
+          "caller": "PARTB",
+          "category": "FUNCTION",
+          "visibility": "public",
+          "kind": "call",
+          "name": "STR",
+          "line_hash": "33a223e29300722cb561febe73513a83813289d88a8bf636c09cd7f23e082479"
+        },
+        "key": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+        "line": 5,
+        "column": 11,
+        "start": 90,
+        "end": 93,
+        "owner": "3737ee2a4233:1:s44",
+        "occurrence": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+        "alternatives": [],
+        "first_missing": "provider_selection",
+        "action": "Revise a chamada física."
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "rule": "call.v1.STR",
+    "scope": {
+      "project": "$AREA/mixed",
+      "profile": "main",
+      "unit": "module.prg",
+      "rule": "call.v1.STR",
+      "recipe": "88c3500d379157434259080015dac939742615a0ff81b2a1f6cf3a425efaaf41",
+      "dependencies": {
+        "$AREA/mixed/bridge.ch": "ba2197e0bde9755f05d94d78f18109f76b8c4bd942cee1d65d16ff8e5b39ab95",
+        "$AREA/mixed/nested.ch": "c36b56be444b4c1b645dfe2203679f89c4699823377753fb5966bce99c39850e"
+      }
+    },
+    "execution": "d70bd0b40ead4612a1ff6dedd315bd89",
+    "generation": 1,
+    "revision": "e4bb3e8d50d86677dec39e55950f99e8dd86ebf632403db35581bc610c63f4b2",
+    "gaps": [],
+    "boundaries": [],
+    "composition_ms": 0.41,
+    "schema": "hbci.audit",
+    "version": 1
+  },
+  "cost": {
+    "edit_response_ms": 221.825,
+    "cold_ms": 86.179,
+    "warm_ms": 8.905,
+    "update_ms": 27.891,
+    "unit": {
+      "collect_ms": 1.426,
+      "import_ms": 7.984,
+      "decode_ms": 0.681,
+      "persist_ms": 6.363,
+      "stream_bytes": 4315
+    },
+    "repeats": [
+      [
+        88.165,
+        0.6062,
+        2029
+      ],
+      [
+        87.541,
+        0.4185,
+        2029
+      ],
+      [
+        96.629,
+        0.4349,
+        2029
+      ],
+      [
+        109.307,
+        0.7373,
+        2029
+      ],
+      [
+        109.477,
+        0.4342,
+        2029
+      ],
+      [
+        98.289,
+        0.4273,
+        2029
+      ]
+    ],
+    "startup": [
+      82.909,
+      89.022,
+      99.965,
+      96.675,
+      110.923,
+      94.135
+    ]
+  },
+  "BA": {
+    "PARTB": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+    "PARTA": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402"
+  },
+  "B": {
+    "PARTB": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe"
+  },
+  "duplicates": [
+    {
+      "site": "3737ee2a4233:5:call.51.54",
+      "anchor": {
+        "caller": "PARTA",
+        "category": "FUNCTION",
+        "visibility": "public",
+        "kind": "call",
+        "name": "STR",
+        "line_hash": "edf4907df6adf011218daffbc50e886dada7da560050f6796315467e30097b03"
+      },
+      "key": "96368277a2e28dba44e8754b84d97df1d9ed92e191b817e302647796acca732c",
+      "line": 3,
+      "column": 11,
+      "start": 51,
+      "end": 54,
+      "owner": "3737ee2a4233:5:s29",
+      "occurrence": null,
+      "alternatives": [
+        "3737ee2a4233:5:call.51.54",
+        "3737ee2a4233:5:call.62.65"
+      ],
+      "first_missing": "unique_correspondence",
+      "action": "Revise todas as alternativas."
+    },
+    {
+      "site": "3737ee2a4233:5:call.62.65",
+      "anchor": {
+        "caller": "PARTA",
+        "category": "FUNCTION",
+        "visibility": "public",
+        "kind": "call",
+        "name": "STR",
+        "line_hash": "edf4907df6adf011218daffbc50e886dada7da560050f6796315467e30097b03"
+      },
+      "key": "96368277a2e28dba44e8754b84d97df1d9ed92e191b817e302647796acca732c",
+      "line": 3,
+      "column": 22,
+      "start": 62,
+      "end": 65,
+      "owner": "3737ee2a4233:5:s29",
+      "occurrence": null,
+      "alternatives": [
+        "3737ee2a4233:5:call.51.54",
+        "3737ee2a4233:5:call.62.65"
+      ],
+      "first_missing": "unique_correspondence",
+      "action": "Revise todas as alternativas."
+    }
+  ],
+  "shift": [
+    {
+      "site": "3737ee2a4233:2:call.53.56",
+      "anchor": {
+        "caller": "PARTA",
+        "category": "FUNCTION",
+        "visibility": "public",
+        "kind": "call",
+        "name": "STR",
+        "line_hash": "33a223e29300722cb561febe73513a83813289d88a8bf636c09cd7f23e082479"
+      },
+      "key": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+      "line": 5,
+      "column": 11,
+      "start": 53,
+      "end": 56,
+      "owner": "3737ee2a4233:2:s29",
+      "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+      "alternatives": [],
+      "first_missing": "provider_selection",
+      "action": "Revise a chamada física."
+    },
+    {
+      "site": "3737ee2a4233:2:call.92.95",
+      "anchor": {
+        "caller": "PARTB",
+        "category": "FUNCTION",
+        "visibility": "public",
+        "kind": "call",
+        "name": "STR",
+        "line_hash": "33a223e29300722cb561febe73513a83813289d88a8bf636c09cd7f23e082479"
+      },
+      "key": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+      "line": 7,
+      "column": 11,
+      "start": 92,
+      "end": 95,
+      "owner": "3737ee2a4233:2:s44",
+      "occurrence": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+      "alternatives": [],
+      "first_missing": "provider_selection",
+      "action": "Revise a chamada física."
+    }
+  ],
+  "alternate": {
+    "PARTA": "64bb28440bcf58c9b1ca8936845c8c224a4539f465aa3774d5e2249841a1387a",
+    "PARTB": "3d14e314f0d57a971af098bedb2f4c932dd69b46a6326d229d9a2b7d0c914e80"
+  },
+  "migration": {
+    "replacement": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3737ee2a4233:7:call.51.54",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "status": "excepted",
+          "previous": [
+            "3737ee2a4233:1:call.51.54"
+          ],
+          "alternatives": []
+        },
+        {
+          "site": "3737ee2a4233:7:call.90.93",
+          "occurrence": "c05f0d65a2438d999be581254338e67bae335bdd1c71cff91b409caa4976fe48",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled migration of PartA",
+          "until": "2027-01-01",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "baseline": "169458e6d0dfd5eac72085022401c3c79956d92ba80eaebc0efc94245f60b5db",
+          "decision": "applied"
+        }
+      ],
+      "removed": [
+        "3737ee2a4233:1:call.90.93"
+      ]
+    },
+    "header": {
+      "invalid": [
+        "baseline.dependencies"
+      ],
+      "changes": [
+        {
+          "site": "3737ee2a4233:8:call.51.54",
+          "occurrence": "05ffe8d005d708eadab0432536943c378f7471a8a89d7420fac3aef35ab67bee",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "3737ee2a4233:8:call.90.93",
+          "occurrence": "d926364a86336ddb8f280463207892447d7777b72f0ae992a2a1dc1399c737c5",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled migration of PartA",
+          "until": "2027-01-01",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "baseline": "169458e6d0dfd5eac72085022401c3c79956d92ba80eaebc0efc94245f60b5db",
+          "decision": "unmatched"
+        }
+      ],
+      "removed": []
+    },
+    "shift": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3737ee2a4233:2:call.53.56",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "status": "excepted",
+          "previous": [
+            "3737ee2a4233:1:call.51.54"
+          ],
+          "alternatives": []
+        },
+        {
+          "site": "3737ee2a4233:2:call.92.95",
+          "occurrence": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+          "status": "existing",
+          "previous": [
+            "3737ee2a4233:1:call.90.93"
+          ],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled migration of PartA",
+          "until": "2027-01-01",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "baseline": "169458e6d0dfd5eac72085022401c3c79956d92ba80eaebc0efc94245f60b5db",
+          "decision": "applied"
+        }
+      ],
+      "removed": []
+    },
+    "expired": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "3737ee2a4233:2:call.53.56",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "status": "existing",
+          "previous": [
+            "3737ee2a4233:1:call.51.54"
+          ],
+          "alternatives": []
+        },
+        {
+          "site": "3737ee2a4233:2:call.92.95",
+          "occurrence": "7ea53d32032e56079f4d59e968d0bfc5bc0ddfd0436a7cd8e06ae97bd91542fe",
+          "status": "existing",
+          "previous": [
+            "3737ee2a4233:1:call.90.93"
+          ],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled migration of PartA",
+          "until": "2025-01-01",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "baseline": "169458e6d0dfd5eac72085022401c3c79956d92ba80eaebc0efc94245f60b5db",
+          "decision": "expired"
+        }
+      ],
+      "removed": []
+    },
+    "profile": {
+      "invalid": [
+        "baseline.profile"
+      ],
+      "changes": [
+        {
+          "site": "3737ee2a4233:6:call.51.54",
+          "occurrence": "64bb28440bcf58c9b1ca8936845c8c224a4539f465aa3774d5e2249841a1387a",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        },
+        {
+          "site": "3737ee2a4233:6:call.90.93",
+          "occurrence": "3d14e314f0d57a971af098bedb2f4c932dd69b46a6326d229d9a2b7d0c914e80",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [
+        {
+          "origin": "synthetic-test",
+          "reason": "controlled migration of PartA",
+          "until": "2027-01-01",
+          "occurrence": "a6abd31e4e22cae219b2b12a1cf1ae393f5f519bdda0d4424da74c5381941402",
+          "baseline": "169458e6d0dfd5eac72085022401c3c79956d92ba80eaebc0efc94245f60b5db",
+          "decision": "unmatched"
+        }
+      ],
+      "removed": []
+    },
+    "clean": {
+      "PARTA": "05ffe8d005d708eadab0432536943c378f7471a8a89d7420fac3aef35ab67bee",
+      "PARTC": "d926364a86336ddb8f280463207892447d7777b72f0ae992a2a1dc1399c737c5"
+    }
+  },
+  "failure": {
+    "diagnostic": "$AREA/mixed/module.prg(1) Error E0020  Incomplete statement or unbalanced delimiters",
+    "historical": 9
+  },
+  "child_kib": 28032,
+  "disk_bytes": 324045
+}

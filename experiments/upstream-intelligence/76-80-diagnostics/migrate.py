@@ -90,6 +90,44 @@ alt = ask(*query, profile="alternate")
 assert set(ids(alt).values()).isdisjoint(ids(base).values())
 report["shift"] = shift["rows"]
 report["alternate"] = ids(alt)
+from migration import compare, pin
+from datetime import date
+
+reference = dict(audit=base, digest=pin(base))
+exception = dict(origin="synthetic-test", reason="controlled migration of PartA", until="2027-01-01",
+                 occurrence=ids(base)["PARTA"], baseline=pin(base))
+def delta(page, ref=reference, until="2027-01-01"):
+    return compare(page, ref, [dict(exception, until=until)], date(2026,12,28))
+
+assert delta(shift)["exceptions"][0]["decision"] == "applied"
+assert delta(shift, until="2025-01-01")["exceptions"][0]["decision"] == "expired"
+assert "baseline.digest" in delta(shift, dict(reference, digest="bad"))["invalid"]
+assert "baseline.profile" in delta(alt)["invalid"] and delta(alt)["exceptions"][0]["decision"] == "unmatched"
+assert all(r["status"] == "review" for r in delta(duplicate)["changes"])
+edit("AC")
+assert ask(*query)["state"] == "stale"
+ask("update")
+replacement = ask(*query)
+change = delta(replacement)
+assert len(change["removed"]) == 1 and [x["status"] for x in change["changes"]] == ["excepted","new"]
+header.write_text("#define COST 2\n")
+assert ask(*query)["state"] == "stale"
+update = ask("update")
+changed = ask(*query)
+assert "baseline.dependencies" in delta(changed)["invalid"]
+assert delta(changed)["exceptions"][0]["decision"] == "unmatched"
+clean = area / "fresh"
+init(store=clean)
+assert ids(ask(*query, store=clean)) == ids(changed)
+report["migration"] = dict(replacement=change, header=delta(changed), shift=delta(shift),
+    expired=delta(shift, until="2025-01-01"), profile=delta(alt), clean=ids(changed))
+file.write_text("FUNCTION Broken(\n")
+broken = ask("update", "--details")
+assert broken["summary"]["refused"] == 1
+assert "current.unavailable" in delta(ask(*query))["invalid"]
+history = ask("uses", "--snapshot", str(update["snapshot"]), "--name", "Str")
+assert history["state"] == "historical" and len(history["rows"]) == 2
+report["failure"] = dict(diagnostic=broken["units"][0]["diagnostic"], historical=history["snapshot"])
 report["child_kib"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
 report["disk_bytes"] = sum(f.stat().st_size for f in state.rglob("*") if f.is_file())
 print(json.dumps(report, ensure_ascii=False, indent=2).replace(str(area), "$AREA").replace(str(root), "$CORE"))
