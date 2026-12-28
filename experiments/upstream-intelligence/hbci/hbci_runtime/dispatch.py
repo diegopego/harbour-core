@@ -140,6 +140,15 @@ def query(db, ns, members, args, answer):
     if args.evidence:
         try:
             scope, events = load(args.evidence, binding)
+            from pathlib import Path
+            inputs = scope["inputs"]
+            expected = {str(Path(answer["project"]) / file): revision for file, revision in inputs.items()}
+            indexed = {(row[0], row[1]) for row in db.execute(
+                "SELECT d.file,d.revision FROM dependency d JOIN project_member m "
+                "ON d.generation=m.generation WHERE m.snapshot=?", (snapshot,))}
+            require(not answer["summary"]["refused"] and expected.items() <= indexed
+                    and all(m["unit"] in expected for m in members) and expected,
+                    "evidence sources differ from snapshot")
             entry.update(scope=scope, trust="explicit_fixture_coordinator")
             if scope["kind"] == "vm":
                 require(name == "RESULT", "trace covers Result only")
@@ -164,7 +173,7 @@ def query(db, ns, members, args, answer):
                 require(name in ("COLLISIONTEN", "EXISTINGTEN"), "unsupported HRB name")
                 rows.extend(dict(kind="lifecycle", sequence=i, evidence=e,
                                  first_missing="general_module_resolution")
-                            for i, e in enumerate(events, 0) if e[0] in ("modules", "load", "config")
+                            for i, e in enumerate(events, 1) if e[0] in ("modules", "load", "config")
                             or len(e) == 5 and e[1] == name or len(e) == 2)
         except (TypeError, IndexError, KeyError, AttributeError) as exc:
             raise ValueError("invalid evidence") from exc

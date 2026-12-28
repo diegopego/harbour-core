@@ -10,7 +10,7 @@ from dispatch import validate
 
 def envelope(trace, binding, kind):
     scope = dict(binding=binding, kind=kind, session=trace["session"], artifact=trace["artifact"],
-                 thread=trace["thread"], version=1)
+                 inputs=trace["inputs"], thread=trace["thread"], version=1)
     events = [dict(scope=scope, seq=i, data=data) for i, data in enumerate(trace["events"], 1)]
     return dict(scope=scope, count=len(events), events=events)
 
@@ -23,7 +23,7 @@ def save(path, doc):
 
 def negatives(doc):
     binding = doc["scope"]["binding"]
-    for key in ("session", "artifact", "thread", "binding", "seq", "loss", "duplicate", "order"):
+    for key in ("session", "artifact", "thread", "inputs", "binding", "seq", "loss", "duplicate", "order"):
         bad = json.loads(json.dumps(doc))
         events = bad["events"]
         if key == "loss":
@@ -41,3 +41,12 @@ def negatives(doc):
         except ValueError:
             continue
         raise AssertionError(key)
+    concurrent = json.loads(json.dumps(doc))
+    concurrent["scope"]["thread"] = "MT"
+    for event in concurrent["events"]:
+        event["scope"]["thread"] = "MT"
+    try:
+        validate(concurrent, binding)
+    except ValueError:
+        return
+    raise AssertionError("concurrency not refused")
