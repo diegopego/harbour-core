@@ -1,3 +1,13 @@
 # Revisão da trava
 
 Primeiro delta somente historical-specs.txt, pin da SPEC de 12B para o lançador. Nenhum ID, prazo ou consumidor alterado. Controle anterior executado com SPEC de 12B em montagem privada. Referência adulterada recusada. Comparar cada delta de files com o commit precedente e exigir consumers e expiry idênticos. Os ensaios privados expiram em 80J. Sem importação pelo pacote.
+
+## 80F–G · decisão exercida
+
+Em 4b1fbdf, include/hbexprb.c 2178–2239 chama geradores segundo a contagem e contexto da expressão. src/compiler/hbopt.c 687–698 verifica RETVALUE e ausência de salto antes de substituir a chamada curta e preencher a sobra com NOOP. Neste caso a referência a descarte em 12B não descreve o teste efetivo. genc.c 377–385 escolhe C compacto, legível ou real. gencc.c 387–396 e 511–520 escreve chamadas xvm. Não exigir um PC da máquina interpretada para cada operação gc3. src/vm/macro.c 200–204 entra em hb_vmExecute sem tabela de símbolos. hb_vmArgsJoin em hvm.c 5781 lê contagens da pilha durante a execução. Não há contagem estática geral nessa decisão.
+
+hvm.c 1772–1819 decide chamar e empilhar ou não, inclusive olhando a instrução posterior no envio. hb_vmProc 6073 delega a estack.c 793–844. A VM instala a própria base e paramcnt, depois desmonta o frame. A sonda percorre o intervalo já demarcado e empresta os itens efetivos à observação. Não recalcula a base. As macros em hbstack.h 443–477 entregam os dois endereços efetivamente usados no movimento. No ramo inteiro de hb_vmPlus 3285 os parâmetros da própria função expõem os operandos e o destino, mesmo quando se sobrepõem. A variação de altura por si só não contém esses fatos. hb_vmPushLocal entrega à cópia o item já resolvido. hb_itemMoveToRef 1825–1870 revela o destino após indireção somente no caminho que efetivamente copia. Outros caminhos permanecem desconhecidos.
+
+Pontos 76 e 104 em hvm.c 2533 e 2462, emissão em hbmain.c 2589 e 2891. A primeira escrita depende do sucesso de seleção e do RDD, a segunda operação passa por hb_vmPushStaticByRef. O intervalo antes/depois não identifica o campo gravado nem o destino da referência. O profiler agrega contagens. A fila de hbdead.c não dá a transferência de cada aresta. Somente as decisões concretas são compartilhadas. Sem novo interpretador. Acoplamento ao layout privado de HB_ITEM, macros, ordem de includes de hvmall, GCC, ST e recorte inteiro. Endereços efêmeros ficam em /tmp.
+
+Delta 80G · build.sh, native.patch, session.h, observe.py e exercise.prg. O01 ganha observador de laboratório isolado. S01–04, V02 e C01 não têm consumidores reativados. A coleta de instalação na mesma compilação será testada em I. Nenhuma mudança em regras ou prazos.

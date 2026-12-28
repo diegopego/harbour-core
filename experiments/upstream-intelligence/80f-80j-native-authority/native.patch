@@ -1,0 +1,168 @@
+--- a/src/vm/hvmall.c
++++ b/src/vm/hvmall.c
+@@ -96,4 +96,7 @@
+ 
+ 
++#ifdef HBCI_TRACE
++#include "session.h"
++#endif
+ #include "hvm.c"
+ #include "itemapi.c"
+--- a/src/vm/estack.c
++++ b/src/vm/estack.c
+@@ -820,4 +820,12 @@
+    pItem->item.asSymbol.paramdeclcnt = uiParams;
+    hb_stack.pBase = pBase;
++#ifdef HBCI_TRACE
++   {
++      PHB_ITEM * slot;
++      enterFrame( pItem, pFrame );
++      for( slot = pBase; slot < hb_stack.pPos; ++slot )
++         EVENT( "slot %p %lu", ( void * ) *slot, ( unsigned long ) ( *slot )->type );
++   }
++#endif
+ 
+    return pItem;
+@@ -841,4 +849,7 @@
+    hb_stack.pStatics = pFrame->pStatics;
+    hb_memvarSetPrivatesBase( pFrame->nPrivateBase );
++#ifdef HBCI_TRACE
++   leaveFrame( pFrame );
++#endif
+ }
+ 
+--- a/src/vm/hvm.c
++++ b/src/vm/hvm.c
+@@ -1327,4 +1327,8 @@
+    HB_STACK_TLS_PRELOAD
+    HB_BOOL bCanRecover = HB_FALSE;
++#ifdef HBCI_TRACE
++   const HB_BYTE * origin = pCode;
++   unsigned long site;
++#endif
+    HB_BOOL bDynCode = pSymbols == NULL || ( pSymbols->scope.value & HB_FS_DYNCODE ) != 0;
+ 
+@@ -1390,4 +1394,10 @@
+ #endif
+ 
++#ifdef HBCI_TRACE
++      site = ++operations;
++      EVENT( "before %lu %p %ld %u %ld %u", site, ( void * ) origin,
++             ( long ) ( pCode - origin ), ( unsigned ) *pCode,
++             ( long ) hb_stackTopOffset(), ( unsigned ) hb_stackBaseItem()->item.asSymbol.stackstate->uiLineNo );
++#endif
+       switch( pCode[ 0 ] )
+       {
+@@ -2969,4 +2979,7 @@
+       }
+ 
++#ifdef HBCI_TRACE
++      EVENT( "after %lu %ld %u", site, ( long ) hb_stackTopOffset(), ( unsigned ) hb_stackGetActionRequest() );
++#endif
+       if( hb_stackGetActionRequest() )
+       {
+@@ -3296,4 +3309,8 @@
+          hb_itemClear( pResult );
+ 
++#ifdef HBCI_TRACE
++      EVENT( "plus %p %p %p %ld %ld", ( void * ) pItem1, ( void * ) pItem2,
++             ( void * ) pResult, ( long ) nNumber1, ( long ) nNumber2 );
++#endif
+       if( nNumber2 >= 0 ? nResult >= nNumber1 : nResult < nNumber1 )
+       {
+@@ -7343,6 +7360,10 @@
+    }
+ 
+-   hb_itemCopy( hb_stackAllocItem(),
++#ifdef HBCI_TRACE
++   copyLocal12( iLocal, pLocal, hb_stackAllocItem(),
++#else
++   hb_itemCopy( hb_stackAllocItem(),
++#endif
+                 HB_IS_BYREF( pLocal ) ? hb_itemUnRef( pLocal ) : pLocal );
+ }
+ 
+@@ -7628,4 +7651,7 @@
+    }
+ 
++#ifdef HBCI_TRACE
++   EVENT( "local %d %p %p", iLocal, ( void * ) pVal, ( void * ) pLocal );
++#endif
+    hb_itemMoveToRef( pLocal, pVal );
+ 
+--- a/src/vm/itemapi.c
++++ b/src/vm/itemapi.c
+@@ -1868,4 +1868,7 @@
+    pSource->type = HB_IT_NIL;
+    /* GCLOCK leave */
++#ifdef HBCI_TRACE
++   EVENT( "write %p %p %s%ld", ( void * ) pSource, ( void * ) pDest, HB_IS_NUMINT( pDest ) ? "" : "?", HB_IS_NUMINT( pDest ) ? ( long ) HB_ITEM_GET_NUMINTRAW( pDest ) : 0L );
++#endif
+ }
+ 
+--- a/src/vm/classes.c
++++ b/src/vm/classes.c
+@@ -3242,4 +3242,8 @@
+          }
+       }
++#ifdef HBCI_TRACE
++      EVENT( "installed %u %s %s %p %s", uiClass, pClass->szName, szMessage,
++             ( void * ) pNewMeth, pNewMeth->pFuncSym ? pNewMeth->pFuncSym->szName : "-" );
++#endif
+    }
+ 
+--- a/src/compiler/hbopt.c
++++ b/src/compiler/hbopt.c
+@@ -692,5 +692,12 @@
+        ! hb_compHasJump( pFunc, nPCodePos + 2 ) )
+    {
++#ifdef HBCI_TRACE
++      fprintf( stderr, "12C rewrite %s %lu %u %u\n", pFunc->szName,
++               ( unsigned long ) nPCodePos, pFunc->pCode[ nPCodePos ], pFunc->pCode[ nPCodePos + 2 ] );
++#endif
+       pFunc->pCode[ nPCodePos ] = HB_P_DOSHORT;
++#ifdef HBCI_TRACE
++      fprintf( stderr, "12C replacement %u\n", pFunc->pCode[ nPCodePos ] );
++#endif
+       hb_compNOOPfill( pFunc, nPCodePos + 2, 1, HB_FALSE, HB_FALSE );
+    }
+--- a/src/compiler/genc.c
++++ b/src/compiler/genc.c
+@@ -375,4 +375,8 @@
+                hb_compGenCFunc( yyc, "HB_FUNC( %s )\n", pFunc->szName, HB_FALSE, pFunc->iFuncSuffix );
+ 
++#ifdef HBCI_TRACE
++            fprintf( stderr, "12C emit %s %lu %d\n", pFunc->szName,
++                     ( unsigned long ) pFunc->nPCodePos, HB_COMP_PARAM->iGenCOutput );
++#endif
+             if( HB_COMP_PARAM->iGenCOutput == HB_COMPGENC_REALCODE )
+                hb_compGenCRealCode( HB_COMP_PARAM, pFunc, yyc );
+--- a/include/hbstack.h
++++ b/include/hbstack.h
+@@ -446,5 +446,5 @@
+                                        if( --hb_stack.pPos <= hb_stack.pBase ) \
+                                           hb_errInternal( HB_EI_STACKUFLOW, NULL, NULL, NULL ); \
+-                                       hb_itemRawMove( &hb_stack.Return, * hb_stack.pPos ); \
++                                       HBCI_MOVE( &hb_stack.Return, * hb_stack.pPos ); \
+                                     } while( 0 )
+ 
+@@ -461,5 +461,5 @@
+                                           hb_itemClear( &hb_stack.Return ); \
+                                        --hb_stack.pPos; \
+-                                       hb_itemRawMove( &hb_stack.Return, * hb_stack.pPos ); \
++                                       HBCI_MOVE( &hb_stack.Return, * hb_stack.pPos ); \
+                                     } while( 0 )
+ 
+@@ -471,6 +471,11 @@
+                                     } while( 0 )
+ 
++#ifdef HBCI_TRACE
++#define HBCI_MOVE( d, s ) do { EVENT( "move %p %p", ( void * ) (s), ( void * ) (d) ); hb_itemRawMove( d, s ); } while( 0 )
++#else
++#define HBCI_MOVE hb_itemRawMove
++#endif
+ #define hb_stackPushReturn( )       do { \
+-                                       hb_itemRawMove( * hb_stack.pPos, &hb_stack.Return ); \
++                                       HBCI_MOVE( * hb_stack.pPos, &hb_stack.Return ); \
+                                        if( ++hb_stack.pPos == hb_stack.pEnd ) \
+                                           hb_stackIncrease(); \
