@@ -1,0 +1,563 @@
+{
+  "profile": "abi10-direct",
+  "unit": "catalog.prg",
+  "unit_sha256": "1ccd0347032810a31ff0078793f29e1e4b92ff0d0a03bb4d26c945b9ced2d7e5",
+  "bytes": 391,
+  "local_bindings": [
+    {
+      "operator_declaration": {
+        "line": 14,
+        "scope": "Sample",
+        "role": "parameter",
+        "name": "p",
+        "declared": "NUMERIC"
+      },
+      "official_target": {
+        "id": "9183dc4591b8:1:3640",
+        "module": 1,
+        "name": "P",
+        "kind": "PARAMETER",
+        "site": [
+          "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          14,
+          18,
+          252,
+          253
+        ],
+        "owner": "9183dc4591b8:1:s3638"
+      },
+      "type_evidence": "operator-declared"
+    },
+    {
+      "operator_declaration": {
+        "line": 15,
+        "scope": "Sample",
+        "role": "local",
+        "name": "x",
+        "declared": "NUMERIC"
+      },
+      "official_target": {
+        "id": "9183dc4591b8:1:3646",
+        "module": 1,
+        "name": "X",
+        "kind": "LOCAL",
+        "site": [
+          "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          15,
+          10,
+          276,
+          277
+        ],
+        "owner": "9183dc4591b8:1:s3638"
+      },
+      "type_evidence": "operator-declared"
+    },
+    {
+      "operator_declaration": {
+        "line": 20,
+        "scope": "Other",
+        "role": "local",
+        "name": "x",
+        "declared": "CHARACTER"
+      },
+      "official_target": {
+        "id": "9183dc4591b8:1:3671",
+        "module": 1,
+        "name": "X",
+        "kind": "LOCAL",
+        "site": [
+          "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          20,
+          10,
+          354,
+          355
+        ],
+        "owner": "9183dc4591b8:1:s3663"
+      },
+      "type_evidence": "operator-declared"
+    }
+  ],
+  "members": "pending",
+  "returns": "pending",
+  "producer_outputs": {
+    "classes": {
+      "project": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+      "profile": "abi10-direct",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 0,
+      "rows": [],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 1,
+        "eligible": 1,
+        "excluded": 0,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "context": {
+        "compiler_release": "f60db4754ea6fe9b82bd5b38",
+        "discovery": {
+          "configuration": "590db0f4dacf174a5b468778fdf0a33dae69d3fc692b163b3de6c96cb27ae7d0",
+          "counts": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1
+          },
+          "head": null,
+          "make_files": {},
+          "units": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+          ]
+        },
+        "selection_counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1
+        }
+      },
+      "gaps": [
+        "authority.class_registration"
+      ],
+      "gaps_observed": 1,
+      "first_missing": "authority.class_registration",
+      "entry": {
+        "name": null,
+        "identity": null
+      },
+      "truncated": true
+    },
+    "explain": {
+      "project": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+      "profile": "abi10-direct",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 1,
+      "rows": [
+        {
+          "module": 1,
+          "coverage": "partial",
+          "gaps": {
+            "declaração sem origem física": 8,
+            "escopo sem origem física": 2,
+            "expressão sem origem física": 56,
+            "expressão sem resolução observada": 12,
+            "origem expandida sem intervalo semântico único": 58
+          },
+          "counts": {
+            "bind": 38,
+            "bytes": 44,
+            "call-argument": 12,
+            "close": 3,
+            "config": 1,
+            "decl": 12,
+            "decl-end": 12,
+            "define": 3,
+            "emit": 1,
+            "expr": 62,
+            "file": 3,
+            "include-path": 1,
+            "instruction": 162,
+            "invoke": 12,
+            "message": 12,
+            "message-receiver": 12,
+            "miss": 2,
+            "mode-initial": 1,
+            "module": 1,
+            "owner": 5,
+            "owner-end": 5,
+            "pcode-final": 8,
+            "pp-capture-count": 36,
+            "pp-expand": 36,
+            "pp-leaf": 2880,
+            "pp-preview": 86,
+            "pp-rule": 204,
+            "pp-rule-end": 204,
+            "pp-step": 384,
+            "result": 1,
+            "retire": 62,
+            "routine": 4,
+            "symbol": 9,
+            "symbol-end": 9,
+            "table-slot": 9,
+            "token": 88,
+            "value-frame": 4,
+            "value-local": 10
+          },
+          "recipe": {
+            "argv_response_files": [],
+            "builtin": "padrão embutido",
+            "compiler": {
+              "path": "/tmp/hbci-types-bindings.r3qLNGlL/prefix/lib/hbci/f60db4754ea6fe9b82bd5b38/build/observed/harbour",
+              "sha256": "48465d767090fed6746612a0d123ae37f4a8afd8686a297bd945b6df4e51fb16",
+              "version": "Harbour 3.2.1dev (r2612232314)"
+            },
+            "cwd": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+            "defines": [
+              "__DATE__=\"2000-01-01\"",
+              "__TIME__=\"00:00:00\"",
+              "__TIMESTAMP__=t\"2000-01-01 00:00:00.000\""
+            ],
+            "environment": {
+              "LC_ALL": "C",
+              "TZ": "UTC"
+            },
+            "host": [
+              "Linux",
+              "x86_64"
+            ],
+            "includes": [
+              "/home/diego/devel/harbour-refactor-astra/harbour-core/include"
+            ],
+            "mode": 3,
+            "observer": "88dcc90bfc3de49ab329f33015fe69141aeeb6d2c2171da0c30d973c7555f4ab",
+            "origin": "invocação direta",
+            "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+            "unit": "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+          },
+          "producer": {
+            "config": [
+              1,
+              1,
+              0,
+              1803
+            ],
+            "transport": 10,
+            "collection": {
+              "argv": [
+                "/tmp/hbci-types-bindings.r3qLNGlL/prefix/lib/hbci/f60db4754ea6fe9b82bd5b38/build/observed/harbour",
+                "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+                "-m",
+                "-n",
+                "-q0",
+                "-gc3",
+                "-i/home/diego/devel/harbour-refactor-astra/harbour-core/include",
+                "-d__DATE__=\"2000-01-01\"",
+                "-d__TIME__=\"00:00:00\"",
+                "-d__TIMESTAMP__=t\"2000-01-01 00:00:00.000\"",
+                "-o/tmp/hbci-types-bindings.r3qLNGlL/state/f5d51ea7dce49d02ec65f3a5cc9753fbe289ca831577d7d4b24d82e66b1a1fbb/runs/1/products/",
+                "-p/tmp/hbci-types-bindings.r3qLNGlL/state/f5d51ea7dce49d02ec65f3a5cc9753fbe289ca831577d7d4b24d82e66b1a1fbb/runs/1/products/",
+                "-p+"
+              ],
+              "collect_ms": 4.135,
+              "diagnostics": {
+                "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "observer_status": "pendente",
+              "products": {
+                "catalog.c": {
+                  "bytes": 6989,
+                  "sha256": "d6324b6bbe1235f6c84cad00841c8eafee7ed91864e4959df026c0a2958b05e3"
+                },
+                "catalog.ppo": {
+                  "bytes": 1794,
+                  "sha256": "6d4c3d3efd77ea463efb6baba5b0355e481be0ef72ca5f610db4115c0330cdc2"
+                },
+                "catalog.ppt": {
+                  "bytes": 5753,
+                  "sha256": "eb80d7d37c215ece117a0cb58bf7314b1e8282bb18b3ac0fda479793b54e533e"
+                }
+              },
+              "profile": "63c05df463fdaf8239fec12d6e3a752f3b883824150216dba48ff39af8101831",
+              "recipe": {
+                "argv_response_files": [],
+                "builtin": "padrão embutido",
+                "compiler": {
+                  "path": "/tmp/hbci-types-bindings.r3qLNGlL/prefix/lib/hbci/f60db4754ea6fe9b82bd5b38/build/observed/harbour",
+                  "sha256": "48465d767090fed6746612a0d123ae37f4a8afd8686a297bd945b6df4e51fb16",
+                  "version": "Harbour 3.2.1dev (r2612232314)"
+                },
+                "cwd": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+                "defines": [
+                  "__DATE__=\"2000-01-01\"",
+                  "__TIME__=\"00:00:00\"",
+                  "__TIMESTAMP__=t\"2000-01-01 00:00:00.000\""
+                ],
+                "environment": {
+                  "LC_ALL": "C",
+                  "TZ": "UTC"
+                },
+                "host": [
+                  "Linux",
+                  "x86_64"
+                ],
+                "includes": [
+                  "/home/diego/devel/harbour-refactor-astra/harbour-core/include"
+                ],
+                "mode": 3,
+                "observer": "88dcc90bfc3de49ab329f33015fe69141aeeb6d2c2171da0c30d973c7555f4ab",
+                "origin": "invocação direta",
+                "standard_sha256": "94c4b3d6f924cce89d1fe9da0b833b68766726e70baa619e2876799be51f1255",
+                "unit": "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+              },
+              "run": "19f5b7fce7e3470aac3bc085dd011d7c",
+              "status": 0,
+              "stream": {
+                "bytes": 250255,
+                "sha256": "71c39d01f2680e2e4698948a1bfefe1dad5eebb3b08b192a7e64e3fbb98bb437"
+              },
+              "ticket": 1
+            }
+          }
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 1,
+        "eligible": 1,
+        "excluded": 0,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "context": {
+        "compiler_release": "f60db4754ea6fe9b82bd5b38",
+        "discovery": {
+          "configuration": "590db0f4dacf174a5b468778fdf0a33dae69d3fc692b163b3de6c96cb27ae7d0",
+          "counts": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1
+          },
+          "head": null,
+          "make_files": {},
+          "units": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+          ]
+        },
+        "selection_counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1
+        }
+      },
+      "returned": 1,
+      "modules": {
+        "1": {
+          "unit": "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          "recipe": "63c05df463fdaf8239fec12d6e3a752f3b883824150216dba48ff39af8101831"
+        }
+      },
+      "query_ms": 4.036
+    },
+    "index": {
+      "project": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+      "profile": "abi10-direct",
+      "snapshot": 1,
+      "coverage": "partial",
+      "summary": {
+        "symbols": 4,
+        "functions_and_scopes": 5,
+        "references": 6,
+        "relations": 2,
+        "captures": 0,
+        "dependencies": 3,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 2,
+        "ch_participations": 2,
+        "attempted": 1,
+        "accepted": 1,
+        "refused": 0,
+        "reused": 0,
+        "processed": 1,
+        "collected": 1
+      },
+      "update_ms": 109.223,
+      "units": [
+        {
+          "unit": "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          "result": "coletada",
+          "collect_ms": 4.135,
+          "import_ms": 34.162,
+          "decode_ms": 24.799,
+          "persist_ms": 8.631,
+          "counts": {
+            "declarations": 4,
+            "references": 6,
+            "scopes": 5,
+            "calls": 2,
+            "captures": 0,
+            "dependencies": 3,
+            "attempts": 2
+          },
+          "stream_bytes": 250255
+        }
+      ],
+      "discovery": {
+        "head": null,
+        "configuration": "590db0f4dacf174a5b468778fdf0a33dae69d3fc692b163b3de6c96cb27ae7d0",
+        "units": [
+          "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+        ],
+        "make_files": {},
+        "counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "selected": 1,
+          "excluded": 0
+        }
+      },
+      "capture_invocations": 0
+    },
+    "init": {
+      "project": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+      "profile": "abi10-direct",
+      "configuration": {
+        "make": [],
+        "files": [
+          "catalog.prg"
+        ],
+        "directories": [],
+        "includes": [
+          "/home/diego/devel/harbour-refactor-astra/harbour-core/include"
+        ],
+        "defines": [],
+        "mode": 3,
+        "cwd": "."
+      }
+    },
+    "install": {
+      "version": "0.8.0",
+      "release": "f60db4754ea6fe9b82bd5b38",
+      "executable": "/tmp/hbci-types-bindings.r3qLNGlL/prefix/bin/hbci",
+      "reused": false
+    },
+    "symbols": {
+      "project": "/tmp/hbci-types-bindings.r3qLNGlL/project",
+      "profile": "abi10-direct",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 4,
+      "rows": [
+        {
+          "id": "9183dc4591b8:1:3640",
+          "module": 1,
+          "name": "P",
+          "kind": "PARAMETER",
+          "site": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+            14,
+            18,
+            252,
+            253
+          ],
+          "owner": "9183dc4591b8:1:s3638"
+        },
+        {
+          "id": "9183dc4591b8:1:3646",
+          "module": 1,
+          "name": "X",
+          "kind": "LOCAL",
+          "site": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+            15,
+            10,
+            276,
+            277
+          ],
+          "owner": "9183dc4591b8:1:s3638"
+        },
+        {
+          "id": "9183dc4591b8:1:3665",
+          "module": 1,
+          "name": "P",
+          "kind": "PARAMETER",
+          "site": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+            19,
+            17,
+            328,
+            329
+          ],
+          "owner": "9183dc4591b8:1:s3663"
+        },
+        {
+          "id": "9183dc4591b8:1:3671",
+          "module": 1,
+          "name": "X",
+          "kind": "LOCAL",
+          "site": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+            20,
+            10,
+            354,
+            355
+          ],
+          "owner": "9183dc4591b8:1:s3663"
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 1,
+        "eligible": 1,
+        "excluded": 0,
+        "selected": 1,
+        "accepted": 1,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "context": {
+        "compiler_release": "f60db4754ea6fe9b82bd5b38",
+        "discovery": {
+          "configuration": "590db0f4dacf174a5b468778fdf0a33dae69d3fc692b163b3de6c96cb27ae7d0",
+          "counts": {
+            "discovered": 1,
+            "eligible": 1,
+            "excluded": 0,
+            "selected": 1
+          },
+          "head": null,
+          "make_files": {},
+          "units": [
+            "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg"
+          ]
+        },
+        "selection_counts": {
+          "discovered": 1,
+          "eligible": 1,
+          "excluded": 0,
+          "selected": 1
+        }
+      },
+      "returned": 4,
+      "modules": {
+        "1": {
+          "unit": "/tmp/hbci-types-bindings.r3qLNGlL/project/catalog.prg",
+          "recipe": "63c05df463fdaf8239fec12d6e3a752f3b883824150216dba48ff39af8101831"
+        }
+      },
+      "query_ms": 4.315
+    },
+    "version": {
+      "version": "0.8.0",
+      "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+      "release": "f60db4754ea6fe9b82bd5b38",
+      "observer_abi": 10,
+      "readable_abis": [
+        10
+      ],
+      "compiler": {
+        "path": "/tmp/hbci-types-bindings.r3qLNGlL/prefix/lib/hbci/f60db4754ea6fe9b82bd5b38/build/observed/harbour",
+        "sha256": "48465d767090fed6746612a0d123ae37f4a8afd8686a297bd945b6df4e51fb16",
+        "version": "Harbour 3.2.1dev (r2612232314)"
+      }
+    }
+  }
+}

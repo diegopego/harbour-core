@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 
-def annotations(lab, cases, record, digest):
+def annotations(lab, cases, record, digest, compile_prg):
     authored = json.loads((lab / "annotations.json").read_text())
     for profile in ("w1", "w3"):
         observed = cases[f"catalog-{profile}"]
@@ -15,24 +15,26 @@ def annotations(lab, cases, record, digest):
                recipe=observed["output"]["argv"], producer="harbour",
                output=observed["output"], catalog=state, binding="pending",
                homonymous_returns="ambiguous", absent_example="Other não tem DECLARE de retorno")
-    baseline = {"signature_input": digest(authored["unit"]), "transitive_ch": digest("fixtures/interface.ch"),
-                "product": cases["boundary-1"]["product_sha256"],
-                "provider": cases["archive-1"]["product_sha256"]}
-    mutations = {"signature_input": digest("fixtures/inline-return.prg"),
-                 "product": cases["boundary-2"]["product_sha256"],
-                 "provider": cases["archive-2"]["product_sha256"]}
-    header = Path("fixtures/interface.ch")
-    prior = header.read_bytes()
+    source = Path(authored["unit"])
+    original = source.read_bytes()
+    before = b"DECLARE Sample( p AS CHARACTER ) AS CHARACTER"
+    after = b"DECLARE Sample( p AS CHARACTER ) AS ARRAY"
+    assert original.count(before) == 1
     try:
-        header.write_bytes(prior + b"\n// snapshot control\n")
-        mutations["transitive_ch"] = digest(header)
+        source.write_bytes(original.replace(before, after))
+        edited = compile_prg("catalog-signature-edit", authored["unit"], "-w3", "-es0", stage=87)
+        assert edited["output"]["status"] == 0
     finally:
-        header.write_bytes(prior)
-    for key, value in mutations.items():
-        assert value != baseline[key]
-    record("annotation-invalidation", 87, "snapshot-comparison", ["fixture"],
-           "Controle conservador de bytes em entradas conhecidas pelo operador.",
-           reviewed=baseline, changed=mutations, output="pending-revalidation")
+        source.write_bytes(original)
+    reviewed = cases["catalog-w3"]
+    assert reviewed["sha256"] == digest(source) != edited["sha256"]
+    record("annotation-invalidation", 87, "snapshot-comparison", ["w3"],
+           "Edição de assinatura na mesma unidade. Identidade de destino continua pendente.",
+           reviewed=reviewed["sha256"], changed=edited["sha256"], output="pending-revalidation",
+           independent_invalidation_controls={
+               "transitive_ch": ["expanded-main-valid", "broken-header", "restored-header"],
+               "product": ["boundary-1", "boundary-2"],
+               "provider": ["provider-review-1", "provider-review-2"]})
 
 
 def trust(lab, cases, record, run, digest):

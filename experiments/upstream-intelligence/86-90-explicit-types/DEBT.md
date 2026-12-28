@@ -2,7 +2,7 @@
 
 | Prioridade | Evidência atual e destino |
 |---|---|
-| P0 | Exportar identidade de declaração, classe e armazenamento por ocorrência e receita. GetReadVar continua em `authority.class_registration`. Setter sintético tem cobertura restrita à fixture. |
+| P0 | Transportar o tipo explícito com o ID local existente. Exportar identidade de classe e armazenamento por ocorrência e receita. GetReadVar continua em `authority.class_registration`. Setter sintético tem cobertura restrita à fixture. |
 | P0 | DO, variádicos e distinção omissão/NIL. Produções e emissão têm pontos de perda diferentes. Sem ampliar suporte de opcodes ou restabelecer análise de pilha. |
 | P0 | Identidade de expressão otimizada, ligações a callbacks e seleção real em produtos dinâmicos. PPO/PPT e GNU ld atendem só os recortes documentados. |
 | P0 | Transporte concorrente de eventos da VM. Continuar exigindo sessão, thread, geração, artefato e cobertura antes de correlacionar eventos. |

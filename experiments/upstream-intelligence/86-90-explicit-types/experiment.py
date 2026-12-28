@@ -162,7 +162,7 @@ assert restored["output"]["status"] == 0
 
 from supplements import annotations, trust
 
-annotations(lab, cases, record, digest)
+annotations(lab, cases, record, digest, compile_prg)
 trust(lab, cases, record, run, digest)
 
 matrix = dict(

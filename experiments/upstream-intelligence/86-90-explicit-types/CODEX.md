@@ -9,3 +9,6 @@
 
 Pode ser resolvido no mesmo conjunto de evidências da CLI e do cliente
 Harbour. A descoberta independente continua pendente.
+
+A proveniência de concessões e o roteiro anterior estão no
+[guia do ciclo 13](../81-85-trust/CODEX.md).

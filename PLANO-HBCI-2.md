@@ -169,9 +169,10 @@ Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
 90. Refaça Main/MyFunc/MyFunc1 com interfaces declaradas. Mude o retorno da folha para string e localize a primeira violação sem reescrever contratos. Compare perfis mistos e execução legada. Exija relatório de paridade desligado e impacto por perfil ligado. Verifique também chamadas em PRGs distintos e origem das violações no PP.
 
 Encerramento experimental em 90. O Harbour oficial já registra declarações
-por perfil e verifica em execução o setter tipado demonstrado. A matriz
-identificou lacunas distintas para identidade exportada, verificação de
-retorno e origem PP completa. Manter anotações externas pendentes quando
+por perfil e verifica em execução o setter tipado demonstrado. A ABI 10
+permite associar anotações externas a IDs locais por sítio comprovado.
+A matriz identificou lacunas distintas para identidade de interfaces,
+verificação de retorno e origem PP completa. Manter anotações externas pendentes quando
 faltar identidade oficial. Qualquer integração de novos fatos no Core
 fica reservada a revisão de Diego. O Ciclo 15 permanece sem autorização.
 

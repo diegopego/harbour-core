@@ -44,10 +44,13 @@
 ## Escopo e decisões pendentes
 
 A anotação externa é texto do operador associado à evidência do ensaio.
-O laboratório não calcula associação de símbolos. A recusa vem antes
-de usar tipo ou propagá-lo. O controle de snapshot troca entrada de
+Para locais e parâmetros, `observer.c:447` transporta a declaração
+e seu dono, usando o sítio da implementação oficial. O laboratório
+consulta a CLI pública e associa posições revisadas aos IDs dessa
+geração, sem decidir por nome. O evento `decl` não carrega o tipo.
+Retornos e membros continuam pendentes. O controle de snapshot troca entrada de
 assinatura, bytes de CH transitivo e identidades de produto e provedor.
-A troca de unidade é um controle conservador por bytes. Resolver a
+A edição de assinatura é um controle conservador por bytes. Resolver a
 assinatura que mudou requer o produtor oficial.
 
 A conversão usa `Val`, `hb_ntos` e teste explícito no aplicativo
@@ -59,7 +62,7 @@ são alternativas verificáveis. Campos obrigatórios, atribuições por
 ramo, retornos com erro e efeitos externos exigem decisão e evidência.
 
 O inventário de 80E foi comparado por arquivo, consumidores e prazos.
-Os novos consumidores são o coletor de saídas oficiais, um leitor de
+Os novos consumidores são o coletor de saídas oficiais, o controle por sítio da CLI pública, um leitor de
 JSON e o cliente de processo já existente. O protótipo de confiança
 vira controle histórico da alegação feita pelo chamador. Nenhuma
 sonda de 12C se tornou dependência operacional. O encerramento do
@@ -71,4 +74,6 @@ substituiu `Second`, que o compilador recusou por colidir com
 SECONDS. O primeiro nome de saída do archive duplicou o prefixo
 `lib`. O primeiro build hbtest apontava para workdir inexistente.
 O trace do PP requereu caminho de saída em diretório para que PPO
-e PPT pudessem ser coletados separadamente.
+e PPT pudessem ser coletados separadamente. O primeiro índice direto
+da ABI 10 recusou hbclass.ch ausente. O controle corrigido inclui
+explicitamente o diretório oficial e registra essa receita.
