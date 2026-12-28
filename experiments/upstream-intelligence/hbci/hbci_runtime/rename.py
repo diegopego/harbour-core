@@ -27,19 +27,23 @@ def preview(db, ns, root, members, args, answer):
             for row in db.execute("""SELECT * FROM declaration WHERE generation=?
                     AND file=? AND line=? AND column_number=? AND category IN ('LOCAL','PARAMETER')""",
                                   (g, str(path), line, column)):
-                found.append(row)
+                found.append((row, False))
+            for row in db.execute("""SELECT * FROM scope WHERE generation=? AND file=?
+                    AND line=? AND column_number=? AND visibility='static' AND category='FUNCTION'""",
+                                  (g, str(path), line, column)):
+                found.append((row, True))
     if len(found) != 1:
         return stop("Selecione o início de uma declaração física única no PRG. Confira expansão e perfil.")
-    decl, = found
+    (decl, static), = found
     g, key = decl["generation"], decl["identity"]
     relative = str(path.relative_to(root))
     answer.update(unit=relative, generation=g, recipe=members[g]["profile"],
-                  declaration=dict(id=project.token(ns, g, key), name=decl["name"],
-                                   category=decl["category"], owner=decl["owner"]))
+                  declaration=dict(id=project.token(ns, g, f"s{key}" if static else key), name=decl["name"],
+                                   category=decl["category"], owner=relative if static else decl["owner"]))
     if path.resolve() != path:
         return stop("Escolha um arquivo físico sem links.")
     evidence = json.loads(db.execute("SELECT provenance FROM generation WHERE id=?", (g,)).fetchone()[0])
-    if db.execute("SELECT 1 FROM capture WHERE generation=? AND target=?", (g, key)).fetchone():
+    if not static and db.execute("SELECT 1 FROM capture WHERE generation=? AND target=?", (g, key)).fetchone():
         return stop("Captura por bloco. Confira a célula e os ambientes destacados.")
     # HB_P_MACRO* in include/hbpcode.h of this compiler revision.
     macros = {*range(38, 48), 123, 124, 127, 146}
@@ -56,9 +60,16 @@ def preview(db, ns, root, members, args, answer):
     if any(rule.get("name", "").upper() == new.upper() for rule in evidence["rule_timeline"]
            if rule.get("name")):
         return stop("Destino participa de regra PP. Confira a expansão no perfil.")
-    uses = db.execute("SELECT * FROM reference WHERE generation=? AND identity=? ORDER BY start",
-                      (g, key))
-    sites = [(decl, "declaration")] + [(r, r["access"]) for r in uses]
+    sites = [(decl, "declaration")]
+    if static:
+        for use in db.execute("SELECT * FROM invocation WHERE generation=? AND (target=? OR name=?)",
+                              (g, key, decl["name"])):
+            if use["target"] != key or use["deferred"] or not use["local_entry"]:
+                return stop("Confira a ligação local de todas as chamadas e referências.")
+            sites.append((use, use["kind"]))
+    else:
+        uses = db.execute("SELECT * FROM reference WHERE generation=? AND identity=?", (g, key))
+        sites.extend((r, r["access"]) for r in uses)
     data = path.read_bytes()
     digest = sha256(data).hexdigest()
     revision, = db.execute("SELECT revision FROM dependency WHERE generation=? AND file=?",
