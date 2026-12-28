@@ -1,0 +1,306 @@
+{
+  "control": {
+    "build_ms": 413.176,
+    "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
+    "stdout": "",
+    "stderr": "\rlegacy.prg(5) Warning W0003  Variable 'UNUSED' declared but not used in function 'MAIN(2)'\n"
+  },
+  "mixed": {
+    "cold": {
+      "project": "$AREA/mixed",
+      "profile": "mix",
+      "snapshot": 1,
+      "coverage": "partial",
+      "summary": {
+        "symbols": 2,
+        "functions_and_scopes": 4,
+        "references": 1,
+        "relations": 3,
+        "captures": 0,
+        "dependencies": 3,
+        "discovered": 2,
+        "eligible": 2,
+        "selected": 2,
+        "excluded": 0,
+        "ch_physical": 1,
+        "ch_participations": 1,
+        "attempted": 2,
+        "accepted": 2,
+        "refused": 0,
+        "reused": 0,
+        "processed": 2,
+        "collected": 2
+      },
+      "update_ms": 183.883
+    },
+    "warm": {
+      "project": "$AREA/mixed",
+      "profile": "mix",
+      "snapshot": 1,
+      "coverage": "partial",
+      "summary": {
+        "symbols": 2,
+        "functions_and_scopes": 4,
+        "references": 1,
+        "relations": 3,
+        "captures": 0,
+        "dependencies": 3,
+        "discovered": 2,
+        "eligible": 2,
+        "selected": 2,
+        "excluded": 0,
+        "ch_physical": 1,
+        "ch_participations": 1,
+        "attempted": 0,
+        "accepted": 2,
+        "refused": 0,
+        "reused": 2,
+        "processed": 2,
+        "collected": 0
+      },
+      "update_ms": 21.608
+    }
+  },
+  "off": {
+    "code": 0,
+    "ms": 80.88,
+    "bytes": 17,
+    "stderr": "",
+    "level": "off",
+    "build_ms": 450.837
+  },
+  "audit": {
+    "code": 0,
+    "ms": 242.628,
+    "bytes": 1866,
+    "stderr": "",
+    "level": "audit",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "fa1f5f1e51a8:2:call.53.56",
+          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [
+      "fa1f5f1e51a8:2:call.53.56"
+    ],
+    "review": [],
+    "certification": "physical_inventory_only",
+    "build_ms": 468.841
+  },
+  "warn": {
+    "code": 0,
+    "ms": 260.002,
+    "bytes": 1865,
+    "stderr": "HBCI 1 novas ocorrências physical_inventory_only\n",
+    "level": "warn",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "fa1f5f1e51a8:2:call.53.56",
+          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [
+      "fa1f5f1e51a8:2:call.53.56"
+    ],
+    "review": [],
+    "certification": "physical_inventory_only",
+    "build_ms": 432.525
+  },
+  "block": {
+    "code": 1,
+    "ms": 237.797,
+    "bytes": 1866,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "fa1f5f1e51a8:2:call.53.56",
+          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "status": "new",
+          "previous": [],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [
+      "fa1f5f1e51a8:2:call.53.56"
+    ],
+    "review": [],
+    "certification": "physical_inventory_only",
+    "build_ms": 441.412
+  },
+  "accepted_debt": {
+    "code": 0,
+    "ms": 174.259,
+    "bytes": 1871,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [
+        {
+          "site": "fa1f5f1e51a8:2:call.53.56",
+          "occurrence": "700c5b2c8bf81ceeb2005f07aa4ea9598bf7a3a8bc6df3232900f7beae1f7b3c",
+          "status": "existing",
+          "previous": [
+            "fa1f5f1e51a8:2:call.53.56"
+          ],
+          "alternatives": []
+        }
+      ],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "physical_inventory_only"
+  },
+  "invalid": {
+    "code": 2,
+    "ms": 63.365,
+    "bytes": 69,
+    "stderr": "",
+    "error": "configuration",
+    "detail": "invalid or duplicate setting"
+  },
+  "tool": {
+    "code": 5,
+    "ms": 82.078,
+    "bytes": 105,
+    "stderr": "",
+    "error": "tool",
+    "detail": "[Errno 2] No such file or directory: '$AREA/absent'"
+  },
+  "other_profile": {
+    "code": 0,
+    "ms": 65.433,
+    "bytes": 17,
+    "stderr": "",
+    "level": "off"
+  },
+  "other_project": {
+    "code": 0,
+    "ms": 74.879,
+    "bytes": 17,
+    "stderr": "",
+    "level": "off"
+  },
+  "different_rule": {
+    "code": 0,
+    "ms": 228.144,
+    "bytes": 1105,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "physical_inventory_only"
+  },
+  "rollback": {
+    "build_ms": 400.357,
+    "product": "5364724bf4e0c6cd67080104aa76b09211bdadc509847d9b02195b794f1d419e",
+    "sources": {
+      "legacy.prg": "2a019f8d2e0719084b0f4993e06ea62d3e3467d64cd26c36a4d074dac0eeca05",
+      "app.hbp": "7bacb6f39c44f9855de246b7a5fc5de95cee0f81300829590f9b00bffdff3352",
+      "price.ch": "c6ca92db2870d4051772a7dd1da8f89388fe602625c330ff011573ea018df471",
+      "module.prg": "42e0a122f106b719fa506e94e54d957e9d9e44824fa14aeb9f561f41d33b55cd"
+    }
+  },
+  "coverage": {
+    "code": 3,
+    "ms": 246.795,
+    "bytes": 1124,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "unavailable",
+    "gaps": [
+      "dynamic.macro"
+    ]
+  },
+  "optional": {
+    "code": 0,
+    "ms": 258.726,
+    "bytes": 1124,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [],
+      "changes": [],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "unavailable"
+  },
+  "stale": {
+    "code": 3,
+    "ms": 204.636,
+    "bytes": 779,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [
+        "current.unavailable"
+      ],
+      "changes": [],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "unavailable"
+  },
+  "failed_build": {
+    "code": 3,
+    "ms": 196.601,
+    "bytes": 810,
+    "stderr": "",
+    "level": "block",
+    "migration": {
+      "invalid": [
+        "current.unavailable"
+      ],
+      "changes": [],
+      "exceptions": [],
+      "removed": []
+    },
+    "violations": [],
+    "review": [],
+    "certification": "unavailable"
+  }
+}
