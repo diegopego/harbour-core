@@ -133,7 +133,8 @@ def discover(root, config):
         for name in config["directories"]:
             directory = contained(root, name)
             found.update(str(contained(root, p)) for p in directory.rglob("*")
-                         if p.suffix.lower() == ".prg" and p.is_file())
+                         if p.suffix.lower() == ".prg" and p.is_file()
+                         and not p.is_relative_to(root / "MAPA-HARBOUR"))
         available = dict.fromkeys(found)
     units = [str(contained(root, p)) for p in config["files"]] if config["files"] else sorted(available)
     if not make:

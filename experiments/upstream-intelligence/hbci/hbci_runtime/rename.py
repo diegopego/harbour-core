@@ -1,7 +1,7 @@
 """Read-only proposals over A. No source scanning for language decisions."""
 from difflib import unified_diff
 from hashlib import sha256
-from pathlib import Path
+import json
 from time import perf_counter
 
 import project
@@ -36,6 +36,26 @@ def preview(db, ns, root, members, args, answer):
     answer.update(unit=relative, generation=g, recipe=members[g]["profile"],
                   declaration=dict(id=project.token(ns, g, key), name=decl["name"],
                                    category=decl["category"], owner=decl["owner"]))
+    if path.resolve() != path:
+        return stop("Escolha um arquivo físico sem links.")
+    evidence = json.loads(db.execute("SELECT provenance FROM generation WHERE id=?", (g,)).fetchone()[0])
+    if db.execute("SELECT 1 FROM capture WHERE generation=? AND target=?", (g, key)).fetchone():
+        return stop("Captura por bloco. Confira a célula e os ambientes destacados.")
+    # HB_P_MACRO* in include/hbpcode.h of this compiler revision.
+    macros = {*range(38, 48), 123, 124, 127, 146}
+    if (evidence.get("dynamic_variables") != [] or not evidence.get("value_frames")
+            or any(op[2] in macros for frame in evidence["value_frames"].values()
+                   for op in frame["instructions"])):
+        return stop("Resolução dinâmica ou cobertura ausente. Confira macros e variáveis em execução.")
+    if evidence.get("incomplete_origins") != [] or evidence.get("pp_calls") != []:
+        return stop("Origem indireta. Inspecione a regra, o disparo e todos os consumidores.")
+    for table in ("declaration", "scope", "invocation"):
+        if db.execute(f"SELECT 1 FROM {table} WHERE generation=? AND name=?",
+                      (g, new.upper())).fetchone():
+            return stop("Nome ocupado na unidade. Confira colisão e sombreamento neste perfil.")
+    if any(rule.get("name", "").upper() == new.upper() for rule in evidence["rule_timeline"]
+           if rule.get("name")):
+        return stop("Destino participa de regra PP. Confira a expansão no perfil.")
     uses = db.execute("SELECT * FROM reference WHERE generation=? AND identity=? ORDER BY start",
                       (g, key))
     sites = [(decl, "declaration")] + [(r, r["access"]) for r in uses]
@@ -50,7 +70,7 @@ def preview(db, ns, root, members, args, answer):
         a, b = site["start"], site["end"]
         old = data[a:b]
         if (site["file"] != str(path) or not previous <= a < b <= len(data)
-                or old.upper() != decl["name"].encode("ascii")
+                or old.upper() != decl["name"].encode()
                 or data.count(b"\n", 0, a) + 1 != site["line"]
                 or a - data.rfind(b"\n", 0, a) != site["column_number"]):
             return stop("Confira origem PP, sobreposição e coluna física em bytes.")
