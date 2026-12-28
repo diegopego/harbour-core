@@ -19,7 +19,7 @@ mkdir "$area/empty"
 # The old freeze predates this laboratory, so compare its historical view.
 sed -e 's@^lab=.*@lab=$N2_FIRST@' \
     -e 's@^cmp SPIKE-MAIN.md "\$lab/SPEC.md"$@git show 6826173eb5f37b1d2b488783c6fcce369ea38b12:SPIKE-MAIN.md | cmp - "$lab/SPEC.md"@' \
-    -e '/--ro-bind "\$area\/empty" "\$lab"/a\  --ro-bind "$area/empty" "$N2_LAB" \' \
+    -e '/--ro-bind "\$area\/empty" "\$lab"/a\  --ro-bind "$area/empty" "$N2_LAB" \\' \
     "$first/reproduce.sh" > "$area/baseline.sh"
 N2_FIRST="$first" N2_LAB="$lab" bash "$area/baseline.sh" "${1:-894702}" \
   > "$area/baseline.jsonl"
@@ -38,6 +38,10 @@ done
 
 python3 -B "$tool/tests/replay_install.py" 573e372b998048645ce3a433fbb1fe46ee979615 \
   "$area/prior-package" "$area/prior" > "$area/prior.json"
+python3 -B "$tool/install.py" install --prefix "$area/prior" --compiler-source "$root" \
+  > "$area/upgrade.json"
+python3 -B "$area/prior-package/install.py" install --prefix "$area/prior" --compiler-source "$root" \
+  > "$area/rollback.json"
 for test in regression runtime_link; do
   mkdir "$area/$test-10" "$area/$test-11"
   set +e

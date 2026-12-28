@@ -1,0 +1,5 @@
+@@ -1679,3 +1684,3 @@
+ 
+-ForVar     : IdentName     { $$ = hb_compExprNewVarRef( $1, HB_COMP_PARAM ); }
++ForVar     : IdentName     { $$ = up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVarRef( $1, HB_COMP_PARAM ), @1.first ), 'A' ); }
+            | AliasVar      { $$ = hb_compExprNewRef( $1, HB_COMP_PARAM ); }
