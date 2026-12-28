@@ -1,7 +1,7 @@
 # HBCI · Ciclo 13 · Fronteiras de confiança explícitas
 
-Base `7c75c4d0669c0063ebeee2d5756d9b09aa3df0c4`. Configuração declarada pelo
-operador: GPT-6.2 Sol, Light, Standard, sem subagentes. Execução encerrada
+Base `7c75c4d0669c0063ebeee2d5756d9b09aa3df0c4`. Diego declarou
+GPT-6.2 Sol, Light e Standard, com execução sem subagentes. Execução encerrada
 na etapa 85. O manifesto externo continua opcional e fora da ABI 10.
 
 | Etapa | Aceite | Resultado |
@@ -57,6 +57,7 @@ desligada repete a saída da primeira variante.
 | ABI 10 / Make Core | 112 de 112 aceitas e reaproveitadas. 17.412,245 ms a frio e 198,669 ms com reaproveitamento, incluindo o processo. |
 | ABI 10 / Make RTL | 74 de 112 elegíveis e aceitas, 38 excluídas pelo perfil, 74 reaproveitadas. 5.517,983 e 40,615 ms internos. |
 | 12C privado / split, single, realC, classes | Modos original, off e on exercitados pelo lançador congelado. A instalação limpa da ABI 10 continua separada. |
+| Regressão histórica cumulativa | M19 62 de 62. Contrib 15 aceitos, 58 recusados e 1 excluído em 74 descritores, com motivos preservados. Universo de 301 permanece no histórico anterior. Controles de PP, semântica, link gc0–gc3, VM, HRB, armazenamento, distribuição e recuperação concluídos. |
 | Controle de adoção / Core, biblioteca, utilitário e aplicação | 11 de 12 na primeira tentativa, com o mesmo denominador e a mesma lacuna de 80E/80J. GetReadVar retorna zero linhas e `authority.class_registration`. |
 
 As medições de laboratório incluem edição de CH até a primeira resposta,
@@ -65,7 +66,9 @@ e do executável, execução isolada e transporte via cliente. Tempos de
 processo incluem inicialização, leitura, composição e emissão de JSON,
 sem medição individual dessas parcelas. O laboratório não persiste índice
 nem executa compilação na consulta. As amostras, pico RSS de filhos, bytes
-temporários e tamanhos de resposta estão no JSON. A regressão 8B não foi
+temporários e tamanhos de resposta estão no JSON. O roteiro histórico acertou 12 de 12. O ponto divergente na instalação atual é
+a prova do registro de GetReadVar, retirada da cobertura operacional em 12B.
+A regressão 8B não foi
 repetida porque a arquitetura instalada permaneceu na ABI 10. Tokens
 e créditos ficaram sem medição. [Sessões e custos](results/sessions.json)
 

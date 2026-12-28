@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """External, fixture-scoped trust policy. Never reads Harbour syntax."""
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +24,10 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def nonempty_text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
 def load(path):
     manifest = json.loads(path.read_text(), object_pairs_hook=unique_object)
     if manifest["schema"] != SCHEMA or type(manifest["enabled"]) is not bool:
@@ -30,7 +35,7 @@ def load(path):
     grants = {}
     for grant in manifest["grants"]:
         key = tuple(grant[k] for k in KEY)
-        if key in grants or not all(isinstance(v, str) and v for v in key):
+        if key in grants or not all(map(nonempty_text, key)):
             raise ValueError("duplicate or invalid grant")
         grants[key] = grant
     return manifest, grants
@@ -78,7 +83,7 @@ def decide(root, manifest, grants, request):
     grant = grants.get(key)
     if grant is None:
         return "no-grant"
-    if not grant["actor"] or not grant["declaration"]:
+    if not all(nonempty_text(grant.get(field)) for field in ("actor", "declaration")):
         return "missing-declaration"
     if file_identity(physical(root, grant["unit"])) != grant.get("identity"):
         return "physical-unit-changed"
@@ -104,17 +109,25 @@ def chain(start, records):
 
 
 def impact(changed, records, candidates):
-    direct = [item for item, record in records.items()
-              if changed in record.get("depends_on", [])]
-    downstream = sorted(item for item in records if item != changed and
-                        changed in {row["id"] for row in chain(item, records)})
-    return {"direct": sorted(direct), "documented": downstream,
+    consumers = defaultdict(list)
+    for item, record in records.items():
+        for dependency in record.get("depends_on", []):
+            consumers[dependency].append(item)
+    direct = consumers[changed]
+    pending = [changed]
+    seen = {changed}
+    while pending:
+        for item in consumers[pending.pop()]:
+            if item not in seen:
+                seen.add(item)
+                pending.append(item)
+    return {"direct": sorted(set(direct)), "documented": sorted(seen - {changed}),
             "candidates": candidates.get(changed, []),
             "unknown": "dependências não declaradas ou sem evidência oficial"}
 
 
 def provider(root, claim, candidate):
-    if not claim or not claim.get("signature") or not claim.get("actor"):
+    if not claim or not all(nonempty_text(claim.get(field)) for field in ("signature", "actor")):
         return "interface-insufficient"
     if not claim.get("artifact_sha256") or not candidate:
         return "effective-provider-unproven"

@@ -77,6 +77,9 @@ assert profile["impact"]["direct"] == ["grant-81"]
 assert "consumer" in profile["impact"]["documented"]
 ask("recipe", False, {"recipe": "other"})
 ask("duplicate", False, config={**manifest, "grants": manifest["grants"] * 2})
+missing_actor = copy.deepcopy(manifest)
+missing_actor["grants"][0]["actor"] = ["invalid"]
+assert ask("missing-actor", False, config=missing_actor)["reason"] == "missing-declaration"
 ask("off", False, config={**manifest, "enabled": False})
 missing_interface = ask("missing-interface", True, {"claim": "absent"})
 assert missing_interface["boundary_review"] == "refused"
