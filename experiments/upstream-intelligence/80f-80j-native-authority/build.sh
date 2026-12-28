@@ -18,3 +18,10 @@ for mode in original off on; do
     "${cc[@]}" -Isrc/compiler src/main/obj/linux/gcc/harbour.o "$out"/src/compiler/{hbopt,genc}.c \
         -Llib/linux/gcc -lhbcplr -lhbpp -lhbnortl -lhbcommon -lm -o "$out/$mode"
 done
+# Negative producer control. Omit just the optimization, keeping its own traversal.
+sed '/^static HB_OPT_FUNC( hb_p_functionshort )$/,/^}/ {
+    /if( pFunc->pCode/i #if 0
+    /return 2;/i #endif
+}' "$out/src/compiler/hbopt.c" >"$out/mutant.c"
+"${cc[@]}" -Isrc/compiler src/main/obj/linux/gcc/harbour.o "$out/mutant.c" "$out/src/compiler/genc.c" \
+    -Llib/linux/gcc -lhbcplr -lhbpp -lhbnortl -lhbcommon -lm -o "$out/mutant"
