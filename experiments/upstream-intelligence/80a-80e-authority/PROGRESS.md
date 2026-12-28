@@ -3,3 +3,5 @@
 80A — censo confirmado após 347135cbed. 76–80 all passou com aa824b7b3b184792289d4ded. Histórico isolado e matriz 8B iniciados. Próximo teste é a trava.
 
 80B — 83c4f0cccd confirmado. Sete mutações recusadas, inclusive vencimento. A trava cobre o conjunto declarado e mudanças nos arquivos. Próximo controle é comparar o tamanho com as operações da VM.
+
+80C — d9f1408333 confirmado. size.c demonstrou a insuficiência do tamanho. Próximo teste é substituir nomes e retirar interpretação.
