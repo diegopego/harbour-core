@@ -85,7 +85,7 @@ def build(area, folder, provider="provider.prg"):
     assert int(start, 16) <= int(final, 16) == int(address, 16) < int(start, 16) + int(length, 16)
     selection = dict(symbol=symbol, provider=obj.name, unit=provider, source=digest(folder / provider),
                      address=address, map=digest(link_map), artifact=digest(product))
-    (area / "provider.json").write_text(json.dumps(selection))
+    (area / "definition.json").write_text(json.dumps(selection))
     return product
 
 
@@ -107,7 +107,7 @@ def run(product, args=(), files=()):
         assert (sid, sha, int(number)) == (session, artifact, seq)
         events.append(json.loads(data))
     if product.name == "fixture":
-        selection = json.loads((product.parent / "provider.json").read_text())
+        selection = json.loads((product.parent / "definition.json").read_text())
         assert selection["artifact"] == artifact
         events.insert(0, ["link", selection])
     return dict(session=session, artifact=artifact, thread="ST", events=events, stdout=proc.stdout)

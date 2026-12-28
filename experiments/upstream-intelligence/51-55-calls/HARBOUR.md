@@ -59,3 +59,14 @@ Compile [client.prg](client.prg) e prepare o perfil fx conforme o [roteiro com s
 ```
 
 Para as outras perguntas troque Main e write por Change e argument, Shared e alias, Counter e escape, Scopes e external ou FlowUnknown e unknown. Confira os destinos e os limites das hipóteses antes de usar as respostas.
+
+## Despacho, captura e efeito
+
+Após a [preparação do Ciclo 10](../66-70-dispatch/USAGE.md), use o mesmo client.prg para pedir a sessão com cinco linhas por página.
+
+```bash
+"$area/client" "$cli" "$area/source" "$area/state" dispatch dispatch Result 1 "$pin" "" 5
+"$area/client" "$cli" "$area/source" "$area/state" dispatch dispatch-details Result 1 "" "" 5
+```
+
+O primeiro dispatch é o perfil. O segundo argumento de direção escolhe a consulta compacta ou detalhada. Confira entry.scope.session e as linhas observed na primeira, spelling_fragments e implementation_steps na segunda. A string vazia depois do recibo pode receber o número histórico correspondente.

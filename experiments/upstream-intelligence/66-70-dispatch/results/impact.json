@@ -1,0 +1,283 @@
+{
+  "proof": {
+    "source": "05e07e106efef8d441b131613b674a0d532608d9cfee475dc4ffc6de3e320089",
+    "translation_unit": "1b2f6b33f7dd635d37adfa5d95ad87d1052a500eb1ffc33fdf9c430b40feeb19",
+    "hook": "9426813e6865537a25a2a375161697e56dbcae97d9329e912f80a4f03c7e8759",
+    "instrumented": "200f46185b4f8948286b6c1f54bb52c77249c2c46a796ced8b9d42dbb86c38c5",
+    "site": "hb_vmSend:after_resolution_before_execute",
+    "classes": "be80d51e3e6ec09db68b6cbf55e45ace31c752226cecd2988103a5736624d17f",
+    "entry": "1384404a1c6edcf57d0b1556e90d3bd95d248baf3005e443fed8a6ef2f122d21"
+  },
+  "runs": {
+    "cold": {
+      "ms": 205.165,
+      "reused": 0,
+      "collected": 2,
+      "collect_ms": 8.155,
+      "decode_ms": 39.336,
+      "persist_ms": 15.757,
+      "stream_bytes": 365782,
+      "first_static_ms": 281.988,
+      "first_observed_ms": 963.043,
+      "clean_ms": 81.336,
+      "session": "e0a708c22c614f1d9f78dd46c7ddb6da",
+      "artifact": "f82313ed410cc15d763235a70e277c8a1d2d5af020af1f793464c918edfb5fc7",
+      "inputs": {
+        "dispatch.prg": "68e453e58ddc80c5507174294f2d7de0587a0b7cf6564e0febc0f2392752a6a4",
+        "provider.prg": "ef9ed9c3cb2ac04e147a0a89092ca51b9742cee2c7194159ede1dc61866d59bf",
+        "amount.ch": "51c28248e0821d389647e1901b4ef16f1b86fea0b389ae8c92ae2794d2b47a31",
+        "delta.ch": "63fdc3581b8ba1426d40de973382514921be521183a0fb5299b165699bcf5164"
+      },
+      "clean_equal": true,
+      "effects": [
+        11,
+        12,
+        31
+      ],
+      "external": 106
+    },
+    "header": {
+      "ms": 133.249,
+      "reused": 1,
+      "collected": 1,
+      "collect_ms": 5.25,
+      "decode_ms": 35.598,
+      "persist_ms": 10.859,
+      "stream_bytes": 360924,
+      "first_static_ms": 276.228,
+      "first_observed_ms": 743.594,
+      "clean_ms": 83.238,
+      "session": "87eed3ce33424a868fa780559b5bd147",
+      "artifact": "aff5c8f7853e65f26ac8c504538b2a4a54ea6ba4e0edbb33e7bf64f17b718115",
+      "inputs": {
+        "dispatch.prg": "68e453e58ddc80c5507174294f2d7de0587a0b7cf6564e0febc0f2392752a6a4",
+        "provider.prg": "ef9ed9c3cb2ac04e147a0a89092ca51b9742cee2c7194159ede1dc61866d59bf",
+        "amount.ch": "8956b37492ed8ed23f428e31963780fe17da5f5556af01df8572b5714a0980b2",
+        "delta.ch": "63fdc3581b8ba1426d40de973382514921be521183a0fb5299b165699bcf5164"
+      },
+      "clean_equal": true,
+      "effects": [
+        12,
+        13,
+        32
+      ],
+      "external": 106
+    },
+    "class": {
+      "ms": 134.357,
+      "reused": 1,
+      "collected": 1,
+      "collect_ms": 5.367,
+      "decode_ms": 35.515,
+      "persist_ms": 8.781,
+      "stream_bytes": 361242,
+      "first_static_ms": 280.466,
+      "first_observed_ms": 747.913,
+      "clean_ms": 79.222,
+      "session": "482eca326cd44b7899214aa1317af62c",
+      "artifact": "78bd900d5907191d4a0c3326411ebff477c6d928c6ce7b683f1eb9029faf9702",
+      "inputs": {
+        "dispatch.prg": "a47356304f3f604314b643caefb6dd952a2cbe1af4d055b65d12e3cfde262ed6",
+        "provider.prg": "ef9ed9c3cb2ac04e147a0a89092ca51b9742cee2c7194159ede1dc61866d59bf",
+        "amount.ch": "8956b37492ed8ed23f428e31963780fe17da5f5556af01df8572b5714a0980b2",
+        "delta.ch": "63fdc3581b8ba1426d40de973382514921be521183a0fb5299b165699bcf5164"
+      },
+      "clean_equal": true,
+      "effects": [
+        12,
+        13,
+        32
+      ],
+      "external": 106
+    },
+    "provider": {
+      "ms": 90.039,
+      "reused": 1,
+      "collected": 1,
+      "collect_ms": 1.081,
+      "decode_ms": 0.666,
+      "persist_ms": 4.408,
+      "stream_bytes": 4858,
+      "first_static_ms": 235.758,
+      "first_observed_ms": 740.323,
+      "clean_ms": 79.542,
+      "session": "c11caffc9c4e47e09157c7ea1de0ec92",
+      "artifact": "259d8c3dc06a05f62ac091b1bd490cb9ceeb2619966c11f195aa17b5166707bb",
+      "inputs": {
+        "dispatch.prg": "a47356304f3f604314b643caefb6dd952a2cbe1af4d055b65d12e3cfde262ed6",
+        "provider.prg": "16c8c5ae36b3bc4ed4c49f1cc24ce006dcf604627665574114009f4d274519a9",
+        "amount.ch": "8956b37492ed8ed23f428e31963780fe17da5f5556af01df8572b5714a0980b2",
+        "delta.ch": "63fdc3581b8ba1426d40de973382514921be521183a0fb5299b165699bcf5164"
+      },
+      "clean_equal": true,
+      "effects": [
+        12,
+        13,
+        32
+      ],
+      "external": 206
+    }
+  },
+  "samples": {
+    "fresh": [
+      {
+        "version": 68.715,
+        "process": 82.735,
+        "bytes": 16615,
+        "rows": 15213,
+        "construction": 2.7539,
+        "composition": 0.3965,
+        "page": 0.0037,
+        "serialization": 0.0991
+      },
+      {
+        "version": 64.87,
+        "process": 73.596,
+        "bytes": 16613,
+        "rows": 15213,
+        "construction": 2.5171,
+        "composition": 0.36,
+        "page": 0.0035,
+        "serialization": 0.0951
+      },
+      {
+        "version": 68.113,
+        "process": 75.175,
+        "bytes": 16615,
+        "rows": 15213,
+        "construction": 2.7214,
+        "composition": 0.3837,
+        "page": 0.0036,
+        "serialization": 0.1022
+      },
+      {
+        "version": 66.524,
+        "process": 81.155,
+        "bytes": 16615,
+        "rows": 15213,
+        "construction": 2.8921,
+        "composition": 0.3865,
+        "page": 0.0038,
+        "serialization": 0.0995
+      },
+      {
+        "version": 64.521,
+        "process": 73.598,
+        "bytes": 16615,
+        "rows": 15213,
+        "construction": 2.6788,
+        "composition": 0.3875,
+        "page": 0.0038,
+        "serialization": 0.0946
+      },
+      {
+        "version": 63.624,
+        "process": 71.381,
+        "bytes": 16614,
+        "rows": 15213,
+        "construction": 2.4442,
+        "composition": 0.337,
+        "page": 0.0034,
+        "serialization": 0.1005
+      }
+    ],
+    "batch_ms": 125.783,
+    "batch_bytes": 99687,
+    "batch_stages": [
+      {
+        "construction": 2.4981,
+        "composition": 0.3817,
+        "page": 0.0034,
+        "serialization": 0.0944
+      },
+      {
+        "construction": 2.6226,
+        "composition": 0.3608,
+        "page": 0.0035,
+        "serialization": 0.0943
+      },
+      {
+        "construction": 2.3515,
+        "composition": 0.3241,
+        "page": 0.0029,
+        "serialization": 0.1154
+      },
+      {
+        "construction": 2.2998,
+        "composition": 0.3422,
+        "page": 0.003,
+        "serialization": 0.0953
+      },
+      {
+        "construction": 2.4002,
+        "composition": 0.3158,
+        "page": 0.003,
+        "serialization": 0.0921
+      },
+      {
+        "construction": 2.4002,
+        "composition": 0.3077,
+        "page": 0.0027,
+        "serialization": 0.108
+      }
+    ]
+  },
+  "warm": {
+    "ms": 74.964,
+    "reused": 2,
+    "collected": 0,
+    "collect_ms": 0,
+    "decode_ms": 0,
+    "persist_ms": 0,
+    "stream_bytes": 0
+  },
+  "failure": {
+    "symbols": 27,
+    "functions_and_scopes": 18,
+    "references": 60,
+    "relations": 57,
+    "captures": 2,
+    "dependencies": 5,
+    "discovered": 2,
+    "eligible": 2,
+    "selected": 2,
+    "excluded": 0,
+    "ch_physical": 4,
+    "ch_participations": 4,
+    "attempted": 1,
+    "accepted": 1,
+    "refused": 1,
+    "reused": 1,
+    "processed": 2,
+    "collected": 0
+  },
+  "page_sizes": [
+    100,
+    6
+  ],
+  "hbformat_hbp": {
+    "symbols": 91,
+    "functions_and_scopes": 29,
+    "references": 753,
+    "relations": 307,
+    "captures": 5,
+    "dependencies": 7,
+    "discovered": 3,
+    "eligible": 2,
+    "selected": 2,
+    "excluded": 1,
+    "ch_physical": 4,
+    "ch_participations": 4,
+    "attempted": 2,
+    "accepted": 2,
+    "refused": 0,
+    "reused": 0,
+    "processed": 2,
+    "collected": 2
+  },
+  "hbformat_dynamic": [
+    832
+  ],
+  "state_bytes": 9747254,
+  "peak_child_kib": 150236
+}

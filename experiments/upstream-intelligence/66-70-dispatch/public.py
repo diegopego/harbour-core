@@ -19,7 +19,8 @@ class Project:
         self.profile, self.client, self.cli = profile, client, cli
         self.source, self.state = source, area / "state"
         self.prefix = [cli, "--project", source, "--state-dir", self.state, "--profile", profile]
-        self.ask("init", "--mode", "0", "-I", root / "include", *extra,
+        direct = ["--mode", "0", "-I", root / "include"] if files else []
+        self.ask("init", *direct, *extra,
                  *(arg for file in files for arg in ("--file", file)))
 
     def ask(self, *args, fail=False):
@@ -134,6 +135,10 @@ def exercise(area, cli, client):
         rows = check(trace, delta, external)
         assert before == {f.name: digest(f) for f in source.iterdir()}
         pin = p.attach(area / (label + ".json"), "Result", trace, "vm")
+        if label == "cold":
+            wrong = dict(trace, inputs=before | {"provider.prg": "0" * 64})
+            bad_pin = p.attach(area / "foreign.json", "Result", wrong, "vm")
+            assert "sources" in p.query("Result", bad_pin, fail=True)
         page = p.query("Result", pin)
         metrics["first_observed_ms"] = round((perf_counter()-started)*1000, 3)
         assert page["rows"][:len(result["rows"])] == result["rows"]
@@ -169,6 +174,46 @@ def exercise(area, cli, client):
     reserve.compare("Result")
     assert "snapshot" in reserve.query("Result", pin, fail=True)
     assert p.compare("UnknownName")["gaps"]
+    # A deliberate failed acquisition must never authorize replay as current.
+    path = source / files[1]
+    old = path.read_bytes()
+    path.write_text("FUNCTION Bad(\n")
+    assert p.query("Result")["state"] == "stale"
+    failed = p.ask("update")
+    assert failed["summary"]["refused"] == 1
+    assert p.query("Result", pin, fail=True)
+    assert p.compare("Result", pin, page["snapshot"])["rows"] == page["rows"]
+    path.write_bytes(old)
+    assert p.ask("update")["summary"]["accepted"] == 2
+    report["failure"] = failed["summary"]
+    deep = source / "depth.prg"
+    lines = ['#include "hbclass.ch"', 'FUNCTION ProbeDepth()', '   RETURN Depth104():Stress()']
+    for i in range(105):
+        parent = f" INHERIT Depth{i-1}" if i else ""
+        lines.extend([f"CREATE CLASS Depth{i}{parent}", f"   METHOD Stress() INLINE {i}", "ENDCLASS"])
+    deep.write_text("\n".join(lines) + "\n")
+    limits = Project(area, source, "limits", cli, client, [deep.name])
+    assert limits.ask("index")["summary"]["accepted"] == 1
+    first = limits.query("Stress")
+    last = limits.ask("dispatch", "--name", "Stress", "--offset", str(first["next_offset"]),
+                      "--expect-snapshot", str(first["snapshot"]))
+    full = first["rows"] + last["rows"]
+    assert len({r["evidence"]["id"] for r in full if r["kind"] == "candidate"}) == 105
+    assert last["next_offset"] is None and len(full) == 106
+    assert limits.ask("dispatch", "--name", "Stress", "--limit", "101", fail=True)
+    assert limits.ask("dispatch", "--name", "Stress", "--expect-snapshot", "0", fail=True)
+    report["page_sizes"] = [len(first["rows"]), len(last["rows"])]
+    planned = Project(area, root, "hbp", cli, client, [], ("--hbp", "contrib/hbformat/hbformat.hbp",
+                                                           "--hbmk2", root / "bin/linux/gcc/hbmk2"))
+    report["hbformat_hbp"] = planned.ask("index")["summary"]
+    assert report["hbformat_hbp"]["accepted"] == 2
+    replay = planned.compare("UnknownSelector")
+    real = Project(area, root, "format", cli, client, ["contrib/hbformat/hbfmtcls.prg"])
+    assert real.ask("index")["summary"]["accepted"] == 1
+    real_page = real.compare("UnknownSelector")
+    report["hbformat_dynamic"] = [r["evidence"]["site"][1] for r in real_page["rows"] if r["kind"] == "dynamic"]
+    assert 832 in report["hbformat_dynamic"]
+    assert [r["evidence"]["site"] for r in replay["rows"]] == [r["evidence"]["site"] for r in real_page["rows"]]
     report["state_bytes"] = sum(f.stat().st_size for f in p.state.rglob("*") if f.is_file())
     report["peak_child_kib"] = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
     return report

@@ -65,3 +65,9 @@ usam o mesmo programa de três PRGs.
 > No perfil fx, identifique rotinas que podem alterar X em Main, argumentos modificados em Change, valores possivelmente compartilhados em Shared, estado que escapa de Counter, estado externo de Scopes e lacunas de FlowUnknown. Justifique cada conclusão com snapshot, ocorrência e caminho.
 
 [Preparação, exemplos equivalentes e limites](../61-65-effects/USAGE.md). Trate identidades de alocação como abstratas e confira gaps mesmo ao filtrar escritas.
+
+## Despacho e impacto
+
+> Para Result, quais ocorrências podem alcançar a implementação herdada, qual corpo foi observado na sessão fornecida e quais mudanças chegaram ao chamador? Explique de quais declarações veio o identificador gerado e indique a primeira lacuna por caminho.
+
+Use o [perfil dispatch do guia](../66-70-dispatch/USAGE.md). Preserve candidatos e cláusulas de confiança. Nunca execute a aplicação indexada para preencher lacunas.

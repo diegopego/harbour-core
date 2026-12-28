@@ -1,0 +1,106 @@
+[
+  [
+    {
+      "kind": "build_selected",
+      "evidence": {
+        "function": "MAIN:0",
+        "offset": 17,
+        "slot": 1,
+        "line": 3,
+        "target": "MYFUNC:0",
+        "static": false,
+        "local": false,
+        "build": "fd57e0f8844a4412f10aa2d5f67256f99079acef9355827171a7e14db52a9973",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "main.o",
+        "relocation": 48,
+        "final_slot": 1290320,
+        "provider": "middle.o",
+        "address": 62416,
+        "symbol": "HB_FUN_MYFUNC",
+        "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+        "recipe_profile": "standard",
+        "provider_sha": "5531ab2dd2169cc7584cbde453fbdc730b8c41dcb4bf3593e86830789b7d096c"
+      },
+      "first_missing": "vm_execution"
+    },
+    {
+      "kind": "build_selected",
+      "evidence": {
+        "function": "MYFUNC:0",
+        "offset": 11,
+        "slot": 1,
+        "line": 2,
+        "target": "MYFUNC1:0",
+        "static": false,
+        "local": false,
+        "build": "fd57e0f8844a4412f10aa2d5f67256f99079acef9355827171a7e14db52a9973",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "middle.o",
+        "relocation": 48,
+        "final_slot": 1290448,
+        "provider": "leaf.o",
+        "address": 62448,
+        "symbol": "HB_FUN_MYFUNC1",
+        "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+        "recipe_profile": "standard",
+        "provider_sha": "405acc492484813f6d8920c42bbede2eead7e353a76bd9849a74a5d80bb6e5d9"
+      },
+      "first_missing": "vm_execution"
+    }
+  ],
+  [
+    {
+      "kind": "build_selected",
+      "evidence": {
+        "function": "MAIN:0",
+        "offset": 17,
+        "slot": 1,
+        "line": 3,
+        "target": "MYFUNC:0",
+        "static": false,
+        "local": false,
+        "build": "6a455db08a2b7c73959d742e8f8fbe5079c33e158e4157ee878d6ecc8bf309f7",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "main.o",
+        "relocation": 48,
+        "final_slot": 1290320,
+        "provider": "middle.o",
+        "address": 62416,
+        "symbol": "HB_FUN_MYFUNC",
+        "product": "ab9276674729dbf81e6dc92f73a96dbfe46e27a522cd66b444e529620eb9b3b3",
+        "recipe_profile": "standard",
+        "provider_sha": "5531ab2dd2169cc7584cbde453fbdc730b8c41dcb4bf3593e86830789b7d096c"
+      },
+      "first_missing": "vm_execution"
+    },
+    {
+      "kind": "build_selected",
+      "evidence": {
+        "function": "MYFUNC:0",
+        "offset": 11,
+        "slot": 1,
+        "line": 2,
+        "target": "MYFUNC1:0",
+        "static": false,
+        "local": false,
+        "build": "6a455db08a2b7c73959d742e8f8fbe5079c33e158e4157ee878d6ecc8bf309f7",
+        "state": "build_selected",
+        "section": ".data.rel",
+        "object": "middle.o",
+        "relocation": 48,
+        "final_slot": 1290448,
+        "provider": "alternate.o",
+        "address": 62448,
+        "symbol": "HB_FUN_MYFUNC1",
+        "product": "ab9276674729dbf81e6dc92f73a96dbfe46e27a522cd66b444e529620eb9b3b3",
+        "recipe_profile": "standard",
+        "provider_sha": "690db22f169f7f0d68b5184bb2c819d41fca551d37dd154728e8c3565bb2339a"
+      },
+      "first_missing": "vm_execution"
+    }
+  ]
+]

@@ -148,3 +148,7 @@ pelo [cliente Harbour](../56-60-values/HARBOUR.md).
 ## Consultar efeitos
 
 O perfil fx do [guia do Ciclo 9](../61-65-effects/USAGE.md) compara seis perguntas na CLI e no cliente Harbour. Use `hbci_fx effects --name Main --effect write --variable X` após a preparação do guia. Verifique path, targets, first_missing e gaps_observed. Uma página vazia não prova ausência. A opção --fresh ignora a cache de resumos e mantém as mesmas regras de atualidade.
+
+## Seleção de método
+
+No [exemplo instalado](../66-70-dispatch/USAGE.md), compare `hbci_demo dispatch --name Result --details` com `hbci_demo dispatch --name Result --evidence "$pin" --limit 100`. Confira candidatos, ocorrências, classe provedora, frame, corpo, caller_write e first_missing. O protocolo hbci.dispatch v1 usa paginação por snapshot. O recibo é explícito, restrito aos coordenadores experimentais e à geração de origem.
