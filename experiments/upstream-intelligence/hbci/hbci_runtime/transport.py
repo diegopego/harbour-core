@@ -54,6 +54,8 @@ def decode(payload, run, recipe, status):
     include_paths, defines, misses, configs = [], [], [], []
     value_frames = {}
     counters = Counter()
+    declared_types = {}
+    previous_declaration = None
     openings, timeline, initial_modes, mode_changes = [], [], [], []
     rules, active_rules, expansions = {}, set(), {}
     previews = {}
@@ -65,6 +67,8 @@ def decode(payload, run, recipe, status):
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "call-argument": 3, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
 
+    if version >= 11:
+        widths["declared-type"] = 6
     if version >= 9:
         widths.update({"value-frame": 4, "value-local": 3, "instruction": 4})
 
@@ -91,6 +95,8 @@ def decode(payload, run, recipe, status):
         kind, *fields = raw[:-1].decode("ascii").split("\t")
         require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
         counters[kind] += 1
+        adjacent_declaration = previous_declaration
+        previous_declaration = None
         if kind != "call-argument":
             current_call = None
         if kind == "file":
@@ -241,6 +247,20 @@ def decode(payload, run, recipe, status):
                     category in ("PARAMETER", "LOCAL", "BLOCK_PARAMETER", "FUNCTION_STATIC", "MODULE_STATIC"), "declaração pendente ou incompatível")
             variables[entry] = (owner, token, slot, category)
             open_vars.add(entry)
+            previous_declaration = entry
+        elif kind == "declared-type":
+            entry, token_code, parser_code = map(int, fields[:3])
+            first, last = map(int, fields[4:])
+            require(entry == adjacent_declaration and variables[entry][3] in ("LOCAL", "PARAMETER"),
+                    "identidade da declaração de tipo incompatível")
+            token_name = recipe.get("declared_type_tokens", {}).get(str(token_code))
+            require(0 <= parser_code <= 255 and
+                    ((token_name and first in tokens and last in tokens and first <= last) or
+                     (token_code == 0 and first == last == 0 and not fields[3])),
+                    "evidência da sintaxe de tipo incompatível")
+            declared_types[entry] = dict(state="explicit" if token_code else "absent",
+                                         token=token_name, parser_code=chr(parser_code),
+                                         class_name=text(fields[3]) or None, first=first, last=last)
         elif kind == "decl-end":
             entry = int(fields[0])
             require(entry in open_vars, "fim de declaração incompatível")
@@ -752,6 +772,23 @@ def decode(payload, run, recipe, status):
         if node not in needed:
             needed[node] = origin_graph[node]
             roots.update(child for child in needed[node].get("inputs", []) if child)
+    for fact in declared_types.values():
+        first, last = fact.pop("first"), fact.pop("last")
+        if first:
+            fact["endpoints"] = [
+                dict(location=location(token), expanded=tokens[token][3].decode("utf-8"),
+                     origin=tokens[token][4] or None)
+                for token in (first, last)
+            ]
+            # Preserve lineage even when a type token has no direct physical site.
+            pending = [point["origin"] for point in fact["endpoints"] if point["origin"]]
+            while pending:
+                node = pending.pop()
+                if node not in needed:
+                    needed[node] = origin_graph[node]
+                    pending.extend(item for item in needed[node].get("inputs", []) if item)
+    evidence["declared_types"] = {identity: fact for identity, fact in declared_types.items()
+                                  if identity in declarations}
     evidence["origin_graph"] = needed
     return dict(declarations=declarations, references=list(usage.values()),
                 dependencies=list(dependencies.values()), evidence=evidence, gaps=list(positions.values()),

@@ -173,7 +173,7 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t10\t%s\tcompiler-prg", run );
+      up17_event( "begin\t11\t%s\tcompiler-prg", run );
    }
 }
 
@@ -445,6 +445,25 @@ void up18_function( HB_COMP_DECL, const char * name, HB_SYMBOLSCOPE scope, int t
    }
 }
 
+/* This context lives only across the synchronous native variable insertion. */
+static const HB_VARTYPE * written_type;
+static UP17_LOCATION written_syntax;
+
+void up18_dimension( HB_COMP_DECL, const char * name, PHB_VARTYPE storage,
+                     unsigned long site, PHB_VARTYPE declared, UP17_LOCATION syntax )
+{
+   written_type = declared;
+   written_syntax = syntax;
+   up18_variable( HB_COMP_PARAM, name, storage, site );
+   written_type = NULL;
+}
+
+void up18_typed_variable( HB_COMP_DECL, const char * name, PHB_VARTYPE type,
+                          unsigned long site, UP17_LOCATION syntax )
+{
+   up18_dimension( HB_COMP_PARAM, name, type, site, type, syntax );
+}
+
 void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, int scope )
 {
    if( site && up17_enabled() )
@@ -463,6 +482,16 @@ void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, i
             category = "LOCAL";
          up17_event( "decl\t%lu\t%lu\t%lu\t%d\t%s", entry->id, entry->parent,
                      site, slot, category );
+#if ! defined( HB_HBCI_SUPPRESS_DECLARED_TYPE )
+         if( written_type && ( scope == HB_VSCOMP_LOCAL ||
+                               ( scope == HB_VSCOMP_PARAMETER && frame->role == 'F' ) ) )
+            up17_event( "declared-type\t%lu\t%d\t%u\t%s\t%lu\t%lu",
+                        entry->id, written_syntax.type_token,
+                        ( unsigned int ) written_type->cVarType,
+                        up17_hex( written_type->szFromClass ),
+                        written_syntax.type_token ? written_syntax.first : 0,
+                        written_syntax.type_token ? written_syntax.last : 0 );
+#endif
       }
    }
 }

@@ -50,6 +50,8 @@ def write(path, value):
 
 
 def init(area, root, args):
+    warnings = getattr(args, "warnings", None)
+    require(warnings is None or not (args.make or args.hbp), "use um perfil direto para --warnings")
     without_c53 = getattr(args, "without_c53", False)
     require(not without_c53 or not (args.make or args.hbp), "use um perfil direto para C53")
     require(root.is_dir(), "diretório do projeto indisponível")
@@ -71,6 +73,8 @@ def init(area, root, args):
     config = dict(make=modules, files=args.file, directories=args.directory,
                   includes=args.include, defines=args.define, mode=args.mode if args.mode is not None else 3,
                   cwd=args.cwd or ".")
+    if warnings is not None:
+        config["warnings"] = warnings
     if without_c53:
         config["without_c53"] = True
     if args.hbp:
@@ -238,6 +242,8 @@ def recipes(area, root, config, context, available):
                 configs[unit] = recipe(area, unit, [root / p for p in config["includes"]],
                                        config["defines"], config["mode"], installation=LAB,
                                        cwd=contained(root, config["cwd"]))
+                if "warnings" in config:
+                    configs[unit]["warnings"] = config["warnings"]
                 if config.get("without_c53"):
                     configs[unit]["without_c53"] = True
             except (ValueError, OSError) as exc:

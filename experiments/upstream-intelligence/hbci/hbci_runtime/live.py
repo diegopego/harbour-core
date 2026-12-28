@@ -72,6 +72,8 @@ def recipe(area, source, includes, defines, mode, *, installation, cwd):
     return dict(unit=source, cwd=str(cwd), includes=directories, defines=[*defines, *FIXED_DEFINES],
                 mode=mode, environment=ENV, host=HOST, compiler=compiler,
                 observer=build_data["instrument_sha256"], standard_sha256=build_data["standard_sha256"],
+                declared_type_tokens={str(code): name for name, code in build_data["token_codes"].items()
+                                      if name.startswith("AS_")},
                 origin="invocação direta", builtin="padrão embutido", argv_response_files=[])
 
 
@@ -82,6 +84,7 @@ def command(config, binary, products):
         return [str(binary), config["unit"], *config["captured_options"],
                 "-o" + destination, "-p" + destination, "-p+"]
     return [str(binary), config["unit"], "-m", "-n", "-q0", f"-gc{config['mode']}",
+            *([f"-w{config['warnings']}"] if "warnings" in config else []),
             *("-i" + name for name in config["includes"]),
             *("-d" + value for value in config["defines"]),
             *(["-undef:HB_COMPAT_C53"] if config.get("without_c53") else []),

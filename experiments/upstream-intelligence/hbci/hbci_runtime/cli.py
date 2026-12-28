@@ -21,6 +21,7 @@ from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
+    "declared-type": "Consultar o tipo explicitamente escrito na declaração",
     "audit": "Auditar chamadas físicas por --unit e --name, resposta integral",
     "rename": "Diagnosticar lacuna de revalidação de vínculos",
     "status": "Verificar atualidade, cobertura e recusas",
@@ -98,6 +99,7 @@ def parser():
     setup.add_argument("-D", dest="define", action="append", default=[], help="define de perfil direto")
     setup.add_argument("--without-c53", action="store_true", help="perfil direto -undef:HB_COMPAT_C53")
     setup.add_argument("--cwd", help="diretório de compilação relativo ao projeto")
+    setup.add_argument("--warnings", type=int, choices=range(4), help="nível -w do perfil direto")
     setup.add_argument("--mode", type=int, choices=(0, 1, 2, 3), help="modalidade C de perfil direto")
     setup.add_argument("--replace", action="store_true", help="substituir a configuração do perfil")
     batch = actions.add_parser("index-projects", help="Indexar HBPs encontrados por família, com recusas independentes")
@@ -123,7 +125,7 @@ def parser():
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references", "path", "rename"):
+        if action in ("definition", "references", "path", "rename", "declared-type"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -380,7 +382,7 @@ def run(args):
         manifest = json.loads((LAB / "build/build.json").read_text())
         return {key: installed[key] for key in ("version", "compiler_revision", "release")} | dict(
             observer_abi=manifest.get("observer_abi", 6), readable_abis=READABLE_ABIS,
-            compiler=manifest["binaries"]["observed"])
+            compiler=manifest["binaries"]["observed"], instrument_sha256=manifest["instrument_sha256"])
     if action == "explain" and args.state:
         return dict(state=args.state, reason=REASONS[args.state])
     root = args.project.resolve()
@@ -468,6 +470,10 @@ def run(args):
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
+        if action == "declared-type":
+            require(bool(args.at) != bool(args.identity) and not
+                    (args.name or args.kind or args.build or args.snapshot or args.offset),
+                    "use declared-type --at arquivo linha coluna ou --id do índice atual")
         if action == "audit":
             require(args.unit and args.name
                     and not (args.identity or args.recipe or args.build or args.kind or args.offset or args.snapshot
@@ -477,7 +483,7 @@ def run(args):
                     "use rename --at arquivo linha coluna --to destino sem filtros")
         if args.at:
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
-        if action in ("definition", "references", "path", "rename"):
+        if action in ("definition", "references", "path", "rename", "declared-type"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
         if action == "dispatch":
             require(args.name and not (args.identity or args.unit or args.recipe or args.build),

@@ -12,7 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
-OBSERVER_ABI = 10
+OBSERVER_ABI = 11
 
 
 def sha(data):
@@ -63,7 +63,7 @@ def constants(area, includes):
     return values
 
 
-def build(area, root, *, profile=False):
+def build(area, root, *, profile=False, suppress_declared_type=False):
     start = time.perf_counter()
     area.mkdir()
     for target in ["src", "include", "config", "utils/hbmk2", "Makefile", "ChangeLog.txt"]:
@@ -115,6 +115,8 @@ def build(area, root, *, profile=False):
         extra = [f"-I{folder}"]
         if observer:
             extra += [f"-I{LAB}", f"-I{overlay / 'include'}"]
+            if suppress_declared_type:
+                extra += ["-DHB_HBCI_SUPPRESS_DECLARED_TYPE"]
         chosen = [tree / path.relative_to(root) for path in selected if path.relative_to(root) in modified]
         chosen.append(folder / "harboury.c")
         if observer:
@@ -139,12 +141,13 @@ def build(area, root, *, profile=False):
                     constants_sha256=sha(json.dumps(definitions, sort_keys=True).encode()),
                     authority_sha256=sha(library.read_bytes()),
                     source_objects=dict(zip(paths, objects.decode().splitlines(), strict=True)), parser_tables={name: len(data) for name, data in tables.items()},
-                    parser_token_codes=len(tokens), binaries=binaries, flags=FLAGS,
+                    parser_token_codes=len(tokens), token_codes=tokens, binaries=binaries, flags=FLAGS,
                     standard_sha256=sha((area / "pptable.c").read_bytes()),
                     instrument_sha256=sha(b"".join(path.read_bytes() for path in
                                                   (patch, LAB / "observer.c", LAB / "observer.h", LAB / "authority.c"))),
                     tools={name: run([name, "--version"], area).decode().splitlines()[0]
                            for name in ("gcc", "ld", "bison", "patch", "git", "python3")},
+                    declared_type_suppressed=suppress_declared_type,
                     build_ms=(time.perf_counter() - start) * 1000)
     (area / "build.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest

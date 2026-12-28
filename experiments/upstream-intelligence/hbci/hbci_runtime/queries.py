@@ -378,6 +378,9 @@ def query(area, root, view, config, args):
         # Build identities are separate from compiler IDs.
         semantic_id = None if action == "builds" else args.identity
         picked, by_id, gen, native_id = selection(db, snapshot, ns, args, unit, name, semantic_id)
+        if action == "declared-type":
+            import declared_type
+            return declared_type.query(db, root, ns, picked, args, native_id, answer)
         if action in ("path", "call-graph", "value-flow", "effects") and gen is not None and gen not in metadata:
             other_profiles = [row[0] for row in db.execute(
                 "SELECT DISTINCT r.view FROM project_member m JOIN project_run r ON r.id=m.snapshot "

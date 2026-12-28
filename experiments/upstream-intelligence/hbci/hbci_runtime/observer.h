@@ -7,12 +7,14 @@
 typedef struct
 {
    unsigned long first, last;
+   int type_token;
 } UP17_LOCATION;
 
 #define YYLLOC_DEFAULT( current, rhs, count ) \
    do { \
       ( current ).first = ( count ) ? YYRHSLOC( rhs, 1 ).first : 0; \
       ( current ).last = ( count ) ? YYRHSLOC( rhs, count ).last : 0; \
+      ( current ).type_token = ( count ) ? YYRHSLOC( rhs, 1 ).type_token : 0; \
    } while( 0 )
 
 void up17_start( void );
@@ -37,6 +39,8 @@ void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, un
 void up17_token_end( PHB_PP_TOKEN token );
 unsigned long up17_token( PHB_PP_TOKEN token, const char * name );
 void up18_variable( HB_COMP_DECL, const char * name, PHB_VARTYPE type, unsigned long site );
+void up18_typed_variable( HB_COMP_DECL, const char *, PHB_VARTYPE, unsigned long, UP17_LOCATION );
+void up18_dimension( HB_COMP_DECL, const char *, PHB_VARTYPE, unsigned long, PHB_VARTYPE, UP17_LOCATION );
 void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, int scope );
 void up17_owner_end( PHB_HFUNC owner );
 void up17_var_end( PHB_HVAR var );
