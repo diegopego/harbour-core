@@ -1,0 +1,1066 @@
+{
+  "local": {
+    "project": "$AREA/cases",
+    "profile": "local",
+    "snapshot": 1,
+    "coverage": "partial",
+    "observed": 3,
+    "rows": [
+      {
+        "start": 26,
+        "end": 32,
+        "line": 2,
+        "column": 10,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "declaration",
+        "binding": "52da0fc52391:1:25"
+      },
+      {
+        "start": 150,
+        "end": 156,
+        "line": 7,
+        "column": 35,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "R",
+        "binding": "52da0fc52391:1:25"
+      },
+      {
+        "start": 159,
+        "end": 165,
+        "line": 7,
+        "column": 44,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "R",
+        "binding": "52da0fc52391:1:25"
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "local.prg",
+    "generation": 1,
+    "recipe": "22b0a9c4f62ef99b5d95d2f31835b31de8aa33cbbd7960c677d781291fe096c2",
+    "declaration": {
+      "id": "52da0fc52391:1:25",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "MAIN"
+    },
+    "boundaries": [],
+    "decision": "review",
+    "files": [
+      {
+        "path": "local.prg",
+        "sha256": "b59ae219df5e3870d471bd593d9ab7fba3b9654066cb956bdb5e84c839d76dd4"
+      }
+    ],
+    "intervals": "bytes [start,end) zero-based, line/column one-based bytes",
+    "diff": "--- a/local.prg\n+++ b/local.prg\n@@ -1,8 +1,8 @@\n PROCEDURE Main()\n-   LOCAL nStart := 21\n+   LOCAL nTotal := 21\n #ifndef HB_COMPAT_C53\n    LOCAL nTotal := 9\n    OutStd( Str( nTotal ) )\n #endif\n-   OutStd( \"ação nStart \", Str( nStart + nStart ) ) // nStart\n+   OutStd( \"ação nStart \", Str( nTotal + nTotal ) ) // nStart\n    RETURN\n",
+    "first_missing": "Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+    "composition_ms": 0.9705,
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "shadow": {
+    "project": "$AREA/cases",
+    "profile": "shadow",
+    "snapshot": 2,
+    "coverage": "partial",
+    "observed": 0,
+    "rows": [],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "local.prg",
+    "generation": 2,
+    "recipe": "5540adea7f8aea51cb6e764caee565425efc354791d65b512e0569c0f56d3440",
+    "declaration": {
+      "id": "52da0fc52391:2:26",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "MAIN"
+    },
+    "boundaries": [],
+    "rule": "conflict.name",
+    "location": [
+      "local.prg",
+      "2",
+      "10"
+    ],
+    "action": "Nome ocupado na unidade. Confira colisão e sombreamento neste perfil.",
+    "evidence": {
+      "destination": "nTotal",
+      "limit": 25
+    },
+    "alternatives": [],
+    "decision": "refused",
+    "first_missing": "Nome ocupado na unidade. Confira colisão e sombreamento neste perfil.",
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "dynamic": {
+    "project": "$AREA/cases",
+    "profile": "dynamic",
+    "snapshot": 3,
+    "coverage": "partial",
+    "observed": 0,
+    "rows": [],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "dynamic.prg",
+    "generation": 3,
+    "recipe": "b2b36398a6f090658bb7f08eb737c34da8174fa8cf3560257f6d752f6a7b5723",
+    "declaration": {
+      "id": "52da0fc52391:3:27",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "DYNAMIC"
+    },
+    "boundaries": [
+      [
+        "dynamic.macro",
+        "Confira a resolução dinâmica da macro em execução.",
+        [
+          {
+            "owner": "21",
+            "offset": 17,
+            "opcode": 40
+          }
+        ]
+      ]
+    ],
+    "rule": "dynamic.macro",
+    "location": [
+      "dynamic.prg",
+      "2",
+      "10"
+    ],
+    "action": "Confira a resolução dinâmica da macro em execução.",
+    "evidence": [
+      {
+        "owner": "21",
+        "offset": 17,
+        "opcode": 40
+      }
+    ],
+    "alternatives": [],
+    "decision": "refused",
+    "first_missing": "Confira a resolução dinâmica da macro em execução.",
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "encoding": {
+    "project": "$AREA/cases",
+    "profile": "encoding",
+    "snapshot": 4,
+    "coverage": "partial",
+    "observed": 0,
+    "rows": [],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "encoding.prg",
+    "generation": 4,
+    "recipe": "81a08a3d6a1e6e28d77ab1ae3fb801314fc36278f0ddfe534b1b3b70663af357",
+    "declaration": {
+      "id": "52da0fc52391:4:25",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "MAIN"
+    },
+    "boundaries": [],
+    "rule": "interface.utf8",
+    "location": [
+      "encoding.prg",
+      "2",
+      "10"
+    ],
+    "action": "Confira a codificação. A prévia requer UTF-8.",
+    "evidence": {
+      "destination": "nTotal",
+      "limit": 25
+    },
+    "alternatives": [],
+    "decision": "refused",
+    "first_missing": "Confira a codificação. A prévia requer UTF-8.",
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "variable": {
+    "project": "$AREA/cases",
+    "profile": "variable",
+    "snapshot": 5,
+    "coverage": "partial",
+    "observed": 0,
+    "rows": [],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "variable.prg",
+    "generation": 5,
+    "recipe": "864aaa49279d405064b406667599e870a4e07e5130fb385bbe7e6390f6113c4f",
+    "declaration": {
+      "id": "52da0fc52391:5:25",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "TEST"
+    },
+    "boundaries": [
+      [
+        "dynamic.variable",
+        "Confira as resoluções não lexicais no contexto de execução.",
+        [
+          {
+            "alias": "M",
+            "alias_form": "name",
+            "events": 1,
+            "kind": "memvar",
+            "name": "OTHER",
+            "opcode": 98,
+            "origin": 29,
+            "origins": [
+              29
+            ],
+            "owner": 21,
+            "site": {
+              "column": 14,
+              "end": 55,
+              "file": "$AREA/cases/variable.prg",
+              "line": 3,
+              "name": "OTHER",
+              "start": 50
+            }
+          }
+        ]
+      ]
+    ],
+    "rule": "dynamic.variable",
+    "location": [
+      "variable.prg",
+      "2",
+      "10"
+    ],
+    "action": "Confira as resoluções não lexicais no contexto de execução.",
+    "evidence": [
+      {
+        "alias": "M",
+        "alias_form": "name",
+        "events": 1,
+        "kind": "memvar",
+        "name": "OTHER",
+        "opcode": 98,
+        "origin": 29,
+        "origins": [
+          29
+        ],
+        "owner": 21,
+        "site": {
+          "column": 14,
+          "end": 55,
+          "file": "$AREA/cases/variable.prg",
+          "line": 3,
+          "name": "OTHER",
+          "start": 50
+        }
+      }
+    ],
+    "alternatives": [],
+    "decision": "refused",
+    "first_missing": "Confira as resoluções não lexicais no contexto de execução.",
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "operand": {
+    "project": "$AREA/cases",
+    "profile": "operand",
+    "snapshot": 6,
+    "coverage": "partial",
+    "observed": 2,
+    "rows": [
+      {
+        "start": 25,
+        "end": 31,
+        "line": 2,
+        "column": 10,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "declaration",
+        "binding": "52da0fc52391:6:25"
+      },
+      {
+        "start": 70,
+        "end": 76,
+        "line": 4,
+        "column": 22,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "R",
+        "binding": "52da0fc52391:6:25"
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "operand.prg",
+    "generation": 6,
+    "recipe": "43120a1ec456fd17ea5e9adc9bd7487eec952485facd220a824061dc7be801df",
+    "declaration": {
+      "id": "52da0fc52391:6:25",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "TEST"
+    },
+    "boundaries": [
+      [
+        "coverage.opcode",
+        "Confira a cobertura de instruções no observador.",
+        [
+          {
+            "owner": "21",
+            "offset": 18,
+            "opcode": 104
+          }
+        ]
+      ]
+    ],
+    "decision": "review",
+    "files": [
+      {
+        "path": "operand.prg",
+        "sha256": "1bb1eab64781737b1c14c22a6d28f1a33f541851624008a7469c2d005536395b"
+      }
+    ],
+    "intervals": "bytes [start,end) zero-based, line/column one-based bytes",
+    "diff": "--- a/operand.prg\n+++ b/operand.prg\n@@ -1,4 +1,4 @@\n FUNCTION Test()\n-   LOCAL nStart := 1\n+   LOCAL nTotal := 1\n    STATIC s\n-   RETURN Other( @s, nStart )\n+   RETURN Other( @s, nTotal )\n",
+    "first_missing": "Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+    "composition_ms": 0.9175,
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "recipe": {
+    "project": "$AREA/cases",
+    "profile": "recipe",
+    "snapshot": 7,
+    "coverage": "partial",
+    "observed": 2,
+    "rows": [
+      {
+        "start": 76,
+        "end": 82,
+        "line": 5,
+        "column": 10,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "declaration",
+        "binding": "52da0fc52391:7:29"
+      },
+      {
+        "start": 98,
+        "end": 104,
+        "line": 6,
+        "column": 11,
+        "before": "nStart",
+        "after": "nTotal",
+        "reason": "R",
+        "binding": "52da0fc52391:7:29"
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "unit": "recipe.prg",
+    "generation": 7,
+    "recipe": "82f7031349f53350e5e3ba8dad8981a0267a7881bfd7a8b71a76879e7e0dab41",
+    "declaration": {
+      "id": "52da0fc52391:7:29",
+      "name": "NSTART",
+      "category": "LOCAL",
+      "owner": "TEST"
+    },
+    "boundaries": [],
+    "decision": "review",
+    "files": [
+      {
+        "path": "recipe.prg",
+        "sha256": "5e2d37babc12b980aa1a7be6deff3fec0c18f52c7212a68b594407f4ce9f1c5e"
+      }
+    ],
+    "intervals": "bytes [start,end) zero-based, line/column one-based bytes",
+    "diff": "--- a/recipe.prg\n+++ b/recipe.prg\n@@ -2,5 +2,5 @@\n #include \"missing.ch\"\n #endif\n FUNCTION Test()\n-   LOCAL nStart := 1\n-   RETURN nStart\n+   LOCAL nTotal := 1\n+   RETURN nTotal\n",
+    "first_missing": "Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+    "composition_ms": 0.6586,
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "incomplete": {
+    "project": "$AREA/cases",
+    "profile": "incomplete",
+    "snapshot": 8,
+    "coverage": "partial",
+    "observed": 0,
+    "rows": [],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 0,
+      "refused": 1
+    },
+    "diagnostics": [
+      {
+        "unit": "$AREA/cases/recipe.prg",
+        "state": "refused",
+        "reason": "$AREA/cases/recipe.prg(2) Error F0029  Can't open #include file 'missing.ch'"
+      }
+    ],
+    "diagnostics_observed": 1,
+    "rule": "profile.incomplete",
+    "location": [
+      "recipe.prg",
+      "5",
+      "10"
+    ],
+    "action": "Recompile todas as unidades deste perfil e selecione o snapshot corrente.",
+    "evidence": {
+      "destination": "nTotal",
+      "limit": 25
+    },
+    "alternatives": [],
+    "decision": "refused",
+    "first_missing": "Recompile todas as unidades deste perfil e selecione o snapshot corrente.",
+    "schema": "hbci.rename",
+    "version": 1
+  },
+  "tree": "perfil | local | regra | primeiro elo | alternativas | evidência | ação\ntrace | 13 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m4', '04237c0ede1d:1:m5'], ['04237c0ede1d:1:m15']] | (15, {'frame': 'MAIN', 'offset': 143}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 13 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m4', '04237c0ede1d:1:m5'], ['04237c0ede1d:1:m15']] | (18, {'frame': 'MAIN', 'offset': 152}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 16 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m6'], ['04237c0ede1d:1:m15']] | (22, {'frame': 'MAIN', 'offset': 192}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 16 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m6'], ['04237c0ede1d:1:m15']] | (26, {'frame': 'MAIN', 'offset': 192}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 19 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m7'], ['04237c0ede1d:1:m32']] | (30, {'frame': 'MAIN', 'offset': 246}, 'CHILD:RESULT', 'Child') | Confira o vínculo físico e o produto\ntrace | 70 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m39'], ['04237c0ede1d:1:m15']] | (33, {'frame': 'RESULT', 'offset': 75}, 'PARENT:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 0 | dispatch.RESULT | source_to_product_occurrence | [[], ['04237c0ede1d:1:m15']] | (37, None, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 0 | dispatch.RESULT | source_to_product_occurrence | [[], ['04237c0ede1d:1:m32']] | (40, None, 'CHILD:RESULT', 'Child') | Confira o vínculo físico e o produto\ntrace | 70 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m39'], ['04237c0ede1d:1:m15']] | (43, {'frame': 'RESULT', 'offset': 75}, 'PARENT:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 23 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m8'], ['04237c0ede1d:1:m42']] | (49, {'frame': 'MAIN', 'offset': 372}, 'SPLITCLASS:RESULT', 'SplitClass') | Confira o vínculo físico e o produto\ntrace | 40 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m11'], ['04237c0ede1d:1:m15']] | (56, {'frame': 'EVAL', 'offset': 42}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 40 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m11'], ['04237c0ede1d:1:m15']] | (63, {'frame': 'EVAL', 'offset': 42}, 'MIDDLE:RESULT', 'Parent') | Confira o vínculo físico e o produto\ntrace | 40 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m11'], ['04237c0ede1d:1:m32']] | (70, {'frame': 'EVAL', 'offset': 42}, 'CHILD:RESULT', 'Child') | Confira o vínculo físico e o produto\ntrace | 70 | dispatch.RESULT | source_to_product_occurrence | [['04237c0ede1d:1:m39'], ['04237c0ede1d:1:m15']] | (73, {'frame': 'RESULT', 'offset': 75}, 'PARENT:RESULT', 'Parent') | Confira o vínculo físico e o produto\nÁrvore da sessão 6606563be5474c4ea441f471679b604f\n15 MIDDLE:RESULT → Parent\n18 MIDDLE:RESULT → Parent\n22 MIDDLE:RESULT → Parent\n26 MIDDLE:RESULT → Parent\n30 CHILD:RESULT → Child\n  33 PARENT:RESULT → Parent\n37 MIDDLE:RESULT → Parent\n40 CHILD:RESULT → Child\n  43 PARENT:RESULT → Parent\n49 SPLITCLASS:RESULT → SplitClass\n56 MIDDLE:RESULT → Parent\n63 MIDDLE:RESULT → Parent\n70 CHILD:RESULT → Child\n  73 PARENT:RESULT → Parent",
+  "events": [
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 15,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "MAIN",
+          "offset": 143
+        },
+        "line": 13,
+        "capture": null,
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 1,
+        "returned": 11,
+        "completion": 16,
+        "consumer": "sum",
+        "sum": 23
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m4",
+        "04237c0ede1d:1:m5"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 18,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "MAIN",
+          "offset": 152
+        },
+        "line": 13,
+        "capture": null,
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 2,
+        "returned": 12,
+        "completion": 19,
+        "consumer": "sum",
+        "sum": 23
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m4",
+        "04237c0ede1d:1:m5"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 22,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "MAIN",
+          "offset": 192
+        },
+        "line": 16,
+        "capture": null,
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 1,
+        "returned": 11,
+        "completion": 23,
+        "consumer": "loop"
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m6"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 26,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "MAIN",
+          "offset": 192
+        },
+        "line": 16,
+        "capture": null,
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 2,
+        "returned": 12,
+        "completion": 27,
+        "consumer": "loop"
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m6"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 30,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "CHILD",
+        "lookup_handle": 7,
+        "method_slot": 15,
+        "provider": "CHILD",
+        "provider_handle": 7,
+        "selected": "CHILD_RESULT",
+        "site": {
+          "frame": "MAIN",
+          "offset": 246
+        },
+        "line": 19,
+        "capture": null,
+        "parent": null,
+        "entry_line": 69,
+        "body": "Child",
+        "frame": "CHILD:RESULT",
+        "body_line": 70,
+        "input": 3,
+        "returned": 33,
+        "completion": 35,
+        "consumer": "nested"
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m7"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m32"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 33,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "PARENT",
+        "lookup_handle": 4,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "RESULT",
+          "offset": 75
+        },
+        "line": 70,
+        "capture": null,
+        "parent": 30,
+        "body": "Parent",
+        "frame": "PARENT:RESULT",
+        "body_line": 53,
+        "input": 3,
+        "returned": 13,
+        "completion": 34
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m39"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 37,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": null,
+        "line": 0,
+        "capture": null,
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 4,
+        "returned": 14,
+        "completion": 38,
+        "consumer": "literal"
+      },
+      "occurrence_candidates": [],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 40,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "CHILD",
+        "lookup_handle": 7,
+        "method_slot": 15,
+        "provider": "CHILD",
+        "provider_handle": 7,
+        "selected": "CHILD_RESULT",
+        "site": null,
+        "line": 0,
+        "capture": null,
+        "parent": null,
+        "entry_line": 69,
+        "body": "Child",
+        "frame": "CHILD:RESULT",
+        "body_line": 70,
+        "input": 5,
+        "returned": 35,
+        "completion": 45,
+        "consumer": "computed"
+      },
+      "occurrence_candidates": [],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m32"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 43,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "PARENT",
+        "lookup_handle": 4,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "RESULT",
+          "offset": 75
+        },
+        "line": 70,
+        "capture": null,
+        "parent": 40,
+        "body": "Parent",
+        "frame": "PARENT:RESULT",
+        "body_line": 53,
+        "input": 5,
+        "returned": 15,
+        "completion": 44
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m39"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 49,
+        "receiver": 5,
+        "receiver_class": "SPLITCLASS",
+        "selector": "RESULT",
+        "lookup_class": "SPLITCLASS",
+        "lookup_handle": 8,
+        "method_slot": 3,
+        "provider": "SPLITCLASS",
+        "provider_handle": 8,
+        "selected": "EXTERNALRESULT",
+        "site": {
+          "frame": "MAIN",
+          "offset": 372
+        },
+        "line": 23,
+        "capture": null,
+        "parent": null,
+        "build_selection": {
+          "symbol": "HB_FUN_EXTERNALRESULT",
+          "provider": "provider.o",
+          "unit": "provider.prg",
+          "source": "ef9ed9c3cb2ac04e147a0a89092ca51b9742cee2c7194159ede1dc61866d59bf",
+          "address": "0x0000000000010550",
+          "map": "7279d5876efe2ea43c1dbea3aaeaa795b3d93c0fe87ea63b6ceafcd9452178c3",
+          "artifact": "25493fd91e0bc4366d4da48005fb04b8cd568f9584008a67c2858224e029c665"
+        },
+        "body": "SplitClass",
+        "frame": "SPLITCLASS:RESULT",
+        "body_line": 2,
+        "input": 6,
+        "returned": 106,
+        "completion": 50,
+        "consumer": "split"
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m8"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m42"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 56,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "EVAL",
+          "offset": 42
+        },
+        "line": 40,
+        "capture": {
+          "block": 1,
+          "receiver": 2,
+          "creation": 9,
+          "storage": 13,
+          "invocation": 53,
+          "slots": 2,
+          "count": 1
+        },
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 1,
+        "returned": 11,
+        "completion": 57,
+        "consumer": "via",
+        "caller_write": {
+          "variable": "N",
+          "value": 11,
+          "event": 58
+        }
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m11"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 63,
+        "receiver": 2,
+        "receiver_class": "MIDDLE",
+        "selector": "RESULT",
+        "lookup_class": "MIDDLE",
+        "lookup_handle": 5,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "EVAL",
+          "offset": 42
+        },
+        "line": 40,
+        "capture": {
+          "block": 1,
+          "receiver": 2,
+          "creation": 9,
+          "storage": 13,
+          "invocation": 60,
+          "slots": 2,
+          "count": 2
+        },
+        "parent": null,
+        "body": "Parent",
+        "frame": "MIDDLE:RESULT",
+        "body_line": 53,
+        "input": 2,
+        "returned": 12,
+        "completion": 64,
+        "consumer": "via",
+        "caller_write": {
+          "variable": "N",
+          "value": 12,
+          "event": 65
+        }
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m11"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 70,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "CHILD",
+        "lookup_handle": 7,
+        "method_slot": 15,
+        "provider": "CHILD",
+        "provider_handle": 7,
+        "selected": "CHILD_RESULT",
+        "site": {
+          "frame": "EVAL",
+          "offset": 42
+        },
+        "line": 40,
+        "capture": {
+          "block": 3,
+          "receiver": 4,
+          "creation": 10,
+          "invocation": 67,
+          "slots": 2,
+          "count": 1
+        },
+        "parent": null,
+        "entry_line": 69,
+        "body": "Child",
+        "frame": "CHILD:RESULT",
+        "body_line": 70,
+        "input": 1,
+        "returned": 31,
+        "completion": 75,
+        "consumer": "via",
+        "caller_write": {
+          "variable": "N",
+          "value": 31,
+          "event": 76
+        }
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m11"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m32"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    },
+    {
+      "kind": "observed",
+      "evidence": {
+        "sequence": 73,
+        "receiver": 4,
+        "receiver_class": "CHILD",
+        "selector": "RESULT",
+        "lookup_class": "PARENT",
+        "lookup_handle": 4,
+        "method_slot": 15,
+        "provider": "PARENT",
+        "provider_handle": 4,
+        "selected": "__msgEvalInline",
+        "site": {
+          "frame": "RESULT",
+          "offset": 75
+        },
+        "line": 70,
+        "capture": null,
+        "parent": 70,
+        "body": "Parent",
+        "frame": "PARENT:RESULT",
+        "body_line": 53,
+        "input": 1,
+        "returned": 11,
+        "completion": 74
+      },
+      "occurrence_candidates": [
+        "04237c0ede1d:1:m39"
+      ],
+      "declaration_candidates": [
+        "04237c0ede1d:1:m15"
+      ],
+      "first_missing": "source_to_product_occurrence"
+    }
+  ],
+  "scope": {
+    "binding": "42878247f65754207f6d12a6b23a57635499cddb0190184bf1881bdbc95e9dea",
+    "kind": "vm",
+    "session": "6606563be5474c4ea441f471679b604f",
+    "artifact": "25493fd91e0bc4366d4da48005fb04b8cd568f9584008a67c2858224e029c665",
+    "inputs": {
+      "dispatch.prg": "68e453e58ddc80c5507174294f2d7de0587a0b7cf6564e0febc0f2392752a6a4",
+      "provider.prg": "ef9ed9c3cb2ac04e147a0a89092ca51b9742cee2c7194159ede1dc61866d59bf",
+      "amount.ch": "51c28248e0821d389647e1901b4ef16f1b86fea0b389ae8c92ae2794d2b47a31",
+      "delta.ch": "63fdc3581b8ba1426d40de973382514921be521183a0fb5299b165699bcf5164"
+    },
+    "thread": "ST",
+    "version": 1
+  }
+}
