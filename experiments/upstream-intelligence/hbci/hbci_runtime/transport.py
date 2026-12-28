@@ -445,7 +445,9 @@ def decode(payload, run, recipe, status):
     require([os.path.normpath(path) for path in include_paths] == recipe["includes"],
             "ordem efetiva de includes incompatível")
     require(defines == [(item + ("=" if "=" not in item else "")).split("=", 1)
-                        for item in recipe["defines"]], "defines efetivos incompatíveis")
+                        for item in recipe["defines"]] +
+            ([["HB_COMPAT_C53", "<undef>"]] if recipe.get("without_c53") else []),
+            "defines efetivos incompatíveis")
     require(modules == [recipe["unit"]], "fora do recorte de um módulo PRG")
     require(any(doc["path"] == modules[0] for doc in documents.values()), "PRG sem abertura observada")
 

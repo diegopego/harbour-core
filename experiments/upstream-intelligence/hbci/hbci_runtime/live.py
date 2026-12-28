@@ -84,6 +84,7 @@ def command(config, binary, products):
     return [str(binary), config["unit"], "-m", "-n", "-q0", f"-gc{config['mode']}",
             *("-i" + name for name in config["includes"]),
             *("-d" + value for value in config["defines"]),
+            *(["-undef:HB_COMPAT_C53"] if config.get("without_c53") else []),
             "-o" + destination, "-p" + destination, "-p+"]
 
 

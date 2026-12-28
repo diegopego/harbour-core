@@ -6,7 +6,7 @@ tool="$lab/../hbci"
 area=$(mktemp -d /tmp/hbci-effects.XXXXXXXX)
 trap 'rm -rf -- "$area"' EXIT
 export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
-cmp "$lab/SPEC.md" "$core/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" 61-65-effects
 "$lab/../verify-spec.sh" 60a-60e-architecture
 cp "$lab/../60a-60e-architecture/SPEC.md" "$area/changed"
 echo changed >>"$area/changed"

@@ -93,6 +93,7 @@ def parser():
     setup.add_argument("--file", action="append", default=[], help="unidade do perfil direto ou filtro Make")
     setup.add_argument("-I", dest="include", action="append", default=[], help="diretório de include em ordem")
     setup.add_argument("-D", dest="define", action="append", default=[], help="define de perfil direto")
+    setup.add_argument("--without-c53", action="store_true", help="perfil direto -undef:HB_COMPAT_C53")
     setup.add_argument("--cwd", help="diretório de compilação relativo ao projeto")
     setup.add_argument("--mode", type=int, choices=(0, 1, 2, 3), help="modalidade C de perfil direto")
     setup.add_argument("--replace", action="store_true", help="substituir a configuração do perfil")

@@ -441,6 +441,31 @@ def class_rows(db, data, generation, namespace, name, identity, details):
             answer.update(selector=event, expansions=[
                 dict(expansion=expansion["expansion"], trigger=graph.get(str(expansion["origin"])), rule_site=rule_site)
                 for expansion, rule_site in applied])
+        if details and impl_origin:
+            # PP joins have two spelling operands. For substitutions the
+            # second input is the trigger, never a spelling operand.
+            todo, fragments, steps = [impl_origin], [], []
+            while todo:
+                node_id = todo.pop()
+                node = graph.get(str(node_id))
+                if not node:
+                    fragments.append(None)
+                elif node["kind"] == "physical":
+                    fragments.append(dict(node, node=node_id))
+                else:
+                    left, right = node["inputs"]
+                    if node["kind"] == "join":
+                        todo.append(right)
+                    todo.append(left)
+            for node_id, node in graph_nodes(graph, impl_origin):
+                expansion = expansions.get(node.get("expansion"))
+                if expansion:
+                    rule = rules[expansion["rule"]]
+                    steps.append(dict(node=node_id, expansion=expansion, rule=rule,
+                                      rule_site=graph.get(str(rule["origin"])),
+                                      trigger=graph.get(str(expansion["origin"]))))
+            answer.update(spelling_fragments=fragments, implementation_steps=steps,
+                          compiled_name=scopes[target]["name"] if target in scopes else None)
         yield answer
 
 

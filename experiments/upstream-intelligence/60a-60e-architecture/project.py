@@ -51,7 +51,7 @@ def run_build(area, hbmk, work, *, alternate=False, analysis=True, jobs=2, compi
         for name in dirty:
             for extension in (".c", ".o", ".c.hbci8b"):
                 (work / (name + extension)).unlink(missing_ok=True)
-        if set(units) != set(previous["units"]) and (work / "app").is_file():
+        if (dirty or set(units) != set(previous["units"])) and (work / "app").is_file():
             history = work / "previous-products" / previous["build"]
             history.mkdir(parents=True, exist_ok=True)
             for name in ("app", "app.map"):

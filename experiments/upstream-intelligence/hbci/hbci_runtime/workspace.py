@@ -50,6 +50,8 @@ def write(path, value):
 
 
 def init(area, root, args):
+    without_c53 = getattr(args, "without_c53", False)
+    require(not without_c53 or not (args.make or args.hbp), "use um perfil direto para C53")
     require(root.is_dir(), "diretório do projeto indisponível")
     require(not (args.make and (args.directory or args.include or args.define or args.cwd or args.mode)),
             "perfil Make usa opções observadas; parâmetros diretos exigem outro perfil")
@@ -69,6 +71,8 @@ def init(area, root, args):
     config = dict(make=modules, files=args.file, directories=args.directory,
                   includes=args.include, defines=args.define, mode=args.mode if args.mode is not None else 3,
                   cwd=args.cwd or ".")
+    if without_c53:
+        config["without_c53"] = True
     if args.hbp:
         config["hbmk"] = hbmk.profile(root, args.hbp, args.hbmk2, args.harbour_include, args.package)
     for value in (*config["files"], *config["directories"], config["cwd"]):
@@ -233,6 +237,8 @@ def recipes(area, root, config, context, available):
                 configs[unit] = recipe(area, unit, [root / p for p in config["includes"]],
                                        config["defines"], config["mode"], installation=LAB,
                                        cwd=contained(root, config["cwd"]))
+                if config.get("without_c53"):
+                    configs[unit]["without_c53"] = True
             except (ValueError, OSError) as exc:
                 failures[unit] = str(exc)
     return configs, failures, captures
