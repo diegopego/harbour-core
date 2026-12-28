@@ -402,6 +402,9 @@ def query(area, root, view, config, args):
         if args.build_context:
             build = args.build_context
             answer["build"] = {key: build[key] for key in ("id", "state", "changed")}
+        if action == "rename":
+            from rename import preview
+            return preview(db, ns, root, metadata, args, answer)
         if action == "dispatch":
             import dispatch
             return dispatch.query(db, ns, list(metadata.values()), args, answer)

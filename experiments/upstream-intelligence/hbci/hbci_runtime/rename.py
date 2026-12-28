@@ -1,0 +1,75 @@
+"""Read-only proposals over A. No source scanning for language decisions."""
+from difflib import unified_diff
+from hashlib import sha256
+from pathlib import Path
+from time import perf_counter
+
+import project
+from workspace import contained
+
+
+def preview(db, ns, root, members, args, answer):
+    started = perf_counter()
+
+    def stop(reason):
+        return dict(answer, decision="refused", first_missing=reason)
+
+    if answer["state"] != "current" or answer["diagnostics_observed"]:
+        return stop("Recompile todas as unidades deste perfil e selecione o snapshot corrente.")
+    path = contained(root, args.at[0])
+    line, column = map(int, args.at[1:])
+    new = args.to
+    if not (new.isascii() and new.isidentifier() and len(new) <= 31):
+        return stop("Use identificador ASCII curto e valide a grafia no compilador.")
+    found = []
+    for g, member in members.items():
+        if member["unit"] == str(path):
+            for row in db.execute("""SELECT * FROM declaration WHERE generation=?
+                    AND file=? AND line=? AND column_number=? AND category IN ('LOCAL','PARAMETER')""",
+                                  (g, str(path), line, column)):
+                found.append(row)
+    if len(found) != 1:
+        return stop("Selecione o início de uma declaração física única no PRG. Confira expansão e perfil.")
+    decl, = found
+    g, key = decl["generation"], decl["identity"]
+    relative = str(path.relative_to(root))
+    answer.update(unit=relative, generation=g, recipe=members[g]["profile"],
+                  declaration=dict(id=project.token(ns, g, key), name=decl["name"],
+                                   category=decl["category"], owner=decl["owner"]))
+    uses = db.execute("SELECT * FROM reference WHERE generation=? AND identity=? ORDER BY start",
+                      (g, key))
+    sites = [(decl, "declaration")] + [(r, r["access"]) for r in uses]
+    data = path.read_bytes()
+    digest = sha256(data).hexdigest()
+    revision, = db.execute("SELECT revision FROM dependency WHERE generation=? AND file=?",
+                           (g, str(path))).fetchone()
+    if digest != revision:
+        return stop("Arquivo alterado durante a consulta. Atualize o índice.")
+    edits, previous = [], 0
+    for site, role in sorted(sites, key=lambda pair: pair[0]["start"]):
+        a, b = site["start"], site["end"]
+        old = data[a:b]
+        if (site["file"] != str(path) or not previous <= a < b <= len(data)
+                or old.upper() != decl["name"].encode("ascii")
+                or data.count(b"\n", 0, a) + 1 != site["line"]
+                or a - data.rfind(b"\n", 0, a) != site["column_number"]):
+            return stop("Confira origem PP, sobreposição e coluna física em bytes.")
+        edits.append(dict(start=a, end=b, line=site["line"], column=site["column_number"],
+                          before=old.decode("ascii"), after=new, reason=role,
+                          binding=answer["declaration"]["id"]))
+        previous = b
+    if len(edits) > args.limit:
+        return stop("Proposta excede a página. Aumente --limit até 100 ou revise manualmente.")
+    changed = data
+    for edit in reversed(edits):
+        changed = changed[:edit["start"]] + new.encode() + changed[edit["end"]:]
+    try:
+        diff = "".join(unified_diff(data.decode().splitlines(True), changed.decode().splitlines(True),
+                                    "a/" + relative, "b/" + relative))
+    except UnicodeDecodeError:
+        return stop("Confira a codificação. A prévia requer UTF-8.")
+    return dict(answer, decision="review", files=[dict(path=relative, sha256=digest)],
+                intervals="bytes [start,end) zero-based, line/column one-based bytes",
+                rows=edits, observed=len(edits), diff=diff,
+                first_missing="Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+                composition_ms=round(1000 * (perf_counter() - started), 4))

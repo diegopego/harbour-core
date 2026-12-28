@@ -26,6 +26,8 @@ def source_paths(root):
 def classify(parts):
     top, *rest = parts
     parents = set(rest[:-1])
+    if top == "MAPA-HARBOUR":
+        return None, "mapa de documentação"
     if top == "experiments":
         return None, "experimentos"
     if parents & GENERATED or parts in (("include", "hbverbld.h"),):

@@ -21,6 +21,7 @@ from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
+    "rename": "Propor renomeação por posição da declaração, sem escrever",
     "status": "Verificar atualidade, cobertura e recusas",
     "definition": "Consultar uma declaração ou o destino observado de uma ocorrência",
     "references": "Consultar referências locais de uma única declaração",
@@ -121,7 +122,7 @@ def parser():
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references", "path"):
+        if action in ("definition", "references", "path", "rename"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -139,6 +140,8 @@ def parser():
             command.add_argument("--call-depth", type=int, default=4)
             command.add_argument("--depth", type=int, default=32)
             command.add_argument("--edge-budget", type=int, default=10000)
+        if action == "rename":
+            command.add_argument("--to", required=True, help="novo identificador ASCII")
         if action == "dispatch":
             command.add_argument("--evidence", help="SHA256@arquivo de uma sessão confiada")
         if action == "effects":
@@ -464,9 +467,12 @@ def run(args):
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
+        if action == "rename":
+            require(args.at and not (args.offset or args.unit or args.recipe or args.build or args.kind),
+                    "use rename --at arquivo linha coluna --to destino sem filtros")
         if args.at:
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
-        if action in ("definition", "references", "path"):
+        if action in ("definition", "references", "path", "rename"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
         if action == "dispatch":
             require(args.name and not (args.identity or args.unit or args.recipe or args.build),
@@ -495,6 +501,10 @@ def main():
         result = run(args)
         if args.action == "call-graph":
             result = {"schema": "hbci.call-graph", "version": 1, **result}
+        if args.action == "rename":
+            result.update(schema="hbci.rename", version=1)
+            if "decision" not in result:
+                result.update(decision="diagnostic", first_missing="Atualize o perfil e confira a receita e os arquivos.")
         if args.action == "dispatch":
             result = {"schema": "hbci.dispatch", "version": 1, **result}
         if args.action == "effects":
