@@ -6,7 +6,7 @@ area=$(mktemp -d /tmp/hbci-dispatch.XXXXXXXX)
 trap 'rm -rf -- "$area"' EXIT
 export TMPDIR="$area" PYTHONDONTWRITEBYTECODE=1 GIT_OPTIONAL_LOCKS=0
 unset PYTHONOPTIMIZE
-cmp "$lab/SPEC.md" "$root/SPIKE-MAIN.md"
+"$lab/../verify-spec.sh" 66-70-dispatch
 previous="$lab/../61-65-effects"
 "$lab/../verify-spec.sh" 61-65-effects
 cp "$previous/SPEC.md" "$area/changed"

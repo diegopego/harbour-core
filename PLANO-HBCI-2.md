@@ -104,6 +104,8 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 
 ## Ciclo 11 · 71-75-refactor
 
+Revisão aprovada em SPIKE-MAIN.md. Exigir proposta versionada inteira, vínculo físico por declaração e perfil, diff, hashes e revalidação dos bytes e relações. Recusar incerteza com o primeiro elo ausente. Restringir escrita e reversão a fixtures privadas.
+
 71. Gere proposta de rename local por vínculo físico comprovado. Gabarito cColorNorm em Alert, preservando hb_Alert, comentários, strings e homônimos. Confira posições em bytes. Exija que a seleção da declaração não dependa do nome isolado. Compare IDs e vínculos após recompilar. Verifique colunas em bytes antes de aplicar.
 72. Detecte colisão de nomes, captura e alteração de escopo. Recuse origens compostas não editáveis e perfis ausentes. Nenhuma substituição global. Inclua variável capturada por bloco e alteração de sombreamento em perfil alternativo. Uma referência dinâmica indeterminada deve impedir recomendação irrestrita.
 73. Experimente função STATIC com chamadas e referências. Exija lista de arquivos, hash anterior, alterações previstas e justificativa por ocorrência. Teste arquivo alterado depois da proposta. Inclua uma referência tomada e nunca chamada. Uma proposta deve preservar a referência mesmo quando o grafo de chamadas não apresenta invocação.
@@ -111,6 +113,8 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 75. Aplique somente em fixtures descartáveis. Recompile, reindexe, compare relações normalizadas e comportamento observado. Injete falha e verifique reversão byte a byte. Entregue prévia revisável para código real. Compare o custo completo de editar, validar e consultar. Não promova teste de comportamento finito a demonstração geral de equivalência. Entregue um caso aplicável e um recusado.
 
 ## Ciclo 12 · 76-80-diagnostics
+
+Reservar apresentação hierárquica e diagnósticos de ambiguidades das propostas, preservando alternativas e o primeiro vínculo ausente.
 
 76. Classifique dependência dinâmica, falta de instrumentação, perfil incompleto e conflito. O diagnóstico deve indicar origem e ação possível. Evite culpar o programa por limitação do analisador. Separe efeito dinâmico genuíno de um opcode ainda não suportado. Use a mesma fonte em dois perfis para distinguir falha de receita.
 77. Implemente auditoria externa opcional com IDs estáveis por regra e ocorrência. Verifique mudança apenas de linha e duas ocorrências iguais. Se identificadores de análise mudarem entre gerações, use evidência de correspondência e sinalize ambiguidade. Não aceite por simples contagem.
@@ -120,6 +124,8 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 
 ## Ciclo 13 · 81-85-trust
 
+Reservar fronteiras de confiança explícitas para provedores, consumidores e receitas das propostas.
+
 81. Prototipe autorização por PRG físico usando manifesto externo. Tente propagação por .ch, macro e cliente. Nenhuma concessão implícita. Garanta que autorização não atravessa includes, macros, nome alternativo do arquivo ou dependência. Escopo inicial por arquivo e por capacidade sempre que justificável.
 82. Encapsule acesso dinâmico a campo e criação de HRB. Registre identidade do provedor, assinatura explícita e premissas. Recuse fronteira sem interface suficiente. Associe a promessa ao provedor efetivo e versão. Troque a biblioteca mantendo o nome e exija revalidação. Notifique efeitos externos desconhecidos.
 83. Diferencie garantia comprovada, checada em execução e assumida. Valide entrada inválida e declaração falsa deliberada. Rastreie confiança transitiva sem conceder autorização ao cliente. Compare conversão verificada com asserção assumida. Mostre na consulta do consumidor a cadeia de premissas até arquivo e declaração.
@@ -128,6 +134,8 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 
 ## Ciclo 14 · 86-90-explicit-types
 
+Reservar tipos explícitos opcionais de Diego, sem inferir assinaturas.
+
 86. Inventarie mecanismos existentes do Harbour, flags e declarações reconhecidas pelo compilador. Construa matriz de comportamento atual antes de propor extensões. Inclua PRGs tradicionais cujos nomes coincidam com sugestões de palavras-chave. Documente o que a implementação oficial já cobre e o que seria extensão.
 87. Vincule tipos explicitamente declarados a parâmetros, retornos, locais e membros. Ausência de declaração permanece ausência. Teste homônimos e mudanças de assinatura. Mantenha o modo tradicional como padrão. Sem modo tipado, o corpo ou o valor observado não preenche uma assinatura ausente.
 88. Verifique atribuições, expressões, chamadas, NIL, omissões e retornos por ramo conforme regras aprovadas. Onde faltar decisão, documente alternativas sem inventar semântica. Distinga argumentos omitidos e NIL no nível que ainda os preserva. Não deduza omissão a partir de PUSHNIL isolado.
@@ -135,6 +143,8 @@ Entregue relatório com cinco linhas de aceite, decisão técnica, limitações,
 90. Refaça Main/MyFunc/MyFunc1 com interfaces declaradas. Mude o retorno da folha para string e localize a primeira violação sem reescrever contratos. Compare perfis mistos e execução legada. Exija relatório de paridade desligado e impacto por perfil ligado. Verifique também chamadas em PRGs distintos e origem das violações no PP.
 
 ## Ciclo 15 · 91-95-contracts
+
+Reservar contratos explícitos opcionais de Diego, sem inferir assinaturas.
 
 91. Investigue pré-condições explícitas nos limites de chamada. Teste argumento inválido, efeito colateral e avaliação única. Preserve ordem de avaliação e contagem de chamadas. Isole falha de contrato de erro ordinário do corpo.
 92. Modele pós-condições para retorno normal, múltiplos retornos, erro e estado anterior. Diferencie verificação executada e prova estática. Teste retorno antecipado, alteração de argumento e estado anterior compartilhado. Documente as garantias possíveis quando a função interrompe a execução.
