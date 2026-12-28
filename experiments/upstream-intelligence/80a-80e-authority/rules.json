@@ -1,0 +1,268 @@
+{
+  "M01": {
+    "owner": "diagnostics",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/include/hbpcode.h#L63",
+    "before": "diagnostics.MACROS números fixos",
+    "consumers": [
+      "boundaries",
+      "audit.collect",
+      "rename.preview",
+      "policy.evaluate"
+    ],
+    "risk": "renumeração",
+    "test": "dynamic",
+    "replacement_and_exit": "nome oficial gerado e ausência explícita de semântica",
+    "after": "retirado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "S01": {
+    "owner": "frontend",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/vm/hvm.c#L1772",
+    "before": "observer.up56_instructions switch operandos",
+    "consumers": [
+      "transport.decode",
+      "value_flow.summarize",
+      "diagnostics.boundaries"
+    ],
+    "risk": "tamanho confundido com efeito",
+    "test": "operand",
+    "replacement_and_exit": "somente tamanho oficial e identificação, exigir transferência da VM",
+    "after": "isolado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "S02": {
+    "owner": "fluxo",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/vm/hvm.c#L1789",
+    "before": "value_flow.summarize/value_query pilha e formais",
+    "consumers": [
+      "effects.local_summary",
+      "value-flow",
+      "effects"
+    ],
+    "risk": "joins e variádicos",
+    "test": "56-60-values",
+    "replacement_and_exit": "transferências oficiais e paridade por caminho",
+    "after": "bloqueado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "S03": {
+    "owner": "efeitos",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/hbdead.c#L155",
+    "before": "effects.branch_paths/local_summary saltos e prefixos",
+    "consumers": [
+      "project_effects",
+      "effects"
+    ],
+    "risk": "certeza falsa",
+    "test": "61-65-effects",
+    "replacement_and_exit": "sucessores oficiais e efeitos comprovados",
+    "after": "bloqueado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "S04": {
+    "owner": "8B",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/vm/hvm.c#L1772",
+    "before": "native.c function_facts pilha linear",
+    "consumers": [
+      "facts.calls",
+      "facts.reaching",
+      "benchmark"
+    ],
+    "risk": "ramos ignorados",
+    "test": "bench",
+    "replacement_and_exit": "remover interpretação antes de integrar B",
+    "after": "isolado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "C01": {
+    "owner": "classes",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/include/hbclass.ch",
+    "before": "observer.class_operands/up19_message posições e seletores",
+    "consumers": [
+      "project.class_rows",
+      "message_rows",
+      "dispatch.query",
+      "classes"
+    ],
+    "risk": "método associado por convenção",
+    "test": "Child/Super",
+    "replacement_and_exit": "registro observado ligado ao produto",
+    "after": "isolado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "C02": {
+    "owner": "despacho",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/vm/classes.c",
+    "before": "dispatch.query nome do provedor e candidatos",
+    "consumers": [
+      "dispatch",
+      "client.prg"
+    ],
+    "risk": "receptor confundido com corpo",
+    "test": "66-70-dispatch",
+    "replacement_and_exit": "hb_objGetMethod com sessão e artefato",
+    "after": "bloqueado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "N01": {
+    "owner": "audit",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/pp/ppcore.c#L6240",
+    "before": "cli.run policy.evaluate isidentifier, audit.collect upper",
+    "consumers": [
+      "audit",
+      "policy.evaluate"
+    ],
+    "risk": "falsa ausência",
+    "test": "grafias",
+    "replacement_and_exit": "PP oficial e seletor opaco com lacuna se ausente",
+    "after": "retirado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "N02": {
+    "owner": "transporte",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/complex.c#L233",
+    "before": "transport.decode location/argument_location upper",
+    "consumers": [
+      "invocation",
+      "declaration",
+      "query",
+      "call_graph"
+    ],
+    "risk": "vínculo por grafia independente",
+    "test": "Alert ADir",
+    "replacement_and_exit": "reusar PP para comparação, manter decisão nativa",
+    "after": "retirado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "N03": {
+    "owner": "refatoração",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/hbmain.c",
+    "before": "rename.preview isidentifier, upper, colisão global",
+    "consumers": [
+      "rename",
+      "client.prg"
+    ],
+    "risk": "captura ou recusa falsa",
+    "test": "71-75-refactor",
+    "replacement_and_exit": "recompilação e vínculos por perfil antes de propor",
+    "after": "bloqueado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "V01": {
+    "owner": "escopos",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/include/hbcomp.h#L75",
+    "before": "transport.decode e queries.variable_rows códigos fixos",
+    "consumers": [
+      "references",
+      "variables",
+      "fields"
+    ],
+    "risk": "mudança de constantes",
+    "test": "capturas",
+    "replacement_and_exit": "constantes oficiais ou lacuna",
+    "after": "retirado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "V02": {
+    "owner": "aliases",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/vm/hvm.c#L2533",
+    "before": "observer.up34_alias_opcode categorias por opcode",
+    "consumers": [
+      "fields",
+      "variables",
+      "audit.collect"
+    ],
+    "risk": "76 omitido",
+    "test": "61-65-effects",
+    "replacement_and_exit": "exigir resolução no emissor",
+    "after": "isolado",
+    "until": "80E",
+    "class": "duplication"
+  },
+  "I01": {
+    "owner": "cliente",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/include/hbvmpub.h",
+    "before": "limite 31, UTF-8, paginação, aridade PRG",
+    "consumers": [
+      "rename",
+      "client.prg"
+    ],
+    "risk": "confundir limite com gramática",
+    "test": "cliente",
+    "replacement_and_exit": "manter como restrição de interface",
+    "after": "derivado legítimo",
+    "until": null,
+    "class": "interface"
+  },
+  "O01": {
+    "owner": "frontend",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/hbmain.c",
+    "before": "up17_resolved up18_selected IDs e ponteiros",
+    "consumers": [
+      "transport.decode",
+      "generation",
+      "invocation",
+      "audit"
+    ],
+    "risk": "perda de origem",
+    "test": "LEN",
+    "replacement_and_exit": "preservar revisão e vínculo",
+    "after": "derivado legítimo",
+    "until": null,
+    "class": "observation"
+  },
+  "D01": {
+    "owner": "consulta",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/hbmain.c",
+    "before": "project.relation_rows call_graph.graph_query junção e alcance",
+    "consumers": [
+      "call-graph",
+      "callers"
+    ],
+    "risk": "candidato promovido",
+    "test": "51-55-calls",
+    "replacement_and_exit": "manter hipótese até prova de link",
+    "after": "derivado legítimo",
+    "until": null,
+    "class": "derivation"
+  },
+  "D02": {
+    "owner": "política",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/hbmain.c",
+    "before": "migration.compare hash e correspondência",
+    "consumers": [
+      "policy.evaluate"
+    ],
+    "risk": "recriação da linha",
+    "test": "CH",
+    "replacement_and_exit": "exigir revisão em ambiguidade",
+    "after": "derivado legítimo",
+    "until": null,
+    "class": "derivation"
+  },
+  "U01": {
+    "owner": "build",
+    "official": "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/src/compiler/genc.c",
+    "before": "native.table bridge.investigate layout de produto",
+    "consumers": [
+      "link"
+    ],
+    "risk": "dependência de ABI",
+    "test": "gc0–gc3",
+    "replacement_and_exit": "limitar ao layout medido, revisar antes de expandir",
+    "after": "bloqueado para expansão",
+    "until": null,
+    "class": "unknown"
+  }
+}
