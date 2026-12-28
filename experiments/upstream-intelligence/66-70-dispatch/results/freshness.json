@@ -1,0 +1,319 @@
+{
+  "unchecked": {
+    "same_effect": {
+      "status": 0,
+      "old_product": true
+    },
+    "changed_effect": {
+      "status": 0,
+      "old_product": true
+    },
+    "incompatible": "artifact does not belong to receipt",
+    "removal": {
+      "status": 0,
+      "old_product": true
+    }
+  },
+  "callers": [
+    "9b4a5c6a83e577d71d3e3a8b3bd71817ab60a54f055926220d1d7cad95b4b6f3",
+    "cd4496b54bfcc0c89a38996a7481a8f28b79f23317674809f24b0bd1b6342acd"
+  ],
+  "runs": {
+    "cold": {
+      "provider": "leaf",
+      "effects": [],
+      "build": "d2cbb95bb5f3338ff0c9cbae96a74b3df2bbeec8abca8025a7637bc5e76073d1",
+      "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 23.151,
+      "build_ms": 308.743,
+      "compiled": [
+        "main",
+        "middle",
+        "leaf",
+        "independent"
+      ],
+      "clean_equal": true,
+      "recipe": "b44b7efb7b24b75504487adc26023f78a34ef805fc7f0d792f1112eae017ee33",
+      "clean_ms": 307.747,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 1,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 0
+      },
+      "session": {
+        "session": "34841bb9ce30455c9c14964b74c883c2",
+        "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+        "observed": [
+          "22"
+        ]
+      }
+    },
+    "warm": {
+      "provider": "leaf",
+      "effects": [],
+      "build": "d2cbb95bb5f3338ff0c9cbae96a74b3df2bbeec8abca8025a7637bc5e76073d1",
+      "product": "ac29c5e8cb5df9d9381a6e886342bc2d4a04831980f51b25ec2563c895395e2f",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 20.863,
+      "build_ms": 3.954,
+      "compiled": [],
+      "clean_equal": true,
+      "recipe": "b44b7efb7b24b75504487adc26023f78a34ef805fc7f0d792f1112eae017ee33",
+      "clean_ms": 307.377,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 1,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 3
+      }
+    },
+    "same_effect": {
+      "provider": "leaf",
+      "effects": [],
+      "build": "b5fc719e98488e1585890a7497185f945f49ddf074bd8e04639d6d431a8a2936",
+      "product": "a0f483f01b1bbf065cb9b0342f65671c61c692023c59eaec8499ffb4db8e084b",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 20.269,
+      "build_ms": 260.982,
+      "compiled": [
+        "leaf"
+      ],
+      "clean_equal": true,
+      "recipe": "b44b7efb7b24b75504487adc26023f78a34ef805fc7f0d792f1112eae017ee33",
+      "clean_ms": 304.175,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 3,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 2
+      },
+      "session": {
+        "session": "e08a87e780a340a9bf3814eb780425cc",
+        "product": "a0f483f01b1bbf065cb9b0342f65671c61c692023c59eaec8499ffb4db8e084b",
+        "observed": [
+          "23"
+        ]
+      }
+    },
+    "changed_effect": {
+      "provider": "leaf",
+      "effects": [
+        {
+          "kind": "possible_static_write",
+          "offset": 11,
+          "slot": 1,
+          "line": 3
+        }
+      ],
+      "build": "22fcbb806f86c1c46af4aa6d6f77ce1cddb51b0b7f1dce865b2007619e63b41d",
+      "product": "ae9e88aefa6de5ff9cdbd38ecd2c8cf0ad42449c46b64d4ee7ec9c520ae3b01a",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 19.675,
+      "build_ms": 257.202,
+      "compiled": [
+        "leaf"
+      ],
+      "clean_equal": true,
+      "recipe": "b44b7efb7b24b75504487adc26023f78a34ef805fc7f0d792f1112eae017ee33",
+      "clean_ms": 316.0,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 4,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 2
+      },
+      "session": {
+        "session": "04d093225d014c4e9bbd7a3a25774947",
+        "product": "ae9e88aefa6de5ff9cdbd38ecd2c8cf0ad42449c46b64d4ee7ec9c520ae3b01a",
+        "observed": [
+          "24"
+        ]
+      }
+    },
+    "transitive": {
+      "provider": "leaf",
+      "effects": [
+        {
+          "kind": "possible_static_write",
+          "offset": 11,
+          "slot": 1,
+          "line": 3
+        }
+      ],
+      "build": "1f075d51632d6a341b8f334a062c20a231530ef69d3472ac15dedc371f526181",
+      "product": "b10403bcc7ad3b313009dab285f9bce98cdb85a1fd2b72e3fdc915fd2b425207",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 20.114,
+      "build_ms": 307.345,
+      "compiled": [
+        "main",
+        "middle",
+        "leaf",
+        "independent"
+      ],
+      "clean_equal": true,
+      "recipe": "0cd51ec559d037ea5a5aeadd52b00cbca91dd335ef3ede86ceab8fb6d60cd11a",
+      "clean_ms": 299.853,
+      "differential": {
+        "profile": "standard-leaf",
+        "snapshot": 5,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 3
+      }
+    },
+    "profile": {
+      "provider": "leaf",
+      "effects": [
+        {
+          "kind": "possible_static_write",
+          "offset": 11,
+          "slot": 1,
+          "line": 3
+        }
+      ],
+      "build": "518f71531923a1f751fa4d3381d76aa9f1cb3b632d076ad3e15ba36f0d615fb2",
+      "product": "1972477328125c2c4b1d72fe9b2183b13535babd88a363772cbc611aee60d8af",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 21.359,
+      "build_ms": 314.892,
+      "compiled": [
+        "main",
+        "middle",
+        "leaf",
+        "independent"
+      ],
+      "clean_equal": true,
+      "recipe": "a33b953093e17cfe7546c213e2c4ba6cb929767c234ea572e02d56cb4daa52e2",
+      "clean_ms": 322.961,
+      "differential": {
+        "profile": "alternate-leaf",
+        "snapshot": 6,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 1,
+        "reused": 0
+      }
+    },
+    "removed": {
+      "current": false,
+      "first_missing": "HB_FUN_MYFUNC1",
+      "clean_failure": true,
+      "historical": "518f71531923a1f751fa4d3381d76aa9f1cb3b632d076ad3e15ba36f0d615fb2"
+    },
+    "replacement": {
+      "provider": "alternate",
+      "effects": [],
+      "build": "2aa58ea89bab44abf49839365a0eeb34ff87ef79eb8312bfcaa5d76f3e52d022",
+      "product": "b71660c4de16c8115dc86d68fd729a92f774b0d4d4fbc169ef2a041b8d41a098",
+      "coverage": "direct_POPSTATIC_only",
+      "verify_compose_ms": 40.96,
+      "build_ms": 564.035,
+      "compiled": [
+        "main",
+        "middle",
+        "alternate",
+        "independent"
+      ],
+      "clean_equal": true,
+      "recipe": "bf3cd0c7e008fa32c3d8e232ac36cd233e55b08494539c410e3fc2b1d49eef8b",
+      "clean_ms": 499.825,
+      "differential": {
+        "profile": "alternate-alternate",
+        "snapshot": 7,
+        "conditional_calls": [
+          [
+            "MAIN",
+            "MYFUNC",
+            17
+          ],
+          [
+            "MYFUNC",
+            "MYFUNC1",
+            11
+          ]
+        ],
+        "conditional_writes": 0,
+        "reused": 2
+      },
+      "session": {
+        "session": "d00d8b50090a4e9189ee6a4284d98295",
+        "product": "b71660c4de16c8115dc86d68fd729a92f774b0d4d4fbc169ef2a041b8d41a098",
+        "observed": [
+          "25"
+        ]
+      }
+    }
+  }
+}

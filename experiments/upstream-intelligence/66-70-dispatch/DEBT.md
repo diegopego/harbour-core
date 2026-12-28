@@ -1,0 +1,11 @@
+# Dívida após 70
+
+| Prioridade | Evidência e lacuna | Próximo controle antes de ampliar |
+|---|---|---|
+| Alta | Dois SEND da mesma linha têm offsets distintos. A fornece duas colunas, mas não prova a bijeção nesse produto. INLINE compartilha avaliador. Expressões otimizadas podem perder origem | Levar ID de emissão até instrução final e bloco, inclusive fusão, remoção e múltiplos PRGs. Recusar edição ambígua |
+| Alta | O hook ST liga três callbacks ao receptor e corpo. O ponteiro é válido enquanto as instâncias rastreadas permanecem vivas. Não identifica a célula destacada compartilhada em geral | Testar coleta, reuso de endereços, closures irmãs e invocação tardia. Para MT, sequenciar por thread e sessão com perdas detectáveis antes de aceitar dados |
+| Alta | A testemunha ELF cobre dois slots do PIE GNU no coordenador. A CLI confia no produtor explicitamente indicado. Outros provedores entre unidades continuam candidatos | Vincular aquisição à receita efetiva e ao artefato com inventário fechado de dependências, archives e ferramentas. Testar ABI, LTO, DLL, troca de ordem e código sem fonte |
+| Alta | Nome HRB residual sem função e perda de disponibilidade após OVERLOAD. Só ordem de descarga inversa à de carga | Verificar outras ordens, módulos com referências mútuas, parâmetros e modos lazy antes de atribuir restauração ou vida útil |
+| Alta | DO, omissões, cardinalidade variádica e operações 76 e 104 continuam parciais. O caminho observado de N não resolve alias de heap, ARRAYPUSHREF, área e macros | Diferencial por opcode e modo, junções e retorno normal, sobrecarga e dois destinos possíveis. Não inferir pureza |
+| Média | Resumos locais de 9 permanecem opcionais. A nova consulta reconstrói candidatos, carrega proveniência e percorre eventos a cada processo. Contextos e recursão limitados continuam explícitos | Medir recomposição por dependência e retenção em projeto maior. Repetir lote com perguntas heterogêneas, invalidação e erros antes de persistir ou oferecer serviço |
+| Média | Projeto real hbformat, controles reservados e três interfaces roteirizadas. Sem descoberta por sessão independente | Executar DISCOVERY.md separadamente, registrar descoberta e conferir gabarito após resposta |
