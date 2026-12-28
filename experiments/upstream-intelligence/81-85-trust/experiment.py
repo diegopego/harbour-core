@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import resource
 import shutil
 import subprocess
 import sys
@@ -38,10 +39,12 @@ def ask(label, expected, overrides=None, config=None, client=False):
     row = json.loads(raw)
     assert row["granted"] is expected and row["certified"] is False, (label, row)
     if client:
-        actual, _ = run([*sandbox, area / "client", *args])
+        actual, client_elapsed = run([*sandbox, area / "client", *args])
         assert actual == raw, (actual, raw)
     records[label] = row
     costs[label] = {"process_ms": round(elapsed, 3), "bytes": len(raw)}
+    if client:
+        costs[label]["client_sandbox_ms"] = round(client_elapsed, 3)
     return row
 
 
@@ -69,19 +72,41 @@ ask("header", False, {"unit": "fixtures/shared.ch", "origin": "include"})
 ask("macro", False, {"origin": "macro"})
 ask("client", False, {"unit": "fixtures/consumer.prg", "consumer": "consumer"})
 ask("absent-origin", False, {"origin": None})
-ask("profile", False, {"profile": "other"})
+profile = ask("profile", False, {"profile": "other", "changed": "profile-direct-v1"})
+assert profile["impact"]["direct"] == ["grant-81"]
+assert "consumer" in profile["impact"]["documented"]
 ask("recipe", False, {"recipe": "other"})
 ask("duplicate", False, config={**manifest, "grants": manifest["grants"] * 2})
 ask("off", False, config={**manifest, "enabled": False})
-ask("missing-interface", True, {"claim": "absent"})
+missing_interface = ask("missing-interface", True, {"claim": "absent"})
+assert missing_interface["boundary_review"] == "refused"
+inventory = ask("inventory", True, {"inventory": True})
+assert len(inventory["inventory"]["grants"]) == 1
 
 header = fixtures / "shared.ch"
 before = header.read_bytes()
+edited_at = perf_counter_ns()
 header.write_bytes(before + b"\n")
-ask("header-edit", False, {"changed": "shared-header"})
+edited = ask("header-edit", False, {"changed": "shared-header"})
+costs["header-edit"]["edit_through_reply_ms"] = round((perf_counter_ns() - edited_at) / 1e6, 3)
+assert "consumer" in edited["impact"]["documented"]
+assert edited["impact"]["candidates"]
+assert edited["impact"]["unknown"]
 header.write_bytes(before)
-ask("revoked", False, {"changed": "D-field-1"}, {**manifest, "grants": []})
-ask("restored", True)
+revoked = ask("revoked", False, {"changed": "grant-81"}, {**manifest, "grants": []})
+assert revoked["impact"]["direct"] == ["D-field-1", "D-hrb-1"]
+assert revoked["impact"]["documented"] == ["D-field-1", "D-hrb-1", "consumer"]
+for i in range(3):
+    assert ask(f"restored-{i + 1}", True)["reason"] == records["accepted"]["reason"]
+
+# Exercise a cycle and a deep declared chain without recursion or inferred edges.
+graph_config = copy.deepcopy(manifest)
+graph = graph_config["records"]
+for i in range(128):
+    graph[f"control-{i}"] = {"status": "declared", "depends_on": [f"control-{(i + 1) % 128}"]}
+control = ask("cycle-depth", False, {"unit": "fixtures/consumer.prg", "consumer": "control-0"}, graph_config)
+assert [row["id"] for row in control.pop("chain")] == [f"control-{i}" for i in range(128)]
+control["verified_distinct_nodes"] = 128
 
 if mode == "all":
     sandbox = [
@@ -162,11 +187,11 @@ if mode == "all":
     review["claims"] = {"D-field-1": {**claim, "artifact_sha256": products["v1"]["libboundary.a"]}}
     for version, expected in (("v1", "matches-reviewed-artifact"), ("v2", "revalidation-required")):
         row = ask(version + "-binding", True, {"claim": "D-field-1",
-                  "product": f"{version}/libboundary.a"}, review)
+                  "product": f"{version}/libboundary.a", "changed": "provider-product"}, review)
         assert row["provider"] == expected
     review["claims"]["D-field-1"].pop("artifact_sha256")
     row = ask("unproven-provider", True, {"claim": "D-field-1"}, review)
-    assert row["provider"] == "effective-provider-unproven"
+    assert row["provider"] == "effective-provider-unproven" and row["boundary_review"] == "refused"
     records["evidence"] = {
         "demonstrated_in_scope": "archive member named by the linker for HB_FUN_READBOUNDARY",
         "checked_at_runtime": ["checked_valid", "checked_invalid", "missing_field"],
@@ -190,4 +215,10 @@ if mode == "all":
     ask("consumer-observed-chain", False, {"unit": "fixtures/consumer.prg",
         "consumer": "consumer"}, review, client=True)
 
-print(json.dumps({"controls": records, "costs": costs}, indent=2, ensure_ascii=False))
+footprint = {
+    "children_peak_rss_kib": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+    "scratch_regular_file_bytes": sum(path.stat().st_size for path in area.rglob("*")
+                                      if not path.is_symlink() and path.is_file()),
+}
+print(json.dumps({"controls": records, "costs": costs, "footprint": footprint},
+                 indent=2, ensure_ascii=False))

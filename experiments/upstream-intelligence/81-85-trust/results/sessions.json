@@ -96,7 +96,8 @@
           "actor": "autor da fixture",
           "depends_on": [
             "provider-product",
-            "shared-header"
+            "shared-header",
+            "grant-81"
           ],
           "effects": "unknown",
           "file": "fixtures/provider.prg",
@@ -113,6 +114,20 @@
           "file": "fixtures/shared.ch",
           "id": "shared-header",
           "status": "documented-input"
+        },
+        {
+          "depends_on": [
+            "profile-direct-v1",
+            "shared-header"
+          ],
+          "file": "manifest.json",
+          "id": "grant-81",
+          "status": "declared-permission"
+        },
+        {
+          "file": "fixtures/recipe.json",
+          "id": "profile-direct-v1",
+          "status": "declared-profile"
         },
         {
           "actor": "autor da fixture",
@@ -132,7 +147,8 @@
         {
           "actor": "autor da fixture",
           "depends_on": [
-            "provider-product"
+            "provider-product",
+            "grant-81"
           ],
           "effects": "unknown",
           "file": "fixtures/provider.prg",
@@ -154,6 +170,19 @@
     "profile": {
       "certified": false,
       "granted": false,
+      "impact": {
+        "candidates": [],
+        "direct": [
+          "grant-81"
+        ],
+        "documented": [
+          "D-field-1",
+          "D-hrb-1",
+          "consumer",
+          "grant-81"
+        ],
+        "unknown": "dependências não declaradas ou sem evidência oficial"
+      },
       "reason": "no-grant",
       "schema": "hbci.trust/1"
     },
@@ -177,10 +206,97 @@
       "schema": "hbci.trust/1"
     },
     "missing-interface": {
+      "boundary_review": "refused",
       "certified": false,
       "effects": "unknown",
       "granted": true,
       "provider": "interface-insufficient",
+      "reason": "granted",
+      "schema": "hbci.trust/1"
+    },
+    "inventory": {
+      "certified": false,
+      "granted": true,
+      "inventory": {
+        "enabled": true,
+        "grants": [
+          {
+            "actor": "autor da fixture",
+            "capability": "record-boundary",
+            "declaration": "D-field-1",
+            "profile": "linux-gcc-fixture",
+            "recipe": "direct-v1",
+            "unit": "fixtures/provider.prg"
+          }
+        ],
+        "records": {
+          "D-field-1": {
+            "actor": "autor da fixture",
+            "depends_on": [
+              "provider-product",
+              "shared-header",
+              "grant-81"
+            ],
+            "effects": "unknown",
+            "file": "fixtures/provider.prg",
+            "signature": "ReadBoundary(cField) -> valor ou NIL",
+            "status": "assumed"
+          },
+          "D-hrb-1": {
+            "actor": "autor da fixture",
+            "depends_on": [
+              "provider-product",
+              "grant-81"
+            ],
+            "effects": "unknown",
+            "file": "fixtures/provider.prg",
+            "signature": "MakeBoundary() -> bytes HRB ou NIL",
+            "status": "assumed"
+          },
+          "D-number-1": {
+            "actor": "autor da fixture",
+            "depends_on": [
+              "session-observation"
+            ],
+            "file": "fixtures/session.prg",
+            "signature": "AssumedNumber(xValue) -> numeric",
+            "status": "assumed"
+          },
+          "consumer": {
+            "depends_on": [
+              "D-field-1",
+              "D-number-1",
+              "D-hrb-1"
+            ],
+            "file": "fixtures/consumer.prg",
+            "status": "documented-dependency"
+          },
+          "grant-81": {
+            "depends_on": [
+              "profile-direct-v1",
+              "shared-header"
+            ],
+            "file": "manifest.json",
+            "status": "declared-permission"
+          },
+          "profile-direct-v1": {
+            "file": "fixtures/recipe.json",
+            "status": "declared-profile"
+          },
+          "provider-product": {
+            "first_missing": "vínculo geral com o provedor efetivo",
+            "status": "unknown"
+          },
+          "session-observation": {
+            "first_missing": "sessão qualificada",
+            "status": "unknown"
+          },
+          "shared-header": {
+            "file": "fixtures/shared.ch",
+            "status": "documented-input"
+          }
+        }
+      },
       "reason": "granted",
       "schema": "hbci.trust/1"
     },
@@ -192,11 +308,14 @@
           "consumidores indiretos do CH"
         ],
         "direct": [
-          "D-field-1"
+          "D-field-1",
+          "grant-81"
         ],
         "documented": [
           "D-field-1",
-          "consumer"
+          "D-hrb-1",
+          "consumer",
+          "grant-81"
         ],
         "unknown": "dependências não declaradas ou sem evidência oficial"
       },
@@ -209,9 +328,12 @@
       "impact": {
         "candidates": [],
         "direct": [
-          "consumer"
+          "D-field-1",
+          "D-hrb-1"
         ],
         "documented": [
+          "D-field-1",
+          "D-hrb-1",
           "consumer"
         ],
         "unknown": "dependências não declaradas ou sem evidência oficial"
@@ -219,11 +341,30 @@
       "reason": "no-grant",
       "schema": "hbci.trust/1"
     },
-    "restored": {
+    "restored-1": {
       "certified": false,
       "granted": true,
       "reason": "granted",
       "schema": "hbci.trust/1"
+    },
+    "restored-2": {
+      "certified": false,
+      "granted": true,
+      "reason": "granted",
+      "schema": "hbci.trust/1"
+    },
+    "restored-3": {
+      "certified": false,
+      "granted": true,
+      "reason": "granted",
+      "schema": "hbci.trust/1"
+    },
+    "cycle-depth": {
+      "certified": false,
+      "granted": false,
+      "reason": "no-grant",
+      "schema": "hbci.trust/1",
+      "verified_distinct_nodes": 128
     },
     "accepted-client": {
       "certified": false,
@@ -242,22 +383,55 @@
       "profile": "linux-gcc-fixture"
     },
     "v1-binding": {
+      "boundary_review": "artifact-match-only",
       "certified": false,
       "effects": "unknown",
       "granted": true,
+      "impact": {
+        "candidates": [
+          "outros chamadores do símbolo"
+        ],
+        "direct": [
+          "D-field-1",
+          "D-hrb-1"
+        ],
+        "documented": [
+          "D-field-1",
+          "D-hrb-1",
+          "consumer"
+        ],
+        "unknown": "dependências não declaradas ou sem evidência oficial"
+      },
       "provider": "matches-reviewed-artifact",
       "reason": "granted",
       "schema": "hbci.trust/1"
     },
     "v2-binding": {
+      "boundary_review": "refused",
       "certified": false,
       "effects": "unknown",
       "granted": true,
+      "impact": {
+        "candidates": [
+          "outros chamadores do símbolo"
+        ],
+        "direct": [
+          "D-field-1",
+          "D-hrb-1"
+        ],
+        "documented": [
+          "D-field-1",
+          "D-hrb-1",
+          "consumer"
+        ],
+        "unknown": "dependências não declaradas ou sem evidência oficial"
+      },
       "provider": "revalidation-required",
       "reason": "granted",
       "schema": "hbci.trust/1"
     },
     "unproven-provider": {
+      "boundary_review": "refused",
       "certified": false,
       "effects": "unknown",
       "granted": true,
@@ -327,8 +501,8 @@
       },
       "products": {
         "v1": {
-          "libboundary.a": "e3f75b10cfda3e2af35937b29ac2a75003c55128a657a48def4b508e20061a9a",
-          "session": "7443beb0357d1d753994e8de41013a81d575fe43d28b85717ea07b73671a5d49",
+          "libboundary.a": "3cc9dd764b7f9fdd22c4a83721163eba0b86ec6f31fb56b67f0b733fddb6551b",
+          "session": "4723c85b7112f06aab534aa68cb8594529bf865b2a1977a0ef4598b03785166d",
           "generated.hrb": "fb8a0556a91baf7dc244449a553ac997ee1c8b300d236d0bf699b129768480d2",
           "link_excerpt": [
             "<private>/v1/libboundary.a(provider.o)",
@@ -336,8 +510,8 @@
           ]
         },
         "v2": {
-          "libboundary.a": "b353dccbfd80bc954b61699fc985c07a723150ac6ca051fb9de95b9228d6a4fd",
-          "session": "2b816ab6a46a3cef79f9110e272e7777b744b9c904f84440b1f258186025eeb4",
+          "libboundary.a": "1f444753c85de2635f00746fe27713a5025a65d276b7cd3aceb42340ec11fc9c",
+          "session": "f4615a17c95e78e55f15a8f5b2a9c2739f74817fb873ff8f5e9956122ffaa252",
           "generated.hrb": "fb8a0556a91baf7dc244449a553ac997ee1c8b300d236d0bf699b129768480d2",
           "link_excerpt": [
             "<private>/v2/libboundary.a(provider.o)",
@@ -365,7 +539,8 @@
           "actor": "autor da fixture",
           "depends_on": [
             "provider-product",
-            "shared-header"
+            "shared-header",
+            "grant-81"
           ],
           "effects": "unknown",
           "file": "fixtures/provider.prg",
@@ -382,6 +557,20 @@
           "file": "fixtures/shared.ch",
           "id": "shared-header",
           "status": "documented-input"
+        },
+        {
+          "depends_on": [
+            "profile-direct-v1",
+            "shared-header"
+          ],
+          "file": "manifest.json",
+          "id": "grant-81",
+          "status": "declared-permission"
+        },
+        {
+          "file": "fixtures/recipe.json",
+          "id": "profile-direct-v1",
+          "status": "declared-profile"
         },
         {
           "actor": "autor da fixture",
@@ -405,7 +594,8 @@
         {
           "actor": "autor da fixture",
           "depends_on": [
-            "provider-product"
+            "provider-product",
+            "grant-81"
           ],
           "effects": "unknown",
           "file": "fixtures/provider.prg",
@@ -421,153 +611,177 @@
   },
   "costs": {
     "unbound": {
-      "process_ms": 36.118,
+      "process_ms": 26.997,
       "bytes": 94
     },
     "accepted": {
-      "process_ms": 40.343,
+      "process_ms": 29.196,
       "bytes": 85
     },
     "capability": {
-      "process_ms": 37.148,
+      "process_ms": 30.956,
       "bytes": 87
     },
     "dot": {
-      "process_ms": 38.591,
+      "process_ms": 27.456,
       "bytes": 87
     },
     "parent": {
-      "process_ms": 38.767,
+      "process_ms": 28.838,
       "bytes": 87
     },
     "absolute": {
-      "process_ms": 34.339,
+      "process_ms": 27.056,
       "bytes": 87
     },
     "symlink": {
-      "process_ms": 41.434,
+      "process_ms": 27.346,
       "bytes": 87
     },
     "hardlink-original": {
-      "process_ms": 30.849,
+      "process_ms": 26.591,
       "bytes": 149
     },
     "hardlink-alias": {
-      "process_ms": 31.693,
+      "process_ms": 28.635,
       "bytes": 87
     },
     "copy": {
-      "process_ms": 32.907,
+      "process_ms": 27.114,
       "bytes": 87
     },
     "copy-at-original-path": {
-      "process_ms": 37.173,
+      "process_ms": 26.842,
       "bytes": 100
     },
     "header": {
-      "process_ms": 37.339,
+      "process_ms": 31.04,
       "bytes": 100
     },
     "macro": {
-      "process_ms": 35.945,
+      "process_ms": 27.588,
       "bytes": 100
     },
     "client": {
-      "process_ms": 33.481,
-      "bytes": 1159
+      "process_ms": 28.435,
+      "bytes": 1406
     },
     "absent-origin": {
-      "process_ms": 43.985,
+      "process_ms": 28.282,
       "bytes": 100
     },
     "profile": {
-      "process_ms": 33.176,
-      "bytes": 87
+      "process_ms": 27.175,
+      "bytes": 275
     },
     "recipe": {
-      "process_ms": 32.13,
+      "process_ms": 27.655,
       "bytes": 87
     },
     "duplicate": {
-      "process_ms": 40.018,
+      "process_ms": 27.503,
       "bytes": 143
     },
     "off": {
-      "process_ms": 37.127,
+      "process_ms": 27.773,
       "bytes": 87
     },
     "missing-interface": {
-      "process_ms": 35.489,
-      "bytes": 145
+      "process_ms": 28.26,
+      "bytes": 175
+    },
+    "inventory": {
+      "process_ms": 30.17,
+      "bytes": 1576
     },
     "header-edit": {
-      "process_ms": 35.088,
-      "bytes": 288
+      "process_ms": 26.887,
+      "bytes": 323,
+      "edit_through_reply_ms": 27.098
     },
     "revoked": {
-      "process_ms": 32.735,
-      "bytes": 239
+      "process_ms": 26.854,
+      "bytes": 275
     },
-    "restored": {
-      "process_ms": 33.582,
+    "restored-1": {
+      "process_ms": 28.895,
       "bytes": 85
+    },
+    "restored-2": {
+      "process_ms": 26.671,
+      "bytes": 85
+    },
+    "restored-3": {
+      "process_ms": 26.443,
+      "bytes": 85
+    },
+    "cycle-depth": {
+      "process_ms": 27.977,
+      "bytes": 9606
     },
     "client-build": {
-      "build_ms": 292.771
+      "build_ms": 245.738
     },
     "accepted-client": {
-      "process_ms": 33.704,
-      "bytes": 85
+      "process_ms": 26.739,
+      "bytes": 85,
+      "client_sandbox_ms": 113.454
     },
     "refused-client": {
-      "process_ms": 34.278,
-      "bytes": 100
+      "process_ms": 26.446,
+      "bytes": 100,
+      "client_sandbox_ms": 113.748
     },
     "v1-provider": {
-      "build_ms": 224.842
+      "build_ms": 201.615
     },
     "v1-link": {
-      "build_ms": 309.624
+      "build_ms": 278.106
     },
     "v1-execute": {
-      "process_ms": 12.17,
+      "process_ms": 7.318,
       "bytes": 323
     },
     "v2-provider": {
-      "build_ms": 226.568
+      "build_ms": 200.565
     },
     "v2-link": {
-      "build_ms": 310.552
+      "build_ms": 286.619
     },
     "v2-execute": {
-      "process_ms": 11.924,
+      "process_ms": 9.18,
       "bytes": 323
     },
     "v1-legacy-provider": {
-      "build_ms": 212.294
+      "build_ms": 202.015
     },
     "v1-legacy-link": {
-      "build_ms": 318.336
+      "build_ms": 278.007
     },
     "v1-legacy-execute": {
-      "process_ms": 14.645,
+      "process_ms": 8.775,
       "bytes": 323
     },
     "v1-binding": {
-      "process_ms": 46.75,
-      "bytes": 148
+      "process_ms": 28.717,
+      "bytes": 409
     },
     "v2-binding": {
-      "process_ms": 52.348,
-      "bytes": 144
+      "process_ms": 37.209,
+      "bytes": 393
     },
     "unproven-provider": {
-      "process_ms": 56.074,
-      "bytes": 150
+      "process_ms": 29.202,
+      "bytes": 180
     },
     "consumer-observed-chain": {
-      "process_ms": 61.235,
-      "bytes": 1328
+      "process_ms": 28.349,
+      "bytes": 1575,
+      "client_sandbox_ms": 113.694
     }
+  },
+  "footprint": {
+    "children_peak_rss_kib": 56068,
+    "scratch_regular_file_bytes": 10527361
   }
 }

@@ -33,7 +33,8 @@
       "signature": "ReadBoundary(cField) -> valor ou NIL",
       "depends_on": [
         "provider-product",
-        "shared-header"
+        "shared-header",
+        "grant-81"
       ],
       "effects": "unknown"
     },
@@ -43,7 +44,8 @@
       "file": "fixtures/provider.prg",
       "signature": "MakeBoundary() -> bytes HRB ou NIL",
       "depends_on": [
-        "provider-product"
+        "provider-product",
+        "grant-81"
       ],
       "effects": "unknown"
     },
@@ -67,6 +69,18 @@
     "session-observation": {
       "status": "unknown",
       "first_missing": "sessão qualificada"
+    },
+    "grant-81": {
+      "status": "declared-permission",
+      "file": "manifest.json",
+      "depends_on": [
+        "profile-direct-v1",
+        "shared-header"
+      ]
+    },
+    "profile-direct-v1": {
+      "status": "declared-profile",
+      "file": "fixtures/recipe.json"
     }
   },
   "candidates": {

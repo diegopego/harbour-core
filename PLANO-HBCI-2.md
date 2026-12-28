@@ -148,6 +148,14 @@ Reservar fronteiras de confiança explícitas para provedores, consumidores e re
 84. Teste escape por bloco, @referência, PRIVATE e área de trabalho. Uma declaração de retorno isolada não encerra efeitos desconhecidos. Inclua argumento compartilhado e retorno de bloco que usa estado privado. Diferencie validade da interface e efeito residual desconhecido.
 85. Gere inventário de confiança e impacto ao revogar autorização ou mudar implementação. Avalie pragma nativo opcional somente se o manifesto demonstrar limites. Proteja identificadores e PP legados. Revogue uma permissão e mostre os consumidores atingidos. Se houver proposta de pragma, documente sem congelar sintaxe e sem autorizar alteração do compilador distribuído.
 
+Execução autorizada para 81–85 a partir de 7c75c4d0669c0063ebeee2d5756d9b09aa3df0c4.
+O [relatório do Ciclo 13](experiments/upstream-intelligence/81-85-trust/REPORT.md)
+registra o manifesto externo, resultados por perfil, efeitos residuais e
+reversão por desativação ou revogação da política. A ABI 10 continua
+operacional com as restrições de 12B e 12C. O protótipo fica no laboratório
+externo, sem promoção à distribuição. O encerramento em 85 mantém as
+etapas seguintes reservadas.
+
 ## Ciclo 14 · 86-90-explicit-types
 
 Aceite de cada etapa condicionado a revisão do inventário e consumidores, controle de congelamento e proveniência oficial ou fonte única compartilhada. Nenhuma dependência de réplica independente em qualquer linguagem. Expor lacunas e reservar mudanças no Core à revisão de Diego.

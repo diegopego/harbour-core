@@ -31,7 +31,8 @@ fica limitada aos valores das sessões documentadas.
 | U01 | Mapa GNU ld usado apenas para o membro selecionado na fixture estática. |
 | V01, V02 | FieldPos e FieldGet selecionam em execução usando o RDD DBFNTX. A área e o campo de outras execuções continuam desconhecidos. |
 
-O delta de freeze.json é aditivo, exclusivamente sob 81-85-trust.
-Os 17 registros, consumidores, expirações e hashes anteriores foram
+O delta de freeze.json inclui os arquivos novos sob 81-85-trust e o
+hash do registro histórico após acrescentar o SHA da SPEC de 12C.
+Os 17 registros, consumidores, expirações e demais hashes anteriores foram
 preservados. O lançador compara novamente a ABI 10, fontes e laboratórios
 contra 12C. A trava existente mantém os sete controles negativos.

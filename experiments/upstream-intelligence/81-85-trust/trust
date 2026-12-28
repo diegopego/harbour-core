@@ -140,6 +140,13 @@ def main():
         if args.query is None:
             parser.error("query is required")
         query = json.loads(args.query.read_text(), object_pairs_hook=unique_object)
+        if query.get("inventory") is True:
+            answer["inventory"] = {
+                "enabled": manifest["enabled"],
+                "grants": [{key: grant[key] for key in (*KEY, "actor", "declaration")}
+                           for grant in grants.values()],
+                "records": manifest.get("records", {}),
+            }
         if query.get("consumer"):
             answer["chain"] = chain(query["consumer"], manifest.get("records", {}))
         if "changed" in query:
@@ -148,6 +155,10 @@ def main():
         if "claim" in query:
             answer["provider"] = provider(root, manifest.get("claims", {}).get(query["claim"]),
                                           query.get("product"))
+            answer["boundary_review"] = (
+                "artifact-match-only" if answer["provider"] == "matches-reviewed-artifact"
+                else "refused"
+            )
             answer["effects"] = "unknown"
         reason = decide(root, manifest, grants, query)
         answer.update(reason=reason, granted=reason == "granted")
