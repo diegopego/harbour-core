@@ -71,3 +71,9 @@ usam o mesmo programa de três PRGs.
 > Para Result, quais ocorrências podem alcançar a implementação herdada, qual corpo foi observado na sessão fornecida e quais mudanças chegaram ao chamador? Explique de quais declarações veio o identificador gerado e indique a primeira lacuna por caminho.
 
 Use o [perfil dispatch do guia](../66-70-dispatch/USAGE.md). Preserve candidatos e cláusulas de confiança. Nunca execute a aplicação indexada para preencher lacunas.
+
+## Proposta por declaração física
+
+> No perfil rtl11, quais bytes de Alert mudariam ao chamar seu terceiro parâmetro de cNormal? Compare com cColorHigh. Explique o destino de cada ocorrência e a primeira lacuna. Preserve o código e não execute a aplicação.
+
+[Preparação e resposta conferida](../71-75-refactor/USAGE.md). Limite a conclusão a esse perfil.

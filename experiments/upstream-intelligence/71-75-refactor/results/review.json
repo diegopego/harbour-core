@@ -1,0 +1,775 @@
+{
+  "version": {
+    "version": "0.8.0",
+    "compiler_revision": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "release": "8fae2f0c5fb61056bb3f1453",
+    "observer_abi": 9,
+    "readable_abis": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "compiler": {
+      "sha256": "9af464f1d938988524c4f47242d4f988aaf414ea3faf6952a7d31a95f25554da",
+      "version": "Harbour 3.2.1dev (r2612232314)"
+    }
+  },
+  "trials": [
+    {
+      "file": "local.prg",
+      "ids": [
+        "24cbb8aeb588:3:25",
+        "24cbb8aeb588:4:25"
+      ],
+      "snapshots": [
+        3,
+        4
+      ],
+      "relations": 6,
+      "rollback_sha256": "6e454c74e63f4493fde908d3ec581543de40c5f18408176f31ae93168a3c1052",
+      "sessions": [
+        {
+          "build_ms": 297.964,
+          "session": "01aadafccb6c41458b222dc55458bbc6",
+          "artifact": "8acf7d516197b9066f589d5ee0bff3ad19b801d8530e9273a81c0126d2a9aeeb",
+          "thread": "ST",
+          "events": [],
+          "stdout": "ação nStart          42"
+        },
+        {
+          "build_ms": 284.796,
+          "session": "2531185d76774787aa203ac5be3217f5",
+          "artifact": "931e890038acfb18217bd46428cb1fe47c40eaa2101ab3934e9c51c0b3f819fe",
+          "thread": "ST",
+          "events": [],
+          "stdout": "ação nStart          42"
+        }
+      ],
+      "edit_to_review_ms": 279.107,
+      "validated_ms": 912.961,
+      "cold_ms": 63.891,
+      "warm_ms": 8.259,
+      "update_ms": 29.079,
+      "unit": {
+        "collect_ms": 1.258,
+        "import_ms": 6.544,
+        "decode_ms": 0.592,
+        "persist_ms": 5.461,
+        "stream_bytes": 4111
+      },
+      "process_composition_ms": [
+        [
+          87.197,
+          0.5173
+        ],
+        [
+          95.712,
+          0.866
+        ],
+        [
+          96.43,
+          0.5832
+        ],
+        [
+          86.212,
+          0.6464
+        ],
+        [
+          89.156,
+          0.6307
+        ],
+        [
+          83.104,
+          0.4862
+        ]
+      ],
+      "bytes": 1613,
+      "failure": {
+        "symbols": 0,
+        "functions_and_scopes": 0,
+        "references": 0,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 0,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 0,
+        "ch_participations": 0,
+        "attempted": 1,
+        "accepted": 0,
+        "refused": 1,
+        "reused": 0,
+        "processed": 1,
+        "collected": 0
+      },
+      "diagnostic": "$FIXTURE/local.prg(1) Error E0020  Incomplete statement or unbalanced delimiters",
+      "history": 4
+    },
+    {
+      "file": "static.prg",
+      "ids": [
+        "d2577c90d8fd:3:s70",
+        "d2577c90d8fd:4:s70"
+      ],
+      "snapshots": [
+        3,
+        4
+      ],
+      "relations": 16,
+      "rollback_sha256": "0a500e1a6f0ce25f39bd46ce43f5edd9884ce4ec8ff177fc247512d3326772e2",
+      "sessions": [
+        {
+          "build_ms": 277.417,
+          "session": "ea73ab5b0cd74600b2ca2b8021fea527",
+          "artifact": "8fb1b583c67109cab89a517cab9fdb60c1666b4b13552eef651bb92e278aa206",
+          "thread": "ST",
+          "events": [],
+          "stdout": "S S         42"
+        },
+        {
+          "build_ms": 274.095,
+          "session": "e8a53d642ec440a09fc81a40ce883ab2",
+          "artifact": "7c1390646aff023cf70f4f46ed657c82544036461c43be26d71323eedbee9a5d",
+          "thread": "ST",
+          "events": [],
+          "stdout": "S S         42"
+        }
+      ],
+      "edit_to_review_ms": 269.428,
+      "validated_ms": 1006.881,
+      "cold_ms": 52.497,
+      "warm_ms": 39.064,
+      "update_ms": 23.393,
+      "unit": {
+        "collect_ms": 1.277,
+        "import_ms": 6.428,
+        "decode_ms": 0.959,
+        "persist_ms": 4.954,
+        "stream_bytes": 6621
+      },
+      "process_composition_ms": [
+        [
+          93.032,
+          0.6644
+        ],
+        [
+          89.529,
+          0.7612
+        ],
+        [
+          95.434,
+          0.7098
+        ],
+        [
+          90.136,
+          0.7492
+        ],
+        [
+          100.68,
+          1.0933
+        ],
+        [
+          95.73,
+          0.8404
+        ]
+      ],
+      "bytes": 1728,
+      "failure": {
+        "symbols": 0,
+        "functions_and_scopes": 0,
+        "references": 0,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 0,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 0,
+        "ch_participations": 0,
+        "attempted": 1,
+        "accepted": 0,
+        "refused": 1,
+        "reused": 0,
+        "processed": 1,
+        "collected": 0
+      },
+      "diagnostic": "$FIXTURE/static.prg(1) Error E0020  Incomplete statement or unbalanced delimiters",
+      "history": 4
+    },
+    {
+      "file": "static.prg",
+      "ids": [
+        "f39be9a40b6e:3:s81",
+        "f39be9a40b6e:4:s81"
+      ],
+      "snapshots": [
+        3,
+        4
+      ],
+      "relations": 16,
+      "rollback_sha256": "0a500e1a6f0ce25f39bd46ce43f5edd9884ce4ec8ff177fc247512d3326772e2",
+      "sessions": [
+        {
+          "build_ms": 285.55,
+          "session": "33787fa7440f46639f322573dce56ac6",
+          "artifact": "f564e6bc15fa26da627662dd0618b9e2f8bc455d91e87e2eb3eed6330edb74c8",
+          "thread": "ST",
+          "events": [],
+          "stdout": "S S         42"
+        },
+        {
+          "build_ms": 286.98,
+          "session": "93eb62f217c7461d98a600bbdd8ff74c",
+          "artifact": "e9771f2648ddad9b3f8f3477a6f37ca134835c7d3de86396fce2f28666bed38e",
+          "thread": "ST",
+          "events": [],
+          "stdout": "S S         42"
+        }
+      ],
+      "edit_to_review_ms": 278.806,
+      "validated_ms": 1085.372,
+      "cold_ms": 65.724,
+      "warm_ms": 16.859,
+      "update_ms": 33.123,
+      "unit": {
+        "collect_ms": 2.328,
+        "import_ms": 10.448,
+        "decode_ms": 1.206,
+        "persist_ms": 8.71,
+        "stream_bytes": 6549
+      },
+      "process_composition_ms": [
+        [
+          84.924,
+          0.6471
+        ],
+        [
+          89.608,
+          0.654
+        ],
+        [
+          85.492,
+          0.6601
+        ],
+        [
+          82.159,
+          0.6739
+        ],
+        [
+          85.054,
+          0.7004
+        ],
+        [
+          94.171,
+          1.2857
+        ]
+      ],
+      "bytes": 1526,
+      "failure": {
+        "symbols": 0,
+        "functions_and_scopes": 0,
+        "references": 0,
+        "relations": 0,
+        "captures": 0,
+        "dependencies": 0,
+        "discovered": 1,
+        "eligible": 1,
+        "selected": 1,
+        "excluded": 0,
+        "ch_physical": 0,
+        "ch_participations": 0,
+        "attempted": 1,
+        "accepted": 0,
+        "refused": 1,
+        "reused": 0,
+        "processed": 1,
+        "collected": 0
+      },
+      "diagnostic": "$FIXTURE/static.prg(1) Error E0020  Incomplete statement or unbalanced delimiters",
+      "history": 4
+    }
+  ],
+  "core": {
+    "cNormal": {
+      "project": "$CORE",
+      "profile": "rtl11",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 11,
+      "rows": [
+        {
+          "start": 785,
+          "end": 795,
+          "line": 28,
+          "column": 37,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "declaration",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1155,
+          "end": 1165,
+          "line": 53,
+          "column": 22,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1180,
+          "end": 1190,
+          "line": 53,
+          "column": 47,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1199,
+          "end": 1209,
+          "line": 54,
+          "column": 7,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "W",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1342,
+          "end": 1352,
+          "line": 57,
+          "column": 7,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "W",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1371,
+          "end": 1381,
+          "line": 57,
+          "column": 36,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1468,
+          "end": 1478,
+          "line": 59,
+          "column": 34,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1510,
+          "end": 1520,
+          "line": 60,
+          "column": 21,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1547,
+          "end": 1557,
+          "line": 60,
+          "column": 58,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 1592,
+          "end": 1602,
+          "line": 61,
+          "column": 20,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        },
+        {
+          "start": 2084,
+          "end": 2094,
+          "line": 80,
+          "column": 45,
+          "before": "cColorNorm",
+          "after": "cNormal",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:3:1309"
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 3,
+        "eligible": 3,
+        "excluded": 0,
+        "selected": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "unit": "src/rtl/alert.prg",
+      "generation": 3,
+      "recipe": "18654e9299dac5ba40dad79c2b06f8caaffeff9261c600f273fd8c4fe7ce8625",
+      "declaration": {
+        "id": "1f9fa93f37d7:3:1309",
+        "name": "CCOLORNORM",
+        "category": "PARAMETER",
+        "owner": "ALERT"
+      },
+      "decision": "review",
+      "files": [
+        {
+          "path": "src/rtl/alert.prg",
+          "sha256": "c3db3f5bb204ca59f67bae114c7bff5e494975d3dc1a50ed001d10c6bcc37761"
+        }
+      ],
+      "intervals": "bytes [start,end) zero-based, line/column one-based bytes",
+      "diff": "--- a/src/rtl/alert.prg\n+++ b/src/rtl/alert.prg\n@@ -25,7 +25,7 @@\n STATIC s_lNoAlert\n #endif\n \n-FUNCTION Alert( cMessage, aOptions, cColorNorm )\n+FUNCTION Alert( cMessage, aOptions, cNormal )\n \n    LOCAL cColorHigh\n    LOCAL aOptionsOK\n@@ -50,15 +50,15 @@\n \n    cMessage := StrTran( cMessage, \";\", Chr( 10 ) )\n \n-   IF ! HB_ISSTRING( cColorNorm ) .OR. Empty( cColorNorm )\n-      cColorNorm := \"W+/R\"  // first pair color (Box line and Text)\n+   IF ! HB_ISSTRING( cNormal ) .OR. Empty( cNormal )\n+      cNormal := \"W+/R\"  // first pair color (Box line and Text)\n       cColorHigh := \"W+/B\"  // second pair color (Options buttons)\n    ELSE\n-      cColorNorm := hb_ColorIndex( cColorNorm, CLR_STANDARD )\n+      cNormal := hb_ColorIndex( cNormal, CLR_STANDARD )\n       cColorHigh := hb_StrReplace( ;\n-         iif( ( nPos := At( \"/\", cColorNorm ) ) > 0, ;\n-            SubStr( cColorNorm, nPos + 1 ) + \"/\" + Left( cColorNorm, nPos - 1 ), ;\n-            \"N/\" + cColorNorm ), \"+*\" )\n+         iif( ( nPos := At( \"/\", cNormal ) ) > 0, ;\n+            SubStr( cNormal, nPos + 1 ) + \"/\" + Left( cNormal, nPos - 1 ), ;\n+            \"N/\" + cNormal ), \"+*\" )\n    ENDIF\n \n    aOptionsOK := {}\n@@ -77,7 +77,7 @@\n #endif\n    ENDCASE\n \n-   RETURN hb_gtAlert( cMessage, aOptionsOK, cColorNorm, cColorHigh )\n+   RETURN hb_gtAlert( cMessage, aOptionsOK, cNormal, cColorHigh )\n \n /* NOTE: xMessage can be of any type. This is a Harbour extension over Alert(). */\n /* NOTE: nDelay parameter is a Harbour extension over Alert(). */\n",
+      "first_missing": "Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+      "composition_ms": 2.4209,
+      "schema": "hbci.rename",
+      "version": 1
+    },
+    "nEntries": {
+      "project": "$CORE",
+      "profile": "rtl11",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 4,
+      "rows": [
+        {
+          "start": 2247,
+          "end": 2254,
+          "line": 52,
+          "column": 10,
+          "before": "nDirLen",
+          "after": "nEntries",
+          "reason": "declaration",
+          "binding": "1f9fa93f37d7:2:73"
+        },
+        {
+          "start": 3121,
+          "end": 3128,
+          "line": 97,
+          "column": 4,
+          "before": "nDirLen",
+          "after": "nEntries",
+          "reason": "W",
+          "binding": "1f9fa93f37d7:2:73"
+        },
+        {
+          "start": 3168,
+          "end": 3175,
+          "line": 99,
+          "column": 24,
+          "before": "nDirLen",
+          "after": "nEntries",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:2:73"
+        },
+        {
+          "start": 3793,
+          "end": 3800,
+          "line": 121,
+          "column": 11,
+          "before": "nDirLen",
+          "after": "nEntries",
+          "reason": "R",
+          "binding": "1f9fa93f37d7:2:73"
+        }
+      ],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 3,
+        "eligible": 3,
+        "excluded": 0,
+        "selected": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "unit": "src/rtl/adir.prg",
+      "generation": 2,
+      "recipe": "489456db9ef17f03cd99478991e31c9415dbc61e929ed06b8f0f46baaaccce34",
+      "declaration": {
+        "id": "1f9fa93f37d7:2:73",
+        "name": "NDIRLEN",
+        "category": "LOCAL",
+        "owner": "ADIR"
+      },
+      "decision": "review",
+      "files": [
+        {
+          "path": "src/rtl/adir.prg",
+          "sha256": "890192aa498ef9e44bcc2afdf13df20b8afe55eaff33a97d984593878f55ab1d"
+        }
+      ],
+      "intervals": "bytes [start,end) zero-based, line/column one-based bytes",
+      "diff": "--- a/src/rtl/adir.prg\n+++ b/src/rtl/adir.prg\n@@ -49,7 +49,7 @@\n FUNCTION ADir( cFileMask, aName, aSize, aDate, aTime, aAttr )\n \n    LOCAL aDir\n-   LOCAL nDirLen\n+   LOCAL nEntries\n    LOCAL nDirPos\n \n    LOCAL nNameLen, nSizeLen, nDateLen, nTimeLen, nAttrLen\n@@ -94,9 +94,9 @@\n    //\n \n    aDir := Directory( cFileMask, iif( HB_ISARRAY( aAttr ), \"HSD\", ) )\n-   nDirLen := Len( aDir )\n+   nEntries := Len( aDir )\n \n-   FOR nDirPos := 1 TO nDirLen\n+   FOR nDirPos := 1 TO nEntries\n \n       aFileInfo := aDir[ nDirPos ]\n \n@@ -118,4 +118,4 @@\n \n    NEXT\n \n-   RETURN nDirLen\n+   RETURN nEntries\n",
+      "first_missing": "Confira usos indiretos e outros perfis. Recompile e compare vínculos antes de aceitar.",
+      "composition_ms": 1.1221,
+      "schema": "hbci.rename",
+      "version": 1
+    },
+    "cColorHigh": {
+      "project": "$CORE",
+      "profile": "rtl11",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 0,
+      "rows": [],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 3,
+        "eligible": 3,
+        "excluded": 0,
+        "selected": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "unit": "src/rtl/alert.prg",
+      "generation": 3,
+      "recipe": "18654e9299dac5ba40dad79c2b06f8caaffeff9261c600f273fd8c4fe7ce8625",
+      "declaration": {
+        "id": "1f9fa93f37d7:3:1309",
+        "name": "CCOLORNORM",
+        "category": "PARAMETER",
+        "owner": "ALERT"
+      },
+      "decision": "refused",
+      "first_missing": "Nome ocupado na unidade. Confira colisão e sombreamento neste perfil.",
+      "schema": "hbci.rename",
+      "version": 1
+    },
+    "static": {
+      "project": "$CORE",
+      "profile": "rtl11",
+      "snapshot": 1,
+      "coverage": "partial",
+      "observed": 0,
+      "rows": [],
+      "next_offset": null,
+      "state": "current",
+      "summary": {
+        "discovered": 3,
+        "eligible": 3,
+        "excluded": 0,
+        "selected": 3,
+        "accepted": 3,
+        "refused": 0
+      },
+      "diagnostics": [],
+      "diagnostics_observed": 0,
+      "unit": "src/rtl/achoice.prg",
+      "generation": 1,
+      "recipe": "32f053ddb7ff9b808d70ac5609ad7f0a1c01f6243cc782e67b9ba29983fb210b",
+      "declaration": {
+        "id": "1f9fa93f37d7:1:s5026",
+        "name": "HITTEST",
+        "category": "FUNCTION",
+        "owner": "src/rtl/achoice.prg"
+      },
+      "decision": "refused",
+      "first_missing": "Origem indireta. Inspecione a regra, o disparo e todos os consumidores.",
+      "schema": "hbci.rename",
+      "version": 1
+    }
+  },
+  "contrib": {
+    ".hbc": 67,
+    ".hbm": 5,
+    ".hbp": 74,
+    ".c": 401,
+    ".h": 35,
+    ".prg": 302,
+    ".ch": 74
+  },
+  "non_experimental_paths": 2951,
+  "controls": {
+    "block": "Captura por bloco. Confira a célula e os ambientes destacados.",
+    "macro": "Resolução dinâmica ou cobertura ausente. Confira macros e variáveis em execução.",
+    "shadow": "Nome ocupado na unidade. Confira colisão e sombreamento neste perfil."
+  },
+  "headers": {
+    "direct": {
+      "snapshot": 1,
+      "records": {
+        "LeftSide.prg": {
+          "actions": [
+            "install",
+            "remove",
+            "install",
+            "expand",
+            "release"
+          ],
+          "trigger": [
+            75,
+            80
+          ],
+          "rule": [
+            189,
+            194
+          ],
+          "target": "TWICE",
+          "origin": 84,
+          "module": "1"
+        },
+        "RightSide.prg": {
+          "actions": [
+            "install",
+            "remove",
+            "install",
+            "expand",
+            "release"
+          ],
+          "trigger": [
+            95,
+            100
+          ],
+          "rule": [
+            189,
+            194
+          ],
+          "target": "FIXED",
+          "origin": 87,
+          "module": "2"
+        }
+      },
+      "missing": [],
+      "after_header": {
+        "targets": [
+          "FIXED",
+          "THIRD"
+        ],
+        "snapshot": 4,
+        "collected": 2,
+        "reused": 0
+      }
+    },
+    "alternate": {
+      "snapshot": 2,
+      "records": {
+        "LeftSide.prg": {
+          "actions": [
+            "install",
+            "remove",
+            "install",
+            "expand",
+            "release"
+          ],
+          "trigger": [
+            75,
+            80
+          ],
+          "rule": [
+            189,
+            194
+          ],
+          "target": "OTHER",
+          "origin": 85,
+          "module": "3"
+        },
+        "RightSide.prg": {
+          "actions": [
+            "install",
+            "remove",
+            "install",
+            "expand",
+            "release"
+          ],
+          "trigger": [
+            95,
+            100
+          ],
+          "rule": [
+            189,
+            194
+          ],
+          "target": "FIXED",
+          "origin": 88,
+          "module": "4"
+        }
+      },
+      "missing": [],
+      "after_header": {
+        "targets": [
+          "FIXED",
+          "OTHER"
+        ],
+        "snapshot": 5,
+        "collected": 2,
+        "reused": 0
+      }
+    },
+    "subset": {
+      "snapshot": 3,
+      "records": {
+        "LeftSide.prg": {
+          "actions": [
+            "install",
+            "remove",
+            "install",
+            "expand",
+            "release"
+          ],
+          "trigger": [
+            75,
+            80
+          ],
+          "rule": [
+            189,
+            194
+          ],
+          "target": "TWICE",
+          "origin": 84,
+          "module": "1"
+        }
+      },
+      "missing": [
+        "RightSide.prg"
+      ],
+      "after_header": {
+        "targets": [
+          "THIRD"
+        ],
+        "snapshot": 6,
+        "collected": 0,
+        "reused": 1
+      }
+    }
+  },
+  "startup_ms": [
+    76.503,
+    80.473,
+    84.447,
+    82.155,
+    83.745,
+    75.457
+  ],
+  "state_bytes": 3267401,
+  "child_kib": 34860
+}

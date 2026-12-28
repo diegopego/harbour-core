@@ -152,3 +152,10 @@ O perfil fx do [guia do Ciclo 9](../61-65-effects/USAGE.md) compara seis pergunt
 ## Seleção de método
 
 No [exemplo instalado](../66-70-dispatch/USAGE.md), compare `hbci_demo dispatch --name Result --details` com `hbci_demo dispatch --name Result --evidence "$pin" --limit 100`. Confira candidatos, ocorrências, classe provedora, frame, corpo, caller_write e first_missing. O protocolo hbci.dispatch v1 usa paginação por snapshot. O recibo é explícito, restrito aos coordenadores experimentais e à geração de origem.
+
+## Revisar uma renomeação
+
+Com o [perfil rtl11](../71-75-refactor/SETUP.md), compare
+`hbci_rtl rename --at src/rtl/alert.prg 28 37 --to cNormal` e
+`hbci_rtl rename --at src/rtl/alert.prg 28 37 --to cColorHigh`.
+A [prévia e a recusa](../71-75-refactor/USAGE.md) cobrem o parâmetro de Alert. Leia first_missing antes de considerar qualquer mudança.

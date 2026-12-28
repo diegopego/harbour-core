@@ -60,6 +60,8 @@ def preview(db, ns, root, members, args, answer):
     if any(rule.get("name", "").upper() == new.upper() for rule in evidence["rule_timeline"]
            if rule.get("name")):
         return stop("Destino participa de regra PP. Confira a expansão no perfil.")
+    if not decl["name"].isascii():
+        return stop("Confira a codificação do identificador original.")
     sites = [(decl, "declaration")]
     if static:
         for use in db.execute("SELECT * FROM invocation WHERE generation=? AND (target=? OR name=?)",
@@ -76,8 +78,13 @@ def preview(db, ns, root, members, args, answer):
                            (g, str(path))).fetchone()
     if digest != revision:
         return stop("Arquivo alterado durante a consulta. Atualize o índice.")
+    for gap in db.execute("SELECT start,end FROM position_gap WHERE generation=? AND file=?", (g, str(path))):
+        if data[gap["start"]:gap["end"]].upper() in (decl["name"].encode(), new.upper().encode()):
+            return stop("Resolva a ocorrência sem vínculo antes de propor a troca.")
     edits, previous = [], 0
     for site, role in sorted(sites, key=lambda pair: pair[0]["start"]):
+        if role == "U":
+            return stop("Confira o acesso sem papel determinado.")
         a, b = site["start"], site["end"]
         old = data[a:b]
         if (site["file"] != str(path) or not previous <= a < b <= len(data)

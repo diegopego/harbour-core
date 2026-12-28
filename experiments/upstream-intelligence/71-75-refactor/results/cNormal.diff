@@ -1,0 +1,42 @@
+--- a/src/rtl/alert.prg
++++ b/src/rtl/alert.prg
+@@ -25,7 +25,7 @@
+ STATIC s_lNoAlert
+ #endif
+
+-FUNCTION Alert( cMessage, aOptions, cColorNorm )
++FUNCTION Alert( cMessage, aOptions, cNormal )
+
+    LOCAL cColorHigh
+    LOCAL aOptionsOK
+@@ -50,15 +50,15 @@
+
+    cMessage := StrTran( cMessage, ";", Chr( 10 ) )
+
+-   IF ! HB_ISSTRING( cColorNorm ) .OR. Empty( cColorNorm )
+-      cColorNorm := "W+/R"  // first pair color (Box line and Text)
++   IF ! HB_ISSTRING( cNormal ) .OR. Empty( cNormal )
++      cNormal := "W+/R"  // first pair color (Box line and Text)
+       cColorHigh := "W+/B"  // second pair color (Options buttons)
+    ELSE
+-      cColorNorm := hb_ColorIndex( cColorNorm, CLR_STANDARD )
++      cNormal := hb_ColorIndex( cNormal, CLR_STANDARD )
+       cColorHigh := hb_StrReplace( ;
+-         iif( ( nPos := At( "/", cColorNorm ) ) > 0, ;
+-            SubStr( cColorNorm, nPos + 1 ) + "/" + Left( cColorNorm, nPos - 1 ), ;
+-            "N/" + cColorNorm ), "+*" )
++         iif( ( nPos := At( "/", cNormal ) ) > 0, ;
++            SubStr( cNormal, nPos + 1 ) + "/" + Left( cNormal, nPos - 1 ), ;
++            "N/" + cNormal ), "+*" )
+    ENDIF
+
+    aOptionsOK := {}
+@@ -77,7 +77,7 @@
+ #endif
+    ENDCASE
+
+-   RETURN hb_gtAlert( cMessage, aOptionsOK, cColorNorm, cColorHigh )
++   RETURN hb_gtAlert( cMessage, aOptionsOK, cNormal, cColorHigh )
+
+ /* NOTE: xMessage can be of any type. This is a Harbour extension over Alert(). */
+ /* NOTE: nDelay parameter is a Harbour extension over Alert(). */

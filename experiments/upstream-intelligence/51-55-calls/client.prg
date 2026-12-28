@@ -15,6 +15,19 @@ PROCEDURE Main( cCLI, cProject, cState, cProfile, cDirection, cName, cDepth, cVa
    aPrefix := { cCLI, "--project=" + cProject, "--state-dir=" + cState, "--profile=" + cProfile }
    aQuery := { iif( lValue, "value-flow", "call-graph" ), "--direction=" + cDirection, ;
       "--name=" + cName, "--depth=" + cDepth, "--details", "--limit=" + cLimit }
+   IF cDirection == "rename"
+      IF PCount() != 9
+         Fail( 2, "rename file line column replacement" )
+      ENDIF
+      aQuery := { "rename", "--at", cName, cDepth, cValue, "--to=" + cHistory }
+      hPage := ReadPage( aPrefix, aQuery, 0, NIL, "hbci.rename" )
+      IF ! HB_ISSTRING( hb_HGetDef( hPage, "decision", NIL ) ) .OR. ;
+         hb_HGetDef( hPage, "next_offset", NIL ) != NIL
+         Fail( 5, "incomplete proposal" )
+      ENDIF
+      OutStd( hb_jsonEncode( hPage ) + hb_eol() )
+      RETURN
+   ENDIF
    IF cDirection == "dispatch" .OR. cDirection == "dispatch-details"
       cSchema := "hbci.dispatch"
       aQuery := { "dispatch", "--name=" + cName, "--limit=" + cLimit }

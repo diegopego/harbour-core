@@ -1,0 +1,29 @@
+--- a/src/rtl/adir.prg
++++ b/src/rtl/adir.prg
+@@ -49,7 +49,7 @@
+ FUNCTION ADir( cFileMask, aName, aSize, aDate, aTime, aAttr )
+
+    LOCAL aDir
+-   LOCAL nDirLen
++   LOCAL nEntries
+    LOCAL nDirPos
+
+    LOCAL nNameLen, nSizeLen, nDateLen, nTimeLen, nAttrLen
+@@ -94,9 +94,9 @@
+    //
+
+    aDir := Directory( cFileMask, iif( HB_ISARRAY( aAttr ), "HSD", ) )
+-   nDirLen := Len( aDir )
++   nEntries := Len( aDir )
+
+-   FOR nDirPos := 1 TO nDirLen
++   FOR nDirPos := 1 TO nEntries
+
+       aFileInfo := aDir[ nDirPos ]
+
+@@ -118,4 +118,4 @@
+
+    NEXT
+
+-   RETURN nDirLen
++   RETURN nEntries

@@ -70,3 +70,10 @@ Após a [preparação do Ciclo 10](../66-70-dispatch/USAGE.md), use o mesmo clie
 ```
 
 O primeiro dispatch é o perfil. O segundo argumento de direção escolhe a consulta compacta ou detalhada. Confira entry.scope.session e as linhas observed na primeira, spelling_fragments e implementation_steps na segunda. A string vazia depois do recibo pode receber o número histórico correspondente.
+
+## Prévia integral
+
+Após a [preparação de rtl11](../71-75-refactor/SETUP.md), execute
+`"$area/client" "$cli" "$PWD" "$area/state" rtl11 rename src/rtl/alert.prg 28 37 cNormal`.
+Repita com cColorHigh. Confira decision, rows e first_missing em hbci.rename v1.
+[Resultados e limites](../71-75-refactor/USAGE.md).
