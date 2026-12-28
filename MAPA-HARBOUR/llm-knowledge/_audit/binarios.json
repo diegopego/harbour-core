@@ -1,0 +1,65 @@
+[
+  {
+    "path": "config/doscp.exe",
+    "type": "binary",
+    "size": 130560,
+    "blob": "d959c002319c73d64755568e07ef0d9b161d91dc",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/doscp.exe"
+    ]
+  },
+  {
+    "path": "config/dosecho.exe",
+    "type": "binary",
+    "size": 61440,
+    "blob": "5722321a475abbd513684b7139e1ee096e196402",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/dosecho.exe"
+    ]
+  },
+  {
+    "path": "config/dosmkdir.exe",
+    "type": "binary",
+    "size": 108032,
+    "blob": "c662ddbded9a8a275a18fd07427580733e1f6c50",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/dosmkdir.exe"
+    ]
+  },
+  {
+    "path": "config/dosrm.exe",
+    "type": "binary",
+    "size": 113664,
+    "blob": "ed1a7f0c381c858eb084a5c417ba2a20e383906f",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/dosrm.exe"
+    ]
+  },
+  {
+    "path": "config/os2cp.exe",
+    "type": "binary",
+    "size": 104432,
+    "blob": "1fa28b1dc7d125bdb0d94f32cd8bb6ccae17c527",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/os2cp.exe"
+    ]
+  },
+  {
+    "path": "config/os2mkdir.exe",
+    "type": "binary",
+    "size": 18145,
+    "blob": "fd14ae0b72824f079c7780ecb13b2a2dad132695",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/os2mkdir.exe"
+    ]
+  },
+  {
+    "path": "config/os2rm.exe",
+    "type": "binary",
+    "size": 91590,
+    "blob": "f98d0654d90152dd2e518108bbe05ce9ac99c5f3",
+    "evidence": [
+      "https://github.com/harbour/core/blob/4b1fbdf964b8520ccd3a03d710512e50df682f53/config/os2rm.exe"
+    ]
+  }
+]
