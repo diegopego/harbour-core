@@ -1,0 +1,40 @@
+{
+  "base": {
+    "version": "0.10.0",
+    "release": "3ee8c176b5428be37fd4727e",
+    "abi": 12,
+    "core": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "instrument": "40aacff075e76458bfb4095d7bb5c713f455155385b36455963c6f32b07d12fe",
+    "binaries": {
+      "reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+      "observed": "51e756c2528d901975e1db789e2475cd9c68fd21c0bae62f6650ac2984ea3cd3"
+    },
+    "tools": {
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "bison": "bison (GNU Bison) 3.8.2",
+      "patch": "GNU patch 2.7.6",
+      "git": "git version 2.43.0",
+      "python3": "Python 3.12.3"
+    }
+  },
+  "current": {
+    "version": "0.11.0",
+    "release": "ad7fdbbf10ce4ba207d152ca",
+    "abi": 13,
+    "core": "4b1fbdf964b8520ccd3a03d710512e50df682f53",
+    "instrument": "6b480da334676d28ae3fbdf2e04662e4a94c0c0b3fdf19c038a2de39a21d1e35",
+    "binaries": {
+      "reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+      "observed": "b02c6a367233a10f1f4fc4f2c6e752cfccbd761fc4782bd967b9d5e67f83557b"
+    },
+    "tools": {
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "bison": "bison (GNU Bison) 3.8.2",
+      "patch": "GNU patch 2.7.6",
+      "git": "git version 2.43.0",
+      "python3": "Python 3.12.3"
+    }
+  }
+}

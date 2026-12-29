@@ -1,0 +1,76 @@
+{
+  "run": {
+    "stage": "baseline",
+    "run": "20c4029dde39472f9cd13fcee632a52e",
+    "input": "c3db3f5bb204ca59f67bae114c7bff5e494975d3dc1a50ed001d10c6bcc37761",
+    "stream": "a77b27a7af6b96ea28853d31c58453b972077a732b89d54cc489e2a112e6f338",
+    "ms": 33.828,
+    "products": {
+      "alert.c": "403ba4b283ae311ef5ac5000bea08c2e9b1e1d3853469d4969b2599b51a738c8",
+      "alert.ppt": "e67e56b142f52d99a64810fc5e264a93e05ca16af29cdf62e235ef6d50ec031c",
+      "alert.ppo": "53530cc375cdfb9e9339a2e16a4413232135eca23ef9f3a8bf28d30492ee1ba4"
+    },
+    "diagnostics": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ]
+  },
+  "gaps": [
+    {
+      "file": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/alert.prg",
+      "line": 51,
+      "column": 40,
+      "start": 1121,
+      "end": 1124,
+      "name": "CHR",
+      "reason": "expressão sem resolução observada"
+    },
+    {
+      "file": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/alert.prg",
+      "line": 113,
+      "column": 35,
+      "start": 2742,
+      "end": 2755,
+      "name": "__ENUMISFIRST",
+      "reason": "expressão sem resolução observada"
+    },
+    {
+      "file": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/alert.prg",
+      "line": 113,
+      "column": 56,
+      "start": 2763,
+      "end": 2766,
+      "name": "CHR",
+      "reason": "expressão sem resolução observada"
+    },
+    {
+      "file": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/alert.prg",
+      "line": 116,
+      "column": 43,
+      "start": 2881,
+      "end": 2884,
+      "name": "CHR",
+      "reason": "expressão sem resolução observada"
+    }
+  ],
+  "unknown": [
+    {
+      "file": "/home/diego/devel/harbour-refactor-astra/harbour-core/src/rtl/alert.prg",
+      "line": 113,
+      "column": 27,
+      "start": 2734,
+      "end": 2741,
+      "name": "CSTRING",
+      "identity": 1984,
+      "owner_id": 1960,
+      "events": {
+        "U": 1
+      },
+      "native_events": {
+        "A": 1
+      },
+      "captures": [],
+      "access": "U"
+    }
+  ]
+}

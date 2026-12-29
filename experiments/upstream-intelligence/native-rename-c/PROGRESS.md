@@ -1,3 +1,15 @@
+# C5 concluída localmente
+
+Último commit confirmado 7facbfcbe2. Próximo passo, conferir o SHA de
+publicação do branch C. Sem bloqueio para a entrega. As duas expectativas
+de classes e a projeção lexical histórica permanecem incompatíveis.
+Após retomada foram reconstruídas as instalações, reproduzidos os
+controles e conferidos 25/41 aceites em duas medições. O relatório
+registra limites, manifesto e comandos. Revisados o inventário e os
+consumidores 12B. Nenhuma nova réplica. N3 e 91–95 suspensas.
+
+## Histórico
+
 C1 concluída. Próximo teste em C2, fechar disparo e exclusão de chamada.
 Impedimentos observados em Alert, quatro expressões sem resolução e um
 papel indeterminado. Último commit confirmado eb38ad2336.

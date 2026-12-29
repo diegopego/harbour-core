@@ -1,4 +1,4 @@
-# Prévia experimental de renomeação · HBCI 0.10.0
+# Prévia experimental de renomeação · HBCI 0.11.0
 
 Em Linux x86-64 use os [pré-requisitos de construção](INSTALL.md) e
 `/usr/bin/bwrap` com namespaces de usuário habilitados. O instalador usa
@@ -73,6 +73,25 @@ Depois de trocar a ABI use um índice separado ou reindexe explicitamente.
 Para voltar, reative o prefixo e o estado anteriores. A ação `rename`
 continua bloqueada.
 
+## Como revisar expansões na ABI 13
+
+Em uma prévia aceita, `expansions` enumera os disparos na ordem do PP
+original. Cada entrada inclui a regra instalada (`rule`), seu gatilho no
+PRG (`input`), a origem da constante (`literal`) e os bytes produzidos
+(`result`, hexadecimal). As posições físicas contêm caminho, início,
+fim e bytes em hexadecimal. Use esses intervalos para revisar a proposta.
+O campo `line` indica a linha corrente do compilador e pode avançar além
+do gatilho em uma expressão com continuação.
+
+O recorte admite um `#define` com gatilho físico único no PRG e um
+literal numérico simples atestado pelo PP, inclusive em CH transitivo.
+A regra precisa continuar ativa no ponto de uso. A prévia confronta a
+sequência de disparos, origens e valores nas três compilações observadas,
+ajustando posições no PRG à variação de comprimento. Cada uma é conferida
+com outra compilação pela referência oficial. Nenhum CH é editado.
+Em `evidence`, `callee` registra um nome de chamada reconhecido pelo
+parser, com o intervalo do dono e os bytes físicos em hexadecimal.
+
 ## Limites
 
 - Um PRG físico direto, UTF-8, LF ou CRLF e LF final. Nome novo em
@@ -82,8 +101,9 @@ continua bloqueada.
   fechar a correspondência de identificadores. Chamadas, palavras
   contextuais, capturas, macros, usos com papel desconhecido e reduções
   podem impedir o fechamento. Qualquer descarte observado de IIf bloqueia
-  a unidade, inclusive em outra rotina. Includes sem expansão são possíveis.
-  Origens compostas e expansões do PP bloqueiam a prévia.
+  a unidade, inclusive em outra rotina. Uma expansão sem prova bloqueia
+  a prévia. Isso inclui origens compostas, substituições por identificador,
+  stringização, junções, regras com marcadores e disparos novos.
 - O resultado vale para a receita e os bytes revalidados. Alterações em
   strings, comentários, código inativo ou outros perfis ficam fora da
   proposta. Não há garantia geral de comportamento ou aplicação automática.
