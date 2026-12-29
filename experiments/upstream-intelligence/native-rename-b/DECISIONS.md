@@ -20,3 +20,14 @@ Revisão 12B, freeze.json e rules.json. Novos consumidores do lexer, PP,
 declarações e vínculos são transport.decode(preview=True) e a nova ação
 de revisão. Nenhum consumo das simulações expiradas I01, M01, N01–03,
 V01–02, C01–02 e S01–04. Sem alteração do inventário histórico.
+
+A prévia cobre um perfil direto de uma unidade. Cada IdentName precisa
+coincidir por posição com uma declaração, referência ligada ou nome de
+rotina identificado nativamente. Todo o conjunto é obrigatório. A edição
+segue exclusivamente IDs de declaração das arestas observadas, incluindo
+a reescrita oficial já transportada. A comparação entre execuções troca
+IDs locais por intervalos do dono e do destino. Transformam-se também
+extremos de tipo e folhas do PP. Toda expansão, junção, macro, quadro
+de bloco ou uso sem prova bloqueia a unidade. Os IDs de execução dos
+três recibos são distintos. Cada execução observada precisa atestar os
+bytes lidos e reproduzir os produtos e diagnósticos da referência.

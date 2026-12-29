@@ -23,6 +23,7 @@ from workspace import choose, discover, identify, init, lock, prepare, read, rel
 HELP = {
     "declared-type": "Consultar o tipo explicitamente escrito na declaração",
     "audit": "Auditar chamadas físicas por --unit e --name, resposta integral",
+    "rename-preview": "Prévia experimental com recompilação e vínculos",
     "rename": "Diagnosticar lacuna de revalidação de vínculos",
     "status": "Verificar atualidade, cobertura e recusas",
     "definition": "Consultar uma declaração ou o destino observado de uma ocorrência",
@@ -125,7 +126,7 @@ def parser():
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references", "path", "rename", "declared-type"):
+        if action in ("definition", "references", "path", "rename", "declared-type", "rename-preview"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -143,7 +144,7 @@ def parser():
             command.add_argument("--call-depth", type=int, default=4)
             command.add_argument("--depth", type=int, default=32)
             command.add_argument("--edge-budget", type=int, default=10000)
-        if action == "rename":
+        if action in ("rename", "rename-preview"):
             command.add_argument("--to", required=True, help="novo identificador ASCII")
         if action == "dispatch":
             command.add_argument("--evidence", help="SHA256@arquivo de uma sessão confiada")
@@ -470,10 +471,10 @@ def run(args):
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
-        if action == "declared-type":
+        if action in ("declared-type", "rename-preview"):
             require(bool(args.at) != bool(args.identity) and not
                     (args.name or args.kind or args.build or args.snapshot or args.offset),
-                    "use declared-type --at arquivo linha coluna ou --id do índice atual")
+                    "use --at arquivo linha coluna ou --id do índice atual")
         if action == "audit":
             require(args.unit and args.name
                     and not (args.identity or args.recipe or args.build or args.kind or args.offset or args.snapshot
@@ -483,7 +484,7 @@ def run(args):
                     "use rename --at arquivo linha coluna --to destino sem filtros")
         if args.at:
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
-        if action in ("definition", "references", "path", "rename", "declared-type"):
+        if action in ("definition", "references", "path", "rename", "declared-type", "rename-preview"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
         if action == "dispatch":
             require(args.name and not (args.identity or args.unit or args.recipe or args.build),
@@ -505,6 +506,7 @@ def interrupted(signum, frame):
 
 
 def main():
+    args = None
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     try:
@@ -515,6 +517,9 @@ def main():
         if args.action == "audit":
             result.update(schema="hbci.audit", version=1)
             result.setdefault("gaps", ["profile.incomplete"])
+        if args.action == "rename-preview":
+            result.update(schema="hbci.rename-preview", version=1)
+            result.setdefault("decision", "refused")
         if args.action == "rename":
             result.update(schema="hbci.rename", version=1)
             if "decision" not in result:
@@ -536,7 +541,10 @@ def main():
     except sqlite3.Error as exc:
         print(json.dumps(dict(error="sqlite", reason=str(exc)), ensure_ascii=False), file=sys.stderr)
         return 4
-    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, OverflowError, subprocess.SubprocessError) as exc:
+        if getattr(args, "action", None) == "rename-preview":
+            print(json.dumps(dict(schema="hbci.rename-preview", version=1, decision="refused", reason=str(exc))))
+            return 3
         print(json.dumps(dict(error="operation", reason=str(exc)), ensure_ascii=False), file=sys.stderr)
         return 3
 

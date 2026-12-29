@@ -378,6 +378,9 @@ def query(area, root, view, config, args):
         # Build identities are separate from compiler IDs.
         semantic_id = None if action == "builds" else args.identity
         picked, by_id, gen, native_id = selection(db, snapshot, ns, args, unit, name, semantic_id)
+        if action == "rename-preview":
+            import preview
+            return preview.query(db, area, root, config, ns, picked, args, native_id, answer, context)
         if action == "declared-type":
             import declared_type
             return declared_type.query(db, root, ns, picked, args, native_id, answer)
