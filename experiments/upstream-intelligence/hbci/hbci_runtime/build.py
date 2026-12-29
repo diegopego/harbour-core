@@ -12,7 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
-OBSERVER_ABI = 13
+OBSERVER_ABI = 14
 
 
 def sha(data):
@@ -48,7 +48,7 @@ def token_codes(header):
 def constants(area, includes):
     # Only discover C names. GCC supplies every value, including aliases
     # and expressions. Refuse incomplete, non-contiguous opcode domains.
-    names = []
+    names = ["HB_ET_STRING", "HB_ET_FUNCALL", "HB_ET_SEND", "HB_ET_VARREF", "HB_ET_VARIABLE"]
     for header, pattern in [('hbpcode.h', r'^\s*(HB_P_\w+)\b'),
                             ('hbcomp.h', r'^#define\s+(HB_VS(?:COMP)?_\w+)\b')]:
         names.extend(re.findall(pattern, (includes / header).read_text(), re.M))

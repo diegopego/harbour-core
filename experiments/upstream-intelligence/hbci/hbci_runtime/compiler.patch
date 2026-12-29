@@ -16,6 +16,14 @@
 +#else
 +         up18_push_funref( HB_COMP_PARAM, pSelf );
 +#endif
+@@ -1744,0 +1756,3 @@
++#ifndef HB_MACRO_SUPPORT
++         hbci_step( pSelf, "reduce-in", NULL );
++#endif
+@@ -2098,0 +2113,3 @@
++#ifndef HB_MACRO_SUPPORT
++         hbci_step( pSelf, "reduce-out", NULL );
++#endif
 @@ -2155,2 +2166,2 @@
 -                  hb_compVariableFind( HB_COMP_PARAM, pSelf->value.asFunCall.pParms->value.asList.pExprList->value.asSymbol.name,
 -                                       &iVar, &iScope );
@@ -420,6 +428,9 @@
              pExpr = hb_compExprNewFunRef( hb_compExprAsSymbol( pExpr ), HB_COMP_PARAM );
 +            up18_funref( pDelExpr, pExpr );
              HB_COMP_EXPR_FREE( pDelExpr );
+@@ -2903,0 +2910,2 @@
++            hbci_step( pExpr->value.asMessage.pObject, "check-method", pExpr );
++            up18_mark( pExpr->value.asMessage.pObject, 'A' );
 @@ -2982,4 +2988,5 @@
 
 -void yyerror( HB_COMP_DECL, const char * s )
@@ -1087,7 +1098,7 @@
 @@ -2036,5 +2040,7 @@
            */
           pSelf = pExpr->pNext;
-+         hbci_discard( 1 );
++         hbci_discard( 2 );
           HB_COMP_EXPR_FREE( pExpr );      /* delete TRUE expression */
 +         hbci_discard( 0 );
           pSelf->pNext = NULL;

@@ -167,6 +167,8 @@ void up17_event( const char * format, ... )
 
 /* Preview only. Count at decision sites, independently of record writes. */
 static int preview, discarding;
+static unsigned long transitions;
+static const char * session;
 static unsigned long firings, outputs, callees, steps;
 
 int hbci_preview( void )
@@ -205,9 +207,9 @@ void hbci_name( unsigned long site )
 
 void hbci_discard( int active )
 {
+   discarding = active;
    if( preview )
    {
-      discarding = active;
       if( active )
       {
          ++discarded;
@@ -225,7 +227,8 @@ void up17_start( void )
    {
       stream = fopen( path, "wb" );
       preview = getenv( "HBCI_PREVIEW" ) != NULL;
-      up17_event( "begin\t13\t%s\tcompiler-prg", run );
+      session = run;
+      up17_event( "begin\t14\t%s\tcompiler-prg", run );
    }
 }
 
@@ -237,6 +240,7 @@ void up17_finish( int status )
       if( ! failed && ! files && ! site_count && ! owners && ! declarations && ! expressions &&
           ! parameters && ! captures && ! symbols && ! rules && ! syntax_block )
       {
+         up17_event( "transitions\t%lu", transitions );
          if( preview )
             up17_event( "coverage\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu",
                         lexed, names, bindings, discarded, eliminated, firings, outputs, callees, steps );
@@ -700,6 +704,21 @@ void up17_var_end( PHB_HVAR var )
       up17_event( "decl-end\t%lu", id );
 }
 
+/* Session-local handles only. Never dereference an expression after release. */
+void hbci_step( PHB_EXPR expr, const char * phase, PHB_EXPR related )
+{
+   UP17_LINK * item = find( expressions, expr );
+   if( item && item->site && item->role != 'B' )
+   {
+      UP17_LINK * peer = related ? find( expressions, related ) : NULL;
+      ++transitions;
+      up17_event( "transition\t%s\t%lu\t%lu\t%lu\t%s\t%d\t%s\t%lu",
+                  session, item->id, item->parent, item->site, phase,
+                  ( int ) expr->ExprType, up17_hex( hb_compExprDescription( expr ) ),
+                  peer ? peer->id : 0 );
+   }
+}
+
 static UP17_LINK * register_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
 {
    if( site && up17_enabled() )
@@ -709,7 +728,9 @@ static UP17_LINK * register_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long sit
       if( entry )
       {
          entry->site = site;
+         entry->parent = frame ? frame->id : 0;
          up17_event( "expr\t%lu\t%lu\t%lu", entry->id, frame ? frame->id : 0, site );
+         hbci_step( expr, "create", NULL );
          return entry;
       }
    }
@@ -729,6 +750,7 @@ PHB_EXPR up18_call( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
    UP17_LINK * entry = register_expr( HB_COMP_PARAM, expr, site );
    if( entry )
    {
+      hbci_step( expr, "call", NULL );
       if( expr->ExprType == HB_ET_FUNCALL &&
           expr->value.asFunCall.pFunName->ExprType == HB_ET_FUNNAME )
       {
@@ -745,6 +767,7 @@ void up18_funref( PHB_EXPR call, PHB_EXPR ref )
    if( entry && entry->role == 'C' )
    {
       entry->key = ref;
+      hbci_step( ref, "function-ref", NULL );
       entry->role = 'F';
       entry->name = ref->value.asSymbol.name;
    }
@@ -757,6 +780,8 @@ void up17_expr_end( PHB_EXPR expr )
    {
       char role = entry->role;
       unsigned long id;
+      if( role != 'B' && discarding )
+         hbci_step( expr, discarding == 1 ? "discard-false" : "discard-true", NULL );
       up18_block_syntax_end( expr );
       id = remove_link( &expressions, expr );
       if( preview && discarding && role != 'B' )
@@ -1091,6 +1116,8 @@ void up19_message( HB_COMP_DECL, const char * name, HB_USHORT slot, HB_BOOL obje
          const char * receiver_kind = ! receiver ? "implicit" :
                                        receiver->ExprType == HB_ET_SELF ? "self" :
                                        fun ? "call-result" : "expression";
+         if( origin )
+            hbci_step( message_expr, "message", receiver );
          up17_event( "message\t%lu\t%u\t%d\t%s\t%lu\t0\t", frame->id,
                      ( unsigned int ) slot, object != 0, up17_hex( name ? name : "" ),
                      origin ? origin->site : 0 );

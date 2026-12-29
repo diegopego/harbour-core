@@ -17,6 +17,7 @@ typedef struct
       ( current ).type_token = ( count ) ? YYRHSLOC( rhs, 1 ).type_token : 0; \
    } while( 0 )
 
+void hbci_step( PHB_EXPR expr, const char * phase, PHB_EXPR related );
 void hbci_token( int code, unsigned long site, int identifier, int macro );
 int hbci_preview( void );
 void hbci_callee( HB_COMP_DECL, unsigned long site );
