@@ -247,3 +247,11 @@ a partir de `6826173eb5f37b1d2b488783c6fcce369ea38b12`. A
 [especificação](experiments/upstream-intelligence/native-rename/SPEC.md)
 exige recompilação e correspondência de vínculos para liberar uma prévia.
 O bloqueio legado permanece vigente. As etapas 91–95 seguem suspensas.
+
+## Continuação da segunda entrega · B1–B5
+
+Em 740374a9c1f1b4dddeee8478ba2a4fb1c96702f4, compilação bem-sucedida e
+contagem de usos deixaram passar perda e troca de vínculos. Diego autorizou
+[prévia instalada](experiments/upstream-intelligence/native-rename-b/SPEC.md)
+com cobertura anterior à redução, recompilação e falsificação, em
+experiment/hbci-native-rename-b. Preservar bloqueios antigos. N3 e 91–95 suspensas.
