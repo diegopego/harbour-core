@@ -1,0 +1,1108 @@
+{
+  "current": {
+    "release": "3ee8c176b5428be37fd4727e",
+    "abi": 12,
+    "instrument": "40aacff075e76458bfb4095d7bb5c713f455155385b36455963c6f32b07d12fe",
+    "compiler": "51e756c2528d901975e1db789e2475cd9c68fd21c0bae62f6650ac2984ea3cd3"
+  },
+  "fault": {
+    "release": "4fcf934b549335e19ebb000a",
+    "abi": 12,
+    "instrument": "2c13b5b402181f6b974c0b4b4db59cc28aa97b68882f9054ae31060242290887",
+    "compiler": "c1dbdeacf359c75f935e534c49dcf42d5035b57c96509034dc1f1e43fc748393"
+  },
+  "source": "#include \"choice.ch\"\r\nFUNCTION V999628ed( V25f6433a AS NUMERIC )\r\n   LOCAL Vc792a701 := V25f6433a\r\n   // café V25f6433a Vc792a701\r\n   RETURN { \"açúcar V25f6433a Vc792a701\", V25f6433a + V25f6433a, Vc792a701 - Vc792a701 }\r\nFUNCTION V91af92db( V25f6433a AS NUMERIC )\r\n   LOCAL Vc792a701 := V25f6433a\r\n   RETURN V25f6433a + Vc792a701\r\n",
+  "header": "#define ActivateSomething ExpandedName\n",
+  "parameter1": {
+    "project": "/tmp/n2b.v4BT18oH/final/verified/project",
+    "profile": "1",
+    "snapshot": 1,
+    "coverage": "direct-unit",
+    "observed": 1,
+    "rows": [
+      {
+        "id": "6e61e4ae20fc:1:34",
+        "owner_id": "6e61e4ae20fc:1:s30",
+        "owner": "V999628ED",
+        "name": "V25F6433A",
+        "kind": "PARAMETER",
+        "site": [
+          "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+          2,
+          21,
+          42,
+          51
+        ],
+        "unit": "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+        "generation": 1,
+        "recipe": "e488c476960918176676fd97dd27edba9623e4d2202e9130e36c47a0953e61b4",
+        "transport": 12,
+        "producer": "51e756c2528d901975e1db789e2475cd9c68fd21c0bae62f6650ac2984ea3cd3",
+        "declaration": {
+          "class_name": null,
+          "endpoints": [
+            {
+              "expanded": "AS",
+              "location": {
+                "column": 31,
+                "end": 54,
+                "file": "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+                "line": 2,
+                "name": "AS",
+                "start": 52
+              },
+              "origin": 27
+            },
+            {
+              "expanded": "NUMERIC",
+              "location": {
+                "column": 34,
+                "end": 62,
+                "file": "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+                "line": 2,
+                "name": "NUMERIC",
+                "start": 55
+              },
+              "origin": 28
+            }
+          ],
+          "parser_code": "N",
+          "state": "explicit",
+          "token": "AS_NUMERIC"
+        }
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "resolution": "explicit",
+    "decision": "preview",
+    "changes": [
+      {
+        "start": 42,
+        "end": 51,
+        "before": "V25f6433a",
+        "sha256": "5cf68ddbe7625453fc78e1bcbaa4317d78f922a02ecee5d85566308f01de194b",
+        "after": "Vac65e664Long",
+        "candidate": [
+          42,
+          55
+        ]
+      },
+      {
+        "start": 88,
+        "end": 97,
+        "before": "V25f6433a",
+        "sha256": "5cf68ddbe7625453fc78e1bcbaa4317d78f922a02ecee5d85566308f01de194b",
+        "after": "Vac65e664Long",
+        "candidate": [
+          92,
+          105
+        ]
+      },
+      {
+        "start": 176,
+        "end": 185,
+        "before": "V25f6433a",
+        "sha256": "5cf68ddbe7625453fc78e1bcbaa4317d78f922a02ecee5d85566308f01de194b",
+        "after": "Vac65e664Long",
+        "candidate": [
+          184,
+          197
+        ]
+      },
+      {
+        "start": 188,
+        "end": 197,
+        "before": "V25f6433a",
+        "sha256": "5cf68ddbe7625453fc78e1bcbaa4317d78f922a02ecee5d85566308f01de194b",
+        "after": "Vac65e664Long",
+        "candidate": [
+          200,
+          213
+        ]
+      }
+    ],
+    "diff": "--- a/fresh.prg\n+++ b/fresh.prg\n@@ -1,8 +1,8 @@\n #include \"choice.ch\"\r\n-FUNCTION V999628ed( V25f6433a AS NUMERIC )\r\n-   LOCAL Vc792a701 := V25f6433a\r\n+FUNCTION V999628ed( Vac65e664Long AS NUMERIC )\r\n+   LOCAL Vc792a701 := Vac65e664Long\r\n    // café V25f6433a Vc792a701\r\n-   RETURN { \"açúcar V25f6433a Vc792a701\", V25f6433a + V25f6433a, Vc792a701 - Vc792a701 }\r\n+   RETURN { \"açúcar V25f6433a Vc792a701\", Vac65e664Long + Vac65e664Long, Vc792a701 - Vc792a701 }\r\n FUNCTION V91af92db( V25f6433a AS NUMERIC )\r\n    LOCAL Vc792a701 := V25f6433a\r\n    RETURN V25f6433a + Vc792a701\r\n",
+    "compiler_reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+    "dependencies": {
+      "/tmp/n2b.v4BT18oH/final/verified/project/choice.ch": "f0e60910f58971d01fd11a73c328560d38e1853756ecf8af187767191a66081f",
+      "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653"
+    },
+    "runs": [
+      {
+        "stage": "baseline",
+        "run": "01a2e73570764dbc8f37fc3bccf0f2ea",
+        "input": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653",
+        "stream": "7497460573a50d239caf2505c9d3bc47a557cab368d970b4d1d16d09aa7acec3",
+        "ms": 10.273,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "0dca4acad7a3f8db9613e573be96c789f6fd11e2b8a7e79632444a6409b21cb8",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      },
+      {
+        "stage": "neutral",
+        "run": "f4ff5a91cd594514ae5a72b510fae3dc",
+        "input": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653",
+        "stream": "968eb97758b7fb402652de9746b5830c332af090711b8715145a5216c95f4932",
+        "ms": 10.554,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "0dca4acad7a3f8db9613e573be96c789f6fd11e2b8a7e79632444a6409b21cb8",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      },
+      {
+        "stage": "candidate",
+        "run": "858cc70635d949c29c69a0a2a8b705d4",
+        "input": "6f2a0155bafc41b529394c378bfda91b26320e93990eeb84ddbf5c5c0f413061",
+        "stream": "4719af765d775664a94f8318c432d18a7ddea1ef68d341ea9c1622f72eae4d31",
+        "ms": 10.435,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "877e072d60b8f0daa9b1ff38a786d82a60504b18be111022bdc6bd48b8eb021b",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      }
+    ],
+    "obligations": 14,
+    "evidence": [
+      {
+        "interval": [
+          31,
+          40
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V999628ED",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          42,
+          51
+        ],
+        "fact": [
+          "declaration",
+          [
+            31,
+            40
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              52,
+              54
+            ],
+            [
+              55,
+              62
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          75,
+          84
+        ],
+        "fact": [
+          "declaration",
+          [
+            31,
+            40
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          88,
+          97
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          176,
+          185
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          188,
+          197
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          199,
+          208
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            75,
+            84
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          211,
+          220
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            75,
+            84
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          233,
+          242
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V91AF92DB",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          244,
+          253
+        ],
+        "fact": [
+          "declaration",
+          [
+            233,
+            242
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              254,
+              256
+            ],
+            [
+              257,
+              264
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          277,
+          286
+        ],
+        "fact": [
+          "declaration",
+          [
+            233,
+            242
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          290,
+          299
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            244,
+            253
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          311,
+          320
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            244,
+            253
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          323,
+          332
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            277,
+            286
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      }
+    ],
+    "ms": 47.692,
+    "schema": "hbci.rename-preview",
+    "version": 1
+  },
+  "local1": {
+    "project": "/tmp/n2b.v4BT18oH/final/verified/project",
+    "profile": "1",
+    "snapshot": 1,
+    "coverage": "direct-unit",
+    "observed": 1,
+    "rows": [
+      {
+        "id": "6e61e4ae20fc:1:39",
+        "owner_id": "6e61e4ae20fc:1:s30",
+        "owner": "V999628ED",
+        "name": "VC792A701",
+        "kind": "LOCAL",
+        "site": [
+          "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+          3,
+          10,
+          75,
+          84
+        ],
+        "unit": "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg",
+        "generation": 1,
+        "recipe": "e488c476960918176676fd97dd27edba9623e4d2202e9130e36c47a0953e61b4",
+        "transport": 12,
+        "producer": "51e756c2528d901975e1db789e2475cd9c68fd21c0bae62f6650ac2984ea3cd3",
+        "declaration": {
+          "class_name": null,
+          "parser_code": " ",
+          "state": "absent",
+          "token": null
+        }
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "resolution": "absent",
+    "decision": "preview",
+    "changes": [
+      {
+        "start": 75,
+        "end": 84,
+        "before": "Vc792a701",
+        "sha256": "2b4cb51aedd6414724f0ed3da53515771516d7ee74c59f2541e3d5171a3d0f1f",
+        "after": "Q02",
+        "candidate": [
+          75,
+          78
+        ]
+      },
+      {
+        "start": 199,
+        "end": 208,
+        "before": "Vc792a701",
+        "sha256": "2b4cb51aedd6414724f0ed3da53515771516d7ee74c59f2541e3d5171a3d0f1f",
+        "after": "Q02",
+        "candidate": [
+          193,
+          196
+        ]
+      },
+      {
+        "start": 211,
+        "end": 220,
+        "before": "Vc792a701",
+        "sha256": "2b4cb51aedd6414724f0ed3da53515771516d7ee74c59f2541e3d5171a3d0f1f",
+        "after": "Q02",
+        "candidate": [
+          199,
+          202
+        ]
+      }
+    ],
+    "diff": "--- a/fresh.prg\n+++ b/fresh.prg\n@@ -1,8 +1,8 @@\n #include \"choice.ch\"\r\n FUNCTION V999628ed( V25f6433a AS NUMERIC )\r\n-   LOCAL Vc792a701 := V25f6433a\r\n+   LOCAL Q02 := V25f6433a\r\n    // café V25f6433a Vc792a701\r\n-   RETURN { \"açúcar V25f6433a Vc792a701\", V25f6433a + V25f6433a, Vc792a701 - Vc792a701 }\r\n+   RETURN { \"açúcar V25f6433a Vc792a701\", V25f6433a + V25f6433a, Q02 - Q02 }\r\n FUNCTION V91af92db( V25f6433a AS NUMERIC )\r\n    LOCAL Vc792a701 := V25f6433a\r\n    RETURN V25f6433a + Vc792a701\r\n",
+    "compiler_reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+    "dependencies": {
+      "/tmp/n2b.v4BT18oH/final/verified/project/choice.ch": "f0e60910f58971d01fd11a73c328560d38e1853756ecf8af187767191a66081f",
+      "/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653"
+    },
+    "runs": [
+      {
+        "stage": "baseline",
+        "run": "266d548f14274123af7e7e0dfb16f273",
+        "input": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653",
+        "stream": "e2552a0b00c73e0f82413941d2e8e2ef45d763bfb2cd02f6ee6cca9b2081d849",
+        "ms": 11.238,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "0dca4acad7a3f8db9613e573be96c789f6fd11e2b8a7e79632444a6409b21cb8",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      },
+      {
+        "stage": "neutral",
+        "run": "4585c87fca9f490c82585bb147d42483",
+        "input": "85cef75ac23e0f300a3a9f849a916cd6af61b46f47b95d404959691b6aee2653",
+        "stream": "c10c12407f707c8f3319085546b72d4d7d2b63da30d4bd316787dd626e85b599",
+        "ms": 11.192,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "0dca4acad7a3f8db9613e573be96c789f6fd11e2b8a7e79632444a6409b21cb8",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      },
+      {
+        "stage": "candidate",
+        "run": "8b31c223315b4f549e5853eb8b5be7b8",
+        "input": "a1c86200940fde4ab9feb6d0070ad815f5b3bd2731a763c5729cbbe97e05bd3d",
+        "stream": "ec0623a646a5e906aaf93821e7578de22fefc64c0bc52e90999947a996c9f076",
+        "ms": 10.075,
+        "products": {
+          "fresh.c": "885be9e01c8d52eb88cff3dde649a50515c44a51ef1f871448c0fd7b34fcd9d1",
+          "fresh.ppo": "5ed0f3d9dd01cceacea3170a8442c5563fe01c9b68fd3e8457b5cea89c093682",
+          "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "99ede2335f62d258ae1813dd188f864e012f64811d5ccc20112e067b8e3d28c2"
+        ]
+      }
+    ],
+    "obligations": 14,
+    "evidence": [
+      {
+        "interval": [
+          31,
+          40
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V999628ED",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          42,
+          51
+        ],
+        "fact": [
+          "declaration",
+          [
+            31,
+            40
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              52,
+              54
+            ],
+            [
+              55,
+              62
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          75,
+          84
+        ],
+        "fact": [
+          "declaration",
+          [
+            31,
+            40
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          88,
+          97
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          176,
+          185
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          188,
+          197
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            42,
+            51
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          199,
+          208
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            75,
+            84
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          211,
+          220
+        ],
+        "fact": [
+          "reference",
+          [
+            31,
+            40
+          ],
+          [
+            75,
+            84
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          233,
+          242
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V91AF92DB",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          244,
+          253
+        ],
+        "fact": [
+          "declaration",
+          [
+            233,
+            242
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              254,
+              256
+            ],
+            [
+              257,
+              264
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          277,
+          286
+        ],
+        "fact": [
+          "declaration",
+          [
+            233,
+            242
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          290,
+          299
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            244,
+            253
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          311,
+          320
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            244,
+            253
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          323,
+          332
+        ],
+        "fact": [
+          "reference",
+          [
+            233,
+            242
+          ],
+          [
+            277,
+            286
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      }
+    ],
+    "ms": 48.452,
+    "schema": "hbci.rename-preview",
+    "version": 1
+  },
+  "parameter3": {
+    "ms": 47.365,
+    "edits": 4
+  },
+  "local3": {
+    "ms": 49.277,
+    "edits": 3
+  },
+  "Vc792a701": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "candidate recusado pelo compilador: Warning W0002  Redefinition or duplicate definition of #define __DATE__\nWarning W0002  Redefinition or duplicate definition of #define __TIME__\nWarning W0002  Redefinition or duplicate definition of #define __TIMESTAMP__\n\r/tmp/n2b.v4BT18oH/final/verified/project/fresh.prg(3) Error E0003  Duplicate variable declaration 'VC792A701'\n"
+  },
+  "ActivateSomething": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão ou origem composta do PP"
+  },
+  "X\nY": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "transporte requer ASCII gráfico sem espaços"
+  },
+  "X/**/": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: occurrences (42, 43), esperado None, observado ('declaration', (31, 40), 'PARAMETER', 'explicit', 'AS_NUMERIC', 'N', None, [(48, 50), (51, 58)], None)"
+  },
+  "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "token truncado ou divergente"
+  },
+  "loss": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "perda antes do fechamento: obligation"
+  },
+  "disabled": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "lacunas nativas: {'expressão sem resolução observada': 10}"
+  },
+  "binding": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "perda antes do fechamento: bind"
+  },
+  "coverage": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "cobertura do frontend ausente ou incompleta"
+  },
+  "no_candidate": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: occurrences (42, 51), esperado None, observado ('declaration', (31, 40), 'PARAMETER', 'explicit', 'AS_NUMERIC', 'N', None, [(52, 54), (55, 62)], None)"
+  },
+  "no_candidate_receipt": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "recompilação independente ausente: candidate"
+  },
+  "swap_input": "#include \"choice.ch\"\r\nFUNCTION V999628ed( Vcdf1ab8c AS NUMERIC )\r\n   LOCAL Vc792a701 := Vcdf1ab8c\r\n   // café V25f6433a Vc792a701\r\n   RETURN { \"açúcar V25f6433a Vc792a701\", Vcdf1ab8c + Vc792a701, Vcdf1ab8c - Vc792a701 }\r\nFUNCTION V91af92db( V25f6433a AS NUMERIC )\r\n   LOCAL Vc792a701 := V25f6433a\r\n   RETURN V25f6433a + Vc792a701\r\n",
+  "swap": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: occurrences (188, 197), esperado ('reference', (31, 40), (42, 51), 'R', {'R': 1}, {'R': 1}), observado ('reference', (31, 40), (75, 84), 'R', {'R': 1}, {'R': 1})"
+  },
+  "owner": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: occurrences (92, 105), esperado ('reference', (31, 40), (42, 55), 'R', {'R': 1}, {'R': 1}), observado ('reference', (249, 258), (42, 55), 'R', {'R': 1}, {'R': 1})"
+  },
+  "dependency": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "PRG ou dependência alterada"
+  },
+  "input": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "PRG ou dependência alterada"
+  },
+  "profile": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "perfil ou descoberta alterada"
+  },
+  "folded_input": "// nova unidade\nFUNCTION V999628ed( V25f6433a AS NUMERIC )\n RETURN IIf( .T., 42, V25f6433a )\n",
+  "discard_loss": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "perda antes do fechamento: eliminated"
+  },
+  "folded": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "IIf descartado antes do vínculo"
+  },
+  "macro": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "macro no fluxo léxico"
+  },
+  "capture": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "captura de variável em bloco"
+  },
+  "stale_id": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "declaração ausente, ambígua ou sem tipo atestado"
+  },
+  "enumerator": "--- a/fresh.prg\n+++ b/fresh.prg\n@@ -1,5 +1,5 @@\n FUNCTION V999628ed()\n- LOCAL V25f6433a\n- FOR EACH V25f6433a IN { 1, 2 }\n+ LOCAL Vac65e664Long\n+ FOR EACH Vac65e664Long IN { 1, 2 }\n  NEXT\n  RETURN NIL\n"
+}

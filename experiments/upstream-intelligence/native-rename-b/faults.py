@@ -17,6 +17,12 @@ source = runtime / "observer.c"
 body = source.read_text()
 anchor = '      record[ len++ ]'
 assert body.count(anchor) == 1
+hook = "   frame = owner_for( HB_COMP_PARAM->functions.pLast );"
+start = body.index("void up17_resolved(")
+i = body.index(hook, start)
+body = body[:i] + """   if( preview && ! strcmp( getenv( "HBCI_PREVIEW" ), "disable-observer" ) )
+      return;
+""" + body[i:]
 source.write_text(body.replace(anchor, r'''      /* Omit before fwrite, checksum and count. Keep decision counters intact. */
       if( getenv( "HBCI_PREVIEW" ) && ! strncmp( record, getenv( "HBCI_PREVIEW" ),
                                                 strlen( getenv( "HBCI_PREVIEW" ) ) ) )

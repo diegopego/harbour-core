@@ -31,3 +31,24 @@ extremos de tipo e folhas do PP. Toda expansão, junção, macro, quadro
 de bloco ou uso sem prova bloqueia a unidade. Os IDs de execução dos
 três recibos são distintos. Cada execução observada precisa atestar os
 bytes lidos e reproduzir os produtos e diagnósticos da referência.
+
+## Controles independentes
+
+O reprodutor compila outro produtor a partir de 48512fbd53 em /tmp.
+O injetor escolhe um único registro para omitir antes da escrita e das
+somas estruturais ou interrompe up17_resolved na entrada. O índice
+desse prefixo é criado sem a falha. A seleção da falha só existe na
+cópia descartável. Os testes de consumidor substituem preview.py por
+montagem somente leitura. A troca altera os bytes candidatos antes dos
+dois compiladores. A adulteração de dono ocorre após a decodificação.
+A ausência da compilação é exercitada por troca da coleta pela neutra
+e, separadamente, por repetição do recibo. Os resultados não autenticam
+um produtor hostil capaz de forjar todas as observações correlacionadas.
+
+O fechamento exige todos os IdentName, até em rotinas alheias. A ABI 12
+transporta o id do token físico desde o lexer, associado à execução,
+módulo e arquivo. Uma rotina é excluída por scope e posição. Variáveis
+são selecionadas por inserção e alvo observado. A forma canônica do
+PP oficial só invalida inconsistências. Em casos de alias, chamadas ou
+palavras contextuais sem essa prova a unidade pode ser recusada por
+inteiro. Não há inferência pelo texto de identificadores.

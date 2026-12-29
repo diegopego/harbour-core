@@ -18,6 +18,11 @@ client = work / "client"
 subprocess.run([core / "bin/linux/gcc/hbmk2", area / "current/lib/hbci/current/rename-client.prg",
                 f"-o{client}", "-gtcgi", "-quiet"], check=True, cwd=work, capture_output=True)
 result = {}
+for variant in ("current", "fault"):
+    release = (area / variant / "lib/hbci/current").resolve()
+    meta = json.loads((release / "build/build.json").read_text())
+    result[variant] = dict(release=release.name, abi=meta["observer_abi"], instrument=meta["instrument_sha256"],
+                           compiler=meta["binaries"]["observed"]["sha256"])
 
 
 def hashes():
@@ -113,6 +118,7 @@ for dest, reason in ((b, "Duplicate"), ("ActivateSomething", "expansão"), ("X\n
 assert run("rename", "--at", *param, "--to", longer)["rule"] == "authority.rebinding"
 index(fault=True)
 for label, event, reason in (("loss", "obligation", "fechamento: obligation"),
+                             ("disabled", "disable-observer", "expressão sem resolução observada"),
                              ("binding", "bind", "fechamento: bind"),
                              ("coverage", "coverage", "cobertura do frontend")):
     reject(label, run(*ask, longer, inject=event), reason)
