@@ -1,0 +1,801 @@
+{
+  "savebuff": {
+    "sha256": "8242d270c4dbd09d834a6bea4c28702b6738fde5801d4e10a9a873c15c243734",
+    "rows": [
+      {
+        "site": [
+          49,
+          26,
+          2202,
+          2213,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 191.648,
+        "pp": 3,
+        "runs_ms": [
+          40.154,
+          55.499,
+          46.363
+        ]
+      },
+      {
+        "site": [
+          49,
+          39,
+          2215,
+          2219,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 203.01,
+        "pp": 3,
+        "runs_ms": [
+          42.485,
+          53.327,
+          50.989
+        ]
+      },
+      {
+        "site": [
+          54,
+          27,
+          2458,
+          2469,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 194.876,
+        "pp": 3,
+        "runs_ms": [
+          58.515,
+          48.929,
+          46.702
+        ]
+      },
+      {
+        "site": [
+          54,
+          40,
+          2471,
+          2475,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 216.881,
+        "pp": 3,
+        "runs_ms": [
+          46.98,
+          51.669,
+          63.783
+        ]
+      },
+      {
+        "site": [
+          59,
+          26,
+          2648,
+          2659,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 202.064,
+        "pp": 3,
+        "runs_ms": [
+          50.235,
+          67.36,
+          40.171
+        ]
+      },
+      {
+        "site": [
+          59,
+          39,
+          2661,
+          2665,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 216.487,
+        "pp": 3,
+        "runs_ms": [
+          49.067,
+          51.813,
+          73.946
+        ]
+      }
+    ]
+  },
+  "alert": {
+    "sha256": "c3db3f5bb204ca59f67bae114c7bff5e494975d3dc1a50ed001d10c6bcc37761",
+    "rows": [
+      {
+        "site": [
+          28,
+          17,
+          765,
+          773,
+          "CMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 318.162,
+        "pp": 2,
+        "runs_ms": [
+          65.364,
+          99.259,
+          83.884
+        ]
+      },
+      {
+        "site": [
+          28,
+          27,
+          775,
+          783,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 408.024,
+        "pp": 2,
+        "runs_ms": [
+          104.7,
+          106.98,
+          92.843
+        ]
+      },
+      {
+        "site": [
+          28,
+          37,
+          785,
+          795,
+          "CCOLORNORM",
+          "PARAMETER",
+          "cNormal"
+        ],
+        "edits": 11,
+        "ms": 526.583,
+        "pp": 2,
+        "runs_ms": [
+          141.426,
+          120.225,
+          172.919
+        ]
+      },
+      {
+        "site": [
+          30,
+          10,
+          808,
+          818,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 390.82,
+        "pp": 2,
+        "runs_ms": [
+          118.62,
+          103.82,
+          115.499
+        ]
+      },
+      {
+        "site": [
+          31,
+          10,
+          828,
+          838,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 6,
+        "ms": 388.127,
+        "pp": 2,
+        "runs_ms": [
+          108.639,
+          106.992,
+          83.506
+        ]
+      },
+      {
+        "site": [
+          32,
+          10,
+          848,
+          855,
+          "COPTION",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 345.416,
+        "pp": 2,
+        "runs_ms": [
+          75.817,
+          84.813,
+          122.075
+        ]
+      },
+      {
+        "site": [
+          33,
+          10,
+          865,
+          869,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 367.227,
+        "pp": 2,
+        "runs_ms": [
+          101.802,
+          108.872,
+          90.223
+        ]
+      },
+      {
+        "site": [
+          85,
+          20,
+          2279,
+          2287,
+          "XMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 10,
+        "ms": 340.001,
+        "pp": 2,
+        "runs_ms": [
+          85.743,
+          73.547,
+          113.261
+        ]
+      },
+      {
+        "site": [
+          85,
+          30,
+          2289,
+          2297,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 395.131,
+        "pp": 2,
+        "runs_ms": [
+          136.202,
+          103.877,
+          73.186
+        ]
+      },
+      {
+        "site": [
+          85,
+          40,
+          2299,
+          2309,
+          "CCOLORNORM",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 11,
+        "ms": 393.647,
+        "pp": 2,
+        "runs_ms": [
+          76.097,
+          119.919,
+          142.967
+        ]
+      },
+      {
+        "site": [
+          85,
+          52,
+          2311,
+          2317,
+          "NDELAY",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 453.394,
+        "pp": 2,
+        "runs_ms": [
+          130.226,
+          106.616,
+          134.064
+        ]
+      },
+      {
+        "site": [
+          87,
+          10,
+          2330,
+          2338,
+          "CMESSAGE",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 7,
+        "ms": 526.098,
+        "pp": 2,
+        "runs_ms": [
+          123.624,
+          152.673,
+          170.075
+        ]
+      },
+      {
+        "site": [
+          88,
+          10,
+          2348,
+          2358,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 392.321,
+        "pp": 2,
+        "runs_ms": [
+          125.246,
+          84.684,
+          109.144
+        ]
+      },
+      {
+        "site": [
+          89,
+          10,
+          2368,
+          2378,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 6,
+        "ms": 478.958,
+        "pp": 2,
+        "runs_ms": [
+          114.358,
+          150.615,
+          125.872
+        ]
+      },
+      {
+        "site": [
+          90,
+          10,
+          2388,
+          2395,
+          "CSTRING",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 8,
+        "ms": 456.342,
+        "pp": 2,
+        "runs_ms": [
+          128.381,
+          96.845,
+          137.225
+        ]
+      },
+      {
+        "site": [
+          91,
+          10,
+          2405,
+          2409,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 484.519,
+        "pp": 2,
+        "runs_ms": [
+          164.391,
+          126.359,
+          113.18
+        ]
+      }
+    ]
+  },
+  "adir": {
+    "sha256": "890192aa498ef9e44bcc2afdf13df20b8afe55eaff33a97d984593878f55ab1d",
+    "rows": [
+      {
+        "site": [
+          49,
+          16,
+          2176,
+          2185,
+          "CFILEMASK",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 191.819,
+        "pp": 5,
+        "runs_ms": [
+          60.894,
+          47.077,
+          46.463
+        ]
+      },
+      {
+        "site": [
+          49,
+          27,
+          2187,
+          2192,
+          "ANAME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 255.533,
+        "pp": 5,
+        "runs_ms": [
+          91.947,
+          50.766,
+          46.317
+        ]
+      },
+      {
+        "site": [
+          49,
+          34,
+          2194,
+          2199,
+          "ASIZE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 234.895,
+        "pp": 5,
+        "runs_ms": [
+          49.475,
+          80.625,
+          52.693
+        ]
+      },
+      {
+        "site": [
+          49,
+          41,
+          2201,
+          2206,
+          "ADATE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 238.484,
+        "pp": 5,
+        "runs_ms": [
+          52.317,
+          55.129,
+          62.157
+        ]
+      },
+      {
+        "site": [
+          49,
+          48,
+          2208,
+          2213,
+          "ATIME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 255.835,
+        "pp": 5,
+        "runs_ms": [
+          89.737,
+          81.938,
+          44.918
+        ]
+      },
+      {
+        "site": [
+          49,
+          55,
+          2215,
+          2220,
+          "AATTR",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 267.021,
+        "pp": 5,
+        "runs_ms": [
+          64.231,
+          70.331,
+          67.214
+        ]
+      },
+      {
+        "site": [
+          51,
+          10,
+          2233,
+          2237,
+          "ADIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 189.005,
+        "pp": 5,
+        "runs_ms": [
+          45.942,
+          41.212,
+          61.74
+        ]
+      },
+      {
+        "site": [
+          52,
+          10,
+          2247,
+          2254,
+          "NDIRLEN",
+          "LOCAL",
+          "nEntries"
+        ],
+        "edits": 4,
+        "ms": 239.912,
+        "pp": 5,
+        "runs_ms": [
+          58.764,
+          69.309,
+          55.501
+        ]
+      },
+      {
+        "site": [
+          53,
+          10,
+          2264,
+          2271,
+          "NDIRPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 13,
+        "ms": 234.22,
+        "pp": 5,
+        "runs_ms": [
+          44.61,
+          67.436,
+          68.164
+        ]
+      },
+      {
+        "site": [
+          55,
+          10,
+          2282,
+          2290,
+          "NNAMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 214.01,
+        "pp": 5,
+        "runs_ms": [
+          57.796,
+          51.567,
+          49.011
+        ]
+      },
+      {
+        "site": [
+          55,
+          20,
+          2292,
+          2300,
+          "NSIZELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 284.715,
+        "pp": 5,
+        "runs_ms": [
+          93.739,
+          83.446,
+          50.825
+        ]
+      },
+      {
+        "site": [
+          55,
+          30,
+          2302,
+          2310,
+          "NDATELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 216.888,
+        "pp": 5,
+        "runs_ms": [
+          62.903,
+          48.496,
+          58.073
+        ]
+      },
+      {
+        "site": [
+          55,
+          40,
+          2312,
+          2320,
+          "NTIMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 220.501,
+        "pp": 5,
+        "runs_ms": [
+          46.541,
+          51.616,
+          56.178
+        ]
+      },
+      {
+        "site": [
+          55,
+          50,
+          2322,
+          2330,
+          "NATTRLEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 253.485,
+        "pp": 5,
+        "runs_ms": [
+          50.288,
+          62.653,
+          85.346
+        ]
+      },
+      {
+        "site": [
+          57,
+          10,
+          2341,
+          2350,
+          "AFILEINFO",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 7,
+        "ms": 219.738,
+        "pp": 5,
+        "runs_ms": [
+          57.624,
+          45.755,
+          50.63
+        ]
+      },
+      {
+        "site": [
+          59,
+          10,
+          2361,
+          2365,
+          "CDIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 243.883,
+        "pp": 5,
+        "runs_ms": [
+          72.992,
+          54.038,
+          52.969
+        ]
+      },
+      {
+        "site": [
+          60,
+          10,
+          2375,
+          2380,
+          "CNAME",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 180.996,
+        "pp": 5,
+        "runs_ms": [
+          53.129,
+          42.535,
+          37.928
+        ]
+      },
+      {
+        "site": [
+          61,
+          10,
+          2390,
+          2394,
+          "CEXT",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 182.68,
+        "pp": 5,
+        "runs_ms": [
+          58.803,
+          37.725,
+          40.457
+        ]
+      }
+    ]
+  },
+  "readkey": {
+    "sha256": "8a9b153b5dcb62c1695096742059969bbedd45259cd7bbd3a0a300b6b1e7e1fb",
+    "rows": [
+      {
+        "site": [
+          51,
+          10,
+          2190,
+          2194,
+          "NKEY",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 15,
+        "ms": 297.22,
+        "pp": 10,
+        "runs_ms": [
+          92.94,
+          83.013,
+          66.967
+        ]
+      }
+    ]
+  }
+}

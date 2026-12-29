@@ -1,5 +1,12 @@
 # Usando HBCI com Codex
 
+## N3 · ABI 14
+
+Use a [consulta instalada e o cliente Harbour](EXPRESSION-ORIGIN.md) para
+seguir um identificador na posição física e a [prévia](RENAME-PREVIEW.md)
+para revisar um novo nome de parâmetro ou LOCAL. [Pergunta de descoberta](../native-expressions/DISCOVERY.md).
+As seções anteriores à ABI 14 são históricas.
+
 ## 80J · ABI 10
 
 No perfil intl, quais rotinas do utilitário contêm chamadas físicas a hb_FNameExtSetDef? Cite linhas e limites da cobertura sem executar o programa.

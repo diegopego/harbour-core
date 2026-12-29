@@ -1,4 +1,4 @@
-# Prévia experimental de renomeação · HBCI 0.11.0
+# Prévia experimental de renomeação · HBCI 0.12.0
 
 Em Linux x86-64 use os [pré-requisitos de construção](INSTALL.md) e
 `/usr/bin/bwrap` com namespaces de usuário habilitados. O instalador usa
@@ -73,7 +73,7 @@ Depois de trocar a ABI use um índice separado ou reindexe explicitamente.
 Para voltar, reative o prefixo e o estado anteriores. A ação `rename`
 continua bloqueada.
 
-## Como revisar expansões na ABI 13
+## Como revisar expansões desde a ABI 13
 
 Em uma prévia aceita, `expansions` enumera os disparos na ordem do PP
 original. Cada entrada inclui a regra instalada (`rule`), seu gatilho no
@@ -107,3 +107,15 @@ parser, com o intervalo do dono e os bytes físicos em hexadecimal.
 - O resultado vale para a receita e os bytes revalidados. Alterações em
   strings, comentários, código inativo ou outros perfis ficam fora da
   proposta. Não há garantia geral de comportamento ou aplicação automática.
+
+## ABI 14
+
+A prévia compara também as transições observadas, inclusive nas rotinas
+não editadas. Em `transformations` cada item registra intervalo, dono,
+decisão, passos e seleções. Um passo traz fase, código do nó, bytes de
+literal quando disponíveis e intervalo relacionado. O fechamento adicional
+abrange reduções de chamadas para String de até 64 bytes e mensagens com
+receptor transformado e vinculado por referência pelo Core. STATIC de
+módulo sem inicialização pode participar da comparação como declaração
+intacta. Os alvos continuam restritos a parâmetros formais e LOCAL.
+Consulte [origem de expressão](EXPRESSION-ORIGIN.md) para investigar cada sítio.

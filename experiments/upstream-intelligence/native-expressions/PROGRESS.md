@@ -1,3 +1,8 @@
+N3.5 encerrada. Último commit confirmado antes do fechamento 3c3d444522.
+Sem impedimento local. Próxima verificação exclusiva de publicação e SHA.
+Segunda instalação reproduziu as 41 projeções, bytes e hashes de diff.
+Guia e cliente testados. Nenhum avanço de ciclo.
+
 N3.4 concluída. Próxima entrega N3.5. Sem impedimento. Último commit 303b634bfa.
 N3.3 consulta e prévia instaladas em ensaio. Próximo congelar e falsificar. Último commit 955080634e.
 N3.2 produtor observado. Próxima etapa transporte e consulta. Último commit 823d039044.

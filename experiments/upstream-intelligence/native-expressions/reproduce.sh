@@ -21,10 +21,13 @@ if bash "$e/verify-spec.sh" native-rename-c SPIKE-MAIN.md >/dev/null 2>&1; then 
 python3 "$h/tests/replay_install.py" "$old" "$t/base-package" "$t/base" >"$t/base.log"
 python3 "$c/measure.py" "$t/base" "$t/state13" "$c/results/after.json" >"$t/before.json"
 python3 "$h/install.py" install --prefix "$t/current" --compiler-source "$PWD" >"$t/current.log"
+"$t/current/bin/hbci" --project "$PWD" --state-dir "$t/verify" --profile alert init --file src/rtl/alert.prg --mode 0 -I "$PWD/include"
+"$t/current/bin/hbci" --project "$PWD" --state-dir "$t/verify" --profile alert index --details >"$t/index.json"
 python3 "$lab/real.py" profiles "$t" >"$t/profiles.jsonl"
 python3 "$lab/real.py" "$t/current" "$t/state14" "$t/before.json" >"$t/after.json"
 python3 "$lab/audit.py" "$t" >"$t/audit.jsonl"
 python3 "$lab/fresh.py" "$t" 187478494670810 >"$t/fresh.json"
+python3 "$lab/complement.py" "$t" >"$t/complement.jsonl"
 python3 "$lab/challenge.py" "$t" >"$t/challenge.json"
 python3 "$lab/remove.py" "$t" "$product" >"$t/removed.log"
 python3 "$b/faults.py" "$t" "$product" >"$t/fault.log"
@@ -53,3 +56,4 @@ build.build(Path(sys.argv[1])/"suppressed", Path.cwd(), suppress_declared_type=T
 PY
 bash "$b/classes.sh" "$t"
 bash "$lab/history.sh" "$t"
+python3 "$lab/evidence.py" "$t" "$t/results"

@@ -269,3 +269,8 @@ Diego autorizou [N3](experiments/upstream-intelligence/native-expressions/SPEC.m
 em experiment/hbci-native-expressions sobre d1e815159084ebfc8a78c35118704c6311ecde83.
 Investigar identidade antes da redução, consulta instalada e recuperação
 com prova integral. N4 e 91–95 suspensas.
+
+[Entrega N3.5](experiments/upstream-intelligence/native-expressions/REPORT.md)
+com consulta instalada por posição e prévia direta na ABI 14. Preservados
+25 aceites e recuperados 16 no denominador gc0. Continuam os bloqueios
+sem cobertura, inclusive perfis de múltiplas unidades. N4 e 91–95 suspensas.

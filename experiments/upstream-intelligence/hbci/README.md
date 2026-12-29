@@ -1,5 +1,12 @@
 # hbci · Harbour Code Intelligence
 
+## N3 · ABI 14
+
+Use a [consulta instalada e o cliente Harbour](EXPRESSION-ORIGIN.md) para
+seguir um identificador na posição física e a [prévia](RENAME-PREVIEW.md)
+para revisar um novo nome de parâmetro ou LOCAL. [Pergunta de descoberta](../native-expressions/DISCOVERY.md).
+As seções anteriores à ABI 14 são históricas.
+
 ## Vigente após 80E
 
 Com o [cliente Harbour](../51-55-calls/client.prg) compilado, use `"$area/client" "$cli" "$PWD" "$area/state" intl audit utils/hbi18n/hbi18n.prg Len`.
