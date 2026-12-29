@@ -1,0 +1,689 @@
+{
+  "savebuff": {
+    "sha256": "8242d270c4dbd09d834a6bea4c28702b6738fde5801d4e10a9a873c15c243734",
+    "rows": [
+      {
+        "site": [
+          49,
+          26,
+          2202,
+          2213,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 83.722,
+        "pp": 3,
+        "runs_ms": [
+          19.782,
+          19.435,
+          19.646
+        ]
+      },
+      {
+        "site": [
+          49,
+          39,
+          2215,
+          2219,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 85.048,
+        "pp": 3,
+        "runs_ms": [
+          19.007,
+          21.45,
+          20.842
+        ]
+      },
+      {
+        "site": [
+          54,
+          27,
+          2458,
+          2469,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 80.426,
+        "pp": 3,
+        "runs_ms": [
+          18.502,
+          17.186,
+          19.171
+        ]
+      },
+      {
+        "site": [
+          54,
+          40,
+          2471,
+          2475,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 89.119,
+        "pp": 3,
+        "runs_ms": [
+          23.491,
+          19.348,
+          19.404
+        ]
+      },
+      {
+        "site": [
+          59,
+          26,
+          2648,
+          2659,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 83.711,
+        "pp": 3,
+        "runs_ms": [
+          20.401,
+          17.129,
+          20.644
+        ]
+      },
+      {
+        "site": [
+          59,
+          39,
+          2661,
+          2665,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 2,
+        "ms": 87.457,
+        "pp": 3,
+        "runs_ms": [
+          23.242,
+          18.178,
+          20.916
+        ]
+      }
+    ]
+  },
+  "alert": {
+    "sha256": "c3db3f5bb204ca59f67bae114c7bff5e494975d3dc1a50ed001d10c6bcc37761",
+    "rows": [
+      {
+        "site": [
+          28,
+          17,
+          765,
+          773,
+          "CMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          28,
+          27,
+          775,
+          783,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          28,
+          37,
+          785,
+          795,
+          "CCOLORNORM",
+          "PARAMETER",
+          "cNormal"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          30,
+          10,
+          808,
+          818,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          31,
+          10,
+          828,
+          838,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          32,
+          10,
+          848,
+          855,
+          "COPTION",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          33,
+          10,
+          865,
+          869,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          85,
+          20,
+          2279,
+          2287,
+          "XMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          85,
+          30,
+          2289,
+          2297,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          85,
+          40,
+          2299,
+          2309,
+          "CCOLORNORM",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          85,
+          52,
+          2311,
+          2317,
+          "NDELAY",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          87,
+          10,
+          2330,
+          2338,
+          "CMESSAGE",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          88,
+          10,
+          2348,
+          2358,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          89,
+          10,
+          2368,
+          2378,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          90,
+          10,
+          2388,
+          2395,
+          "CSTRING",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      },
+      {
+        "site": [
+          91,
+          10,
+          2405,
+          2409,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "lacunas nativas: {'expressão sem resolução observada': 4, 'papel de acesso indeterminado': 1} em 51:40 (expressão sem resolução observada)"
+      }
+    ]
+  },
+  "adir": {
+    "sha256": "890192aa498ef9e44bcc2afdf13df20b8afe55eaff33a97d984593878f55ab1d",
+    "rows": [
+      {
+        "site": [
+          49,
+          16,
+          2176,
+          2185,
+          "CFILEMASK",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 84.139,
+        "pp": 5,
+        "runs_ms": [
+          19.796,
+          18.156,
+          19.895
+        ]
+      },
+      {
+        "site": [
+          49,
+          27,
+          2187,
+          2192,
+          "ANAME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 109.347,
+        "pp": 5,
+        "runs_ms": [
+          24.635,
+          32.376,
+          23.685
+        ]
+      },
+      {
+        "site": [
+          49,
+          34,
+          2194,
+          2199,
+          "ASIZE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 129.694,
+        "pp": 5,
+        "runs_ms": [
+          26.536,
+          33.948,
+          32.383
+        ]
+      },
+      {
+        "site": [
+          49,
+          41,
+          2201,
+          2206,
+          "ADATE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 85.138,
+        "pp": 5,
+        "runs_ms": [
+          19.718,
+          18.317,
+          20.141
+        ]
+      },
+      {
+        "site": [
+          49,
+          48,
+          2208,
+          2213,
+          "ATIME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 86.021,
+        "pp": 5,
+        "runs_ms": [
+          18.694,
+          20.142,
+          19.216
+        ]
+      },
+      {
+        "site": [
+          49,
+          55,
+          2215,
+          2220,
+          "AATTR",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "edits": 5,
+        "ms": 83.413,
+        "pp": 5,
+        "runs_ms": [
+          18.34,
+          19.406,
+          18.564
+        ]
+      },
+      {
+        "site": [
+          51,
+          10,
+          2233,
+          2237,
+          "ADIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 81.895,
+        "pp": 5,
+        "runs_ms": [
+          20.029,
+          20.034,
+          17.8
+        ]
+      },
+      {
+        "site": [
+          52,
+          10,
+          2247,
+          2254,
+          "NDIRLEN",
+          "LOCAL",
+          "nEntries"
+        ],
+        "edits": 4,
+        "ms": 86.334,
+        "pp": 5,
+        "runs_ms": [
+          19.721,
+          19.634,
+          20.074
+        ]
+      },
+      {
+        "site": [
+          53,
+          10,
+          2264,
+          2271,
+          "NDIRPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 13,
+        "ms": 88.712,
+        "pp": 5,
+        "runs_ms": [
+          18.401,
+          18.283,
+          21.31
+        ]
+      },
+      {
+        "site": [
+          55,
+          10,
+          2282,
+          2290,
+          "NNAMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 86.241,
+        "pp": 5,
+        "runs_ms": [
+          19.165,
+          20.607,
+          20.176
+        ]
+      },
+      {
+        "site": [
+          55,
+          20,
+          2292,
+          2300,
+          "NSIZELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 92.934,
+        "pp": 5,
+        "runs_ms": [
+          25.872,
+          21.464,
+          20.041
+        ]
+      },
+      {
+        "site": [
+          55,
+          30,
+          2302,
+          2310,
+          "NDATELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 82.1,
+        "pp": 5,
+        "runs_ms": [
+          19.536,
+          19.709,
+          18.801
+        ]
+      },
+      {
+        "site": [
+          55,
+          40,
+          2312,
+          2320,
+          "NTIMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 80.413,
+        "pp": 5,
+        "runs_ms": [
+          17.649,
+          20.265,
+          18.799
+        ]
+      },
+      {
+        "site": [
+          55,
+          50,
+          2322,
+          2330,
+          "NATTRLEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 4,
+        "ms": 94.994,
+        "pp": 5,
+        "runs_ms": [
+          22.267,
+          19.92,
+          23.53
+        ]
+      },
+      {
+        "site": [
+          57,
+          10,
+          2341,
+          2350,
+          "AFILEINFO",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 7,
+        "ms": 85.328,
+        "pp": 5,
+        "runs_ms": [
+          19.36,
+          18.459,
+          19.789
+        ]
+      },
+      {
+        "site": [
+          59,
+          10,
+          2361,
+          2365,
+          "CDIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 85.802,
+        "pp": 5,
+        "runs_ms": [
+          21.993,
+          19.375,
+          18.528
+        ]
+      },
+      {
+        "site": [
+          60,
+          10,
+          2375,
+          2380,
+          "CNAME",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 87.71,
+        "pp": 5,
+        "runs_ms": [
+          19.737,
+          19.634,
+          21.821
+        ]
+      },
+      {
+        "site": [
+          61,
+          10,
+          2390,
+          2394,
+          "CEXT",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 3,
+        "ms": 90.058,
+        "pp": 5,
+        "runs_ms": [
+          20.871,
+          23.899,
+          19.602
+        ]
+      }
+    ]
+  },
+  "readkey": {
+    "sha256": "8a9b153b5dcb62c1695096742059969bbedd45259cd7bbd3a0a300b6b1e7e1fb",
+    "rows": [
+      {
+        "site": [
+          51,
+          10,
+          2190,
+          2194,
+          "NKEY",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "edits": 15,
+        "ms": 104.388,
+        "pp": 10,
+        "runs_ms": [
+          29.248,
+          23.499,
+          25.72
+        ]
+      }
+    ]
+  }
+}

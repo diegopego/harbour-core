@@ -262,3 +262,10 @@ Após 174ee0ec66a8e10e4278a88466c7ff88eb87d801 Diego autorizou
 [N2C](experiments/upstream-intelligence/native-rename-c/SPEC.md) no branch
 experiment/hbci-native-rename-c. Exigir prova pelo PP para expansão
 independente e preservar revalidação integral. N3 e 91–95 suspensas.
+
+## Terceira entrega nativa · N3.1–N3.5
+
+Diego autorizou [N3](experiments/upstream-intelligence/native-expressions/SPEC.md)
+em experiment/hbci-native-expressions sobre d1e815159084ebfc8a78c35118704c6311ecde83.
+Investigar identidade antes da redução, consulta instalada e recuperação
+com prova integral. N4 e 91–95 suspensas.
