@@ -284,7 +284,7 @@
 @@ -762,3 +766,3 @@
   */
 -FunIdentCall: IdentName '(' ArgList ')'   { $$ = hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
-+FunIdentCall: IdentName '(' ArgList ')'   { $$ = up18_call( HB_COMP_PARAM, hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ), @1.first ); }
++FunIdentCall: IdentName '(' ArgList ')'   { hbci_callee( HB_COMP_PARAM, @1.first ); $$ = up18_call( HB_COMP_PARAM, hb_compExprNewFunCall( hb_compExprNewFunName( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ), @1.first ); }
              ;
 @@ -784,3 +788,3 @@
 
@@ -720,6 +720,19 @@
 +                                pBuffer, n );
 +                  }
 +               }
+@@ -1380,0 +1411 @@
++            PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
+@@ -1425,0 +1457,10 @@
++            if( hbci_preview() && s_up17_line_start >= 0 )
++            {
++               PHB_PP_TOKEN number = *slot;
++               if( HB_PP_TOKEN_ISEOC( number ) )
++                  number = number->pNext;
++               if( number && HB_PP_TOKEN_TYPE( number->type ) == HB_PP_TOKEN_NUMBER )
++                  up17_site( number, pState->pFile->file_in,
++                             s_up17_line_start + ( long ) ( pBuffer - hb_membufPtr( pState->pBuffer ) ),
++                             pBuffer, n );
++            }
 @@ -1490,0 +1521 @@
 +               PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
 @@ -1494,0 +1526,11 @@
@@ -786,7 +799,7 @@
 @@ -4399,0 +4468,2 @@
 +         if( HB_PP_TOKEN_TYPE( pResultPattern->type ) == HB_PP_TOKEN_KEYWORD )
 +            up18_pp_step( *pResultPtr, "literal", up18_pp_origin( pResultPattern ), 0, 0 );
-@@ -4438,0 +4509,37 @@
+@@ -4438,0 +4520,46 @@
 +   if( up17_enabled() )
 +   {
 +      PHB_PP_TOKEN token;
@@ -796,6 +809,15 @@
 +               pState->pFile ? pState->pFile->iCurrentLine : 0 );
 +      PHB_MEM_BUFFER preview = hb_membufNew();
 +      unsigned int marker, count = 0;
++      if( hbci_preview() && ! pRule->markers && pSource->pNext == pRule->pNextExpr &&
++          pRule->pResult && ! pRule->pResult->pNext && pFinalResult && ! pFinalResult->pNext &&
++          HB_PP_TOKEN_TYPE( pSource->type ) == HB_PP_TOKEN_KEYWORD &&
++          HB_PP_TOKEN_TYPE( pRule->pResult->type ) == HB_PP_TOKEN_NUMBER &&
++          HB_PP_TOKEN_TYPE( pFinalResult->type ) == HB_PP_TOKEN_NUMBER &&
++          pFinalResult->len == strlen( pFinalResult->value ) )
++         hbci_output( expansion, up18_pp_origin( pSource ),
++                      up18_pp_origin( pRule->pResult ), pFinalResult->value );
++
 +      up26_pp_preview( expansion, "matched", 0, 0,
 +                       hb_pp_tokenListStr( pSource, pRule->pNextExpr, HB_TRUE,
 +                                           preview, HB_TRUE, HB_FALSE ) );

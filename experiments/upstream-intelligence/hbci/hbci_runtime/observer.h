@@ -18,6 +18,9 @@ typedef struct
    } while( 0 )
 
 void hbci_token( int code, unsigned long site, int identifier, int macro );
+int hbci_preview( void );
+void hbci_callee( HB_COMP_DECL, unsigned long site );
+void hbci_output( unsigned long event, unsigned long input, unsigned long literal, const char * value );
 void hbci_name( unsigned long site );
 void up17_start( void );
 void up17_module( const char * path );

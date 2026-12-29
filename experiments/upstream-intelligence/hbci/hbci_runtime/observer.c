@@ -167,6 +167,22 @@ void up17_event( const char * format, ... )
 
 /* Preview only. Count at decision sites, independently of record writes. */
 static int preview, discarding;
+static unsigned long firings, outputs, callees, steps;
+
+int hbci_preview( void )
+{
+   return preview && up17_enabled();
+}
+
+void hbci_output( unsigned long event, unsigned long input, unsigned long literal, const char * value )
+{
+   if( hbci_preview() )
+   {
+      ++outputs;
+      up17_event( "pp-output\t%lu\t%lu\t%lu\t%s", event, input, literal, up17_hex( value ) );
+   }
+}
+
 static unsigned long lexed, names, bindings, discarded, eliminated;
 
 void hbci_token( int code, unsigned long site, int identifier, int macro )
@@ -209,7 +225,7 @@ void up17_start( void )
    {
       stream = fopen( path, "wb" );
       preview = getenv( "HBCI_PREVIEW" ) != NULL;
-      up17_event( "begin\t12\t%s\tcompiler-prg", run );
+      up17_event( "begin\t13\t%s\tcompiler-prg", run );
    }
 }
 
@@ -222,8 +238,8 @@ void up17_finish( int status )
           ! parameters && ! captures && ! symbols && ! rules && ! syntax_block )
       {
          if( preview )
-            up17_event( "coverage\t%lu\t%lu\t%lu\t%lu\t%lu",
-                        lexed, names, bindings, discarded, eliminated );
+            up17_event( "coverage\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu",
+                        lexed, names, bindings, discarded, eliminated, firings, outputs, callees, steps );
          fprintf( stream, "end\t%lu\t%08" PRIx32 "\t%d\n", count, checksum, status );
          fflush( stream );
       }
@@ -353,6 +369,7 @@ void up18_pp_step( PHB_PP_TOKEN token, const char * kind, unsigned long left, un
    {
       UP17_LINK * entry;
       up17_token_end( token );
+      ++steps;
       entry = add_site( token );
       if( entry )
          up17_event( "pp-step\t%lu\t%s\t%lu\t%lu\t%lu", entry->id, kind, left, right, expansion );
@@ -400,6 +417,7 @@ unsigned long up26_expand( const void * rule, PHB_PP_TOKEN match, const char * k
    if( id )
    {
       unsigned long event = ++next_id;
+      ++firings;
       up17_event( "pp-expand\t%lu\t%lu\t%lu\t%d\t%d", event, id, trigger, exact, line );
       return event;
    }
@@ -446,6 +464,16 @@ static UP17_LINK * owner_for( PHB_HFUNC frame )
        ( frame->cScope & HB_FS_INITEXIT ) == HB_FS_INITEXIT )
       frame = frame->pOwner;
    return find( owners, frame );
+}
+
+void hbci_callee( HB_COMP_DECL, unsigned long site )
+{
+   if( hbci_preview() )
+   {
+      UP17_LINK * frame = owner_for( HB_COMP_PARAM->functions.pLast );
+      ++callees;
+      up17_event( "callee\t%lu\t%lu", site, frame ? frame->id : 0 );
+   }
 }
 
 void up18_owner( PHB_HFUNC frame, unsigned long site, PHB_HFUNC parent, const char * kind )

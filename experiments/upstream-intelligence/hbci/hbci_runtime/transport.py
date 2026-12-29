@@ -69,8 +69,8 @@ def decode(payload, run, recipe, status, *, preview=False):
 
     if preview:
         widths.update({"lexeme": 4, "obligation": 1, "discard-iif": 0,
-                       "eliminated": 1, "coverage": 5})
-        proof = dict(lexeme=[], obligation=[], eliminated=[], binding=[], pp=[])
+                       "eliminated": 1, "coverage": 9, "callee": 2, "pp-output": 4})
+        proof = dict(lexeme=[], obligation=[], eliminated=[], binding=[], pp=[], callee=[], outputs={})
     if version >= 11:
         widths["declared-type"] = 6
     if version >= 9:
@@ -100,11 +100,18 @@ def decode(payload, run, recipe, status, *, preview=False):
         require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
         counters[kind] += 1
         if preview:
-            if kind in ("lexeme", "obligation", "eliminated"):
+            if kind in ("lexeme", "obligation", "eliminated", "callee"):
                 proof[kind].append(tuple(map(int, fields)))
+            elif kind == "pp-output":
+                event, trigger, literal = map(int, fields[:3])
+                require(event in expansions and event not in proof["outputs"] and
+                        trigger == expansions[event]["origin"] and literal in origin_graph,
+                        "expansão do PP sem origem de entrada ou literal")
+                proof["outputs"][event] = (literal, bytes.fromhex(fields[3]))
             elif kind == "coverage":
                 require(raw == lines[-2] and counters[kind] == 1, "selo de cobertura fora de ordem")
-                for event, total in zip(("lexeme", "obligation", "bind", "discard-iif", "eliminated"),
+                for event, total in zip(("lexeme", "obligation", "bind", "discard-iif", "eliminated",
+                                         "pp-expand", "pp-output", "callee", "pp-step"),
                                         fields, strict=True):
                     require(counters[event] == int(total), "perda antes do fechamento: " + event)
             elif kind in ("pp-rule", "pp-rule-end", "config", "pragma-gc"):
