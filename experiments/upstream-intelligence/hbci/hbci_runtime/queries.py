@@ -381,6 +381,9 @@ def query(area, root, view, config, args):
         if action == "rename-preview":
             import preview
             return preview.query(db, area, root, config, ns, picked, args, native_id, answer, context)
+        if action == "expression-origin":
+            import expression_origin
+            return expression_origin.query(db, root, ns, picked, args, native_id, answer)
         if action == "declared-type":
             import declared_type
             return declared_type.query(db, root, ns, picked, args, native_id, answer)

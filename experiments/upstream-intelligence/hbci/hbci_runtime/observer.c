@@ -555,6 +555,7 @@ void up18_insert( PHB_HFUNC owner, PHB_HVAR var, unsigned long site, int slot, i
                      site, slot, category );
 #if ! defined( HB_HBCI_SUPPRESS_DECLARED_TYPE )
          if( written_type && ( scope == HB_VSCOMP_LOCAL ||
+                               ( scope == HB_VSCOMP_STATIC && frame->role == 'M' ) ||
                                ( scope == HB_VSCOMP_PARAMETER && frame->role == 'F' ) ) )
             up17_event( "declared-type\t%lu\t%d\t%u\t%s\t%lu\t%lu",
                         entry->id, written_syntax.type_token,
@@ -711,11 +712,14 @@ void hbci_step( PHB_EXPR expr, const char * phase, PHB_EXPR related )
    if( item && item->site && item->role != 'B' )
    {
       UP17_LINK * peer = related ? find( expressions, related ) : NULL;
+      char literal[ 129 ] = "-";
+      if( expr->ExprType == HB_ET_STRING && expr->nLength <= 64 && ! strcmp( phase, "reduce-out" ) )
+         hex( literal, expr->value.asString.string, expr->nLength );
       ++transitions;
-      up17_event( "transition\t%s\t%lu\t%lu\t%lu\t%s\t%d\t%s\t%lu",
+      up17_event( "transition\t%s\t%lu\t%lu\t%lu\t%s\t%d\t%s\t%lu\t%s",
                   session, item->id, item->parent, item->site, phase,
                   ( int ) expr->ExprType, up17_hex( hb_compExprDescription( expr ) ),
-                  peer ? peer->id : 0 );
+                  peer && peer->role != 'B' ? peer->id : 0, literal );
    }
 }
 

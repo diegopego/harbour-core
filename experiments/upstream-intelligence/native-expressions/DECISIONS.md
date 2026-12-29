@@ -19,3 +19,19 @@ desconhecido. Nenhum seletor ou intrínseco é reconhecido no observador.
 Revisados rules.json e consumers de freeze.json 12B. Nenhum uso novo das
 réplicas expiradas. Os consumidores usam apenas identidade, posição,
 tipo de nó, transições e vínculos do frontend. Mantidos controles 12C.
+
+O primeiro ensaio instalado recusou Alert por tipo sem atestado. Além
+dos 16 alvos há STATIC de módulo, com usos em mais de uma rotina.
+A decisão AsType já acompanhava a inserção. O observador agora a publica
+também para esse quadro. O dono é identificado pela unidade e nome de
+módulo, sem inventar posição. Só aceitamos STATIC de módulo sem inicialização
+observada e não o oferecemos como alvo.
+
+A projeção da prévia compara todos os passos por intervalo, inclusive
+pares receptor/seletor, seleção de símbolo e bytes de resultado de String
+até 64 bytes. Apenas esse resultado com testemunho de chamada e a mensagem
+com verificação recíproca e emissão A podem encerrar as respectivas
+lacunas. Permanecem obrigatórias as demais provas, incluindo todo
+IdentName. O índice conserva a lacuna de resolução convencional.
+O descarte ainda veta a prévia. Uma declaração sem uso observado não
+supre uma obrigação. Nenhum consumidor legado desativado foi reativado.

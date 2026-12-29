@@ -35,6 +35,60 @@ def absolute(cwd, path):
     return os.path.join(cwd, path)
 
 
+def expression_rows(traces, expressions, bindings, calls, messages, owners, tokens, location):
+    """Correlate native handles while still in one compiler invocation."""
+    rows = {}
+    for key, (owner, token) in expressions.items():
+        steps = traces[key]
+        phases = [s["phase"] for s in steps]
+        outcomes = [s for s in steps if s["phase"] == "reduce-out"]
+        changes = [s for s in outcomes if s["type"] != constant("HB_ET_FUNCALL")]
+        discarded = [p for p in phases if p.startswith("discard-")]
+        selected = calls.get(key, [])
+        bound = bindings.get(key, [])
+        sends = [s for s in steps if s["phase"] == "message"]
+        decision, missing = "unobserved", "binding-or-transformation"
+        if changes:
+            decision, missing = "reduced", "result-emission"
+        elif selected:
+            decision, missing = "symbol-selected", "runtime"
+        elif sends:
+            decision, missing = "message", "runtime-dispatch"
+        elif bound:
+            decision, missing = "bound", "runtime"
+        elif outcomes:
+            decision, missing = "preserved-at-reduction", "symbol-selection"
+        if discarded:
+            decision, missing = discarded[-1], "discarded-before-emission"
+        rows[key] = dict(owner_id=owner, owner=owners.get(owner, {}).get("name"),
+                         token=token, site=location(token), origin=tokens[token][-1] or None,
+                         expanded=tokens[token][3].decode(errors="backslashreplace"),
+                         steps=steps, decision=decision, first_missing=missing,
+                         bindings=bound, selections=selected, retired=True)
+
+    # Only close a preview obligation with its own native witness.
+    closed = {}
+    emitted = {(m["owner"], m["token"], m["name"]) for m in messages}
+    for key, row in rows.items():
+        steps = row["steps"]
+        if row["decision"] == "reduced" and steps[-1]["type"] == constant("HB_ET_STRING"):
+            if (steps[-1]["literal"] is not None and steps[0]["type"] == constant("HB_ET_FUNCALL") and steps[1]["phase"] == "call"
+                    and steps[-1]["phase"] == "reduce-out" and not row["selections"] and not row["bindings"]):
+                closed[key] = "reduced"
+        if row["decision"] == "message" and steps[0]["type"] == constant("HB_ET_SEND"):
+            peer = steps[-1]["peer"]
+            receiver = rows.get(peer)
+            if (receiver and steps[-1]["phase"] == "message"
+                    and receiver["owner_id"] == row["owner_id"]
+                    and (row["owner_id"], row["token"], row["expanded"]) in emitted
+                    and receiver["steps"][0]["type"] == constant("HB_ET_VARIABLE")
+                    and any(s["phase"] == "check-method" and s["peer"] == key and
+                            s["type"] == constant("HB_ET_VARREF") for s in receiver["steps"])
+                    and any(b["role"] == b["emitted"] == "A" for b in receiver["bindings"])):
+                closed[key] = "message"
+    return rows, closed
+
+
 def decode(payload, run, recipe, status, *, preview=False):
     lines = payload.splitlines(keepends=True)
     require(len(lines) >= 3 and all(line.endswith(b"\n") for line in lines), "fluxo truncado")
@@ -59,8 +113,10 @@ def decode(payload, run, recipe, status, *, preview=False):
     openings, timeline, initial_modes, mode_changes = [], [], [], []
     rules, active_rules, expansions = {}, set(), {}
     previews = {}
+    traces, reductions, bound, selected = {}, set(), {}, {}
+
     dynamic, dynamic_uses = [], Counter()
-    widths = {"file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
+    widths = {"transition": 9, "transitions": 1, "file": 11, "bytes": 3, "close": 1, "miss": 4, "include-path": 1,
               "pp-rule": 5, "pp-rule-end": 3, "pp-expand": 5, "pp-preview": 6, "pp-capture-count": 2,
               "define": 2, "config": 4, "mode-initial": 1, "pragma-gc": 4, "module": 1, "token": 6, "pp-leaf": 4, "pp-step": 5, "owner": 5, "routine": 6, "decl": 5, "decl-end": 1, "owner-end": 1, "outside": 4 if version >= 5 else 2,
               "variable-declaration": 4, "alias-access": 8, "message-receiver": 2,
@@ -274,7 +330,7 @@ def decode(payload, run, recipe, status, *, preview=False):
         elif kind == "declared-type":
             entry, token_code, parser_code = map(int, fields[:3])
             first, last = map(int, fields[4:])
-            require(entry == adjacent_declaration and variables[entry][3] in ("LOCAL", "PARAMETER"),
+            require(entry == adjacent_declaration and variables[entry][3] in ("LOCAL", "PARAMETER", "MODULE_STATIC"),
                     "identidade da declaração de tipo incompatível")
             token_name = recipe.get("declared_type_tokens", {}).get(str(token_code))
             require(0 <= parser_code <= 255 and
@@ -292,10 +348,34 @@ def decode(payload, run, recipe, status, *, preview=False):
             entry, owner, token = new(fields[0]), *map(int, fields[1:])
             require((not owner or owner in open_owners) and token in tokens, "expressão pendente")
             expressions[entry] = (owner, token)
+            traces[entry] = []
             live.add(entry)
+        elif kind == "transition":
+            session, key, owner, site, phase, code, description, peer, literal = fields
+            key, peer, code = int(key), int(peer), int(code)
+            require(session == run and key in live and expressions[key] == (int(owner), int(site))
+                    and (not peer or peer in live), "identidade, origem ou dono de expressão divergente")
+            trail = traces[key]
+            require((phase == "create") == (not trail) and phase in
+                    ("create", "call", "function-ref", "reduce-in", "reduce-out", "check-method",
+                     "message", "discard-true", "discard-false"), "fase de expressão incompatível")
+            if phase == "reduce-in":
+                require(key not in reductions and code == constant("HB_ET_FUNCALL"), "redução incompatível")
+                reductions.add(key)
+            elif phase == "reduce-out":
+                require(key in reductions, "resultado sem entrada de redução")
+                reductions.remove(key)
+            require(literal == "-" or (phase == "reduce-out" and code == constant("HB_ET_STRING")
+                                       and len(bytes.fromhex(literal)) <= 64), "literal incompatível")
+            trail.append(dict(phase=phase, type=code, description=text(description), peer=peer or None,
+                              literal=None if literal == "-" else literal))
+        elif kind == "transitions":
+            require(counters[kind] == 1 and int(fields[0]) == counters["transition"],
+                    "perda de transição de expressão")
         elif kind == "retire":
             entry = int(fields[0])
             require(entry in live, "fim de expressão incompatível")
+            require(traces[entry] and entry not in reductions, "trilha de expressão incompleta")
             live.remove(entry)
         elif kind == "outside":
             expression, scope = map(int, fields[:2])
@@ -366,6 +446,8 @@ def decode(payload, run, recipe, status, *, preview=False):
             else:
                 require(not capture and scope in (constant("HB_VS_STATIC_VAR"), constant("HB_VS_GLOBAL_STATIC")) and slot > 0 and
                         category in ("FUNCTION_STATIC", "MODULE_STATIC"), "seletor STATIC incompatível")
+            bound.setdefault(expression, []).append(dict(target=target, role=fields[3], emitted=fields[4],
+                                                          owner=frame, slot=slot))
             references.append((target, token, fields[3], fields[4], frame, capture))
             pursued.add(expression)
             if expression in rewrites:
@@ -417,6 +499,8 @@ def decode(payload, run, recipe, status, *, preview=False):
                 require(emission_key not in emission_sites, "emissão P-code repetida")
                 emission_sites.add(emission_key)
                 current_call = emission_key
+            selected.setdefault(expression, []).append(dict(symbol=symbol, name=symbols[symbol]["name"],
+                                                             owner=frame, role=fields[3], offset=offset))
             calls.append((expressions[expression][1], frame, symbol, fields[3], offset, emission_key))
             pursued.add(expression)
         elif kind == "call-argument":
@@ -489,6 +573,7 @@ def decode(payload, run, recipe, status, *, preview=False):
                 and all(site in tokens for site in ids_lexed),
                 "IdentName sem identificador físico único ou divergência lexer/parser")
 
+    require(counters["transitions"] == 1, "selo de expressões ausente")
     require(not (live or open_owners or open_vars or open_captures or active_rules or
                  any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
     require(status == 0 and reports == [[0, 0]], "compilação inválida")
@@ -567,13 +652,17 @@ def decode(payload, run, recipe, status, *, preview=False):
             gap("declaração sem origem física")
             indirect("declaração", token, target=identity, owner=owner, category=category)
 
+    origins, closed = expression_rows(traces, expressions, bound, selected, messages,
+                                      owners, tokens, location)
+    if preview:
+        proof["closed"] = closed
     for expression, (_, token) in expressions.items():
         point = location(token)
         if not point:
             gap("expressão sem origem física")
         if expression in outside:
             gap("resolução fora do recorte", point)
-        elif expression not in pursued:
+        elif expression not in pursued and not (preview and expression in closed):
             gap("expressão sem resolução observada", point)
 
     at_point = {}
@@ -810,6 +899,9 @@ def decode(payload, run, recipe, status, *, preview=False):
         message["origin"] = (tokens[token][-1] or None) if token else None
         if message["origin"]:
             roots.add(message["origin"])
+    evidence["expression_origins"] = origins
+    evidence["expression_session"] = run
+    roots.update(row["origin"] for row in origins.values() if row["origin"])
     evidence["messages"] = messages
     evidence["incomplete_origins"] = incomplete
     evidence["rule_timeline"] = timeline

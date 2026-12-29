@@ -148,6 +148,7 @@ def relation(data, unit, edits=(), replacement=b""):
     owners, declarations, occurrences = {}, {}, {}
     for scope in data["scopes"]:
         if scope["category"] == "MODULE":
+            owners[scope["identity"]] = ("MODULE", unit, scope["name"])
             continue
         require(scope["category"] in ("FUNCTION", "PROCEDURE"), "quadro fora do recorte")
         pos = point(scope["position"])
@@ -158,9 +159,32 @@ def relation(data, unit, edits=(), replacement=b""):
         pos = tokens[site][1:3]
         require(pos not in occurrences, "nome de chamada compartilhado")
         occurrences[pos] = ("callee", owners[frame], tokens[site][3].hex())
+    expressions = evidence["expression_origins"]
+
+    def expr_site(key):
+        return tokens[expressions[key]["token"]][1:3]
+
+    transitions = []
+    for key, row in expressions.items():
+        pos = expr_site(key)
+        owner = owners[row["owner_id"]]
+        if key in proof["closed"]:
+            if proof["closed"][key] == "message":
+                require(pos not in occurrences, "seletor compartilhado")
+                occurrences[pos] = ("message", owner, row["expanded"])
+            else:
+                require(occurrences.get(pos) == ("callee", owner, tokens[row["token"]][3].hex()),
+                        "redução sem testemunho do parser")
+        states = [(s["phase"], s["type"], s["literal"], expr_site(s["peer"]) if s["peer"] else None)
+                  for s in row["steps"]]
+        selection = [(owners[s["owner"]], s["name"], s["role"]) for s in row["selections"]]
+        transitions.append((pos, owner, row["decision"], states, selection))
     for key, decl in data["declarations"].items():
         pos = point(decl)
         fact = evidence["declared_types"].get(key)
+        if decl["category"] == "MODULE_STATIC":
+            require(owners[decl["owner_id"]][0] == "MODULE" and not decl["initialization"],
+                    "STATIC de módulo sem prova direta")
         require(fact and fact["state"] in ("explicit", "absent"), "tipo sem atestado")
         require(pos not in occurrences and decl["owner_id"] in owners, "declaração ambígua")
         declarations[key] = pos
@@ -183,7 +207,7 @@ def relation(data, unit, edits=(), replacement=b""):
         bindings.append((tokens[site][1:3], declarations[int(target)], owners[owner],
                          slot, role, emitted, scope))
     pp = preprocessing(proof, evidence, leaves, unit, changed, tokens)
-    return dict(**pp, occurrences=occurrences, bindings=bindings, origins=list(leaves.values()),
+    return dict(**pp, occurrences=occurrences, bindings=bindings, transitions=transitions, origins=list(leaves.values()),
                 tokens=list(tokens.values()),
                 lexer=[(code, tokens[site] if site else None) for code, site, _, _ in proof["lexeme"]])
 
@@ -330,6 +354,8 @@ def query(db, area, root, config, namespace, picked, args, native_id, answer, co
         check()
     return dict(selected, decision="preview", coverage="direct-unit", changes=changes, diff=diff,
                 compiler_reference=reference["sha256"], dependencies=deps, runs=runs,
+                transformations=[t for t in graph["transitions"] if t[2] in ("message", "reduced")
+                                 or any(s[0] == "check-method" for s in t[3])],
                 expansions=graph["expansions"], obligations=len(graph["occurrences"]), evidence=[
                     dict(interval=site, fact=fact) for site, fact in sorted(graph["occurrences"].items())],
                 ms=milliseconds(started))

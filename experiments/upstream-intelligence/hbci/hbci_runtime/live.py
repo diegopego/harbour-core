@@ -260,6 +260,8 @@ def import_run(area, ticket, before_commit=None):
                 plan=config["captured_recipe"])
         seal = digest(manifest)
         evidence["collection"] = manifest
+        evidence["expression_digest"] = digest([manifest["run"], manifest["profile"],
+                                                {str(k): v for k, v in evidence["expression_origins"].items()}])
         key = (config["unit"], profile)
         db.execute("BEGIN IMMEDIATE")
         current = db.execute("SELECT generation FROM active WHERE unit=? AND profile=?", key).fetchone()
