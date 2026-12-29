@@ -1,0 +1,514 @@
+{
+  "savebuff": {
+    "sha256": "8242d270c4dbd09d834a6bea4c28702b6738fde5801d4e10a9a873c15c243734",
+    "rows": [
+      {
+        "site": [
+          49,
+          26,
+          2202,
+          2213,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          39,
+          2215,
+          2219,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          54,
+          27,
+          2458,
+          2469,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          54,
+          40,
+          2471,
+          2475,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          59,
+          26,
+          2648,
+          2659,
+          "CSAVESCREEN",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          59,
+          39,
+          2661,
+          2665,
+          "NPOS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      }
+    ]
+  },
+  "alert": {
+    "sha256": "c3db3f5bb204ca59f67bae114c7bff5e494975d3dc1a50ed001d10c6bcc37761",
+    "rows": [
+      {
+        "site": [
+          28,
+          17,
+          765,
+          773,
+          "CMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          28,
+          27,
+          775,
+          783,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          28,
+          37,
+          785,
+          795,
+          "CCOLORNORM",
+          "PARAMETER",
+          "cNormal"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          30,
+          10,
+          808,
+          818,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          31,
+          10,
+          828,
+          838,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          32,
+          10,
+          848,
+          855,
+          "COPTION",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          33,
+          10,
+          865,
+          869,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          85,
+          20,
+          2279,
+          2287,
+          "XMESSAGE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          85,
+          30,
+          2289,
+          2297,
+          "AOPTIONS",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          85,
+          40,
+          2299,
+          2309,
+          "CCOLORNORM",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          85,
+          52,
+          2311,
+          2317,
+          "NDELAY",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          87,
+          10,
+          2330,
+          2338,
+          "CMESSAGE",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          88,
+          10,
+          2348,
+          2358,
+          "CCOLORHIGH",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          89,
+          10,
+          2368,
+          2378,
+          "AOPTIONSOK",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          90,
+          10,
+          2388,
+          2395,
+          "CSTRING",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          91,
+          10,
+          2405,
+          2409,
+          "NPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      }
+    ]
+  },
+  "adir": {
+    "sha256": "890192aa498ef9e44bcc2afdf13df20b8afe55eaff33a97d984593878f55ab1d",
+    "rows": [
+      {
+        "site": [
+          49,
+          16,
+          2176,
+          2185,
+          "CFILEMASK",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          27,
+          2187,
+          2192,
+          "ANAME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          34,
+          2194,
+          2199,
+          "ASIZE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          41,
+          2201,
+          2206,
+          "ADATE",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          48,
+          2208,
+          2213,
+          "ATIME",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          49,
+          55,
+          2215,
+          2220,
+          "AATTR",
+          "PARAMETER",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          51,
+          10,
+          2233,
+          2237,
+          "ADIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          52,
+          10,
+          2247,
+          2254,
+          "NDIRLEN",
+          "LOCAL",
+          "nEntries"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          53,
+          10,
+          2264,
+          2271,
+          "NDIRPOS",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          55,
+          10,
+          2282,
+          2290,
+          "NNAMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          55,
+          20,
+          2292,
+          2300,
+          "NSIZELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          55,
+          30,
+          2302,
+          2310,
+          "NDATELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          55,
+          40,
+          2312,
+          2320,
+          "NTIMELEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          55,
+          50,
+          2322,
+          2330,
+          "NATTRLEN",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          57,
+          10,
+          2341,
+          2350,
+          "AFILEINFO",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          59,
+          10,
+          2361,
+          2365,
+          "CDIR",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          60,
+          10,
+          2375,
+          2380,
+          "CNAME",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      },
+      {
+        "site": [
+          61,
+          10,
+          2390,
+          2394,
+          "CEXT",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      }
+    ]
+  },
+  "readkey": {
+    "sha256": "8a9b153b5dcb62c1695096742059969bbedd45259cd7bbd3a0a300b6b1e7e1fb",
+    "rows": [
+      {
+        "site": [
+          51,
+          10,
+          2190,
+          2194,
+          "NKEY",
+          "LOCAL",
+          "ProposedVariable"
+        ],
+        "reason": "expansão ou origem composta do PP"
+      }
+    ]
+  }
+}

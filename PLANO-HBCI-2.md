@@ -255,3 +255,10 @@ contagem de usos deixaram passar perda e troca de vínculos. Diego autorizou
 [prévia instalada](experiments/upstream-intelligence/native-rename-b/SPEC.md)
 com cobertura anterior à redução, recompilação e falsificação, em
 experiment/hbci-native-rename-b. Preservar bloqueios antigos. N3 e 91–95 suspensas.
+
+## Continuação da segunda entrega · C1–C5
+
+Após 174ee0ec66a8e10e4278a88466c7ff88eb87d801 Diego autorizou
+[N2C](experiments/upstream-intelligence/native-rename-c/SPEC.md) no branch
+experiment/hbci-native-rename-c. Exigir prova pelo PP para expansão
+independente e preservar revalidação integral. N3 e 91–95 suspensas.
