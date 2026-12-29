@@ -59,8 +59,10 @@ def compile_pair(folder, label, recipe, reference, body, overlay):
 def relation(data, unit, edits=(), replacement=b""):
     """Project native edges onto physical coordinates, optionally shifted by a patch."""
     proof, evidence = data["proof"], data["evidence"]
-    require(not evidence["gaps"] and not data["captures"] and not evidence["dynamic_variables"]
-            and not evidence["incomplete_origins"], "lacunas nativas: " + str(evidence["gaps"]))
+    require(not data["captures"], "captura de variável em bloco")
+    require(not evidence["dynamic_variables"], "resolução dinâmica fora do recorte")
+    require(not evidence["incomplete_origins"], "origem física incompleta")
+    require(not evidence["gaps"], "lacunas nativas: " + str(evidence["gaps"]))
     starts, shifts = [], [0]
     for start, end in edits:
         starts.append(start)
@@ -91,6 +93,7 @@ def relation(data, unit, edits=(), replacement=b""):
         tokens[key] = site
     obligations = [tokens[key][1:3] for key, in proof["obligation"]]
     require(len(set(obligations)) == len(obligations), "origem compartilhada")
+    require(len(set(tokens.values())) == len(tokens), "token físico compartilhado")
     owners, declarations, occurrences = {}, {}, {}
     for scope in data["scopes"]:
         if scope["category"] == "MODULE":
@@ -114,7 +117,9 @@ def relation(data, unit, edits=(), replacement=b""):
         require(pos not in occurrences and ref["access"] != "U", "uso ambíguo")
         occurrences[pos] = ("reference", owners[ref["owner_id"]], declarations[ref["identity"]],
                             ref["access"], dict(ref["events"]), dict(ref["native_events"]))
-    require(set(obligations) == set(occurrences), "obrigação sem vínculo ou exclusão nativa")
+    missing = set(obligations) ^ set(occurrences)
+    if missing:
+        require(False, f"obrigação sem vínculo ou exclusão nativa em {min(missing)}")
     bindings = []
     for expr, target, slot, role, emitted, frame, capture, scope in proof["binding"]:
         owner, site = proof["expressions"][int(expr)]
@@ -127,8 +132,15 @@ def relation(data, unit, edits=(), replacement=b""):
 
 
 def compare(expected, actual):
-    for field in expected:
-        require(actual[field] == expected[field], "divergência na recompilação: " + field)
+    for field, wanted in expected.items():
+        observed = actual[field]
+        if observed != wanted:
+            reason = "divergência na recompilação: " + field
+            if field == "occurrences":
+                pos = next(p for p in sorted(wanted.keys() | observed.keys())
+                           if wanted.get(p) != observed.get(p))
+                reason += f" {pos}, esperado {wanted.get(pos)}, observado {observed.get(pos)}"
+            require(False, reason)
 
 
 def proposal(body, intervals, new):
@@ -207,8 +219,10 @@ def query(db, area, root, config, namespace, picked, args, native_id, answer, co
                    if [entry["start"], entry["end"]] == row["site"][3:]]
         require(len(matches) == 1, "declaração sem correspondência física")
         key, decl = matches[0]
+
         def type_signature(fact):
             return {**fact, "endpoints": [(p["location"], p["expanded"]) for p in fact.get("endpoints", [])]}
+
         indexed_owner = db.execute(
             "SELECT s.start,s.end FROM declaration d JOIN scope s ON "
             "s.generation=d.generation AND s.identity=d.owner_id WHERE d.generation=? AND d.identity=?",
@@ -247,8 +261,10 @@ def query(db, area, root, config, namespace, picked, args, native_id, answer, co
         require([r["stage"] for r in runs] == ["baseline", "neutral", "candidate"],
                 "recompilação candidata ausente")
         path = str(source.relative_to(root))
+
         def lines(text):
             return [line + "\n" for line in text.split("\n")[:-1]]
+
         diff = "".join(unified_diff(lines(original), lines(candidate.decode()),
                                     "a/" + path, "b/" + path))
         require(diff, "diff vazio")

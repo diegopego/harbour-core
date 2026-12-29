@@ -1,3 +1,7 @@
+B4 · Base ef19d8a5b4. Quatro positivos com patch e cliente, troca e
+perdas recusadas. Diagnóstico vazio de captura corrigido. Repetir com
+novos nomes após fixação. Histórico lexical ganhou arestas de ForVar.
+
 B3 · Base 427023f715. CLI e cliente prontos para fixação. Teste local
 com inicialização, reescrita e homônimos passou. Próximo teste em B4,
 instalação limpa e falsificação. Sem impedimento novo.
