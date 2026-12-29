@@ -35,7 +35,7 @@ def absolute(cwd, path):
     return os.path.join(cwd, path)
 
 
-def decode(payload, run, recipe, status):
+def decode(payload, run, recipe, status, *, preview=False):
     lines = payload.splitlines(keepends=True)
     require(len(lines) >= 3 and all(line.endswith(b"\n") for line in lines), "fluxo truncado")
     footer = lines[-1].decode("ascii").strip().split("\t")
@@ -67,6 +67,10 @@ def decode(payload, run, recipe, status):
               "expr": 3, "bind": 8, "rewrite": 2, "table-slot": 4, "message": 7,
               "capture": 4, "capture-end": 1, "capture-slot": 2, "block-gap": 1, "symbol": 2, "symbol-end": 3, "invoke": 5 if version >= 6 else 4, "call-argument": 3, "pcode-final": 6 if version >= 7 else 5, "retire": 1, "emit": 2, "result": 2}
 
+    if preview:
+        widths.update({"lexeme": 4, "obligation": 1, "discard-iif": 0,
+                       "eliminated": 1, "coverage": 5})
+        proof = dict(lexeme=[], obligation=[], eliminated=[], binding=[], pp=[])
     if version >= 11:
         widths["declared-type"] = 6
     if version >= 9:
@@ -95,6 +99,18 @@ def decode(payload, run, recipe, status):
         kind, *fields = raw[:-1].decode("ascii").split("\t")
         require(len(fields) == widths.get(kind), f"registro inválido: {kind}")
         counters[kind] += 1
+        if preview:
+            if kind in ("lexeme", "obligation", "eliminated"):
+                proof[kind].append(tuple(map(int, fields)))
+            elif kind == "coverage":
+                require(raw == lines[-2] and counters[kind] == 1, "selo de cobertura fora de ordem")
+                for event, total in zip(("lexeme", "obligation", "bind", "discard-iif", "eliminated"),
+                                        fields, strict=True):
+                    require(counters[event] == int(total), "perda antes do fechamento: " + event)
+            elif kind in ("pp-rule", "pp-rule-end", "config", "pragma-gc"):
+                proof["pp"].append((kind, *fields))
+            elif kind == "bind":
+                proof["binding"].append(fields)
         adjacent_declaration = previous_declaration
         previous_declaration = None
         if kind != "call-argument":
@@ -438,6 +454,19 @@ def decode(payload, run, recipe, status):
             emissions.append(list(map(int, fields)))
         elif kind == "result":
             reports.append(list(map(int, fields)))
+
+    if preview:
+        require(counters["coverage"] == 1 and proof["lexeme"] and proof["lexeme"][-1][0] == 0,
+                "cobertura do frontend ausente ou incompleta")
+        require(not counters["pp-expand"] and not counters["pp-step"],
+                "expansão ou origem composta do PP")
+        require(not any(row[3] for row in proof["lexeme"]), "macro no fluxo léxico")
+        require(not counters["discard-iif"], "IIf descartado antes do vínculo")
+        ids_lexed = [site for _, site, identifier, _ in proof["lexeme"] if identifier]
+        ids_reduced = [site for site, in proof["obligation"]]
+        require(ids_lexed == ids_reduced and len(set(ids_lexed)) == len(ids_lexed)
+                and all(site in tokens for site in ids_lexed),
+                "IdentName sem identificador físico único ou divergência lexer/parser")
 
     require(not (live or open_owners or open_vars or open_captures or active_rules or
                  any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
@@ -790,7 +819,11 @@ def decode(payload, run, recipe, status):
     evidence["declared_types"] = {identity: fact for identity, fact in declared_types.items()
                                   if identity in declarations}
     evidence["origin_graph"] = needed
-    return dict(declarations=declarations, references=list(usage.values()),
+    if preview:
+        proof.update(tokens=tokens, expressions=expressions, origins=origin_graph,
+                     variables=variables, files={i: doc["path"] for i, doc in documents.items()})
+    return dict(**({"proof": proof} if preview else {}),
+                declarations=declarations, references=list(usage.values()),
                 dependencies=list(dependencies.values()), evidence=evidence, gaps=list(positions.values()),
                 scopes=list(scopes.values()), invocations=list(invocations.values()),
                 captures=retained_captures)

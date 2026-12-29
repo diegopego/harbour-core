@@ -17,6 +17,8 @@ typedef struct
       ( current ).type_token = ( count ) ? YYRHSLOC( rhs, 1 ).type_token : 0; \
    } while( 0 )
 
+void hbci_token( int code, unsigned long site, int identifier, int macro );
+void hbci_name( unsigned long site );
 void up17_start( void );
 void up17_module( const char * path );
 void up17_finish( int status );

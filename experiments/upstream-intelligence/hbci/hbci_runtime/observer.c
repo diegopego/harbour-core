@@ -165,6 +165,41 @@ void up17_event( const char * format, ... )
    }
 }
 
+/* Preview only. Count at decision sites, independently of record writes. */
+static int preview, discarding;
+static unsigned long lexed, names, bindings, discarded, eliminated;
+
+void hbci_token( int code, unsigned long site, int identifier, int macro )
+{
+   if( preview )
+   {
+      ++lexed;
+      up17_event( "lexeme\t%d\t%lu\t%d\t%d", code, site, identifier, macro );
+   }
+}
+
+void hbci_name( unsigned long site )
+{
+   if( preview )
+   {
+      ++names;
+      up17_event( "obligation\t%lu", site );
+   }
+}
+
+void hbci_discard( int active )
+{
+   if( preview )
+   {
+      discarding = active;
+      if( active )
+      {
+         ++discarded;
+         up17_event( "discard-iif" );
+      }
+   }
+}
+
 void up17_start( void )
 {
    const char * path = getenv( "UP18B_EVENTS" );
@@ -173,7 +208,8 @@ void up17_start( void )
    if( path && run && strlen( run ) == 32 && strspn( run, "0123456789abcdef" ) == 32 )
    {
       stream = fopen( path, "wb" );
-      up17_event( "begin\t11\t%s\tcompiler-prg", run );
+      preview = getenv( "HBCI_PREVIEW" ) != NULL;
+      up17_event( "begin\t12\t%s\tcompiler-prg", run );
    }
 }
 
@@ -185,6 +221,9 @@ void up17_finish( int status )
       if( ! failed && ! files && ! site_count && ! owners && ! declarations && ! expressions &&
           ! parameters && ! captures && ! symbols && ! rules && ! syntax_block )
       {
+         if( preview )
+            up17_event( "coverage\t%lu\t%lu\t%lu\t%lu\t%lu",
+                        lexed, names, bindings, discarded, eliminated );
          fprintf( stream, "end\t%lu\t%08" PRIx32 "\t%d\n", count, checksum, status );
          fflush( stream );
       }
@@ -692,6 +731,11 @@ void up17_expr_end( PHB_EXPR expr )
       unsigned long id;
       up18_block_syntax_end( expr );
       id = remove_link( &expressions, expr );
+      if( preview && discarding && role != 'B' )
+      {
+         ++eliminated;
+         up17_event( "eliminated\t%lu", id );
+      }
       if( role != 'B' )
          up17_event( "retire\t%lu", id );
    }
@@ -748,6 +792,7 @@ void up17_resolved( HB_COMP_DECL, PHB_EXPR expr, PHB_HVAR var, int slot, int sco
          access = 'M';
       else if( access == 'A' && occurrence->role != 'A' )
          access = 'U';
+      ++bindings;
       up17_event( "bind\t%lu\t%lu\t%d\t%c\t%c\t%lu\t%lu\t%d",
                   occurrence->id, target, slot, access, emitted, frame->id,
                   captured ? captured->id : 0, scope );

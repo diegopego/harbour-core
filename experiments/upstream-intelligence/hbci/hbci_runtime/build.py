@@ -12,7 +12,7 @@ LAB = Path(__file__).resolve().parent
 OFFICIAL = "4b1fbdf964b8520ccd3a03d710512e50df682f53"
 ENV = {"LC_ALL": "C", "TZ": "UTC"}
 FLAGS = ["-O2", "-std=gnu99"]
-OBSERVER_ABI = 11
+OBSERVER_ABI = 12
 
 
 def sha(data):
@@ -123,7 +123,12 @@ def build(area, root, *, profile=False, suppress_declared_type=False):
             chosen += [overlay / "src/pp/ppcore.c", LAB / "observer.c"]
         objects = [cc(path, folder / f"{path.stem}.o", extra) for path in chosen]
         binary = folder / "harbour"
-        link(binary, [*objects, *shared, table, *([] if observer else [pp]), *common])
+        support = common
+        if observer:
+            # Keep the unmodified common object for the reference, PP and authority library.
+            support = [obj for obj in common if obj.name != "common-expropt2.o"]
+            objects.append(cc(overlay / "src/common/expropt2.c", folder / "expropt2.o", extra))
+        link(binary, [*objects, *shared, table, *([] if observer else [pp]), *support])
         binaries[name] = {"path": str(binary), "sha256": sha(binary.read_bytes()),
                           "version": run([binary, "-build"], area, stderr=subprocess.DEVNULL).decode().splitlines()[0]}
 

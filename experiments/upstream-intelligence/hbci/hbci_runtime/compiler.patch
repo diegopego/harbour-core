@@ -371,6 +371,11 @@
 +MemvarList : IdentName AsType                   { up18_variable( HB_COMP_PARAM, $1, $2, @1.first ); }
 +           | MemvarList ',' IdentName AsType    { up18_variable( HB_COMP_PARAM, $3, $4, @3.first ); }
             ;
+@@ -1679,3 +1684,3 @@
+
+-ForVar     : IdentName     { $$ = hb_compExprNewVarRef( $1, HB_COMP_PARAM ); }
++ForVar     : IdentName     { $$ = up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVarRef( $1, HB_COMP_PARAM ), @1.first ), 'A' ); }
+            | AliasVar      { $$ = hb_compExprNewRef( $1, HB_COMP_PARAM ); }
 @@ -1956,3 +1961,3 @@
                    /* DOIDENT is the only one identifier which can be returned in lower letters */
 -                  $$ = hb_compExprNewFunCall( hb_compExprNewFunName( hb_compIdentifierNew( HB_COMP_PARAM, hb_strupr( hb_strdup( $1 ) ), HB_IDENT_FREE ), HB_COMP_PARAM ), $2, HB_COMP_PARAM );
@@ -978,3 +983,90 @@
 +
     if( ! pSym )
        pSym = hb_compSymbolAdd( HB_COMP_PARAM, szVarName, &wVar, HB_SYM_MEMVAR );
+--- a/src/compiler/complex.c
++++ b/src/compiler/complex.c
+@@ -511,5 +511,16 @@
+ extern int hb_comp_yylex( YYSTYPE * yylval_ptr, UP17_LOCATION * location, HB_COMP_DECL );
+
++static int hbci_lex( YYSTYPE *, UP17_LOCATION *, HB_COMP_DECL );
++
+ int hb_comp_yylex( YYSTYPE * yylval_ptr, UP17_LOCATION * location, HB_COMP_DECL )
++{
++   int code = hbci_lex( yylval_ptr, location, HB_COMP_PARAM );
++   if( location )
++      hbci_token( code, location->first, code == IDENTIFIER,
++                  code == MACROVAR || code == MACROTEXT || code == '&' );
++   return code;
++}
++
++static int hbci_lex( YYSTYPE * yylval_ptr, UP17_LOCATION * location, HB_COMP_DECL )
+ {
+    PHB_COMP_LEX pLex = HB_COMP_PARAM->pLex;
+--- a/src/compiler/harbour.y
++++ b/src/compiler/harbour.y
+@@ -535,22 +535,22 @@
+            ;
+
+-IdentName  : IDENTIFIER
+-           | STEP             { $$ = "STEP"; }
+-           | TO               { $$ = "TO"; }
+-           | LOOP             { $$ = "LOOP"; }
+-           | EXIT             { $$ = "EXIT"; }
+-           | IN               { $$ = "IN"; }
+-           | OPTIONAL         { $$ = $<string>1; }
+-           | EXTERN           { $$ = $<string>1; }
+-           | DYNAMIC          { $$ = $<string>1; }
+-           | ANNOUNCE         { $$ = $<string>1; }
+-           | LOCAL            { $$ = $<string>1; }
+-           | MEMVAR           { $$ = $<string>1; }
+-           | STATIC           { $$ = $<string>1; }
+-           | PRIVATE          { $$ = $<string>1; }
+-           | PUBLIC           { $$ = $<string>1; }
+-           | PARAMETERS       { $$ = $<string>1; }
+-           | PROCREQ          { $$ = $<string>1; }
+-           | DESCEND          { $$ = $<string>1; }
++IdentName  : IDENTIFIER         { $$ = $1; hbci_name( @1.first ); }
++           | STEP             { $$ = "STEP"; hbci_name( @1.first ); }
++           | TO               { $$ = "TO"; hbci_name( @1.first ); }
++           | LOOP             { $$ = "LOOP"; hbci_name( @1.first ); }
++           | EXIT             { $$ = "EXIT"; hbci_name( @1.first ); }
++           | IN               { $$ = "IN"; hbci_name( @1.first ); }
++           | OPTIONAL         { $$ = $<string>1; hbci_name( @1.first ); }
++           | EXTERN           { $$ = $<string>1; hbci_name( @1.first ); }
++           | DYNAMIC          { $$ = $<string>1; hbci_name( @1.first ); }
++           | ANNOUNCE         { $$ = $<string>1; hbci_name( @1.first ); }
++           | LOCAL            { $$ = $<string>1; hbci_name( @1.first ); }
++           | MEMVAR           { $$ = $<string>1; hbci_name( @1.first ); }
++           | STATIC           { $$ = $<string>1; hbci_name( @1.first ); }
++           | PRIVATE          { $$ = $<string>1; hbci_name( @1.first ); }
++           | PUBLIC           { $$ = $<string>1; hbci_name( @1.first ); }
++           | PARAMETERS       { $$ = $<string>1; hbci_name( @1.first ); }
++           | PROCREQ          { $$ = $<string>1; hbci_name( @1.first ); }
++           | DESCEND          { $$ = $<string>1; hbci_name( @1.first ); }
+            ;
+
+--- a/src/common/expropt2.c
++++ b/src/common/expropt2.c
+@@ -55,4 +55,6 @@
+ #include "hbmath.h"
+
++extern void hbci_discard( int active );
++
+ static HB_BOOL hb_compExprHasMacro( const char * szText, HB_SIZE nLen, HB_COMP_DECL )
+ {
+@@ -2016,5 +2018,7 @@
+          pSelf = pExpr;
+          pExpr = pExpr->pNext;       /* skip to FALSE expression */
++         hbci_discard( 1 );
+          HB_COMP_EXPR_FREE( pExpr ); /* delete FALSE expression */
++         hbci_discard( 0 );
+          pSelf->pNext = NULL;
+       }
+@@ -2036,5 +2040,7 @@
+           */
+          pSelf = pExpr->pNext;
++         hbci_discard( 1 );
+          HB_COMP_EXPR_FREE( pExpr );      /* delete TRUE expression */
++         hbci_discard( 0 );
+          pSelf->pNext = NULL;
+       }
