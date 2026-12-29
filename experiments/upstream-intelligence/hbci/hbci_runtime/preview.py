@@ -56,13 +56,64 @@ def compile_pair(folder, label, recipe, reference, body, overlay):
                       ms=milliseconds(started), **results[0])
 
 
+def preprocessing(proof, evidence, sites, unit, changed, tokens):
+    """Resolve local handles within one run. Compare only physical facts and order."""
+    rules, timeline, firings = {}, [], []
+    occupied = set(tokens.values())
+
+    def fixed(origin):
+        if not origin:
+            return None
+        file, start, end, raw = sites[origin]
+        node = proof["origins"][origin]
+        if file == unit:
+            a, b = node["interval"]
+            require(all(b <= left or a >= right for left, right in changed),
+                    "expansão do PP sobre intervalo editado")
+        return [file, start, end, raw.hex()]
+
+    for event in evidence["rule_timeline"]:
+        action, key = event["action"], event["rule"]
+        site = fixed(event["origin"])
+        if action in ("install", "preexisting"):
+            rules[key] = (event["category"], event["name"], site)
+        rule = rules[key]
+        if action == "expand":
+            literal, value = proof["outputs"][event["expansion"]]
+            output = fixed(literal)
+            require(site and site[0] == unit and rule[2] and output and
+                    output[0] == rule[2][0] and output[3] == value.hex(),
+                    "expansão do PP sem relação física fechada")
+            trigger = sites[event["origin"]]
+            require(trigger not in occupied, "gatilho do PP compartilhado")
+            occupied.add(trigger)
+            firing = dict(rule=rule, input=site, literal=output, result=value.hex(),
+                          exact=event["exact"], line=event["compiler_line"])
+            firings.append(firing)
+            timeline.append(firing)
+        else:
+            timeline.append((action, rule, site))
+    require(len(firings) == len(proof["outputs"]), "expansão do PP sem disparo")
+
+    paths, openings = {}, []
+    for item in evidence["openings"]:
+        if "entry" in item:
+            paths[item["entry"]] = len(openings)
+        openings.append((item["kind"], item["file"], item.get("errno"),
+                         paths[item["parent"]] if item["parent"] else None, item["line"]))
+    return dict(expansions=firings, rules=timeline, openings=openings, config=proof["pp"])
+
+
 def relation(data, unit, edits=(), replacement=b""):
     """Project native edges onto physical coordinates, optionally shifted by a patch."""
     proof, evidence = data["proof"], data["evidence"]
     require(not data["captures"], "captura de variável em bloco")
     require(not evidence["dynamic_variables"], "resolução dinâmica fora do recorte")
     require(not evidence["incomplete_origins"], "origem física incompleta")
-    require(not evidence["gaps"], "lacunas nativas: " + str(evidence["gaps"]))
+    if evidence["gaps"]:
+        first = min(data["gaps"], key=lambda gap: gap["start"], default=None)
+        detail = f" em {first['line']}:{first['column']} ({first['reason']})" if first else ""
+        require(False, "lacunas nativas: " + str(evidence["gaps"]) + detail)
     starts, shifts = [], [0]
     for start, end in edits:
         starts.append(start)
@@ -82,8 +133,8 @@ def relation(data, unit, edits=(), replacement=b""):
             return file, start, end, raw
         return file, move(start), move(end), replacement if (start, end) in changed else raw
 
-    leaves = [physical(node["file"], node["interval"][0], bytes.fromhex(node["bytes"]))
-              for node in proof["origins"].values()]
+    leaves = {key: physical(node["file"], node["interval"][0], bytes.fromhex(node["bytes"]))
+              for key, node in proof["origins"].items()}
     tokens = {}
     for key, (file_id, offset, raw, emitted, origin) in proof["tokens"].items():
         require(file_id and origin and proof["files"][file_id] == unit, "token indireto ou externo")
@@ -102,6 +153,11 @@ def relation(data, unit, edits=(), replacement=b""):
         pos = point(scope["position"])
         owners[scope["identity"]] = pos
         occurrences[pos] = ("routine", scope["category"], scope["name"], scope["visibility"])
+    for site, frame in proof["callee"]:
+        require(site in tokens and frame in owners, "chamada sem token ou dono")
+        pos = tokens[site][1:3]
+        require(pos not in occurrences, "nome de chamada compartilhado")
+        occurrences[pos] = ("callee", owners[frame], tokens[site][3].hex())
     for key, decl in data["declarations"].items():
         pos = point(decl)
         fact = evidence["declared_types"].get(key)
@@ -126,9 +182,10 @@ def relation(data, unit, edits=(), replacement=b""):
         require(owner == int(frame) and capture == "0", "captura ou mudança de dono")
         bindings.append((tokens[site][1:3], declarations[int(target)], owners[owner],
                          slot, role, emitted, scope))
-    return dict(occurrences=occurrences, bindings=bindings, origins=leaves, tokens=list(tokens.values()),
-                lexer=[(code, tokens[site] if site else None) for code, site, _, _ in proof["lexeme"]],
-                pp=proof["pp"], openings=evidence["openings"])
+    pp = preprocessing(proof, evidence, leaves, unit, changed, tokens)
+    return dict(**pp, occurrences=occurrences, bindings=bindings, origins=list(leaves.values()),
+                tokens=list(tokens.values()),
+                lexer=[(code, tokens[site] if site else None) for code, site, _, _ in proof["lexeme"]])
 
 
 def compare(expected, actual):
@@ -136,6 +193,8 @@ def compare(expected, actual):
         observed = actual[field]
         if observed != wanted:
             reason = "divergência na recompilação: " + field
+            if field == "expansions":
+                reason += " (expansão do PP alterada)"
             if field == "occurrences":
                 pos = next(p for p in sorted(wanted.keys() | observed.keys())
                            if wanted.get(p) != observed.get(p))
@@ -271,6 +330,6 @@ def query(db, area, root, config, namespace, picked, args, native_id, answer, co
         check()
     return dict(selected, decision="preview", coverage="direct-unit", changes=changes, diff=diff,
                 compiler_reference=reference["sha256"], dependencies=deps, runs=runs,
-                obligations=len(graph["occurrences"]), evidence=[
+                expansions=graph["expansions"], obligations=len(graph["occurrences"]), evidence=[
                     dict(interval=site, fact=fact) for site, fact in sorted(graph["occurrences"].items())],
                 ms=milliseconds(started))

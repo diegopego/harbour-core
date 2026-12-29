@@ -114,7 +114,7 @@ def decode(payload, run, recipe, status, *, preview=False):
                                          "pp-expand", "pp-output", "callee", "pp-step"),
                                         fields, strict=True):
                     require(counters[event] == int(total), "perda antes do fechamento: " + event)
-            elif kind in ("pp-rule", "pp-rule-end", "config", "pragma-gc"):
+            elif kind in ("config", "pragma-gc"):
                 proof["pp"].append((kind, *fields))
             elif kind == "bind":
                 proof["binding"].append(fields)
@@ -465,8 +465,22 @@ def decode(payload, run, recipe, status, *, preview=False):
     if preview:
         require(counters["coverage"] == 1 and proof["lexeme"] and proof["lexeme"][-1][0] == 0,
                 "cobertura do frontend ausente ou incompleta")
-        require(not counters["pp-expand"] and not counters["pp-step"],
-                "expansão ou origem composta do PP")
+        require(not counters["pp-step"], "expansão do PP com origem composta ou substituição")
+        require(expansions.keys() == proof["outputs"].keys(),
+                "expansão do PP sem prova de saída numérica independente")
+        require(counters["pp-capture-count"] == len(expansions) and
+                counters["pp-preview"] == 2 * len(expansions), "prévia de expansão do PP incompleta")
+        for event, (literal, value) in proof["outputs"].items():
+            firing = expansions[event]
+            rule = rules[firing["rule"]]
+            require(rule["category"] == "define" and rule["action"] == "install" and
+                    rule["origin"] and firing["origin"], "expansão do PP sem regra ou gatilho físico")
+            match, result = previews[event]
+            require(match.get("capture_total") == 0 and not match["truncated"] and
+                    not result["truncated"] and result["text"].encode() == value and
+                    origin_graph[literal]["bytes"] == value.hex() and
+                    origin_graph[firing["origin"]]["bytes"] == match["text"].encode().hex(),
+                    "expansão do PP sem correspondência física exata")
         require(not any(row[3] for row in proof["lexeme"]), "macro no fluxo léxico")
         require(not counters["discard-iif"], "IIf descartado antes do vínculo")
         ids_lexed = [site for _, site, identifier, _ in proof["lexeme"] if identifier]

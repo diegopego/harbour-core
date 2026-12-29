@@ -20,3 +20,13 @@ Compilador oficial e tabelas Bison preservados. O inventário 12B continua
 inalterado. Os consumidores novos são decode em modo de prévia e relation,
 limitados a fatos de origem, reduções e relações de posição. Nenhum
 consumidor de I01, M01, N01–03, V01–02, C01–02 ou S01–04 reativado.
+
+A projeção elimina IDs de abertura, regra, declaração, expressão, token
+e execução antes da comparação. Preserva ordem de abertura e parentesco,
+instalações e baixas de regras, disparos e posições de CH. Verifica
+o conteúdo exato das duas prévias contra as folhas e o resultado. Exige
+gatilho separado dos tokens do compilador e intervalos intactos de
+regra, entrada e saída. A mesma regra física pode produzir o mesmo
+literal várias vezes. Cada disparo precisa de entrada exclusiva. O
+conjunto de folhas também é comparado. Nenhum recorte por rotina.
+As passagens oficial e observada continuam obrigatórias nas três coletas.

@@ -12,3 +12,8 @@ em savebuff. Mantido veto até o comparador ficar pronto. A primeira
 tentativa de congelamento detectou measure.py e before.json novos.
 Reprodução histórica em montagem sem o laboratório C passou nas sete
 negativas. Nenhum consumidor de regras expiradas.
+
+C3. Último commit confirmado 4790984e29. Savebuff 49:26 e ADir 52:10
+deram quatro mudanças cada em instalação de desenvolvimento. Alert
+permanece bloqueado. Próximo teste, C4 em instalação isolada após fixar
+o pacote. Revisão de consumidores 12B sem nova regra de linguagem.
