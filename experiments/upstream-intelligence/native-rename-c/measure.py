@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import oracle
 
 root = Path(__file__).resolve().parents[3]
 prefix, area = map(Path, sys.argv[1:3])
@@ -38,7 +39,9 @@ for stem in ("savebuff", "alert", "adir", "readkey"):
         site = [line, col, start, end, row["name"], row["kind"], dest]
         if reply["decision"] == "preview":
             assert baseline
-            result = dict(edits=len(reply["changes"]), ms=reply["ms"], pp=reply["expansions"])
+            oracle.check(area, unit, original, site, reply)
+            result = dict(edits=len(reply["changes"]), ms=reply["ms"], pp=len(reply["expansions"]),
+                          runs_ms=[r["ms"] for r in reply["runs"]])
             if not rows:
                 (area / (stem+".json")).write_text(json.dumps(reply, ensure_ascii=False))
         else:

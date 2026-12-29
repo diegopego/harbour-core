@@ -17,3 +17,13 @@ C3. Último commit confirmado 4790984e29. Savebuff 49:26 e ADir 52:10
 deram quatro mudanças cada em instalação de desenvolvimento. Alert
 permanece bloqueado. Próximo teste, C4 em instalação isolada após fixar
 o pacote. Revisão de consumidores 12B sem nova regra de linguagem.
+
+C4. Último commit confirmado 99a060a95afc97b3eed2df8a36ea1791c59ae07c.
+Após fixar o pacote, sementes 277688668631568 e 136107598500153
+exercitaram CLI, cliente, nomes e linhas diferentes, com aceite dos dois
+diffs e recusa dos dois na ABI 12. A primeira execução anterior
+256453762806348 ainda não incluía o segundo gatilho de saída idêntica.
+A adulteração histórica de manifesto interrompeu uma execução concorrente
+no teste swap. Repetidos isoladamente o controle de B e a medição.
+Próximo teste, concluir regressões e publicação em C5. Nenhum mecanismo
+expirado de 12B. Gabarito de bytes restrito ao laboratório.

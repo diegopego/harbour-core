@@ -1,0 +1,1093 @@
+{
+  "seed": 277688668631568,
+  "source": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n#include \"outer.ch\"\r\nFUNCTION V15c25deb( V94f37ad1 AS NUMERIC )\r\n   LOCAL V8971c80d := V94f37ad1\r\n   // ação V94f37ad1 V8971c80d\r\n   RETURN { \"café V94f37ad1 V8971c80d\", V94f37ad1 + V94f37ad1, V8971c80d - V8971c80d, Va9523431 }\r\nFUNCTION V69c95fac( V94f37ad1 )\r\n   LOCAL V8971c80d := V94f37ad1\r\n   RETURN V94f37ad1 + V8971c80d\r\n",
+  "header": "#define Va9523431 73\n#define V2b9921e7 73\n",
+  "old_parameter": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão ou origem composta do PP"
+  },
+  "parameter": {
+    "project": "/tmp/n2c.stxSFbeH/final/277688668631568/project",
+    "profile": "review",
+    "snapshot": 1,
+    "coverage": "direct-unit",
+    "observed": 1,
+    "rows": [
+      {
+        "id": "7a2621208bc3:1:38",
+        "owner_id": "7a2621208bc3:1:s34",
+        "owner": "V15C25DEB",
+        "name": "V94F37AD1",
+        "kind": "PARAMETER",
+        "site": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+          9,
+          21,
+          55,
+          64
+        ],
+        "unit": "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+        "generation": 1,
+        "recipe": "e8e4d825e742ec34de05fbda4df1e183eacd42be93ffb6dd67b0e503fc45e540",
+        "transport": 13,
+        "producer": "b02c6a367233a10f1f4fc4f2c6e752cfccbd761fc4782bd967b9d5e67f83557b",
+        "declaration": {
+          "class_name": null,
+          "endpoints": [
+            {
+              "expanded": "AS",
+              "location": {
+                "column": 31,
+                "end": 67,
+                "file": "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+                "line": 9,
+                "name": "AS",
+                "start": 65
+              },
+              "origin": 31
+            },
+            {
+              "expanded": "NUMERIC",
+              "location": {
+                "column": 34,
+                "end": 75,
+                "file": "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+                "line": 9,
+                "name": "NUMERIC",
+                "start": 68
+              },
+              "origin": 32
+            }
+          ],
+          "parser_code": "N",
+          "state": "explicit",
+          "token": "AS_NUMERIC"
+        }
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "resolution": "explicit",
+    "decision": "preview",
+    "changes": [
+      {
+        "start": 55,
+        "end": 64,
+        "before": "V94f37ad1",
+        "sha256": "5d903f78d6fd6b0095104aa3936bb7433da0309b7bd18f31f772e637e554afb6",
+        "after": "Vdd29db59Long",
+        "candidate": [
+          55,
+          68
+        ]
+      },
+      {
+        "start": 101,
+        "end": 110,
+        "before": "V94f37ad1",
+        "sha256": "5d903f78d6fd6b0095104aa3936bb7433da0309b7bd18f31f772e637e554afb6",
+        "after": "Vdd29db59Long",
+        "candidate": [
+          105,
+          118
+        ]
+      },
+      {
+        "start": 187,
+        "end": 196,
+        "before": "V94f37ad1",
+        "sha256": "5d903f78d6fd6b0095104aa3936bb7433da0309b7bd18f31f772e637e554afb6",
+        "after": "Vdd29db59Long",
+        "candidate": [
+          195,
+          208
+        ]
+      },
+      {
+        "start": 199,
+        "end": 208,
+        "before": "V94f37ad1",
+        "sha256": "5d903f78d6fd6b0095104aa3936bb7433da0309b7bd18f31f772e637e554afb6",
+        "after": "Vdd29db59Long",
+        "candidate": [
+          211,
+          224
+        ]
+      }
+    ],
+    "diff": "--- a/unit.prg\n+++ b/unit.prg\n@@ -6,10 +6,10 @@\n \r\n \r\n #include \"outer.ch\"\r\n-FUNCTION V15c25deb( V94f37ad1 AS NUMERIC )\r\n-   LOCAL V8971c80d := V94f37ad1\r\n+FUNCTION V15c25deb( Vdd29db59Long AS NUMERIC )\r\n+   LOCAL V8971c80d := Vdd29db59Long\r\n    // ação V94f37ad1 V8971c80d\r\n-   RETURN { \"café V94f37ad1 V8971c80d\", V94f37ad1 + V94f37ad1, V8971c80d - V8971c80d, Va9523431 }\r\n+   RETURN { \"café V94f37ad1 V8971c80d\", Vdd29db59Long + Vdd29db59Long, V8971c80d - V8971c80d, Va9523431 }\r\n FUNCTION V69c95fac( V94f37ad1 )\r\n    LOCAL V8971c80d := V94f37ad1\r\n    RETURN V94f37ad1 + V8971c80d\r\n",
+    "compiler_reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+    "dependencies": {
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/outer.ch": "dfd0be3b1c25befb968bb893371090b327aa475da35718c72d9a7fdc6d126892",
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch": "3d1e01e86d9764945498d930e80288ccf0591dc1fe87b5a8caea53af9c2ec284",
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757"
+    },
+    "runs": [
+      {
+        "stage": "baseline",
+        "run": "e7de2cdaafe447c1a3c2c4351d823696",
+        "input": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757",
+        "stream": "05ac0b091734111faa614d9e80146244f48f3eb97b90dc0fd58629341746c16c",
+        "ms": 18.626,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "2b997c4b1eee284bc6b59b7355c810618b50c80b7a6c4db76b7e2715a47820b8",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      {
+        "stage": "neutral",
+        "run": "ed53e57c61694f1bacfec7a853deebdf",
+        "input": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757",
+        "stream": "9a24d52a7455028b3fdf14db6a64461891aaa906b979b5fe52b2ba7b9502bbee",
+        "ms": 32.587,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "2b997c4b1eee284bc6b59b7355c810618b50c80b7a6c4db76b7e2715a47820b8",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      {
+        "stage": "candidate",
+        "run": "182af51f93634782b6527078a6ca5efa",
+        "input": "d0f3d7ac0b766b56de7ac1fd9052aa0c2ea79ea9b8c8279ef8c1fc0fc1c38c96",
+        "stream": "df44d0d700c252a963ae214904a8e55ca45e5637793f8de4b2291175e751c560",
+        "ms": 27.966,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "d34e5e6bdbd58b91f3873bffcdfadcd778afe51bd142dbfff11f76606aa22646",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      }
+    ],
+    "expansions": [
+      {
+        "rule": [
+          "define",
+          "Va9523431",
+          [
+            "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch",
+            8,
+            17,
+            "566139353233343331"
+          ]
+        ],
+        "input": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+          233,
+          242,
+          "566139353233343331"
+        ],
+        "literal": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch",
+          18,
+          20,
+          "3733"
+        ],
+        "result": "3733",
+        "exact": false,
+        "line": 12
+      }
+    ],
+    "obligations": 14,
+    "evidence": [
+      {
+        "interval": [
+          44,
+          53
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V15C25DEB",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          55,
+          64
+        ],
+        "fact": [
+          "declaration",
+          [
+            44,
+            53
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              65,
+              67
+            ],
+            [
+              68,
+              75
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          88,
+          97
+        ],
+        "fact": [
+          "declaration",
+          [
+            44,
+            53
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          101,
+          110
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          187,
+          196
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          199,
+          208
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          210,
+          219
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            88,
+            97
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          222,
+          231
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            88,
+            97
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          255,
+          264
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V69C95FAC",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          266,
+          275
+        ],
+        "fact": [
+          "declaration",
+          [
+            255,
+            264
+          ],
+          "PARAMETER",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          null
+        ]
+      },
+      {
+        "interval": [
+          288,
+          297
+        ],
+        "fact": [
+          "declaration",
+          [
+            255,
+            264
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          301,
+          310
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            266,
+            275
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          322,
+          331
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            266,
+            275
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          334,
+          343
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            288,
+            297
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      }
+    ],
+    "ms": 111.28,
+    "schema": "hbci.rename-preview",
+    "version": 1
+  },
+  "old_local": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão ou origem composta do PP"
+  },
+  "local": {
+    "project": "/tmp/n2c.stxSFbeH/final/277688668631568/project",
+    "profile": "review",
+    "snapshot": 1,
+    "coverage": "direct-unit",
+    "observed": 1,
+    "rows": [
+      {
+        "id": "7a2621208bc3:1:43",
+        "owner_id": "7a2621208bc3:1:s34",
+        "owner": "V15C25DEB",
+        "name": "V8971C80D",
+        "kind": "LOCAL",
+        "site": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+          10,
+          10,
+          88,
+          97
+        ],
+        "unit": "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+        "generation": 1,
+        "recipe": "e8e4d825e742ec34de05fbda4df1e183eacd42be93ffb6dd67b0e503fc45e540",
+        "transport": 13,
+        "producer": "b02c6a367233a10f1f4fc4f2c6e752cfccbd761fc4782bd967b9d5e67f83557b",
+        "declaration": {
+          "class_name": null,
+          "parser_code": " ",
+          "state": "absent",
+          "token": null
+        }
+      }
+    ],
+    "next_offset": null,
+    "state": "current",
+    "summary": {
+      "discovered": 1,
+      "eligible": 1,
+      "excluded": 0,
+      "selected": 1,
+      "accepted": 1,
+      "refused": 0
+    },
+    "diagnostics": [],
+    "diagnostics_observed": 0,
+    "resolution": "absent",
+    "decision": "preview",
+    "changes": [
+      {
+        "start": 88,
+        "end": 97,
+        "before": "V8971c80d",
+        "sha256": "f64d4a6081b7f92fca4c0b0f67ee356b40164d5995ab8edfb2272b715d11d150",
+        "after": "V637",
+        "candidate": [
+          88,
+          92
+        ]
+      },
+      {
+        "start": 210,
+        "end": 219,
+        "before": "V8971c80d",
+        "sha256": "f64d4a6081b7f92fca4c0b0f67ee356b40164d5995ab8edfb2272b715d11d150",
+        "after": "V637",
+        "candidate": [
+          205,
+          209
+        ]
+      },
+      {
+        "start": 222,
+        "end": 231,
+        "before": "V8971c80d",
+        "sha256": "f64d4a6081b7f92fca4c0b0f67ee356b40164d5995ab8edfb2272b715d11d150",
+        "after": "V637",
+        "candidate": [
+          212,
+          216
+        ]
+      }
+    ],
+    "diff": "--- a/unit.prg\n+++ b/unit.prg\n@@ -7,9 +7,9 @@\n \r\n #include \"outer.ch\"\r\n FUNCTION V15c25deb( V94f37ad1 AS NUMERIC )\r\n-   LOCAL V8971c80d := V94f37ad1\r\n+   LOCAL V637 := V94f37ad1\r\n    // ação V94f37ad1 V8971c80d\r\n-   RETURN { \"café V94f37ad1 V8971c80d\", V94f37ad1 + V94f37ad1, V8971c80d - V8971c80d, Va9523431 }\r\n+   RETURN { \"café V94f37ad1 V8971c80d\", V94f37ad1 + V94f37ad1, V637 - V637, Va9523431 }\r\n FUNCTION V69c95fac( V94f37ad1 )\r\n    LOCAL V8971c80d := V94f37ad1\r\n    RETURN V94f37ad1 + V8971c80d\r\n",
+    "compiler_reference": "d428e5fcca0e78523e582548a754a76112e60cd597726ec3fc1afcd6c4f9593f",
+    "dependencies": {
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/outer.ch": "dfd0be3b1c25befb968bb893371090b327aa475da35718c72d9a7fdc6d126892",
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch": "3d1e01e86d9764945498d930e80288ccf0591dc1fe87b5a8caea53af9c2ec284",
+      "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757"
+    },
+    "runs": [
+      {
+        "stage": "baseline",
+        "run": "7b5de47db68f4d6293370355fec45d31",
+        "input": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757",
+        "stream": "4d9713de39d7337066bab47373dd40b45dbd7589d66d69338bc07a341932409f",
+        "ms": 22.67,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "2b997c4b1eee284bc6b59b7355c810618b50c80b7a6c4db76b7e2715a47820b8",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      {
+        "stage": "neutral",
+        "run": "a387746a0d124fe982d9d4ed27824573",
+        "input": "bec08dcda8cba76d9b2c471446fd64b78949453872cc847f9566b7a8e246e757",
+        "stream": "a3999542189087f9c7a71223575257c57ac3e651b82d6f5223fcb17ec22c4204",
+        "ms": 31.698,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "2b997c4b1eee284bc6b59b7355c810618b50c80b7a6c4db76b7e2715a47820b8",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      {
+        "stage": "candidate",
+        "run": "df3445bd05f24009be51522319579d06",
+        "input": "c27f38a52a2b089d65a44295618d5dbf61d3f580b53983a8ba44903c14927dfe",
+        "stream": "29e5aef45c8446e5393e6c9c64ccffaf649c883b6a5900f321a5b18bde8075d5",
+        "ms": 31.595,
+        "products": {
+          "unit.c": "45be9deb2804a5c3362f7c25d447339e762c38132bab90140ff48716743dfb6b",
+          "unit.ppo": "9152408d00664a3fd229db214a095e03711dc9f5db33af947d79eb98bbebdc9c",
+          "unit.ppt": "74eaaf53fdf26fe613f73e0015cf0c26e64cd78583017a7bdfb0030636cbd243"
+        },
+        "diagnostics": [
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      }
+    ],
+    "expansions": [
+      {
+        "rule": [
+          "define",
+          "Va9523431",
+          [
+            "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch",
+            8,
+            17,
+            "566139353233343331"
+          ]
+        ],
+        "input": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg",
+          233,
+          242,
+          "566139353233343331"
+        ],
+        "literal": [
+          "/tmp/n2c.stxSFbeH/final/277688668631568/project/transitive.ch",
+          18,
+          20,
+          "3733"
+        ],
+        "result": "3733",
+        "exact": false,
+        "line": 12
+      }
+    ],
+    "obligations": 14,
+    "evidence": [
+      {
+        "interval": [
+          44,
+          53
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V15C25DEB",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          55,
+          64
+        ],
+        "fact": [
+          "declaration",
+          [
+            44,
+            53
+          ],
+          "PARAMETER",
+          "explicit",
+          "AS_NUMERIC",
+          "N",
+          null,
+          [
+            [
+              65,
+              67
+            ],
+            [
+              68,
+              75
+            ]
+          ],
+          null
+        ]
+      },
+      {
+        "interval": [
+          88,
+          97
+        ],
+        "fact": [
+          "declaration",
+          [
+            44,
+            53
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          101,
+          110
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          187,
+          196
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          199,
+          208
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            55,
+            64
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          210,
+          219
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            88,
+            97
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          222,
+          231
+        ],
+        "fact": [
+          "reference",
+          [
+            44,
+            53
+          ],
+          [
+            88,
+            97
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          255,
+          264
+        ],
+        "fact": [
+          "routine",
+          "FUNCTION",
+          "V69C95FAC",
+          "public"
+        ]
+      },
+      {
+        "interval": [
+          266,
+          275
+        ],
+        "fact": [
+          "declaration",
+          [
+            255,
+            264
+          ],
+          "PARAMETER",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          null
+        ]
+      },
+      {
+        "interval": [
+          288,
+          297
+        ],
+        "fact": [
+          "declaration",
+          [
+            255,
+            264
+          ],
+          "LOCAL",
+          "absent",
+          null,
+          " ",
+          null,
+          [],
+          1
+        ]
+      },
+      {
+        "interval": [
+          301,
+          310
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            266,
+            275
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          322,
+          331
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            266,
+            275
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      },
+      {
+        "interval": [
+          334,
+          343
+        ],
+        "fact": [
+          "reference",
+          [
+            255,
+            264
+          ],
+          [
+            288,
+            297
+          ],
+          "R",
+          {
+            "R": 1
+          },
+          {
+            "R": 1
+          }
+        ]
+      }
+    ],
+    "ms": 113.176,
+    "schema": "hbci.rename-preview",
+    "version": 1
+  },
+  "origin": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "perda antes do fechamento: pp-output"
+  },
+  "activation": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "candidate recusado pelo compilador: \r/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg(9) Error E0030  Syntax error \"syntax error at '73'\"\n"
+  },
+  "collision": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "candidate recusado pelo compilador: \r/tmp/n2c.stxSFbeH/final/277688668631568/project/unit.prg(10) Error E0003  Duplicate variable declaration 'V8971C80D'\n"
+  },
+  "suppressed": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: expansions (expansão do PP alterada)"
+  },
+  "swapped_input": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n#include \"outer.ch\"\r\nFUNCTION V15c25deb( V0ad2be64 AS NUMERIC )\r\n   LOCAL V8971c80d := V0ad2be64\r\n   // ação V94f37ad1 V8971c80d\r\n   RETURN { \"café V94f37ad1 V8971c80d\", V0ad2be64 + V8971c80d, V0ad2be64 - V8971c80d, Va9523431 }\r\nFUNCTION V69c95fac( V94f37ad1 )\r\n   LOCAL V8971c80d := V94f37ad1\r\n   RETURN V94f37ad1 + V8971c80d\r\n",
+  "swapped": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: occurrences (199, 208), esperado ('reference', (44, 53), (55, 64), 'R', {'R': 1}, {'R': 1}), observado ('reference', (44, 53), (88, 97), 'R', {'R': 1}, {'R': 1})"
+  },
+  "changed_trigger": "\r\n\r\n\r\n\r\n\r\n\r\n\r\n#include \"outer.ch\"\r\nFUNCTION V15c25deb( Vdd29db59Long AS NUMERIC )\r\n   LOCAL V8971c80d := Vdd29db59Long\r\n   // ação V94f37ad1 V8971c80d\r\n   RETURN { \"café V94f37ad1 V8971c80d\", Vdd29db59Long + Vdd29db59Long, V8971c80d - V8971c80d, V2b9921e7 }\r\nFUNCTION V69c95fac( V94f37ad1 )\r\n   LOCAL V8971c80d := V94f37ad1\r\n   RETURN V94f37ad1 + V8971c80d\r\n",
+  "same_output": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "divergência na recompilação: expansions (expansão do PP alterada)"
+  },
+  "transitive": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "PRG ou dependência alterada"
+  },
+  "indirect": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão do PP com origem composta ou substituição",
+    "directive": "#define Va9523431 V94f37ad1"
+  },
+  "unknown": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão do PP sem prova de saída numérica independente",
+    "directive": "#define Va9523431 ( 73 )"
+  },
+  "stringized": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão do PP sem prova de saída numérica independente",
+    "directive": "#xtranslate V94f37ad1 + <v> => <\"v\">"
+  },
+  "related": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão do PP com origem composta ou substituição",
+    "directive": "#xtranslate V94f37ad1 + <v> => <v>"
+  },
+  "activated_use": {
+    "schema": "hbci.rename-preview",
+    "version": 1,
+    "decision": "refused",
+    "reason": "expansão do PP com origem composta ou substituição",
+    "directive": "#define Va9523431 73\n#define V2b9921e7 73\n#xtranslate Vdd29db59Long + <v> => <v>"
+  }
+}
