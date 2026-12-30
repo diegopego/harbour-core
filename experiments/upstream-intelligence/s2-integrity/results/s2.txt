@@ -1,0 +1,136 @@
+after-probe
+2-18-assigned accept
+3-4-discard accept
+4-11-left accept
+4-17-argument accept
+4-34-right accept
+8-11-return accept
+10-11-return accept
+missing-receiver reject
+invalid reject
+consumers.0.role reject
+result_use reject
+consumers.0.position reject
+consumers.0.first_missing reject
+consumers.0.receivers.0.role reject
+consumers.0.evidence reject
+id reject
+provider.id reject
+arguments.0.position reject
+arguments.0.first_missing reject
+arguments.0.expression.id reject
+arguments.0.formal.id reject
+emissions.0.count reject
+emissions.0.use reject
+inputs.0.position reject
+returns.0.evidence reject
+transport reject
+first_missing.receiver reject
+first_missing.value reject
+@observed reject
+@rows reject
+@diagnostics reject
+@summary.accepted reject
+@next_offset reject
+@first_missing reject
+@state reject
+duplicate-consumers reject
+duplicate-arguments reject
+duplicate-returns reject
+duplicate-emissions reject
+omit-id reject
+omit-first_missing reject
+omit-arguments reject
+omit-provider reject
+omit-result_use reject
+formal-swap reject
+malformed reject
+duplicate-key reject
+
+wire.log
+2-18 365 single omissions rejected, accepted after recomputation 208
+3-4 255 single omissions rejected, accepted after recomputation 125
+4-11 259 single omissions rejected, accepted after recomputation 112
+4-17 278 single omissions rejected, accepted after recomputation 131
+4-34 278 single omissions rejected, accepted after recomputation 131
+8-11 265 single omissions rejected, accepted after recomputation 126
+10-11 443 single omissions rejected, accepted after recomputation 250
+S1 pages rejected 7, malformed/non-pages 6
+coordinated swap of both declarations and native slots with new checksum ACCEPTED
+
+drift.log
+rejected reader.py
+rejected reader.prg
+rejected hbci_runtime/guard.py
+rejected hbci_runtime/call-client.prg
+rejected hbci_runtime/hidden.so
+rejected shadow.so
+rejected hbci_runtime/observer.c
+rejected AUTHORITY.md
+rejected authority_check.py
+rejected README.md
+rejected authority-review.json
+
+owners.log
+stable 0 ['excepted'] [] applied
+unit 3 ['review'] ['baseline.unit', 'baseline.recipe'] unmatched
+profile 3 ['review'] ['baseline.profile'] unmatched
+legacy-baseline 3 ['review'] ['baseline.identity_version'] unmatched
+legacy-waiver 1 ['existing'] [] obsolete-identity
+shift 0 ['excepted'] [] applied
+duplicate 3 ['review', 'review'] [] unmatched
+block 0 ['excepted'] [] applied
+move 1 ['new'] [] unmatched
+siblings 3 ['review', 'review'] [] unmatched
+nested 0 ['excepted'] [] applied
+nested-move 1 ['new'] [] unmatched
+transitive 3 ['review'] ['baseline.dependencies'] unmatched
+tail-stable 0 ['excepted'] [] applied
+tail-only 3 ['review'] [] unmatched
+
+sites.log
+dirscan 57 13 AFILE VARREF A HB_DOSCAN 53 10 physical [2312, 2317]
+dirscan 91 16 AFILE VARREF A HB_DIRREMOVEALL 83 10 physical [3581, 3586]
+dirscan 121 16 AFILE VARREF A HB_FILEDELETE 115 23 physical [4680, 4685]
+menuto 305 13 AMENUITEM VARREF A HITTEST 303 10 physical [6903, 6912]
+menuto 310 17 AMENUITEM VARREF A HITTEST 303 10 physical [7108, 7117]
+i18n memcpy 1, no dispatch for reduced node, 3/3 children, identical products and streams
+
+challenge-s2.log
+kite.prg 2 18 LOOPTIE ['KNOT', 'LACE'] 5 assigned TAIL 10465 bytes 74.85 ms
+lagoon.prg 3 11 REEF ['CORAL'] 5 return None 4589 bytes 75.19 ms
+lagoon.prg 3 17 REEF ['CORAL'] 5 argument None 5154 bytes 75.01 ms
+lagoon.prg 2 4 provider-selection [] None None None 2754 bytes 72.59 ms
+src/rtl/browse.prg 356 15 EXITKEY ['LAPPEND'] [377, 379, 382, 385] assigned NKEY 11577 bytes 84.93 ms
+
+fresh-s2.log
+olive.prg PRESSOIL ['GRAIN'] 4 IF position, ID details, 4 cuts
+peach.prg STONE ['RIND', 'PULP'] 5 IIF position, ID details, 4 cuts
+functions 1 None
+messages 1 None
+classes 0 authority.class_registration
+
+editor.log
+src/rtl/teditor.prg 444 32 TABCOUNT ['NTABWIDTH', 'NCOL'] [] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': 'consumer-expression', 'value': 'data-dependence'} 1
+missing expected right
+src/rtl/teditor.prg 482 45 TABCOUNT ['NTABWIDTH', 'NCOL'] ['argument'] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': None, 'value': 'data-dependence'} 0
+src/rtl/teditor.prg 444 32 TABCOUNT ['NTABWIDTH', 'NCOL'] [] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': 'consumer-expression', 'value': 'data-dependence'} 1
+missing expected right
+src/rtl/teditor.prg 482 45 TABCOUNT ['NTABWIDTH', 'NCOL'] ['argument'] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': None, 'value': 'data-dependence'} 0
+
+catalog.log
+193 classes 0 authority.class_registration
+139 messages 1 [(None, [])]
+default ['12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+declarations ['12C member HBGETLIST GETREADVAR 89', '12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+adoption 11 12 Onde o método GetReadVar é registrado?
+
+regression
+line 193
+AssertionError
+runtime_link
+line 139
+StopIteration
+parity
+AssertionError: ('real-gc0'
+AssertionError

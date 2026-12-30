@@ -1,5 +1,10 @@
 # hbci · Harbour Code Intelligence
 
+## S2 · HBCI 0.15.0, ABI 15
+
+Use o [contrato de consulta 2](CALL-RELATIONS.md) e a [guarda da árvore](AUTHORITY.md).
+Consulte as [falhas estritas e limites](../s2-integrity/REPORT.md) antes de automatizar.
+
 ## N4 · ABI 15
 
 [Instalação, consulta de chamadas e cliente Harbour](CALL-RELATIONS.md) ·

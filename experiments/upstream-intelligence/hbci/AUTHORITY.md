@@ -85,3 +85,16 @@ Revistos os campos exigidos de fornecedor, quadro, retorno, resumo e
 arestas no contrato 2. O01 e I01 limitam o uso ao JSON conhecido.
 A suíte sites compara papéis com HB_ET_VARREF no compilador privado,
 declarações e origens físicas. C01 e C02 mantêm a retirada do catálogo.
+
+## Fechamento S2
+
+Produto 498678e22403d1d0a2dba586e5a6824bf46382da. Revisão do diff
+desde S1, inclusive regras e consumidores de 80A–E, sem alteração das
+retiradas. O01, V01, I01, C01 e D02. Entradas novas em s2-integrity
+são externas ao pacote. fresh, editor, wire, sites e catalog confrontam
+identidades, eventos reais e cortes. As sondas de lifetime e 80I só
+existem na construção temporária. Não há autoverificação de procedência
+por checksum. Rejeitar dispensa sem testemunho owners-v2. Não ampliar
+a autoridade lexical a mensagens, registros ou valores. Os resultados
+e pendências estão no [relatório](../s2-integrity/REPORT.md). A referência
+de produto permanece fixa mesmo que o recibo de revisão avance.

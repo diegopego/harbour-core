@@ -1,4 +1,4 @@
-# HBCI 0.13.0 · Consultar chamadas
+# HBCI 0.15.0 · Consultar chamadas
 
 No Linux x86-64, com Python 3.12, Git, patch, GCC, Bison e o Core
 construído, comece na raiz do checkout. Use dois diretórios privados,
@@ -51,7 +51,7 @@ cmd=("$cli" --project "$project" --state-dir "$state" --profile "$profile")
 "${cmd[@]}" init --mode 0 --file "$unit"
 "${cmd[@]}" index --details
 "${cmd[@]}" call-relations --at "$unit" "$line" "$column" | tee "$area/row.json"
-id=$(python3 -c 'import json,sys; r,=json.load(open(sys.argv[1]))["rows"]; print(r["id"])' "$area/row.json")
+id=$(python3 -B "$prefix/lib/hbci/current/guard.py" <"$area/row.json") || exit 1
 "${cmd[@]}" expression-origin --id "$id"
 "${cmd[@]}" call-relations --id "$id" --details
 ```
@@ -146,7 +146,7 @@ integral. Saída 0 da CLI isolada não garante resposta utilizável.
 
 A pergunta e o pipeline acima valem para o novo produtor. Para conferir
 também o transporte Harbour, compile o reader como acima e use
-`./reader "$PREFIX/bin/hbci" "$PROJECT" "$STATE" "$PROFILE" "$UNIT" "$LINE" "$COLUMN" | python3 -B "$PREFIX/lib/hbci/current/guard.py"`
+`"$area/reader" "$cli" "$project" "$state" "$profile" "$unit" "$line" "$column" | python3 -B "$prefix/lib/hbci/current/guard.py"`
 com pipefail. Em automação só use stdout após sucesso do pipeline.
 Exemplo instalado reproduzido em ../s2-integrity/challenge.py.
 

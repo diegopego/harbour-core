@@ -298,3 +298,13 @@ suspensos trust como certificação, despacho incompleto, classes retiradas,
 edição automática, N5 e 91–95. Duas provas futuras independentes permanecem
 pendentes, seleção por receita, ocorrência, símbolo, membro e produto,
 e definições alcançáveis por caminho.
+
+## S2 · Contrato de consulta e integridade
+
+[Mandato](experiments/upstream-intelligence/s2-integrity/SPEC.md) e
+[relatório](experiments/upstream-intelligence/s2-integrity/REPORT.md).
+Contrato de consulta 2 sobre ABI 15. Consumir somente com a guarda
+correspondente e referência de produtor confiável. Preservar a regressão
+estrita e o ensaio separado por sítio. A investigação de classes requer
+decisão própria. N5, contratos 91–95, edição, seleção de produto, fluxo e
+certificação de despacho continuam suspensos.

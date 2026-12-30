@@ -1,0 +1,5 @@
+{"version": "0.15.0", "release": "4b2353d61bea8ca634a45238", "executable": "$D/trace/bin/hbci", "reused": false}
+current 555856 5.045
+trace 555856 8.514
+lists 240 reuse-after-dealloc 218
+nested-and-adjacent 288

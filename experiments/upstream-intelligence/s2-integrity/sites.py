@@ -1,5 +1,6 @@
 """Physical oracle for the five deltas. Compile the same inputs with and without probes."""
 import sys
+import tempfile
 import uuid
 from pathlib import Path
 
@@ -18,6 +19,7 @@ unit.write_text('''FUNCTION Voices( tone )
 STATIC FUNCTION Chime( note )
    RETURN note
 ''')
+area = Path(tempfile.mkdtemp(dir=d))
 for name in (*expect, 'i18n'):
     source = unit if name == 'i18n' else Path.cwd()/'src/rtl'/(name+'.prg')
     cfg = recipe(d,source,[Path.cwd()/'include'],[],0,installation=current,cwd=d)
@@ -25,7 +27,7 @@ for name in (*expect, 'i18n'):
     for label in ('current','trace'):
         file = d/(label+'-'+name+'.tsv')
         proc,products,_,ms = invoke(cfg,d/label/'lib/hbci/current/build/observed/harbour',
-                                    d/('sites-'+label+'-'+name),run,file)
+                                    area/(label+'-'+name),run,file)
         assert proc.returncode == 0, proc.stderr
         pair = file.read_bytes(),products
         if label == 'current':
@@ -58,16 +60,28 @@ for name in (*expect, 'i18n'):
         binding, = node['bindings']
         target = result['declarations'][binding['target']]
         projected, = [v for v in result['references'] if (v['line'],v['column']) == (line,col)]
-        assert marks.count(int(key)) == 1
-        assert binding['target'] == projected['identity'] == target['identity']
-        assert node['owner_id'] == binding['owner'] == target['owner_id']
-        assert [s['phase'] for s in node['steps']] == (['create','check-method'] if line == 310 else ['create'])
-        observed = (target['name'],target['line'],target['column'],binding['role'],binding['emitted'],
-                    projected['access'],origin['kind'],origin['file'],origin['line'],origin['column'])
-        expected = (word,decl,dc,'A','A','A','physical',str(source),line,col)
-        assert observed == expected
-        for field,wrong in ((1,0),(3,'U'),(8,0)):
-            trial = list(observed)
-            trial[field] = wrong
-            assert tuple(trial) != expected
+        def verify_site():
+            assert marks.count(int(key)) == 1
+            assert binding['target'] == projected['identity'] == target['identity']
+            assert node['owner_id'] == binding['owner'] == target['owner_id']
+            assert [s['phase'] for s in node['steps']] == (['create','check-method'] if line == 310 else ['create'])
+            observed = (target['name'],target['line'],target['column'],binding['role'],binding['emitted'],
+                        projected['access'],origin['kind'],origin['file'],origin['line'],origin['column'])
+            expected = (word,decl,dc,'A','A','A','physical',str(source),line,col)
+            assert observed == expected
+
+        verify_site()
+        for obj,field,wrong in [(binding,'target',0),(binding,'role','U'),(origin,'line',0),
+                                (projected,'access','U'),(node,'owner_id',0)]:
+            original = obj[field]
+            obj[field] = wrong
+            try:
+                verify_site()
+            except AssertionError:
+                pass
+            else:
+                raise AssertionError((name,line,field))
+            finally:
+                obj[field] = original
+        verify_site()
         print(name,line,col,word,'VARREF A',target['owner'],decl,dc,'physical',origin['interval'])

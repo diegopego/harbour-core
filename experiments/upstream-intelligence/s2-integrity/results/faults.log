@@ -1,0 +1,22 @@
+X wireseal pair refused cobertura do frontend ausente ou incompleta
+X wireseal plain preview
+X wirebind pair refused perda antes do fechamento: bind
+X wirebind plain preview
+X wireout chr refused trilha de expressão incompleta
+X wireout plain preview
+X coverage pair refused obrigação sem vínculo ou exclusão nativa em (48, 49)
+X coverage plain preview
+X edge pair refused trilha ou vínculos divergentes após validação
+X edge plain preview
+X step chr refused trilha ou vínculos divergentes após validação
+X step plain preview
+X skip pair refused recompilação independente ausente: candidate
+X skip plain preview
+X swap pair refused divergência na recompilação: occurrences (35, 45), esperado ('reference', (9, 10), (12, 22), 'R', {'R': 1}, {'R': 1}), observado ('reference', (9, 10), (24, 25), 'R', {'R': 1}, {'R': 1})
+X swap plain preview
+X allcoverage pair refused obrigação sem vínculo ou exclusão nativa em (30, 31)
+X allcoverage plain preview
+X alledge pair refused trilha ou vínculos divergentes após validação
+X alledge plain preview
+X allstep chr refused trilha ou vínculos divergentes após validação
+X allstep plain preview

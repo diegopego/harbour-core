@@ -1,0 +1,26 @@
+{'installation': 'verified', 'release': 'a89c1a316d927d00d5f1df5e', 'files': 52}
+call_relations.py missing rejected
+call_relations.py changed rejected
+build/authority.so missing rejected
+build/authority.so changed rejected
+build/observed/harbour missing rejected
+build/observed/harbour changed rejected
+call-client.prg missing rejected
+call-client.prg changed rejected
+build/build.json missing rejected
+build/build.json changed rejected
+run missing rejected
+run changed rejected
+{'installation': 'verified', 'release': '0b523322d0ec4fb73f80e514', 'files': 52}
+call_relations.py missing rejected
+call_relations.py changed rejected
+build/authority.so missing rejected
+build/authority.so changed rejected
+build/observed/harbour missing rejected
+build/observed/harbour changed rejected
+call-client.prg missing rejected
+call-client.prg changed rejected
+build/build.json missing rejected
+build/build.json changed rejected
+run missing rejected
+run changed rejected

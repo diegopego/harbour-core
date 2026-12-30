@@ -10,3 +10,9 @@ Controle vigente em [AUTHORITY.md](experiments/upstream-intelligence/hbci/AUTHOR
 Execute `bash experiments/upstream-intelligence/hbci/regression.sh check`
 antes da regressão completa. Toda alteração de consumidor ou produtor
 exige revisão explícita. S1 mantém N5, contratos e edição automática suspensos.
+
+S2 exige a revisão de autoridade da árvore seguida do commit exclusivo
+do recibo. Confronte a referência externa e as provas por mudança.
+Para a campanha use `bash experiments/upstream-intelligence/hbci/regression.sh all`.
+A consulta de chamadas está em [CALL-RELATIONS.md](experiments/upstream-intelligence/hbci/CALL-RELATIONS.md).
+A versão do contrato não certifica o produtor. Mantidas as suspensões.
