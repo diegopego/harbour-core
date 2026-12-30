@@ -274,3 +274,9 @@ com prova integral. N4 e 91–95 suspensas.
 com consulta instalada por posição e prévia direta na ABI 14. Preservados
 25 aceites e recuperados 16 no denominador gc0. Continuam os bloqueios
 sem cobertura, inclusive perfis de múltiplas unidades. N4 e 91–95 suspensas.
+
+## Quarta entrega nativa · N4.1–N4.5
+
+[Autorização](experiments/upstream-intelligence/native-call-relations/SPEC.md)
+restrita a relações nativas. Mantidos os bloqueios 12B/12C e as suspensões
+de N5, contratos e 91–95.

@@ -1,0 +1,16 @@
+# N4
+
+Modelo, esforço de raciocínio e velocidade desconhecidos. Sem subagentes.
+
+N4.1 · Base b77765113f, blob N3 8149e9ab26, autorização 43de8ae955.
+Em fixtures/main.prg ABI 14 gc0, expression-origin 3:15 seleciona símbolo
+38, callees dá local_compiler nas linhas 3 e 8. Índice de 7970 bytes em
+66,091 ms. Faltam a ligação ao formal, o RETURN e o receptor.
+Exigir b → primeiro p e uso desse p → segundo p, retornos x e soma,
+receptores a e x distintos. O uso de a na soma não prova continuidade.
+Em pair, os dois filhos da linha 3 invertem as declarações na entrada,
+ambos retornam a mesma soma estrutural. Linha 6 tem outro dono.
+Exigir posições de emissão e declaração autorizadas pelo Core, sem
+propagar valores. Reserva de validação em src/rtl/savebuff.prg 56:7,
+exploração em 51:12. Fixar 41 casos de N3, comparar separadamente custos
+nos 25 anteriores e preservar recusas. Demais critérios conforme SPEC.
