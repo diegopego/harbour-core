@@ -1,6 +1,6 @@
 {
-  "revision": "7ff3779de075cae5fea9e3893f76594486780692",
-  "inventory_sha256": "cdeb7fd8c2f3ba197cf8a62507d7aeba5cef809a38cbf77f648aa01d40dd42e2",
+  "revision": "0f575f2a8344c3a8a827de2814d844289324a372",
+  "inventory_sha256": "62c8b0d22d14eb88c2cead83f8e9075370df027a660aa47800f20e48f0d4812d",
   "decision": "authority-reviewed",
-  "scope": "S1.5, inspeção de 80A–E, overlay ABI 15, junção fixed, política externa, recibos, CLI e clientes. Sem prorrogação de exceções ou aprovação geral."
+  "scope": "S2.3. Revisão de I01, V01, D02, consumidores 80A–E, contrato aditivo, checkout e política. Sem promoção de evidência."
 }
