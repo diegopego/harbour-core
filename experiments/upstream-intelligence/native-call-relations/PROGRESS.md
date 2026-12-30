@@ -19,3 +19,10 @@ N4.2 · ABI 15 privada. Eventos de construção, retorno, registro formal,
 emissão e consumo. Contador independente do número de linhas. A posição
 de cada push é medida no laço de hb_compExprUseArgList. Não se interpreta
 P-code. Os filhos da soma são lidos depois de hb_compExprSetOperand.
+
+N4.3 · CLI call-relations e call-client.prg, consulta de geração por
+posição ou ID de expressão, junções de handles e vínculos inversos.
+Teste inicial expôs ausência de tokens de operador e de RETURN em N3
+e uma colisão do contador de quadro com o mapa de formais. Corrigidos.
+Em cases.prg o Core registra omissão, NIL, referência, bloco e expansão
+separadamente. A lista sintática vazia pode conter marcador de omissão.

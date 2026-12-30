@@ -222,6 +222,12 @@ def freshness(config, dependencies, evidence, validation=None):
     return "atual", None
 
 
+def relation_digest(evidence, generation, profile, unit):
+    # Normalize integer handles to JSON object keys before hashing.
+    facts = [evidence[k] for k in ("collection", "expression_digest", "relations", "symbols", "origin_graph")]
+    return digest([generation, profile, unit, json.loads(canonical(facts))])
+
+
 def import_run(area, ticket, before_commit=None):
     started = perf_counter()
     folder = area / "runs" / str(ticket)
@@ -262,6 +268,7 @@ def import_run(area, ticket, before_commit=None):
         evidence["collection"] = manifest
         evidence["expression_digest"] = digest([manifest["run"], manifest["profile"],
                                                 {str(k): v for k, v in evidence["expression_origins"].items()}])
+        evidence["relation_digest"] = relation_digest(evidence, ticket, profile, config["unit"])
         key = (config["unit"], profile)
         db.execute("BEGIN IMMEDIATE")
         current = db.execute("SELECT generation FROM active WHERE unit=? AND profile=?", key).fetchone()

@@ -161,11 +161,30 @@
 +   if( location )
 +      location->first = location->last = location->type_token = 0;
     if( ! HB_COMP_PARAM->fExit )
+@@ -565,3 +567,10 @@
+    pLex->lasttok = pToken->value;
++
++   if( location && up17_enabled() && ! hbci_preview() &&
++       ( HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_NUMBER ||
++         HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_ASSIGN ||
++         HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_PLUS ||
++         HB_PP_TOKEN_TYPE( pToken->type ) == HB_PP_TOKEN_EQ ) )
++      location->first = location->last = up17_token( pToken, pToken->value );
+
+    switch( HB_PP_TOKEN_TYPE( pToken->type ) )
 @@ -691,2 +693,4 @@
                                            &yylval_ptr->asCodeblock.length ) );
 +               if( location && up17_enabled() )
 +                  location->first = location->last = up17_token( pToken, "{" );
                 hb_pp_tokenGet( pLex->pPP );
+@@ -1091,5 +1102,7 @@
+                      ! HB_PP_LEX_NEEDLEFT( pToken->pNext ) ) )
+                {
++                  if( location && up17_enabled() && ! hbci_preview() && iType == RETURN )
++                     location->first = location->last = up17_token( pToken, pToken->value );
+                   pLex->iState = iType;
+                   return iType;
+                }
 @@ -1179,2 +1183,4 @@
                       pLex->iState = IDENTIFIER;
 +                     if( location && up17_enabled() )
@@ -193,8 +212,10 @@
 +                           location->type_token = iAsArray;
 +                        }
                          return iAsArray;
-@@ -1393,2 +1411,4 @@
+@@ -1393,2 +1411,6 @@
           pLex->iState = IDENTIFIER;
++         if( location && iType == NIL && up17_enabled() && ! hbci_preview() )
++            location->first = location->last = up17_token( pToken, pToken->value );
 +         if( location && iType == IDENTIFIER && up17_enabled() )
 +            location->first = location->last = up17_token( pToken, yylval_ptr->string );
           return iType;
@@ -734,7 +755,7 @@
 @@ -1380,0 +1411 @@
 +            PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
 @@ -1425,0 +1457,10 @@
-+            if( hbci_preview() && s_up17_line_start >= 0 )
++            if( up17_enabled() && s_up17_line_start >= 0 )
 +            {
 +               PHB_PP_TOKEN number = *slot;
 +               if( HB_PP_TOKEN_ISEOC( number ) )
@@ -748,7 +769,7 @@
 +               PHB_PP_TOKEN * slot = pState->pNextTokenPtr;
 @@ -1494,0 +1526,11 @@
 +               if( s_up17_line_start >= 0 &&
-+                   ( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_LEFT_CB ||
++                   ( HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_LEFT_CB || HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_ASSIGN || HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_PLUS || HB_PP_TOKEN_TYPE( pOperator->type ) == HB_PP_TOKEN_EQ ||
 +                     ( *pBuffer == '?' && ( n == 1 || ( n == 2 && pBuffer[ 1 ] == '?' ) ) ) ) )
 +               {
 +                  PHB_PP_TOKEN brace = *slot;

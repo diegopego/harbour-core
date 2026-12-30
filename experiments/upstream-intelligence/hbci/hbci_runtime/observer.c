@@ -748,7 +748,7 @@ static UP17_LINK * register_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long sit
  * no identifier-resolution obligation of their own. */
 PHB_EXPR hbci_node( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
 {
-   if( expr && site && up17_enabled() && ! find( expressions, expr ) )
+   if( expr && site && up17_enabled() && ! preview && ! find( expressions, expr ) )
    {
       UP17_LINK * node = register_expr( HB_COMP_PARAM, expr, site );
       if( node )
@@ -850,6 +850,16 @@ PHB_EXPR up17_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
    return expr;
 }
 
+static const char * hbci_argument_role( PHB_EXPR arg )
+{
+   return arg->ExprType == HB_ET_FUNREF ? "function_ref" :
+                          arg->ExprType == HB_ET_CODEBLOCK ? "codeblock" :
+                          arg->ExprType == HB_ET_NONE ? "omitted" :
+                          arg->ExprType == HB_ET_NIL ? "nil" :
+                          arg->ExprType == HB_ET_VARREF || arg->ExprType == HB_ET_REFERENCE ? "reference" :
+                          arg->ExprType == HB_ET_ARGLIST && arg->value.asList.reference ? "variadic" : "expression";
+}
+
 PHB_EXPR up18_call( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
 {
    UP17_LINK * entry = register_expr( HB_COMP_PARAM, expr, site );
@@ -867,7 +877,9 @@ PHB_EXPR up18_call( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
             unsigned long position = 0;
             for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
             {
-               hbci_edge( "argument", entry, arg, ++position );
+               ++relations;
+               up17_event( "input\t%lu\t%lu\t%s", entry->id, ++position, hbci_argument_role( arg ) );
+               hbci_edge( "argument", entry, arg, position );
                hbci_operands( arg );
             }
          }
@@ -984,12 +996,7 @@ static void up18_call_arguments( PHB_EXPR call )
    for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
    {
       UP17_LINK * entry = find( expressions, arg );
-      const char * role = arg->ExprType == HB_ET_FUNREF ? "function_ref" :
-                          arg->ExprType == HB_ET_CODEBLOCK ? "codeblock" :
-                          arg->ExprType == HB_ET_NONE ? "omitted" :
-                          arg->ExprType == HB_ET_NIL ? "nil" :
-                          arg->ExprType == HB_ET_VARREF || arg->ExprType == HB_ET_REFERENCE ? "reference" :
-                          arg->ExprType == HB_ET_ARGLIST && arg->value.asList.reference ? "variadic" : "expression";
+      const char * role = hbci_argument_role( arg );
       ++ordinal;
       up17_event( "call-argument\t%" HB_PFS "u\t%s\t%lu", ordinal, role,
                   entry ? entry->site : 0 );

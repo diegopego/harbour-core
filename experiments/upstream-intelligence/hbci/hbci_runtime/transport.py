@@ -150,6 +150,11 @@ def decode(payload, run, recipe, status, *, preview=False):
                 "contexto de abertura do PP incompatível")
         return dict(parent=parent or None, line=line or None)
 
+    structural, edges, returns, formal_ids, dispatch = set(), [], [], {}, {}
+    inputs = {}
+    relation_events = dict(input=3, structural=1, edge=6, formal=3, returned=4, dispatch=4)
+    widths.update(relation_events, relations=1)
+    relation_seal = None
     current_call = None
     for raw in lines[1:-1]:
         kind, *fields = raw[:-1].decode("ascii").split("\t")
@@ -350,6 +355,44 @@ def decode(payload, run, recipe, status, *, preview=False):
             expressions[entry] = (owner, token)
             traces[entry] = []
             live.add(entry)
+        elif kind == "structural":
+            key = int(fields[0])
+            require(not preview and key in live and len(traces[key]) == 1 and key not in structural,
+                    "cadastro estrutural inválido")
+            structural.add(key)
+        elif kind == "edge":
+            role = fields[0]
+            parent, child, owner, site, position = map(int, fields[1:])
+            require(parent in live and child in live and parent != child and
+                    expressions[child] == (owner, site) and expressions[parent][0] == owner and
+                    ((role in ("push", "argument") and position > 0) or
+                     (role in ("left", "right", "receiver", "assigned") and position == 0)),
+                    "extremos da relação incompatíveis")
+            edges.append(dict(parent=parent, child=child, role=role, position=position))
+        elif kind == "formal":
+            owner, key, position = map(int, fields)
+            require(key in open_vars and variables[key] == (owner, variables[key][1], position, "PARAMETER")
+                    and position not in formal_ids.setdefault(owner, {}), "formal incompatível")
+            formal_ids[owner][position] = key
+        elif kind == "returned":
+            owner, child, site, keyword = map(int, fields)
+            require(owner in open_owners and child in live and expressions[child] == (owner, site)
+                    and keyword in tokens, "retorno incompatível")
+            returns.append(dict(owner=owner, child=child, keyword=keyword))
+        elif kind == "input":
+            parent, pos = map(int, fields[:2])
+            group = inputs.setdefault(parent, [])
+            require(parent in live and pos == len(group) + 1, "posição de entrada inválida")
+            group.append(dict(position=pos, role=fields[2]))
+        elif kind == "dispatch":
+            key, arity, macro = map(int, fields[:3])
+            require(key in live and arity >= 0 and macro in (0, 1) and fields[3] in ("result", "discard"),
+                    "emissão inválida")
+            dispatch.setdefault(key, []).append(dict(count=arity, macro=bool(macro), use=fields[3]))
+        elif kind == "relations":
+            require(counters[kind] == 1 and int(fields[0]) == sum(counters[k] for k in relation_events),
+                    "perda de relação nativa")
+            relation_seal = int(fields[0])
         elif kind == "transition":
             session, key, owner, site, phase, code, description, peer, literal = fields
             key, peer, code = int(key), int(peer), int(code)
@@ -573,6 +616,7 @@ def decode(payload, run, recipe, status, *, preview=False):
                 and all(site in tokens for site in ids_lexed),
                 "IdentName sem identificador físico único ou divergência lexer/parser")
 
+    require(relation_seal == sum(counters[k] for k in relation_events), "selo de relações inválido")
     require(counters["transitions"] == 1, "selo de expressões ausente")
     require(not (live or open_owners or open_vars or open_captures or active_rules or
                  any(not sym["closed"] for sym in symbols.values())) and all(doc["closed"] for doc in documents.values()), "IDs pendentes no encerramento")
@@ -657,6 +701,8 @@ def decode(payload, run, recipe, status, *, preview=False):
     if preview:
         proof["closed"] = closed
     for expression, (_, token) in expressions.items():
+        if expression in structural:
+            continue
         point = location(token)
         if not point:
             gap("expressão sem origem física")
@@ -899,6 +945,20 @@ def decode(payload, run, recipe, status, *, preview=False):
         message["origin"] = (tokens[token][-1] or None) if token else None
         if message["origin"]:
             roots.add(message["origin"])
+    for ret in returns:
+        ret["site"] = location(ret["keyword"])
+        ret["origin"] = tokens[ret["keyword"]][-1] or None
+        if ret["origin"]:
+            roots.add(ret["origin"])
+    for emission, items in arguments.items():
+        expr = emission[0]
+        if len(dispatch.get(expr, [])) == 1:
+            dispatch[expr][0]["arguments"] = items
+    evidence["relations"] = dict(inputs=inputs, edges=edges, returns=returns, formals=formal_ids, dispatch=dispatch,
+                                 scopes=scopes, declarations=declarations,
+                                 frames={k: {field: row[field] for field in
+                                         ("formals", "variadic", "positional_locals")}
+                                         for k, row in value_frames.items()})
     evidence["expression_origins"] = origins
     evidence["expression_session"] = run
     roots.update(row["origin"] for row in origins.values() if row["origin"])

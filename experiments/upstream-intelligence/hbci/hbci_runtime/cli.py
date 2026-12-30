@@ -21,6 +21,7 @@ from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
+    "call-relations": "Consultar argumentos, formais, retornos e consumidores",
     "expression-origin": "Seguir expressão por posição física ou identidade",
     "declared-type": "Consultar o tipo explicitamente escrito na declaração",
     "audit": "Auditar chamadas físicas por --unit e --name, resposta integral",
@@ -127,7 +128,7 @@ def parser():
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "rename-preview"):
+        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "call-relations", "rename-preview"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -472,7 +473,7 @@ def run(args):
         if args.identity and action != "builds":
             parts = args.identity.split(":", 2)
             require(len(parts) == 3 and parts[1].isdigit(), "identidade opaca inválida")
-        if action in ("declared-type", "expression-origin", "rename-preview"):
+        if action in ("declared-type", "expression-origin", "call-relations", "rename-preview"):
             require(bool(args.at) != bool(args.identity) and not
                     (args.name or args.kind or args.build or args.snapshot or args.offset),
                     "use --at arquivo linha coluna ou --id do índice atual")
@@ -485,7 +486,7 @@ def run(args):
                     "use rename --at arquivo linha coluna --to destino sem filtros")
         if args.at:
             require(not args.identity and not args.name, "use um seletor entre --at, --id e --name")
-        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "rename-preview"):
+        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "call-relations", "rename-preview"):
             require(args.at or args.identity or args.name, "use --at, --id ou --name")
         if action == "dispatch":
             require(args.name and not (args.identity or args.unit or args.recipe or args.build),

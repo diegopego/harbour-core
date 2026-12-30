@@ -34,9 +34,16 @@ def query(db, root, namespace, members, args, native_id, answer):
             item = dict(row, id=project.token(namespace, gen, "e" + key), unit=member["unit"],
                         generation=gen, recipe=member["profile"], transport=evidence["transport"],
                         session=evidence["expression_session"], execution="not-observed")
+            if args.action == "call-relations":
+                from call_relations import describe
+                if not any(step["phase"] == "call" for step in row["steps"]):
+                    continue
+                item.update(describe(db, namespace, answer["snapshot"], item, evidence, int(key)))
             if args.details:
                 graph, nodes = evidence["origin_graph"], {}
                 pending = [row["origin"]]
+                if args.action == "call-relations":
+                    pending.extend(evidence["origin_graph"])
                 while pending:
                     node = pending.pop()
                     if node and str(node) not in nodes:
