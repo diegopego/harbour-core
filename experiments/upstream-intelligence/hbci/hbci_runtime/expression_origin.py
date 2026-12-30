@@ -51,6 +51,10 @@ def query(db, root, namespace, members, args, native_id, answer):
                         pending.extend(graph[str(node)].get("inputs", []))
                 item.update(origins=nodes, invocation=evidence["collection"]["argv"])
             hits.append(item)
-    return dict(answer, rows=hits, observed=len(hits),
+    page = dict(answer, rows=hits, observed=len(hits),
                 resolution="ambiguous" if len(hits) > 1 else "observed" if hits else "unknown",
                 first_missing=None if hits else "physical-expression")
+    if args.action == "call-relations":
+        from guard import publish
+        return publish(page)
+    return page

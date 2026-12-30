@@ -1,46 +1,178 @@
-"""Accept one structural call with evidence for every requested endpoint."""
+"""Wire contract for a single structural call. No authentication or value proof."""
+import hashlib
 import json
+import re
 import sys
+
+VERSION = "call-relations/2"
+CHILD = ("assigned", "argument", "left", "right")
+COMPLETE = dict(destination=None, arguments=None, push=None, formal=None, receiver=None,
+                execution="not-observed", returns=None, consumer=None, value="data-dependence")
+
+
+def checksum(page):
+    data = {k: v for k, v in page.items() if k != "checksum"}
+    return hashlib.sha256(json.dumps(data, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def publish(page):
+    page["contract"] = VERSION
+    page["checksum"] = checksum(page)
+    return page
+
+
+def require(ok):
+    if not ok:
+        raise ValueError("inconsistent structural call")
+
+
+def integer(value, minimum=1):
+    require(type(value) is int and value >= minimum)
+    return value
+
+
+def string(value):
+    require(isinstance(value, str) and value.strip())
+    return value
+
+
+def array(value, count=None):
+    require(isinstance(value, list) and (count is None or len(value) == count))
+    return value
+
+
+def point(site):
+    string(site["file"])
+    integer(site["line"])
+    integer(site["column"])
+    require(integer(site["end"]) > integer(site["start"], 0))
+
+
+def validate(page):
+    require(page["contract"] == VERSION and page["state"] == "current" and
+            page["resolution"] == "observed" and page["coverage"] == "partial" and
+            page["next_offset"] is None and page["first_missing"] is None and
+            integer(page["diagnostics_observed"], 0) == 0 and page["diagnostics"] == [] and
+            integer(page["observed"]) == 1)
+    integer(page["snapshot"])
+    string(page["project"])
+    string(page["profile"])
+    s = page["summary"]
+    for key in ("accepted", "selected", "eligible", "discovered", "excluded", "refused"):
+        integer(s[key], 0)
+    require(0 < s["accepted"] == s["selected"] <= s["eligible"] <= s["discovered"]
+            and not s["refused"] and s["excluded"] == s["discovered"] - s["selected"])
+    row, = array(page["rows"], 1)
+    require(row["kind"] == "call" and integer(row["transport"]) == 15 and
+            row["execution"] == "not-observed" and row["first_missing"] == COMPLETE
+            and row["candidates"] == [])
+    for key in ("runtime_value", "static_value", "product_selection", "data_dependence"):
+        require(row[key] is None)
+    for key in ("session", "unit", "recipe"):
+        string(row[key])
+    namespace, gen, local = string(row["id"]).split(":")
+    require(re.fullmatch("[0-9a-f]{12}", namespace) and gen == str(integer(row["generation"]))
+            and re.fullmatch("e[1-9][0-9]*", local))
+    prefix = namespace + ":" + gen + ":"
+    owner = prefix + "s" + str(integer(row["owner_id"]))
+    provider = row["provider"]
+    scope = prefix + "s" + str(integer(provider["identity"]))
+    require(provider["id"] == scope and provider["visibility"] == "static"
+            and provider["static"] is True and provider["evidence"] == "compiler-symbol-target")
+    string(provider["name"])
+
+    def expression(node, expected):
+        require(set(node) == {"id", "site", "expanded", "owner", "origin", "decision", "type_code", "bindings"})
+        array(node["bindings"])
+        key = string(node["id"])
+        require(node["owner"] == expected and key.startswith(prefix)
+                and re.fullmatch("e[1-9][0-9]*", key[len(prefix):]))
+        return key
+
+    emission, = array(row["emissions"], 1)
+    count = integer(emission["count"])
+    use = emission["use"]
+    require(emission["macro"] is False and use in ("discard", "result") and use == row["result_use"])
+    args = array(row["arguments"], count)
+    inputs = array(row["inputs"], count)
+    actual = array(emission["arguments"], count)
+    slots = array(row["parameter_slots"], count)
+    seen = set()
+    for pos, (arg, parsed, push, slot) in enumerate(zip(args, inputs, actual, slots), 1):
+        require(integer(parsed["position"]) == integer(push["ordinal"]) == integer(arg["position"]) == pos
+                and parsed["role"] == push["role"] == "expression" and arg["push_confirmed"] is True
+                and arg["evidence"] == "parser-argument" and arg["first_missing"] == "data-dependence"
+                and arg["association"] == "native-push/local-parameter")
+        require(integer(push["token"], 0) == integer(arg["token"], 0))
+        expression(arg["expression"], owner)
+        formal = arg["formal"]
+        require(integer(formal["identity"]) == integer(slot) and slot not in seen
+                and formal["id"] == prefix + str(slot) and formal["scope"] == scope
+                and integer(formal["owner_id"]) == provider["identity"] and formal["category"] == "PARAMETER")
+        string(formal["name"])
+        seen.add(slot)
+
+    returns = array(row["returns"])
+    require(returns)
+    returned = set()
+    for ret in returns:
+        require(ret["evidence"] == "parser-return" and ret["first_missing"] == "executed-return")
+        require("keyword" in ret and "origin" in ret)
+        if ret["keyword"] is not None:
+            point(ret["keyword"])
+        key = expression(ret["expression"], scope)
+        require(key not in returned)
+        returned.add(key)
+        roles = set()
+        for operand in array(ret["operands"]):
+            require(operand["role"] in ("left", "right") and operand["role"] not in roles)
+            roles.add(operand["role"])
+            expression(operand["expression"], scope)
+    parents = array(row["consumers"], int(use == "result"))
+    links = array(row["consumer_links"])
+    if not parents:
+        require(not links)
+    if parents:
+        parent, = parents
+        role = parent["role"]
+        if role == "return":
+            require(not links and set(parent) == {"role", "keyword", "evidence", "first_missing"}
+                    and parent["evidence"] == "parser-return" and parent["first_missing"] == "executed-return")
+            point(parent["keyword"])
+        else:
+            require(role in CHILD and parent["evidence"] == "frontend-child"
+                    and parent["first_missing"] == "data-dependence"
+                    and (integer(parent["position"], 0) > 0) == (role == "argument"))
+            link, = array(links, 1)
+            require(set(parent) == {"role", "position", "expression", "receivers", "evidence", "first_missing"}
+                    and link["role"] == role and integer(link["position"], 0) == parent["position"]
+                    and link["parent"] == expression(parent["expression"], owner))
+            for receiver in array(parent["receivers"], int(role == "assigned")):
+                require(receiver["role"] == "receiver")
+                expression(receiver["expression"], owner)
+    require(page["checksum"] == checksum(page))
 
 
 def usable(page):
-    if (page.get("state") != "current" or page.get("resolution") != "observed"
-            or page.get("diagnostics_observed") != 0 or page.get("observed") != 1
-            or len(page["rows"]) != 1 or page.get("next_offset") is not None):
+    try:
+        validate(page)
+        return True
+    except (ValueError, TypeError, KeyError, RecursionError, OverflowError):
         return False
-    row = page["rows"][0]
-    if row["kind"] != "call" or row["provider"]["evidence"] != "compiler-symbol-target":
-        return False
-    gaps = row["first_missing"]
-    if any(gaps[k] is not None for k in ("arguments", "push", "formal", "destination", "returns", "consumer", "receiver")):
-        return False
-    args = row["arguments"]
-    if not args or len(args) != len(row["inputs"]) or len(row["emissions"]) != 1:
-        return False
-    if not all(a["push_confirmed"] is True and a["formal"]["id"] and a["expression"]["id"]
-               and a["association"] == "native-push/local-parameter" for a in args):
-        return False
-    if not row["returns"] or not all(r["evidence"] == "parser-return" and r["expression"]["id"]
-                                    for r in row["returns"]):
-        return False
-    if row["result_use"] == "discard":
-        return not row["consumers"]
-    parent, = row["consumers"]
-    if parent["role"] == "return":
-        return parent["evidence"] == "parser-return"
-    if parent["role"] == "assigned":
-        receiver, = parent["receivers"]
-        if not receiver["expression"]["id"]:
-            return False
-    return bool(parent["evidence"] == "frontend-child" and parent["expression"]["id"])
+
+
+def unique(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs))
+    return result
 
 
 if __name__ == "__main__":
     try:
-        page = json.load(sys.stdin)
+        page = json.load(sys.stdin.buffer, object_pairs_hook=unique)
         if usable(page):
             print(page["rows"][0]["id"])
             sys.exit(0)
-    except (ValueError, KeyError, TypeError, AttributeError):
+    except (ValueError, RecursionError, OverflowError):
         pass
     sys.exit(1)

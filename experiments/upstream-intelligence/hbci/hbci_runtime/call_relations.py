@@ -1,4 +1,5 @@
 """Join native handles inside a single generation. Never evaluate an expression."""
+import guard
 import project
 from live import relation_digest
 from transport import require
@@ -56,7 +57,7 @@ def describe(db, namespace, snapshot, item, data, key):
                for r in graph["returns"] if r["owner"] == target]
     consumers = []
     for e in edges:
-        if e["child"] == key and e["role"] in ("assigned", "argument", "left", "right"):
+        if e["child"] == key and e["role"] in guard.CHILD:
             consumers.append(dict(role=e["role"], position=e["position"], expression=node(e["parent"]),
                                   receivers=children(e["parent"], ("receiver",)),
                                   evidence="frontend-child", first_missing="data-dependence"))
@@ -65,6 +66,9 @@ def describe(db, namespace, snapshot, item, data, key):
             consumers.append(dict(role="return", keyword=r["site"], evidence="parser-return",
                                   first_missing="executed-return"))
 
+    # Independent projection of native edges, without reconstructing the parent.
+    links = [dict(role=e["role"], position=e["position"], parent=opaque("e" + str(e["parent"])))
+             for e in edges if e["child"] == key and e["role"] in guard.CHILD]
     emissions = graph["dispatch"].get(str(key), [])
     emission = emissions[0] if len(emissions) == 1 else {}
     frame = graph["frames"].get(str(target), {})
@@ -87,7 +91,7 @@ def describe(db, namespace, snapshot, item, data, key):
         same = (pushed.count(witness) == 1 and
                 any(a["ordinal"] == pos and a["token"] == nodes[str(child)]["token"] for a in actuals))
         formal = declaration(formals[str(pos)]) if fixed and same and str(pos) in formals else None
-        arguments.append(dict(position=pos, expression=node(child), formal=formal,
+        arguments.append(dict(position=pos, expression=node(child), token=nodes[str(child)]["token"], formal=formal,
                               evidence="parser-argument", push_confirmed=same,
                               association="native-push/local-parameter" if formal else None,
                               first_missing="data-dependence" if formal else
@@ -109,6 +113,8 @@ def describe(db, namespace, snapshot, item, data, key):
     push_gap = missing_arguments or any(not a["push_confirmed"] for a in arguments)
     formal_gap = missing_arguments or any(not a["formal"] for a in arguments)
     return dict(kind="call", result_use=emission.get("use"), same_declaration_uses=uses, inputs=inputs, provider=provider,
+                consumer_links=links,
+                parameter_slots=[formals.get(str(i)) for i in range(1, len(inputs) + 1)] if fixed else [],
                 candidates=candidates, arguments=arguments, returns=returns,
                 consumers=consumers, emissions=emissions, product_selection=None, data_dependence=None,
                 static_value=None, runtime_value=None,

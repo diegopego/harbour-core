@@ -141,3 +141,29 @@ Ela imprime um ID só no recorte de chamada com argumentos, associação
 atestada, retorno sintático e consumo ou descarte. Recusa inclusive
 stale, unknown e referências. Para prévia confira decision e o diagnóstico
 integral. Saída 0 da CLI isolada não garante resposta utilizável.
+
+## S2 · Contrato call-relations/2 em 0.15.0
+
+A pergunta e o pipeline acima valem para o novo produtor. Para conferir
+também o transporte Harbour, compile o reader como acima e use
+`./reader "$PREFIX/bin/hbci" "$PROJECT" "$STATE" "$PROFILE" "$UNIT" "$LINE" "$COLUMN" | python3 -B "$PREFIX/lib/hbci/current/guard.py"`
+com pipefail. Em automação só use stdout após sucesso do pipeline.
+Exemplo instalado reproduzido em ../s2-integrity/challenge.py.
+
+ABI 15 mantida. A consulta acrescenta contract e checksum, consumer_links
+projetados das arestas nativas, token do argumento e parameter_slots do
+quadro fixo. O ID aceito exige também push_confirmed e associação. Slots
+isolados não autorizam associação. S1 ainda lê os campos anteriores, mas
+sua guarda não é segura. Atualize consumidor e produtor juntos, refaça
+a coleta e rejeite a ausência de versão. O leitor PRG transporta JSON,
+a decisão comum continua em guard.py. Para recusa, consulte o JSON
+original, inclusive first_missing e diagnósticos.
+
+A guarda aceita exatamente uma chamada observada com argumentos no
+recorte S1 e distingue os seis papéis de consumo ou descarte. Confere
+os elos estruturais, sem atestar metadados auxiliares, origem física,
+vínculos internos ou fluxo. O checksum SHA-256 da página sem checksum
+(json.dumps com sort_keys=True) detecta perda acidental. Quem controla
+a página pode recalculá-lo. Nem este valor nem o contrato autenticam
+o produtor. Reconsultar o produtor confiável com projeto, fonte, perfil,
+geração e recibo em caso de dúvida. O código zero da CLI mantém seu sentido.

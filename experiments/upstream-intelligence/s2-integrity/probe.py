@@ -20,6 +20,12 @@ def check(label, obj, expected=False):
     state = ('traceback' if p.stderr else 'reject' if p.returncode == 1 and not p.stdout
              else 'accept' if not p.returncode and p.stdout.strip() else 'empty-success')
     print(label, state)
+    if not old and not expected and isinstance(obj, dict):
+        from hashlib import sha256
+        data = {k:v for k,v in obj.items() if k != "checksum"}
+        obj["checksum"] = sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+        again = subprocess.run([sys.executable, guard], input=json.dumps(obj).encode(), capture_output=True)
+        assert again.returncode == 1 and not (again.stdout or again.stderr), label
     if expected:
         assert state == 'accept' and p.stdout.decode().strip() == obj['rows'][0]['id']
     elif not old or label == 'missing-receiver':
