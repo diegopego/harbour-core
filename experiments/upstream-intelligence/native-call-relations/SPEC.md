@@ -1,0 +1,40 @@
+# HBCI · N4 · Relações nativas entre argumentos, parâmetros e retornos
+
+Autorização limitada a N4.1–N4.5 no fork diegopego/harbour-core. Base experiment/hbci-native-expressions no SHA b77765113f7c5b03992778fe8b353a734fb3b2a9. Destino exclusivo experiment/hbci-native-call-relations. Laboratório experiments/upstream-intelligence/native-call-relations. Sem subagentes. Modelo, esforço e velocidade desconhecidos salvo verificação independente. Não iniciar N5 nem 91–95.
+
+## Entrega verificável
+
+Um programador instala o HBCI em prefixo privado e indica um projeto inédito, perfil e posição ou ID de uma chamada. Quer saber quais expressões são argumentos, a qual declaração formal cada uma pode ser relacionada, quais expressões de retorno pertencem à rotina e em qual expressão o chamador usa o resultado. A resposta instalada deve ligar posições e identidades, explicar a evidência de cada aresta e indicar o primeiro elo faltante em cada percurso. Não pedir nomes, grafo, contagem, valores, destinos ou gabarito como entrada. Não executar a aplicação para responder à consulta estática.
+
+Aceite mínimo de produto: CLI instalada e cliente Harbour em programa inédito de uma unidade, duas chamadas diretas encadeadas com funções STATIC e passagem simples por valor. Demonstrar pelo menos um argumento com seu formal por chamada, a expressão retornada pelo provedor e o local que recebe o resultado, com identidade de cada declaração e uso. Exigir prova oficial de correspondência de posições de argumento e parâmetro, além da identidade do destino. Uma lista de nomes, uma posição ordinal sem autoridade, ou um grafo de chamadas existente não bastam. Vínculos sintáticos não provam que um valor específico chegou a uma leitura. Não deduzir definições alcançáveis de nomes, linhas ou ordem textual. Se faltar autoridade para associar entrada e saída, mostrar arestas parciais sem inventar continuidade e declarar o mínimo não atingido.
+
+Segundo veredicto independente: repetir em PRGs separados sob receita real de hbmk2. Fornecer evidência de seleção no produto ou manter candidatos. Não exigir solução universal de ligação para entregar o primeiro recorte. Terceiro veredicto: avaliar até onde a origem de um valor é demonstrável. Não apresentar 1, 2 e 22 como valores estáticos calculados pelo HBCI. Nenhuma inferência de tipos ou contratos.
+
+## Preparação e limites
+
+Leia AGENTS.md, plano ativo, arquitetura, congelamento 12B, observações e dívida 12C, N1–N3 e evidências 51–65 como histórico. Use o mapa só para navegação. Confira Git, remoto, base e alterações locais. A troca de SPIKE-MAIN.md é intencional. Confirme a raiz de HEAD contra a SPEC arquivada de N3. Crie somente o destino preservando o arquivo recebido ou retome o destino compatível. Primeiro commit com SPIKE-MAIN.md e SPEC.md idênticos, confira os blobs. Atualize PLANO-HBCI-2.md preservando as suspensões. Mesmo checkout, sem clone, worktree, reset ou cópia integral. Temporários privados em /tmp. Não alterar programas reais.
+
+Autorizadas modificações nativas opcionais reversíveis no fork e pacote privado do compilador, PP e, somente para controles isolados, VM. Preserve referência oficial e build distribuído. Sem nova linguagem, segunda gramática, AST exploratória, resolução por grafia, tabelas paralelas de pilha, semântica ou aridade em qualquer linguagem. Não reativar módulos retirados. Use decisões reais do Core e fontes únicas compartilhadas. Uma hipótese externa deve ser explicitada e nunca sustentar uma aresta certificada. Registro de autoridade e testes de congelamento devem abranger os novos consumidores, além dos controles históricos. Não prorrogar exceções. Não executar aplicativos reais. Somente fixtures sintéticas revistas em sandbox isolado e sem rede como controle dinâmico separado.
+
+## N4.1 · Base e contraprovas prévias
+
+Reproduza a consulta de expressão de N3 e o estado anterior do grafo. Fixe critérios, corpus e gabaritos independentes antes da implementação. Use Main com b=1, a=MyFunc(b), uso a+20, MyFunc com LOCAL x recebendo MyFunc1(p) e retornando x, folha retornando p+1. Registre quais elos já existem e quais faltam. Acrescente dois argumentos distintos de mesmo valor, permutação de argumentos, dois chamadores, chamadas aninhadas e vizinhas na mesma linha. Escolha antes da implementação uma chamada real do Core e reserve outra para validação. Registre também a linha de base de tempo e tamanho em condições comparáveis. Não usar o exemplo para programar regras especiais.
+
+## N4.2 · Captura oficial
+
+Localize formação e transformação dos argumentos, criação e registro dos formais, destino de chamadas estáticas, consumo do retorno e construção de atribuições no frontend oficial. Registre ligações pai-filho e papéis enquanto o Core ainda os conhece, incluindo identidade antes da redução. Preserve escopo, declaração, posição física e expandida, geração, perfil e proveniência. Diferencie resultado descartado, retorno explícito, ramo eliminado e informação perdida. Não infira argumentos pela sequência de instruções. Investigue omissão versus NIL, excesso, @referência, variádico, DO, bloco e referência de função nunca chamada. Exiba fronteira não demonstrada em vez de generalizar. Se uma abordagem falhar investigue outra autoridade nativa.
+
+## N4.3 · Produto instalado
+
+Integre transporte, contagem independente, persistência, invalidação e consulta por chamada e por ID no pacote. Reutilize expression-origin e relações existentes. Versione ABI se necessário. Mostre evidência e nível de certeza por aresta, incluindo casos sem execução ou sem destino provado. Identidades de sessões diferentes não são intercambiáveis. Disponibilize a mesma consulta em cliente Harbour e prompt neutro. Não depender do laboratório ou de resultados arquivados. Faça atualização após alterar apenas o argumento, o corpo da folha, uma dependência CH ou a receita. Rejeite ID obsoleto. No exemplo com três PRGs, compare provedores homônimos e troca de biblioteca preservando assinatura. Não conceder seleção por nome isolado.
+
+## N4.4 · Falsificação
+
+Fixe hash da implementação antes de gerar PRGs inéditos. Use gabarito externo sem acesso do produto, nomes e posições permutadas, comentários falsos, mesmo valor por caminhos diferentes, mesmo número de arestas com destinos trocados, troca de um retorno sem mudar argumentos e um ramo nunca executado. Suprima no produtor separadamente relação de argumento, formal, retorno e consumidor mantendo fluxo estrutural íntegro. Exija perda ou recusa da conclusão dependente sem apagar fatos independentes. Adultere dono, posição, geração e identidade de produto. Rejeite falsa continuidade. Comprove que a consulta funciona sem matrizes e sem executar aplicações. Não contar cliente e CLI como oráculos independentes. Use a VM só como testemunha de uma sessão quando necessário.
+
+## N4.5 · Validação e publicação
+
+Preserve os 41 alvos físicos dos quatro perfis individuais gc0 de N3, mesmos nomes de destino e hashes de fonte. Compare as 210 edições separadas e os hashes de candidatas e diffs com results/audit.jsonl, sem importar isso no produto. Preserve os controles negativos de N2B/N2C e descarte de N3. Execute N1, paridade oficial/desligado/ligado, ABI anterior e atual, instalação e reversão, controles de autoridade e adoção. Separe falhas históricas preservadas e falhas introduzidas. Meça o custo de instrumentação e da prévia nos mesmos 25 casos de N2C com repetições sequenciais, sem confundir o custo de N3 com o de N4. Não afrouxar provas para melhorar desempenho.
+
+Publique evidências compactas de entradas sintéticas, versões, arestas efetivas, perdas e comandos. Guia para PRG arbitrário com CLI e Harbour. Tarefa reservada separada, sem alegar descoberta independente pela mesma sessão. Commits incrementais, PROGRESS.md e REPORT.md com cinco estados e três veredictos separados. Resultado negativo é legítimo, não reduza o mínimo. Prossiga por atividades independentes. Publique apenas o destino autorizado sem force, confirme SHA remoto ou informe SHA local pendente se indisponível. Encerre em N4.5.
+
