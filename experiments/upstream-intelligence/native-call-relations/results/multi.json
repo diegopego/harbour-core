@@ -1,0 +1,152 @@
+{
+  "sources": {
+    "main.prg": "PROCEDURE Main()\n   LOCAL b := 1\n   LOCAL a := MyFunc( b )\n   ? a + 20\n   RETURN\n",
+    "middle.prg": "FUNCTION MyFunc( p )\n   LOCAL x := MyFunc1( p )\n   RETURN x\n",
+    "leaf.prg": "FUNCTION MyFunc1( p )\n   RETURN p + 1\n",
+    "other.prg": "FUNCTION MyFunc1( p )\n   RETURN p + 2\n"
+  },
+  "three": {
+    "recipe": "main.prg\nmiddle.prg\nleaf.prg\n",
+    "executable": "fcc0ef88dc26b23067ef63ad457e1993ba811989be8c9ffff225c4b16f9074ce",
+    "replayed": 3,
+    "plans": [
+      "98e23f0f6035ef82e48f857e6c12998c5d9f26ca270296c1e34cb62f963c29b3"
+    ],
+    "main.prg": {
+      "id": "a685c39ce2df:2:e41",
+      "recipe": "b511c15319ad69d4e8ad068c9708c74edbf196b014c452f735035d0f3add423f",
+      "candidates": [
+        "a685c39ce2df:3:s19"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    },
+    "middle.prg": {
+      "id": "a685c39ce2df:3:e33",
+      "recipe": "5f4d7a7bff2fc1c3f410abb38223cddcea2217d46cc4214dc26c46b85c24c018",
+      "candidates": [
+        "a685c39ce2df:1:s19"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    }
+  },
+  "homonyms": {
+    "recipe": "main.prg\nmiddle.prg\nleaf.prg\nother.prg\n",
+    "replayed": 4,
+    "plans": [
+      "aab74f15769664e3a577369522d770451295c36bc478f6982685bcf5a4bcd2e2"
+    ],
+    "main.prg": {
+      "id": "a685c39ce2df:5:e41",
+      "recipe": "c3854bd2bb7582a55a99c0829b4166e28f05eb2fa357158eac033f6c4a9fcd6b",
+      "candidates": [
+        "a685c39ce2df:6:s19"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    },
+    "middle.prg": {
+      "id": "a685c39ce2df:6:e33",
+      "recipe": "0dce886f02a102285999278df60b06202a93b2bf634051dfe5368a666dc5c059",
+      "candidates": [
+        "a685c39ce2df:4:s19",
+        "a685c39ce2df:7:s19"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    }
+  },
+  "one": {
+    "recipe": "main.prg\nmiddle.prg\nchoice.hbc\n",
+    "library": "6d70afc7efb657be33a2d4f9d9a9acc047ec15ebca3a74652e94d11c1d38695c",
+    "hbc": "libs=one\n",
+    "executable": "e6daec4dc8365bb0eec3cccbb10dceb794ede0e37c6e0619b38eb0cbcda76c9e",
+    "replayed": 2,
+    "plans": [
+      "638010f8bd8029bee4786bca9d1489d3713f13730934d89e20f0daa770bef3bc"
+    ],
+    "main.prg": {
+      "id": "a685c39ce2df:8:e42",
+      "recipe": "d516f5e6038be8c68caf4e78094f0565b21c61a7a1c640552232d89337d147e2",
+      "candidates": [
+        "a685c39ce2df:9:s20"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    },
+    "middle.prg": {
+      "id": "a685c39ce2df:9:e34",
+      "recipe": "d48e2e2026c1b97499db6b050caea12b3c54affba1204f606a7c6d80805b55d0",
+      "candidates": [],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    }
+  },
+  "two": {
+    "recipe": "main.prg\nmiddle.prg\nchoice.hbc\n",
+    "library": "8d21c4713caf636dc7ff90def86b6699554d302967f01e7f4e4a1a9fb7dc7198",
+    "hbc": "libs=two\n",
+    "executable": "deafa3d64206f90085d207e8303ac9d376762033968558ecca3b400db169c005",
+    "replayed": 2,
+    "plans": [
+      "98057a68743ae41040bab2d17ebe1cd87a90c972d7b48d599a398857da4e384d"
+    ],
+    "main.prg": {
+      "id": "a685c39ce2df:10:e42",
+      "recipe": "9d36e3fd767973fa6708cb0249cb59eb8d6387d0b24259854dd7418180509919",
+      "candidates": [
+        "a685c39ce2df:11:s20"
+      ],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    },
+    "middle.prg": {
+      "id": "a685c39ce2df:11:e34",
+      "recipe": "4edf33c4c36c0a13f20889e02ec8c9c35b2d1c155143eb9c0956ee9ea1b33a86",
+      "candidates": [],
+      "first_missing": {
+        "destination": "provider-selection",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    }
+  }
+}

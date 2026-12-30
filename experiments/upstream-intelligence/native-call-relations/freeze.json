@@ -1,0 +1,72 @@
+{
+  "consumers": {
+    "I01": [
+      "cli",
+      "queries.query",
+      "call-client.prg"
+    ],
+    "N02": [
+      "project.relation_rows (candidates only)",
+      "call_relations.describe"
+    ],
+    "O01": [
+      "observer.c",
+      "compiler.patch",
+      "transport.decode",
+      "live.import_run",
+      "expression_origin.query",
+      "call_relations.describe"
+    ],
+    "V01": [
+      "call_relations.describe"
+    ]
+  },
+  "expiry": {},
+  "files": {
+    "80a-80e-authority/rules.json": "2c69d69c9cc02e3b17a2efd781334c01f1759576f5a03b320d366db25ed16d07",
+    "hbci/hbci_runtime/audit.py": "5defea7fc9e71e74fd734161dd6252cebe7f2775dd6806ba436b8556dda49772",
+    "hbci/hbci_runtime/authority.c": "ce5229693f7bd0cee782e8614a54e460ea7e952e00f9334e0e5a3b6e91257cb3",
+    "hbci/hbci_runtime/authority.py": "026509d65d24349f02de669e09eaa78ada90d7be679cf6241609d6996296c753",
+    "hbci/hbci_runtime/bridge.py": "f34e4d57421325dfcc4fa0d9168cb889cbdca62a2079d91028870fa7a68c56c9",
+    "hbci/hbci_runtime/build.py": "123328dfd993ffad940334fcf7f7ff6cfdce3316263b58f41c75d2e3a382b082",
+    "hbci/hbci_runtime/call-client.prg": "3f6854099749084102be91578c05d08585d54892658cecfcf7d7b9f39c0f0baa",
+    "hbci/hbci_runtime/call_graph.py": "65c84e20f5e6013e833a186648867e106b5b1d4596ce66a51e58d3c4e674ff69",
+    "hbci/hbci_runtime/call_relations.py": "a91bc51fc8f9d07c2d699cb9e2b349ac255091952b790330edd3e39293ceff45",
+    "hbci/hbci_runtime/capture.py": "b60a1dfc5b9eb29ee67ba676d218abdd7d47e93ca635f38216f13ff3489537fc",
+    "hbci/hbci_runtime/cli.py": "00e1ca843deefe410ce879245c8518516b269daaff69efa665947d49b0a75e5b",
+    "hbci/hbci_runtime/compiler.patch": "c1c9d73576dec4f3d37eca1a4b35721e6ac2440f53e324309ec427eed9b9d01a",
+    "hbci/hbci_runtime/declared_type.py": "0da3f62caddb5f7fc8619019cd6f1e51d9162959801ad45e5e9eb64b080d4efa",
+    "hbci/hbci_runtime/diagnostics.py": "7cac4db562a9a6648a16bb764b28cad131be10936ad0211a2a3b5f8337705ad7",
+    "hbci/hbci_runtime/dispatch.py": "572f2e979a06bb218021503ad53d832163df0d8cc9d024339ecca70133062ee3",
+    "hbci/hbci_runtime/exec-capture": "9062ff014f0bd59c321c69d3234939367854d3a1d2417927f5c992b2dfc757d2",
+    "hbci/hbci_runtime/exec-capture.py": "998965e9ea4d94a745a7cd3c321a9e74c7d396ea79ab68c6519e961d5cae553d",
+    "hbci/hbci_runtime/expression-client.prg": "db7460e2c6ee92247c197d034461851303dffacd4374ce0bf5b46a2d1b0275cf",
+    "hbci/hbci_runtime/expression_origin.py": "48f3f8a923e0c89252fa75c71b6ae3f6d616dbebead70134083aa689306703cb",
+    "hbci/hbci_runtime/fixtures/driver.c": "82bd0f20bef81ae3acf7082f072d10431a368a4079438d26da613153e05f38de",
+    "hbci/hbci_runtime/fixtures/runtime/classes.prg": "7b70929c24ffc0dce3b24a82dad83d58cd41e35f570b01c5f9c75eb3a4812f1f",
+    "hbci/hbci_runtime/fixtures/runtime/leaf.prg": "5a6c1139c32fa28245883f485e5ce2ec1a24bc928b05407492c5ab3382fedfc3",
+    "hbci/hbci_runtime/fixtures/runtime/main.prg": "fefd1dabd1231a3c39dfde0fc01528e39728622abef1af5604821aeaef093122",
+    "hbci/hbci_runtime/fixtures/runtime/middle.prg": "8e787cbf3bd825d27b01fafcf4d0d95c9153c390d8751b98955ea61608114025",
+    "hbci/hbci_runtime/fixtures/runtime/virtual_file.prg": "bf7f5cd19f2db79ce7d0fa16fbc1eab38cde5fe75718e9ff4939016e2d4f4d5b",
+    "hbci/hbci_runtime/fixtures/runtime/vm-probe.inc": "84b6eea2231ea8a0e011a61e41f3eaeb7a1fdca9b76f7081ce0d461546a1030e",
+    "hbci/hbci_runtime/hbmk.py": "82864a2dae5d77d3ef96ec00d080360ffe209bae8a6bb3fb62831ff9d2838c2c",
+    "hbci/hbci_runtime/inventory.py": "1825204c060b83d3f7a386213f82bbd1a88df8b32be63489cb8dcdfbd1982977",
+    "hbci/hbci_runtime/live.py": "65660f15ecaa71474f4521a86667381bcc39485b8e0ab88bf3b0c2b584079de3",
+    "hbci/hbci_runtime/native.py": "1c192a664a184961faef51dbf3f147421cc59c1ad8ca007f1dbeba2a3501b542",
+    "hbci/hbci_runtime/observer.c": "2a65ef592dd312e65037b0c68f28f37c5a93e0065564eb6a93dd8052443bed5b",
+    "hbci/hbci_runtime/observer.h": "640e5fcfbe1efa0f5bbb2b3b3d6fea59bdb0aa23614436f0ac6a92a61ed18f78",
+    "hbci/hbci_runtime/path_query.py": "a88c31b319336fba4fe87b160721e0cb830edae4fb63732a08f09c9648997943",
+    "hbci/hbci_runtime/preview.py": "8561a750741f3d63b8b357b60d021cf84516345746bbfdcae2441d07256d8006",
+    "hbci/hbci_runtime/project.py": "7c8f2393fb54e4b2c17ecaf73488e5b99b2725fa5769e972a78df7e4096a552b",
+    "hbci/hbci_runtime/project.sql": "7b8ad96992c0b39358ba6b0e4f5ec03232295cf995ac122540b35623f98d0a80",
+    "hbci/hbci_runtime/queries.py": "6f910e7e5e1c842b7f45492a6fa40afd6dde9bc06a2286edca28e14b7b504045",
+    "hbci/hbci_runtime/rename-client.prg": "808c32585868eb014a3d4366803a9de20736cd8d80d2f6d7719d8f21bd20c04c",
+    "hbci/hbci_runtime/reviewed-hbmk2.json": "134cb3b548dd7ad48b5c4c403327187e08d334ce648f984e330e0693d8cdd6dd",
+    "hbci/hbci_runtime/runtime_probe.py": "6d8473879ac6c306fb42286967a9d014fd2b3716c9530072c80beef9a088834e",
+    "hbci/hbci_runtime/schema.sql": "c78f6085e4bc34bdd88bef60470ce3c81110f47d322e7aec10864dc11dc15db6",
+    "hbci/hbci_runtime/transport.py": "6430c0d249d5caa84bfeb3546e8e7500a7316fdd7a5737bfd123fc513a00e51a",
+    "hbci/hbci_runtime/vm_transport.py": "8b5d1ac5422eda2766b14f84ce42d07fad41fcf866eadb10d07070aba6462b02",
+    "hbci/hbci_runtime/workspace.py": "5588cec390cf1fbf7e98ebb8db6afdc72636fb52d70f9f6d1b6e7c1b90cb1815",
+    "hbci/install.py": "90138af259cbbd0752c5ea47199cd7e87ed46efb1211fdf421a82661c1d1883f"
+  }
+}

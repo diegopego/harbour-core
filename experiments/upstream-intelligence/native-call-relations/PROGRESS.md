@@ -26,3 +26,13 @@ Teste inicial expôs ausência de tokens de operador e de RETURN em N3
 e uma colisão do contador de quadro com o mapa de formais. Corrigidos.
 Em cases.prg o Core registra omissão, NIL, referência, bloco e expansão
 separadamente. A lista sintática vazia pode conter marcador de omissão.
+
+N4.4 · Na versão preliminar, adoção e paridade revelaram que o hook de
+formal via também parâmetros de bloco. O teste N3 isolou outra divergência
+de resposta para ID antigo. d4cbe99cfc corrigiu ambas e acrescentou
+testemunho do provedor na emissão da tabela. No HBP a consulta passava
+a unidade como nome ao catálogo, perdendo candidatos. Fixado o pacote
+9c5e849a92e4bfc67f8f7aed21ec5340c7396a28 após a correção. Desafio de
+semente 913702461, cliente, atualizações, supressões, mutações e quatro
+receitas executados no pacote final. A publicação usa somente os dados
+da repetição final. Limite de confiança descrito em PROOF.md.

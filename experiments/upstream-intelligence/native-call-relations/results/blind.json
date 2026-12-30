@@ -1,0 +1,1305 @@
+{
+  "product": "9c5e849a92e4bfc67f8f7aed21ec5340c7396a28",
+  "changes": [
+    [
+      "argument",
+      "c973da6dc6bd:4:e61",
+      "c973da6dc6bd:5:e61",
+      "VAA3C68E8",
+      "+",
+      "identidade de geração obsoleta"
+    ],
+    [
+      "body",
+      "c973da6dc6bd:5:e61",
+      "c973da6dc6bd:6:e61",
+      "VAA3C68E8",
+      "V6B8D4341",
+      "identidade de geração obsoleta"
+    ],
+    [
+      "header",
+      "c973da6dc6bd:6:e61",
+      "c973da6dc6bd:7:e61",
+      "VAA3C68E8",
+      "V6B8D4341",
+      "identidade de geração obsoleta"
+    ],
+    [
+      "recipe",
+      "c973da6dc6bd:7:e61",
+      "c973da6dc6bd:8:e61",
+      "VAA3C68E8",
+      "V6B8D4341",
+      "identidade de geração obsoleta"
+    ],
+    [
+      "swap",
+      "c973da6dc6bd:8:e61",
+      "c973da6dc6bd:9:e61",
+      "V0E46D539",
+      "+",
+      "identidade de geração obsoleta"
+    ]
+  ],
+  "boundaries": [
+    [
+      2,
+      "function-reference",
+      "symbol-selected",
+      [],
+      "no-invocation"
+    ],
+    [
+      3,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "expression"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      4,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "omitted"
+        },
+        {
+          "position": 2,
+          "role": "nil"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": "argument-expression",
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      5,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "expression"
+        },
+        {
+          "position": 2,
+          "role": "expression"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      6,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "reference"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      7,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "variadic"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": "argument-expression",
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      8,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "codeblock"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": "argument-expression",
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      9,
+      "call",
+      "symbol-selected",
+      [
+        {
+          "position": 1,
+          "role": "reference"
+        }
+      ],
+      {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      }
+    ],
+    [
+      10,
+      "call",
+      "discard-true",
+      [
+        {
+          "position": 1,
+          "role": "expression"
+        }
+      ],
+      {
+        "destination": "discarded-before-emission",
+        "arguments": null,
+        "returns": "provider-selection",
+        "consumer": "consumer-expression",
+        "value": "data-dependence"
+      }
+    ]
+  ],
+  "sites": [
+    [
+      3,
+      17,
+      "UV",
+      "c973da6dc6bd:2:s94"
+    ],
+    [
+      3,
+      31,
+      "VU",
+      "c973da6dc6bd:2:s94"
+    ],
+    [
+      6,
+      11,
+      "BA",
+      "c973da6dc6bd:2:s94"
+    ]
+  ],
+  "chain": [
+    {
+      "bindings": [],
+      "decision": "symbol-selected",
+      "expanded": "MYFUNC",
+      "first_missing": {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      },
+      "origin": 36,
+      "owner": "MAIN",
+      "owner_id": 21,
+      "retired": true,
+      "selections": [
+        {
+          "name": "MYFUNC",
+          "offset": 16,
+          "owner": 21,
+          "role": "C",
+          "symbol": 47
+        }
+      ],
+      "site": {
+        "column": 15,
+        "end": 53,
+        "file": "$PROJECT/main.prg",
+        "line": 3,
+        "name": "MYFUNC",
+        "start": 47
+      },
+      "steps": [
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "create",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "call",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "reduce-in",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "reduce-out",
+          "type": 20
+        }
+      ],
+      "token": 41,
+      "id": "c973da6dc6bd:1:e44",
+      "unit": "$PROJECT/main.prg",
+      "generation": 1,
+      "recipe": "1c53b515a7781053feb50badd5bd2f6690d4f6b2741ac2e5189a92341f24b2eb",
+      "transport": 15,
+      "session": "3b025c03cc5a4ca5b88221409d6041b1",
+      "execution": "not-observed",
+      "kind": "call",
+      "same_declaration_uses": [
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e45",
+            "site": {
+              "column": 10,
+              "end": 43,
+              "file": "$PROJECT/main.prg",
+              "line": 3,
+              "name": "A",
+              "start": 42
+            },
+            "expanded": "A",
+            "owner": "c973da6dc6bd:1:s21",
+            "origin": 34,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "W",
+                "owner": 21,
+                "role": "I",
+                "slot": 2,
+                "target": 40,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 43,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 40,
+                  "initialization": 1,
+                  "line": 3,
+                  "name": "A",
+                  "owner": "MAIN",
+                  "owner_id": 21,
+                  "start": 42,
+                  "id": "c973da6dc6bd:1:40",
+                  "scope": "c973da6dc6bd:1:s21"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": [
+            {
+              "role": "receiver",
+              "expression": {
+                "id": "c973da6dc6bd:1:e46",
+                "site": {
+                  "column": 12,
+                  "end": 46,
+                  "file": "$PROJECT/main.prg",
+                  "line": 3,
+                  "name": ":=",
+                  "start": 44
+                },
+                "expanded": ":=",
+                "owner": "c973da6dc6bd:1:s21",
+                "origin": 35,
+                "decision": "unobserved",
+                "type_code": 31,
+                "bindings": []
+              }
+            }
+          ]
+        },
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e65",
+            "site": null,
+            "expanded": "A",
+            "owner": "c973da6dc6bd:1:s21",
+            "origin": 59,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 21,
+                "role": "R",
+                "slot": 2,
+                "target": 40,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 43,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 40,
+                  "initialization": 1,
+                  "line": 3,
+                  "name": "A",
+                  "owner": "MAIN",
+                  "owner_id": 21,
+                  "start": 42,
+                  "id": "c973da6dc6bd:1:40",
+                  "scope": "c973da6dc6bd:1:s21"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": [
+            {
+              "role": "left",
+              "expression": {
+                "id": "c973da6dc6bd:1:e68",
+                "site": null,
+                "expanded": "+",
+                "owner": "c973da6dc6bd:1:s21",
+                "origin": 60,
+                "decision": "unobserved",
+                "type_code": 49,
+                "bindings": []
+              }
+            }
+          ]
+        },
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e91",
+            "site": {
+              "column": 24,
+              "end": 134,
+              "file": "$PROJECT/main.prg",
+              "line": 8,
+              "name": "P",
+              "start": 133
+            },
+            "expanded": "P",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 85,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 78,
+                "role": "R",
+                "slot": 1,
+                "target": 80,
+                "declaration": {
+                  "category": "PARAMETER",
+                  "column": 25,
+                  "end": 107,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 80,
+                  "initialization": null,
+                  "line": 7,
+                  "name": "P",
+                  "owner": "MYFUNC",
+                  "owner_id": 78,
+                  "start": 106,
+                  "id": "c973da6dc6bd:1:80",
+                  "scope": "c973da6dc6bd:1:s78"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": [
+            {
+              "role": "argument",
+              "expression": {
+                "id": "c973da6dc6bd:1:e92",
+                "site": {
+                  "column": 15,
+                  "end": 131,
+                  "file": "$PROJECT/main.prg",
+                  "line": 8,
+                  "name": "MYFUNC1",
+                  "start": 124
+                },
+                "expanded": "MYFUNC1",
+                "owner": "c973da6dc6bd:1:s78",
+                "origin": 84,
+                "decision": "symbol-selected",
+                "type_code": 20,
+                "bindings": []
+              }
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "position": 1,
+          "role": "expression"
+        }
+      ],
+      "provider": {
+        "category": "FUNCTION",
+        "identity": 78,
+        "name": "MYFUNC",
+        "parent": null,
+        "position": {
+          "column": 17,
+          "end": 104,
+          "file": "$PROJECT/main.prg",
+          "line": 7,
+          "name": "MYFUNC",
+          "start": 98
+        },
+        "static": true,
+        "visibility": "static",
+        "id": "c973da6dc6bd:1:s78",
+        "evidence": "compiler-symbol-target"
+      },
+      "candidates": [],
+      "arguments": [
+        {
+          "position": 1,
+          "expression": {
+            "id": "c973da6dc6bd:1:e43",
+            "site": {
+              "column": 23,
+              "end": 56,
+              "file": "$PROJECT/main.prg",
+              "line": 3,
+              "name": "B",
+              "start": 55
+            },
+            "expanded": "B",
+            "owner": "c973da6dc6bd:1:s21",
+            "origin": 37,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 21,
+                "role": "R",
+                "slot": 1,
+                "target": 28,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 27,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 28,
+                  "initialization": 1,
+                  "line": 2,
+                  "name": "B",
+                  "owner": "MAIN",
+                  "owner_id": 21,
+                  "start": 26,
+                  "id": "c973da6dc6bd:1:28",
+                  "scope": "c973da6dc6bd:1:s21"
+                }
+              }
+            ]
+          },
+          "formal": {
+            "category": "PARAMETER",
+            "column": 25,
+            "end": 107,
+            "file": "$PROJECT/main.prg",
+            "identity": 80,
+            "initialization": null,
+            "line": 7,
+            "name": "P",
+            "owner": "MYFUNC",
+            "owner_id": 78,
+            "start": 106,
+            "id": "c973da6dc6bd:1:80",
+            "scope": "c973da6dc6bd:1:s78"
+          },
+          "evidence": "parser-argument",
+          "push_confirmed": true,
+          "association": "native-push/local-parameter",
+          "first_missing": "data-dependence"
+        }
+      ],
+      "returns": [
+        {
+          "keyword": {
+            "column": 4,
+            "end": 146,
+            "file": "$PROJECT/main.prg",
+            "line": 9,
+            "name": "RETURN",
+            "start": 140
+          },
+          "origin": 96,
+          "expression": {
+            "id": "c973da6dc6bd:1:e100",
+            "site": {
+              "column": 11,
+              "end": 148,
+              "file": "$PROJECT/main.prg",
+              "line": 9,
+              "name": "X",
+              "start": 147
+            },
+            "expanded": "X",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 97,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 78,
+                "role": "R",
+                "slot": 2,
+                "target": 88,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 120,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 88,
+                  "initialization": 1,
+                  "line": 8,
+                  "name": "X",
+                  "owner": "MYFUNC",
+                  "owner_id": 78,
+                  "start": 119,
+                  "id": "c973da6dc6bd:1:88",
+                  "scope": "c973da6dc6bd:1:s78"
+                }
+              }
+            ]
+          },
+          "operands": [],
+          "evidence": "parser-return",
+          "first_missing": "executed-return"
+        }
+      ],
+      "consumers": [
+        {
+          "role": "assigned",
+          "position": 0,
+          "expression": {
+            "id": "c973da6dc6bd:1:e46",
+            "site": {
+              "column": 12,
+              "end": 46,
+              "file": "$PROJECT/main.prg",
+              "line": 3,
+              "name": ":=",
+              "start": 44
+            },
+            "expanded": ":=",
+            "owner": "c973da6dc6bd:1:s21",
+            "origin": 35,
+            "decision": "unobserved",
+            "type_code": 31,
+            "bindings": []
+          },
+          "receivers": [
+            {
+              "role": "receiver",
+              "expression": {
+                "id": "c973da6dc6bd:1:e45",
+                "site": {
+                  "column": 10,
+                  "end": 43,
+                  "file": "$PROJECT/main.prg",
+                  "line": 3,
+                  "name": "A",
+                  "start": 42
+                },
+                "expanded": "A",
+                "owner": "c973da6dc6bd:1:s21",
+                "origin": 34,
+                "decision": "bound",
+                "type_code": 28,
+                "bindings": [
+                  {
+                    "emitted": "W",
+                    "owner": 21,
+                    "role": "I",
+                    "slot": 2,
+                    "target": 40,
+                    "declaration": {
+                      "category": "LOCAL",
+                      "column": 10,
+                      "end": 43,
+                      "file": "$PROJECT/main.prg",
+                      "identity": 40,
+                      "initialization": 1,
+                      "line": 3,
+                      "name": "A",
+                      "owner": "MAIN",
+                      "owner_id": 21,
+                      "start": 42,
+                      "id": "c973da6dc6bd:1:40",
+                      "scope": "c973da6dc6bd:1:s21"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": "frontend-child",
+          "first_missing": "data-dependence"
+        }
+      ],
+      "emissions": [
+        {
+          "arguments": [
+            {
+              "ordinal": 1,
+              "role": "expression",
+              "token": 42
+            }
+          ],
+          "count": 1,
+          "macro": false,
+          "use": "result"
+        }
+      ],
+      "product_selection": null,
+      "data_dependence": null,
+      "static_value": null,
+      "runtime_value": null
+    },
+    {
+      "bindings": [],
+      "decision": "symbol-selected",
+      "expanded": "MYFUNC1",
+      "first_missing": {
+        "destination": null,
+        "arguments": null,
+        "returns": null,
+        "consumer": null,
+        "value": "data-dependence"
+      },
+      "origin": 84,
+      "owner": "MYFUNC",
+      "owner_id": 78,
+      "retired": true,
+      "selections": [
+        {
+          "name": "MYFUNC1",
+          "offset": 9,
+          "owner": 78,
+          "role": "C",
+          "symbol": 95
+        }
+      ],
+      "site": {
+        "column": 15,
+        "end": 131,
+        "file": "$PROJECT/main.prg",
+        "line": 8,
+        "name": "MYFUNC1",
+        "start": 124
+      },
+      "steps": [
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "create",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "call",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "reduce-in",
+          "type": 20
+        },
+        {
+          "description": "()",
+          "literal": null,
+          "peer": null,
+          "phase": "reduce-out",
+          "type": 20
+        }
+      ],
+      "token": 89,
+      "id": "c973da6dc6bd:1:e92",
+      "unit": "$PROJECT/main.prg",
+      "generation": 1,
+      "recipe": "1c53b515a7781053feb50badd5bd2f6690d4f6b2741ac2e5189a92341f24b2eb",
+      "transport": 15,
+      "session": "3b025c03cc5a4ca5b88221409d6041b1",
+      "execution": "not-observed",
+      "kind": "call",
+      "same_declaration_uses": [
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e93",
+            "site": {
+              "column": 10,
+              "end": 120,
+              "file": "$PROJECT/main.prg",
+              "line": 8,
+              "name": "X",
+              "start": 119
+            },
+            "expanded": "X",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 82,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "W",
+                "owner": 78,
+                "role": "I",
+                "slot": 2,
+                "target": 88,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 120,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 88,
+                  "initialization": 1,
+                  "line": 8,
+                  "name": "X",
+                  "owner": "MYFUNC",
+                  "owner_id": 78,
+                  "start": 119,
+                  "id": "c973da6dc6bd:1:88",
+                  "scope": "c973da6dc6bd:1:s78"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": [
+            {
+              "role": "receiver",
+              "expression": {
+                "id": "c973da6dc6bd:1:e94",
+                "site": {
+                  "column": 12,
+                  "end": 123,
+                  "file": "$PROJECT/main.prg",
+                  "line": 8,
+                  "name": ":=",
+                  "start": 121
+                },
+                "expanded": ":=",
+                "owner": "c973da6dc6bd:1:s78",
+                "origin": 83,
+                "decision": "unobserved",
+                "type_code": 31,
+                "bindings": []
+              }
+            }
+          ]
+        },
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e100",
+            "site": {
+              "column": 11,
+              "end": 148,
+              "file": "$PROJECT/main.prg",
+              "line": 9,
+              "name": "X",
+              "start": 147
+            },
+            "expanded": "X",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 97,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 78,
+                "role": "R",
+                "slot": 2,
+                "target": 88,
+                "declaration": {
+                  "category": "LOCAL",
+                  "column": 10,
+                  "end": 120,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 88,
+                  "initialization": 1,
+                  "line": 8,
+                  "name": "X",
+                  "owner": "MYFUNC",
+                  "owner_id": 78,
+                  "start": 119,
+                  "id": "c973da6dc6bd:1:88",
+                  "scope": "c973da6dc6bd:1:s78"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": []
+        },
+        {
+          "expression": {
+            "id": "c973da6dc6bd:1:e116",
+            "site": {
+              "column": 11,
+              "end": 190,
+              "file": "$PROJECT/main.prg",
+              "line": 12,
+              "name": "P",
+              "start": 189
+            },
+            "expanded": "P",
+            "owner": "c973da6dc6bd:1:s106",
+            "origin": 110,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 106,
+                "role": "R",
+                "slot": 1,
+                "target": 108,
+                "declaration": {
+                  "category": "PARAMETER",
+                  "column": 26,
+                  "end": 176,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 108,
+                  "initialization": null,
+                  "line": 11,
+                  "name": "P",
+                  "owner": "MYFUNC1",
+                  "owner_id": 106,
+                  "start": 175,
+                  "id": "c973da6dc6bd:1:108",
+                  "scope": "c973da6dc6bd:1:s106"
+                }
+              }
+            ]
+          },
+          "evidence": "same-declaration",
+          "parents": [
+            {
+              "role": "left",
+              "expression": {
+                "id": "c973da6dc6bd:1:e119",
+                "site": {
+                  "column": 13,
+                  "end": 192,
+                  "file": "$PROJECT/main.prg",
+                  "line": 12,
+                  "name": "+",
+                  "start": 191
+                },
+                "expanded": "+",
+                "owner": "c973da6dc6bd:1:s106",
+                "origin": 111,
+                "decision": "unobserved",
+                "type_code": 49,
+                "bindings": []
+              }
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "position": 1,
+          "role": "expression"
+        }
+      ],
+      "provider": {
+        "category": "FUNCTION",
+        "identity": 106,
+        "name": "MYFUNC1",
+        "parent": null,
+        "position": {
+          "column": 17,
+          "end": 173,
+          "file": "$PROJECT/main.prg",
+          "line": 11,
+          "name": "MYFUNC1",
+          "start": 166
+        },
+        "static": true,
+        "visibility": "static",
+        "id": "c973da6dc6bd:1:s106",
+        "evidence": "compiler-symbol-target"
+      },
+      "candidates": [],
+      "arguments": [
+        {
+          "position": 1,
+          "expression": {
+            "id": "c973da6dc6bd:1:e91",
+            "site": {
+              "column": 24,
+              "end": 134,
+              "file": "$PROJECT/main.prg",
+              "line": 8,
+              "name": "P",
+              "start": 133
+            },
+            "expanded": "P",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 85,
+            "decision": "bound",
+            "type_code": 28,
+            "bindings": [
+              {
+                "emitted": "R",
+                "owner": 78,
+                "role": "R",
+                "slot": 1,
+                "target": 80,
+                "declaration": {
+                  "category": "PARAMETER",
+                  "column": 25,
+                  "end": 107,
+                  "file": "$PROJECT/main.prg",
+                  "identity": 80,
+                  "initialization": null,
+                  "line": 7,
+                  "name": "P",
+                  "owner": "MYFUNC",
+                  "owner_id": 78,
+                  "start": 106,
+                  "id": "c973da6dc6bd:1:80",
+                  "scope": "c973da6dc6bd:1:s78"
+                }
+              }
+            ]
+          },
+          "formal": {
+            "category": "PARAMETER",
+            "column": 26,
+            "end": 176,
+            "file": "$PROJECT/main.prg",
+            "identity": 108,
+            "initialization": null,
+            "line": 11,
+            "name": "P",
+            "owner": "MYFUNC1",
+            "owner_id": 106,
+            "start": 175,
+            "id": "c973da6dc6bd:1:108",
+            "scope": "c973da6dc6bd:1:s106"
+          },
+          "evidence": "parser-argument",
+          "push_confirmed": true,
+          "association": "native-push/local-parameter",
+          "first_missing": "data-dependence"
+        }
+      ],
+      "returns": [
+        {
+          "keyword": {
+            "column": 4,
+            "end": 188,
+            "file": "$PROJECT/main.prg",
+            "line": 12,
+            "name": "RETURN",
+            "start": 182
+          },
+          "origin": 109,
+          "expression": {
+            "id": "c973da6dc6bd:1:e119",
+            "site": {
+              "column": 13,
+              "end": 192,
+              "file": "$PROJECT/main.prg",
+              "line": 12,
+              "name": "+",
+              "start": 191
+            },
+            "expanded": "+",
+            "owner": "c973da6dc6bd:1:s106",
+            "origin": 111,
+            "decision": "unobserved",
+            "type_code": 49,
+            "bindings": []
+          },
+          "operands": [
+            {
+              "role": "left",
+              "expression": {
+                "id": "c973da6dc6bd:1:e116",
+                "site": {
+                  "column": 11,
+                  "end": 190,
+                  "file": "$PROJECT/main.prg",
+                  "line": 12,
+                  "name": "P",
+                  "start": 189
+                },
+                "expanded": "P",
+                "owner": "c973da6dc6bd:1:s106",
+                "origin": 110,
+                "decision": "bound",
+                "type_code": 28,
+                "bindings": [
+                  {
+                    "emitted": "R",
+                    "owner": 106,
+                    "role": "R",
+                    "slot": 1,
+                    "target": 108,
+                    "declaration": {
+                      "category": "PARAMETER",
+                      "column": 26,
+                      "end": 176,
+                      "file": "$PROJECT/main.prg",
+                      "identity": 108,
+                      "initialization": null,
+                      "line": 11,
+                      "name": "P",
+                      "owner": "MYFUNC1",
+                      "owner_id": 106,
+                      "start": 175,
+                      "id": "c973da6dc6bd:1:108",
+                      "scope": "c973da6dc6bd:1:s106"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "role": "right",
+              "expression": {
+                "id": "c973da6dc6bd:1:e118",
+                "site": {
+                  "column": 15,
+                  "end": 194,
+                  "file": "$PROJECT/main.prg",
+                  "line": 12,
+                  "name": "1",
+                  "start": 193
+                },
+                "expanded": "1",
+                "owner": "c973da6dc6bd:1:s106",
+                "origin": 112,
+                "decision": "unobserved",
+                "type_code": 2,
+                "bindings": []
+              }
+            }
+          ],
+          "evidence": "parser-return",
+          "first_missing": "executed-return"
+        }
+      ],
+      "consumers": [
+        {
+          "role": "assigned",
+          "position": 0,
+          "expression": {
+            "id": "c973da6dc6bd:1:e94",
+            "site": {
+              "column": 12,
+              "end": 123,
+              "file": "$PROJECT/main.prg",
+              "line": 8,
+              "name": ":=",
+              "start": 121
+            },
+            "expanded": ":=",
+            "owner": "c973da6dc6bd:1:s78",
+            "origin": 83,
+            "decision": "unobserved",
+            "type_code": 31,
+            "bindings": []
+          },
+          "receivers": [
+            {
+              "role": "receiver",
+              "expression": {
+                "id": "c973da6dc6bd:1:e93",
+                "site": {
+                  "column": 10,
+                  "end": 120,
+                  "file": "$PROJECT/main.prg",
+                  "line": 8,
+                  "name": "X",
+                  "start": 119
+                },
+                "expanded": "X",
+                "owner": "c973da6dc6bd:1:s78",
+                "origin": 82,
+                "decision": "bound",
+                "type_code": 28,
+                "bindings": [
+                  {
+                    "emitted": "W",
+                    "owner": 78,
+                    "role": "I",
+                    "slot": 2,
+                    "target": 88,
+                    "declaration": {
+                      "category": "LOCAL",
+                      "column": 10,
+                      "end": 120,
+                      "file": "$PROJECT/main.prg",
+                      "identity": 88,
+                      "initialization": 1,
+                      "line": 8,
+                      "name": "X",
+                      "owner": "MYFUNC",
+                      "owner_id": 78,
+                      "start": 119,
+                      "id": "c973da6dc6bd:1:88",
+                      "scope": "c973da6dc6bd:1:s78"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "evidence": "frontend-child",
+          "first_missing": "data-dependence"
+        }
+      ],
+      "emissions": [
+        {
+          "arguments": [
+            {
+              "ordinal": 1,
+              "role": "expression",
+              "token": 90
+            }
+          ],
+          "count": 1,
+          "macro": false,
+          "use": "result"
+        }
+      ],
+      "product_selection": null,
+      "data_dependence": null,
+      "static_value": null,
+      "runtime_value": null
+    }
+  ],
+  "seed": 913702461,
+  "source": [
+    "#include \"flags.ch\"",
+    "PROCEDURE Main()",
+    " LOCAL V4BD38CF0 := 1, VDF2673C1 := 1",
+    " // V0E46D539( V4BD38CF0 )",
+    " LOCAL VB9546999 := VAA3C68E8( V4BD38CF0 )",
+    " LOCAL VDCD4EDD8 := V0E46D539( VDF2673C1 )",
+    " IF .F.",
+    "    VAA3C68E8( VDF2673C1 )",
+    " ENDIF",
+    "   RETURN",
+    "STATIC FUNCTION V0E46D539( VB763B2ED )",
+    " RETURN VB763B2ED + FACT",
+    "STATIC FUNCTION VAA3C68E8( V6B8D4341 )",
+    " RETURN V6B8D4341 + 4"
+  ],
+  "expected": [
+    [
+      5,
+      21,
+      13,
+      14
+    ],
+    [
+      6,
+      21,
+      11,
+      12
+    ]
+  ],
+  "tamper": {
+    "product": "relações, produto ou geração adulterados",
+    "generation": "relações, produto ou geração adulterados",
+    "argument": "relações, produto ou geração adulterados",
+    "session": "expressões de outra coleta ou adulteradas"
+  },
+  "unseen": {
+    "source": [
+      "PROCEDURE Main()",
+      " LOCAL V4BD38CF0 := 1, VDF2673C1 := 1",
+      " LOCAL VB9546999 := VAA3C68E8( V4BD38CF0 )",
+      " ? VB9546999 + 20",
+      "   RETURN",
+      "STATIC FUNCTION VAA3C68E8( V6B8D4341 )",
+      " LOCAL VDCD4EDD8 := V0E46D539( V6B8D4341 )",
+      " RETURN VDCD4EDD8",
+      "STATIC FUNCTION V0E46D539( VB763B2ED )",
+      " RETURN VB763B2ED + 1"
+    ],
+    "calls": [
+      "c973da6dc6bd:10:e54",
+      "c973da6dc6bd:10:e102"
+    ],
+    "formal": [
+      "c973da6dc6bd:10:90",
+      "c973da6dc6bd:10:118"
+    ],
+    "receiver": [
+      "c973da6dc6bd:10:50",
+      "c973da6dc6bd:10:98"
+    ],
+    "returned": [
+      "c973da6dc6bd:10:e110",
+      "c973da6dc6bd:10:e129"
+    ]
+  }
+}
