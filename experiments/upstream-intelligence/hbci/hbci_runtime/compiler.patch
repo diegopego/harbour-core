@@ -1212,3 +1212,19 @@
 +#ifndef HB_MACRO_SUPPORT
 +         hbci_arguments_end( pSelf );
 +#endif
+--- a/src/compiler/complex.c
++++ b/src/compiler/complex.c
+@@ -1225,4 +1225,6 @@
+                {
++                  if( location && up17_enabled() && ! hbci_preview() )
++                     location->first = location->last = up17_token( pToken, pToken->value );
+                   pLex->iState = IIF;
+                   return IIF;
+                }
+@@ -1260,4 +1262,6 @@
+                      pLex->iState = IIF;
+
++                  if( location && up17_enabled() && ! hbci_preview() && pLex->iState == IIF )
++                     location->first = location->last = up17_token( pToken, pToken->value );
+                   return pLex->iState;
+                }

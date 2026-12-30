@@ -48,7 +48,14 @@ def point(site):
     require(integer(site["end"]) > integer(site["start"], 0))
 
 
+def fields(obj, names, optional=""):
+    required = set(names.split())
+    require(isinstance(obj, dict) and required <= obj.keys() <= required.union(optional.split()))
+
+
 def validate(page):
+    fields(page, "project profile snapshot coverage observed rows next_offset state summary "
+                 "diagnostics diagnostics_observed resolution first_missing contract checksum", "context")
     require(page["contract"] == VERSION and page["state"] == "current" and
             page["resolution"] == "observed" and page["coverage"] == "partial" and
             page["next_offset"] is None and page["first_missing"] is None and
@@ -58,11 +65,20 @@ def validate(page):
     string(page["project"])
     string(page["profile"])
     s = page["summary"]
+    fields(s, "accepted selected eligible discovered excluded refused")
     for key in ("accepted", "selected", "eligible", "discovered", "excluded", "refused"):
         integer(s[key], 0)
     require(0 < s["accepted"] == s["selected"] <= s["eligible"] <= s["discovered"]
             and not s["refused"] and s["excluded"] == s["discovered"] - s["selected"])
     row, = array(page["rows"], 1)
+    fields(row, "bindings decision expanded first_missing origin owner owner_id retired selections site "
+                "steps token id unit generation recipe transport session execution kind result_use "
+                "same_declaration_uses inputs provider consumer_links parameter_slots candidates arguments "
+                "returns consumers emissions product_selection data_dependence static_value runtime_value",
+                "origins invocation")
+    require(row["retired"] is True)
+    integer(row["token"])
+    array(row["same_declaration_uses"])
     require(row["kind"] == "call" and integer(row["transport"]) == 15 and
             row["execution"] == "not-observed" and row["first_missing"] == COMPLETE
             and row["candidates"] == [])
@@ -76,6 +92,7 @@ def validate(page):
     prefix = namespace + ":" + gen + ":"
     owner = prefix + "s" + str(integer(row["owner_id"]))
     provider = row["provider"]
+    fields(provider, "category identity name parent position static visibility id evidence")
     scope = prefix + "s" + str(integer(provider["identity"]))
     require(provider["id"] == scope and provider["visibility"] == "static"
             and provider["static"] is True and provider["evidence"] == "compiler-symbol-target")
@@ -90,6 +107,7 @@ def validate(page):
         return key
 
     emission, = array(row["emissions"], 1)
+    fields(emission, "arguments count macro use")
     count = integer(emission["count"])
     use = emission["use"]
     require(emission["macro"] is False and use in ("discard", "result") and use == row["result_use"])
@@ -99,6 +117,9 @@ def validate(page):
     slots = array(row["parameter_slots"], count)
     seen = set()
     for pos, (arg, parsed, push, slot) in enumerate(zip(args, inputs, actual, slots), 1):
+        fields(parsed, "position role")
+        fields(push, "ordinal role token")
+        fields(arg, "position expression token formal evidence push_confirmed association first_missing")
         require(integer(parsed["position"]) == integer(push["ordinal"]) == integer(arg["position"]) == pos
                 and parsed["role"] == push["role"] == "expression" and arg["push_confirmed"] is True
                 and arg["evidence"] == "parser-argument" and arg["first_missing"] == "data-dependence"
@@ -106,6 +127,8 @@ def validate(page):
         require(integer(push["token"], 0) == integer(arg["token"], 0))
         expression(arg["expression"], owner)
         formal = arg["formal"]
+        fields(formal, "category column end file identity initialization line name owner owner_id start id scope")
+        point(formal)
         require(integer(formal["identity"]) == integer(slot) and slot not in seen
                 and formal["id"] == prefix + str(slot) and formal["scope"] == scope
                 and integer(formal["owner_id"]) == provider["identity"] and formal["category"] == "PARAMETER")
@@ -117,7 +140,7 @@ def validate(page):
     returned = set()
     for ret in returns:
         require(ret["evidence"] == "parser-return" and ret["first_missing"] == "executed-return")
-        require("keyword" in ret and "origin" in ret)
+        fields(ret, "keyword origin expression operands evidence first_missing")
         if ret["keyword"] is not None:
             point(ret["keyword"])
         key = expression(ret["expression"], scope)
@@ -125,6 +148,7 @@ def validate(page):
         returned.add(key)
         roles = set()
         for operand in array(ret["operands"]):
+            fields(operand, "role expression")
             require(operand["role"] in ("left", "right") and operand["role"] not in roles)
             roles.add(operand["role"])
             expression(operand["expression"], scope)
@@ -144,10 +168,12 @@ def validate(page):
                     and parent["first_missing"] == "data-dependence"
                     and (integer(parent["position"], 0) > 0) == (role == "argument"))
             link, = array(links, 1)
+            fields(link, "role position parent")
             require(set(parent) == {"role", "position", "expression", "receivers", "evidence", "first_missing"}
                     and link["role"] == role and integer(link["position"], 0) == parent["position"]
                     and link["parent"] == expression(parent["expression"], owner))
             for receiver in array(parent["receivers"], int(role == "assigned")):
+                fields(receiver, "role expression")
                 require(receiver["role"] == "receiver")
                 expression(receiver["expression"], owner)
     require(page["checksum"] == checksum(page))

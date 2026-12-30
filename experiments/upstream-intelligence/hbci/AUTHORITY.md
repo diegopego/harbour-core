@@ -69,3 +69,19 @@ confiar no código alterado. Um invasor que substitui o ponto de entrada
 pode fazê-lo sempre sair zero. Comparar com SHA externo antes de executar.
 Arquivos ignorados no diretório do instalador ou da política também
 podem afetar importações. Usar -B e diretório de caches externo.
+
+### S2.4 · Retornos condicionais
+
+O01, V01. A escolha de IIF permanece em src/compiler/complex.c, linhas
+1226 e 1262 do Core oficial. O overlay copia o token após a decisão
+para a localização já usada por hbci_return. Não classifica o texto.
+Consumidores são transport, expression_origin, call_relations e guard.
+Sem alterar o caminho de preview. Contraprova em browse.prg, chamada
+356 e quatro palavras RETURN em ExitKey. Conservar também a forma IF
+decidida pelo lexer. A existência de retornos continua sem demonstrar
+exaustividade de todas as expressões ou caminhos executados.
+
+Revistos os campos exigidos de fornecedor, quadro, retorno, resumo e
+arestas no contrato 2. O01 e I01 limitam o uso ao JSON conhecido.
+A suíte sites compara papéis com HB_ET_VARREF no compilador privado,
+declarações e origens físicas. C01 e C02 mantêm a retirada do catálogo.
