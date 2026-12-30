@@ -15,6 +15,8 @@ def compare(now, baseline=None, exceptions=(), today=None):
     invalid = []
     if baseline is not None:
         old = baseline["audit"]
+        if old.get("identity_version") != 2:
+            invalid.append("baseline.identity_version")
         if pin(old) != baseline["digest"]:
             invalid.append("baseline.digest")
         if old.get("schema") != "hbci.audit" or old.get("version") != 1 or old.get("state") != "current":
@@ -27,18 +29,25 @@ def compare(now, baseline=None, exceptions=(), today=None):
         if not invalid:
             for row in old["rows"]:
                 previous[row["key"]].append(row)
-    if now.get("state") != "current" or "scope" not in now:
+    if now.get("identity_version") != 2:
+        invalid.append("current.identity_version")
+    if now.get("state") != "current" or not now.get("scope"):
         invalid.append("current.unavailable")
     changes, used = [], set()
     for row in now["rows"]:
         matches = previous.get(row["key"], [])
         if invalid or not row["occurrence"] or len(matches) > 1:
-            status = "review"
+            status, reason = "review", "invalid-context" if invalid else "ambiguous-owner-or-site"
         elif matches and matches[0]["occurrence"] == row["occurrence"]:
-            status = "existing"
+            if row.get("witness") and row["witness"] == matches[0].get("witness"):
+                status, reason = "existing", "unique-native-owner-and-site"
+            else:
+                status, reason = "review", "owner-witness-changed"
+        elif matches:
+            status, reason = "review", "ambiguous-baseline"
         else:
-            status = "new"
-        changes.append(dict(site=row["site"], occurrence=row["occurrence"], status=status,
+            status, reason = "new", "no-matching-native-owner-and-site"
+        changes.append(dict(site=row["site"], occurrence=row["occurrence"], status=status, reason=reason,
                             previous=[r["site"] for r in matches], alternatives=row["alternatives"]))
         used.add(row["key"])
     decisions = []
@@ -47,7 +56,9 @@ def compare(now, baseline=None, exceptions=(), today=None):
                    for k in ("origin","reason","until","occurrence","baseline")):
             raise ValueError("incomplete exception")
         targets = [r for r in changes if r["occurrence"] == item["occurrence"] and r["status"] == "existing"]
-        if date.fromisoformat(item["until"]) < today:
+        if not item["occurrence"].startswith("owners-v2:"):
+            reason = "obsolete-identity"
+        elif date.fromisoformat(item["until"]) < today:
             reason = "expired"
         elif invalid or not baseline or item["baseline"] != baseline["digest"] or len(targets) != 1:
             reason = "unmatched"

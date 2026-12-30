@@ -55,7 +55,7 @@ def evaluate(args):
         denied.add("existing")
     violations = [r["site"] for r in delta["changes"] if r["status"] in denied]
     review = [r["site"] for r in delta["changes"] if r["status"] == "review"]
-    unavailable = bool(page["gaps"] or delta["invalid"] or review)
+    unavailable = bool(page["gaps"] or delta["invalid"] or review or page.get("coverage") == "partial")
     # A never certifies the complete program. Coverage here is limited to
     # the named physical call inventory of one generation.
     code = 0
