@@ -14,3 +14,8 @@ Exigir posições de emissão e declaração autorizadas pelo Core, sem
 propagar valores. Reserva de validação em src/rtl/savebuff.prg 56:7,
 exploração em 51:12. Fixar 41 casos de N3, comparar separadamente custos
 nos 25 anteriores e preservar recusas. Demais critérios conforme SPEC.
+
+N4.2 · ABI 15 privada. Eventos de construção, retorno, registro formal,
+emissão e consumo. Contador independente do número de linhas. A posição
+de cada push é medida no laço de hb_compExprUseArgList. Não se interpreta
+P-code. Os filhos da soma são lidos depois de hb_compExprSetOperand.

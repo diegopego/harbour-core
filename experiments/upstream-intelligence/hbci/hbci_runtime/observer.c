@@ -12,6 +12,7 @@
 typedef struct UP17_LINK
 {
    const void * key;
+   PHB_EXPR arguments;
    unsigned long id, parent, site, block;
    long offset;
    char role;
@@ -167,7 +168,7 @@ void up17_event( const char * format, ... )
 
 /* Preview only. Count at decision sites, independently of record writes. */
 static int preview, discarding;
-static unsigned long transitions;
+static unsigned long transitions, relations;
 static const char * session;
 static unsigned long firings, outputs, callees, steps;
 
@@ -228,7 +229,7 @@ void up17_start( void )
       stream = fopen( path, "wb" );
       preview = getenv( "HBCI_PREVIEW" ) != NULL;
       session = run;
-      up17_event( "begin\t14\t%s\tcompiler-prg", run );
+      up17_event( "begin\t15\t%s\tcompiler-prg", run );
    }
 }
 
@@ -240,6 +241,7 @@ void up17_finish( int status )
       if( ! failed && ! files && ! site_count && ! owners && ! declarations && ! expressions &&
           ! parameters && ! captures && ! symbols && ! rules && ! syntax_block )
       {
+         up17_event( "relations\t%lu", relations );
          up17_event( "transitions\t%lu", transitions );
          if( preview )
             up17_event( "coverage\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu\t%lu",
@@ -741,6 +743,105 @@ static UP17_LINK * register_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long sit
    return NULL;
 }
 
+
+/* Observe parser nodes while they are live. The extra registrations have
+ * no identifier-resolution obligation of their own. */
+PHB_EXPR hbci_node( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
+{
+   if( expr && site && up17_enabled() && ! find( expressions, expr ) )
+   {
+      UP17_LINK * node = register_expr( HB_COMP_PARAM, expr, site );
+      if( node )
+      {
+         ++relations;
+         up17_event( "structural\t%lu", node->id );
+      }
+   }
+   return expr;
+}
+
+static void hbci_edge( const char * role, UP17_LINK * parent, PHB_EXPR expr, unsigned long position )
+{
+   UP17_LINK * child = find( expressions, expr );
+   if( parent && child && child->role != 'B' && parent->parent == child->parent )
+   {
+      ++relations;
+      up17_event( "edge\t%s\t%lu\t%lu\t%lu\t%lu\t%lu", role, parent->id,
+                  child->id, child->parent, child->site, position );
+   }
+}
+
+static void hbci_operands( PHB_EXPR expr )
+{
+   if( expr && expr->ExprType == HB_EO_PLUS )
+   {
+      UP17_LINK * node = find( expressions, expr );
+      hbci_edge( "left", node, expr->value.asOperator.pLeft, 0 );
+      hbci_edge( "right", node, expr->value.asOperator.pRight, 0 );
+   }
+}
+
+PHB_EXPR hbci_binary( HB_COMP_DECL, PHB_EXPR expr, unsigned long site, unsigned long left, unsigned long right )
+{
+   if( up17_enabled() && expr->ExprType == HB_EO_ASSIGN )
+   {
+      UP17_LINK * node = find( expressions, hbci_node( HB_COMP_PARAM, expr, site ) );
+      PHB_EXPR lhs = hbci_node( HB_COMP_PARAM, expr->value.asOperator.pLeft, left );
+      PHB_EXPR rhs = hbci_node( HB_COMP_PARAM, expr->value.asOperator.pRight, right );
+      hbci_edge( "receiver", node, lhs, 0 );
+      hbci_edge( "assigned", node, rhs, 0 );
+      hbci_operands( rhs );
+   }
+   return expr;
+}
+
+void hbci_return( HB_COMP_DECL, PHB_EXPR expr, unsigned long site, unsigned long keyword )
+{
+   if( up17_enabled() )
+   {
+      UP17_LINK * owner = owner_for( HB_COMP_PARAM->functions.pLast );
+      UP17_LINK * node = find( expressions, hbci_node( HB_COMP_PARAM, expr, site ) );
+      if( owner && node && node->role != 'B' && node->parent == owner->id && keyword )
+      {
+         ++relations;
+         hbci_operands( expr );
+         up17_event( "returned\t%lu\t%lu\t%lu\t%lu", owner->id, node->id, node->site, keyword );
+      }
+   }
+}
+
+void hbci_formal( PHB_HFUNC function, PHB_HVAR var )
+{
+   UP17_LINK * entry = find( declarations, var );
+   if( entry )
+   {
+      ++relations;
+      up17_event( "formal\t%lu\t%lu\t%u", entry->parent, entry->id, ( unsigned ) function->wParamCount );
+   }
+}
+
+void hbci_dispatch( PHB_EXPR call, unsigned long arity, HB_BOOL macro, const char * role )
+{
+   UP17_LINK * node = find( expressions, call );
+   if( node && node->role == 'C' )
+   {
+      node->arguments = call->value.asFunCall.pParms;
+      ++relations;
+      up17_event( "dispatch\t%lu\t%lu\t%d\t%s", node->id, arity, ( int ) macro, role );
+   }
+}
+
+void hbci_push( PHB_EXPR list, PHB_EXPR expr, unsigned long ordinal )
+{
+   UP17_LINK * node;
+   for( node = expressions; node; node = node->next )
+      if( node->role == 'C' && node->arguments == list )
+      {
+         hbci_edge( "push", node, expr, ordinal );
+         break;
+      }
+}
+
 PHB_EXPR up17_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
 {
    UP17_LINK * entry = register_expr( HB_COMP_PARAM, expr, site );
@@ -758,7 +859,18 @@ PHB_EXPR up18_call( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
       if( expr->ExprType == HB_ET_FUNCALL &&
           expr->value.asFunCall.pFunName->ExprType == HB_ET_FUNNAME )
       {
+         PHB_EXPR list = expr->value.asFunCall.pParms;
          entry->role = 'C';
+         if( list && list->ExprType == HB_ET_ARGLIST )
+         {
+            PHB_EXPR arg;
+            unsigned long position = 0;
+            for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
+            {
+               hbci_edge( "argument", entry, arg, ++position );
+               hbci_operands( arg );
+            }
+         }
          entry->name = expr->value.asFunCall.pFunName->value.asSymbol.name;
       }
    }

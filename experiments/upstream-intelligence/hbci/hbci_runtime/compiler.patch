@@ -1103,3 +1103,79 @@
 +         hbci_discard( 0 );
           pSelf->pNext = NULL;
        }
+--- a/src/compiler/harbour.y
++++ b/src/compiler/harbour.y
+@@ -431,5 +431,5 @@
+                            hb_compGenError( HB_COMP_PARAM, hb_comp_szErrors, 'E', HB_COMP_ERR_EXIT_IN_SEQUENCE, "RETURN", NULL );
+                         }
+-                        /* TODO: check if return value agree with declared value */
++                        hbci_return( HB_COMP_PARAM, $3, @3.first, @1.first );
+                         HB_COMP_EXPR_FREE( hb_compExprGenPush( $3, HB_COMP_PARAM ) );
+                         if( HB_COMP_PARAM->functions.pLast->funFlags & HB_FUNF_EXTBLOCK )
+@@ -780,6 +780,6 @@
+              ;
+ 
+-ArgList     : ExtArgument               { $$ = hb_compExprNewArgList( $1, HB_COMP_PARAM ); }
+-            | ArgList ',' ExtArgument   { $$ = hb_compExprAddListExpr( $1, $3 ); }
++ArgList     : ExtArgument               { $$ = hb_compExprNewArgList( hbci_node( HB_COMP_PARAM, $1, @1.first ), HB_COMP_PARAM ); }
++            | ArgList ',' ExtArgument   { $$ = hb_compExprAddListExpr( $1, hbci_node( HB_COMP_PARAM, $3, @3.first ) ); }
+             ;
+ 
+@@ -938,8 +938,8 @@
+             ;
+ 
+-ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = hb_compExprAssign( $1, $3, HB_COMP_PARAM ); }
+-            ;
+-
+-ExprAssign  : LeftExpression INASSIGN Expression { $$ = hb_compExprAssign( $1, $3, HB_COMP_PARAM ); }
++ExprEqual   : LeftExpression '=' Expression %prec INASSIGN { $$ = hbci_binary( HB_COMP_PARAM, hb_compExprAssign( $1, $3, HB_COMP_PARAM ), @2.first, @1.first, @3.first ); }
++            ;
++
++ExprAssign  : LeftExpression INASSIGN Expression { $$ = hbci_binary( HB_COMP_PARAM, hb_compExprAssign( $1, $3, HB_COMP_PARAM ), @2.first, @1.first, @3.first ); }
+             ;
+ 
+@@ -970,5 +970,5 @@
+             ;
+ 
+-ExprMath    : Expression '+' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewPlus( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
++ExprMath    : Expression '+' Expression   { $$ = hb_compExprSetOperand( hbci_node( HB_COMP_PARAM, hb_compExprNewPlus( hbci_node( HB_COMP_PARAM, $1, @1.first ), HB_COMP_PARAM ), @2.first ), hbci_node( HB_COMP_PARAM, $3, @3.first ), HB_COMP_PARAM ); }
+             | Expression '-' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewMinus( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+             | Expression '*' Expression   { $$ = hb_compExprSetOperand( hb_compExprNewMult( $1, HB_COMP_PARAM ), $3, HB_COMP_PARAM ); }
+@@ -1189,5 +1189,5 @@
+                   else
+                   {
+-                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hb_compExprAssign( up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ), 'I' ), $5, HB_COMP_PARAM ), HB_COMP_PARAM ) );
++                     HB_COMP_EXPR_FREE( hb_compExprGenStatement( hbci_binary( HB_COMP_PARAM, hb_compExprAssign( up18_mark( up17_expr( HB_COMP_PARAM, hb_compExprNewVar( $1, HB_COMP_PARAM ), @1.first ), 'I' ), $5, HB_COMP_PARAM ), @4.first, @1.first, @5.first ), HB_COMP_PARAM ) );
+                   }
+                   HB_COMP_PARAM->iVarScope = $<iNumber>3;
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -584,4 +584,5 @@
+             {
+                ++pFunc->wParamCount;
++               hbci_formal( pFunc, pVar );
+                pFunc->funFlags |= HB_FUNF_USES_LOCAL_PARAMS;
+             }
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -1191,6 +1191,8 @@
+          {
+             PHB_EXPR pExpr = pSelf->value.asList.pExprList;
++            unsigned long ordinal = 0;
+             while( pExpr )
+             {
++               hbci_push( pSelf, pExpr, ++ordinal );
+                HB_EXPR_USE( pExpr, HB_EA_PUSH_PCODE );
+                pExpr = pExpr->pNext;
+@@ -2207,4 +2209,5 @@
+ #else
+             up18_push_call( HB_COMP_PARAM, pSelf );
++            hbci_dispatch( pSelf, usCount, fArgsList, "result" );
+ #endif
+          }
+@@ -2260,4 +2263,5 @@
+ #else
+             up18_push_call( HB_COMP_PARAM, pSelf );
++            hbci_dispatch( pSelf, usCount, fArgsList, "discard" );
+ #endif
+          }
