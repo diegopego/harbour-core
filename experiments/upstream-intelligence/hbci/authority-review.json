@@ -1,6 +1,6 @@
 {
-  "revision": "498678e22403d1d0a2dba586e5a6824bf46382da",
-  "inventory_sha256": "a0a6c10c924a244d06cb6da653d6d50deaa6d490790c311a5c657128b4d2ffc3",
+  "revision": "b9c3adc6875f42bd5995d5258edcc31e2f5839de",
+  "inventory_sha256": "8e8d17088360d3a79e6c6278c272b33949298f22bab9ef57fb379c8412bbbb28",
   "decision": "authority-reviewed",
-  "scope": "S2.4. Conferência dos dois pontos de complex.c, fronteira do observador, retornos, V01, O01, I01, C01 e C02, regras 80A–E e ensaios externos. Sem autoridade nova de classe ou valor."
+  "scope": "S2.5. Revisados os consumidores de 80A–E, mecanismos de verificação, overlay 498678e224, CLI, Harbour, oráculos externos e documentos. Preservar retiradas e as três falhas estritas. Sem certificação geral."
 }
