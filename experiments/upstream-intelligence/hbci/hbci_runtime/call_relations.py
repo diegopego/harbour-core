@@ -45,9 +45,10 @@ def describe(db, namespace, snapshot, item, data, key):
         provider = dict(provider, id=opaque("s" + str(target)), evidence="compiler-symbol-target")
     elif symbol and item["site"]:
         # Reuse the catalog's candidate policy. No cross-unit handle joins.
-        for row in project.relation_rows(db, snapshot, namespace, "callees", item["unit"],
-                                         None, None, False, None, recipe=item["recipe"]):
-            if row["module"] == generation and row["site"][3:5] == [item["site"]["start"], item["site"]["end"]]:
+        for row in project.relation_rows(db, snapshot, namespace, "outgoing", name=None, unit=item["unit"],
+                                         identity=None, details=True, build_context=None, recipe=item["recipe"]):
+            if (row["module"] == generation and row["compiler"]["id"] == opaque(selected[0]["symbol"])
+                    and row["site"] == [item["site"][k] for k in ("file", "line", "column", "start", "end")]):
                 candidates.extend(row.get("candidates", []))
     returns = [dict(keyword=r["site"], origin=r["origin"], expression=node(r["child"]),
                     operands=children(r["child"], ("left", "right")), evidence="parser-return",
