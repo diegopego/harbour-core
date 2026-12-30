@@ -23,6 +23,7 @@ PHB_EXPR hbci_binary( HB_COMP_DECL, PHB_EXPR expr, unsigned long site, unsigned 
 void hbci_return( HB_COMP_DECL, PHB_EXPR expr, unsigned long site, unsigned long keyword );
 void hbci_formal( PHB_HFUNC function, PHB_HVAR var );
 void hbci_dispatch( PHB_EXPR call, unsigned long count, HB_BOOL macro, const char * role );
+void hbci_arguments_end( PHB_EXPR call );
 void hbci_push( PHB_EXPR list, PHB_EXPR expr, unsigned long ordinal );
 void hbci_token( int code, unsigned long site, int identifier, int macro );
 int hbci_preview( void );

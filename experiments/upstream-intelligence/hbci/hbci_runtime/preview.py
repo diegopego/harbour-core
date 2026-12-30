@@ -45,8 +45,10 @@ def compile_pair(folder, label, recipe, reference, body, overlay):
         argv = command(recipe, binary["path"], products)
         proc = subprocess.run([*mounts, "--bind", str(folder), str(folder), "--", *argv],
                               cwd=recipe["cwd"], env=env, capture_output=True, timeout=60)
-        require(proc.returncode == 0, label + " recusado pelo compilador: " +
-                proc.stderr.decode(errors="replace")[-500:])
+        if proc.returncode:
+            diagnostics = proc.stderr.decode(errors="replace")
+            primary = next((line for line in diagnostics.splitlines() if " Error " in line), "")
+            require(False, f"{label} recusado pelo compilador: {primary}\n{diagnostics}")
         outputs = {p.name: sha(p.read_bytes()) for p in products.iterdir()}
         require(outputs, "compilação sem produtos")
         results.append(dict(products=outputs, diagnostics=[

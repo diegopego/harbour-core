@@ -826,21 +826,33 @@ void hbci_dispatch( PHB_EXPR call, unsigned long arity, HB_BOOL macro, const cha
    UP17_LINK * node = find( expressions, call );
    if( node && node->role == 'C' )
    {
-      node->arguments = call->value.asFunCall.pParms;
+      node->arguments = arity ? call->value.asFunCall.pParms : NULL;
       ++relations;
       up17_event( "dispatch\t%lu\t%lu\t%d\t%s", node->id, arity, ( int ) macro, role );
    }
 }
 
+/* Only the live invocation of HB_EXPR_USE owns this list. Clear it
+ * on both normal return and early deallocation. Never pick by order. */
+void hbci_arguments_end( PHB_EXPR call )
+{
+   UP17_LINK * node = find( expressions, call );
+   if( node )
+      node->arguments = NULL;
+}
+
 void hbci_push( PHB_EXPR list, PHB_EXPR expr, unsigned long ordinal )
 {
-   UP17_LINK * node;
+   UP17_LINK * node, * owner = NULL;
    for( node = expressions; node; node = node->next )
       if( node->role == 'C' && node->arguments == list )
       {
-         hbci_edge( "push", node, expr, ordinal );
-         break;
+         if( owner )
+            return;
+         owner = node;
       }
+   if( owner )
+      hbci_edge( "push", owner, expr, ordinal );
 }
 
 PHB_EXPR up17_expr( HB_COMP_DECL, PHB_EXPR expr, unsigned long site )
@@ -905,6 +917,10 @@ void up18_funref( PHB_EXPR call, PHB_EXPR ref )
 void up17_expr_end( PHB_EXPR expr )
 {
    UP17_LINK * entry = expressions ? find( expressions, expr ) : NULL;
+   UP17_LINK * node;
+   for( node = expressions; node; node = node->next )
+      if( node->arguments == expr )
+         node->arguments = NULL;
    if( entry )
    {
       char role = entry->role;

@@ -101,13 +101,23 @@ def describe(db, namespace, snapshot, item, data, key):
                  parents=[dict(role=e["role"], expression=node(e["parent"])) for e in edges
                           if e["child"] == int(k) and e["role"] != "push"])
             for k, row in nodes.items() if any(b["target"] in related for b in row["bindings"])]
-    return dict(kind="call", same_declaration_uses=uses, inputs=inputs, provider=provider,
+    for consumer in consumers:
+        if consumer["role"] == "assigned" and len(consumer["receivers"]) != 1:
+            consumer["first_missing"] = "receiver-expression"
+    receiver_gap = any(c["first_missing"] == "receiver-expression" for c in consumers)
+    missing_arguments = not (emission.get("count") == 0 or (parsed and len(parsed) == len(inputs)))
+    push_gap = missing_arguments or any(not a["push_confirmed"] for a in arguments)
+    formal_gap = missing_arguments or any(not a["formal"] for a in arguments)
+    return dict(kind="call", result_use=emission.get("use"), same_declaration_uses=uses, inputs=inputs, provider=provider,
                 candidates=candidates, arguments=arguments, returns=returns,
                 consumers=consumers, emissions=emissions, product_selection=None, data_dependence=None,
                 static_value=None, runtime_value=None,
                 first_missing=dict(destination=None if target else "provider-selection" if symbol else item["first_missing"],
-                                   arguments=None if emission.get("count") == 0 or (parsed and len(parsed) == len(inputs))
-                                   else "argument-expression",
+                                   arguments="argument-expression" if missing_arguments else None,
+                                   push="argument-push" if push_gap else None,
+                                   formal="formal-association" if formal_gap else None,
+                                   receiver="receiver-expression" if receiver_gap else None,
+                                   execution="not-observed",
                                    returns=None if returns else "explicit-return" if target else "provider-selection",
                                    consumer=None if consumers or emission.get("use") == "discard" else "consumer-expression",
                                    value="data-dependence"))

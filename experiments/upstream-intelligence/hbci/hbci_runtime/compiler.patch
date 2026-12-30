@@ -1200,3 +1200,19 @@
 +            hbci_dispatch( pSelf, usCount, fArgsList, "discard" );
  #endif
           }
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -2220,2 +2220,5 @@
+          if( usCount )
+             HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
++#ifndef HB_MACRO_SUPPORT
++         hbci_arguments_end( pSelf );
++#endif
+--- a/include/hbexprb.c
++++ b/include/hbexprb.c
+@@ -2277,2 +2277,5 @@
+          if( usCount )
+             HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
++#ifndef HB_MACRO_SUPPORT
++         hbci_arguments_end( pSelf );
++#endif
