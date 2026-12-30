@@ -1,0 +1,51 @@
+# Autoridade do HBCI · revisão S1
+
+A implementação oficial 4b1fbdf964b8520ccd3a03d710512e50df682f53 decide
+a linguagem. O overlay privado observa decisões no mesmo processo. É
+proibido reproduzir lexer, gramática, PP, AST, pilha, aridade, resolução
+ou tipos, inclusive por geradores e tabelas. Uma coincidência diferencial
+pode refutar uma hipótese e não confere autoridade.
+
+## Controle de regressão
+
+Na raiz execute `bash experiments/upstream-intelligence/hbci/regression.sh check`
+para conferir a árvore e `bash experiments/upstream-intelligence/hbci/regression.sh all`
+para a campanha. O teste operacional tests/regression.py executa a mesma
+guarda antes do oráculo histórico. A verificação abrange o checkout, o
+índice Git e arquivos novos não ignorados, exceto MAPA-HARBOUR e o próprio
+recibo de revisão. No runtime inclui também arquivos ignorados, exceto
+caches Python. Para a instalação use o verificador externo de INSTALL.md.
+Resultados publicados, controles e oráculos ficam fora do runtime.
+
+O inventário de caminhos é a árvore da revisão indicada em
+authority-review.json. A verificação recusa qualquer diferença, mesmo
+documental, até triagem. O custo é aceitar falsos alarmes para detectar
+um consumidor novo sem conhecer sua linguagem. O verificador não oferece
+comando de atualização. Para mudar a referência, examine o diff integral
+desde a revisão, refaça a revisão de produtores e consumidores de
+[80A–E](../80a-80e-authority/rules.json), atualize neste arquivo decisões,
+evidência, hipóteses, testes e retiradas e registre a alteração junto
+com a revisão técnica em commit. Em commit posterior registre manualmente
+o SHA desse commit, SHA-256 deste documento, escopo e decisão explícita
+de autoridade. O controle exige ancestralidade e alteração do inventário
+no commit indicado. Um hash permite detectar mudança. Não avalia o mérito
+da revisão nem autentica o revisor. Quem controla o checkout e a referência
+pode alterar ambos. Não regenere locks históricos.
+
+## Inventário ativo
+
+Caminhos de código relativos a hbci_runtime. Inclui os consumidores
+históricos de rules.json, com decisões atualizadas abaixo. Testes
+relativos ao laboratório s1-integrity ou ao ciclo citado.
+
+|IDs|Decisão e produtor|Consumidores e hipótese permitida|Evidência, teste e limite|
+|---|---|---|---|
+|O01, V01|harbour.y, hbmain.c, hbcomp.c e hbexprb.c via compiler.patch e observer.c emitem identidades, escopos, vínculos e eventos|transport.decode, live.import_run, project, queries, expression_origin. Somente dentro da coleta validada|N1, controls.sh, lifetime.py e native-expressions/controls.py. Rejeitar perda, conflito ou geração trocada|
+|O01, V01, I01|AsType e inserção de variável no Core, token e HB_VARTYPE|declared_type.query lê LOCAL e formal com recibo por geração, declaração, receita, produtos e origens. preview verifica antes de recompilar|probe.py, extra.py, native-declarations/controls.py. Omissão, evento ausente e tipo explícito são distintos|
+|N01–03, M01|ppcore.c e authority.c projetam grafia. build.constants compila constantes. hb_compPCodeSize dá comprimento|authority, transport, audit, diagnostics, dispatch, queries, call_graph e preview. Filtro nominal de macro limitado. Restrições de entrada não resolvem nomes|80A test_origin, N2B/C e N3. Prévia exige vínculos e trilha coerentes nas três compilações, sem escrita|
+|D02, N01, O01|scope.parent e invocation do compilador|audit.collect, ../76-80-diagnostics/migration.compare e policy.evaluate. Continuidade física única por projeto, unidade, receita, perfil, dependências e cadeia nativa|gate.py e migrate.py. Identidade owners-v2, sem IDs persistidos entre gerações. Irmãos anônimos ou prefixo divergente exigem revisão. Recolher baselines e autorizar novamente cada exceção antiga|
+|D01, N02, U01|Símbolo e pFunc locais, membros da receita observada|project.relation_rows, call_graph, call_relations.describe. Um catálogo entre unidades oferece candidatos|native-call-relations/multi.py. Falta seleção por receita, ocorrência, símbolo, membro e produto|
+|V01, O01, D01|Laço real de hb_compExprUseArgList, despacho, slot e quadro do Core|Junção fixed de call_relations.describe limitada à testemunha original da [prova N4](../native-call-relations/PROOF.md). A lista pertence à emissão corrente e perde a associação ao retornar ou liberar. Donos concorrentes não autorizam push|cuts.sh, lifetime.py, native-call-relations/removal.py. Não ampliar as regras de chamada. Por caminho faltam definições alcançáveis e retorno executado|
+|I01, D02|Fatos e lacunas das consultas|cli, guard.py, call-client.prg, expression-client.prg, rename-client.prg e ../51-55-calls/client.prg. Transporte e validação sem inferência|review.sh e extra.py. Concordância não é oráculo independente. Conferir estado e cardinalidade|
+|S01–04, C01–02, V02|Sem autoridade geral para transferência, registro de classe ou alias|effects, value_flow, rename antigo e modelos de 60B/C retirados ou históricos. dispatch recebe relatos, fields e classes preservam lacunas|Falhas de catálogo, R2/cases.py e adoção. Nenhuma exceção após 80E. Trust, sessão incompleta e anotações históricas não certificam valores|
+|O01, I01|install.py, build.py, integrity.py e recibo externo|doctor e verify usam referência separada da versão ativa|installation.py. Retirar a alegação plena sem recibo ou diante de divergência. Não cobre adulteração coordenada|

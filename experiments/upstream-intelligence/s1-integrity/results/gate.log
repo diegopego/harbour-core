@@ -1,0 +1,13 @@
+stable 0 ['excepted'] [] applied
+unit 3 ['review'] ['baseline.unit', 'baseline.recipe'] unmatched
+profile 3 ['review'] ['baseline.profile'] unmatched
+legacy-baseline 3 ['review'] ['baseline.identity_version'] unmatched
+legacy-waiver 1 ['existing'] [] obsolete-identity
+shift 0 ['excepted'] [] applied
+duplicate 3 ['review', 'review'] [] unmatched
+block 0 ['excepted'] [] applied
+move 1 ['new'] [] unmatched
+siblings 3 ['review', 'review'] [] unmatched
+nested 0 ['excepted'] [] applied
+nested-move 1 ['new'] [] unmatched
+transitive 3 ['review'] ['baseline.dependencies'] unmatched

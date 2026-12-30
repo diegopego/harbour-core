@@ -1,0 +1,584 @@
+{
+  "new": {
+    "product": "23ba0b4ca58543d22362114b6e22cac76f73d4b7",
+    "seed": 869332107,
+    "boundaries": [
+      [
+        2,
+        "function-reference",
+        "symbol-selected",
+        [],
+        "no-invocation"
+      ],
+      [
+        3,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": null,
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        4,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "omitted"
+          },
+          {
+            "position": 2,
+            "role": "nil"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        5,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          },
+          {
+            "position": 2,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        6,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "reference"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        7,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "variadic"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        8,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "codeblock"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        9,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "reference"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        10,
+        "call",
+        "discard-true",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": "discarded-before-emission",
+          "arguments": null,
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": "provider-selection",
+          "consumer": "consumer-expression",
+          "value": "data-dependence"
+        }
+      ]
+    ],
+    "changes": [
+      [
+        "argument",
+        "c2da68aa37a8:4:e61",
+        "c2da68aa37a8:5:e61",
+        "VE1B0C70F",
+        "+",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "body",
+        "c2da68aa37a8:5:e61",
+        "c2da68aa37a8:6:e61",
+        "VE1B0C70F",
+        "V2C8A6DB9",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "header",
+        "c2da68aa37a8:6:e61",
+        "c2da68aa37a8:7:e61",
+        "VE1B0C70F",
+        "V2C8A6DB9",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "recipe",
+        "c2da68aa37a8:7:e61",
+        "c2da68aa37a8:8:e61",
+        "VE1B0C70F",
+        "V2C8A6DB9",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "swap",
+        "c2da68aa37a8:8:e61",
+        "c2da68aa37a8:9:e61",
+        "V330FA7A1",
+        "+",
+        "identidade de geração obsoleta"
+      ]
+    ],
+    "tamper": {
+      "product": "relações, produto ou geração adulterados",
+      "generation": "relações, produto ou geração adulterados",
+      "argument": "relações, produto ou geração adulterados",
+      "session": "expressões de outra coleta ou adulteradas"
+    },
+    "swap": [
+      [
+        [
+          13,
+          1,
+          1,
+          1
+        ],
+        [
+          11,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          1,
+          1
+        ],
+        [
+          13,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "source": [
+      "#include \"flags.ch\"",
+      "PROCEDURE Main()",
+      "    LOCAL V86C4E84A := 1, V0E1ECB37 := 1",
+      "    // V330FA7A1( V86C4E84A )",
+      "    LOCAL V54828D2C := VE1B0C70F( V86C4E84A )",
+      "    LOCAL V8379A289 := V330FA7A1( V0E1ECB37 )",
+      "    IF .F.",
+      "       VE1B0C70F( V0E1ECB37 )",
+      "    ENDIF",
+      "   RETURN",
+      "STATIC FUNCTION V330FA7A1( VF8DA2D15 )",
+      "    RETURN VF8DA2D15 + FACT",
+      "STATIC FUNCTION VE1B0C70F( V2C8A6DB9 )",
+      "    RETURN V2C8A6DB9 + 4"
+    ]
+  },
+  "challenge": {
+    "product": "23ba0b4ca58543d22362114b6e22cac76f73d4b7",
+    "seed": 913702461,
+    "boundaries": [
+      [
+        2,
+        "function-reference",
+        "symbol-selected",
+        [],
+        "no-invocation"
+      ],
+      [
+        3,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": null,
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        4,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "omitted"
+          },
+          {
+            "position": 2,
+            "role": "nil"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        5,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          },
+          {
+            "position": 2,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        6,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "reference"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        7,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "variadic"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        8,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "codeblock"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": "argument-expression",
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        9,
+        "call",
+        "symbol-selected",
+        [
+          {
+            "position": 1,
+            "role": "reference"
+          }
+        ],
+        {
+          "destination": null,
+          "arguments": null,
+          "push": null,
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": null,
+          "consumer": null,
+          "value": "data-dependence"
+        }
+      ],
+      [
+        10,
+        "call",
+        "discard-true",
+        [
+          {
+            "position": 1,
+            "role": "expression"
+          }
+        ],
+        {
+          "destination": "discarded-before-emission",
+          "arguments": null,
+          "push": "argument-push",
+          "formal": "formal-association",
+          "receiver": null,
+          "execution": "not-observed",
+          "returns": "provider-selection",
+          "consumer": "consumer-expression",
+          "value": "data-dependence"
+        }
+      ]
+    ],
+    "changes": [
+      [
+        "argument",
+        "704d36c36b16:4:e61",
+        "704d36c36b16:5:e61",
+        "VAA3C68E8",
+        "+",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "body",
+        "704d36c36b16:5:e61",
+        "704d36c36b16:6:e61",
+        "VAA3C68E8",
+        "V6B8D4341",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "header",
+        "704d36c36b16:6:e61",
+        "704d36c36b16:7:e61",
+        "VAA3C68E8",
+        "V6B8D4341",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "recipe",
+        "704d36c36b16:7:e61",
+        "704d36c36b16:8:e61",
+        "VAA3C68E8",
+        "V6B8D4341",
+        "identidade de geração obsoleta"
+      ],
+      [
+        "swap",
+        "704d36c36b16:8:e61",
+        "704d36c36b16:9:e61",
+        "V0E46D539",
+        "+",
+        "identidade de geração obsoleta"
+      ]
+    ],
+    "tamper": {
+      "product": "relações, produto ou geração adulterados",
+      "generation": "relações, produto ou geração adulterados",
+      "argument": "relações, produto ou geração adulterados",
+      "session": "expressões de outra coleta ou adulteradas"
+    },
+    "swap": [
+      [
+        [
+          13,
+          1,
+          1,
+          1
+        ],
+        [
+          11,
+          1,
+          1,
+          1
+        ]
+      ],
+      [
+        [
+          11,
+          1,
+          1,
+          1
+        ],
+        [
+          13,
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "source": [
+      "#include \"flags.ch\"",
+      "PROCEDURE Main()",
+      " LOCAL V4BD38CF0 := 1, VDF2673C1 := 1",
+      " // V0E46D539( V4BD38CF0 )",
+      " LOCAL VB9546999 := VAA3C68E8( V4BD38CF0 )",
+      " LOCAL VDCD4EDD8 := V0E46D539( VDF2673C1 )",
+      " IF .F.",
+      "    VAA3C68E8( VDF2673C1 )",
+      " ENDIF",
+      "   RETURN",
+      "STATIC FUNCTION V0E46D539( VB763B2ED )",
+      " RETURN VB763B2ED + FACT",
+      "STATIC FUNCTION VAA3C68E8( V6B8D4341 )",
+      " RETURN V6B8D4341 + 4"
+    ]
+  }
+}

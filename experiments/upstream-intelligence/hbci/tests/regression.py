@@ -5,9 +5,11 @@ import importlib.util
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 
 TOOL = Path(__file__).resolve().parents[1]
+subprocess.run([sys.executable, "-B", TOOL / "authority_check.py"], check=True, stdout=sys.stderr)
 OLD = TOOL.parent / "20-operational-tooling"
 spec = importlib.util.spec_from_file_location("operational", OLD / "tests/test_operational.py")
 oracle = importlib.util.module_from_spec(spec)

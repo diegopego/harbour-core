@@ -1,0 +1,563 @@
+{
+  "abi9": {
+    "real-gc0": {},
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {}
+  },
+  "prior": {
+    "real-gc0": {},
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {}
+  },
+  "abi11": {
+    "real-gc0": {},
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {}
+  },
+  "legacy-base": {
+    "real-gc0": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            57,
+            13,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              53,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            91,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              83,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            121,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              115,
+              23,
+              "AFILE"
+            ]
+          ]
+        ],
+        []
+      ]
+    },
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            305,
+            13,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ],
+        []
+      ]
+    }
+  },
+  "abi13": {
+    "real-gc0": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            57,
+            13,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              53,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            91,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              83,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            121,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              115,
+              23,
+              "AFILE"
+            ]
+          ]
+        ],
+        []
+      ]
+    },
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            305,
+            13,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ],
+        []
+      ]
+    }
+  },
+  "base": {
+    "real-gc0": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            57,
+            13,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              53,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            91,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              83,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            121,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              115,
+              23,
+              "AFILE"
+            ]
+          ]
+        ],
+        []
+      ]
+    },
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            305,
+            13,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ],
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "U",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "abi15": {
+    "real-gc0": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            57,
+            13,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              53,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            91,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              83,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            121,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              115,
+              23,
+              "AFILE"
+            ]
+          ]
+        ],
+        []
+      ]
+    },
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            305,
+            13,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ],
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "U",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "current": {
+    "real-gc0": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            57,
+            13,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              53,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            91,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              83,
+              10,
+              "AFILE"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/dirscan.prg",
+            121,
+            16,
+            "AFILE",
+            "A",
+            [
+              "$CORE/src/rtl/dirscan.prg",
+              115,
+              23,
+              "AFILE"
+            ]
+          ]
+        ],
+        []
+      ]
+    },
+    "fixture-gc0": {},
+    "fixture-gc3": {},
+    "fixture-define-gc3": {},
+    "fixture-invalida": "invalid",
+    "reservado-gc0": {},
+    "identity-gc0": {},
+    "identity-gc3": {},
+    "limites-gc0": {},
+    "limites-gc3": {},
+    "troca-parametro": {},
+    "troca-local": {},
+    "intramodulo-gc0": {},
+    "intramodulo-gc3": {},
+    "outer-param": "invalid",
+    "introspect": {},
+    "lexical-gap": {},
+    "menuto-reservado": {
+      "references": [
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            305,
+            13,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ],
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "A",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ],
+        [
+          [
+            "$CORE/src/rtl/menuto.prg",
+            310,
+            17,
+            "AMENUITEM",
+            "U",
+            [
+              "$CORE/src/rtl/menuto.prg",
+              303,
+              10,
+              "AMENUITEM"
+            ]
+          ]
+        ]
+      ]
+    }
+  }
+}

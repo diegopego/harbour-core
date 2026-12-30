@@ -1,0 +1,87 @@
+{
+  "control": [
+    {
+      "provider": "MYFUNC",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 1,
+      "consumers": 1
+    },
+    {
+      "provider": "MYFUNC1",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 1,
+      "consumers": 1
+    }
+  ],
+  "owner": "extremos da relação incompatíveis",
+  "site": "extremos da relação incompatíveis",
+  "slot": "formal incompatível",
+  "target-swap": "destino divergente na tabela",
+  "loss": "perda de relação nativa",
+  "argument": [
+    {
+      "provider": "MYFUNC",
+      "arguments": 0,
+      "formals": 0,
+      "returns": 1,
+      "consumers": 1
+    },
+    {
+      "provider": "MYFUNC1",
+      "arguments": 0,
+      "formals": 0,
+      "returns": 1,
+      "consumers": 1
+    }
+  ],
+  "formal": [
+    {
+      "provider": "MYFUNC",
+      "arguments": 1,
+      "formals": 0,
+      "returns": 1,
+      "consumers": 1
+    },
+    {
+      "provider": "MYFUNC1",
+      "arguments": 1,
+      "formals": 0,
+      "returns": 1,
+      "consumers": 1
+    }
+  ],
+  "return": [
+    {
+      "provider": "MYFUNC",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 0,
+      "consumers": 1
+    },
+    {
+      "provider": "MYFUNC1",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 0,
+      "consumers": 1
+    }
+  ],
+  "assigned": [
+    {
+      "provider": "MYFUNC",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 1,
+      "consumers": 0
+    },
+    {
+      "provider": "MYFUNC1",
+      "arguments": 1,
+      "formals": 1,
+      "returns": 1,
+      "consumers": 0
+    }
+  ]
+}

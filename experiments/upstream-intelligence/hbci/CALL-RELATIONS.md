@@ -114,3 +114,30 @@ da CLI. Os dois caminhos compartilham a mesma implementação.
   Nenhuma dessas listas garante execução, ordem dinâmica ou qual escrita
   chegou à leitura. first_missing discrimina os limites. type_code designa
   uma categoria de nó do frontend. Não há inferência de tipos.
+
+## S1 · Consumo estrutural em 0.14.0
+
+ABI 15, extensão aditiva. A presença em arguments conserva o sentido
+anterior. Verifique push_confirmed, formal e association para cada
+argumento e provider para o destino. first_missing separa arguments,
+push, formal, destination, consumer, receiver, returns, execution e value.
+assigned identifica o pai mesmo sem receiver. result_use pode indicar
+discard. Uma function-reference continua com no-invocation. returns é
+sintático. same_declaration_uses só compartilha a declaração.
+
+Pergunta para Codex — nesta posição, quais argumentos têm formal
+atestado e qual o primeiro elo ausente até o receptor e o retorno?
+Mostre separadamente os candidatos e a execução.
+
+```bash
+set -o pipefail
+"$PREFIX/bin/hbci" --project "$PROJECT" --profile "$PROFILE" --state-dir "$STATE" \
+  call-relations --at "$UNIT" "$LINE" "$COLUMN" |
+  python3 -B "$PREFIX/lib/hbci/current/guard.py"
+```
+
+A mesma guarda aceita a saída do cliente Harbour call-client.prg.
+Ela imprime um ID só no recorte de chamada com argumentos, associação
+atestada, retorno sintático e consumo ou descarte. Recusa inclusive
+stale, unknown e referências. Para prévia confira decision e o diagnóstico
+integral. Saída 0 da CLI isolada não garante resposta utilizável.

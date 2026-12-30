@@ -286,3 +286,15 @@ com ABI 15 e relações estruturais no recorte STATIC de uma unidade.
 Entre unidades permanecem candidatos. A proveniência de valores continua
 sem prova. Preservadas 41 prévias e 210 edições. N5, contratos e 91–95
 permanecem suspensos.
+
+## S1 · Integridade após N4
+
+Autorização exclusiva no [mandato S1](experiments/upstream-intelligence/s1-integrity/SPEC.md).
+[Controle permanente](experiments/upstream-intelligence/hbci/AUTHORITY.md)
+e [resultados](experiments/upstream-intelligence/s1-integrity/REPORT.md).
+O controle atual não substitui os congelamentos históricos. Manter abertas
+a divergência lexical, as falhas de catálogo e a adoção parcial. Continuam
+suspensos trust como certificação, despacho incompleto, classes retiradas,
+edição automática, N5 e 91–95. Duas provas futuras independentes permanecem
+pendentes, seleção por receita, ocorrência, símbolo, membro e produto,
+e definições alcançáveis por caminho.

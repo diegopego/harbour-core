@@ -62,7 +62,7 @@ try:
         print(query[0],c,v.get('error'),v.get('installation'))
         assert c==(3 if fixed or query[0]!='doctor' else 0)
 finally: (D/'saved').rename(f)
-cmd=setup('plain','FUNCTION Ice( cube AS NUMERIC )\n   LOCAL tray AS LOGICAL := cube\n   LOCAL spare\n   RETURN tray\n')
+cmd=setup('tray','FUNCTION Ice( cube AS NUMERIC )\n   LOCAL tray AS LOGICAL := cube\n   LOCAL spare\n   RETURN tray\n')
 def at(*args): return run(*cmd,'declared-type',*args)
 pos=['--at','a.prg','2','10']
 tray=at(*pos)[1]['rows'][0]
@@ -81,7 +81,7 @@ db.commit()
 for args in (pos,['--id',tray['id']]):
     c,v=at(*args)
     print('TRAY',args[0],c,v.get('resolution'),v.get('error'),[i['declaration'].get('token') for i in v.get('rows',[])])
-    assert c==3 if fixed else v['rows'][0]['declaration']['token']=='AS_NUMERIC'
+    assert (c==3 and 'declaração indexada divergente' in v['reason']) if fixed else v['rows'][0]['declaration']['token']=='AS_NUMERIC'
 for cut in ('push','receiver'):
     cmd=setup(cut,(R/'R1/extra/ponte.prg').read_text(),D/cut)
     c,v=run(*cmd,'call-relations','--at','a.prg','2','18')
@@ -95,3 +95,11 @@ for cut in ('push','receiver'):
     assert bool(a['formal'])==a['push_confirmed']==(cut=='receiver')
     assert bool(b['receivers'])==(cut=='push')
     if fixed: assert x['first_missing'][cut]
+    if fixed:
+        gaps=x['first_missing']
+        assert gaps['consumer'] is None and gaps['arguments'] is None
+        if cut=='push':
+            assert gaps['push']=='argument-push' and gaps['formal']=='formal-association'
+        else:
+            assert gaps['receiver']==b['first_missing']=='receiver-expression'
+        assert sp.run([sys.executable,P/'lib/hbci/current/guard.py'],input=json.dumps(v).encode()).returncode==1

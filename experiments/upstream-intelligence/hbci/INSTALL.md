@@ -171,3 +171,31 @@ e rode `update` nos perfis ativos. Consulte o histórico de uma
 geração ABI 8 com o candidato que oferece esse leitor.
 A resposta `hbci.call-graph` versão 1 é experimental.
 O [reprodutor e cliente](../51-55-calls/HARBOUR.md) usam prefixos privados.
+
+## S1 · Verificação fora do prefixo
+
+Execute na raiz confiável, com um prefixo novo. Guarde o recibo fora
+do prefixo sob controle de quem instala.
+
+```bash
+H=experiments/upstream-intelligence/hbci
+D=$(mktemp -d /tmp/hbci-private.XXXXXXXX)
+python3 -B "$H/install.py" install --compiler-source . --prefix "$D/p" --reference "$D/ref"
+python3 -B "$H/install.py" verify --prefix "$D/p" --reference "$D/ref"
+"$D/p/bin/hbci" doctor --reference "$D/ref"
+python3 -B "$H/install.py" bundle --prefix "$D/p" --reference "$D/ref" --compiler-source . --bundle "$D/dist"
+python3 -B "$H/install.py" install --bundle "$D/dist" --prefix "$D/q" --reference "$D/q.ref"
+python3 -B "$H/install.py" verify --prefix "$D/q" --reference "$D/q.ref"
+```
+
+A construção ou o pacote de origem devem ser confiáveis. A referência
+nasce antes da publicação em estágio externo. Um release reaproveitado
+não gera referência. Preserve o recibo de cada versão e prefixo. Reative
+uma versão com o instalador e insumos originais e confira seu recibo.
+Sem referência, doctor dá verificação parcial e verify informa que a
+prova está indisponível. Falha de leitura ou divergência impede verified.
+O verificador externo não executa o consumidor instalado. O diagnóstico
+interno depende do próprio prefixo. A prova cobre os arquivos da versão
+ativa, permissões de execução e lançador naquele instante. Não abrange
+outros releases inativos, sistema operacional ou mudanças posteriores.
+Na versão 0.14.0 use novo estado para índices sem recibo de declaração.

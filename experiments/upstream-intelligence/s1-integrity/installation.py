@@ -16,7 +16,7 @@ def install(action,prefix,*args,ok=True):
 
 def verify(prefix,receipt):
     args=['--reference',receipt]
-    doctor=[prefix/'bin/hbci','--project',d,'--state-dir',d/'check','doctor']
+    doctor=[prefix/'bin/hbci','--project',h,'--state-dir',d/'check','doctor']
     assert invoke(*doctor)['installation']=='partial'
     assert invoke(*doctor,*args)['installation']=='verified'
     assert install('verify',prefix,ok=False)['error']
@@ -29,6 +29,8 @@ def verify(prefix,receipt):
                 if action=='changed': path.write_bytes(b'divergent')
                 error=install('verify',prefix,*args,ok=False)['error']
                 assert name in error
+                if name in ('call_relations.py','call-client.prg','build/authority.so'):
+                    assert 'divergente' in invoke(*doctor,*args,ok=False)['reason']
                 print(name,action,'rejected')
         finally: (d/'backup').replace(path)
     assert install('verify',prefix,*args)['installation']=='verified'
