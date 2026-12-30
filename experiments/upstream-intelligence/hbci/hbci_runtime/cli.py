@@ -86,6 +86,7 @@ def parser():
     actions = main.add_subparsers(dest="action", required=True)
     actions.add_parser("version", help="Mostrar versão e revisão do compilador")
     doctor = actions.add_parser("doctor", help="Verificar a instalação e, opcionalmente, SQLite")
+    doctor.add_argument("--reference", type=Path, help="recibo externo de construção")
     doctor.add_argument("--integrity", action="store_true", help="executar integrity_check e foreign_key_check")
     doctor.add_argument("--inventory", action="store_true", help="incluir inventário passivo da raiz")
     inventory = actions.add_parser("inventory", help="Inventariar fontes e descobrir projetos sem executá-los")
@@ -200,6 +201,10 @@ def parser():
 
 
 def doctor(args, area):
+    import integrity
+    import authority
+    status = integrity.check(LAB.parents[2], args.reference) if args.reference else dict(installation="partial")
+    authority.load()
     installed = release()
     manifest = json.loads((LAB / "build/build.json").read_text())
     require(manifest.get("observer_abi", 6) in READABLE_ABIS, "ABI do observador instalado incompatível")
@@ -209,7 +214,7 @@ def doctor(args, area):
     require(sqlite3.sqlite_version_info >= (3, 37), "SQLite incompatível")
     optional = {tool: shutil.which(tool) for tool in ("clang", "readelf", "ar", "ld", "make", "hbmk2", "gcc")}
     local = args.project.resolve() / "bin/linux/gcc/hbmk2"
-    answer = installed | dict(compilers=binary, optional=optional, database="absent",
+    answer = installed | status | dict(compilers=binary, optional=optional, database="absent",
                               hbmk2_checkout=str(local) if os.access(local, os.X_OK) and local.is_file() else None)
     if args.integrity and (area / "index.sqlite").is_file():
         with lock(area), closing(project.open_project(area)) as db:

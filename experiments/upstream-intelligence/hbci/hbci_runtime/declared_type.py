@@ -2,7 +2,7 @@
 import json
 
 import project
-from live import rows_at
+from live import declaration_seal, digest, rows_at
 from transport import require
 from workspace import contained
 
@@ -29,6 +29,12 @@ def query(db, root, namespace, members, args, native_id, answer):
         generation = row["generation"]
         data = db.execute("SELECT provenance,recipe FROM generation WHERE id=?", (generation,)).fetchone()
         evidence, recipe = json.loads(data["provenance"]), json.loads(data["recipe"])
+        require(db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='declaration_receipt'").fetchone(),
+                "índice sem recibo de declaração, reindexe em novo estado")
+        receipt = db.execute("SELECT seal FROM declaration_receipt WHERE generation=?", (generation,)).fetchone()
+        require(receipt and digest(recipe) == member["profile"] and
+                receipt[0] == declaration_seal(db, generation, member["profile"], member["unit"], evidence),
+                "declaração indexada divergente ou sem recibo, reindexe em novo estado")
         fact = evidence.get("declared_types", {}).get(str(row["identity"]), {"state": "unknown"})
         item = dict(id=project.token(namespace, generation, row["identity"]),
                     owner_id=project.token(namespace, generation, f"s{row['owner_id']}"),

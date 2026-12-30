@@ -15,9 +15,9 @@ import subprocess
 import sys
 import tempfile
 
-from hbci_runtime import build
+from hbci_runtime import build, integrity
 
-VERSION = "0.13.0"
+VERSION = "0.14.0"
 MARKER = "hbci-install-v1\n"
 REQUIRED = {"gcc": 9, "ld": 2, "bison": 3, "patch": 2, "git": 2, "make": 4}
 OPTIONAL = ("clang", "readelf", "ar", "hbmk2", "gprof")
@@ -167,7 +167,20 @@ def export_bundle(prefix, destination, compiler):
         file_count=len(inventory["files"]))
 
 
-def install_bundle(prefix, bundle):
+def publish(stage, prefix, release, reference):
+    if not reference:
+        stage.rename(release)
+        return
+    integrity.record(stage, prefix, release.name, reference)
+    with tempfile.TemporaryDirectory(prefix=".publish-", dir=release.parent) as dest:
+        ready = Path(dest) / "release"
+        shutil.copytree(stage, ready)
+        if integrity.inventory(ready) != integrity.inventory(stage):
+            raise ValueError("falha de publicação")
+        ready.rename(release)
+
+
+def install_bundle(prefix, bundle, reference=None):
     runtime_tools()
     inventory = json.loads((bundle / "bundle.json").read_text())
     if inventory.get("format") != 1 or inventory.get("platform") != [platform.system(), platform.machine()]:
@@ -181,8 +194,10 @@ def install_bundle(prefix, bundle):
         launcher, target = launcher_for(prefix)
         release = home / fingerprint
         reused = release.is_dir()
+        if reference and reused:
+            raise ValueError("referência exige construção nova")
         if not reused:
-            with tempfile.TemporaryDirectory(prefix=".install-", dir=home) as tmp:
+            with tempfile.TemporaryDirectory(prefix=".install-", dir="/tmp" if reference else home) as tmp:
                 stage = Path(tmp) / "release"
                 shutil.copytree(bundle / "hbci_runtime", stage, ignore=shutil.ignore_patterns("__pycache__"))
                 manifest = relocate(stage / "build/build.json", release)
@@ -197,12 +212,12 @@ def install_bundle(prefix, bundle):
                 installed = json.loads((stage / "release.json").read_text())
                 installed.update(release=fingerprint, bundle_origin=inventory["release"])
                 (stage / "release.json").write_text(json.dumps(installed) + "\n")
-                stage.rename(release)
+                publish(stage, prefix, release, reference)
         activate(home, fingerprint, launcher, target)
     return dict(version=inventory["version"], release=fingerprint, executable=str(launcher), reused=reused)
 
 
-def install(prefix, root):
+def install(prefix, root, reference=None):
     check = tools()
     revision = compiler_source(root)
     prefix, home = storage(prefix, True)
@@ -216,8 +231,10 @@ def install(prefix, root):
                                             [build.sha(p) for p in parts]], sort_keys=True).encode())[:24]
         release = home / fingerprint
         reused = release.is_dir()
+        if reference and reused:
+            raise ValueError("referência exige construção nova")
         if not reused:
-            with tempfile.TemporaryDirectory(prefix=".install-", dir=home) as tmp:
+            with tempfile.TemporaryDirectory(prefix=".install-", dir="/tmp" if reference else home) as tmp:
                 stage = Path(tmp) / "release"
                 stage.mkdir()
                 for path in files:
@@ -246,7 +263,7 @@ def install(prefix, root):
                     '#!/bin/sh\nrelease=$(dirname -- "$(readlink -f -- "$0")")\n'
                     'exec /usr/bin/python3 -B "$release/cli.py" "$@"\n')
                 (stage / "run").chmod(0o755)
-                stage.rename(release)
+                publish(stage, prefix, release, reference)
         activate(home, fingerprint, launcher, target)
     return dict(version=VERSION, release=fingerprint, executable=str(launcher), reused=reused)
 
@@ -271,18 +288,23 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("check", "install", "uninstall", "bundle"))
+    parser.add_argument("action", choices=("check", "install", "uninstall", "bundle", "verify"))
     parser.add_argument("--prefix", type=Path, default=Path.home() / ".local")
     parser.add_argument("--compiler-source", type=Path)
     parser.add_argument("--bundle", type=Path)
+    parser.add_argument("--reference", type=Path, help="recibo externo de construção")
     args = parser.parse_args()
     try:
         if args.action == "install":
             if (args.compiler_source is None) == (args.bundle is None):
                 parser.error("install requer --compiler-source ou --bundle")
-            result = (install_bundle(args.prefix, args.bundle.resolve()) if args.bundle else
-                      install(args.prefix, args.compiler_source.resolve()))
+            result = (install_bundle(args.prefix, args.bundle.resolve(), args.reference) if args.bundle else
+                      install(args.prefix, args.compiler_source.resolve(), args.reference))
+        elif args.action == "verify":
+            result = integrity.check(args.prefix, args.reference)
         elif args.action == "bundle":
+            if args.reference:
+                integrity.check(args.prefix, args.reference)
             if args.bundle is None or args.compiler_source is None:
                 parser.error("bundle requer --bundle e --compiler-source")
             result = export_bundle(args.prefix, args.bundle.resolve(), args.compiler_source.resolve())

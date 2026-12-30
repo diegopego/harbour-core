@@ -19,6 +19,10 @@ from live import command, digest, milliseconds
 from transport import decode, require
 
 
+def projection(data):
+    return digest([data["proof"]["binding"], data["evidence"]["expression_origins"]])
+
+
 def compile_pair(folder, label, recipe, reference, body, overlay):
     """Run independent official and observed binaries with identical input mounts."""
     started = perf_counter()
@@ -52,7 +56,7 @@ def compile_pair(folder, label, recipe, reference, body, overlay):
     data = decode(payload, run, recipe, 0, preview=True)
     revisions = {d["path"]: d["sha256"] for d in data["dependencies"]}
     require(revisions.get(unit) == sha(body), label + " sem prova dos bytes compilados")
-    return data, dict(stage=label, run=run, input=sha(body), stream=sha(payload),
+    return data, dict(projection=projection(data), stage=label, run=run, input=sha(body), stream=sha(payload),
                       ms=milliseconds(started), **results[0])
 
 
@@ -291,6 +295,7 @@ def query(db, area, root, config, namespace, picked, args, native_id, answer, co
                 "recompilação independente ausente: " + stage)
         require({d["path"]: d["sha256"] for d in data["dependencies"]} == {**deps, unit: sha(content)},
                 "dependências divergentes")
+        require(receipt["projection"] == projection(data), "trilha ou vínculos divergentes após validação")
         runs.append(receipt)
         return data
 

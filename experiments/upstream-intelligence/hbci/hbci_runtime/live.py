@@ -228,6 +228,13 @@ def relation_digest(evidence, generation, profile, unit):
     return digest([generation, profile, unit, json.loads(canonical(facts))])
 
 
+def declaration_seal(db, generation, profile, unit, evidence):
+    rows = [tuple(row) for row in db.execute(
+        "SELECT * FROM declaration WHERE generation=? ORDER BY identity", (generation,))]
+    return digest([generation, profile, unit, rows, evidence["collection"],
+                   evidence["declared_types"], evidence["origin_graph"], evidence["transport"]])
+
+
 def import_run(area, ticket, before_commit=None):
     started = perf_counter()
     folder = area / "runs" / str(ticket)
@@ -300,6 +307,11 @@ def import_run(area, ticket, before_commit=None):
             db.executemany("INSERT INTO declaration VALUES(:generation,:identity,:file,:line,:column,"
                            ":start,:end,:name,:owner,:owner_id,:category,:initialization)",
                            (dict(row, generation=ticket) for row in declarations.values()))
+            db.execute("CREATE TABLE IF NOT EXISTS declaration_receipt ("
+                       "generation INTEGER PRIMARY KEY REFERENCES generation(id) ON DELETE CASCADE,"
+                       "seal TEXT NOT NULL)")
+            db.execute("INSERT INTO declaration_receipt VALUES(?,?)",
+                       (ticket, declaration_seal(db, ticket, profile, config["unit"], json.loads(canonical(evidence)))))
             db.executemany("INSERT INTO reference VALUES(:generation,:identity,:file,:line,:column,"
                            ":start,:end,:owner_id,:captures,:access,:events,:native_events)",
                            (dict(row, generation=ticket, events=canonical(row["events"]),
