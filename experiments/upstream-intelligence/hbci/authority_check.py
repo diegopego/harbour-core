@@ -29,6 +29,11 @@ def compare(expected, actual):
 
 
 def verify():
+    lock = str(LOCK.relative_to(ROOT))
+    if (git('diff', '--name-only', 'HEAD', '--', lock)
+            or git('diff', '--cached', '--name-only', 'HEAD', '--', lock)
+            or LOCK.read_bytes() != git('show', 'HEAD:' + lock)):
+        raise ValueError('authority-review.json sem commit')
     review = json.loads(LOCK.read_text())
     sha = review['revision']
     if (review['decision'] != 'authority-reviewed' or not review['scope'].strip()
@@ -37,6 +42,9 @@ def verify():
             or hashlib.sha256(DOC.read_bytes()).hexdigest() != review['inventory_sha256']):
         raise ValueError('revisão de autoridade ausente ou divergente')
     git('merge-base','--is-ancestor',sha,'HEAD')
+    if (git('rev-parse', 'HEAD^').decode().strip() != sha
+            or git('diff', '--name-only', sha, 'HEAD').decode().splitlines() != [lock]):
+        raise ValueError('commit exclusivo do recibo exigido após revisão')
     rules = json.loads((HISTORY/'rules.json').read_text())
     compare(json.loads((HISTORY/'freeze.json').read_text())['consumers'],
             {k: v['consumers'] for k,v in rules.items()})
@@ -44,6 +52,8 @@ def verify():
     changes = git('diff','--no-renames','--name-only','-z',sha,*paths)
     changes += git("diff","--cached","--no-renames","--name-only","-z",sha,*paths)
     changes += git('ls-files','-z','--others','--exclude-standard',*paths)
+    # Also cover ignored import paths, caches and the external policy.
+    changes += git('ls-files', '-z', '--others', '--', str(TOOL), str(TOOL.parent/'76-80-diagnostics'))
     if changes:
         raise ValueError('consumidor ou produtor sem revisão: '+repr(changes.decode().split('\0')[:-1]))
     runtime = TOOL/'hbci_runtime'

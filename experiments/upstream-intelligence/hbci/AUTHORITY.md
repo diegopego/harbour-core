@@ -1,4 +1,4 @@
-# Autoridade do HBCI · revisão S1
+# Autoridade do HBCI · revisão S2
 
 A implementação oficial 4b1fbdf964b8520ccd3a03d710512e50df682f53 decide
 a linguagem. O overlay privado observa decisões no mesmo processo. É
@@ -13,7 +13,7 @@ para conferir a árvore e `bash experiments/upstream-intelligence/hbci/regressio
 para a campanha. O teste operacional tests/regression.py executa a mesma
 guarda antes do oráculo histórico. A verificação abrange o checkout, o
 índice Git e arquivos novos não ignorados, exceto MAPA-HARBOUR e o próprio
-recibo de revisão. No runtime inclui também arquivos ignorados, exceto
+recibo de revisão. Em hbci e 76-80-diagnostics inclui também ignorados, inclusive
 caches Python. Para a instalação use o verificador externo de INSTALL.md.
 Resultados publicados, controles e oráculos ficam fora do runtime.
 
@@ -49,3 +49,23 @@ relativos ao laboratório s1-integrity ou ao ciclo citado.
 |I01, D02|Fatos e lacunas das consultas|cli, guard.py, call-client.prg, expression-client.prg, rename-client.prg e ../51-55-calls/client.prg. Transporte e validação sem inferência|review.sh e extra.py. Concordância não é oráculo independente. Conferir estado e cardinalidade|
 |S01–04, C01–02, V02|Sem autoridade geral para transferência, registro de classe ou alias|effects, value_flow, rename antigo e modelos de 60B/C retirados ou históricos. dispatch recebe relatos, fields e classes preservam lacunas|Falhas de catálogo, R2/cases.py e adoção. Nenhuma exceção após 80E. Trust, sessão incompleta e anotações históricas não certificam valores|
 |O01, I01|install.py, build.py, integrity.py e recibo externo|doctor e verify usam referência separada da versão ativa|installation.py. Retirar a alegação plena sem recibo ou diante de divergência. Não cobre adulteração coordenada|
+
+## Revisão S2 do produto
+
+Revistos consumidores e retiradas de 80A–E. I01, D02 e V01 afetam
+expression_origin.query, call_relations.describe, guard.publish e
+guard.usable. transport.decode exige owner, posição e categoria do evento
+formal e extremidades vivas em edge. O produtor expõe a posição no quadro,
+o token e o pai direto, sem ampliar fixed. CLI e call-client transportam.
+probe.py confronta formas válidas e cortes inclusive com checksum novo.
+Retirar a associação se faltar o testemunho. Este contrato não decide
+papéis da linguagem, execução, classe, valor ou seleção externa.
+
+Exigir árvore revista seguida de um commit exclusivo do recibo. Conferir
+HEAD e índice do recibo, inclusive texto de escopo. A revisão humana
+deve incluir o próprio verificador e o diff desde a última referência
+externa aceita. Executar o verificador de origem confiável antes de
+confiar no código alterado. Um invasor que substitui o ponto de entrada
+pode fazê-lo sempre sair zero. Comparar com SHA externo antes de executar.
+Arquivos ignorados no diretório do instalador ou da política também
+podem afetar importações. Usar -B e diretório de caches externo.
