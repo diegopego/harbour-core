@@ -1,0 +1,384 @@
+{
+  "base": {
+    "update_ms": 39.149,
+    "units": [
+      {
+        "unit": "$PROJECT/main.prg",
+        "result": "coletada",
+        "collect_ms": 1.258,
+        "import_ms": 7.131,
+        "decode_ms": 1.708,
+        "persist_ms": 4.962,
+        "counts": {
+          "declarations": 5,
+          "references": 4,
+          "scopes": 4,
+          "calls": 2,
+          "captures": 0,
+          "dependencies": 1,
+          "attempts": 0
+        },
+        "stream_bytes": 7970
+      }
+    ],
+    "calls": [
+      {
+        "id": "24a8d2316530:1:2b75ae801ea48b857d7c",
+        "module": 1,
+        "name": "MYFUNC",
+        "kind": "call",
+        "site": [
+          "$PROJECT/main.prg",
+          3,
+          15,
+          47,
+          53
+        ],
+        "owner": "24a8d2316530:1:s21",
+        "state": "local_compiler",
+        "target": "24a8d2316530:1:s58",
+        "conclusion": "local_compiler"
+      },
+      {
+        "id": "24a8d2316530:1:2664e9aeba1ab8b9c24c",
+        "module": 1,
+        "name": "MYFUNC1",
+        "kind": "call",
+        "site": [
+          "$PROJECT/main.prg",
+          8,
+          15,
+          124,
+          131
+        ],
+        "owner": "24a8d2316530:1:s58",
+        "state": "local_compiler",
+        "target": "24a8d2316530:1:s82",
+        "conclusion": "local_compiler"
+      }
+    ],
+    "origins": [
+      {
+        "bindings": [],
+        "decision": "symbol-selected",
+        "expanded": "MYFUNC",
+        "first_missing": "runtime",
+        "origin": 29,
+        "owner": "MAIN",
+        "owner_id": 21,
+        "retired": true,
+        "selections": [
+          {
+            "name": "MYFUNC",
+            "offset": 16,
+            "owner": 21,
+            "role": "C",
+            "symbol": 38
+          }
+        ],
+        "site": {
+          "column": 15,
+          "end": 53,
+          "file": "$PROJECT/main.prg",
+          "line": 3,
+          "name": "MYFUNC",
+          "start": 47
+        },
+        "steps": [
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "create",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "call",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-in",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-out",
+            "type": 20
+          }
+        ],
+        "token": 33,
+        "id": "24a8d2316530:1:e36",
+        "unit": "$PROJECT/main.prg",
+        "generation": 1,
+        "recipe": "1ee08e9e97f73d138d17acd4d872149dc5303542137d8223f61abb467353e94e",
+        "transport": 14,
+        "session": "2b8e60a84d11439a9c047ae4991b947c",
+        "execution": "not-observed"
+      },
+      {
+        "bindings": [],
+        "decision": "symbol-selected",
+        "expanded": "MYFUNC1",
+        "first_missing": "runtime",
+        "origin": 63,
+        "owner": "MYFUNC",
+        "owner_id": 58,
+        "retired": true,
+        "selections": [
+          {
+            "name": "MYFUNC1",
+            "offset": 9,
+            "owner": 58,
+            "role": "C",
+            "symbol": 72
+          }
+        ],
+        "site": {
+          "column": 15,
+          "end": 131,
+          "file": "$PROJECT/main.prg",
+          "line": 8,
+          "name": "MYFUNC1",
+          "start": 124
+        },
+        "steps": [
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "create",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "call",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-in",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-out",
+            "type": 20
+          }
+        ],
+        "token": 67,
+        "id": "24a8d2316530:1:e70",
+        "unit": "$PROJECT/main.prg",
+        "generation": 1,
+        "recipe": "1ee08e9e97f73d138d17acd4d872149dc5303542137d8223f61abb467353e94e",
+        "transport": 14,
+        "session": "2b8e60a84d11439a9c047ae4991b947c",
+        "execution": "not-observed"
+      }
+    ]
+  },
+  "current": {
+    "update_ms": 42.803,
+    "units": [
+      {
+        "unit": "$PROJECT/main.prg",
+        "result": "coletada",
+        "collect_ms": 1.177,
+        "import_ms": 7.099,
+        "decode_ms": 2.063,
+        "persist_ms": 4.64,
+        "counts": {
+          "declarations": 5,
+          "references": 4,
+          "scopes": 4,
+          "calls": 2,
+          "captures": 0,
+          "dependencies": 1,
+          "attempts": 0
+        },
+        "stream_bytes": 10269
+      }
+    ],
+    "calls": [
+      {
+        "id": "d2eb43707ffc:1:2b75ae801ea48b857d7c",
+        "module": 1,
+        "name": "MYFUNC",
+        "kind": "call",
+        "site": [
+          "$PROJECT/main.prg",
+          3,
+          15,
+          47,
+          53
+        ],
+        "owner": "d2eb43707ffc:1:s21",
+        "state": "local_compiler",
+        "target": "d2eb43707ffc:1:s78",
+        "conclusion": "local_compiler"
+      },
+      {
+        "id": "d2eb43707ffc:1:2664e9aeba1ab8b9c24c",
+        "module": 1,
+        "name": "MYFUNC1",
+        "kind": "call",
+        "site": [
+          "$PROJECT/main.prg",
+          8,
+          15,
+          124,
+          131
+        ],
+        "owner": "d2eb43707ffc:1:s78",
+        "state": "local_compiler",
+        "target": "d2eb43707ffc:1:s106",
+        "conclusion": "local_compiler"
+      }
+    ],
+    "origins": [
+      {
+        "bindings": [],
+        "decision": "symbol-selected",
+        "expanded": "MYFUNC",
+        "first_missing": "runtime",
+        "origin": 36,
+        "owner": "MAIN",
+        "owner_id": 21,
+        "retired": true,
+        "selections": [
+          {
+            "name": "MYFUNC",
+            "offset": 16,
+            "owner": 21,
+            "role": "C",
+            "symbol": 47
+          }
+        ],
+        "site": {
+          "column": 15,
+          "end": 53,
+          "file": "$PROJECT/main.prg",
+          "line": 3,
+          "name": "MYFUNC",
+          "start": 47
+        },
+        "steps": [
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "create",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "call",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-in",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-out",
+            "type": 20
+          }
+        ],
+        "token": 41,
+        "id": "d2eb43707ffc:1:e44",
+        "unit": "$PROJECT/main.prg",
+        "generation": 1,
+        "recipe": "6e1664c8e19c6534abc2dc1de17b88f597f5cbfa9328cf611ead02db05378c40",
+        "transport": 15,
+        "session": "683fc037732f40a59b7556b545909c6c",
+        "execution": "not-observed"
+      },
+      {
+        "bindings": [],
+        "decision": "symbol-selected",
+        "expanded": "MYFUNC1",
+        "first_missing": "runtime",
+        "origin": 84,
+        "owner": "MYFUNC",
+        "owner_id": 78,
+        "retired": true,
+        "selections": [
+          {
+            "name": "MYFUNC1",
+            "offset": 9,
+            "owner": 78,
+            "role": "C",
+            "symbol": 95
+          }
+        ],
+        "site": {
+          "column": 15,
+          "end": 131,
+          "file": "$PROJECT/main.prg",
+          "line": 8,
+          "name": "MYFUNC1",
+          "start": 124
+        },
+        "steps": [
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "create",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "call",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-in",
+            "type": 20
+          },
+          {
+            "description": "()",
+            "literal": null,
+            "peer": null,
+            "phase": "reduce-out",
+            "type": 20
+          }
+        ],
+        "token": 89,
+        "id": "d2eb43707ffc:1:e92",
+        "unit": "$PROJECT/main.prg",
+        "generation": 1,
+        "recipe": "6e1664c8e19c6534abc2dc1de17b88f597f5cbfa9328cf611ead02db05378c40",
+        "transport": 15,
+        "session": "683fc037732f40a59b7556b545909c6c",
+        "execution": "not-observed"
+      }
+    ]
+  }
+}

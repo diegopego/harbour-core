@@ -36,3 +36,9 @@ a unidade como nome ao catálogo, perdendo candidatos. Fixado o pacote
 semente 913702461, cliente, atualizações, supressões, mutações e quatro
 receitas executados no pacote final. A publicação usa somente os dados
 da repetição final. Limite de confiança descrito em PROOF.md.
+
+N4.5 · 41 prévias e 210 edições recompostas, mesmos hashes de candidatas
+e diffs. Três passagens sequenciais por ABI nos 25 alvos de N2C. N1,
+N2B, N2C, N3, autoridade, distribuição, reversão e adoção repetidos.
+O guia de CLI e cliente foi executado com sample.prg. As divergências
+históricas estão separadas em REPORT.md. Fim do escopo autorizado.

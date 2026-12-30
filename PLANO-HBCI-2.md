@@ -280,3 +280,9 @@ sem cobertura, inclusive perfis de múltiplas unidades. N4 e 91–95 suspensas.
 [Autorização](experiments/upstream-intelligence/native-call-relations/SPEC.md)
 restrita a relações nativas. Mantidos os bloqueios 12B/12C e as suspensões
 de N5, contratos e 91–95.
+
+[Resultado N4.5](experiments/upstream-intelligence/native-call-relations/REPORT.md)
+com ABI 15 e relações estruturais no recorte STATIC de uma unidade.
+Entre unidades permanecem candidatos. A proveniência de valores continua
+sem prova. Preservadas 41 prévias e 210 edições. N5, contratos e 91–95
+permanecem suspensos.

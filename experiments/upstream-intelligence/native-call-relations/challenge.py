@@ -128,6 +128,12 @@ for line, column, dest, ret in report["expected"]:
     assert row["arguments"][0]["formal"]["line"] == dest
 assert not cli("call-relations", "--at", file.name, "4", str(lines[3].index(g)+1))["rows"]
 assert at(file.name, 8, len(pad)+4)["execution"] == "not-observed"
+def pair():
+    rows = [at(file.name, n, col) for n in (5, 6)]
+    return [[r["provider"]["position"]["line"], len(r["arguments"]), len(r["returns"]),
+             len(r["consumers"])] for r in rows]
+
+
 original = at(file.name, 5, col)
 for change in ("argument", "body", "header", "recipe", "swap"):
     if change == "argument":
@@ -141,6 +147,7 @@ for change in ("argument", "body", "header", "recipe", "swap"):
     elif change == "recipe":
         cli("init", "--file", file.name, "--mode", "3", "--replace")
     else:
+        before_swap = pair()
         lines[4], lines[5] = lines[4].replace(f, g), lines[5].replace(g, f)
         write()
     old = original["id"]
@@ -155,6 +162,8 @@ for change in ("argument", "body", "header", "recipe", "swap"):
     report["changes"].append([change, old, original["id"], original["provider"]["name"],
                                original["returns"][0]["expression"]["expanded"], rejection])
 
+assert pair() == before_swap[::-1] and before_swap == [[13,1,1,1],[11,1,1,1]]
+report["swap"] = [before_swap, pair()]
 report["tamper"] = {}
 with sqlite3.connect(next(state.glob("*/index.sqlite"))) as db:
     gen = original["generation"]

@@ -1,0 +1,527 @@
+{
+  "base-51": {
+    "bindings": [],
+    "decision": "symbol-selected",
+    "expanded": "HB_BPEEK",
+    "first_missing": "runtime",
+    "origin": 390,
+    "owner": "__XSAVEGETCHAR",
+    "owner_id": 380,
+    "retired": true,
+    "selections": [
+      {
+        "name": "HB_BPEEK",
+        "offset": 23,
+        "owner": 380,
+        "role": "C",
+        "symbol": 427
+      }
+    ],
+    "site": {
+      "column": 12,
+      "end": 2292,
+      "file": "$CORE/src/rtl/savebuff.prg",
+      "line": 51,
+      "name": "HB_BPEEK",
+      "start": 2284
+    },
+    "steps": [
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "create",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "call",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-in",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-out",
+        "type": 20
+      }
+    ],
+    "token": 404,
+    "id": "e93550c44854:1:e409",
+    "unit": "$CORE/src/rtl/savebuff.prg",
+    "generation": 1,
+    "recipe": "cbf052036c49e946f7d3f238dd310dcfcafd9f5a1140b7c2d157f0149a2b0b03",
+    "transport": 14,
+    "session": "d9723e27c85e40b99d4212fb2ae5478b",
+    "execution": "not-observed"
+  },
+  "base-56": {
+    "bindings": [],
+    "decision": "symbol-selected",
+    "expanded": "HB_BPEEK",
+    "first_missing": "runtime",
+    "origin": 443,
+    "owner": "__XSAVEGETCOLOR",
+    "owner_id": 434,
+    "retired": true,
+    "selections": [
+      {
+        "name": "HB_BPEEK",
+        "offset": 20,
+        "owner": 434,
+        "role": "C",
+        "symbol": 427
+      }
+    ],
+    "site": {
+      "column": 7,
+      "end": 2543,
+      "file": "$CORE/src/rtl/savebuff.prg",
+      "line": 56,
+      "name": "HB_BPEEK",
+      "start": 2535
+    },
+    "steps": [
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "create",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "call",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-in",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-out",
+        "type": 20
+      }
+    ],
+    "token": 452,
+    "id": "e93550c44854:1:e457",
+    "unit": "$CORE/src/rtl/savebuff.prg",
+    "generation": 1,
+    "recipe": "cbf052036c49e946f7d3f238dd310dcfcafd9f5a1140b7c2d157f0149a2b0b03",
+    "transport": 14,
+    "session": "d9723e27c85e40b99d4212fb2ae5478b",
+    "execution": "not-observed"
+  },
+  "current-51": {
+    "bindings": [],
+    "decision": "symbol-selected",
+    "expanded": "HB_BPEEK",
+    "first_missing": {
+      "destination": "provider-selection",
+      "arguments": null,
+      "returns": "provider-selection",
+      "consumer": null,
+      "value": "data-dependence"
+    },
+    "origin": 505,
+    "owner": "__XSAVEGETCHAR",
+    "owner_id": 495,
+    "retired": true,
+    "selections": [
+      {
+        "name": "HB_BPEEK",
+        "offset": 23,
+        "owner": 495,
+        "role": "C",
+        "symbol": 578
+      }
+    ],
+    "site": {
+      "column": 12,
+      "end": 2292,
+      "file": "$CORE/src/rtl/savebuff.prg",
+      "line": 51,
+      "name": "HB_BPEEK",
+      "start": 2284
+    },
+    "steps": [
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "create",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "call",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-in",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-out",
+        "type": 20
+      }
+    ],
+    "token": 533,
+    "id": "35a53e9b18df:1:e544",
+    "unit": "$CORE/src/rtl/savebuff.prg",
+    "generation": 1,
+    "recipe": "d6577d07b0c0ca4370c21d6859ca2e37e2c6297d0c6309e5646cc7dddd20623d",
+    "transport": 15,
+    "session": "aac21c427642448380e257609d8a7bdf",
+    "execution": "not-observed",
+    "kind": "call",
+    "same_declaration_uses": [],
+    "inputs": [
+      {
+        "position": 1,
+        "role": "expression"
+      },
+      {
+        "position": 2,
+        "role": "expression"
+      }
+    ],
+    "provider": null,
+    "candidates": [],
+    "arguments": [
+      {
+        "position": 1,
+        "expression": {
+          "id": "35a53e9b18df:1:e535",
+          "site": {
+            "column": 22,
+            "end": 2305,
+            "file": "$CORE/src/rtl/savebuff.prg",
+            "line": 51,
+            "name": "CSAVESCREEN",
+            "start": 2294
+          },
+          "expanded": "CSAVESCREEN",
+          "owner": "35a53e9b18df:1:s495",
+          "origin": 506,
+          "decision": "bound",
+          "type_code": 28,
+          "bindings": [
+            {
+              "emitted": "R",
+              "owner": 495,
+              "role": "R",
+              "slot": 1,
+              "target": 497,
+              "declaration": {
+                "category": "PARAMETER",
+                "column": 26,
+                "end": 2213,
+                "file": "$CORE/src/rtl/savebuff.prg",
+                "identity": 497,
+                "initialization": null,
+                "line": 49,
+                "name": "CSAVESCREEN",
+                "owner": "__XSAVEGETCHAR",
+                "owner_id": 495,
+                "start": 2202,
+                "id": "35a53e9b18df:1:497",
+                "scope": "35a53e9b18df:1:s495"
+              }
+            }
+          ]
+        },
+        "formal": null,
+        "evidence": "parser-argument",
+        "push_confirmed": true,
+        "association": null,
+        "first_missing": "provider-selection"
+      },
+      {
+        "position": 2,
+        "expression": {
+          "id": "35a53e9b18df:1:e543",
+          "site": {
+            "column": 44,
+            "end": 2317,
+            "file": "$CORE/src/rtl/savebuff.prg",
+            "line": 51,
+            "name": "+",
+            "start": 2316
+          },
+          "expanded": "+",
+          "owner": "35a53e9b18df:1:s495",
+          "origin": 509,
+          "decision": "unobserved",
+          "type_code": 49,
+          "bindings": []
+        },
+        "formal": null,
+        "evidence": "parser-argument",
+        "push_confirmed": true,
+        "association": null,
+        "first_missing": "provider-selection"
+      }
+    ],
+    "returns": [],
+    "consumers": [
+      {
+        "role": "argument",
+        "position": 1,
+        "expression": {
+          "id": "35a53e9b18df:1:e545",
+          "site": {
+            "column": 7,
+            "end": 2282,
+            "file": "$CORE/src/rtl/savebuff.prg",
+            "line": 51,
+            "name": "CHR",
+            "start": 2279
+          },
+          "expanded": "CHR",
+          "owner": "35a53e9b18df:1:s495",
+          "origin": 504,
+          "decision": "symbol-selected",
+          "type_code": 20,
+          "bindings": []
+        },
+        "receivers": [],
+        "evidence": "frontend-child",
+        "first_missing": "data-dependence"
+      }
+    ],
+    "emissions": [
+      {
+        "arguments": [
+          {
+            "ordinal": 1,
+            "role": "expression",
+            "token": 534
+          },
+          {
+            "ordinal": 2,
+            "role": "expression",
+            "token": 539
+          }
+        ],
+        "count": 2,
+        "macro": false,
+        "use": "result"
+      }
+    ],
+    "product_selection": null,
+    "data_dependence": null,
+    "static_value": null,
+    "runtime_value": null
+  },
+  "current-56": {
+    "bindings": [],
+    "decision": "symbol-selected",
+    "expanded": "HB_BPEEK",
+    "first_missing": {
+      "destination": "provider-selection",
+      "arguments": null,
+      "returns": "provider-selection",
+      "consumer": "consumer-expression",
+      "value": "data-dependence"
+    },
+    "origin": 594,
+    "owner": "__XSAVEGETCOLOR",
+    "owner_id": 585,
+    "retired": true,
+    "selections": [
+      {
+        "name": "HB_BPEEK",
+        "offset": 20,
+        "owner": 585,
+        "role": "C",
+        "symbol": 578
+      }
+    ],
+    "site": {
+      "column": 7,
+      "end": 2543,
+      "file": "$CORE/src/rtl/savebuff.prg",
+      "line": 56,
+      "name": "HB_BPEEK",
+      "start": 2535
+    },
+    "steps": [
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "create",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "call",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-in",
+        "type": 20
+      },
+      {
+        "description": "()",
+        "literal": null,
+        "peer": null,
+        "phase": "reduce-out",
+        "type": 20
+      }
+    ],
+    "token": 612,
+    "id": "35a53e9b18df:1:e623",
+    "unit": "$CORE/src/rtl/savebuff.prg",
+    "generation": 1,
+    "recipe": "d6577d07b0c0ca4370c21d6859ca2e37e2c6297d0c6309e5646cc7dddd20623d",
+    "transport": 15,
+    "session": "aac21c427642448380e257609d8a7bdf",
+    "execution": "not-observed",
+    "kind": "call",
+    "same_declaration_uses": [],
+    "inputs": [
+      {
+        "position": 1,
+        "role": "expression"
+      },
+      {
+        "position": 2,
+        "role": "expression"
+      }
+    ],
+    "provider": null,
+    "candidates": [],
+    "arguments": [
+      {
+        "position": 1,
+        "expression": {
+          "id": "35a53e9b18df:1:e614",
+          "site": {
+            "column": 17,
+            "end": 2556,
+            "file": "$CORE/src/rtl/savebuff.prg",
+            "line": 56,
+            "name": "CSAVESCREEN",
+            "start": 2545
+          },
+          "expanded": "CSAVESCREEN",
+          "owner": "35a53e9b18df:1:s585",
+          "origin": 595,
+          "decision": "bound",
+          "type_code": 28,
+          "bindings": [
+            {
+              "emitted": "R",
+              "owner": 585,
+              "role": "R",
+              "slot": 1,
+              "target": 587,
+              "declaration": {
+                "category": "PARAMETER",
+                "column": 27,
+                "end": 2469,
+                "file": "$CORE/src/rtl/savebuff.prg",
+                "identity": 587,
+                "initialization": null,
+                "line": 54,
+                "name": "CSAVESCREEN",
+                "owner": "__XSAVEGETCOLOR",
+                "owner_id": 585,
+                "start": 2458,
+                "id": "35a53e9b18df:1:587",
+                "scope": "35a53e9b18df:1:s585"
+              }
+            }
+          ]
+        },
+        "formal": null,
+        "evidence": "parser-argument",
+        "push_confirmed": true,
+        "association": null,
+        "first_missing": "provider-selection"
+      },
+      {
+        "position": 2,
+        "expression": {
+          "id": "35a53e9b18df:1:e622",
+          "site": {
+            "column": 39,
+            "end": 2568,
+            "file": "$CORE/src/rtl/savebuff.prg",
+            "line": 56,
+            "name": "+",
+            "start": 2567
+          },
+          "expanded": "+",
+          "owner": "35a53e9b18df:1:s585",
+          "origin": 598,
+          "decision": "unobserved",
+          "type_code": 49,
+          "bindings": []
+        },
+        "formal": null,
+        "evidence": "parser-argument",
+        "push_confirmed": true,
+        "association": null,
+        "first_missing": "provider-selection"
+      }
+    ],
+    "returns": [],
+    "consumers": [],
+    "emissions": [
+      {
+        "arguments": [
+          {
+            "ordinal": 1,
+            "role": "expression",
+            "token": 613
+          },
+          {
+            "ordinal": 2,
+            "role": "expression",
+            "token": 618
+          }
+        ],
+        "count": 2,
+        "macro": false,
+        "use": "result"
+      }
+    ],
+    "product_selection": null,
+    "data_dependence": null,
+    "static_value": null,
+    "runtime_value": null
+  }
+}
