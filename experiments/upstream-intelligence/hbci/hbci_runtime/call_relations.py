@@ -75,7 +75,7 @@ def describe(db, namespace, snapshot, item, data, key):
     # Restrict the proof to the ordinary fixed frame. No rule for gaps,
     # expansion, excess, macros, references or transformed nodes.
     fixed = (provider and provider.get("visibility") == "static" and symbol.get("local")
-             and not symbol.get("deferred") and frame.get("positional_locals") and not frame["variadic"]
+             and symbol.get("table_owner") == target and not symbol.get("deferred") and frame.get("positional_locals") and not frame["variadic"]
              and emission and not emission["macro"] and emission["count"] == frame["formals"]
              == len(inputs) == len(actuals) == len(parsed) == len(pushed)
              and all(a["role"] == "expression" for a in actuals + inputs))
@@ -84,7 +84,7 @@ def describe(db, namespace, snapshot, item, data, key):
         pos, child = edge["position"], edge["child"]
         witness = dict(edge, role="push")
         same = (pushed.count(witness) == 1 and
-                any(a["ordinal"] == pos and a["token"] == nodes[str(child)]["token"] for a in actuals + inputs))
+                any(a["ordinal"] == pos and a["token"] == nodes[str(child)]["token"] for a in actuals))
         formal = declaration(formals[str(pos)]) if fixed and same and str(pos) in formals else None
         arguments.append(dict(position=pos, expression=node(child), formal=formal,
                               evidence="parser-argument", push_confirmed=same,
@@ -100,7 +100,8 @@ def describe(db, namespace, snapshot, item, data, key):
                  parents=[dict(role=e["role"], expression=node(e["parent"])) for e in edges
                           if e["child"] == int(k) and e["role"] != "push"])
             for k, row in nodes.items() if any(b["target"] in related for b in row["bindings"])]
-    return dict(kind="call", same_declaration_uses=uses, inputs=inputs, provider=provider, candidates=candidates, arguments=arguments, returns=returns,
+    return dict(kind="call", same_declaration_uses=uses, inputs=inputs, provider=provider,
+                candidates=candidates, arguments=arguments, returns=returns,
                 consumers=consumers, emissions=emissions, product_selection=None, data_dependence=None,
                 static_value=None, runtime_value=None,
                 first_missing=dict(destination=None if target else "provider-selection" if symbol else item["first_missing"],

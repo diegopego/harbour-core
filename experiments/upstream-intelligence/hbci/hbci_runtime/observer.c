@@ -813,7 +813,8 @@ void hbci_return( HB_COMP_DECL, PHB_EXPR expr, unsigned long site, unsigned long
 void hbci_formal( PHB_HFUNC function, PHB_HVAR var )
 {
    UP17_LINK * entry = find( declarations, var );
-   if( entry )
+   UP17_LINK * owner = find( owners, function );
+   if( entry && owner && owner->role == 'F' )
    {
       ++relations;
       up17_event( "formal\t%lu\t%lu\t%u", entry->parent, entry->id, ( unsigned ) function->wParamCount );
@@ -1200,8 +1201,16 @@ void up19_emit_symbol( PHB_HSYMBOL symbol, unsigned int slot )
       }
    }
    if( selected )
+   {
+      UP17_LINK * routine = find( owners, symbol->pFunc );
+      if( routine && routine->role == 'F' )
+      {
+         ++relations;
+         up17_event( "provider\t%lu\t%lu", selected->id, routine->id );
+      }
       up17_event( "table-slot\t%lu\t%u\t%d\t%d", selected->id, slot,
                   ( symbol->cScope & HB_FS_DEFERRED ) != 0, ( symbol->cScope & HB_FS_LOCAL ) != 0 );
+   }
 }
 
 static PHB_EXPR message_expr;

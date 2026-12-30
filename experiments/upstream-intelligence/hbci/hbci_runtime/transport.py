@@ -152,7 +152,7 @@ def decode(payload, run, recipe, status, *, preview=False):
 
     structural, edges, returns, formal_ids, dispatch = set(), [], [], {}, {}
     inputs = {}
-    relation_events = dict(input=3, structural=1, edge=6, formal=3, returned=4, dispatch=4)
+    relation_events = dict(provider=2, input=3, structural=1, edge=6, formal=3, returned=4, dispatch=4)
     widths.update(relation_events, relations=1)
     relation_seal = None
     current_call = None
@@ -379,6 +379,11 @@ def decode(payload, run, recipe, status, *, preview=False):
             require(owner in open_owners and child in live and expressions[child] == (owner, site)
                     and keyword in tokens, "retorno incompatível")
             returns.append(dict(owner=owner, child=child, keyword=keyword))
+        elif kind == "provider":
+            symbol, owner = map(int, fields)
+            require(symbol in symbols and not symbols[symbol]["closed"] and owner in open_owners
+                    and "table_owner" not in symbols[symbol], "provedor de tabela inválido")
+            symbols[symbol]["table_owner"] = owner
         elif kind == "input":
             parent, pos = map(int, fields[:2])
             group = inputs.setdefault(parent, [])
@@ -530,6 +535,8 @@ def decode(payload, run, recipe, status, *, preview=False):
                     (not target or (has_native and target in open_owners and
                      owners[target]["category"] in ("FUNCTION", "PROCEDURE"))),
                     "associação de símbolo incompatível")
+            if symbol.get("local"):
+                require(symbol.get("table_owner") == (target or None), "destino divergente na tabela")
             symbol.update(target=target or None, has_native=bool(has_native), closed=True)
         elif kind == "invoke":
             expression, symbol, frame = map(int, fields[:3])

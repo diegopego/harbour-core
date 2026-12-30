@@ -382,7 +382,7 @@ def query(area, root, view, config, args):
             import preview
             return preview.query(db, area, root, config, ns, picked, args, native_id, answer, context)
         if action in ("expression-origin", "call-relations"):
-            require(not args.identity or picked, "identidade de geração obsoleta")
+            require(action != "call-relations" or not args.identity or picked, "identidade de geração obsoleta")
             import expression_origin
             return expression_origin.query(db, root, ns, picked, args, native_id, answer)
         if action == "declared-type":
