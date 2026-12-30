@@ -1,6 +1,6 @@
 {
-  "revision": "0f575f2a8344c3a8a827de2814d844289324a372",
-  "inventory_sha256": "62c8b0d22d14eb88c2cead83f8e9075370df027a660aa47800f20e48f0d4812d",
+  "revision": "498678e22403d1d0a2dba586e5a6824bf46382da",
+  "inventory_sha256": "a0a6c10c924a244d06cb6da653d6d50deaa6d490790c311a5c657128b4d2ffc3",
   "decision": "authority-reviewed",
-  "scope": "S2.3. Revisão de I01, V01, D02, consumidores 80A–E, contrato aditivo, checkout e política. Sem promoção de evidência."
+  "scope": "S2.4. Conferência dos dois pontos de complex.c, fronteira do observador, retornos, V01, O01, I01, C01 e C02, regras 80A–E e ensaios externos. Sem autoridade nova de classe ou valor."
 }
