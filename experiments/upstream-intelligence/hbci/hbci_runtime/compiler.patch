@@ -1202,17 +1202,13 @@
           }
 --- a/include/hbexprb.c
 +++ b/include/hbexprb.c
-@@ -2220,2 +2220,5 @@
-          if( usCount )
-             HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
+@@ -2221,0 +2222,3 @@
 +#ifndef HB_MACRO_SUPPORT
 +         hbci_arguments_end( pSelf );
 +#endif
 --- a/include/hbexprb.c
 +++ b/include/hbexprb.c
-@@ -2277,2 +2277,5 @@
-          if( usCount )
-             HB_EXPR_USE( pSelf->value.asFunCall.pParms, HB_EA_PUSH_PCODE );
+@@ -2278,0 +2279,3 @@
 +#ifndef HB_MACRO_SUPPORT
 +         hbci_arguments_end( pSelf );
 +#endif
