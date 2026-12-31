@@ -1,6 +1,6 @@
 {
-  "revision": "35230953ec2ca003fed886cb5d6fa1811b155e6b",
-  "inventory_sha256": "2c9cfa795674e1d18868532d56b8949257779043fe22e76debb7de6cd5405dd0",
+  "revision": "5bb001989cd4765b9a3399f57353eee9d001083e",
+  "inventory_sha256": "ca95d26cb768dbc0dce60d6f76c11a2f8810da5b06049526a28f42ff0f718f89",
   "decision": "authority-reviewed",
-  "scope": "N5.1 mandato e oráculo externo revistos, consumidores S2 preservados."
+  "scope": "N5.3 revisão de produtores, consumidores, ABI 16, consulta e ferramentas, sem catálogo ou despacho."
 }
