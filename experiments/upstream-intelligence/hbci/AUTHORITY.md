@@ -303,3 +303,18 @@ Sem observar despacho, execução ou transferência. observe-link e o
 acesso ao contexto bridge estão bloqueados. Sem ampliar N01–03,
 S01–04, C01–02, V02, M01 ou D02. Pacotes e múltiplas definições
 ficam fora. Conferir desafios, documentação e verificador após SHA.
+
+## S3.4 · Revisão para campanha
+
+Diff desde o produto c60de451e96c9f3be2c8a35d7c6fc4bdd0d91b07
+e conferência contra 3ce0d3c752. Verificador e congelamentos 80A–E
+intactos. Revistos os 17 grupos e consumidores. O01, I01, D01, U01.
+Lançador entra no painel S3 com SPEC histórica ancorada. history.sh
+executa N7 em montagem privada, transition.sh testa o índice anterior.
+boundary.py e noise.sh perturbam saídas só em processos de laboratório.
+oracle.sh compara nm e objdump somente como contraprova externa.
+cuts.py suprime fatos e check.py altera cópias privadas e desafia
+a guarda por posição e ID. reserve.sh separa o HBX recusado da
+biblioteca criada. private, synthetic e current não entram no prefixo.
+Revisados projetos, auxiliares, fixtures e clientes sem execução dos
+produtos. Sem mudança de pacote após SHA. Mantidas todas as retiradas.

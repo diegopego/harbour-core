@@ -1,0 +1,9 @@
+{"cut": "protocol", "refusal": "Rejected"}
+{"cut": "C", "refusal": "Rejected"}
+{"cut": "job", "refusal": "Rejected"}
+{"cut": "command", "refusal": "FileNotFoundError"}
+{"cut": "dependencies", "refusal": "FileNotFoundError"}
+{"cut": "pointer", "decision": "unknown", "gap": "static-link-proof"}
+{"cut": "definition", "decision": "unknown", "gap": "static-link-proof"}
+{"cut": "consumer", "decision": "unknown", "gap": "external-relocation"}
+{"cut": "restore", "decision": "link-proven", "gap": "runtime-dispatch"}

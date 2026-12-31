@@ -1,0 +1,5 @@
+{"case": "hbtest", "client": 2, "guard_negative": 6, "body": 457, "build": "d137c82c4a38a65137addffeb4d464d6952f6bbda9b5516b99bda8bf8616118d", "slot": 5, "offset": 176, "address": 101424, "target": "rt_hvm.prg", "line": 52, "control": {"bytes": 2130536, "sha256": "7d121e795366161bb4a3f5c4c711714bfbfee034e1f41cbb3d5d9ade9274f91c"}}
+{"case": "physical-cuts", "rejected": 8, "restored": 8}
+{"case": "rekeyed", "rejected": 9, "restored": 9, "cross_ids": 2, "identical_elf": "dc85b79db340aec21b75dc85916c3c6d9f216967a1c457e8082d1343c6ba2b72"}
+{"case": "tests/multifnc/multifnc.hbp", "discovered": 3, "refusal": "receita: a\u00e7\u00e3o ou sintaxe fora do recorte seguro: $ROOT/tests/multifnc/multifnc.hbp:2"}
+{"case": "extras/httpsrv/uhttpd.hbp", "discovered": 9, "refusal": "receita: a\u00e7\u00e3o ou sintaxe fora do recorte seguro: $ROOT/extras/httpsrv/uhttpd.hbp:3"}
