@@ -269,3 +269,16 @@ I01 e U01. census.py localiza descritores, history.sh monta somente
 entradas divergentes, índice e HEAD históricos para executar as guardas
 originais em área privada. Sem autoridade positiva. N7 permaneceu
 inalterado. A guarda inicial da árvore em transição rejeitou as SPEC.
+
+## S3.2 · Fronteiras
+
+Revisão dos 17 grupos e consumidores 80A–E e do diff desde f7ae0a6d36.
+O01 e U01. hbmk-event.patch comunica vetores da chamada integrada
+em canal privado v1 e recusa busca HBC. coordinator.invoke distingue
+plano de execução. driver.py transporta argv, status, hashes antes e
+depois de objcopy e marcadores locais. elf64.py lê GElf em libelf.so.1,
+evidence.py exige comparação com controle original, depfiles, layout
+e duas relocações. native.layout recebe leitor explícito. Sem autorização
+para inferir seleção por nomes. Retirar no primeiro elo divergente.
+Revisadas receitas de original.sh. O linker de multifnc aceita conflito
+somente no controle externo. Ver decisões e recorte em s3-native-evidence.

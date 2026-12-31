@@ -84,14 +84,14 @@ def elf(obj, cwd, *, read_relocations=True):
     return symbols, relocations
 
 
-def layout(folder, flags):
+def layout(folder, flags, reader=elf):
     source = folder / "layout.c"
     source.write_text('#include <stddef.h>\n#include "hbvmpub.h"\n'
                       'const char stride[sizeof(HB_SYMB)];\n'
                       'const char field[offsetof(HB_SYMB, value.pFunPtr) + 1];\n')
     obj = folder / "layout.o"
     run(["gcc", *flags, "-c", source, "-o", obj], folder)
-    syms, _ = elf(obj, folder)
+    syms, _ = reader(obj, folder)
     sizes = {sym["name"]: sym["size"] for sym in syms.values()}
     return dict(stride=sizes["stride"], field=sizes["field"] - 1)
 

@@ -38,9 +38,9 @@ def valid_path(path):
     return not path.is_absolute() and ".." not in path.parts
 
 
-def reviewed(path, data):
+def reviewed(path, data, *, isolated=False):
     require(len(data) <= MAX_DESCRIPTOR, f"receita: descritor grande demais: {path}")
-    if sha(data) == REVIEWED.get(path.name):
+    if not isolated and sha(data) == REVIEWED.get(path.name):
         return
     require(not any(c < 32 and c not in (9, 10, 13) for c in data),
             f"receita: caractere de controle em {path}")
@@ -312,6 +312,9 @@ def replay(area, unit, options, config, plan):
     mode = modes[0] if modes else 0
     base = recipe(area, unit, includes, defines, mode, installation=LAB, cwd=cwd)
     ledger = {path: record["sha256"] for path, record in plan["files"].items()}
+    if "protocol" in config:
+        require(plan["origin"] == "hbmk2_event_v1", "plano histórico")
+        base["protocol"] = 1
     return base | dict(origin="hbmk2_replay", captured_options=options, defines=defines,
                        effective_config=[0, starts[0], 0], environment=ENV,
                        captured_recipe=digest([config, plan["tool"], ledger, options]))

@@ -1,0 +1,38 @@
+--- hbmk2.prg
++++ hbmk2.prg
+@@ -6207,6 +6207,11 @@
+                ListToArray( iif( Empty( GetEnv( "HB_USER_PRGFLAGS" ) ), "", " " + GetEnv( "HB_USER_PRGFLAGS" ) ) ), ;
+                hbmk[ _HBMK_aOPTPRG ] } )
+
++            IF ! Empty( GetEnv( "HBCI_EVENT" ) )
++               hb_MemoWrit( GetEnv( "HBCI_EVENT" ) + hb_ntos( aTO_DO:__enumIndex() ), ;
++                  hb_jsonEncode( { 1, aTO_DO, aCommand, l_aC_TO_DO, hbmk[ _HBMK_lDONTEXEC ] } ) )
++            ENDIF
++
+             IF hbmk[ _HBMK_lTRACE ]
+                IF ! hbmk[ _HBMK_lQuiet ]
+                   IF Len( aTO_DO:__enumBase() ) > 1
+@@ -10669,6 +10674,11 @@
+    LOCAL aFile
+    LOCAL tmp
+
++   IF ! Empty( GetEnv( "HBCI_EVENT" ) )
++      ErrorLevel( 96 )
++      __Quit()
++   ENDIF
++
+    hb_default( @nNesting, 1 )
+
+    lFound := .F.
+@@ -10795,6 +10805,11 @@
+    LOCAL nVersion
+    LOCAL cVersion
+
++   IF ! Empty( GetEnv( "HBCI_EVENT" ) )
++      ErrorLevel( 96 )
++      __Quit()
++   ENDIF
++
+    IF hbmk[ _HBMK_lInfo ]
+       _hbmk_OutStd( hbmk, hb_StrFormat( I_( "Processing: %1$s" ), cFileName ) )
+    ENDIF
