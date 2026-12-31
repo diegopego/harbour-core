@@ -1,0 +1,38 @@
+{
+  "three": {
+    "units": 3,
+    "plans": [
+      "8a77e1c53eb328bd36bbb711c59d8da3deb055a4d44ed9b19930cebadf17715b"
+    ],
+    "main": 1,
+    "middle": 1,
+    "executable": "fcc0ef88dc26b23067ef63ad457e1993ba811989be8c9ffff225c4b16f9074ce"
+  },
+  "homonyms": {
+    "units": 4,
+    "plans": [
+      "c28f5ad5ff5ee4d891a172b49d328dc6be20f1caf522381876489259dac7a55e"
+    ],
+    "main": 1,
+    "middle": 2,
+    "executable": null
+  },
+  "one": {
+    "units": 2,
+    "plans": [
+      "a0da8b6713cbe1722c1ae81f76d0c9cd7043ca06d9194d7d35f987f8163cf3e5"
+    ],
+    "main": 1,
+    "middle": 0,
+    "executable": "e6daec4dc8365bb0eec3cccbb10dceb794ede0e37c6e0619b38eb0cbcda76c9e"
+  },
+  "two": {
+    "units": 2,
+    "plans": [
+      "8e769734c6014026e5a55801610c896658b01a3997a3f330829f36a0825290e3"
+    ],
+    "main": 1,
+    "middle": 0,
+    "executable": "deafa3d64206f90085d207e8303ac9d376762033968558ecca3b400db169c005"
+  }
+}

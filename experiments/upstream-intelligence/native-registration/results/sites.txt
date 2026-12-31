@@ -1,0 +1,6 @@
+dirscan 57 13 AFILE VARREF A HB_DOSCAN 53 10 physical [2312, 2317]
+dirscan 91 16 AFILE VARREF A HB_DIRREMOVEALL 83 10 physical [3581, 3586]
+dirscan 121 16 AFILE VARREF A HB_FILEDELETE 115 23 physical [4680, 4685]
+menuto 305 13 AMENUITEM VARREF A HITTEST 303 10 physical [6903, 6912]
+menuto 310 17 AMENUITEM VARREF A HITTEST 303 10 physical [7108, 7117]
+i18n memcpy 1, no dispatch for reduced node, 3/3 children, identical products and streams

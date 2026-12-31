@@ -1,0 +1,6 @@
+debug skip control ok, rejected 2
+debug create control ok, rejected 2
+debug run control ok, rejected 4
+flip skip control ok, rejected 2
+flip create control ok, rejected 2
+flip run control ok, rejected 4

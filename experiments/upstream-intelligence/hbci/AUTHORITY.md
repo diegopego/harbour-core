@@ -140,3 +140,17 @@ namespace sem rede. Sem relatório de sessão importado. regression.sh
 aponta para reproduce.sh, que preserva os oráculos S2 e o congelamento
 histórico. O negativo de ABI futura usa 17 no executor temporário.
 Nenhuma mudança no pacote congelado ou retirada de controle.
+
+## Fechamento N5
+
+Revistos o diff desde a base externa f301eedfa1, os 17 grupos e
+consumidores de 80A–E e a campanha de 95e7eaf754. Produto exclusivo
+5bb001989cd4765b9a3399f57353eee9d001083e. O01 e I01, s2guard.sh
+mede compatibilidade de versões, session_controls.py verifica a ordem
+de transcrições contra a fixture controlada e o hash local. Ambos
+são controles externos sem autoridade sobre a linguagem. C01, C02,
+D01 e U01, manter as retiradas. O ELF confirma a referência local
+somente na receita examinada. Nenhuma associação por nome ou sessão
+importada. Relatório, prompt e resultados não entram na instalação.
+Conferir [evidências e falhas](../native-registration/REPORT.md) e
+a [consulta](REGISTRATION.md). Sem aprovação global.

@@ -308,3 +308,14 @@ correspondente e referência de produtor confiável. Preservar a regressão
 estrita e o ensaio separado por sítio. A investigação de classes requer
 decisão própria. N5, contratos 91–95, edição, seleção de produto, fluxo e
 certificação de despacho continuam suspensos.
+
+## Quinta entrega nativa · N5.1–N5.5
+
+Diego autorizou [N5](experiments/upstream-intelligence/native-registration/SPEC.md)
+sobre f301eedfa1e9a96dac0bcee823cdf9fb0da31b04. O
+[relatório](experiments/upstream-intelligence/native-registration/REPORT.md)
+e a [consulta instalada](experiments/upstream-intelligence/hbci/REGISTRATION.md)
+documentam a ABI 16. Entrega parcial de navegação da construção à
+referência e ao alvo local. Não certificar instalação ou despacho no
+Core. Adoção 11/12 e três falhas estritas. Preservar retiradas, edição
+suspensa e limites de autoridade. Sem autorização para N6 ou 91–95.

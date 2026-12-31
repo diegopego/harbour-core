@@ -1,0 +1,5 @@
+src/rtl/teditor.prg 444 32 TABCOUNT ['NTABWIDTH', 'NCOL'] [] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': 'consumer-expression', 'value': 'data-dependence'} 1
+missing expected right
+src/rtl/teditor.prg 482 45 TABCOUNT ['NTABWIDTH', 'NCOL'] ['argument'] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': None, 'value': 'data-dependence'} 0
+src/rtl/teditor.prg 444 32 TABCOUNT ['NTABWIDTH', 'NCOL'] ['right'] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': None, 'value': 'data-dependence'} 0
+src/rtl/teditor.prg 482 45 TABCOUNT ['NTABWIDTH', 'NCOL'] ['argument'] [758] {'destination': None, 'arguments': None, 'push': None, 'formal': None, 'receiver': None, 'execution': 'not-observed', 'returns': None, 'consumer': None, 'value': 'data-dependence'} 0

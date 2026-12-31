@@ -1,0 +1,219 @@
+{
+  "w1": {
+    "snapshot": 1,
+    "counts": {
+      "send": 1,
+      "declaration": 0
+    },
+    "recipe": "bc3bbdd361dd29303cde30cf97aa736e30d9ced7efc529bd0f3da9e95ac6a27c",
+    "collection": "2e493b6faf7c4ce394ae8f1641e8d6b2",
+    "products": {
+      "tgetlist.c": {
+        "bytes": 173972,
+        "sha256": "d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218"
+      },
+      "tgetlist.ppo": {
+        "bytes": 39059,
+        "sha256": "1ac345798dd0b9d3708f571521b5b0431673eac8b3c9faff92dda778b59d8c4e"
+      },
+      "tgetlist.ppt": {
+        "bytes": 196960,
+        "sha256": "1cb5549c4b77474b4651defbaa3e47d11f0243b37e925c8c6f3456899f15145f"
+      }
+    },
+    "declarations": [],
+    "send": "02c678d87231:1:e7071",
+    "selector": "ADDMETHOD",
+    "receiver": {
+      "id": "02c678d87231:1:e7069",
+      "expanded": "OCLASS",
+      "origin": 6949,
+      "site": null,
+      "decision": "bound",
+      "bindings": [
+        {
+          "emitted": "R",
+          "owner": 4901,
+          "role": "R",
+          "slot": 2,
+          "target": 4907
+        }
+      ]
+    },
+    "owner": "HBGETLIST",
+    "literal": "GetReadVar",
+    "reference": {
+      "id": "02c678d87231:1:e7073",
+      "expanded": "HBGETLIST_GETREADVAR",
+      "origin": 6999,
+      "site": null,
+      "decision": "symbol-selected",
+      "bindings": []
+    },
+    "selection": {
+      "name": "HBGETLIST_GETREADVAR",
+      "offset": 453,
+      "owner": 4901,
+      "role": "F",
+      "symbol": 7094
+    },
+    "symbol": {
+      "closed": true,
+      "deferred": false,
+      "has_native": true,
+      "local": true,
+      "name": "HBGETLIST_GETREADVAR",
+      "slot": 15,
+      "table_owner": 17406,
+      "target": 17406
+    },
+    "provider": {
+      "category": "FUNCTION",
+      "identity": 17406,
+      "name": "HBGETLIST_GETREADVAR",
+      "parent": null,
+      "position": null,
+      "static": true,
+      "visibility": "static",
+      "id": "02c678d87231:1:s17406",
+      "origin": 17404
+    },
+    "provider_sources": [
+      [
+        755,
+        1
+      ],
+      [
+        89,
+        4
+      ],
+      [
+        89,
+        11
+      ],
+      [
+        71,
+        1
+      ],
+      [
+        71,
+        14
+      ]
+    ],
+    "first_missing": "receiver-class",
+    "installation": null,
+    "dispatch": null
+  },
+  "w3": {
+    "snapshot": 1,
+    "counts": {
+      "send": 1,
+      "declaration": 1
+    },
+    "recipe": "cc765e0a08c3504cd22bef485ca256c64f737105ce902fe09fb7a3ad3bdffbfb",
+    "collection": "c8f1b220a7874cb2950a125bcaef4ec5",
+    "products": {
+      "tgetlist.c": {
+        "bytes": 173972,
+        "sha256": "d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218"
+      },
+      "tgetlist.ppo": {
+        "bytes": 39052,
+        "sha256": "4dd9a25b29c717af1d362acaee074f622dae4cd72a59bf64cc7a375bd5f8d517"
+      },
+      "tgetlist.ppt": {
+        "bytes": 187609,
+        "sha256": "b634f97bdac3eeac3658e1c6a09112046ac8f9ed6808dad89d155174a67e9d61"
+      }
+    },
+    "declarations": [
+      {
+        "selector": "GETREADVAR",
+        "declaring_class": "HBGETLIST",
+        "id": "761314586e63:1:m6754",
+        "first_missing": "registration-link"
+      }
+    ],
+    "send": "761314586e63:1:e6790",
+    "selector": "ADDMETHOD",
+    "receiver": {
+      "id": "761314586e63:1:e6788",
+      "expanded": "OCLASS",
+      "origin": 6708,
+      "site": null,
+      "decision": "bound",
+      "bindings": [
+        {
+          "emitted": "R",
+          "owner": 4900,
+          "role": "R",
+          "slot": 2,
+          "target": 4906
+        }
+      ]
+    },
+    "owner": "HBGETLIST",
+    "literal": "GetReadVar",
+    "reference": {
+      "id": "761314586e63:1:e6792",
+      "expanded": "HBGETLIST_GETREADVAR",
+      "origin": 6753,
+      "site": null,
+      "decision": "symbol-selected",
+      "bindings": []
+    },
+    "selection": {
+      "name": "HBGETLIST_GETREADVAR",
+      "offset": 453,
+      "owner": 4900,
+      "role": "F",
+      "symbol": 6813
+    },
+    "symbol": {
+      "closed": true,
+      "deferred": false,
+      "has_native": true,
+      "local": true,
+      "name": "HBGETLIST_GETREADVAR",
+      "slot": 15,
+      "table_owner": 16397,
+      "target": 16397
+    },
+    "provider": {
+      "category": "FUNCTION",
+      "identity": 16397,
+      "name": "HBGETLIST_GETREADVAR",
+      "parent": null,
+      "position": null,
+      "static": true,
+      "visibility": "static",
+      "id": "761314586e63:1:s16397",
+      "origin": 16395
+    },
+    "provider_sources": [
+      [
+        755,
+        1
+      ],
+      [
+        89,
+        4
+      ],
+      [
+        89,
+        11
+      ],
+      [
+        71,
+        1
+      ],
+      [
+        71,
+        14
+      ]
+    ],
+    "first_missing": "receiver-class",
+    "installation": null,
+    "dispatch": null
+  }
+}

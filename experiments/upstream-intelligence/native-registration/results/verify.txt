@@ -1,0 +1,8 @@
+member runtime-installation {'send': 1, 'declaration': 0}
+send declaration preserved
+match runtime-installation {'send': 0, 'declaration': 1}
+literal runtime-installation {'send': 1, 'declaration': 1}
+receiver runtime-installation {'send': 1, 'declaration': 1}
+child reference-expression {'send': 1, 'declaration': 1}
+provider local-provider {'send': 1, 'declaration': 1}
+selection reference-selection {'send': 1, 'declaration': 1}

@@ -1,0 +1,31 @@
+src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl False
+src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl False
+src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl False
+w1 detail_ms 245.27 d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218
+src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl True
+src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl True
+src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl True
+w3 detail_ms 228.8 d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218
+control.prg 16 PEBBLE Mark OCHRE 24 decl False
+control.prg 21 MIST Mark INDIGO 26 decl False
+control.prg 14 PEBBLE Mark INDIGO 26 decl False
+control.prg 21 MIST Mark INDIGO 26 decl False
+control.prg 16 PEBBLE Mark OCHRE 24 decl True
+control.prg 21 MIST Mark INDIGO 26 decl True
+control.prg 14 PEBBLE Mark INDIGO 26 decl True
+control.prg 21 MIST Mark INDIGO 26 decl True
+delta.prg 7 FERN Tilt RIVET 15 decl True
+delta.prg 11 WILLOW Tilt ELM 13 decl True
+delta.prg 7 FERN Tilt ELM 13 decl True
+delta.prg 11 WILLOW Tilt RIVET 15 decl True
+rejected mixed delta collection
+rejected mixed delta expression_origins
+rejected mixed delta origin_graph
+ridge.prg 12 LINEN Glide FLAX 20 decl True
+ridge.prg 16 AMBER Glide PEARL 18 decl True
+ridge.prg 12 LINEN Glide PEARL 18 decl True
+ridge.prg 16 AMBER Glide FLAX 20 decl True
+rejected mixed ridge collection
+rejected mixed ridge expression_origins
+rejected mixed ridge origin_graph
+challenge complete

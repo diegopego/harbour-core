@@ -1,0 +1,5 @@
+193 classes 0 authority.class_registration
+139 messages 1 [(None, [])]
+default ['12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+declarations ['12C member HBGETLIST GETREADVAR 89', '12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+adoption 11 12 Onde o método GetReadVar é registrado?

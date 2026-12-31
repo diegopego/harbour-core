@@ -1,0 +1,9 @@
+2-18 365 single omissions rejected, accepted after recomputation 208
+3-4 255 single omissions rejected, accepted after recomputation 125
+4-11 259 single omissions rejected, accepted after recomputation 112
+4-17 278 single omissions rejected, accepted after recomputation 131
+4-34 278 single omissions rejected, accepted after recomputation 131
+8-11 265 single omissions rejected, accepted after recomputation 126
+10-11 443 single omissions rejected, accepted after recomputation 250
+S1 pages rejected 7, malformed/non-pages 6
+coordinated swap of both declarations and native slots with new checksum ACCEPTED

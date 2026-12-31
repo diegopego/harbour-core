@@ -1,0 +1,1 @@
+decoy receiver-class external local-provider standalone 0

@@ -1,0 +1,246 @@
+{
+  "n1": {
+    "abi10": {
+      "update_ms": 219.397,
+      "compile_collect_ms": 5.554,
+      "symbols_ms": 108.629,
+      "stream_bytes": 8504
+    },
+    "abi11": {
+      "update_ms": 241.495,
+      "compile_collect_ms": 2.542,
+      "symbols_ms": 125.79,
+      "stream_bytes": 10511
+    },
+    "baseline_cli": "unknown command in ABI 10; prior installation still queries its own index",
+    "w1": 8,
+    "w3": 8,
+    "declared_type_ms": 116.027,
+    "seed": 2756331,
+    "client": "ok",
+    "hbp": "ok",
+    "core": "ok",
+    "conflict": "ok",
+    "changes": "tipo, ausência, dono, posições, CH, receita, perfil"
+  },
+  "control": {
+    "official-1": {
+      "wall_ms": 4.959,
+      "compile_ms": 3.74,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "off-1": {
+      "wall_ms": 3.126,
+      "compile_ms": 2.874,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "on-1": {
+      "wall_ms": 2.525,
+      "compile_ms": 2.372,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "official-3": {
+      "wall_ms": 4.295,
+      "compile_ms": 4.131,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "off-3": {
+      "wall_ms": 3.683,
+      "compile_ms": 3.462,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "on-3": {
+      "wall_ms": 2.11,
+      "compile_ms": 1.88,
+      "products": {
+        "fresh.c": "b93df8b20671c39743662e8e954e4d77fda87341235df9aca982a07cf7fe261a",
+        "fresh.ppo": "6e95aa3cbd22f59a55d31d31daf34dcafdfc0b6dfaffd640b2ec819e5e8a26f0",
+        "fresh.ppt": "efd089421ecabd31af48450c3280f32fe16544ee87a6caf04f44a5a36544d47c"
+      },
+      "status": 0
+    },
+    "wrong_identity": "identidade da declaração de tipo incompatível",
+    "wrong_abi": "versão, início ou execução incompatível",
+    "omitted_event": "unknown",
+    "official-invalid": {
+      "wall_ms": 1.827,
+      "compile_ms": 1.673,
+      "products": {
+        "fresh.ppo": "c3082892cddc1be9156d070117c9e883cf3f12529e2c1a73cea532dbd8df6c2b",
+        "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 1
+    },
+    "off-invalid": {
+      "wall_ms": 3.448,
+      "compile_ms": 3.27,
+      "products": {
+        "fresh.ppo": "c3082892cddc1be9156d070117c9e883cf3f12529e2c1a73cea532dbd8df6c2b",
+        "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 1
+    },
+    "on-invalid": {
+      "wall_ms": 3.614,
+      "compile_ms": 3.378,
+      "products": {
+        "fresh.ppo": "c3082892cddc1be9156d070117c9e883cf3f12529e2c1a73cea532dbd8df6c2b",
+        "fresh.ppt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "status": 1
+    },
+    "suppressed_native_event": "unknown in clean installed index"
+  },
+  "rollback": {
+    "releases": [
+      "c814610935d0db56fc8a9766",
+      "1cb07a3dc200562c58752a4b",
+      "c814610935d0db56fc8a9766"
+    ],
+    "stale": true,
+    "restored": true
+  },
+  "authority": {
+    "original": 40,
+    "shifted": 41,
+    "rejected": [
+      "incomplete enum",
+      "base",
+      "observer_abi",
+      "constants",
+      "authority_sha256",
+      "truncation"
+    ],
+    "missing": "coverage.instrumentation",
+    "old_modules_present": false
+  },
+  "historical_freeze": [
+    "rejected new rule",
+    "rejected changed implementation",
+    "rejected new consumer",
+    "rejected removed rule",
+    "rejected tampered inventory",
+    "rejected expired exception",
+    "rejected post-deadline operational use"
+  ],
+  "n2b": [
+    "V98969508",
+    "ActivateSomething",
+    "X\nY",
+    "X/**/",
+    "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+    "loss",
+    "disabled",
+    "binding",
+    "coverage",
+    "no_candidate",
+    "no_candidate_receipt",
+    "swap",
+    "owner",
+    "dependency",
+    "input",
+    "profile",
+    "discard_loss",
+    "folded",
+    "macro",
+    "capture",
+    "stale_id"
+  ],
+  "n2c": [
+    "old_parameter",
+    "old_local",
+    "origin",
+    "activation",
+    "collision",
+    "suppressed",
+    "swapped",
+    "same_output",
+    "transitive",
+    "indirect",
+    "unknown",
+    "stringized",
+    "related",
+    "activated_use"
+  ],
+  "n3": "IIf descartado antes do vínculo",
+  "historical": [
+    "test_operational.py:193",
+    "runtime_link.py:139",
+    "real-gc0 [(57, 13, 'AFILE', 'A'), (91, 16, 'AFILE', 'A'), (121, 16, 'AFILE', 'A')] []",
+    "menuto-reservado [(305, 13, 'AMENUITEM', 'A'), (310, 17, 'AMENUITEM', 'A')] [(310, 17, 'AMENUITEM', 'U')]"
+  ],
+  "parity": {
+    "real-gc0": 0,
+    "fixture-gc0": 0,
+    "fixture-gc3": 0,
+    "fixture-define-gc3": 0,
+    "fixture-invalida": 1,
+    "reservado-gc0": 0,
+    "identity-gc0": 0,
+    "identity-gc3": 0,
+    "limites-gc0": 0,
+    "limites-gc3": 0,
+    "troca-parametro": 0,
+    "troca-local": 0,
+    "intramodulo-gc0": 0,
+    "intramodulo-gc3": 0,
+    "outer-param": 1,
+    "introspect": 0,
+    "lexical-gap": 0,
+    "menuto-reservado": 0
+  },
+  "scale": {
+    "m19": 62,
+    "rtl": 74,
+    "core": 112
+  },
+  "vm": {
+    "loss": "VM: lacuna, duplicação ou reordenação",
+    "duplicate": "VM: lacuna, duplicação ou reordenação",
+    "reorder": "VM: lacuna, duplicação ou reordenação",
+    "mixed_session": "VM: sessão ou artefato divergente",
+    "missing_end": "VM: sessão incompleta"
+  },
+  "adoption": [
+    "Onde o método GetReadVar é registrado?"
+  ],
+  "batch": {
+    "discovered": 301,
+    "eligible": 226,
+    "selected": 226,
+    "attempted": 226,
+    "accepted": 226,
+    "refused": 0,
+    "excluded": 75,
+    "reused": 0,
+    "ch_physical": 91,
+    "ch_participations": 257
+  },
+  "projects": 74,
+  "repeatable": true
+}

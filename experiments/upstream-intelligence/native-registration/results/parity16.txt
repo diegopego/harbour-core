@@ -1,0 +1,4 @@
+tgetlist.prg 1 ms [27.665, 32.507, 51.447] bytes 2132896 rejected 5
+tgetlist.prg 3 ms [24.872, 25.344, 41.786] bytes 2082341 rejected 6
+control.prg 1 ms [6.195, 4.495, 10.8] bytes 282466 rejected 5
+control.prg 3 ms [7.029, 6.145, 8.33] bytes 282431 rejected 6
