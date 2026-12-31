@@ -261,3 +261,11 @@ de criação. A macro de expanded retira a coordenada sem retirar o link.
 Os HBP mistos ou recusados ficam fora. Mantidos o verificador, testes
 históricos, política e retiradas S01–04, C01–02 e V02. Sem promoção
 de execução ou valores. Ver [limites](../native-single-build/REPORT.md).
+
+## S3.1
+
+Conferidos os 17 grupos e consumidores de 80A–E desde 3ce0d3c752.
+I01 e U01. census.py localiza descritores, history.sh monta somente
+entradas divergentes, índice e HEAD históricos para executar as guardas
+originais em área privada. Sem autoridade positiva. N7 permaneceu
+inalterado. A guarda inicial da árvore em transição rejeitou as SPEC.
