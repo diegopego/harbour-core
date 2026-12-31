@@ -160,3 +160,19 @@ a [consulta](REGISTRATION.md). Sem aprovação global.
 Revisão desde 1ebe3f2592, 17 grupos e consumidores 80A–E.
 Mandato, casos e controles externos. O01, D01, U01, sem mudança
 instalada. Não estender layout, classes ou regras de resolução.
+
+## N6.3 · Produto
+
+Revistos diff desde a base e os consumidores dos 17 grupos 80A–E.
+O01, V01 e D01. product.query consome expression_origin e describe,
+mesma seleção C por identidade na geração, sem tocar o contrato 2 ou
+usar candidatos para escolher. F permanece sem invocação. I01, CLI,
+product-client e instalador 0.16.1, mesma ABI 16. U01 no mesmo layout
+Linux x86-64 medido por native.layout, table, elf e link_claim. A nova
+coleta confronta o objeto efetivo, C pré-processado, mapa, diagnóstico
+e ELF final. O hbmk2 confiado decide a receita, GCC e GNU ld decidem
+artefatos. Sem promessa de paridade em outro alvo. Recibo no índice
+com origem distinta e geração do consumidor no payload. queries impede
+uso como replay. Retirar a escolha se faltar geração, recibo, entrada ou
+definição estática. Testar ordens, cortes, referência e cliente após SHA.
+Nenhuma mudança nas retiradas C01–02, S01–04 ou na política.

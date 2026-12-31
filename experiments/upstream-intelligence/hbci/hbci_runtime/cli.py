@@ -21,6 +21,7 @@ from transport import READABLE_ABIS, require
 from workspace import choose, discover, identify, init, lock, prepare, read, release
 
 HELP = {
+    "product-provider": "Consultar seleção no link final por --build e --at ou --id",
     "registration": "Inspecionar envios, referências e declarações por origem, sem executar",
     "call-relations": "Consultar argumentos, formais, retornos e consumidores",
     "expression-origin": "Seguir expressão por posição física ou identidade",
@@ -130,7 +131,7 @@ def parser():
         command.add_argument("--build", help="contexto de link observado neste snapshot")
         if action not in ("call-graph", "value-flow", "effects", "dispatch"):
             command.add_argument("--kind", choices=("call", "function_ref"), help="papel da ocorrência de função")
-        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "call-relations", "registration", "rename-preview"):
+        if action in ("definition", "references", "path", "rename", "declared-type", "expression-origin", "call-relations", "registration", "product-provider", "rename-preview"):
             command.add_argument("--at", nargs=3, metavar=("ARQUIVO", "LINHA", "COLUNA"),
                                  help="posição física em bytes, com base 1")
         else:
@@ -181,6 +182,8 @@ def parser():
                          help="habilitar execução explícita das fixtures originais em área privada")
     runtime.add_argument("--trace-vm", action="store_true",
                          help="instrumentar o ponto de seleção de mensagens na VM privada da fixture")
+    product = actions.add_parser("build-product", help="Construir HBP confiável e revisado sem executar")
+    product.add_argument("--unit", required=True, help="PRG consumidor")
     observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")
     observe.add_argument("--unit", required=True, help="PRG indexado")
     observe.add_argument("--archive", nargs="+", action="append", default=[], metavar="C",
@@ -412,7 +415,7 @@ def run(args):
     if action == "init":
         args.profile = args.profile or "default"
         return init(area, root, args)
-    writing = action in ("index", "update", "observe-link", "prune", "rebuild")
+    writing = action in ("index", "update", "build-product", "observe-link", "prune", "rebuild")
     with lock(area, writing):
         data = read(area, root)
         if action == "prune":
@@ -422,6 +425,9 @@ def run(args):
             return update(area, root, view, config, args.details)
         if action == "rebuild":
             return rebuild(area, root, view, config)
+        if action == "build-product":
+            import product
+            return product.collect(area, root, view, config, args.unit)
         if action == "observe-link":
             from bridge import investigate
             from workspace import contained
@@ -483,6 +489,10 @@ def run(args):
             require(bool(args.at) != bool(args.identity) and not
                     (args.name or args.kind or args.build or args.snapshot or args.offset),
                     "use --at arquivo linha coluna ou --id do índice atual")
+        if action == "product-provider":
+            require(args.build and bool(args.at) != bool(args.identity) and not
+                    (args.name or args.kind or args.snapshot or args.offset or args.recipe or args.unit),
+                    "use --build SHA com --at arquivo linha coluna ou --id")
         if action == "audit":
             require(args.unit and args.name
                     and not (args.identity or args.recipe or args.build or args.kind or args.offset or args.snapshot
@@ -520,6 +530,8 @@ def main():
     try:
         args = parser().parse_args()
         result = run(args)
+        if args.action == "product-provider":
+            result.update(schema="hbci.product-provider", version=1)
         if args.action == "registration":
             result.update(schema="hbci.registration", version=1)
         if args.action == "call-graph":

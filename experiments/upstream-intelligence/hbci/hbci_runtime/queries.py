@@ -321,6 +321,13 @@ def context_for_build(db, area, snapshot, identity, history):
                         (identity, snapshot)).fetchone()
     require(record, "contexto nativo ausente no snapshot")
     payload = json.loads(record["payload"])
+    if record["generation"] is None:
+        from product import ORIGIN
+        inputs = json.loads(record["inputs"])
+        require(payload["origin"] == ORIGIN and identity == digest([snapshot, "native", None, payload, inputs]),
+                "recibo final divergente")
+        return dict(id=identity, generation=None, payload=payload, state="historical_capture",
+                    changed=project.changed_inputs(inputs))
     changed = [] if history else project.changed_inputs(json.loads(record["inputs"])) or replay_changes(area, payload)
     state = "histórico" if history else "desatualizado" if changed else "atual"
     return dict(id=identity, generation=record["generation"], payload=payload, state=state, changed=changed)
@@ -381,6 +388,9 @@ def query(area, root, view, config, args):
         if action == "rename-preview":
             import preview
             return preview.query(db, area, root, config, ns, picked, args, native_id, answer, context)
+        if action == "product-provider":
+            import product
+            return product.query(db, root, ns, picked, args, native_id, answer)
         if action == "registration":
             import registration
             require(not args.identity or picked, "identidade de geração obsoleta")
@@ -408,6 +418,7 @@ def query(area, root, view, config, args):
         args.build_context = context_for_build(db, area, snapshot, args.build, history) if args.build else None
         if args.build_context:
             build = args.build_context
+            require(build["generation"] is not None, "use product-provider com esta construção")
             answer["build"] = {key: build[key] for key in ("id", "state", "changed")}
         if action == "audit":
             from audit import collect

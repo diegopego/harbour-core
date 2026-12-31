@@ -34,7 +34,7 @@ def query(db, root, namespace, members, args, native_id, answer):
             item = dict(row, id=project.token(namespace, gen, "e" + key), unit=member["unit"],
                         generation=gen, recipe=member["profile"], transport=evidence["transport"],
                         session=evidence["expression_session"], execution="not-observed")
-            if args.action == "call-relations":
+            if args.action in ("call-relations", "product-provider"):
                 from call_relations import describe
                 if not any(step["phase"] == "call" for step in row["steps"]):
                     continue
