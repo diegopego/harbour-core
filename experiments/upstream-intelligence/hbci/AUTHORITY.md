@@ -176,3 +176,14 @@ com origem distinta e geração do consumidor no payload. queries impede
 uso como replay. Retirar a escolha se faltar geração, recibo, entrada ou
 definição estática. Testar ordens, cortes, referência e cliente após SHA.
 Nenhuma mudança nas retiradas C01–02, S01–04 ou na política.
+
+## N6.4 · Verificação externa
+
+Conferidos inventário, consumidores 80A–E e diff desde 062f4469a0.
+I01 e U01. check.py e extra.sh comparam o produto a nm, objdump,
+ar e referências cruzadas de outro link sob receita controlada.
+A segunda ligação não substitui a primeira. Cortes no índice privado
+e nos artefatos. Cliente não é oráculo. regression.sh entra no lançador
+que preserva as asserções de N5, fixa SPEC anterior pela base e adapta
+o caminho de produto e montagem histórica só em /tmp. Sem mudança no
+pacote ou ampliação de autoridade.
