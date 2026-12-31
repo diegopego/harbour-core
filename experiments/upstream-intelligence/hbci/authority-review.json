@@ -1,6 +1,6 @@
 {
-  "revision": "062f4469a0391898e813682958157cefd865b0a7",
-  "inventory_sha256": "7d1bd3d1f1dac3bd89715811c2bb9924d6df6a972adb64c8d2b5045d3738c8f8",
+  "revision": "fe7f719794370a6726e76c26eca33a5b4fc148b3",
+  "inventory_sha256": "2a942407c665a869d5b3e1b6046c5f2df614f97bd9bf9e4f4ae0d2679e7cb2b5",
   "decision": "authority-reviewed",
-  "scope": "N6.3 produto e corpus desde 1ebe3f2592. Conferidos os 17 grupos, geração, link final e limites U01. Sem despacho."
+  "scope": "N6.4 controles externos, regressão cumulativa e consumidores 80A–E. Produto 062f4469a0 intacto."
 }
