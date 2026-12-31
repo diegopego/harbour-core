@@ -1,6 +1,6 @@
 {
-  "revision": "5bb001989cd4765b9a3399f57353eee9d001083e",
-  "inventory_sha256": "ca95d26cb768dbc0dce60d6f76c11a2f8810da5b06049526a28f42ff0f718f89",
+  "revision": "d3a4ea8b9e2c76367d924e2c8ef90800bad21d62",
+  "inventory_sha256": "4b5a6d97b688c8f1f509464a1814b50100ca7034bc9c90b489f4f93f4dc11950",
   "decision": "authority-reviewed",
-  "scope": "N5.3 revisão de produtores, consumidores, ABI 16, consulta e ferramentas, sem catálogo ou despacho."
+  "scope": "N5.4 revisão de oráculos, mutantes, sondas externas e campanha, produto 5bb001989c inalterado."
 }
