@@ -1,6 +1,6 @@
 {
-  "revision": "78af60617d2ddd0e8670ea5b04b78b2a31a0c4fa",
-  "inventory_sha256": "e7148e84a07e321d2e7ea3491ff29e77a4734aaf23bada188ab3343817044e38",
+  "revision": "b4038ed70de28dc238f41c4218312d36a49c207b",
+  "inventory_sha256": "742caaae8b22c8d87c230850a427c2f236034e08d09bc53079f4422edc9c8f22",
   "decision": "authority-reviewed",
-  "scope": "N7.4 revisão desde a7b86aac98, 17 grupos e consumidores 80A–E, produto c14140266e e entrada cumulativa. Sem ampliar retiradas."
+  "scope": "N7.5 revisão de 17 grupos e consumidores 80A–E, nova prova de escopo 4c442d5b5e, painel e campanha. Permanecem retiradas e suspensões."
 }
