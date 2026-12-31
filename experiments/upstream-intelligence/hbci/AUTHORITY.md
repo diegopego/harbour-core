@@ -187,3 +187,16 @@ e nos artefatos. Cliente não é oráculo. regression.sh entra no lançador
 que preserva as asserções de N5, fixa SPEC anterior pela base e adapta
 o caminho de produto e montagem histórica só em /tmp. Sem mudança no
 pacote ou ampliação de autoridade.
+
+## Fechamento N6
+
+Revisão integral desde 1ebe3f2592262314299e23a47d98fb4572b69ceb.
+Verificador e regras históricas intactos. Conferidos os 17 grupos,
+consumidores, produto 062f4469a0, campanha 6549109ada, documentação
+e evidências. O01, I01 e U01. dynamic.sh consulta símbolo importado,
+twins.sh distingue archives com ELF idêntico, bytes.py compara seções
+opacas de fixtures privadas sem interpretar P-code. Nenhum importa
+escolhas para o produto. Lançador temporário já herda a raiz.
+Sem alterações de autoridade de decisão do Harbour, hbmk2 ou GNU ld.
+Manter limites, retiradas e três falhas descritas no
+[relatório N6](../native-product-provider/REPORT.md).

@@ -25,7 +25,7 @@ echo "$D"
 export HOME=$D TMPDIR=$D
 if [[ $3 == all ]]; then
     # Keep all N5 checks. Adapt only frozen input paths and historical mount.
-    sed -e 's|^P=.*|P=$(cat experiments/upstream-intelligence/native-product-provider/PRODUCT)|' \
+    sed -e '/^cd /d' -e 's|^P=.*|P=$(cat experiments/upstream-intelligence/native-product-provider/PRODUCT)|' \
         -e 's|cmp SPIKE-MAIN.md "$n/SPEC.md"|git show 1ebe3f2592:SPIKE-MAIN.md \| cmp - "$n/SPEC.md"|' \
         -e '/^D=$(mktemp/d' \
         -e 's|--ro-bind "$t/empty" "$base/native-registration"|--ro-bind "$t/empty" "$base/native-product-provider" --ro-bind "$t/empty" "$base/native-registration"|' \
@@ -36,7 +36,10 @@ fi
 python3 "$H/install.py" install --compiler-source . --prefix "$D/p" --reference "$D/ref"
 python3 "$H/install.py" verify --prefix "$D/p" --reference "$D/ref"
 python3 "$L/check.py" "$D" | tee "$D/results.jsonl"
-bash "$L/extra.sh" "$D" | tee -a "$D/results.jsonl"
+for script in extra dynamic twins; do
+    bash "$L/$script.sh" "$D" | tee -a "$D/results.jsonl"
+done
+python3 "$L/bytes.py" "$D" | tee -a "$D/results.jsonl"
 if [[ $3 == all ]]; then
     wait "$job" || { tail -40 "$D/campaign.log"; exit 1; }
     python3 "$N/session_controls.py" "$D"

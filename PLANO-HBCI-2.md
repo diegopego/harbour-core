@@ -319,3 +319,13 @@ documentam a ABI 16. Entrega parcial de navegação da construção à
 referência e ao alvo local. Não certificar instalação ou despacho no
 Core. Adoção 11/12 e três falhas estritas. Preservar retiradas, edição
 suspensa e limites de autoridade. Sem autorização para N6 ou 91–95.
+
+## Sexta entrega nativa · N6.1–N6.5
+
+[Mandato](experiments/upstream-intelligence/native-product-provider/SPEC.md)
+sobre 1ebe3f2592262314299e23a47d98fb4572b69ceb e
+[resultado](experiments/upstream-intelligence/native-product-provider/REPORT.md).
+HBCI 0.16.1 consulta a definição estática selecionada na construção
+hbmk2 indicada em Linux x86-64 GNU. Manter separadas origem física,
+instalação e execução. Adoção 11/12 e três falhas herdadas. Sem
+autorização para N7, edição ou 91–95.

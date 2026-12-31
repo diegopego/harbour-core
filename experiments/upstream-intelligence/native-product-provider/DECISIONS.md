@@ -19,3 +19,31 @@ native.layout/table/link_claim no recorte U01. Clang verifica a entrada
 C, GCC e readelf a relocação. GNU ld decide. Não executar a linha de
 trace. Recusar leitura dinâmica, contribuição duvidosa e prova só por
 extração. Sem GDB ou inferência do comportamento da VM.
+
+## Implementação adotada
+
+Registrar a decisão na própria construção, sem wrapper de linker.
+hbmk2 -trace e -MD preservam comandos e dependências GCC. Confrontar
+a invocação Harbour e os HBC processados com o plano. Recompilar o C
+do índice com os flags validados apenas para obter a lista de símbolos
+indefinidos e comparar bytes. GCC -E -P permite comparar o conteúdo
+sem o comentário de versão. Exigir também identidade binária do objeto
+e consultar a tabela no objeto real. Não há promessa de equivalência
+geral entre compilações por coincidência de saída.
+
+O elo crítico em product.definition exige referência do consumidor,
+uma definição segundo GNU ld, LOAD, contribuição no mapa, endereço,
+tamanho, seção, vínculo global e símbolo no ELF. Para archive exige
+formato normal e membro inequívoco. O recibo de project.add_build
+abrange o payload e hashes das entradas, inclusive mapa, diagnóstico,
+arquivo e membro extraído. A consulta revalida esse conjunto e o plano
+e usa a identidade da seleção C dentro da geração. Guardar um ELF sem
+esses artefatos perde a atribuição. A projeção não confere origem
+física à implementação. O mesmo commit não altera o overlay oficial.
+
+Inspecionados mecanismos anteriores e exercitados GCC, Clang, nm,
+readelf, ar, objdump, objcopy e GNU ld. --cref, comparação opaca das
+seções e nm no produto final são controles externos. Uma biblioteca
+dinâmica pode exigir decisão posterior do carregador. Mesmo após uma
+ligação estática a VM pode alterar a resolução. Só as sessões sintéticas
+herdadas de N5 observam instalação e entrada no corpo.

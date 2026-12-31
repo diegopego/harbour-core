@@ -1,5 +1,9 @@
 # hbci · Harbour Code Intelligence
 
+## N6 · HBCI 0.16.1, ABI 16
+
+[Construção, CLI e cliente Harbour](PRODUCT-PROVIDER.md) e [pergunta neutra](../native-product-provider/PROMPT.md). Seleção estática no produto indicado. Usar somente com HBP confiável e revisado.
+
 ## S2 · HBCI 0.15.0, ABI 15
 
 Use o [contrato de consulta 2](CALL-RELATIONS.md) e a [guarda da árvore](AUTHORITY.md).

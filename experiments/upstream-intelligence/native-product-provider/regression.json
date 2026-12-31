@@ -1,0 +1,189 @@
+{
+  "n1": {
+    "abi10": {
+      "update_ms": 105.917,
+      "compile_collect_ms": 1.1,
+      "symbols_ms": 64.417,
+      "stream_bytes": 8504
+    },
+    "abi11": {
+      "update_ms": 109.713,
+      "compile_collect_ms": 1.038,
+      "symbols_ms": 70.242,
+      "stream_bytes": 10511
+    },
+    "baseline_cli": "unknown command in ABI 10; prior installation still queries its own index",
+    "w1": 8,
+    "w3": 8,
+    "declared_type_ms": 69.364,
+    "seed": 2756331,
+    "client": "ok",
+    "hbp": "ok",
+    "core": "ok",
+    "conflict": "ok",
+    "changes": "tipo, ausência, dono, posições, CH, receita, perfil"
+  },
+  "scale": {
+    "m19": 62,
+    "rtl": 74,
+    "core": 112
+  },
+  "vm": {
+    "loss": "VM: lacuna, duplicação ou reordenação",
+    "duplicate": "VM: lacuna, duplicação ou reordenação",
+    "reorder": "VM: lacuna, duplicação ou reordenação",
+    "mixed_session": "VM: sessão ou artefato divergente",
+    "missing_end": "VM: sessão incompleta"
+  },
+  "adoption": [
+    "Onde o método GetReadVar é registrado?"
+  ],
+  "batch": {
+    "discovered": 301,
+    "eligible": 226,
+    "selected": 226,
+    "attempted": 226,
+    "accepted": 226,
+    "refused": 0,
+    "excluded": 75,
+    "reused": 0,
+    "ch_physical": 91,
+    "ch_participations": 257
+  },
+  "projects": 74,
+  "repeatable": true,
+  "n4": {
+    "three": {
+      "units": 3,
+      "plans": [
+        "ffdb00964d75c657710e804e4b6a3c524a0287dac195d3a26a73a18c45240371"
+      ],
+      "main": 1,
+      "middle": 1,
+      "executable": "fcc0ef88dc26b23067ef63ad457e1993ba811989be8c9ffff225c4b16f9074ce"
+    },
+    "homonyms": {
+      "units": 4,
+      "plans": [
+        "a5c45cac916356b92d92dcf89da725963ea773f759ce277845fa367c1e95742e"
+      ],
+      "main": 1,
+      "middle": 2,
+      "executable": null
+    },
+    "one": {
+      "units": 2,
+      "plans": [
+        "6965c6822bb088b0c21c5241fbcb8612a6e3d028b9ebbd31b7c336481276ed2b"
+      ],
+      "main": 1,
+      "middle": 0,
+      "executable": "e6daec4dc8365bb0eec3cccbb10dceb794ede0e37c6e0619b38eb0cbcda76c9e"
+    },
+    "two": {
+      "units": 2,
+      "plans": [
+        "c331fa06faca1c0614fdfcd673c21547985eeb9daae0c880c418832b89187acd"
+      ],
+      "main": 1,
+      "middle": 0,
+      "executable": "deafa3d64206f90085d207e8303ac9d376762033968558ecca3b400db169c005"
+    }
+  },
+  "strict": [
+    "193 classes 0 authority.class_registration",
+    "139 messages 1 [(None, [])]",
+    "default ['12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']",
+    "declarations ['12C member HBGETLIST GETREADVAR 89', '12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']",
+    "adoption 11 12 Onde o método GetReadVar é registrado?",
+    "",
+    "regression",
+    "line 193",
+    "AssertionError",
+    "runtime_link",
+    "line 139",
+    "StopIteration",
+    "parity",
+    "AssertionError: ('real-gc0'",
+    "AssertionError"
+  ],
+  "n5": [
+    "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl False",
+    "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl False",
+    "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl False",
+    "w1 detail_ms 151.9 d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218",
+    "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl True",
+    "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl True",
+    "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl True",
+    "w3 detail_ms 143.81 d1fc4f11d87f9f6100834f6d430464dd5e65d70a46acac8297a1a2207d0f9218"
+  ],
+  "guard": [
+    "2-18 365 single omissions rejected, accepted after recomputation 208",
+    "3-4 255 single omissions rejected, accepted after recomputation 125",
+    "4-11 259 single omissions rejected, accepted after recomputation 112",
+    "4-17 278 single omissions rejected, accepted after recomputation 131",
+    "4-34 278 single omissions rejected, accepted after recomputation 131",
+    "8-11 265 single omissions rejected, accepted after recomputation 126",
+    "10-11 443 single omissions rejected, accepted after recomputation 250",
+    "S1 pages rejected 7, malformed/non-pages 6",
+    "coordinated swap of both declarations and native slots with new checksum ACCEPTED"
+  ],
+  "rollback": {
+    "releases": [
+      "c814610935d0db56fc8a9766",
+      "67000ed58cd60fc3bfc357b6",
+      "c814610935d0db56fc8a9766"
+    ],
+    "stale": true,
+    "restored": true
+  },
+  "historical_freeze": [
+    "rejected new rule",
+    "rejected changed implementation",
+    "rejected new consumer",
+    "rejected removed rule",
+    "rejected tampered inventory",
+    "rejected expired exception",
+    "rejected post-deadline operational use"
+  ],
+  "n2b": [
+    "V814930c5",
+    "ActivateSomething",
+    "X\nY",
+    "X/**/",
+    "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+    "loss",
+    "disabled",
+    "binding",
+    "coverage",
+    "no_candidate",
+    "no_candidate_receipt",
+    "swap",
+    "owner",
+    "dependency",
+    "input",
+    "profile",
+    "discard_loss",
+    "folded",
+    "macro",
+    "capture",
+    "stale_id"
+  ],
+  "n2c": [
+    "old_parameter",
+    "old_local",
+    "origin",
+    "activation",
+    "collision",
+    "suppressed",
+    "swapped",
+    "same_output",
+    "transitive",
+    "indirect",
+    "unknown",
+    "stringized",
+    "related",
+    "activated_use"
+  ],
+  "n3": "IIf descartado antes do vínculo"
+}

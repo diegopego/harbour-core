@@ -1,5 +1,9 @@
 # Usando HBCI com Codex
 
+## N6 · HBCI 0.16.1, ABI 16
+
+[Construção, CLI e cliente Harbour](PRODUCT-PROVIDER.md) e [pergunta neutra](../native-product-provider/PROMPT.md). Seleção estática no produto indicado. Usar somente com HBP confiável e revisado.
+
 ## N4 · ABI 15
 
 [Instalação, consulta de chamadas e cliente Harbour](CALL-RELATIONS.md) ·
