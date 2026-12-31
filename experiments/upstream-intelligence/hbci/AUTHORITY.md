@@ -220,3 +220,10 @@ contenção ou unir blocos. Retirar o elo sem qualquer testemunha.
 I01, cli e cliente de processo transportam IDs contextualizados no
 formato 2. Testes previstos em CRITERIA. Instalador 0.16.2, ABI 16.
 Sem mudança em overlay, política, classes, pilha, VM ou edição.
+
+## N7.4 · Entrada da campanha
+
+Revistos desde c14140266e os consumidores 80A–E e o lançador. I01,
+regression.sh entra na campanha com SPEC de N6 fixada pela base, pacote
+congelado e montagem histórica restrita a /tmp. Nenhum teste histórico
+alterado. Modo prior para a regressão antes dos desafios externos.
