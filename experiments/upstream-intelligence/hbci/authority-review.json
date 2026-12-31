@@ -1,6 +1,6 @@
 {
-  "revision": "b4038ed70de28dc238f41c4218312d36a49c207b",
-  "inventory_sha256": "742caaae8b22c8d87c230850a427c2f236034e08d09bc53079f4422edc9c8f22",
+  "revision": "a351e57c52e4181bffac052c234db4946600aef9",
+  "inventory_sha256": "2b7eab5cb4e1065c07f323b3384840278e3e45b0c5589e3a41241eb5a615ac7d",
   "decision": "authority-reviewed",
-  "scope": "N7.5 revisão de 17 grupos e consumidores 80A–E, nova prova de escopo 4c442d5b5e, painel e campanha. Permanecem retiradas e suspensões."
+  "scope": "N7.5 revisão integral desde a7b86aac98, 17 grupos e consumidores 80A–E, produto 4c442d5b5e e campanha b1c57ff50b. Três falhas históricas e limites de receita mantidos."
 }
