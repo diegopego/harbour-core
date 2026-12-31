@@ -1,6 +1,6 @@
 {
-  "revision": "2c4a4a81b6b010bcc7df013c04a1d17c6891c418",
-  "inventory_sha256": "d803fa9c4cfa90d4d2a0c81f20e98f9192db67e91b06626f3efcdb42117fa169",
+  "revision": "78af60617d2ddd0e8670ea5b04b78b2a31a0c4fa",
+  "inventory_sha256": "e7148e84a07e321d2e7ea3491ff29e77a4734aaf23bada188ab3343817044e38",
   "decision": "authority-reviewed",
-  "scope": "N6.5 revisão desde 1ebe3f2592, inventário e consumidores 80A–E, campanha 6549109ada, controles adicionais e documentação. Pacote 062f4469a0 intacto. Três falhas históricas mantidas."
+  "scope": "N7.4 revisão desde a7b86aac98, 17 grupos e consumidores 80A–E, produto c14140266e e entrada cumulativa. Sem ampliar retiradas."
 }
