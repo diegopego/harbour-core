@@ -318,3 +318,15 @@ a guarda por posição e ID. reserve.sh separa o HBX recusado da
 biblioteca criada. private, synthetic e current não entram no prefixo.
 Revisados projetos, auxiliares, fixtures e clientes sem execução dos
 produtos. Sem mudança de pacote após SHA. Mantidas todas as retiradas.
+
+## S3.4 · Isolamento do histórico
+
+Revisão desde 3444f34f85 e dos 17 grupos de 80A–E. I01 e U01.
+A montagem de dois arquivos do Git não manteve a visão do índice
+histórico durante uma campanha. O recibo foi rejeitado corretamente.
+Montar o diretório de metadados na visão privada com HEAD e índice
+da base, objetos e info do checkout em leitura. Sem outro checkout,
+mudança das expectativas ou escrita no Git do usuário. A guarda interna
+e os onze desvios passaram nessa montagem. Verificados guia, cliente
+instalado, pergunta, inventário e prova compacta do hbtest. Sem alteração
+do produto ou das retiradas. Reexecutar check e all.

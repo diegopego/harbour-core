@@ -1,5 +1,7 @@
 # Navegar em uma construção hbmk2
 
+> Experiência histórica sem certificação S3. Para o produto atual use o [guia de eventos](NATIVE-EVIDENCE.md) em estado separado.
+
 HBCI 0.16.2, ABI 16, hbci.product-provider 2 com --all-units.
 O modo [--unit](PRODUCT-PROVIDER.md) conserva o formato 1.
 Use Linux x86-64, Core compilado, [instalador](INSTALL.md), GCC,

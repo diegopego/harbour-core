@@ -1,5 +1,9 @@
 # hbci · Harbour Code Intelligence
 
+## S3 · HBCI 0.17.0, ABI 16
+
+[Consulta instalada e migração](NATIVE-EVIDENCE.md) e [pergunta de uso](../s3-native-evidence/PROMPT.md). Para seleção estática use somente o perfil de eventos, resposta 3 e guarda própria. As instruções anteriores de observe-link, contexto --build de usos e produto 1 ou 2 são históricas. Os planos HBP sem --native-evidence continuam exploratórios.
+
 ## N7 · HBCI 0.16.2, ABI 16
 
 [Navegação entre PRGs](SINGLE-BUILD.md) e [pergunta neutra](../native-single-build/PROMPT.md). Construção explícita com --all-units, seleção estática e escopo de emissão.

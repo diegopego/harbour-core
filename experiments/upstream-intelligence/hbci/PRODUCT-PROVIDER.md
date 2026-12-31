@@ -1,5 +1,7 @@
 # Quem forneceu esta chamada no link?
 
+> Experiência histórica sem certificação S3. Para o produto atual use o [guia de eventos](NATIVE-EVIDENCE.md) em estado separado.
+
 HBCI 0.16.1, ABI 16, hbci.product-provider versão 1. Use somente uma
 receita, diretório, ferramentas, bibliotecas e estado confiáveis, revistos
 e estáveis. A ação explícita build-product invoca o hbmk2 real com

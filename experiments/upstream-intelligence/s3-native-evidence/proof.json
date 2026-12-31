@@ -1,0 +1,333 @@
+{
+  "schema": "hbci.product-provider",
+  "version": 3,
+  "origin": "hbmk2_elf_v3",
+  "build": "d137c82c4a38a65137addffeb4d464d6952f6bbda9b5516b99bda8bf8616118d",
+  "plan": "f9cbd2c28685b378e02f3a2fb010965787e32d6fd2e472ef1b9f14b420eaac52",
+  "snapshot": 1,
+  "product": {
+    "bytes": 2132920,
+    "path": "$BUILD/program",
+    "sha256": "dc85b79db340aec21b75dc85916c3c6d9f216967a1c457e8082d1343c6ba2b72"
+  },
+  "allocated": "30b62e9e446156ac9a689ed2d4ecbc0d1b097f49e2be6b1faea35346d0682a44",
+  "control": {
+    "bytes": 2130536,
+    "sha256": "7d121e795366161bb4a3f5c4c711714bfbfee034e1f41cbb3d5d9ade9274f91c"
+  },
+  "site": {
+    "site": {
+      "column": 4,
+      "end": 5081,
+      "file": "$ROOT/utils/hbtest/hbtest.prg",
+      "line": 147,
+      "name": "MAIN_HVM",
+      "start": 5073
+    },
+    "symbol": {
+      "closed": true,
+      "deferred": false,
+      "has_native": false,
+      "local": false,
+      "name": "MAIN_HVM",
+      "slot": 5,
+      "target": null
+    },
+    "id": "c5d8b98d320f:1:e1319@84e6085acbfda8b70b6fd95525c475194e0a2fa346ee65ee96b0415bcb20b0a4",
+    "selections": [
+      {
+        "name": "MAIN_HVM",
+        "offset": 691,
+        "owner": 1117,
+        "role": "C",
+        "symbol": 1320
+      }
+    ],
+    "consumer": {
+      "bytes": 29632,
+      "indexed": "$STATE/runs/1/products/hbtest.c",
+      "path": "$BUILD/work/hbtest.o",
+      "replay": "$BUILD/replay-1.o",
+      "sha256": "5855b4a95f768f1a498957ee9d7d8895083c85c5305716c407398c5c51c29254",
+      "source": "$BUILD/work/hbtest.c"
+    },
+    "entry": {
+      "elf_symbol": {
+        "bind": 1,
+        "index": 0,
+        "name": "HB_FUN_MAIN_HVM",
+        "other": 0,
+        "section": null,
+        "size": 0,
+        "type": 0,
+        "value": 0
+      },
+      "final": {
+        "bind": 1,
+        "index": 16,
+        "name": "HB_FUN_MAIN_HVM",
+        "other": 0,
+        "section": ".text",
+        "size": 23,
+        "type": 2,
+        "value": 101424
+      },
+      "location": 1900752,
+      "marker": {
+        "bind": 0,
+        "index": 26,
+        "name": "hbci_local_1_35",
+        "other": 0,
+        "section": ".data",
+        "size": 0,
+        "type": 0,
+        "value": 1900576
+      },
+      "relative": {
+        "addend": 101424,
+        "kind": 8,
+        "offset": 1900752,
+        "static": false,
+        "symbol": 0
+      },
+      "relocation": {
+        "addend": 0,
+        "kind": 1,
+        "offset": 176,
+        "static": true,
+        "symbol": 65
+      },
+      "slot": 5
+    },
+    "product_selection": {
+      "address": 101424,
+      "definition": {
+        "bind": 1,
+        "index": 1,
+        "name": "HB_FUN_MAIN_HVM",
+        "other": 0,
+        "section": ".text",
+        "size": 23,
+        "type": 2,
+        "value": 64
+      },
+      "marker": {
+        "bind": 0,
+        "index": 16,
+        "name": "hbci_local_5_18",
+        "other": 0,
+        "section": ".text",
+        "size": 0,
+        "type": 0,
+        "value": 101424
+      },
+      "object": "$BUILD/work/rt_hvm.o",
+      "object_sha256": "0a0223ccac77e7c5238d672841b9b1c990cae0e14cd3d156e9cc7444d0296886",
+      "symbol": "HB_FUN_MAIN_HVM"
+    },
+    "first_missing": "runtime-dispatch",
+    "execution": "not-observed"
+  },
+  "provider": {
+    "id": "c5d8b98d320f:6:s235@4617edfa9884e85c815e55c7cb87e55f3b4546cd13053d092d6be6a382210c6d",
+    "generation": 6,
+    "unit": "$ROOT/utils/hbtest/rt_hvm.prg",
+    "position": {
+      "column": 11,
+      "end": 2259,
+      "file": "$ROOT/utils/hbtest/rt_hvm.prg",
+      "line": 52,
+      "name": "MAIN_HVM",
+      "start": 2251
+    },
+    "entry": {
+      "elf_symbol": {
+        "bind": 1,
+        "index": 1,
+        "name": "HB_FUN_MAIN_HVM",
+        "other": 0,
+        "section": ".text",
+        "size": 23,
+        "type": 2,
+        "value": 64
+      },
+      "location": 1907504,
+      "marker": {
+        "bind": 0,
+        "index": 26,
+        "name": "hbci_local_5_11",
+        "other": 0,
+        "section": ".data",
+        "size": 0,
+        "type": 0,
+        "value": 1907488
+      },
+      "relocation": {
+        "addend": 0,
+        "kind": 1,
+        "offset": 16,
+        "static": true,
+        "symbol": 20
+      },
+      "slot": 0
+    },
+    "symbol_id": "8681",
+    "symbol": {
+      "closed": true,
+      "deferred": false,
+      "has_native": true,
+      "local": true,
+      "name": "MAIN_HVM",
+      "slot": 0,
+      "table_owner": 235,
+      "target": 235
+    },
+    "consumer": {
+      "bytes": 33472,
+      "indexed": "$STATE/runs/6/products/rt_hvm.c",
+      "path": "$BUILD/work/rt_hvm.o",
+      "replay": "$BUILD/replay-6.o",
+      "sha256": "0a0223ccac77e7c5238d672841b9b1c990cae0e14cd3d156e9cc7444d0296886",
+      "source": "$BUILD/work/rt_hvm.c"
+    },
+    "session": "6dbbc38b830d4f8395c11c4895f92b79"
+  },
+  "abi": {
+    "field": 16,
+    "stride": 32
+  },
+  "files": 292,
+  "sources": [
+    "$ROOT/utils/hbtest/hbtest.prg",
+    "$ROOT/utils/hbtest/rt_array.prg",
+    "$ROOT/utils/hbtest/rt_date.prg",
+    "$ROOT/utils/hbtest/rt_file.prg",
+    "$ROOT/utils/hbtest/rt_hvm.prg",
+    "$ROOT/utils/hbtest/rt_hvma.prg",
+    "$ROOT/utils/hbtest/rt_math.prg",
+    "$ROOT/utils/hbtest/rt_misc.prg",
+    "$ROOT/utils/hbtest/rt_mt.prg",
+    "$ROOT/utils/hbtest/rt_str.prg",
+    "$ROOT/utils/hbtest/rt_stra.prg",
+    "$ROOT/utils/hbtest/rt_trans.prg",
+    "$ROOT/utils/hbtest/rt_class.prg"
+  ],
+  "c": [
+    "$ROOT/utils/hbtest/rt_miscc.c"
+  ],
+  "compiler_options": [
+    "-n2",
+    "-q0",
+    "-w3",
+    "-es2",
+    "-kmo",
+    "-i$ROOT/include"
+  ],
+  "objects": [
+    {
+      "path": "$BUILD/work/hbtest.o",
+      "source": "$BUILD/work/hbtest.c",
+      "before": "7c5ae8fe280b44f77bc6db92c0f96ede33f841448a361a1a7c139857cb1ae0a0",
+      "after": "5855b4a95f768f1a498957ee9d7d8895083c85c5305716c407398c5c51c29254",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_array.o",
+      "source": "$BUILD/work/rt_array.c",
+      "before": "a80b47bb0046be3ec734e58a0863b179677c46cd3dd797980c8899aab8ab31f9",
+      "after": "89085cfb8a214eb0fd520dcb89dd92872199781ad2b71a3b9decf270df28db33",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_date.o",
+      "source": "$BUILD/work/rt_date.c",
+      "before": "55ac45a9d93e60f1a2c10f999c6d0f2bc9f8fb6fd72946086b6a4d7246dd284c",
+      "after": "9a8b3b77c81e7e3f1c9b1b5e4a37fa84e76a5d4858a942518d87ad1b645f6fdd",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_file.o",
+      "source": "$BUILD/work/rt_file.c",
+      "before": "6be55b47f48462dae3c91e5897ba2046883e9d23af19f759c5398584ceb1c947",
+      "after": "6c0977b8dcd82eac4666daa6cbd5adf3a853873a1067faf29c01bcafe86500a5",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_hvm.o",
+      "source": "$BUILD/work/rt_hvm.c",
+      "before": "9b816fe8bb35cd8f5917a010fb4dcd4be4ea8d32e17fd3c4713426784d4900db",
+      "after": "0a0223ccac77e7c5238d672841b9b1c990cae0e14cd3d156e9cc7444d0296886",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_hvma.o",
+      "source": "$BUILD/work/rt_hvma.c",
+      "before": "1ab0762c963d8856f614161ec375b26742230e1a7ca4b2571174d5549db98660",
+      "after": "c7bf67cd7042a929e8c2d62c9ac0cc354c9d5190122f76245409a827a180a98b",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_math.o",
+      "source": "$BUILD/work/rt_math.c",
+      "before": "dd425128c794cfd45f6b2005f9972c8153244ed17dcb75ce32e4bcd7e9f05370",
+      "after": "304dd462d5ec9bd373058877adaef3f37c618246d76f8a2addca9a4eceb8cc8c",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_misc.o",
+      "source": "$BUILD/work/rt_misc.c",
+      "before": "d4b84095a8d0b4a5c01a8a17b64d041bad95a7a08a9a37a9c149b5a94f3d40d0",
+      "after": "ea5cc1d9f95a2165ffb0b0212099aeac4093f401227a4de32e54fd988d270714",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_mt.o",
+      "source": "$BUILD/work/rt_mt.c",
+      "before": "5a8703204e99182ad779df8a32e512be4b39126a6297982e8660b7a9dab01c78",
+      "after": "b37182d3ba289d8901bb15ef418a4547876b4608ff9b5050421d46df34e48523",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_str.o",
+      "source": "$BUILD/work/rt_str.c",
+      "before": "aa4a75fee13325ab9f94dbb4209ded4dba5b1d147b2cc4a0465f524cba726dba",
+      "after": "903d4eeba2dd1b68aef2a7b833a47cb12833f865f064345940c9124c5b60a4d1",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_stra.o",
+      "source": "$BUILD/work/rt_stra.c",
+      "before": "83e79e89c00e554ccf270d55b4d7901a13bbc34cc0ba364ac9e13f9ab88b65ed",
+      "after": "47d6195c4bffa794000f198997aa6d09efd8721747c00acd9ab0500547f73fe4",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_trans.o",
+      "source": "$BUILD/work/rt_trans.c",
+      "before": "f01e527d60db9e232fb4dee73d20657285efc0591b7fa56971e5ce590b5ee3ae",
+      "after": "34e755008ac4607409776af2c9debc12210e3d15491d3fc41fdd66392b3e66a3",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_class.o",
+      "source": "$BUILD/work/rt_class.c",
+      "before": "fa02016303d3d43370d853a8538c6756c300216efffe9e92700f46d10a507843",
+      "after": "6c1f4ed741a9eda4f60208c156887612bfaf45dd78a24007127b05481e33958c",
+      "deps": 89
+    },
+    {
+      "path": "$BUILD/work/rt_miscc.o",
+      "source": "$ROOT/utils/hbtest/rt_miscc.c",
+      "before": "5a9e639feb65838e28145b986842e8c20a26eb38b9ceda1aa46b790e93c480d7",
+      "after": "f58c98e657a43b26bef1ff0084da6112222dc5fe3c96b8fc04d4b64e1652a618",
+      "deps": 98
+    },
+    {
+      "path": "$BUILD/work/_hbmkaut_hbtest.o",
+      "source": "$BUILD/work/_hbmkaut_hbtest.c",
+      "before": "7159db61b3b9ed5937e2914857a6eb0bdf6b04f56dc11b1a18d22167453e81a1",
+      "after": "519a0471fbadb163f7a0d3b22834d9ef2a41b36e1461d370204109961388149c",
+      "deps": 90
+    }
+  ]
+}
