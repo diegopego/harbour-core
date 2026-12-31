@@ -238,3 +238,13 @@ seleções nativas no corpo solicitado. product.query conserva a criação
 e expõe emission_scope e parent da coleta, sem inferir por posição.
 Sem seleção não há atribuição de corpo. Retestar após congelamento com
 blocos, bifurcação e ciclo variados. ABI 16, I01 sem mudança de cliente.
+
+## N7.4–5 · Painel externo
+
+Revistos os 17 grupos e consumidores 80A–E, diff desde 4c442d5b5e e
+lançadores legados. I01, O01 e U01. check.py compara CLI, cliente,
+strace, objdump, nm e entradas físicas prescritas. Recibos contrafactuais
+são privados e retirados após o teste. formats.py altera somente a saída
+observada no processo de teste. core.sh exige recusa do plano misto.
+O guia e a pergunta não acrescentam decisões de linguagem. Sem alterações
+instaladas desde o novo congelamento. Conferir versão pela referência.

@@ -1,5 +1,9 @@
 # hbci · Harbour Code Intelligence
 
+## N7 · HBCI 0.16.2, ABI 16
+
+[Navegação entre PRGs](SINGLE-BUILD.md) e [pergunta neutra](../native-single-build/PROMPT.md). Construção explícita com --all-units, seleção estática e escopo de emissão.
+
 ## N6 · HBCI 0.16.1, ABI 16
 
 [Construção, CLI e cliente Harbour](PRODUCT-PROVIDER.md) e [pergunta neutra](../native-product-provider/PROMPT.md). Seleção estática no produto indicado. Usar somente com HBP confiável e revisado.

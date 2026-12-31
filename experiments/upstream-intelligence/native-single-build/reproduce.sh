@@ -30,10 +30,25 @@ if [[ $3 != new ]]; then
         -e 's|native-product-provider/PRODUCT|native-single-build/PRODUCT|g' \
         -e 's|--ro-bind "$t/empty" "$base/native-product-provider"|--ro-bind "$t/empty" "$base/native-single-build" --ro-bind "$t/empty" "$base/native-product-provider"|' \
         "$old/reproduce.sh" >"$tmp/prior.sh"
-    bash "$tmp/prior.sh" isolated "$2" all
+    bash "$tmp/prior.sh" isolated "$2" all >"$tmp/prior.log" 2>&1 &
+    campaign=$!
 fi
-if [[ $3 != prior ]]; then
+new_cases() {
     python3 "$H/install.py" install --compiler-source . --prefix "$tmp/p" --reference "$tmp/ref"
     python3 "$H/install.py" verify --prefix "$tmp/p" --reference "$tmp/ref"
     python3 "$L/check.py" "$tmp" | tee "$tmp/single.jsonl"
+    python3 "$L/formats.py" "$tmp" | tee -a "$tmp/single.jsonl"
+    bash "$L/core.sh" "$tmp" | tee -a "$tmp/single.jsonl"
+}
+status=0
+if [[ $3 != prior ]]; then
+    (new_cases) &
+    panel=$!
+    wait "$panel" || status=1
 fi
+if [[ $3 != new ]]; then
+    wait "$campaign" || status=1
+    cat "$tmp/prior.log"
+fi
+bash "$H/regression.sh" check
+exit "$status"

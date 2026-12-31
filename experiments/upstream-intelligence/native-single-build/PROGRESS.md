@@ -1,1 +1,1 @@
-N7.1 após 52ca02fb2c. Próximo teste, coleta conjunta. Limite N6 de uma unidade confirmado.
+N7.5 após 4c442d5b5e. Próximo teste, campanha integral com novos projetos e controle de blocos. Persistem limites de receitas mistas.
