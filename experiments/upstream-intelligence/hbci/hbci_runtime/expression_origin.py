@@ -30,7 +30,8 @@ def query(db, root, namespace, members, args, native_id, answer, *, body=None):
                         0 <= col - point["column"] < point["end"] - point["start"]):
                     continue
             elif body is not None:
-                if row["owner_id"] != body:
+                # Creation can precede the opening of the emitting block.
+                if {selection["owner"] for selection in row["selections"]} != {body}:
                     continue
             elif native_id != "e" + key:
                 continue

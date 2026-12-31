@@ -293,7 +293,17 @@ def query(db, root, namespace, members, args, native_id, answer):
     for item in page["rows"]:
         unit = units[str(item["generation"])]
         if multi:
-            item.update(expression=item["id"], id=scoped(item["id"], args.build), consumer=unit["consumer"])
+            owners = {s["owner"] for s in item["selections"]}
+            scopes = evidence[item["generation"]]["relations"]["scopes"]
+            emission = None
+            if len(owners) == 1:
+                owner, = owners
+                frame = scopes.get(str(owner))
+                require(frame and frame["identity"] == owner, "escopo de emissão ausente")
+                local = project.token(namespace, item["generation"], "s" + str(owner))
+                emission = dict(frame, id=scoped(local, args.build))
+            item.update(expression=item["id"], id=scoped(item["id"], args.build),
+                        consumer=unit["consumer"], emission_scope=emission)
         roles = [s for s in item["selections"] if s["role"] == "C"]
         item["compiler_decision"] = item["decision"]
         item.update(installation=None, provider_source=None, dispatch=None)

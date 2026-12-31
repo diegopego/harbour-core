@@ -227,3 +227,14 @@ Revistos desde c14140266e os consumidores 80A–E e o lançador. I01,
 regression.sh entra na campanha com SPEC de N6 fixada pela base, pacote
 congelado e montagem histórica restrita a /tmp. Nenhum teste histórico
 alterado. Modo prior para a regressão antes dos desafios externos.
+
+## N7.4 · Correção do proprietário
+
+Revistos diff e consumidores dos 17 grupos desde 78af60617d. O01 e
+D01. Um bloco de teste mostrou owner_id 18 na criação da expressão e
+owner 33 na emissão. O filtro inicial por criação não sustentava a
+atribuição direta. expression_origin passa a exigir dono único das
+seleções nativas no corpo solicitado. product.query conserva a criação
+e expõe emission_scope e parent da coleta, sem inferir por posição.
+Sem seleção não há atribuição de corpo. Retestar após congelamento com
+blocos, bifurcação e ciclo variados. ABI 16, I01 sem mudança de cliente.
