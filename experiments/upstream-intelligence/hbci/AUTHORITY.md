@@ -126,3 +126,17 @@ instalador 0.16.0, guarda 2 lê 15 e 16. Testar permutação, CH, cortes,
 integridade, TabCount e painel S2. Sem mudança em política, distribuição
 oficial, prévia ou retiradas. tools.sh e watch.gdb externos só observam
 controle sintético, sem importar relatos de frame no produto.
+
+## N5.4 · Ensaios externos
+
+Revistos diff desde 5bb001989c, regras e consumidores de 80A–E. O01,
+I01, D01 e C01. challenge.py e negative.py criam fontes externas e
+comparam IDs e recusas na CLI e no cliente. cuts.py suprime produtores
+em exports descartáveis, verify.py mede as pontas restantes. parity.py
+confere diagnóstico, produtos e transporte. link.py confronta artefatos
+no mesmo snapshot usando bridge, geração e símbolo. Não atribui classe.
+locked e tools.sh exercitam exclusivamente as fixtures revistas em
+namespace sem rede. Sem relatório de sessão importado. regression.sh
+aponta para reproduce.sh, que preserva os oráculos S2 e o congelamento
+histórico. O negativo de ABI futura usa 17 no executor temporário.
+Nenhuma mudança no pacote congelado ou retirada de controle.
