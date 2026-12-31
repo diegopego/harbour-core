@@ -1,6 +1,6 @@
 {
-  "revision": "d3a4ea8b9e2c76367d924e2c8ef90800bad21d62",
-  "inventory_sha256": "4b5a6d97b688c8f1f509464a1814b50100ca7034bc9c90b489f4f93f4dc11950",
+  "revision": "caf91e87092a5b226586f29d4ecc5067bfa7c5e6",
+  "inventory_sha256": "90f8cbb9db97c9492d7dd7e72532b60e8ad5c633468c0da89c078084c572c631",
   "decision": "authority-reviewed",
-  "scope": "N5.4 revisão de oráculos, mutantes, sondas externas e campanha, produto 5bb001989c inalterado."
+  "scope": "N5.5 revisão integral desde f301eedfa1, inventário 80A–E, produto 5bb001989c, controles, resultados e documentação. Sem despacho ou instalação certificados. Preservadas três falhas estritas."
 }
