@@ -1,6 +1,6 @@
 {
-  "revision": "b9c3adc6875f42bd5995d5258edcc31e2f5839de",
-  "inventory_sha256": "8e8d17088360d3a79e6c6278c272b33949298f22bab9ef57fb379c8412bbbb28",
+  "revision": "35230953ec2ca003fed886cb5d6fa1811b155e6b",
+  "inventory_sha256": "2c9cfa795674e1d18868532d56b8949257779043fe22e76debb7de6cd5405dd0",
   "decision": "authority-reviewed",
-  "scope": "S2.5. Revisados os consumidores de 80A–E, mecanismos de verificação, overlay 498678e224, CLI, Harbour, oráculos externos e documentos. Preservar retiradas e as três falhas estritas. Sem certificação geral."
+  "scope": "N5.1 mandato e oráculo externo revistos, consumidores S2 preservados."
 }
