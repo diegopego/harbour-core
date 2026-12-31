@@ -154,3 +154,9 @@ somente na receita examinada. Nenhuma associação por nome ou sessão
 importada. Relatório, prompt e resultados não entram na instalação.
 Conferir [evidências e falhas](../native-registration/REPORT.md) e
 a [consulta](REGISTRATION.md). Sem aprovação global.
+
+## N6.1–2
+
+Revisão desde 1ebe3f2592, 17 grupos e consumidores 80A–E.
+Mandato, casos e controles externos. O01, D01, U01, sem mudança
+instalada. Não estender layout, classes ou regras de resolução.
