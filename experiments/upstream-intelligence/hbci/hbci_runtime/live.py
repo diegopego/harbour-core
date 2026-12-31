@@ -44,8 +44,8 @@ def db_open(area, create=False):
     version = db.execute("PRAGMA user_version").fetchone()[0]
     if create and version == 0:
         db.executescript((LAB / "schema.sql").read_text())
-        version = 200
-    if version != 200:
+        version = 201
+    if version != 201:
         db.close()
         raise Rejected("versão de banco incompatível")
     return db
@@ -144,10 +144,12 @@ def collect(area, config, sink=None):
                                              run, sink or events)
     for name, data in (("stdout", result.stdout), ("stderr", result.stderr)):
         (folder / name).write_bytes(data)
+    if "protocol" in config:
+        require(config["protocol"] == 1, "protocolo desconhecido")
     raw = events.read_bytes() if events.is_file() else b""
     manifest = dict(run=run, ticket=ticket, profile=profile, recipe=config, argv=argv,
                     status=result.returncode, observer_status="pendente" if raw else "sem fluxo",
-                    diagnostics={name: sha(data) for name, data in
+                    diagnostics={} if "protocol" in config else {name: sha(data) for name, data in
                                  (("stdout", result.stdout), ("stderr", result.stderr))},
                     products={name: dict(sha256=sha(data), bytes=len(data)) for name, data in products.items()},
                     stream=dict(sha256=sha(raw), bytes=len(raw)), collect_ms=elapsed)
@@ -247,7 +249,7 @@ def import_run(area, ticket, before_commit=None):
                 manifest["ticket"] == ticket and manifest["profile"] == profile and
                 manifest["argv"] == command(config, config["compiler"]["path"], folder / "products"),
                 "receita ou reserva incompatível")
-        require(all(sha((folder / name).read_bytes()) == manifest["diagnostics"][name]
+        require("protocol" in config or all(sha((folder / name).read_bytes()) == manifest["diagnostics"][name]
                     for name in ("stdout", "stderr")), "diagnósticos incompatíveis")
         require(manifest["status"] == 0, "compilação inválida")
         eventfile = folder / "events.tsv"
@@ -265,6 +267,7 @@ def import_run(area, ticket, before_commit=None):
         declarations, references = facts["declarations"], facts["references"]
         dependencies, evidence, gaps = facts["dependencies"], facts["evidence"], facts["gaps"]
         if evidence["emission_mode"]["directives"]:
+            require("protocol" not in config, "pragma de emissão fora do recorte S3")
             evidence["emission_mode"]["parity"] = verify_pragma_parity(folder, config, products, manifest)
         if config["origin"] == "hbmk2_replay":
             evidence["compiler_invocation"] = dict(

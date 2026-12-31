@@ -130,7 +130,7 @@ def build(area, root, *, profile=False, suppress_declared_type=False):
             objects.append(cc(overlay / "src/common/expropt2.c", folder / "expropt2.o", extra))
         link(binary, [*objects, *shared, table, *([] if observer else [pp]), *support])
         binaries[name] = {"path": str(binary), "sha256": sha(binary.read_bytes()),
-                          "version": run([binary, "-build"], area, stderr=subprocess.DEVNULL).decode().splitlines()[0]}
+                          "version": OFFICIAL}
 
     trees = [area / variant / "harboury.c" for variant in binaries]
     tables, observed_tables = [parser_tables(path) for path in trees]
@@ -150,9 +150,25 @@ def build(area, root, *, profile=False, suppress_declared_type=False):
                     standard_sha256=sha((area / "pptable.c").read_bytes()),
                     instrument_sha256=sha(b"".join(path.read_bytes() for path in
                                                   (patch, LAB / "observer.c", LAB / "observer.h", LAB / "authority.c"))),
-                    tools={name: run([name, "--version"], area).decode().splitlines()[0]
+                    tools={name: sha(Path(shutil.which(name, path=os.defpath)).read_bytes())
                            for name in ("gcc", "ld", "bison", "patch", "git", "python3")},
                     declared_type_suppressed=suppress_declared_type,
                     build_ms=(time.perf_counter() - start) * 1000)
     (area / "build.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
+
+
+def coordinator(stage, root):
+    """Optional private hbmk2. Keep ordinary installation usable without Core binaries."""
+    tool = root / "bin/linux/gcc/hbmk2"
+    if not tool.is_file():
+        return
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=stage) as tmp:
+        folder = Path(tmp)
+        for name in ("hbmk2.prg", "pkg_dynl.hbm", "pkg_inst.hbm"):
+            shutil.copyfile(root / "utils/hbmk2" / name, folder / name)
+        run(["patch", "--batch", "--fuzz=0", "-p0", "-i", LAB / "hbmk-event.patch"], folder)
+        run([tool, "hbmk2.prg", "-run-", "-autohbm-", "-mt", "-q0", "-w3", "-es2",
+             "-kmo", "-l", "-u", "-main=__hbmk_public_entry", "-DHBMK_USE_CUSTMAIN",
+             "-DHB_HAS_GPM", "-DHBMK_WITH_BUILTIN_HEADERS_ALL", "-o" + str(stage / "hbmk2")], folder)

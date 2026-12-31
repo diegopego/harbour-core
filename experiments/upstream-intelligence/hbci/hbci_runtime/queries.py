@@ -315,7 +315,6 @@ def inventory(db, ns, args, members, name, gen, native_id):
 
 
 def context_for_build(db, area, snapshot, identity, history):
-    from bridge import replay_changes
 
     record = db.execute("SELECT * FROM build_evidence WHERE id=? AND snapshot=? AND kind='native'",
                         (identity, snapshot)).fetchone()
@@ -328,9 +327,7 @@ def context_for_build(db, area, snapshot, identity, history):
                 "recibo final divergente")
         return dict(id=identity, generation=None, payload=payload, state="historical_capture",
                     changed=project.changed_inputs(inputs))
-    changed = [] if history else project.changed_inputs(json.loads(record["inputs"])) or replay_changes(area, payload)
-    state = "histórico" if history else "desatualizado" if changed else "atual"
-    return dict(id=identity, generation=record["generation"], payload=payload, state=state, changed=changed)
+    raise ValueError("ensaio histórico sem autoridade de link")
 
 
 def query(area, root, view, config, args):

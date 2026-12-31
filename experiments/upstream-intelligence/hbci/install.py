@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import platform
-import re
 import shutil
 import signal
 import sqlite3
@@ -17,7 +16,7 @@ import tempfile
 
 from hbci_runtime import build, integrity
 
-VERSION = "0.16.2"
+VERSION = "0.17.0"
 MARKER = "hbci-install-v1\n"
 REQUIRED = {"gcc": 9, "ld": 2, "bison": 3, "patch": 2, "git": 2, "make": 4}
 OPTIONAL = ("clang", "readelf", "ar", "hbmk2", "gprof")
@@ -37,11 +36,7 @@ def tools():
         executable = shutil.which(name, path=os.defpath)
         if not executable:
             raise ValueError(f"dependência ausente: {name}")
-        version = subprocess.check_output([executable, "--version"], text=True, timeout=10).splitlines()[0]
-        match = re.search(r"\b(\d+)\.\d+", version)
-        if not match or int(match[1]) < minimum:
-            raise ValueError(f"versão incompatível: {version}")
-        required[name] = {"path": executable, "version": version,
+        required[name] = {"path": executable, "minimum": minimum,
                           "sha256": build.sha(Path(executable).read_bytes())}
     for name in OPTIONAL:
         optional[name] = shutil.which(name, path=os.defpath)
@@ -244,6 +239,7 @@ def install(prefix, root, reference=None):
                     shutil.copy2(path, destination)
                 shutil.copyfile(source / "install.py", stage / "installer_source.py")
                 manifest = build.build(stage / "build", root)
+                build.coordinator(stage, root)
                 compiler_source(root)
                 for name, entry in manifest["binaries"].items():
                     path = Path(entry["path"])

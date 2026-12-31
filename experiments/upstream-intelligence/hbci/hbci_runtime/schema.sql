@@ -155,5 +155,5 @@ CREATE TABLE IF NOT EXISTS capture (
 CREATE INDEX IF NOT EXISTS capture_holder ON capture(generation, holder);
 CREATE INDEX IF NOT EXISTS capture_target ON capture(generation, target);
 
-PRAGMA user_version = 200;
+PRAGMA user_version = 201;
 COMMIT;

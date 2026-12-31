@@ -15,7 +15,7 @@ from transport import require
 
 CORE = ("src/rtl", "src/debug", "src/vm", "src/hbextern", "src/rdd",
         "src/rdd/hbsix", "src/rdd/usrrdd/rdds")
-STORE = 1
+STORE = 2
 
 
 def identify(root, state):
@@ -77,8 +77,12 @@ def init(area, root, args):
         config["warnings"] = warnings
     if without_c53:
         config["without_c53"] = True
+    if getattr(args, "native_evidence", False):
+        require(args.hbp and not args.package, "evidência nativa exige HBP sem pacotes externos")
     if args.hbp:
         config["hbmk"] = hbmk.profile(root, args.hbp, args.hbmk2, args.harbour_include, args.package)
+        if getattr(args, "native_evidence", False):
+            config["hbmk"]["protocol"] = 1
     for value in (*config["files"], *config["directories"], config["cwd"]):
         contained(root, value)
     with lock(area, writing=True, create=True):
@@ -172,7 +176,10 @@ def prepare(area, root, config, context, available):
                       if Path(p).suffix.lower() == ".prg"}
         configs, failures, captures = {}, {}, []
         try:
-            planned, capture_data, diagnostic = hbmk.capture_plan(area, settings, seen)
+            capture_plan = hbmk.capture_plan
+            if "protocol" in settings:
+                from coordinator import capture_plan
+            planned, capture_data, diagnostic = capture_plan(area, settings, seen)
             captures.append((digest(capture_data), capture_data))
             require(not diagnostic, "receita hbmk2: " + (diagnostic or ""))
         except (ValueError, OSError, subprocess.SubprocessError) as exc:

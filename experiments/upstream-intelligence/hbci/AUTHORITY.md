@@ -282,3 +282,24 @@ e duas relocações. native.layout recebe leitor explícito. Sem autorização
 para inferir seleção por nomes. Retirar no primeiro elo divergente.
 Revisadas receitas de original.sh. O linker de multifnc aceita conflito
 somente no controle externo. Ver decisões e recorte em s3-native-evidence.
+
+## S3.3 · Produto e migração
+
+Conferidos o diff desde fde7e93f1b e a transição inteira desde
+3ce0d3c752, regras e consumidores 80A–E. I01, O01, D01, U01 e V01.
+Instalação 0.17.0 registra ferramentas por conteúdo e compila o
+coordenador em /tmp com Core construído. build e install deixam de
+testar banners. Identidade pública de receita inclui o protocolo.
+workspace encaminha apenas opt-in para eventos, live retira hashes
+de diagnósticos nessa rota e recusa pragma de emissão. ABI 16 mantida.
+Estado 2 e SQLite 201. product.collect exige contexto, receita por
+geração, execução, paridade de objeto, depfiles e GElf. A seleção fica
+no recibo v3, vinculado ao conjunto de entradas e à cópia independente
+em disco. physical mantém os requisitos N7 de dono e token. CLI,
+expression_origin, queries e product-client preservam o escopo
+contextualizado. product_guard exige resposta atual única e consulta
+idêntica por processo confiável. Rejeitar outros produtores e versões.
+Sem observar despacho, execução ou transferência. observe-link e o
+acesso ao contexto bridge estão bloqueados. Sem ampliar N01–03,
+S01–04, C01–02, V02, M01 ou D02. Pacotes e múltiplas definições
+ficam fora. Conferir desafios, documentação e verificador após SHA.

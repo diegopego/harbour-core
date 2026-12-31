@@ -98,6 +98,7 @@ def parser():
     setup.add_argument("--hbp", help="selecionar descritor para captura hbmk2 explícita em index/update")
     setup.add_argument("--hbmk2", help="caminho do executável hbmk2 confiável")
     setup.add_argument("--harbour-include", help="diretório de headers Harbour para o planejamento")
+    setup.add_argument("--native-evidence", action="store_true", help="HBP confiável com eventos S3")
     setup.add_argument("--package", action="append", default=[], help="HBC revisado oferecido à busca de hbmk2")
     setup.add_argument("--dir", dest="directory", action="append", default=[], help="diretório de PRGs do perfil direto")
     setup.add_argument("--file", action="append", default=[], help="unidade do perfil direto ou filtro Make")
@@ -182,11 +183,11 @@ def parser():
                          help="habilitar execução explícita das fixtures originais em área privada")
     runtime.add_argument("--trace-vm", action="store_true",
                          help="instrumentar o ponto de seleção de mensagens na VM privada da fixture")
-    product = actions.add_parser("build-product", help="Construir HBP confiável e revisado sem executar")
+    product = actions.add_parser("build-product", help="Construir HBP com --native-evidence sem executar")
     choice = product.add_mutually_exclusive_group(required=True)
     choice.add_argument("--all-units", action="store_true", help="Observar todos os PRGs na mesma ligação")
     choice.add_argument("--unit", help="PRG consumidor")
-    observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")
+    observe = actions.add_parser("observe-link", help="Ensaio histórico indisponível, use build-product")
     observe.add_argument("--unit", required=True, help="PRG indexado")
     observe.add_argument("--archive", nargs="+", action="append", default=[], metavar="C",
                          help="agrupar fontes C num archive, em ordem")
@@ -234,7 +235,7 @@ def planned_builds(root, context, captures):
     builds = []
     for _, document in captures:
         inputs = ({p: row["sha256"] for p, row in document["files"].items()}
-                  if document["origin"] == "hbmk2_planned"
+                  if document["origin"] in ("hbmk2_planned", "hbmk2_event_v1")
                   else {str(root / p): sha for p, sha in context["make_files"].items()})
         builds.append(("make", document, inputs))
     return builds
@@ -286,7 +287,7 @@ def prune(area, keep):
                    "FROM project_snapshot s JOIN project_run r USING(id)) WHERE ord>? "
                    "AND id NOT IN (SELECT snapshot FROM project_head)", (keep,))
         removed = db.execute("SELECT count(*) FROM dropping").fetchone()[0]
-        dropped_native = {Path(json.loads(row[0])["objects"][0]["cwd"]) for row in db.execute(
+        dropped_native = {Path(json.loads(row[0])["product"]["path"]).parent for row in db.execute(
             "SELECT payload FROM build_evidence WHERE kind='native' AND snapshot IN dropping")}
         db.execute("DELETE FROM build_evidence WHERE snapshot IN dropping")
         db.execute("DELETE FROM project_member WHERE snapshot IN dropping")
@@ -303,7 +304,7 @@ def prune(area, keep):
         db.execute("DELETE FROM ticket WHERE id NOT IN (SELECT id FROM generation)")
         db.commit()
         retained = {str(row[0]) for row in db.execute("SELECT id FROM generation")}
-        native = {Path(json.loads(row[0])["objects"][0]["cwd"]) for row in
+        native = {Path(json.loads(row[0])["product"]["path"]).parent for row in
                   db.execute("SELECT payload FROM build_evidence WHERE kind='native'")}
         db.execute("VACUUM")
     runs = area / "runs"
@@ -312,7 +313,7 @@ def prune(area, keep):
         if not runs.is_symlink() and folder.is_dir() and not folder.is_symlink():
             shutil.rmtree(folder)
     for folder in dropped_native - native:
-        if (folder.parent == area and folder.name.startswith("bridge-") and
+        if (folder.parent == area and folder.name.startswith("product-") and
                 folder.is_dir() and not folder.is_symlink()):
             shutil.rmtree(folder)
     return dict(snapshots_removed=removed, generations_retained=len(retained),
@@ -431,49 +432,7 @@ def run(args):
             import product
             return product.collect(area, root, view, config, args.unit)
         if action == "observe-link":
-            from bridge import investigate
-            from workspace import contained
-            require(all(shutil.which(t, path=os.defpath) for t in ("gcc", "clang", "ar", "ld", "readelf", "nm")),
-                    "ensaio nativo exige GCC, Clang e binutils")
-            with closing(project.open_project(area)) as db:
-                snapshot = project.snapshot_of(db, str(root), view, None)
-                require(snapshot, "perfil sem snapshot")
-                current = json.loads(db.execute("SELECT context FROM project_run WHERE id=?",
-                                                (snapshot,)).fetchone()[0])
-                require(discover(root, config)[0] == current["discovery"] and
-                        release()["release"] == current.get("compiler_release"), "perfil desatualizado")
-                planned = None
-                if args.from_hbmk_plan:
-                    require("hbmk" in config and not (args.archive or args.harbour or args.include or args.reverse),
-                            "--from-hbmk-plan requer perfil HBP e receita sem sobreposição manual")
-                    from hbmk import native_replay
-                    from bridge import LIBRARIES
-
-                    record = db.execute("SELECT id,payload FROM build_evidence WHERE snapshot=? AND kind='make'",
-                                        (snapshot,)).fetchone()
-                    require(record is not None, "snapshot sem plano hbmk2")
-                    plan = json.loads(record["payload"])
-                    sources, cflags, libraries = native_replay(plan)
-                    require(set(map(str, sources)) <= set(current["discovery"]["hbmk"]["inputs"]),
-                            "plano nativo contém fontes C fora do inventário revisado")
-                    require(set(libraries) <= set(LIBRARIES) | {"hbcpage", "hbcplr"},
-                            "plano requer bibliotecas fora da receita nativa suportada")
-                    planned = dict(id=record["id"], cflags=cflags, libraries=libraries, files=plan["files"])
-            groups = [[contained(root, p) for p in group] for group in args.archive]
-            harbour = [contained(root, p) for p in args.harbour]
-            if planned:
-                groups = [[source] for source in sources]
-                unit_path = str(contained(root, args.unit))
-                harbour = [contained(root, unit) for unit in plan["planned_units"] if unit != unit_path]
-            libdir = (root / (args.lib_dir or "lib/linux/gcc")).resolve()
-            require(libdir.is_dir(), "bibliotecas Core indisponíveis; use --lib-dir")
-            identity, payload = investigate(area, snapshot, contained(root, args.unit), groups, root, libdir,
-                                            harbour, args.reverse,
-                                            [(root / p).resolve() for p in args.include], planned, args.prove_source)
-            return dict(snapshot=snapshot, build=identity, alternate=payload.get("alternate"),
-                        link_status=payload["link"]["status"], selected=len(payload["link"]["selected"]),
-                        **(dict(diagnostic=payload["link"].get("diagnostic", "")[:2000])
-                           if payload["link"]["status"] else {}))
+            raise ValueError("observe-link histórico, inelegível para certificação. Use build-product")
         require(1 <= args.limit <= 100 and args.offset >= 0, "paginação fora do recorte")
         if action == "messages":
             require(1 <= args.candidate_limit <= 100 and args.candidate_offset >= 0,
@@ -533,7 +492,7 @@ def main():
         args = parser().parse_args()
         result = run(args)
         if args.action == "product-provider":
-            result.update(schema="hbci.product-provider", version=result.get("version", 1))
+            result.update(schema="hbci.product-provider", version=3)
         if args.action == "registration":
             result.update(schema="hbci.registration", version=1)
         if args.action == "call-graph":
