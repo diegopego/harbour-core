@@ -206,3 +206,17 @@ Manter limites, retiradas e três falhas descritas no
 Revistos desde a7b86aac98 os 17 grupos e consumidores 80A–E, mandato,
 critérios e entradas sintéticas isoladas. Sem alteração de autoridade
 ou do pacote. D01 e U01 continuam exigindo prova independente do catálogo.
+
+## N7.2–3 · Produto
+
+Revistos diff desde a7b86aac98 e os 17 grupos e consumidores 80A–E.
+O01, V01 e D01. product.collect repete a conferência C/objeto de N6
+por geração aceita e exige presença no comando único e LOAD. U01 usa
+o mesmo layout e link_claim, sem ampliar o alvo. product.physical exige
+a própria relocação do provedor, entrada ELF definida, target e
+table_owner observados, token físico e escopo na coleta validada.
+expression_origin.query restringe por owner_id direto, sem inferir
+contenção ou unir blocos. Retirar o elo sem qualquer testemunha.
+I01, cli e cliente de processo transportam IDs contextualizados no
+formato 2. Testes previstos em CRITERIA. Instalador 0.16.2, ABI 16.
+Sem mudança em overlay, política, classes, pilha, VM ou edição.

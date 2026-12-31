@@ -15,7 +15,8 @@ from build import sha
 from capture import ENV, fingerprint, run
 import expression_origin
 import hbmk
-from live import digest
+from live import digest, relation_digest
+from time import perf_counter
 import native
 import project
 from transport import require
@@ -87,7 +88,7 @@ def collect(area, root, view, config, requested):
             "exige HBP Linux x86-64")
     cfg = config["hbmk"]
     descriptor = Path(cfg["descriptor"])
-    unit = contained(root, requested)
+    unit = contained(root, requested) if requested else root
     require(descriptor.parent == root and not cfg["packages"] and
             all(re.fullmatch(hbmk.PATH, str(p)) for p in (area, root, descriptor, unit, cfg["binary"])),
             "use HBP na raiz, sem pacotes externos e caminhos simples")
@@ -96,10 +97,12 @@ def collect(area, root, view, config, requested):
         record = db.execute("SELECT * FROM build_evidence WHERE snapshot=? AND kind='make'", (snapshot,)).fetchone()
         require(record, "indexe o HBP antes da construção")
         context = json.loads(db.execute("SELECT context FROM project_run WHERE id=?", (snapshot,)).fetchone()[0])
-        row, data = bridge.load_generation(db, snapshot, unit)
         members = project.members_of(db, snapshot)
         require(all(m["generation"] and project.generation_state(db, m["generation"])[0] == "atual"
                     for m in members), "geração incompleta ou obsoleta")
+        generations = [bridge.load_generation(db, snapshot, m["unit"]) for m in members
+                       if not requested or m["unit"] == str(unit)]
+        require(generations, "unidade fora do plano")
         inputs = {}
         for m in members:
             bridge.remember(inputs, [r[0] for r in db.execute(
@@ -124,15 +127,14 @@ def collect(area, root, view, config, requested):
     work = folder / "work"
     work.mkdir()
     binary, mapping = folder / "program", folder / "link.map"
-    products = data["collection"]["products"]
-    source_name, = [p for p in products if p.endswith(".c")]
-    indexed = area / "runs" / str(row["id"]) / "products" / source_name
-    require(fingerprint(indexed) == products[source_name], "C do índice divergente")
-    bridge.remember(inputs, [indexed])
-    replay = folder / "indexed.o"
-    run(["gcc", *flags, "-c", indexed, "-o", replay], folder)
-    watches = sorted({s["name"] for s in native.elf(replay, folder)[0].values()
-                      if s["section"] == "UND" and re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", s["name"])})
+    prepared = {}
+    watches = set()
+    for row, data in generations:
+        source_name, indexed, replay, names, elapsed = prepare(area, folder, flags, inputs, row, data)
+        require(source_name not in prepared, "colisão de C gerado")
+        prepared[source_name] = row, data, indexed, replay, elapsed
+        watches.update(names)
+    watches = sorted(watches)
     argv = [cfg["binary"], str(descriptor), "-width=0", "-info", "-trace", "-run-", "-autohbm-",
             "-rebuild", "-plat=linux", "-comp=gcc", f"-L{root}", f"-workdir={work}", f"-o{binary}",
             "-cflag=-MD", f"-ldflag=-Wl,-Map,{mapping}", *("-ldflag=-Wl,--trace-symbol=" + n for n in watches)]
@@ -144,30 +146,79 @@ def collect(area, root, view, config, requested):
     trace = log.read_text().splitlines()
     check_recipe(plan, proc.stdout.decode().splitlines(), work)
     commands = hbmk.native_commands(proc.stdout.decode(), str)
-    source = work / source_name
-    obj = source.with_suffix(".o")
-    caller = str(obj)
     require([c["phase"] for c in commands] == ["compile", "link"] and
+            all(c["state"] == "traceonly" for c in commands) and
             commands[0]["argv"][:2] == ["gcc", "-c"] and
             [a for a in commands[0]["argv"][2:] if a.startswith("-") and a != "-MD"] == list(flags)
-            and str(source) in commands[0]["argv"] and caller in commands[1]["argv"]
-            and "-o" + str(binary) in commands[1]["argv"], "receita GCC divergente")
+            and commands[1]["argv"][0] == "gcc" and "-o" + str(binary) in commands[1]["argv"],
+            "receita GCC divergente")
+    for dep in work.glob("*.d"):
+        bridge.remember(inputs, [work / p for p in native.dependencies(dep)])
+    lines = mapping.read_text().splitlines()
+    require(lines.count("Linker script and memory map") == 1, "mapa GNU não reconhecido")
+    loads = [root / line[5:] for line in lines if line.startswith("LOAD ")]
+    bridge.remember(inputs, [*loads, *work.glob("*.d"), binary, mapping, log])
+    abi = native.layout(folder, flags)
+    symbols = native.elf(binary, folder, read_relocations=False)[0]
+    available = bridge.archive_candidates(folder, root, watches, inputs,
+                                          sorted(p.stem[3:] for p in root.glob("lib*.a")))
+    units = {}
+    for source_name, (row, data, indexed, replay, elapsed) in prepared.items():
+        started = perf_counter()
+        source = work / source_name
+        obj = source.with_suffix(".o")
+        caller = str(obj)
+        require(commands[0]["argv"].count(str(source)) == commands[1]["argv"].count(caller)
+                == loads.count(obj) == 1, "objeto ausente ou ambíguo no link/mapa GNU")
+        require(source.with_suffix(".d").is_file(), "dependências GCC ausentes")
+        bridge.remember(inputs, [source, obj, replay])
+        preprocessed = compare(work, flags, indexed, source, replay, obj)
+        table = native.table(source, obj, flags, abi, folder)
+        slots = observe_slots(folder, data, table, watches, caller, trace, lines, symbols, inputs, available)
+        units[str(row["id"])] = dict(generation=row["id"], unit=row["unit"], recipe=row["profile"],
+            relations=data["relation_digest"], session=data["collection"]["run"],
+            consumer=dict(path=caller, source=str(source), preprocessed=sha(preprocessed),
+                          indexed=str(indexed), replay=str(replay), **fingerprint(obj)),
+            table=table["table"], slots=slots, control_ms=round(1000*(elapsed + perf_counter()-started), 2))
+    require(discover(root, config)[0] == seen, "receita mudou durante construção")
+    payload = dict(origin=ORIGIN, plan=record["id"], members=[dict(m) for m in members],
+                   argv=argv, environment=env, commands=commands, abi=abi,
+                   product=dict(path=str(binary), **fingerprint(binary)), trace=str(log), map=str(mapping))
+    if requested:
+        payload.update(next(iter(units.values())))
+    else:
+        payload.update(units=units, format=2)
+    identity = project.add_build(area, snapshot, "native", payload, inputs)
+    return dict(snapshot=snapshot, build=identity, product=payload["product"], origin=ORIGIN,
+                selected=sum(bool(s["selection"]) for u in units.values() for s in u["slots"].values()))
+
+
+def prepare(area, folder, flags, inputs, row, data):
+    started = perf_counter()
+    products = data["collection"]["products"]
+    generated = [p for p in products if p.endswith(".c")]
+    require(len(generated) == 1, "C gerado ausente ou ambíguo")
+    source_name, = generated
+    indexed = area / "runs" / str(row["id"]) / "products" / source_name
+    require(fingerprint(indexed) == products[source_name], "C do índice divergente")
+    bridge.remember(inputs, [indexed])
+    replay = folder / ("indexed-" + str(row["id"]) + ".o")
+    run(["gcc", *flags, "-c", indexed, "-o", replay], folder)
+    watches = sorted({s["name"] for s in native.elf(replay, folder)[0].values()
+                      if s["section"] == "UND" and re.fullmatch("[A-Za-z_][A-Za-z_0-9]*", s["name"])})
+    return source_name, indexed, replay, watches, perf_counter() - started
+
+
+def compare(work, flags, indexed, source, replay, obj):
     def preprocess(path):
         return run(["gcc", *flags, "-E", "-P", path], work).stdout
     preprocessed = preprocess(indexed)
     require(preprocessed == preprocess(source) and replay.read_bytes() == obj.read_bytes(),
             "C pré-processado ou objeto consumidor diferente da geração")
-    for dep in work.glob("*.d"):
-        bridge.remember(inputs, [work / p for p in native.dependencies(dep)])
-    require(source.with_suffix(".d").is_file(), "dependências GCC ausentes")
-    lines = mapping.read_text().splitlines()
-    loads = [root / line[5:] for line in lines if line.startswith("LOAD ")]
-    bridge.remember(inputs, [*loads, *work.glob("*.d"), replay, binary, mapping, log, source, obj])
-    abi = native.layout(folder, flags)
-    table = native.table(source, obj, flags, abi, folder)
-    symbols = native.elf(binary, folder, read_relocations=False)[0]
-    available = bridge.archive_candidates(folder, root, watches, inputs,
-                                          sorted(p.stem[3:] for p in root.glob("lib*.a")))
+    return preprocessed
+
+
+def observe_slots(folder, data, table, watches, caller, trace, lines, symbols, inputs, available):
     slots = {}
     for key, symbol in data["symbols"].items():
         if "slot" not in symbol:
@@ -178,19 +229,15 @@ def collect(area, root, view, config, requested):
         claim = None
         if (name in watches and rel and rel["kind"] == "R_X86_64_64" and elf
                 and elf["section"] == "UND" and elf["bind"] == "GLOBAL" and not symbol.get("deferred")):
+            if any(s["name"] == name and s["section"] == ".text" for s in symbols.values()):
+                require(any(line.endswith(": definition of " + name) for line in trace),
+                        "trace GNU sem definição reconhecida")
             claim = definition(folder, name, caller, trace, lines, symbols, inputs)
+            require(any(line.endswith(f": {caller}: reference to {name}") for line in trace),
+                    "trace GNU sem referência reconhecida")
         slots[key] = dict(entry=entry, symbol=symbol, selection=claim,
                           offers=[a for a in available if a["symbol"] == name])
-    require(discover(root, config)[0] == seen, "receita mudou durante construção")
-    payload = dict(origin=ORIGIN, plan=record["id"], generation=row["id"], unit=str(unit),
-                   relations=data["relation_digest"], members=[dict(m) for m in members],
-                   argv=argv, environment=env, commands=commands,
-                   product=dict(path=str(binary), **fingerprint(binary)), trace=str(log), map=str(mapping),
-                   consumer=dict(path=caller, source=str(source), preprocessed=sha(preprocessed),
-                                 **fingerprint(obj)), abi=abi, table=table["table"], slots=slots)
-    identity = project.add_build(area, snapshot, "native", payload, inputs)
-    return dict(snapshot=snapshot, build=identity, product=payload["product"], origin=ORIGIN,
-                selected=sum(bool(s["selection"]) for s in slots.values()))
+    return slots
 
 
 def query(db, root, namespace, members, args, native_id, answer):
@@ -208,28 +255,97 @@ def query(db, root, namespace, members, args, native_id, answer):
     require(plan and payload["plan"] == digest([snapshot, "make", None, json.loads(plan["payload"]),
                                                json.loads(plan["inputs"])]), "plano ausente ou divergente")
     answer.update(build=args.build, product=payload["product"], plan=payload["plan"], origin=ORIGIN,
-                  map=payload["map"], trace=payload["trace"], consumer=payload["consumer"])
+                  map=payload["map"], trace=payload["trace"], consumer=payload.get("consumer"),
+                  version=payload.get("format", 1))
     changed = project.changed_inputs(inputs)
     if changed:
         return dict(answer, state="stale", changed=changed, first_missing="build-input")
-    selected = [m for m in members if m["generation"] == payload["generation"] and m["unit"] == payload["unit"]]
-    require(len(selected) == 1, "geração fora da construção")
-    data = json.loads(db.execute("SELECT provenance FROM generation WHERE id=?",
-                                 (payload["generation"],)).fetchone()[0])
-    require(data["relation_digest"] == payload["relations"], "coleta divergente")
-    page = expression_origin.query(db, root, namespace, selected, args, native_id, answer)
+    require(answer["version"] in (1, 2), "formato desconhecido")
+    multi = answer["version"] == 2
+    units = payload["units"] if multi else {str(payload["generation"]): payload}
+    evidence = {}
+    for m in payload["members"]:
+        gen = m["generation"]
+        u = units.get(str(gen))
+        if not multi and not u:
+            continue
+        require(u and (u["unit"], u["generation"]) == (m["unit"], gen), "geração fora da construção")
+        data = json.loads(db.execute("SELECT provenance FROM generation WHERE id=?", (gen,)).fetchone()[0])
+        require(data["relation_digest"] == u["relations"] == relation_digest(data, gen, m["profile"], m["unit"]),
+                "coleta divergente")
+        if multi:
+            require(u["recipe"] == m["profile"] and u["session"] == data["collection"]["run"],
+                    "receita ou sessão divergente")
+        evidence[gen] = data
+    selected = [m for m in members if m["generation"] in evidence]
+    require(selected, "identidade fora da construção")
+    body = None
+    if multi and native_id:
+        native_id = native_id.partition("@")[0]
+        local = project.token(namespace, selected[0]["generation"], native_id)
+        require(scoped(local, args.build) == args.identity, "ID de outra construção ou unidade")
+        if native_id.startswith("s"):
+            body = int(native_id[1:])
+            gen = selected[0]["generation"]
+            require(str(body) in evidence[gen]["relations"]["scopes"], "escopo ausente")
+            answer.update(body=args.identity)
+    page = expression_origin.query(db, root, namespace, selected, args, native_id, answer, body=body)
     for item in page["rows"]:
+        unit = units[str(item["generation"])]
+        if multi:
+            item.update(expression=item["id"], id=scoped(item["id"], args.build), consumer=unit["consumer"])
         roles = [s for s in item["selections"] if s["role"] == "C"]
         item["compiler_decision"] = item["decision"]
         item.update(installation=None, provider_source=None, dispatch=None)
         gap = "no-invocation" if item["kind"] != "call" else "compiler-selection"
         if item["kind"] == "call" and len(roles) == 1:
-            slot = payload["slots"].get(str(roles[0]["symbol"]))
+            slot = unit["slots"].get(str(roles[0]["symbol"]))
             gap = "symbol-slot"
             if slot:
                 item.update(symbol=slot["symbol"], entry=slot["entry"], local_archive_offers=slot["offers"],
                             product_selection=slot["selection"])
                 gap = ("provider-source" if slot["selection"] else "external-relocation"
                        if not slot["entry"]["relocation"] else "static-link-proof")
+        if multi and item["product_selection"]:
+            item["provider_source"] = physical(namespace, args.build, units, evidence, item["product_selection"])
+            if item["provider_source"]:
+                gap = "runtime-dispatch"
         item.update(first_missing=gap, decision="link-proven" if item["product_selection"] else "unknown")
     return page
+
+
+def scoped(local, build):
+    return local + "@" + digest([build, local])
+
+
+def physical(namespace, build, units, evidence, claim):
+    """Join the selected input to its own relocated table and native pFunc."""
+    hits = []
+    for unit in units.values():
+        obj = unit["consumer"]
+        if (obj["path"], obj["sha256"]) != (claim["object"], claim["object_sha256"]):
+            continue
+        gen = unit["generation"]
+        data = evidence[gen]
+        graph = data["relations"]
+        for key, slot in unit["slots"].items():
+            entry, symbol = slot["entry"], slot["symbol"]
+            target = symbol.get("target")
+            rel = entry["relocation"]
+            if not (target and target == symbol.get("table_owner") and symbol["has_native"]
+                    and symbol == data["symbols"][key] and symbol["slot"] == entry["slot"]
+                    and entry["elf_symbol"] == claim["definition"] and rel and rel["kind"] == "R_X86_64_64"):
+                continue
+            scope = graph["scopes"].get(str(target))
+            origin = graph["routine_origins"].get(str(target))
+            token = data["origin_graph"].get(str(origin))
+            point = scope and scope["position"]
+            if not (point and scope["identity"] == target and token and token["kind"] == "physical"
+                    and token["interval"] == [point["start"], point["end"]]
+                    and all(token[k] == point[k] for k in ("file", "line", "column"))):
+                continue
+            hits.append(dict(scope, id=scoped(project.token(namespace, gen, "s" + str(target)), build),
+                             unit=unit["unit"], generation=gen, recipe=unit["recipe"],
+                             session=unit["session"], origin=origin,
+                             symbol_id=key, symbol=symbol, entry=entry, consumer=obj))
+    return hits[0] if len(hits) == 1 else None

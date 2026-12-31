@@ -7,12 +7,12 @@ from transport import require
 from workspace import contained
 
 
-def query(db, root, namespace, members, args, native_id, answer):
+def query(db, root, namespace, members, args, native_id, answer, *, body=None):
     if args.at:
         path, line, col = args.at
         file, line, col = str(contained(root, path)), int(line), int(col)
         require(min(line, col) > 0, "posição inválida")
-    else:
+    elif body is None:
         require(native_id.startswith("e") and native_id[1:].isdigit(), "use ID de expressão")
     hits = []
     for member in members:
@@ -28,6 +28,9 @@ def query(db, root, namespace, members, args, native_id, answer):
             if args.at:
                 if not (point and point["file"] == file and point["line"] == line and
                         0 <= col - point["column"] < point["end"] - point["start"]):
+                    continue
+            elif body is not None:
+                if row["owner_id"] != body:
                     continue
             elif native_id != "e" + key:
                 continue

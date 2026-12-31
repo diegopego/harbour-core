@@ -183,7 +183,9 @@ def parser():
     runtime.add_argument("--trace-vm", action="store_true",
                          help="instrumentar o ponto de seleção de mensagens na VM privada da fixture")
     product = actions.add_parser("build-product", help="Construir HBP confiável e revisado sem executar")
-    product.add_argument("--unit", required=True, help="PRG consumidor")
+    choice = product.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--all-units", action="store_true", help="Observar todos os PRGs na mesma ligação")
+    choice.add_argument("--unit", help="PRG consumidor")
     observe = actions.add_parser("observe-link", help="Executar ensaio C e link sem executar o produto")
     observe.add_argument("--unit", required=True, help="PRG indexado")
     observe.add_argument("--archive", nargs="+", action="append", default=[], metavar="C",
@@ -531,7 +533,7 @@ def main():
         args = parser().parse_args()
         result = run(args)
         if args.action == "product-provider":
-            result.update(schema="hbci.product-provider", version=1)
+            result.update(schema="hbci.product-provider", version=result.get("version", 1))
         if args.action == "registration":
             result.update(schema="hbci.registration", version=1)
         if args.action == "call-graph":
