@@ -329,3 +329,16 @@ HBCI 0.16.1 consulta a definição estática selecionada na construção
 hbmk2 indicada em Linux x86-64 GNU. Manter separadas origem física,
 instalação e execução. Adoção 11/12 e três falhas herdadas. Sem
 autorização para N7, edição ou 91–95.
+
+## Sétima entrega nativa · N7.1–N7.5
+
+[Mandato](experiments/upstream-intelligence/native-single-build/SPEC.md)
+sobre a7b86aac982651b7418cf58dd97a6413caea2c49.
+[Resultado](experiments/upstream-intelligence/native-single-build/REPORT.md)
+e [guia](experiments/upstream-intelligence/hbci/SINGLE-BUILD.md).
+HBCI 0.16.2, ABI 16. Navegação demonstrada na mesma ligação GNU de
+um HBP de PRGs. A emissão no bloco permanece separada da criação da
+expressão. Uso parcial no Core, com barreiras para receita mista e
+definições múltiplas. Adoção 11/12 e três falhas estritas herdadas.
+Preservar as suspensões de fluxo, despacho certificado, edição automática
+e contratos. Sem autorização para N8 ou 91–95.

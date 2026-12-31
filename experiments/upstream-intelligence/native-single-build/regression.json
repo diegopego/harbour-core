@@ -1,0 +1,343 @@
+{
+  "n1": {
+    "w1": 8,
+    "w3": 8,
+    "client": "ok",
+    "core": "ok",
+    "hbp": "ok",
+    "conflict": "ok"
+  },
+  "n2b": 21,
+  "n2c": [
+    "old_parameter",
+    "old_local",
+    "origin",
+    "activation",
+    "collision",
+    "suppressed",
+    "swapped",
+    "same_output",
+    "transitive",
+    "indirect",
+    "unknown",
+    "stringized",
+    "related",
+    "activated_use"
+  ],
+  "n3": {
+    "savebuff": [
+      6,
+      18
+    ],
+    "alert": [
+      16,
+      94
+    ],
+    "adir": [
+      18,
+      83
+    ],
+    "readkey": [
+      1,
+      15
+    ]
+  },
+  "n4": {
+    "three": 3,
+    "homonyms": 4,
+    "one": 2,
+    "two": 2
+  },
+  "lifetime": [
+    "lists 240 reuse-after-dealloc 218",
+    "nested-and-adjacent 288"
+  ],
+  "n5": [
+    "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl False",
+    "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl False",
+    "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl False",
+    "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl True",
+    "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl True",
+    "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl True"
+  ],
+  "n6": [
+    {
+      "case": "three",
+      "at": [
+        "main.prg",
+        3,
+        15
+      ],
+      "symbol": "HB_FUN_MYFUNC",
+      "provider": "middle.o"
+    },
+    {
+      "case": "three",
+      "at": [
+        "middle.prg",
+        2,
+        15
+      ],
+      "symbol": "HB_FUN_MYFUNC1",
+      "provider": "leaf.o"
+    },
+    {
+      "case": "pair",
+      "at": [
+        "pair.prg",
+        7,
+        11
+      ],
+      "symbol": "HB_FUN_MYFUNC1",
+      "provider": "libchoice1.a(leaf.o)"
+    },
+    {
+      "case": "pair",
+      "at": [
+        "pair.prg",
+        7,
+        26
+      ],
+      "symbol": "HB_FUN_MYFUNC1",
+      "provider": "libchoice1.a(leaf.o)"
+    },
+    {
+      "case": "pair",
+      "at": [
+        "pair.prg",
+        7,
+        11
+      ],
+      "symbol": "HB_FUN_MYFUNC1",
+      "provider": "libchoice2.a(leaf.o)"
+    },
+    {
+      "case": "pair",
+      "at": [
+        "pair.prg",
+        7,
+        26
+      ],
+      "symbol": "HB_FUN_MYFUNC1",
+      "provider": "libchoice2.a(leaf.o)"
+    },
+    {
+      "case": "seixo",
+      "at": [
+        "seixo.prg",
+        4,
+        11
+      ],
+      "symbol": "HB_FUN_ORVALHO",
+      "provider": "libsul.a(rio.o)"
+    },
+    {
+      "case": "seixo",
+      "cuts": 10,
+      "restored": 10
+    },
+    {
+      "case": "seixo",
+      "at": [
+        "seixo.prg",
+        4,
+        11
+      ],
+      "symbol": "HB_FUN_ORVALHO",
+      "provider": "libnorte.a(rio.o)"
+    },
+    {
+      "case": "lagoa",
+      "at": [
+        "lagoa.prg",
+        7,
+        11
+      ],
+      "symbol": "HB_FUN_CASULO",
+      "provider": "libnorte.a(rio.o)"
+    },
+    {
+      "case": "lagoa",
+      "cuts": 10,
+      "restored": 10
+    },
+    {
+      "case": "lagoa",
+      "at": [
+        "lagoa.prg",
+        7,
+        11
+      ],
+      "symbol": "HB_FUN_CASULO",
+      "provider": "libsul.a(rio.o)"
+    },
+    {
+      "case": "rtl6",
+      "at": [
+        "alert.prg",
+        57,
+        21
+      ],
+      "symbol": "HB_FUN_HB_COLORINDEX",
+      "provider": "libhbrtl.a(colorind.o)"
+    },
+    {
+      "case": "rtl6",
+      "at": [
+        "adir.prg",
+        70,
+        4
+      ],
+      "symbol": "HB_FUN_HB_FNAMESPLIT",
+      "provider": "libhbrtl.a(fnsplit.o)"
+    },
+    {
+      "case": "weak",
+      "atlas": "strong.o",
+      "cable": "other.o",
+      "offers": [
+        "T",
+        "W"
+      ]
+    },
+    {
+      "case": "dynamic",
+      "symbol": "HB_FUN_CORAL",
+      "gap": "static-link-proof"
+    },
+    {
+      "case": "twins"
+    },
+    {
+      "case": "pair",
+      "rodata": [
+        "choice1",
+        "choice2"
+      ]
+    },
+    {
+      "case": "seixo",
+      "rodata": [
+        "sul",
+        "norte"
+      ]
+    },
+    {
+      "case": "lagoa",
+      "rodata": [
+        "norte",
+        "sul"
+      ]
+    }
+  ],
+  "s1": 11,
+  "s2": [
+    "2-18-assigned accept",
+    "3-4-discard accept",
+    "4-11-left accept",
+    "4-17-argument accept",
+    "4-34-right accept",
+    "8-11-return accept",
+    "10-11-return accept",
+    "missing-receiver reject",
+    "invalid reject",
+    "consumers.0.role reject",
+    "result_use reject",
+    "consumers.0.position reject",
+    "consumers.0.first_missing reject",
+    "consumers.0.receivers.0.role reject",
+    "consumers.0.evidence reject",
+    "id reject",
+    "provider.id reject",
+    "arguments.0.position reject",
+    "arguments.0.first_missing reject",
+    "arguments.0.expression.id reject",
+    "arguments.0.formal.id reject",
+    "emissions.0.count reject",
+    "emissions.0.use reject",
+    "inputs.0.position reject",
+    "returns.0.evidence reject",
+    "transport reject",
+    "first_missing.receiver reject",
+    "first_missing.value reject",
+    "@observed reject",
+    "@rows reject",
+    "@diagnostics reject",
+    "@summary.accepted reject",
+    "@next_offset reject",
+    "@first_missing reject",
+    "@state reject",
+    "duplicate-consumers reject",
+    "duplicate-arguments reject",
+    "duplicate-returns reject",
+    "duplicate-emissions reject",
+    "omit-id reject",
+    "omit-first_missing reject",
+    "omit-arguments reject",
+    "omit-provider reject",
+    "omit-result_use reject",
+    "formal-swap reject",
+    "malformed reject",
+    "duplicate-key reject"
+  ],
+  "verdicts": [
+    "",
+    "regression",
+    "line 193",
+    "AssertionError",
+    "runtime_link",
+    "line 139",
+    "StopIteration",
+    "parity",
+    "AssertionError: ('real-gc0'",
+    "AssertionError"
+  ],
+  "historical": [
+    "test_operational.py:193",
+    "runtime_link.py:139",
+    "real-gc0 [(57, 13, 'AFILE', 'A'), (91, 16, 'AFILE', 'A'), (121, 16, 'AFILE', 'A')] []",
+    "menuto-reservado [(305, 13, 'AMENUITEM', 'A'), (310, 17, 'AMENUITEM', 'A')] [(310, 17, 'AMENUITEM', 'U')]"
+  ],
+  "adoption": [
+    "Onde o método GetReadVar é registrado?"
+  ],
+  "parity": {
+    "real-gc0": 0,
+    "fixture-gc0": 0,
+    "fixture-gc3": 0,
+    "fixture-define-gc3": 0,
+    "fixture-invalida": 1,
+    "reservado-gc0": 0,
+    "identity-gc0": 0,
+    "identity-gc3": 0,
+    "limites-gc0": 0,
+    "limites-gc3": 0,
+    "troca-parametro": 0,
+    "troca-local": 0,
+    "intramodulo-gc0": 0,
+    "intramodulo-gc3": 0,
+    "outer-param": 1,
+    "introspect": 0,
+    "lexical-gap": 0,
+    "menuto-reservado": 0
+  },
+  "scale": {
+    "m19": 62,
+    "rtl": 74,
+    "core": 112
+  },
+  "batch": {
+    "discovered": 301,
+    "eligible": 226,
+    "selected": 226,
+    "attempted": 226,
+    "accepted": 226,
+    "refused": 0,
+    "excluded": 75,
+    "reused": 0,
+    "ch_physical": 91,
+    "ch_participations": 257
+  },
+  "projects": 74,
+  "repeatable": true
+}

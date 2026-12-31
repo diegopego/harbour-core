@@ -1,0 +1,234 @@
+{
+  "build": "0c36ce19d4662df0e2beb45bfbca35e62019d5dec2b621b00734f93d7658119c",
+  "snapshot": 1,
+  "plan": "bb1750b6a5202e6cae58e8cdf02e8635ff6114481e356716e1baafdb712c5ad0",
+  "elf": "a95b01dcff6d919858690c97fbcb0a63903d54fbb68c2c5c394a3e12050354ae",
+  "hbmk2_pid": "519103",
+  "ld_pid": "519167",
+  "map_in_argv": true,
+  "product_in_argv": true,
+  "edges": [
+    {
+      "site": {
+        "column": 15,
+        "end": 53,
+        "file": "$TMP/three/main.prg",
+        "line": 3,
+        "name": "MYFUNC",
+        "start": 47
+      },
+      "expression": "c99accc76411:2:e41",
+      "scope": {
+        "category": "PROCEDURE",
+        "identity": 18,
+        "name": "MAIN",
+        "parent": null,
+        "position": {
+          "column": 11,
+          "end": 14,
+          "file": "$TMP/three/main.prg",
+          "line": 1,
+          "name": "MAIN",
+          "start": 10
+        },
+        "static": false,
+        "visibility": "public",
+        "id": "c99accc76411:2:s18@2e659bd61b240992e37f3f632e0616a7bcba5a9ab4283257a6590b38464b5407"
+      },
+      "selection": [
+        {
+          "name": "MYFUNC",
+          "offset": 16,
+          "owner": 18,
+          "role": "C",
+          "symbol": 44
+        }
+      ],
+      "caller": {
+        "unit": "main.prg",
+        "generation": 2,
+        "session": "fc6a63637f4a49cb9d9eab1cd5f93e18",
+        "recipe": "eceed91298fc382a84a2ee3611241a592335ce612aca4cccb3d110b9bd58895d",
+        "object": "main.o",
+        "sha256": "bed767a0c731fafc6d5a4b1a551b87a3b25328b3a2858077384b6cbaebd8d250",
+        "in_ld": true,
+        "slot": 1,
+        "relocation": {
+          "addend": 0,
+          "index": 16,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_MYFUNC",
+          "target": ".data.rel"
+        }
+      },
+      "provider": {
+        "unit": "middle.prg",
+        "generation": 3,
+        "session": "304d2d53a3a649edac0098986dc9b158",
+        "recipe": "6c86bbe248da88c5462f076760558a7a6cea81b57eb7afdd895c4e116b9ecf87",
+        "object": "middle.o",
+        "sha256": "4135f635165833677cb51bfd892a4107d71324d7bae9d097ee21555635374e39",
+        "in_ld": true,
+        "slot": 0,
+        "relocation": {
+          "addend": 0,
+          "index": 13,
+          "kind": "R_X86_64_64",
+          "offset": 16,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_MYFUNC",
+          "target": ".data.rel"
+        }
+      },
+      "target": "c99accc76411:3:s19@15e3072cc9d953b833cd40c3a5f8b7b8a8cc177a1574faec26ee691429dc7fcf",
+      "provider_symbol": {
+        "closed": true,
+        "deferred": false,
+        "has_native": true,
+        "local": true,
+        "name": "MYFUNC",
+        "slot": 0,
+        "table_owner": 19,
+        "target": 19
+      },
+      "definition": {
+        "column": 10,
+        "end": 15,
+        "file": "$TMP/three/middle.prg",
+        "line": 1,
+        "name": "MYFUNC",
+        "start": 9
+      },
+      "elf": {
+        "bind": "GLOBAL",
+        "kind": "FUNC",
+        "name": "HB_FUN_MYFUNC",
+        "section": ".text",
+        "size": 23,
+        "value": 0,
+        "visibility": "DEFAULT"
+      },
+      "trace": [
+        "/bin/ld: $BUILD/work/main.o: reference to HB_FUN_MYFUNC",
+        "/bin/ld: $BUILD/work/middle.o: definition of HB_FUN_MYFUNC"
+      ],
+      "map": [
+        " .text          0x000000000000f360       0x17 $BUILD/work/middle.o",
+        "                0x000000000000f360                HB_FUN_MYFUNC"
+      ]
+    },
+    {
+      "site": {
+        "column": 15,
+        "end": 42,
+        "file": "$TMP/three/middle.prg",
+        "line": 2,
+        "name": "MYFUNC1",
+        "start": 35
+      },
+      "expression": "c99accc76411:3:e33",
+      "scope": {
+        "category": "FUNCTION",
+        "identity": 19,
+        "name": "MYFUNC",
+        "parent": null,
+        "position": {
+          "column": 10,
+          "end": 15,
+          "file": "$TMP/three/middle.prg",
+          "line": 1,
+          "name": "MYFUNC",
+          "start": 9
+        },
+        "static": false,
+        "visibility": "public",
+        "id": "c99accc76411:3:s19@15e3072cc9d953b833cd40c3a5f8b7b8a8cc177a1574faec26ee691429dc7fcf"
+      },
+      "selection": [
+        {
+          "name": "MYFUNC1",
+          "offset": 9,
+          "owner": 19,
+          "role": "C",
+          "symbol": 36
+        }
+      ],
+      "caller": {
+        "unit": "middle.prg",
+        "generation": 3,
+        "session": "304d2d53a3a649edac0098986dc9b158",
+        "recipe": "6c86bbe248da88c5462f076760558a7a6cea81b57eb7afdd895c4e116b9ecf87",
+        "object": "middle.o",
+        "sha256": "4135f635165833677cb51bfd892a4107d71324d7bae9d097ee21555635374e39",
+        "in_ld": true,
+        "slot": 1,
+        "relocation": {
+          "addend": 0,
+          "index": 16,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel",
+          "symbol": "HB_FUN_MYFUNC1",
+          "target": ".data.rel"
+        }
+      },
+      "provider": {
+        "unit": "leaf.prg",
+        "generation": 1,
+        "session": "ea9f4d042fe64fa296a31364dceab35a",
+        "recipe": "88815038c66187828490a4fcb125e203ad692595cbf65e87fada5437731cb96a",
+        "object": "leaf.o",
+        "sha256": "65071e4c5313db3ef317c0a3e385a8a903b34d95ccbdaa89547d80457bc7eb36",
+        "in_ld": true,
+        "slot": 0,
+        "relocation": {
+          "addend": 0,
+          "index": 12,
+          "kind": "R_X86_64_64",
+          "offset": 48,
+          "section": ".rela.data.rel.local",
+          "symbol": "HB_FUN_MYFUNC1",
+          "target": ".data.rel.local"
+        }
+      },
+      "target": "c99accc76411:1:s19@4a2183fd2201fdef10f0d208c785c82da2414fd1779d1f2d512c882ec7eddf89",
+      "provider_symbol": {
+        "closed": true,
+        "deferred": false,
+        "has_native": true,
+        "local": true,
+        "name": "MYFUNC1",
+        "slot": 0,
+        "table_owner": 19,
+        "target": 19
+      },
+      "definition": {
+        "column": 10,
+        "end": 16,
+        "file": "$TMP/three/leaf.prg",
+        "line": 1,
+        "name": "MYFUNC1",
+        "start": 9
+      },
+      "elf": {
+        "bind": "GLOBAL",
+        "kind": "FUNC",
+        "name": "HB_FUN_MYFUNC1",
+        "section": ".text",
+        "size": 23,
+        "value": 0,
+        "visibility": "DEFAULT"
+      },
+      "trace": [
+        "/bin/ld: $BUILD/work/middle.o: reference to HB_FUN_MYFUNC1",
+        "/bin/ld: $BUILD/work/leaf.o: definition of HB_FUN_MYFUNC1"
+      ],
+      "map": [
+        " .text          0x000000000000f380       0x17 $BUILD/work/leaf.o",
+        "                0x000000000000f380                HB_FUN_MYFUNC1"
+      ]
+    }
+  ]
+}

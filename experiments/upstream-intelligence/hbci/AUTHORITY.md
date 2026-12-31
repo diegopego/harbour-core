@@ -248,3 +248,16 @@ são privados e retirados após o teste. formats.py altera somente a saída
 observada no processo de teste. core.sh exige recusa do plano misto.
 O guia e a pergunta não acrescentam decisões de linguagem. Sem alterações
 instaladas desde o novo congelamento. Conferir versão pela referência.
+
+## Fechamento N7
+
+Revisão integral desde a7b86aac98, referência externa do pacote N6,
+inventário e consumidores dos 17 grupos 80A–E, novo congelamento
+4c442d5b5ea96a848469bc2c0d08bb9166546660 e campanha b1c57ff50b.
+O01, D01, I01, U01 e V01. A derivação exige emissão, objeto e definição
+na construção indicada. Provas, métricas e JSON de regressão são
+externos ao pacote. O bloco de oak refuta a suficiência do proprietário
+de criação. A macro de expanded retira a coordenada sem retirar o link.
+Os HBP mistos ou recusados ficam fora. Mantidos o verificador, testes
+históricos, política e retiradas S01–04, C01–02 e V02. Sem promoção
+de execução ou valores. Ver [limites](../native-single-build/REPORT.md).
