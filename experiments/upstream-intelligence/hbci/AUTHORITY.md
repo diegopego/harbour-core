@@ -200,3 +200,9 @@ escolhas para o produto. Lançador temporário já herda a raiz.
 Sem alterações de autoridade de decisão do Harbour, hbmk2 ou GNU ld.
 Manter limites, retiradas e três falhas descritas no
 [relatório N6](../native-product-provider/REPORT.md).
+
+## N7.1
+
+Revistos desde a7b86aac98 os 17 grupos e consumidores 80A–E, mandato,
+critérios e entradas sintéticas isoladas. Sem alteração de autoridade
+ou do pacote. D01 e U01 continuam exigindo prova independente do catálogo.

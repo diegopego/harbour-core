@@ -1,0 +1,4 @@
+FUNCTION MyFunc1()
+   RETURN 99
+FUNCTION Absent()
+   RETURN NIL
