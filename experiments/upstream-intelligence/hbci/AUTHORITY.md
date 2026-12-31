@@ -98,3 +98,11 @@ por checksum. Rejeitar dispensa sem testemunho owners-v2. Não ampliar
 a autoridade lexical a mensagens, registros ou valores. Os resultados
 e pendências estão no [relatório](../s2-integrity/REPORT.md). A referência
 de produto permanece fixa mesmo que o recibo de revisão avance.
+
+## N5.1 · Linha de base
+
+Mandato da raiz e cópia em native-registration, oráculo CRITERIA e
+fixture control.prg revistos. Conferidos os 17 itens e consumidores
+de rules.json. Nenhuma alteração de produtor ou consumidor instalado
+desde f301eedfa1. C01 e C02 continuam retirados. A fixture só pode
+executar no isolamento do laboratório. A autorização limita-se a N5.
