@@ -79,7 +79,7 @@ def validate(page):
     require(row["retired"] is True)
     integer(row["token"])
     array(row["same_declaration_uses"])
-    require(row["kind"] == "call" and integer(row["transport"]) == 15 and
+    require(row["kind"] == "call" and integer(row["transport"]) in (15, 16) and
             row["execution"] == "not-observed" and row["first_missing"] == COMPLETE
             and row["candidates"] == [])
     for key in ("runtime_value", "static_value", "product_selection", "data_dependence"):

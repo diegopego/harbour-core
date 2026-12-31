@@ -248,3 +248,5 @@ operações agrupadas na linha da consulta e `origins` preserva as trilhas
 quando um mesmo trecho produziu mais de uma operação. A quantidade de
 linhas mede os registros semânticos devolvidos. Para contagem física,
 use os intervalos distintos de `site`.
+
+Consulte [envios e referências de função](REGISTRATION.md) na ABI 16.

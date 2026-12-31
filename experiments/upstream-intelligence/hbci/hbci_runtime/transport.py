@@ -153,6 +153,8 @@ def decode(payload, run, recipe, status, *, preview=False):
     structural, edges, returns, formal_ids, dispatch = set(), [], [], {}, {}
     inputs = {}
     relation_events = dict(provider=2, input=3, structural=1, edge=6, formal=3, returned=4, dispatch=4)
+    sends, members, matches = {}, [], {}
+    relation_events.update({"send": 2, "send-input": 5, "member": 3, "matched-input": 2})
     widths.update(relation_events, relations=1)
     relation_seal = None
     current_call = None
@@ -355,6 +357,32 @@ def decode(payload, run, recipe, status, *, preview=False):
             expressions[entry] = (owner, token)
             traces[entry] = []
             live.add(entry)
+        elif kind == "matched-input":
+            event, origin = map(int, fields)
+            require(not preview and event in expansions and origin in origin_graph, "entrada de PP sem origem")
+            matches.setdefault(event, []).append(origin)
+        elif kind == "member":
+            token = int(fields[0])
+            require(not preview and token in tokens, "declaração sem token")
+            members.append(dict(token=token, declaring_class=text(fields[1]), selector=text(fields[2]),
+                                origin=tokens[token][-1] or None))
+        elif kind == "send":
+            parent, receiver = map(int, fields)
+            require(not preview and parent in live and parent not in sends and
+                    traces[parent][0]["type"] == constant("HB_ET_SEND") and
+                    (not receiver or (receiver in live and receiver != parent and
+                                      expressions[receiver][0] == expressions[parent][0])), "envio inválido")
+            sends[parent] = dict(receiver=receiver or None, arguments=[])
+        elif kind == "send-input":
+            parent, position, role, child, literal = fields
+            parent, position, child = int(parent), int(position), int(child)
+            require(parent in live and parent in sends and position == len(sends[parent]["arguments"]) + 1
+                    and role in ("function_ref", "codeblock", "omitted", "nil", "reference", "variadic", "expression")
+                    and (not child or (child in live and child != parent and
+                                       expressions[parent][0] == expressions[child][0]))
+                    and (literal == "-" or len(bytes.fromhex(literal)) <= 256), "entrada de envio inválida")
+            sends[parent]["arguments"].append(dict(position=position, role=role, child=child or None,
+                                                  literal_hex=None if literal == "-" else literal))
         elif kind == "structural":
             key = int(fields[0])
             require(not preview and key in live and len(traces[key]) == 1 and key not in structural,
@@ -961,7 +989,12 @@ def decode(payload, run, recipe, status, *, preview=False):
         expr = emission[0]
         if len(dispatch.get(expr, [])) == 1:
             dispatch[expr][0]["arguments"] = items
-    evidence["relations"] = dict(inputs=inputs, edges=edges, returns=returns, formals=formal_ids, dispatch=dispatch,
+    routine_origins = {k: tokens[v["token"]][-1] for k, v in owners.items() if v["token"]}
+    roots.update(o for o in routine_origins.values() if o)
+    roots.update(m["origin"] for m in members if m["origin"])
+    roots.update(o for group in matches.values() for o in group)
+    evidence["relations"] = dict(sends=sends, members=members, matches=matches, routine_origins=routine_origins,
+                                 inputs=inputs, edges=edges, returns=returns, formals=formal_ids, dispatch=dispatch,
                                  scopes=scopes, declarations=declarations,
                                  frames={k: {field: row[field] for field in
                                          ("formals", "variadic", "positional_locals")}

@@ -229,7 +229,7 @@ void up17_start( void )
       stream = fopen( path, "wb" );
       preview = getenv( "HBCI_PREVIEW" ) != NULL;
       session = run;
-      up17_event( "begin\t15\t%s\tcompiler-prg", run );
+      up17_event( "begin\t16\t%s\tcompiler-prg", run );
    }
 }
 
@@ -1311,5 +1311,66 @@ void up34_alias_opcode( HB_COMP_DECL, HB_BYTE opcode, const char * name )
                      alias->ExprType == HB_ET_ALIAS ? "name" : "expression",
                      ( intmax_t ) ( alias->ExprType == HB_ET_NUMERIC ? alias->value.asNum.val.l : 0 ),
                      ( unsigned int ) opcode );
+   }
+}
+
+/* The PP still owns the exact span it is about to replace. */
+void hbci_match( unsigned long expansion, PHB_PP_TOKEN first, PHB_PP_TOKEN end )
+{
+   if( up17_enabled() && ! preview )
+   {
+      PHB_PP_TOKEN token;
+      for( token = first; token && token != end; token = token->pNext )
+      {
+         unsigned long origin = up18_pp_origin( token );
+         if( origin )
+         {
+            ++relations;
+            up17_event( "matched-input\t%lu\t%lu", expansion, origin );
+         }
+      }
+   }
+}
+
+void hbci_member( HB_COMP_DECL, unsigned long token )
+{
+   if( up17_enabled() && ! preview && token && HB_COMP_PARAM->pLastMethod )
+   {
+      ++relations;
+      up17_event( "member\t%lu\t%s\t%s", token,
+                  up17_hex( HB_COMP_PARAM->pLastClass->szName ),
+                  up17_hex( HB_COMP_PARAM->pLastMethod->szName ) );
+   }
+}
+
+/* ObjectMethod has just attached pParms. No evaluation or method lookup. */
+void hbci_send( PHB_EXPR send )
+{
+   if( up17_enabled() && ! preview )
+   {
+      UP17_LINK * parent = find( expressions, send );
+      PHB_EXPR list = send->value.asMessage.pParms;
+      if( parent && list && list->ExprType == HB_ET_ARGLIST )
+      {
+         UP17_LINK * receiver = find( expressions, send->value.asMessage.pObject );
+         PHB_EXPR arg;
+         unsigned long pos = 0;
+         ++relations;
+         up17_event( "send\t%lu\t%lu", parent->id,
+                     receiver && receiver->role != 'B' && receiver->parent == parent->parent ? receiver->id : 0 );
+         for( arg = list->value.asList.pExprList; arg; arg = arg->pNext )
+         {
+            UP17_LINK * child = find( expressions, arg );
+            char literal[ 513 ] = "-";
+            hbci_operands( arg );
+            if( arg->ExprType == HB_ET_STRING && arg->nLength <= 256 )
+               hex( literal, arg->value.asString.string, arg->nLength );
+            ++relations;
+            up17_event( "send-input\t%lu\t%lu\t%s\t%lu\t%s", parent->id, ++pos,
+                        hbci_argument_role( arg ),
+                        child && child->role != 'B' && child->parent == parent->parent ? child->id : 0,
+                        literal );
+         }
+      }
    }
 }

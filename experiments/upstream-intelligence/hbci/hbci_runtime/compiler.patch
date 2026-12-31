@@ -325,6 +325,9 @@
 -SendId      : IdentName      { $$ = hb_compExprNewSend( $1, HB_COMP_PARAM ); }
 +SendId      : IdentName      { $$ = up19_site( HB_COMP_PARAM, hb_compExprNewSend( $1, HB_COMP_PARAM ), @1.first == @1.last ? @1.first : 0 ); }
              | MacroAny       { $$ = hb_compExprNewMacroSend( $1, HB_COMP_PARAM ); }
+@@ -818 +818 @@
+-ObjectMethod : ObjectData '(' ArgList ')' { $$ = hb_compExprNewMethodCall( $1, $3 ); }
++ObjectMethod : ObjectData '(' ArgList ')' { $$ = hb_compExprNewMethodCall( $1, $3 ); hbci_send( $$ ); }
 @@ -879,3 +883,3 @@
 
 -LValue      : IdentName                   { $$ = hb_compExprNewVar( $1, HB_COMP_PARAM ); }
@@ -400,6 +403,9 @@
 +MemvarList : IdentName AsType                   { up18_variable( HB_COMP_PARAM, $1, $2, @1.first ); }
 +           | MemvarList ',' IdentName AsType    { up18_variable( HB_COMP_PARAM, $3, $4, @3.first ); }
             ;
+@@ -1262 +1262 @@
+-DecMethod  : IdentName '(' { HB_COMP_PARAM->pLastMethod = hb_compMethodAdd( HB_COMP_PARAM, HB_COMP_PARAM->pLastClass, $1 ); } DecListExt ')' AsType
++DecMethod  : IdentName '(' { HB_COMP_PARAM->pLastMethod = hb_compMethodAdd( HB_COMP_PARAM, HB_COMP_PARAM->pLastClass, $1 ); hbci_member( HB_COMP_PARAM, @1.first ); } DecListExt ')' AsType
 @@ -1679,3 +1684,3 @@
 
 -ForVar     : IdentName     { $$ = hb_compExprNewVarRef( $1, HB_COMP_PARAM ); }
@@ -831,7 +837,7 @@
 @@ -4399,0 +4468,2 @@
 +         if( HB_PP_TOKEN_TYPE( pResultPattern->type ) == HB_PP_TOKEN_KEYWORD )
 +            up18_pp_step( *pResultPtr, "literal", up18_pp_origin( pResultPattern ), 0, 0 );
-@@ -4438,0 +4520,46 @@
+@@ -4438,0 +4520,47 @@
 +   if( up17_enabled() )
 +   {
 +      PHB_PP_TOKEN token;
@@ -850,6 +856,7 @@
 +         hbci_output( expansion, up18_pp_origin( pSource ),
 +                      up18_pp_origin( pRule->pResult ), pFinalResult->value );
 +
++      hbci_match( expansion, pSource, pRule->pNextExpr );
 +      up26_pp_preview( expansion, "matched", 0, 0,
 +                       hb_pp_tokenListStr( pSource, pRule->pNextExpr, HB_TRUE,
 +                                           preview, HB_TRUE, HB_FALSE ) );

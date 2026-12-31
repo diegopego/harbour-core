@@ -106,3 +106,23 @@ fixture control.prg revistos. Conferidos os 17 itens e consumidores
 de rules.json. Nenhuma alteração de produtor ou consumidor instalado
 desde f301eedfa1. C01 e C02 continuam retirados. A fixture só pode
 executar no isolamento do laboratório. A autorização limita-se a N5.
+
+## N5.3 · Revisão do produto
+
+Revisados o diff desde 35230953, inventário e consumidores dos 17 IDs
+de 80A–E. O01 e V01, compiler.patch observa ObjectMethod após a
+associação oficial em expropt1.c, DecMethod após hb_compMethodAdd e
+a faixa real de hb_pp_patternReplace. observer.c envia identidades
+vivas, literal limitado e posições da lista. Reusa hbci_operands na
+soma de argumento de envio, sem ampliar fixed. transport.decode
+valida eventos e contagem em relations, preserva origem dos escopos.
+live.relation_digest cobre os novos fatos. D01, C01 e C02,
+registration.py apresenta ao lado do envio somente o alvo local de
+invoke F com pFunc e tabela concordantes. As declarações e entradas
+do padrão PP são independentes. Não há regra de identificação de classe
+ou protocolo de registro. Retirar a associação se perder a identidade
+ou seleção. I01, queries, cli e registration-client transportam. ABI 16,
+instalador 0.16.0, guarda 2 lê 15 e 16. Testar permutação, CH, cortes,
+integridade, TabCount e painel S2. Sem mudança em política, distribuição
+oficial, prévia ou retiradas. tools.sh e watch.gdb externos só observam
+controle sintético, sem importar relatos de frame no produto.
