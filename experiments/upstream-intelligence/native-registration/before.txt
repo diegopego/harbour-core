@@ -1,0 +1,13 @@
+193 classes 0 authority.class_registration
+139 messages 1 [(None, [])]
+default ['12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+declarations ['12C member HBGETLIST GETREADVAR 89', '12C rewrite HBGETLIST_GETREADVAR 27 12 110', '12C emit HBGETLIST_GETREADVAR 15 0']
+adoption 11 12 Onde o método GetReadVar é registrado?
+test_operational.py:193 AssertionError
+runtime_link.py:139 StopIteration
+S2 -w1, tgetlist, trecho da geração local
+owner 4901 HBGETLIST, 7071 ADDMETHOD
+7073 HBGETLIST_GETREADVAR site null origin 6999 create → call → function-ref
+invoke F offset 453 symbol 7094 slot 15 target = table_owner = 17406
+scope FUNCTION static HBGETLIST_GETREADVAR position null
+Sem aresta 7071 → 7073. IDs não reutilizáveis.
