@@ -1,6 +1,6 @@
 {
-  "revision": "3bb6db6477fb1f1a2cb1cdb53e5b3a728ef8eace",
-  "inventory_sha256": "8d714c61a58c67a277b99de26cfca482f5daf6a4bd2bfb07889cb4011506ba4e",
+  "revision": "44a0cb0f5abee6b197612199fd882af712dde6e3",
+  "inventory_sha256": "f274f06c80ac5028a60cd773e43d276ca27b297c358c4e474005716ac242d107",
   "decision": "authority-reviewed",
-  "scope": "S3.4 campanha desde 3ce0d3c752, revisão dos 17 grupos e consumidores, produto c60de451e9 e painéis de refutação. Recorte GNU PIE sem HBC. Preservar controles N7 no SHA histórico."
+  "scope": "S3.4 revisão da montagem histórica, guarda e 11 contraprovas. Consumidores e 17 grupos conferidos. Sem alteração instalada desde c60de451e9."
 }
