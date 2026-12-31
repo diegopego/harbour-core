@@ -1,6 +1,6 @@
 {
-  "revision": "caf91e87092a5b226586f29d4ecc5067bfa7c5e6",
-  "inventory_sha256": "90f8cbb9db97c9492d7dd7e72532b60e8ad5c633468c0da89c078084c572c631",
+  "revision": "062f4469a0391898e813682958157cefd865b0a7",
+  "inventory_sha256": "7d1bd3d1f1dac3bd89715811c2bb9924d6df6a972adb64c8d2b5045d3738c8f8",
   "decision": "authority-reviewed",
-  "scope": "N5.5 revisão integral desde f301eedfa1, inventário 80A–E, produto 5bb001989c, controles, resultados e documentação. Sem despacho ou instalação certificados. Preservadas três falhas estritas."
+  "scope": "N6.3 produto e corpus desde 1ebe3f2592. Conferidos os 17 grupos, geração, link final e limites U01. Sem despacho."
 }
