@@ -1,0 +1,19 @@
+{"case": "reserve", "build": "ef4ce75f196dd891853d626a1f97ca0fee5185e005dd7f7a1d9b14928c1db0d8", "counts": [2, 1, 1, 1], "slots": 14, "direct": 0, "archive": 10, "unproved": 4, "members": 7, "definitions": 10, "libraries": {"libhbpp.a": 2, "libhbrtl.a": 7, "libhbvm.a": 1}, "copies": 6802286, "bytes": 11228388}
+{"case": "reserve", "position": ["hbpptest.prg", 18, 9], "symbol": "HB_FUN___PP_INIT", "library": "libhbpp.a", "member": "pplib.o", "offset": 742056, "slot": 1, "sha256": "0c366d24da76d5bbf6ba68a05be6f4b7105d97434e977ca065102fd04cb4f6a9", "base": 727232, "delta": 368, "address": 727600, "client": 2, "guard": 2}
+{"case": "rtl6", "build": "4320bd8d615f8d21d9d292c8a3b54054f5f01526aea649099515018c078d51ab", "counts": [3, 3, 3, 0], "slots": 31, "direct": 0, "archive": 22, "unproved": 9, "members": 15, "definitions": 18, "libraries": {"libhbrtl.a": 22}, "copies": 5068722, "bytes": 9673651}
+{"case": "rtl6", "position": ["alert.prg", 57, 21], "symbol": "HB_FUN_HB_COLORINDEX", "library": "libhbrtl.a", "member": "colorind.o", "offset": 183850, "slot": 5, "sha256": "6ffc60172cf083cf9d1183e02796819dda9ce405b73b541f561d9a0ee3ea7006", "base": 461360, "delta": 0, "address": 461360, "client": 2, "guard": 2}
+{"case": "rtl6", "position": ["adir.prg", 70, 4], "symbol": "HB_FUN_HB_FNAMESPLIT", "library": "libhbrtl.a", "member": "fnsplit.o", "offset": 397850, "slot": 2, "sha256": "39f7c88c58b3529f0f5ed2caa8cf9e0b5b9b106bc2771c7a4b59d20bc2a3c0b2", "base": 513600, "delta": 0, "address": 513600, "client": 2, "guard": 2}
+{"case": "original", "build": "1dcabc2603770ee132b2c5a7550453cb8889fece18d914be27290d3d25c8e832", "counts": [13, 13, 13, 0], "slots": 421, "direct": 38, "archive": 271, "unproved": 112, "members": 79, "definitions": 174, "libraries": {"libhbrtl.a": 211, "libhbvm.a": 46, "libhbrdd.a": 14}, "copies": 7288714, "bytes": 19358186}
+{"case": "original", "position": ["hbtest.prg", 111, 4], "symbol": "HB_FUN_OUTSTD", "library": "libhbrtl.a", "member": "console.o", "offset": 185822, "slot": 1, "sha256": "3fb8f66909a9db213f83db13e7910d377b0a3a32f387afd9232f517af027aa35", "base": 519360, "delta": 704, "address": 520064, "client": 2, "guard": 2}
+{"case": "original", "position": ["hbtest.prg", 112, 59], "symbol": "HB_FUN_HB_EOL", "library": "libhbrtl.a", "member": "console.o", "offset": 185822, "slot": 2, "sha256": "3fb8f66909a9db213f83db13e7910d377b0a3a32f387afd9232f517af027aa35", "base": 519360, "delta": 384, "address": 519744, "client": 2, "guard": 2}
+{"case": "original", "position": ["hbtest.prg", 126, 14], "symbol": "HB_FUN_LOWER", "library": "libhbrtl.a", "member": "strcase.o", "offset": 1354398, "slot": 3, "sha256": "356015f95b9019518605f8048d8295eb77f848f93b96e1622a5539b1d0116eb4", "base": 713824, "delta": 0, "address": 713824, "client": 2, "guard": 2}
+{"case": "original", "position": ["rt_date.prg", 58, 11], "observed": 0}
+{"case": "invalidation", "stale": 8, "restored": 4, "crossed": 1, "direct_preserved": 38}
+{"case": "original-change", "stale": 2, "restored": 2, "cross_v4": 1}
+{"case": "mixed-history", "listed": 3, "refused": 3, "position": ["rt_file.prg", 66, 12], "decision": "link-proven", "symbol": "HB_FUN_FCREATE", "member": "philes.o"}
+{"case": "cardinality", "absent": 1, "offset": 1, "position": ["rt_misc.prg", 101, 14], "decision": "link-proven", "symbol": "HB_FUN_ERRORNEW", "member": "errapi.o"}
+{"case": "utils/hbmk2/hbmk2.hbp", "discovered": 1, "eligible": 0}
+{"case": "contrib/hbnetio/utils/hbnetio/hbnetio.hbp", "discovered": 3, "eligible": 0}
+{"case": "utils/hbi18n/hbi18n.hbp", "discovered": 1, "eligible": 0}
+{"case": "tests/extend1.hbp", "discovered": 268, "eligible": 0}
+{"case": "contrib/hbformat/utils/hbformat.hbp", "discovered": 1, "eligible": 0}

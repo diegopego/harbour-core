@@ -1,0 +1,6 @@
+{"case": "twins", "selected": "left", "available": 2, "extracted": 1}
+{"case": "reverse", "selected": "right", "available": 2, "extracted": 1}
+{"case": "other-symbol", "selected": "left", "available": 2, "extracted": 2}
+{"case": "weak-only", "selected": null, "available": 1, "extracted": 1}
+{"case": "dynamic", "selected": null, "available": 1, "extracted": 0}
+{"case": "alias", "selected": null, "available": 1, "extracted": 1}

@@ -1,0 +1,157 @@
+{
+  "schema": "hbci.product-provider",
+  "version": 4,
+  "origin": "hbmk2_archive_v4",
+  "profile": "core",
+  "snapshot": 1,
+  "build": "9453e6b7a678620906b37b87cb47c04922f990af0744b136bc15fe01b2efd60a",
+  "plan": "901ca8e720d7b3e3a00901dc849c2652327ffe345f8e01d801337aa5085ee7c1",
+  "product": {
+    "bytes": 2137768,
+    "path": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/product-l1ee9qwa/program",
+    "sha256": "ca48bd016f12ecce7a9b778efe9cfbc9693e18de4369568325b9a35730e55904"
+  },
+  "control": {
+    "bytes": 2130536,
+    "sha256": "7d121e795366161bb4a3f5c4c711714bfbfee034e1f41cbb3d5d9ade9274f91c"
+  },
+  "allocated": "30b62e9e446156ac9a689ed2d4ecbc0d1b097f49e2be6b1faea35346d0682a44",
+  "extract": {
+    "id": "e90399a7701e:1:e1152@3ac453cb6e1db245fecc99a65c6ff62f31e5cb4801bd281d93d4000a6bbb64c8",
+    "site": {
+      "column": 4,
+      "end": 4003,
+      "file": "$ROOT/utils/hbtest/hbtest.prg",
+      "line": 111,
+      "name": "OUTSTD",
+      "start": 3997
+    },
+    "owner": "MAIN",
+    "generation": 1,
+    "recipe": "e831aabed6c427f2708062b958ced350f19504fb240a7566f02b855e3568ce3e",
+    "session": "cc4afd70e19c4616a3ec0f117d84fee3",
+    "kind": "call",
+    "execution": "not-observed",
+    "selections": [
+      {
+        "name": "OUTSTD",
+        "offset": 9,
+        "owner": 1117,
+        "role": "C",
+        "symbol": 1153
+      }
+    ],
+    "symbol": {
+      "closed": true,
+      "deferred": false,
+      "has_native": false,
+      "local": false,
+      "name": "OUTSTD",
+      "slot": 1,
+      "target": null
+    },
+    "consumer": {
+      "bytes": 29632,
+      "indexed": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/runs/1/products/hbtest.c",
+      "path": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/product-l1ee9qwa/work/hbtest.o",
+      "replay": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/product-l1ee9qwa/replay-1.o",
+      "sha256": "5855b4a95f768f1a498957ee9d7d8895083c85c5305716c407398c5c51c29254",
+      "source": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/product-l1ee9qwa/work/hbtest.c"
+    },
+    "entry": {
+      "elf_symbol": {
+        "bind": 1,
+        "index": 0,
+        "name": "HB_FUN_OUTSTD",
+        "other": 0,
+        "section": null,
+        "size": 0,
+        "type": 0,
+        "value": 0
+      },
+      "final": {
+        "bind": 1,
+        "index": 16,
+        "name": "HB_FUN_OUTSTD",
+        "other": 0,
+        "section": ".text",
+        "size": 216,
+        "type": 2,
+        "value": 520064
+      },
+      "location": 1900624,
+      "marker": {
+        "bind": 0,
+        "index": 26,
+        "name": "hbci_local_1_35",
+        "other": 0,
+        "section": ".data",
+        "size": 0,
+        "type": 0,
+        "value": 1900576
+      },
+      "relative": {
+        "addend": 520064,
+        "kind": 8,
+        "offset": 1900624,
+        "static": false,
+        "symbol": 0
+      },
+      "relocation": {
+        "addend": 0,
+        "kind": 1,
+        "offset": 48,
+        "static": true,
+        "symbol": 62
+      },
+      "slot": 1
+    },
+    "product_selection": {
+      "address": 520064,
+      "alias": false,
+      "anchor": {
+        "bind": 0,
+        "index": 16,
+        "name": "console.c",
+        "other": 0,
+        "section": ".text",
+        "size": 1903967291919501696,
+        "type": 0,
+        "value": 519360
+      },
+      "archive": {
+        "bytes": 5068722,
+        "copy": "$STATE/state-clean/24c8cfe9420e8e4cf035479c565f3ac8ab98013282423db08c95da375a258517/product-l1ee9qwa/libhbrtl.a",
+        "marked": "b3fccb981cafe00a3051d6ab5810d4602818b2b272716492cef21d2b6fc1b3d3",
+        "path": "$ROOT/lib/linux/gcc/libhbrtl.a",
+        "sha256": "d0a82e4e8a31d5de8ed09f0bf0b4815f9d4d9899f2f7007d1e61d1e5e53e1e24"
+      },
+      "definition": {
+        "bind": 1,
+        "index": 1,
+        "name": "HB_FUN_OUTSTD",
+        "other": 0,
+        "section": ".text",
+        "size": 216,
+        "type": 2,
+        "value": 704
+      },
+      "extracted": true,
+      "kind": "archive",
+      "member": {
+        "file": "console.c",
+        "marked": "d0f549000a87adecbda47cf49dc4b5637de00e799df6580038966198e5d1e44f",
+        "name": "console.o",
+        "offset": 185822,
+        "sha256": "3fb8f66909a9db213f83db13e7910d377b0a3a32f387afd9232f517af027aa35",
+        "tag": 1903967291919501696
+      },
+      "symbol": "HB_FUN_OUTSTD"
+    },
+    "provider_source": null,
+    "installation": null,
+    "dispatch": null,
+    "decision": "link-proven",
+    "first_missing": "provider-source"
+  }
+}

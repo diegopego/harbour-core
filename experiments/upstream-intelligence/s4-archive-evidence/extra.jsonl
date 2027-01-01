@@ -1,0 +1,4 @@
+{"case": "same-name", "offsets": [88, 1372]}
+{"case": "thin.a", "refused": true}
+{"case": "bad.a", "refused": true}
+{"case": "gc", "functions_present": 2, "discarded": 1, "marked": 0}

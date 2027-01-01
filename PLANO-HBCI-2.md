@@ -362,3 +362,19 @@ de evidência própria. Adoção 11/12 e três falhas estritas herdadas.
 Preservar a fiscalização de drift, as retiradas de 80E e as suspensões
 de fluxo, inferência, despacho e edição. Sem autorização para N8 ou
 91–95.
+
+## S4 · Membro fornecedor de biblioteca estática
+
+[Mandato S4.1–S4.5](experiments/upstream-intelligence/s4-archive-evidence/SPEC.md)
+sobre 78242395c5f0ec7f0cb2bbe4654cc3c7418ae86b.
+[Relatório](experiments/upstream-intelligence/s4-archive-evidence/REPORT.md)
+e [guia](experiments/upstream-intelligence/hbci/ARCHIVE-EVIDENCE.md).
+HBCI 0.18.0, ABI 16. Com --native-evidence e --archive explícitos,
+o produto v4 demonstra o membro fornecedor no link instrumentado
+em hbtest e hbpptest originais. Sem --archive manter a prova direta
+v3. Em ambos exigir referência externa e recibo por construção.
+Manter a revisão dos produtores, consumidores e vetos, controles de
+perda e fiscalização do checkout. Sem promover plano, disponibilidade
+ou extração a seleção. Origem física de archive, execução e despacho
+continuam sem prova. Permanecem as suspensões de fluxo, inferência,
+edição, N8 e 91–95. Adoção 11/12 e três falhas estritas herdadas.

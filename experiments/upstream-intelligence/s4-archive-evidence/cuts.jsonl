@@ -1,0 +1,8 @@
+{"cut": "event", "refused": "Rejected"}
+{"cut": "mount", "refused": "Rejected"}
+{"cut": "deps", "refused": "FileNotFoundError"}
+{"cut": "allocation", "refused": "Rejected"}
+{"cut": "pointer", "decision": "unknown", "gap": "static-link-proof", "extracted": true}
+{"cut": "shift", "decision": "unknown", "gap": "static-link-proof", "extracted": true}
+{"cut": "marker", "decision": "unknown", "gap": "static-link-proof", "extracted": null}
+{"cut": "restore", "decision": "link-proven", "gap": "provider-source", "extracted": true}

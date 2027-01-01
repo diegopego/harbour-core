@@ -1,0 +1,6 @@
+{"library": "libhbrtl.a", "bytes": 5068722, "members": 280, "marked": 277}
+{"library": "libhbvm.a", "bytes": 982868, "members": 25, "marked": 24}
+{"library": "libhbrdd.a", "bytes": 486428, "members": 32, "marked": 32}
+{"library": "libhbpp.a", "bytes": 750696, "members": 4, "marked": 4}
+{"control": "baseline", "comparison": "direct", "different_sections": [".note.gnu.build-id", ".strtab", ".symtab"], "bytes": 2132920, "normal": 2130536}
+{"control": "baseline", "comparison": "program", "different_sections": [".note.gnu.build-id", ".strtab", ".symtab"], "bytes": 2137768, "normal": 2130536}

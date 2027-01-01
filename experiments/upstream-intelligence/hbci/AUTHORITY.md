@@ -401,3 +401,17 @@ Sem nova autoridade, modificação do produto ELF ou das suspensões.
 Revistos testes novos de cardinalidade e reservas, consumidores dos
 17 grupos e congelamento 23e79d562f. Apenas painel externo desde a
 correção. Revalidar os dois formatos, referência e guardas.
+
+## S4.5 · Revisão de entrega
+
+Revistos o diff integral desde 78242395c5 e as alterações desde
+af86e8c01c, os 17 grupos e consumidores de rules e freeze. Sem
+alteração instalada desde 23e79d562f. U01, D01, I01 e O01.
+intervention.py compara bytes, seções e intervenção em laboratório.
+extra.py testa homônimos dentro do arquivo, formatos e GC. update.py
+mede somente a receita privada. compare.py confronta dados estruturados
+com o resumo de regressão S3. Nenhum deles alimenta decisões do pacote.
+Amostras, pergunta, guia e plano sem autoridade semântica. Conferidos
+check e all na campanha af86e8c01c, verificação externa, perda e
+restauração de testemunhas. Mantidos os limites de S3 para a via
+direta, os controles de deriva, três falhas históricas e suspensões.

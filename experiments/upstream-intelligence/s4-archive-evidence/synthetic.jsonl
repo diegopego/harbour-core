@@ -1,0 +1,7 @@
+{"case": "mixed", "accepted": 3, "block": 38, "parent": 23, "restored": 3, "changed_leaf": 3}
+{"case": "macro", "gap": "provider-source", "restored": 1}
+{"case": "three", "accepted": 3, "proved": 2}
+{"case": "pair-gate", "refusal": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "weak-gate", "refusal": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "dynamic-gate", "refusal": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "twins-gate", "refusal": "depend\u00eancia HBC fora do protocolo S3"}

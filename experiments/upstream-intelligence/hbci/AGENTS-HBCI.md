@@ -1,5 +1,14 @@
 # Usando HBCI com Codex
 
+## S4 · HBCI 0.18.0, ABI 16
+
+[Instalação, CLI, cliente Harbour e guarda](ARCHIVE-EVIDENCE.md) e
+[pergunta independente](../s4-archive-evidence/PROMPT.md). Use o
+perfil de eventos e um build explícito. A opção --archive acrescenta
+evidência de membro no produto instrumentado v4. Sem ela permanece a
+consulta direta v3. Verifique a referência externa. Os limites e
+comandos abaixo são de versões anteriores.
+
 ## S3 · HBCI 0.17.0
 
 Use o [guia de evidência nativa](NATIVE-EVIDENCE.md). A prova de
