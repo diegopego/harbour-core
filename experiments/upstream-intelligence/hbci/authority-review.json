@@ -1,6 +1,6 @@
 {
-  "revision": "44a0cb0f5abee6b197612199fd882af712dde6e3",
-  "inventory_sha256": "f274f06c80ac5028a60cd773e43d276ca27b297c358c4e474005716ac242d107",
+  "revision": "f2e2077030fd53427a0b91662952984190d14c05",
+  "inventory_sha256": "f6f219d241e87770c3fa4ec784f35f62ddb3735ff509ce7c61f74a84ef418505",
   "decision": "authority-reviewed",
-  "scope": "S3.4 revisão da montagem histórica, guarda e 11 contraprovas. Consumidores e 17 grupos conferidos. Sem alteração instalada desde c60de451e9."
+  "scope": "S3.5 revisão de entrega e dos consumidores dos 17 grupos. Campanha em 0fcfd13d93 e complemento RTL e HBC repetido. Pacote idêntico a c60de451e9. Mantidas as suspensões e as lacunas históricas."
 }
