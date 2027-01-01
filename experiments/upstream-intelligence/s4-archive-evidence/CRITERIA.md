@@ -30,3 +30,15 @@ incluindo gêmeos e fraco de N6. Separar teste do elo ELF de consulta
 integrada. Retirar provas, cruzar IDs, restaurar positivos e repetir
 ruído e deriva. Inventário 80A–E, 17 listas conferidas. history.sh
 só troca a visão histórica e não fornece autoridade.
+
+## Nova reserva para correção do consumidor histórico
+
+Após 55072381dd, o exemplo independente revelou falha na listagem
+builds --id --details para v4. A consulta de seleção já funcionava.
+Antes de corrigir, reservar listagem conjunta v3/v4 no mesmo snapshot,
+leitura singular detalhada de ambos, recusa de usos cruzados e novo
+sítio rt_file.prg 66:12 (atribuição direta fora das expansões HBTEST).
+Novo descritor original sem teste prévio no painel, escolhido entre
+os executáveis utils do censo, contrib/hbnetio/utils/hbnetio/hbnetio.hbp.
+Preservar recusa de segurança se ocorrer. Repetir também os dois HBP
+positivos originais sem mudança de admissão, seleção ou instrumentação.
