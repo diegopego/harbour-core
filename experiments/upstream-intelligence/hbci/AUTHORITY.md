@@ -357,3 +357,15 @@ contribuição marcada e definição no destino do slot. Sem origem física
 para archive. Verificar prefixo 0.18.0 e recibo independente. Sem
 mudança no compilador, hbmk2, veto HBC, rotas retiradas ou suspensões.
 Testar perda de etiqueta, alternativas e reserva depois do SHA.
+
+## S4.4 · Painel e campanha
+
+Revistos alterações desde 55072381dd e conjunto desde 78242395c5.
+Conferidos os 17 grupos, regras e consumidores 80A–E. I01, O01, U01,
+D01. regression.sh inclui o painel atual e a montagem S3 histórica.
+panel.py lê a consulta instalada e verifica binários por ar p e
+struct, sem fornecer dados ao produto. adversarial.py isola junção
+ELF em fixtures C sem execução. cuts.py retira fatos antes do recibo.
+presentation.sh estende os limites S3 a bwrap e ao sítio em console.o.
+Sem entrada no prefixo. Testar guarda de árvore e referência externa.
+Produto inalterado. Manter suspensões e controles anteriores.
