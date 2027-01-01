@@ -441,3 +441,16 @@ integral de product_guard recusou a reserialização. Aplicar a mesma
 conversão aos mesmos dois campos nos candidatos, inclusive quando
 faltar âncora. Não mudar product, seleção, guarda ou contrato v4.
 Repetir ensaio Node e variar a reserva após novo congelamento.
+
+## N8.4–5 · Campanha do congelamento 66b12ade04
+
+Revistos diff, 17 grupos e consumidores 80A–E, em particular O01,
+I01, U01, V01, S01 e M01. check.py inspeciona relações instaladas
+contra previsões manuais e intervém apenas na segunda coleta privada.
+parity.py compara bytes sem usá-los para avaliar o grafo. wire.sh
+e wire.js exercitam a consulta via Harbour, Python e Number. Sem
+produção de evidência por esses clientes. regression.sh agora chama
+a campanha N8 que monta a base S4 histórica em leitura e roda ainda
+o trecho isolado original S4 com a versão atual. Nenhuma alteração
+em oráculos ou guardas. Validar instalação externa, perda, reservas
+e regressões completas. Suspensões preservadas.
