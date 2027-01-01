@@ -5,6 +5,7 @@ from pathlib import Path
 import tempfile
 
 from capture import fingerprint, run
+import archive
 import coordinator
 import elf64
 import evidence as proof
@@ -23,7 +24,7 @@ def layout_symbols(obj, folder):
     return dict(enumerate(elf64.read(obj, 1)[0])), {}
 
 
-def collect(area, root, view, config, requested):
+def collect(area, root, view, config, requested, names=()):
     cfg = config.get("hbmk", {})
     require(cfg.get("protocol") == 1 and Path(cfg["descriptor"]).parent == root,
             "crie perfil init --native-evidence com HBP na raiz e indexe novamente")
@@ -50,7 +51,7 @@ def collect(area, root, view, config, requested):
     if requested:
         require(str(contained(root, requested)) in plan["planned_units"], "unidade fora da construção")
     folder = Path(tempfile.mkdtemp(prefix="product-", dir=area))
-    facts, objects, flags, final, dynamic = proof.execute(folder, cfg, seen["hbmk"], plan, inputs)
+    facts, objects, flags, final, dynamic, candidates = proof.execute(folder, cfg, seen["hbmk"], plan, inputs, names)
     abi = native.layout(folder, flags, layout_symbols)
     units = {}
     for row, data in generations:
@@ -80,17 +81,20 @@ def collect(area, root, view, config, requested):
                                relations=data["relation_digest"], session=data["collection"]["run"],
                                consumer=consumer, table=tab, slots=slots)
     proof.join(units, objects, final)
+    if names:
+        archive.join(units, candidates)
     proof.remember(inputs, [p for p in folder.rglob("*") if p.is_file()])
     require(discover(root, config)[0] == seen, "receita alterada")
     binary = folder / "program"
-    payload = dict(origin=ORIGIN, format=3, plan=record["id"], members=[dict(m) for m in members],
+    origin = "hbmk2_archive_v4" if names else ORIGIN
+    payload = dict(origin=origin, format=4 if names else 3, plan=record["id"], members=[dict(m) for m in members],
                    units=units, abi=abi, product=dict(path=str(binary), **fingerprint(binary)), **facts)
     # Independent copy binds all projection fields even after SQL re-keying.
     receipt = folder / "receipt.json"
     receipt.write_text(canonical([payload, inputs]))
     proof.remember(inputs, [receipt])
     identity = project.add_build(area, snapshot, "native", payload, inputs)
-    return dict(snapshot=snapshot, build=identity, product=payload["product"], origin=ORIGIN,
+    return dict(snapshot=snapshot, build=identity, product=payload["product"], origin=origin,
                 selected=sum(bool(s["selection"]) for u in units.values() for s in u["slots"].values()))
 
 
@@ -100,7 +104,9 @@ def query(db, root, namespace, members, args, native_id, answer):
                         (snapshot, args.build)).fetchone()
     require(record and record["generation"] is None, "construção final ausente neste snapshot")
     payload, inputs = json.loads(record["payload"]), json.loads(record["inputs"])
-    require(payload["origin"] == ORIGIN and digest([snapshot, "native", None, payload, inputs]) == args.build,
+    version = payload["format"]
+    require((payload["origin"], version) in ((ORIGIN, 3), ("hbmk2_archive_v4", 4))
+            and digest([snapshot, "native", None, payload, inputs]) == args.build,
             "recibo de construção divergente")
     require(payload["members"] == [dict(m) for m in project.members_of(db, snapshot)],
             "membros de outra geração")
@@ -108,10 +114,10 @@ def query(db, root, namespace, members, args, native_id, answer):
                       (snapshot, payload["plan"])).fetchone()
     require(plan and payload["plan"] == digest([snapshot, "make", None, json.loads(plan["payload"]),
                                                json.loads(plan["inputs"])]), "plano ausente ou divergente")
-    require(payload["format"] == 3 and payload["execution"]["protocol"] == 1 and
+    require(payload["execution"]["protocol"] == 1 and
             json.loads(plan["payload"])["origin"] == coordinator.ORIGIN, "protocolo não aceito")
-    answer.update(build=args.build, product=payload["product"], plan=payload["plan"], origin=ORIGIN,
-                  version=3, control=payload["baseline"], allocated=payload["allocated"])
+    answer.update(build=args.build, product=payload["product"], plan=payload["plan"], origin=payload["origin"],
+                  version=version, control=payload["baseline"], allocated=payload["allocated"])
     changed = project.changed_inputs(inputs)
     if changed:
         return dict(answer, state="stale", changed=changed, first_missing="build-input")
@@ -167,9 +173,12 @@ def query(db, root, namespace, members, args, native_id, answer):
             if slot:
                 item.update(symbol=slot["symbol"], entry=slot["entry"], archive_coverage="unknown",
                             product_selection=slot["selection"])
+                if version == 4:
+                    item.update(archive_candidates=slot["archive_candidates"],
+                                archive_coverage="marked-subset")
                 gap = ("provider-source" if slot["selection"] else "external-relocation"
                        if not slot["entry"]["relocation"] else "static-link-proof")
-        if item["product_selection"]:
+        if item["product_selection"] and item["product_selection"].get("kind") != "archive":
             item["provider_source"] = physical(namespace, args.build, units, evidence, item["product_selection"])
             if item["provider_source"]:
                 gap = "runtime-dispatch"

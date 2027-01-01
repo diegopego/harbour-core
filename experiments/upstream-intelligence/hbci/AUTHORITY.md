@@ -344,3 +344,16 @@ oficiais desde a base. Pacote idêntico a c60de451e9. Campanha completa
 em 0fcfd13d93, referência externa antes e depois, onze desvios recusados,
 três falhas históricas ainda presentes. Permanecem as suspensões e a
 separação entre prova de link, origem física, candidato e execução.
+
+## S4.3 · Produto congelável
+
+Diff desde 78242395c5, conferidos inventário e consumidores dos 17
+grupos 80A–E. U01, O01, D01 e I01. S3 continua em v3 sem --archive.
+A extensão v4 usa driver v2 na ligação montada, archive.instrument,
+resolve e join, evidence.execute, product.collect e query, cli e
+product_guard. Cópia sob montagem privada, depfiles, GElf, intervenção
+local e comparação de controles conforme decisões S4. Somente
+contribuição marcada e definição no destino do slot. Sem origem física
+para archive. Verificar prefixo 0.18.0 e recibo independente. Sem
+mudança no compilador, hbmk2, veto HBC, rotas retiradas ou suspensões.
+Testar perda de etiqueta, alternativas e reserva depois do SHA.

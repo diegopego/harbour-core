@@ -184,6 +184,7 @@ def parser():
     runtime.add_argument("--trace-vm", action="store_true",
                          help="instrumentar o ponto de seleção de mensagens na VM privada da fixture")
     product = actions.add_parser("build-product", help="Construir HBP com --native-evidence sem executar")
+    product.add_argument("--archive", action="append", default=[], help="biblioteca do Core, ex. libhbrtl.a")
     choice = product.add_mutually_exclusive_group(required=True)
     choice.add_argument("--all-units", action="store_true", help="Observar todos os PRGs na mesma ligação")
     choice.add_argument("--unit", help="PRG consumidor")
@@ -430,7 +431,7 @@ def run(args):
             return rebuild(area, root, view, config)
         if action == "build-product":
             import product
-            return product.collect(area, root, view, config, args.unit)
+            return product.collect(area, root, view, config, args.unit, args.archive)
         if action == "observe-link":
             raise ValueError("observe-link histórico, inelegível para certificação. Use build-product")
         require(1 <= args.limit <= 100 and args.offset >= 0, "paginação fora do recorte")
@@ -492,7 +493,8 @@ def main():
         args = parser().parse_args()
         result = run(args)
         if args.action == "product-provider":
-            result.update(schema="hbci.product-provider", version=3)
+            result.update(schema="hbci.product-provider")
+            result.setdefault("version", 3)
         if args.action == "registration":
             result.update(schema="hbci.registration", version=1)
         if args.action == "call-graph":

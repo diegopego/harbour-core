@@ -3,6 +3,7 @@ from pathlib import Path
 import json
 import re
 
+import archive
 import coordinator
 import elf64
 from capture import fingerprint
@@ -27,11 +28,23 @@ def prerequisites(path, expected):
     return items
 
 
-def execute(folder, cfg, seen, plan, inputs):
+def execute(folder, cfg, seen, plan, inputs, names):
     work, binary = folder / "work", folder / "program"
     baseline = coordinator.invoke(folder, cfg, seen, control=True)
     work.rename(folder / "control")
     binary.rename(folder / "baseline")
+    archives = []
+    if names:
+        lib = Path(cfg["binary"]).parents[3] / "lib/linux/gcc"
+        require(len(set(names)) == len(names), "archive repetido")
+        for name in names:
+            path = lib / name
+            require(re.fullmatch(r"lib[A-Za-z0-9_+-]+[.]a", name) and path.resolve() == path
+                    and path.is_file(), "archive fora da instalação")
+            remember(inputs, [path])
+            archives.append(archive.instrument(path, folder / name, folder / "member.tmp"))
+        remember(inputs, ["/usr/bin/bwrap"])
+        (folder / "archives.json").write_text(json.dumps([a for a, rows in archives]))
     actual = coordinator.invoke(folder, cfg, seen)
     require(plan["planned"] and all(plan[k] == actual[k] for k in
             ("protocol", "origin", "planned_units", "compiler_options", "c", "tool", "files", "cwd")),
@@ -42,7 +55,8 @@ def execute(folder, cfg, seen, plan, inputs):
         for role in ("control", "observed"):
             key = role + "-" + phase
             cmd = json.loads((folder / (key + ".json")).read_bytes())
-            require(cmd["protocol"] == 1 and cmd["status"] == 0 and cmd["argv"][0] == "/usr/bin/gcc"
+            protocol = 2 if names and key == "observed-link" else 1
+            require(cmd["protocol"] == protocol and cmd["status"] == 0 and cmd["argv"][0] == "/usr/bin/gcc"
                     and not any(x.startswith("@") for x in cmd["argv"]), "execução GCC inválida")
             commands[key] = cmd
         ref = commands["control-" + phase]
@@ -73,9 +87,21 @@ def execute(folder, cfg, seen, plan, inputs):
         rec.update(source=source, dependencies=deps)
     final, dynamic, alloc = elf64.read(binary, 3)
     require(alloc == elf64.read(folder / "baseline", 3)[2], "seções alocadas divergentes")
+    candidates = {}
+    require(link["mounts"] == [a for a, rows in archives], "montagem divergente")
+    if archives:
+        require(loaded == prerequisites(folder / "normal.d", binary), "resolução alterada")
+        for a, rows in archives:
+            require(a["path"] in loaded and inputs[a["path"]] == a["sha256"]
+                    and fingerprint(a["copy"])["sha256"] == a["marked"], "archive divergente")
+        control, _, sections = elf64.read(folder / "direct", 3)
+        require(sections == alloc, "intervenção alterou alocação")
+        require([s for s in control if s["bind"]] == [s for s in final if s["bind"]],
+                "símbolos externos alterados")
+        candidates = archive.resolve(archives, final, control)
     return (dict(execution=actual, commands=commands, control=baseline,
                  baseline=fingerprint(folder / "baseline"), allocated=digest(alloc)),
-            objects, flags, final, dynamic)
+            objects, flags, final, dynamic, candidates)
 
 
 def unique(symbols, name):

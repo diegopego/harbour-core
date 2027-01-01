@@ -43,9 +43,24 @@ def main():
         for i, arg in enumerate(argv):
             if arg.endswith(".o") and Path(arg).parent == folder / "work":
                 objects.append(stamp(Path(arg), f"hbci_local_{i}"))
-    result = subprocess.run(argv)
+    mounts, wrapper = [], []
+    request = folder / "archives.json"
+    if objects and request.exists():
+        # Observe library resolution before changing the mount view.
+        subprocess.run(argv, check=True)
+        (folder / "ld.d").rename(folder / "normal.d")
+        (folder / "program").rename(folder / "direct")
+        mounts = json.loads(request.read_bytes())
+        wrapper = ["/usr/bin/bwrap", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+                   "--bind", str(folder), str(folder)]
+        for item in mounts:
+            wrapper.extend(["--ro-bind", item["copy"], item["path"]])
+        result = subprocess.run([*wrapper, *argv])
+    else:
+        result = subprocess.run(argv)
     with (folder / f"{role}-{phase}.json").open("x") as f:
-        json.dump(dict(protocol=1, argv=argv, cwd=os.getcwd(), objects=objects, status=result.returncode), f)
+        json.dump(dict(protocol=2 if mounts else 1, argv=argv, cwd=os.getcwd(), objects=objects,
+                       mounts=mounts, wrapper=wrapper, status=result.returncode), f)
     return result.returncode
 
 
