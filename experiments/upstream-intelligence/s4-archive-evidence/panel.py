@@ -154,15 +154,23 @@ for case, root, desc, sites, libs in [
             assert row['payload']['format']==version and row['state']=='historical_capture'
             assert row['id']==identity and not row['changed']
             q('uses','--build',identity,code=3)
+        assert q('builds','--id','0'*64)['observed']==0
+        assert q('builds','--id',b,'--offset','1')['rows']==[]
         extra = ('rt_file.prg',66,12)
         row, = at(b,extra)['rows']
         assert at(b,(row['id'],))['rows']==[row]
         out(case='mixed-history', listed=len(receipts), refused=3, position=extra,
             decision=row['decision'], symbol=row['entry']['elf_symbol']['name'],
             member=(row['product_selection'] or {}).get('member',{}).get('name'))
+        extra = ('rt_misc.prg',101,14)
+        row, = at(b,extra)['rows']
+        assert at(b,(row['id'],))['rows']==[row]
+        out(case='cardinality', absent=1, offset=1, position=extra, decision=row['decision'],
+            symbol=row['entry']['elf_symbol']['name'],
+            member=(row['product_selection'] or {}).get('member',{}).get('name'))
 
 
-for path in ('contrib/hbnetio/utils/hbnetio/hbnetio.hbp','utils/hbi18n/hbi18n.hbp',
+for path in ('utils/hbmk2/hbmk2.hbp', 'contrib/hbnetio/utils/hbnetio/hbnetio.hbp','utils/hbi18n/hbi18n.hbp',
              'tests/extend1.hbp','contrib/hbformat/utils/hbformat.hbp'):
     root=(Path.cwd()/path).parent
     state=d/'exclusions'

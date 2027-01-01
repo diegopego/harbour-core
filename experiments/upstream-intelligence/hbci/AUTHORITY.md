@@ -395,3 +395,9 @@ descartado para selection também chegava a project.observation_rows,
 que exige o ID de build para filtrar. Preservar o argumento original
 nessa passagem. Todos os demais comandos já recebiam esse valor.
 Sem nova autoridade, modificação do produto ELF ou das suspensões.
+
+## S4.4 · Campanha após correção
+
+Revistos testes novos de cardinalidade e reservas, consumidores dos
+17 grupos e congelamento 23e79d562f. Apenas painel externo desde a
+correção. Revalidar os dois formatos, referência e guardas.
