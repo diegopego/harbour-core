@@ -1235,3 +1235,173 @@
 +                     location->first = location->last = up17_token( pToken, pToken->value );
                    return pLex->iState;
                 }
+--- a/src/compiler/hbdead.c
++++ b/src/compiler/hbdead.c
+@@ -46,6 +46,47 @@
+
+ #include "hbcomp.h"
+ #include "hbassert.h"
++
++/* Private single-process observer. Coordinates are local to this traversal. */
++static FILE * n8;
++static HB_BOOL n8probe;
++
++void hbci_flow_node( PHB_HFUNC f, HB_SIZE pc )
++{
++   if( n8 )
++      fprintf( n8, "N %lu %u %u\n", ( unsigned long ) pc, f->pCode[ pc ],
++               f->pCode[ pc ] == HB_P_LINE ?
++               ( unsigned ) HB_PCODE_MKUSHORT( &f->pCode[ pc + 1 ] ) : 0 );
++}
++
++void hbci_flow( HB_COMP_DECL, int phase )
++{
++   const char * path = getenv( "HBCI_FLOW" );
++   if( path )
++   {
++      PHB_HFUNC f = HB_COMP_PARAM->functions.pLast;
++      if( phase )
++      {
++         n8 = fopen( path, "ab" );
++         if( ! n8 )
++            abort();
++         fprintf( n8, "F1 %d %lu %d %d %u %s\n", phase, ( unsigned long ) f->nPCodePos,
++                  f->szName == NULL, !!( f->funFlags & HB_FUNF_FILE_DECL ), HB_COMP_PARAM->currLine, f->szName ? f->szName : "" );
++         if( phase == 1 )
++         {
++            n8probe = HB_TRUE;
++            hb_compCodeTraceMarkDead( HB_COMP_PARAM, f );
++            n8probe = HB_FALSE;
++         }
++      }
++      if( phase != 2 )
++      {
++         if( fputs( "Z\n", n8 ) < 0 || ferror( n8 ) || fclose( n8 ) )
++            abort();
++         n8 = NULL;
++      }
++   }
++}
+
+ /* helper structure to pass information */
+ typedef struct _HB_CODETRACE_INFO
+@@ -113,6 +154,17 @@
+ {
+    memset( &pInfo->pCodeMark[ nPCodePos ], 2, nSize );
+ }
++
++/* Observe the requested successor before visited checks and queue draining. */
++static HB_SIZE hbci_target( const char * handler, char kind, HB_SIZE pc )
++{
++   if( n8 )
++      fprintf( n8, "E %s %c %lu\n", handler, kind, ( unsigned long ) pc );
++   return pc;
++}
++
++#define hb_compCodeTraceAddJump(c,p) hb_compCodeTraceAddJump(c,hbci_target(__func__,'A',p))
++#define hb_compCodeTraceNextPos(c,p) hb_compCodeTraceNextPos(c,hbci_target(__func__,'N',p))
+
+ /*
+  * PCODE trace functions
+@@ -560,7 +612,9 @@
+
+    hb_compPCodeTrace( pFunc, ( const PHB_PCODE_FUNC * ) pFuncTable, ( void * ) &code_info );
+
+-   if( code_info.fFinished )
++   if( n8 && code_info.fFinished )
++      fputs( "D\n", n8 );
++   if( ! n8probe && code_info.fFinished )
+    {
+       HB_SIZE nPos = 0, nCount = 0;
+       HB_BYTE bLastCode = HB_P_LAST_PCODE;
+--- a/src/compiler/hbpcode.c
++++ b/src/compiler/hbpcode.c
+@@ -570,6 +570,8 @@
+    }
+ }
+
++extern void hbci_flow_node( PHB_HFUNC, HB_SIZE );
++
+ void hb_compPCodeTrace( PHB_HFUNC pFunc, const PHB_PCODE_FUNC * pFunctions, void * cargo )
+ {
+    HB_SIZE nPos = 0;
+@@ -583,6 +585,7 @@
+       if( opcode < HB_P_LAST_PCODE )
+       {
+          PHB_PCODE_FUNC pCall = pFunctions[ opcode ];
++         hbci_flow_node( pFunc, nPos );
+          if( pCall )
+             nPos = pCall( pFunc, nPos, cargo );
+          else
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -1376,6 +1376,8 @@
+ }
+
+ /* Jump Optimizer and dummy code eliminator */
++extern void hbci_flow( HB_COMP_DECL, int );
++
+ static void hb_compOptimizeJumps( HB_COMP_DECL )
+ {
+    HB_BYTE * pCode = HB_COMP_PARAM->functions.pLast->pCode;
+@@ -1387,8 +1389,11 @@
+    if( ! HB_COMP_ISSUPPORTED( HB_COMPFLAG_OPTJUMP ) )
+       return;
+
++   hbci_flow( HB_COMP_PARAM, 1 );
+    hb_compOptimizePCode( HB_COMP_PARAM, HB_COMP_PARAM->functions.pLast );
++   hbci_flow( HB_COMP_PARAM, 2 );
+    hb_compCodeTraceMarkDead( HB_COMP_PARAM, HB_COMP_PARAM->functions.pLast );
++   hbci_flow( HB_COMP_PARAM, 0 );
+
+    for( iPass = 0; iPass < 4 && ! HB_COMP_PARAM->fExit; ++iPass )
+    {
+--- a/src/compiler/hbdead.c
++++ b/src/compiler/hbdead.c
+@@ -221,6 +221,7 @@
+    HB_BYTE * pAddr = &pFunc->pCode[ nPCodePos + 1 ];
+    HB_SIZE nAlwaysPos = nPCodePos + HB_PCODE_MKINT24( pAddr );
+
++   if( n8 ) fputs( "X\n", n8 );
+    hb_compCodeTraceMark( cargo, nPCodePos, 4 );
+    hb_compCodeTraceAddJump( cargo, nAlwaysPos );
+
+@@ -232,6 +233,7 @@
+    HB_BYTE * pAddr = &pFunc->pCode[ nPCodePos + 1 ];
+    HB_SIZE nAlwaysEndPos = nPCodePos + HB_PCODE_MKINT24( pAddr );
+
++   if( n8 ) fputs( "X\n", n8 );
+    hb_compCodeTraceMark( cargo, nPCodePos, 4 );
+    hb_compCodeTraceAddJump( cargo, nAlwaysEndPos );
+
+@@ -252,6 +254,7 @@
+       hb_compCodeTraceAddJump( cargo, nRecoverPos - 4 );
+    }
+
++   if( n8 ) fputs( "X\n", n8 );
+    hb_compCodeTraceMark( cargo, nPCodePos, 4 );
+    hb_compCodeTraceAddJump( cargo, nRecoverPos );
+
+@@ -263,6 +266,7 @@
+    HB_BYTE * pAddr = &pFunc->pCode[ nPCodePos + 1 ];
+    HB_SIZE nNewPos = nPCodePos + HB_PCODE_MKINT24( pAddr );
+
++   if( n8 ) fputs( "X\n", n8 );
+    hb_compCodeTraceMark( cargo, nPCodePos, 4 );
+
+    return hb_compCodeTraceNextPos( cargo, nNewPos );
+@@ -336,6 +340,7 @@
+    HB_SYMBOL_UNUSED( nPCodePos );
+
+    hb_compCodeTraceMark( cargo, nPCodePos, 1 );
++   if( n8 ) fputs( "T\n", n8 );
+    return hb_compCodeTraceNextPos( cargo, cargo->nPCodeSize );
+ }
+
+@@ -345,5 +350,6 @@
+    HB_SYMBOL_UNUSED( nPCodePos );
+
+    hb_compCodeTraceMark( cargo, nPCodePos, 1 );
++   if( n8 ) fputs( "T\n", n8 );
+    return hb_compCodeTraceNextPos( cargo, cargo->nPCodeSize );
+ }
