@@ -42,3 +42,14 @@ Novo descritor original sem teste prévio no painel, escolhido entre
 os executáveis utils do censo, contrib/hbnetio/utils/hbnetio/hbnetio.hbp.
 Preservar recusa de segurança se ocorrer. Repetir também os dois HBP
 positivos originais sem mudança de admissão, seleção ou instrumentação.
+
+## Reserva de cardinalidade
+
+A inspeção de uma página histórica do guia em d8ce5897c8 trouxe também
+o plano, embora o operador indicasse um único build. Em 78242395c5
+queries já descartava esse ID antes de observation_rows. Exigir página
+única para cada ID e vazia para ID inexistente e para deslocamento 1.
+Reservar outra ocorrência em rt_misc.prg 101:14 e o HBP original do
+próprio coordenador, utils/hbmk2/hbmk2.hbp, mantendo os vetos da
+revisão de segurança. O ensaio de cardinalidade não autoriza alterar
+quais entradas podem fornecer símbolos.
