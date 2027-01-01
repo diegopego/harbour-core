@@ -14,3 +14,8 @@ for (const n of [proof.extract.product_selection.member.tag, proof.extract.produ
   assert.equal(BigInt(n), 1903967291919501824n)
   assert.equal(JSON.stringify(n), '1903967291919501800')
 }
+assert.equal(s.member.tag, String(a))
+for (const candidate of wire.page.rows[0].archive_candidates) {
+  assert.equal(typeof candidate.member.tag, 'string')
+  if (candidate.anchor) assert.equal(candidate.member.tag,candidate.anchor.size)
+}

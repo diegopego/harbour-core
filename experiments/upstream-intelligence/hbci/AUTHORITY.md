@@ -432,3 +432,12 @@ apenas para selecionar opções, sem inferência sobre o link. CLI e
 flow-client só projetam relações. Exigir testes de remoção, troca
 de alvo, geração, instalação e paridade. Mantidas as retiradas de
 80E e suspensões fora de N8.
+
+## N8.4 · Transporte integral da seleção singular
+
+Confronto com a página real de OutStd e os 17 grupos, I01 e U01.
+O primeiro adaptador omitiu as cópias nos candidatos e a comparação
+integral de product_guard recusou a reserialização. Aplicar a mesma
+conversão aos mesmos dois campos nos candidatos, inclusive quando
+faltar âncora. Não mudar product, seleção, guarda ou contrato v4.
+Repetir ensaio Node e variar a reserva após novo congelamento.

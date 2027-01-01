@@ -10,14 +10,17 @@ def convert(page, encode):
     row, = page["rows"]
     s = row["product_selection"]
     require(page["version"] == 4 and s["kind"] == "archive")
-    for obj, key in ((s["member"], "tag"), (s["anchor"], "size")):
-        value = obj[key]
-        if encode:
-            require(type(value) is int)
-            obj[key] = str(value)
-        else:
-            require(type(value) is str and str(int(value)) == value)
-            obj[key] = int(value)
+    for selection in (s, *row["archive_candidates"]):
+        for obj, key in ((selection["member"], "tag"), (selection.get("anchor"), "size")):
+            if obj is None:
+                continue
+            value = obj[key]
+            if encode:
+                require(type(value) is int)
+                obj[key] = str(value)
+            else:
+                require(type(value) is str and str(int(value)) == value)
+                obj[key] = int(value)
     return page
 
 
