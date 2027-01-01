@@ -1,6 +1,6 @@
 {
-  "revision": "c426d914d29a8bfd481d1cc97d9af87e267d279e",
-  "inventory_sha256": "0d7e042813b91a334c3bdef3b06b5fe8bb83e21cd80cb6f88fd4bed67353910a",
+  "revision": "baac41024df8e6c82f59004397b3d73b37f053ff",
+  "inventory_sha256": "243fb6c50834c24b598c9e45f13f63b75c843800f655dbe377dd895873a59810",
   "decision": "authority-reviewed",
-  "scope": "S4.4 revisão de leitura histórica e testes adicionais, 17 grupos e consumidores. Produto d8ce5897c8 e reserva independente. Mantidas as suspensões."
+  "scope": "S4.4 painel e consulta de histórico corrigida, produto 23e79d562f. Conferidos 17 grupos e consumidores. Mantidas as suspensões."
 }
