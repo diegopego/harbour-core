@@ -1,6 +1,6 @@
 {
-  "revision": "38f4a8a6fd5eb919bd339a5f9a60db10120840d4",
-  "inventory_sha256": "4aae3faf679cb481ce4d67771ed30ea91a0042995c8ce98cf5e90e5613074d0b",
+  "revision": "c426d914d29a8bfd481d1cc97d9af87e267d279e",
+  "inventory_sha256": "0d7e042813b91a334c3bdef3b06b5fe8bb83e21cd80cb6f88fd4bed67353910a",
   "decision": "authority-reviewed",
-  "scope": "S4.4 painel instalado e histórico. Revistos 17 grupos e consumidores, produto 55072381dd, archive v4 optativo. Mantidas as suspensões."
+  "scope": "S4.4 revisão de leitura histórica e testes adicionais, 17 grupos e consumidores. Produto d8ce5897c8 e reserva independente. Mantidas as suspensões."
 }
