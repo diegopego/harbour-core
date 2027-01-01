@@ -1,5 +1,14 @@
 # Arquitetura
 
+## S3 · HBCI 0.17.0
+
+Use o [guia de evidência nativa](NATIVE-EVIDENCE.md). A prova de
+seleção exige o perfil --native-evidence, build explícito, resposta
+hbci.product-provider 3, referência externa e guarda de automação.
+Estado 2 e banco 201 requerem área nova. As orientações anteriores de
+link por observe-link, linker_selected, contexto de usos e produto 1
+ou 2 descrevem o histórico. Planos sem eventos são exploratórios.
+
 ```mermaid
 flowchart LR
     T["Prefixo hbci e releases"] --> O["Compilador oficial observado"]

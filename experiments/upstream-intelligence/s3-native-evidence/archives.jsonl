@@ -1,0 +1,6 @@
+{"case": "alert", "build": "40d46e8d6196cc8b7a4eb7914385a9818edd55e34c4cab7cbb439d8c0aaa22b1", "decision": "unknown", "gap": "static-link-proof", "symbol": "HB_FUN_HB_COLORINDEX", "offset": 176}
+{"case": "adir", "build": "40d46e8d6196cc8b7a4eb7914385a9818edd55e34c4cab7cbb439d8c0aaa22b1", "decision": "unknown", "gap": "static-link-proof", "symbol": "HB_FUN_HB_FNAMESPLIT", "offset": 80}
+{"case": "pair", "discovered": 6, "gap": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "weak", "discovered": 1, "gap": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "dynamic", "discovered": 1, "gap": "depend\u00eancia HBC fora do protocolo S3"}
+{"case": "twins", "discovered": 2, "gap": "depend\u00eancia HBC fora do protocolo S3"}

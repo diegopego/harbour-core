@@ -44,3 +44,22 @@ Não introduza nem amplie réplicas de regras léxicas, sintáticas ou semântic
 ## Encerramento experimental de 80E
 
 O [registro por consumidor](../80a-80e-authority/rules.json) e o [relatório diferencial](../80a-80e-authority/REPORT.md) delimitam o que restou operacional em A. A ABI 10 preserva decisões observadas e retira dependências de simulação. O ensaio é parcial. Diego ainda precisa decidir sobre uma eventual fonte compartilhada de transferências e registro. Nenhuma escolha de extensão, linguagem ou serviço foi feita.
+
+## S3 · Evidência de construção
+
+Para certificar um fato, siga a proveniência até o produtor, inclusive
+descoberta, filtros, vetos, caches e dependências indiretas. Não use
+mensagens humanas, dumps, trace de console, tabelas de apresentação
+ou cabeçalhos de mapas para decidir sucesso, cobertura ou semântica.
+Mudar o transporte para JSON não muda a autoridade. Exija contrato,
+versão e escopo dos canais estruturados. Não replique decisões de
+hbmk2, GCC, ld ou carregador. Separe plano, execução da ferramenta,
+seleção no produto, origem física e execução do aplicativo.
+
+Em S3 somente o perfil explícito de eventos e a resposta de produto
+v3 admitem a seleção no recorte documentado. Verifique a referência
+externa, teste a perda de cada testemunho e preserve controles
+positivos em projetos originais. Planos antigos e recibos N6/N7
+não certificam o link. Mantenha a revisão de autoridade e o commit
+exclusivo do recibo. N8, 91–95, inferência, despacho certificado e
+edição automática continuam suspensos.

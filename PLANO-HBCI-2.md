@@ -342,3 +342,23 @@ expressão. Uso parcial no Core, com barreiras para receita mista e
 definições múltiplas. Adoção 11/12 e três falhas estritas herdadas.
 Preservar as suspensões de fluxo, despacho certificado, edição automática
 e contratos. Sem autorização para N8 ou 91–95.
+
+## S3 · Evidência nativa em projeto misto
+
+Diego autorizou [S3.1–S3.5](experiments/upstream-intelligence/s3-native-evidence/SPEC.md)
+sobre 3ce0d3c752bbb3dfa94039ce45380ab3e90794b1.
+O [relatório](experiments/upstream-intelligence/s3-native-evidence/REPORT.md)
+e o [guia](experiments/upstream-intelligence/hbci/NATIVE-EVIDENCE.md)
+registram a seleção e origem em hbtest original com HBCI 0.17.0,
+ABI 16. Conferir a origem de todas as decisões, inclusive vetos e
+dados persistidos. Excluir da certificação leituras de apresentação
+humana, mesmo reserializadas. Exigir canais estruturados versionados,
+prova por construção, retirada de testemunhas, comparação positiva e
+regressão histórica separada. Sem duplicar regras das ferramentas.
+Planos legados não participam da prova de link.
+
+A cobertura segue parcial. HBX, pacotes e membros de archive carecem
+de evidência própria. Adoção 11/12 e três falhas estritas herdadas.
+Preservar a fiscalização de drift, as retiradas de 80E e as suspensões
+de fluxo, inferência, despacho e edição. Sem autorização para N8 ou
+91–95.

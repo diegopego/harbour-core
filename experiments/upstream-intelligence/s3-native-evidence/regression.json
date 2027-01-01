@@ -1,0 +1,208 @@
+{
+  "campaign": "0fcfd13d93960c85ec05586cf0c9df3583228767",
+  "launcher": 0,
+  "current": {
+    "drift": 11,
+    "n3": {
+      "savebuff": [
+        6,
+        18
+      ],
+      "alert": [
+        16,
+        94
+      ],
+      "adir": [
+        18,
+        83
+      ],
+      "readkey": [
+        1,
+        15
+      ]
+    },
+    "n4": {
+      "three": 3,
+      "homonyms": 4,
+      "one": 2,
+      "two": 2
+    },
+    "n5": [
+      "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl False",
+      "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl False",
+      "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl False",
+      "src/rtl/tgetlist.prg 82 HBGETLIST Settle HBGETLIST_SETTLE 656 decl True",
+      "src/rtl/tgetlist.prg 83 HBGETLIST Reader HBGETLIST_READER 234 decl True",
+      "src/rtl/tgetlist.prg 89 HBGETLIST GetReadVar HBGETLIST_GETREADVAR 755 decl True"
+    ],
+    "signatures": {
+      "1f14b13e5d508e6f8d6c17a67efc996ca01c852443f53ca58fb88474c523ced7": 6
+    }
+  },
+  "historical": {
+    "projects": 74,
+    "repeatable": true,
+    "batch": {
+      "discovered": 301,
+      "eligible": 226,
+      "selected": 226,
+      "attempted": 226,
+      "accepted": 226,
+      "refused": 0,
+      "excluded": 75,
+      "reused": 0,
+      "ch_physical": 91,
+      "ch_participations": 257
+    },
+    "historical": [
+      "test_operational.py:193",
+      "runtime_link.py:139",
+      "real-gc0 [(57, 13, 'AFILE', 'A'), (91, 16, 'AFILE', 'A'), (121, 16, 'AFILE', 'A')] []",
+      "menuto-reservado [(305, 13, 'AMENUITEM', 'A'), (310, 17, 'AMENUITEM', 'A')] [(310, 17, 'AMENUITEM', 'U')]"
+    ],
+    "scale": {
+      "m19": 62,
+      "rtl": 74,
+      "core": 112
+    },
+    "n2c": [
+      "old_parameter",
+      "old_local",
+      "origin",
+      "activation",
+      "collision",
+      "suppressed",
+      "swapped",
+      "same_output",
+      "transitive",
+      "indirect",
+      "unknown",
+      "stringized",
+      "related",
+      "activated_use"
+    ],
+    "parity": {
+      "real-gc0": 0,
+      "fixture-gc0": 0,
+      "fixture-gc3": 0,
+      "fixture-define-gc3": 0,
+      "fixture-invalida": 1,
+      "reservado-gc0": 0,
+      "identity-gc0": 0,
+      "identity-gc3": 0,
+      "limites-gc0": 0,
+      "limites-gc3": 0,
+      "troca-parametro": 0,
+      "troca-local": 0,
+      "intramodulo-gc0": 0,
+      "intramodulo-gc3": 0,
+      "outer-param": 1,
+      "introspect": 0,
+      "lexical-gap": 0,
+      "menuto-reservado": 0
+    },
+    "adoption": [
+      "Onde o método GetReadVar é registrado?"
+    ],
+    "n1": {
+      "w1": 8,
+      "w3": 8,
+      "client": "ok",
+      "core": "ok",
+      "hbp": "ok",
+      "conflict": "ok"
+    },
+    "n2b": 21,
+    "n3": {
+      "savebuff": [
+        6,
+        18
+      ],
+      "alert": [
+        16,
+        94
+      ],
+      "adir": [
+        18,
+        83
+      ],
+      "readkey": [
+        1,
+        15
+      ]
+    },
+    "s2": [
+      "2-18-assigned accept",
+      "3-4-discard accept",
+      "4-11-left accept",
+      "4-17-argument accept",
+      "4-34-right accept",
+      "8-11-return accept",
+      "10-11-return accept",
+      "missing-receiver reject",
+      "invalid reject",
+      "consumers.0.role reject",
+      "result_use reject",
+      "consumers.0.position reject",
+      "consumers.0.first_missing reject",
+      "consumers.0.receivers.0.role reject",
+      "consumers.0.evidence reject",
+      "id reject",
+      "provider.id reject",
+      "arguments.0.position reject",
+      "arguments.0.first_missing reject",
+      "arguments.0.expression.id reject",
+      "arguments.0.formal.id reject",
+      "emissions.0.count reject",
+      "emissions.0.use reject",
+      "inputs.0.position reject",
+      "returns.0.evidence reject",
+      "transport reject",
+      "first_missing.receiver reject",
+      "first_missing.value reject",
+      "@observed reject",
+      "@rows reject",
+      "@diagnostics reject",
+      "@summary.accepted reject",
+      "@next_offset reject",
+      "@first_missing reject",
+      "@state reject",
+      "duplicate-consumers reject",
+      "duplicate-arguments reject",
+      "duplicate-returns reject",
+      "duplicate-emissions reject",
+      "omit-id reject",
+      "omit-first_missing reject",
+      "omit-arguments reject",
+      "omit-provider reject",
+      "omit-result_use reject",
+      "formal-swap reject",
+      "malformed reject",
+      "duplicate-key reject"
+    ],
+    "n6": {
+      "sites": {
+        "three": 2,
+        "pair": 4,
+        "seixo": 2,
+        "lagoa": 2,
+        "rtl6": 2
+      },
+      "cuts": 20,
+      "restored": 20
+    },
+    "n7": {
+      "sites": {
+        "three": 6,
+        "conditional": 5,
+        "ridge": 4,
+        "river": 3,
+        "rtl": 2,
+        "expanded": 1,
+        "oak": 5,
+        "dune": 3
+      },
+      "builds": 12
+    }
+  }
+}

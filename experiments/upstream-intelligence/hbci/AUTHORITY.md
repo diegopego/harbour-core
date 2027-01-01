@@ -330,3 +330,17 @@ mudança das expectativas ou escrita no Git do usuário. A guarda interna
 e os onze desvios passaram nessa montagem. Verificados guia, cliente
 instalado, pergunta, inventário e prova compacta do hbtest. Sem alteração
 do produto ou das retiradas. Reexecutar check e all.
+
+## S3.5 · Revisão de entrega
+
+Desde 0fcfd13d93960c85ec05586cf0c9df3583228767, revistos relatório,
+orientações, resultados e archives.sh. O complemento consome index e
+product-provider do prefixo, não produz evidência e não entra no pacote.
+Preserva unknown para as duas referências RTL e exige recusa HBC nos
+quatro controles do laboratório histórico. U01, I01 e O01 sem nova
+atribuição. Revisados os consumidores dos 17 grupos contra rules.json
+e freeze.json. Sem alteração no inventário 80A–E, verificador ou fontes
+oficiais desde a base. Pacote idêntico a c60de451e9. Campanha completa
+em 0fcfd13d93, referência externa antes e depois, onze desvios recusados,
+três falhas históricas ainda presentes. Permanecem as suspensões e a
+separação entre prova de link, origem física, candidato e execução.
