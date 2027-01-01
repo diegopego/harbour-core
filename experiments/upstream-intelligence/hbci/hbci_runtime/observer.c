@@ -681,10 +681,62 @@ void up18_capture_end( PHB_HVAR descriptor )
       up17_event( "capture-end\t%lu", id );
 }
 
+/* Line provenance is valid only in the original frame, before compaction. */
+typedef struct HB_FLOW_LINE
+{
+   PHB_HFUNC frame;
+   HB_SIZE pc;
+   unsigned long line;
+   const char * module;
+   struct HB_FLOW_LINE * next;
+} HB_FLOW_LINE;
+
+static HB_FLOW_LINE * flow_lines;
+
+void hbci_line_emit( HB_COMP_DECL )
+{
+   if( up17_enabled() && getenv( "HBCI_FLOW" ) )
+   {
+      HB_FLOW_LINE * item = ( HB_FLOW_LINE * ) hb_xgrab( sizeof( HB_FLOW_LINE ) );
+      item->frame = HB_COMP_PARAM->functions.pLast;
+      item->pc = item->frame->nPCodePos;
+      item->line = HB_COMP_PARAM->currLine;
+      item->module = HB_COMP_PARAM->currModule;
+      item->next = flow_lines;
+      flow_lines = item;
+   }
+}
+
+const char * hbci_line_origin( PHB_HFUNC frame, HB_SIZE pc, unsigned long line )
+{
+   HB_FLOW_LINE * item;
+   for( item = flow_lines; item; item = item->next )
+      if( item->frame == frame && item->pc == pc )
+         return item->line == line && item->module ? up17_hex( item->module ) : "-";
+   return "-";
+}
+
+static void flow_forget( PHB_HFUNC frame )
+{
+   HB_FLOW_LINE ** link = &flow_lines;
+   while( *link )
+   {
+      HB_FLOW_LINE * item = *link;
+      if( item->frame == frame )
+      {
+         *link = item->next;
+         hb_xfree( item );
+      }
+      else
+         link = &item->next;
+   }
+}
+
 void up17_owner_end( PHB_HFUNC owner )
 {
    unsigned long id = owners ? remove_link( &owners, owner ) : 0;
    UP18_PCODE ** link = &call_positions;
+   flow_forget( owner );
    while( *link )
    {
       UP18_PCODE * p = *link;

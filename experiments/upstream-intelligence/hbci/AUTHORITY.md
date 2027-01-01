@@ -415,3 +415,20 @@ Amostras, pergunta, guia e plano sem autoridade semântica. Conferidos
 check e all na campanha af86e8c01c, verificação externa, perda e
 restauração de testemunhas. Mantidos os limites de S3 para a via
 direta, os controles de deriva, três falhas históricas e suspensões.
+
+## N8.1–3 · Fotografia de fluxo
+
+Revisão do diff desde 895acf3c, dos 17 grupos de rules.json e dos
+consumidores de freeze.json. I01 e U01, archive_wire converte somente
+os dois inteiros e exige product_guard sem alteração antes e depois.
+O01, M01, S01, V01, D01, D02. compiler.patch usa o iterador oficial
+de hbdead com supressão da escrita no ensaio prévio, sem decodificar
+destinos no consumidor. observer.c associa a marca de linha ao módulo
+do compilador no mesmo frame e offset e libera a associação no fim
+do dono. Canal privado F1 e ABI 16 são distintos. flow.py reexecuta
+a receita, confere dependências e percurso em duplicata e contrai
+cadeias lineares. Nenhuma passagem pelo catálogo retirado. Plano S3
+apenas para selecionar opções, sem inferência sobre o link. CLI e
+flow-client só projetam relações. Exigir testes de remoção, troca
+de alvo, geração, instalação e paridade. Mantidas as retiradas de
+80E e suspensões fora de N8.

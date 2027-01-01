@@ -81,7 +81,7 @@ class Parser(argparse.ArgumentParser):
 
 def parser():
     default = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share") / "hbci"
-    main = Parser(description=__doc__, epilog="Exemplo: hbci --project /src/core functions --name Alert")
+    main = Parser(description=__doc__, epilog="Fluxo: hbci flow --help. Exemplo: hbci --project /src/core functions --name Alert")
     main.add_argument("--project", type=Path, default=Path.cwd(), help="raiz das fontes analisadas")
     main.add_argument("--state-dir", type=Path, default=default, help="base externa para dados por projeto")
     main.add_argument("--profile", help="perfil nomeado; seleção automática se único")
@@ -490,6 +490,9 @@ def main():
     signal.signal(signal.SIGTERM, interrupted)
     signal.signal(signal.SIGHUP, interrupted)
     try:
+        if sys.argv[1:2] == ["flow"]:
+            import flow
+            return flow.main(sys.argv[2:])
         args = parser().parse_args()
         result = run(args)
         if args.action == "product-provider":

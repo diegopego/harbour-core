@@ -1237,21 +1237,25 @@
                 }
 --- a/src/compiler/hbdead.c
 +++ b/src/compiler/hbdead.c
-@@ -46,6 +46,47 @@
+@@ -46,6 +46,51 @@
 
  #include "hbcomp.h"
  #include "hbassert.h"
 +
 +/* Private single-process observer. Coordinates are local to this traversal. */
++extern const char * hbci_line_origin( PHB_HFUNC, HB_SIZE, unsigned long );
 +static FILE * n8;
 +static HB_BOOL n8probe;
 +
 +void hbci_flow_node( PHB_HFUNC f, HB_SIZE pc )
 +{
 +   if( n8 )
-+      fprintf( n8, "N %lu %u %u\n", ( unsigned long ) pc, f->pCode[ pc ],
-+               f->pCode[ pc ] == HB_P_LINE ?
-+               ( unsigned ) HB_PCODE_MKUSHORT( &f->pCode[ pc + 1 ] ) : 0 );
++   {
++      unsigned line = f->pCode[ pc ] == HB_P_LINE ?
++                      ( unsigned ) HB_PCODE_MKUSHORT( &f->pCode[ pc + 1 ] ) : 0;
++      const char * origin = line && n8probe ? hbci_line_origin( f, pc, line ) : "-";
++      fprintf( n8, "N %lu %u %u %s\n", ( unsigned long ) pc, f->pCode[ pc ], line, origin );
++   }
 +}
 +
 +void hbci_flow( HB_COMP_DECL, int phase )
@@ -1398,10 +1402,22 @@
     return hb_compCodeTraceNextPos( cargo, cargo->nPCodeSize );
  }
 
-@@ -345,5 +350,6 @@
+@@ -345,6 +350,7 @@
     HB_SYMBOL_UNUSED( nPCodePos );
 
     hb_compCodeTraceMark( cargo, nPCodePos, 1 );
 +   if( n8 ) fputs( "T\n", n8 );
     return hb_compCodeTraceNextPos( cargo, cargo->nPCodeSize );
  }
+
+--- a/src/compiler/hbmain.c
++++ b/src/compiler/hbmain.c
+@@ -2461,6 +2461,8 @@
+
+       if( HB_COMP_PARAM->currLine != HB_COMP_PARAM->lastLine )
+       {
++         extern void hbci_line_emit( HB_COMP_DECL );
++         hbci_line_emit( HB_COMP_PARAM );
+          hb_compGenPCode3( HB_P_LINE, HB_LOBYTE( HB_COMP_PARAM->currLine ),
+                                       HB_HIBYTE( HB_COMP_PARAM->currLine ), HB_COMP_PARAM );
+          HB_COMP_PARAM->lastLine = HB_COMP_PARAM->currLine;
