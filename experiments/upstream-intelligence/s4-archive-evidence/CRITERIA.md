@@ -16,3 +16,17 @@ chamada __pp_init e demais slots, para depois do SHA. Reserva adicional
 rt_date.prg. hbi18n tem condição de plataforma e -shared fora do filtro,
 extend1 usa -warn, hbformat/utils requer HBC. Manter o veto e repetir
 os controles S3. Demais fora da amostra, sem inferir composição do censo.
+
+## Contraprovas antes da implementação
+
+Repetir a base S3 e a cadeia N7/N6 sob montagem privada. RTL6 de
+archives.sh, alert 57:21 e adir 70:4, testar colorind.o e fnsplit.o.
+Quatro HBC permanecem fora. RTL7 de private.py preserva dois elos.
+Confrontar membro e símbolo em laboratório com GNU ar e BFD por via
+independente do leitor instalado, sem condicionar o produto a textos.
+Controle normal sem marcas, comparar alocação, entradas e vetores.
+Adversariais sem equivalente conhecido em hbtest conforme S4.4,
+incluindo gêmeos e fraco de N6. Separar teste do elo ELF de consulta
+integrada. Retirar provas, cruzar IDs, restaurar positivos e repetir
+ruído e deriva. Inventário 80A–E, 17 listas conferidas. history.sh
+só troca a visão histórica e não fornece autoridade.
