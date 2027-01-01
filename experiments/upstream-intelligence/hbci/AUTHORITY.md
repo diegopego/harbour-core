@@ -454,3 +454,20 @@ a campanha N8 que monta a base S4 histórica em leitura e roda ainda
 o trecho isolado original S4 com a versão atual. Nenhuma alteração
 em oráculos ou guardas. Validar instalação externa, perda, reservas
 e regressões completas. Suspensões preservadas.
+
+## N8.5 · Revisão final
+
+Revistos o conjunto desde 895acf3cd18d1798f84ee7a2af1a6dc45fafce42,
+os 17 grupos e consumidores de rules e freeze e o complemento após
+2821dffa77. Sem mudança em install.py ou hbci_runtime desde
+66b12ade04d1bb9c5cb6859acf31632c4a83d8bd. O01, I01, M01, S01,
+D01, D02 e U01. census.py enumera candidatos do diretório, requer
+o evento da receita na consulta. graphs.py extrai relações por marca,
+profiles.py separa as fases e make.py mede o alvo oficial browse.c
+em ambiente privado. decimal.sh e decimal.prg transportam a página
+e exercitam a guarda sem mudar a seleção. Dados, exemplos, pergunta
+e plano sem uso semântico pelo pacote. Ver inventário N8 e relatório.
+check e all retornaram 0 em 2821dffa77, referência externa verificada,
+11 intervenções de drift recusadas e resumo idêntico a S4. Adoção
+11/12, três falhas estritas mantidas. Fora do fluxo normal limitado
+e do transporte explícito, nenhuma nova autoridade ou autorização.

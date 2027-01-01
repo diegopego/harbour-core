@@ -1,0 +1,2 @@
+{"debug": false, "args": ["$ROOT/src/rtl/browse.prg", "-i$ROOT/src/rtl/../../include", "-n1", "-q0", "-w3", "-es2", "-kmo", "-i-", "-l", "-gc3"], "product": {"sha256": "a3aa93372735cea336432d0fcf2c2ed8d2bf34712989ab10e8650a3927eed83f", "bytes": 40801}}
+{"debug": true, "args": ["$ROOT/src/rtl/browse.prg", "-i$ROOT/src/rtl/../../include", "-n1", "-q0", "-w3", "-es2", "-kmo", "-i-", "-gc3"], "product": {"sha256": "a5f8be6cb5e4d60bd74a44f21d32ac15b05710302a80434e46ec8bc0d7977d28", "bytes": 44970}}

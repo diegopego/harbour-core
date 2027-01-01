@@ -1,5 +1,14 @@
 # hbci · Harbour Code Intelligence
 
+## N8 · HBCI 0.19.0, ABI 16
+
+[Instalação, CLI, cliente Harbour e transporte decimal](FLOW.md) ·
+[relatório](../native-control-flow/REPORT.md) ·
+[consulta independente](../native-control-flow/PROMPT.md).
+O comando flow recompila uma unidade confiável. Use somente para
+fluxo normal estrutural na geração consultada. As versões e SHAs
+das entregas anteriores abaixo identificam seus pacotes históricos.
+
 ## S4 · HBCI 0.18.0, ABI 16
 
 [Instalação, CLI, cliente Harbour e guarda](ARCHIVE-EVIDENCE.md) e

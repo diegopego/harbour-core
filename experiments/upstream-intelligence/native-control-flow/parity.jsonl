@@ -1,0 +1,4 @@
+{"case": "hbtest", "ms": [5.1, 6.73, 11.14], "status": 0, "bytes": 61596, "stdout": 0, "stderr": 0, "equal": true}
+{"case": "browse", "ms": [3.45, 4.19, 7.62], "status": 0, "bytes": 59017, "stdout": 0, "stderr": 0, "equal": true}
+{"case": "warning", "ms": [1.51, 1.78, 1.69], "status": 0, "bytes": 775, "stdout": 0, "stderr": 110, "equal": true}
+{"case": "error", "ms": [1.06, 1.86, 1.17], "status": 1, "bytes": 37, "stdout": 29, "stderr": 81, "equal": true}

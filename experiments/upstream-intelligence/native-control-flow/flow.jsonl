@@ -1,0 +1,22 @@
+{"unit": "utils/hbtest/hbtest.prg", "ms": 351, "config": [0, 2, 0, 811], "deps": 7, "scopes": 27, "blocks": 9, "modules": 1, "counts": {"visits": 2577, "later_visits": 2918, "decisions": 100, "edges": 549}, "terminals": 58, "boundaries": 4}
+{"line": 140, "ancestors": 19, "client": 2, "stale": 1}
+{"routine": "MAIN", "visits": 204, "later": 228, "decisions": 9, "edges": 49, "exits": 2}
+{"unit": "src/rtl/browse.prg", "ms": 242, "config": [0, 1, 0, 811], "deps": 4, "scopes": 10, "blocks": 3, "modules": 1, "counts": {"visits": 1284, "later_visits": 1536, "decisions": 68, "edges": 422}, "terminals": 14, "boundaries": 0}
+{"line": 375, "ancestors": 2, "client": 2, "stale": 1}
+{"routine": "EXITKEY", "visits": 54, "later": 60, "decisions": 5, "edges": 27, "exits": 4}
+{"routine": "SKIPPED", "visits": 99, "later": 108, "decisions": 10, "edges": 39, "exits": 1}
+{"routine": "BROWSE", "visits": 674, "later": 815, "decisions": 30, "edges": 237, "exits": 2}
+{"unit": "src/rtl/tlabel.prg", "ms": 386, "config": [0, 1, 0, 811], "deps": 6, "scopes": 12, "blocks": 4, "modules": 1, "counts": {"visits": 1321, "later_visits": 1547, "decisions": 35, "edges": 263}, "terminals": 13, "boundaries": 4}
+{"routine": "HBLABELFORM_INIT", "visits": 322, "later": 404, "decisions": 9, "edges": 74, "exits": 1}
+{"unit": "tests/while.prg", "ms": 94, "config": [0, 1, 0, 811], "deps": 1, "scopes": 2, "blocks": 0, "modules": 1, "counts": {"visits": 22, "later_visits": 25, "decisions": 1, "edges": 6}, "terminals": 2, "boundaries": 0}
+{"routine": "MAIN", "visits": 19, "later": 22, "decisions": 1, "edges": 6, "exits": 1}
+{"unit": "tests/ifelse.prg", "ms": 105, "config": [0, 1, 0, 811], "deps": 1, "scopes": 3, "blocks": 0, "modules": 1, "counts": {"visits": 81, "later_visits": 87, "decisions": 5, "edges": 26}, "terminals": 3, "boundaries": 0}
+{"routine": "TESTVALUE", "visits": 53, "later": 57, "decisions": 4, "edges": 16, "exits": 1}
+{"routine": "MAIN", "visits": 25, "later": 27, "decisions": 1, "edges": 10, "exits": 1}
+{"unit": "tests/fornext.prg", "ms": 115, "config": [0, 1, 0, 811], "deps": 1, "scopes": 2, "blocks": 0, "modules": 1, "counts": {"visits": 95, "later_visits": 109, "decisions": 4, "edges": 35}, "terminals": 2, "boundaries": 0}
+{"routine": "MAIN", "visits": 92, "later": 106, "decisions": 4, "edges": 35, "exits": 1}
+{"unit": "tests/switch.prg", "ms": 116, "config": [0, 1, 0, 811], "deps": 1, "scopes": 2, "blocks": 0, "modules": 1, "counts": {"visits": 249, "later_visits": 266, "decisions": 6, "edges": 116}, "terminals": 2, "boundaries": 0}
+{"routine": "MAIN", "visits": 246, "later": 263, "decisions": 6, "edges": 116, "exits": 1}
+{"cut": "swap", "rejected": "Rejected"}
+{"cut": "remove", "rejected": "FileNotFoundError"}
+{"ch": "stale", "independent": "terminal"}

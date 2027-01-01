@@ -1,0 +1,13 @@
+{"unit": "hbtest.prg", "status": 0, "ms": 990, "scopes": 27, "modules": 1, "anonymous": 9, "decisions": 100, "edges": 549, "boundaries": 4, "terminals": 58, "unmapped": 0}
+{"unit": "rt_array.prg", "status": 0, "ms": 927, "scopes": 274, "modules": 1, "anonymous": 264, "decisions": 8, "edges": 368, "boundaries": 0, "terminals": 274, "unmapped": 0}
+{"unit": "rt_class.prg", "status": 0, "ms": 2961, "scopes": 943, "modules": 1, "anonymous": 907, "decisions": 57, "edges": 1337, "boundaries": 34, "terminals": 960, "unmapped": 0}
+{"unit": "rt_date.prg", "status": 0, "ms": 508, "scopes": 90, "modules": 1, "anonymous": 87, "decisions": 0, "edges": 138, "boundaries": 0, "terminals": 90, "unmapped": 0}
+{"unit": "rt_file.prg", "status": 0, "ms": 549, "scopes": 119, "modules": 1, "anonymous": 115, "decisions": 0, "edges": 173, "boundaries": 0, "terminals": 119, "unmapped": 0}
+{"unit": "rt_hvm.prg", "status": 0, "ms": 865, "scopes": 472, "modules": 1, "anonymous": 469, "decisions": 2, "edges": 515, "boundaries": 0, "terminals": 472, "unmapped": 0}
+{"unit": "rt_hvma.prg", "status": 0, "ms": 970, "scopes": 461, "modules": 1, "anonymous": 456, "decisions": 18, "edges": 577, "boundaries": 0, "terminals": 469, "unmapped": 0}
+{"unit": "rt_math.prg", "status": 0, "ms": 1092, "scopes": 475, "modules": 1, "anonymous": 463, "decisions": 2, "edges": 638, "boundaries": 0, "terminals": 475, "unmapped": 0}
+{"unit": "rt_misc.prg", "status": 0, "ms": 1813, "scopes": 783, "modules": 1, "anonymous": 767, "decisions": 18, "edges": 971, "boundaries": 0, "terminals": 783, "unmapped": 0}
+{"unit": "rt_mt.prg", "status": 0, "ms": 288, "scopes": 9, "modules": 1, "anonymous": 4, "decisions": 9, "edges": 119, "boundaries": 0, "terminals": 10, "unmapped": 0}
+{"unit": "rt_str.prg", "status": 0, "ms": 1358, "scopes": 567, "modules": 1, "anonymous": 564, "decisions": 2, "edges": 622, "boundaries": 0, "terminals": 567, "unmapped": 0}
+{"unit": "rt_stra.prg", "status": 0, "ms": 786, "scopes": 451, "modules": 1, "anonymous": 444, "decisions": 1, "edges": 505, "boundaries": 0, "terminals": 451, "unmapped": 0}
+{"unit": "rt_trans.prg", "status": 0, "ms": 1140, "scopes": 582, "modules": 1, "anonymous": 579, "decisions": 0, "edges": 663, "boundaries": 0, "terminals": 582, "unmapped": 0}

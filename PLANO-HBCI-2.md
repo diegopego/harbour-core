@@ -378,3 +378,18 @@ perda e fiscalização do checkout. Sem promover plano, disponibilidade
 ou extração a seleção. Origem física de archive, execução e despacho
 continuam sem prova. Permanecem as suspensões de fluxo, inferência,
 edição, N8 e 91–95. Adoção 11/12 e três falhas estritas herdadas.
+
+## N8 · Fluxo de controle intraprocedural
+
+[Mandato N8.1–N8.5](experiments/upstream-intelligence/native-control-flow/SPEC.md)
+sobre 895acf3cd18d1798f84ee7a2af1a6dc45fafce42.
+[Resultado](experiments/upstream-intelligence/native-control-flow/REPORT.md)
+e [consulta instalada](experiments/upstream-intelligence/hbci/FLOW.md).
+HBCI 0.19.0 observa propostas do percurso oficial de hbdead em
+buffers separados. Usar somente a primeira fase e conferir origem
+por aresta e geração. Fluxo normal parcial em hbtest e na RTL,
+sem inferir inalcançabilidade, valores ou execução. Conservar ABI 16,
+a referência externa, as guardas S2–S4 e a revisão exclusiva do
+recibo. A extensão decimal é opcional no transporte v4. Adoção
+histórica 11/12 e três falhas estritas herdadas. Nenhuma autorização
+para N9, 91–95, inferência, contratos, despacho certificado ou edição.
