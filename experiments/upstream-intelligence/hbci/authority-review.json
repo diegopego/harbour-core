@@ -1,6 +1,6 @@
 {
-  "revision": "baac41024df8e6c82f59004397b3d73b37f053ff",
-  "inventory_sha256": "243fb6c50834c24b598c9e45f13f63b75c843800f655dbe377dd895873a59810",
+  "revision": "68c60356120b263431f84cdc9f57932b6f4dd3a4",
+  "inventory_sha256": "134aa5e2db004509cb73651f9b38e0682f22920f69c736d5ec5d35affbe03f00",
   "decision": "authority-reviewed",
-  "scope": "S4.4 painel e consulta de histórico corrigida, produto 23e79d562f. Conferidos 17 grupos e consumidores. Mantidas as suspensões."
+  "scope": "S4.5 revisão final dos 17 grupos e consumidores. Campanha completa af86e8c01c, referência externa conferida, produto idêntico a 23e79d562f. Mantidas as três falhas históricas, os limites de seleção e as suspensões."
 }
