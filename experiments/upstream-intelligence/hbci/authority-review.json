@@ -1,6 +1,6 @@
 {
-  "revision": "f2e2077030fd53427a0b91662952984190d14c05",
-  "inventory_sha256": "f6f219d241e87770c3fa4ec784f35f62ddb3735ff509ce7c61f74a84ef418505",
+  "revision": "38f4a8a6fd5eb919bd339a5f9a60db10120840d4",
+  "inventory_sha256": "4aae3faf679cb481ce4d67771ed30ea91a0042995c8ce98cf5e90e5613074d0b",
   "decision": "authority-reviewed",
-  "scope": "S3.5 revisão de entrega e dos consumidores dos 17 grupos. Campanha em 0fcfd13d93 e complemento RTL e HBC repetido. Pacote idêntico a c60de451e9. Mantidas as suspensões e as lacunas históricas."
+  "scope": "S4.4 painel instalado e histórico. Revistos 17 grupos e consumidores, produto 55072381dd, archive v4 optativo. Mantidas as suspensões."
 }
