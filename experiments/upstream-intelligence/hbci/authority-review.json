@@ -1,6 +1,6 @@
 {
-  "revision": "6c6c01c3e2669066a2fa3baca60e7921c45e1e2a",
-  "inventory_sha256": "61fdaa4485367141d00627dedc868ed4ce559ea8985a367d74f36401d0c01ce0",
+  "revision": "c7c2b7e12332eac9507d9221a4ddc4ecb527b60f",
+  "inventory_sha256": "9d49cb5d26cad373fd2b04a9af82fb98a1132a957b533c0caa5672a1318c7826",
   "decision": "authority-reviewed",
-  "scope": "N8 revisão de produto e campanha. 17 grupos e consumidores, fluxo F1 limitado, transporte decimal com guarda e controles de perda. Sem ampliar seleção ou despacho."
+  "scope": "N8.5 revisão final dos 17 grupos e consumidores. Produto 66b12ade04, campanha 2821dffa77 e referência externa conferidos. Preservadas as lacunas, falhas históricas e suspensões."
 }
