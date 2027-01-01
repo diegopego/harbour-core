@@ -466,7 +466,7 @@ def query(area, root, view, config, args):
             rows = inventory(db, ns, args, picked, name, gen, native_id)
         else:
             what = {"callers": "incoming", "callees": "outgoing"}.get(action, action)
-            relation_id = semantic_id
+            relation_id = args.identity
             if what in ("uses", "incoming", "outgoing"):
                 sql_page = None
                 if not relation_id or what == "outgoing":

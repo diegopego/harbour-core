@@ -386,3 +386,12 @@ Conferidos congelamento d8ce5897c8 e extensão de panel.py. Leitura
 histórica mista, recusa de contexto uses, segunda unidade de reserva e
 exclusões. Sem produtor instalado novo desde o SHA. I01, U01 e 17
 grupos conferidos, expectativas históricas mantidas. Repetir campanha.
+
+## S4.4 · Cardinalidade de builds
+
+Revisão desde 9ca142def7 e dos 17 grupos 80A–E. I01. queries.query
+já separava a identidade do build da identidade semântica. O valor
+descartado para selection também chegava a project.observation_rows,
+que exige o ID de build para filtrar. Preservar o argumento original
+nessa passagem. Todos os demais comandos já recebiam esse valor.
+Sem nova autoridade, modificação do produto ELF ou das suspensões.
