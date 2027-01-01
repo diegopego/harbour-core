@@ -1,6 +1,6 @@
 {
-  "revision": "68c60356120b263431f84cdc9f57932b6f4dd3a4",
-  "inventory_sha256": "134aa5e2db004509cb73651f9b38e0682f22920f69c736d5ec5d35affbe03f00",
+  "revision": "6c6c01c3e2669066a2fa3baca60e7921c45e1e2a",
+  "inventory_sha256": "61fdaa4485367141d00627dedc868ed4ce559ea8985a367d74f36401d0c01ce0",
   "decision": "authority-reviewed",
-  "scope": "S4.5 revisão final dos 17 grupos e consumidores. Campanha completa af86e8c01c, referência externa conferida, produto idêntico a 23e79d562f. Mantidas as três falhas históricas, os limites de seleção e as suspensões."
+  "scope": "N8 revisão de produto e campanha. 17 grupos e consumidores, fluxo F1 limitado, transporte decimal com guarda e controles de perda. Sem ampliar seleção ou despacho."
 }
