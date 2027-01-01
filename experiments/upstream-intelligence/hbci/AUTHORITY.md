@@ -379,3 +379,10 @@ pares de versão e origem. Sem promover histórico a corrente. A guarda
 de contexto sem geração permanece, assim como todas as exigências de
 product.query. Sem mudança de seleção ou regra de linguagem. Recongelar
 e ensaiar reservas de CRITERIA, controles e referência externa.
+
+## S4.4 · Segundo painel
+
+Conferidos congelamento d8ce5897c8 e extensão de panel.py. Leitura
+histórica mista, recusa de contexto uses, segunda unidade de reserva e
+exclusões. Sem produtor instalado novo desde o SHA. I01, U01 e 17
+grupos conferidos, expectativas históricas mantidas. Repetir campanha.

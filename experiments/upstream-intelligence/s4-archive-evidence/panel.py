@@ -147,3 +147,27 @@ for case, root, desc, sites, libs in [
         at(other['build'],(first['rows'][0]['id'],),3)
         assert at(other['build'],sites[0])['rows'][0]['id']!=first['rows'][0]['id']
         out(case='original-change', stale=2, restored=2, cross_v4=1)
+        receipts = {row['id']:row for row in q('builds')['rows'] if row['kind']=='native'}
+        assert set(receipts)=={old,b,other['build']}
+        for identity, version in ((old,3),(b,4),(other['build'],4)):
+            row, = q('builds','--id',identity,'--details')['rows']
+            assert row['payload']['format']==version and row['state']=='historical_capture'
+            assert row['id']==identity and not row['changed']
+            q('uses','--build',identity,code=3)
+        extra = ('rt_file.prg',66,12)
+        row, = at(b,extra)['rows']
+        assert at(b,(row['id'],))['rows']==[row]
+        out(case='mixed-history', listed=len(receipts), refused=3, position=extra,
+            decision=row['decision'], symbol=row['entry']['elf_symbol']['name'],
+            member=(row['product_selection'] or {}).get('member',{}).get('name'))
+
+
+for path in ('contrib/hbnetio/utils/hbnetio/hbnetio.hbp','utils/hbi18n/hbi18n.hbp',
+             'tests/extend1.hbp','contrib/hbformat/utils/hbformat.hbp'):
+    root=(Path.cwd()/path).parent
+    state=d/'exclusions'
+    q('init','--native-evidence','--hbp',Path(path).name,'--hbmk2',hb)
+    idx=q('index')['summary']
+    assert idx['eligible']==0 and idx['project_refusal']
+    q('build-product','--all-units','--archive','libhbrtl.a',code=3)
+    out(case=path, discovered=idx['discovered'], eligible=0)
