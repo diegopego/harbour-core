@@ -321,10 +321,9 @@ def context_for_build(db, area, snapshot, identity, history):
     require(record, "contexto nativo ausente no snapshot")
     payload = json.loads(record["payload"])
     if record["generation"] is None:
-        from product import ORIGIN
+        from product import validate_identity
         inputs = json.loads(record["inputs"])
-        require(payload["origin"] == ORIGIN and identity == digest([snapshot, "native", None, payload, inputs]),
-                "recibo final divergente")
+        validate_identity(snapshot, identity, payload, inputs)
         return dict(id=identity, generation=None, payload=payload, state="historical_capture",
                     changed=project.changed_inputs(inputs))
     raise ValueError("ensaio histórico sem autoridade de link")

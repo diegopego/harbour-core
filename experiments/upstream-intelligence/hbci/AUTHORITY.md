@@ -369,3 +369,13 @@ ELF em fixtures C sem execução. cuts.py retira fatos antes do recibo.
 presentation.sh estende os limites S3 a bwrap e ao sítio em console.o.
 Sem entrada no prefixo. Testar guarda de árvore e referência externa.
 Produto inalterado. Manter suspensões e controles anteriores.
+
+## S4.4 · Leitor de histórico
+
+Revisto diff desde 5339e6e92e e consumidores 80A–E, I01 e U01.
+queries.context_for_build só admitia origem v3 e impedia listar o novo
+histórico. Usar a validação de identidade comum de product para os dois
+pares de versão e origem. Sem promover histórico a corrente. A guarda
+de contexto sem geração permanece, assim como todas as exigências de
+product.query. Sem mudança de seleção ou regra de linguagem. Recongelar
+e ensaiar reservas de CRITERIA, controles e referência externa.

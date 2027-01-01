@@ -18,6 +18,13 @@ from transport import require
 from workspace import contained, discover, release
 
 ORIGIN = "hbmk2_elf_v3"
+ARCHIVE_ORIGIN = "hbmk2_archive_v4"
+
+
+def validate_identity(snapshot, identity, payload, inputs):
+    require((payload["origin"], payload["format"]) in ((ORIGIN, 3), (ARCHIVE_ORIGIN, 4))
+            and identity == digest([snapshot, "native", None, payload, inputs]),
+            "recibo final divergente")
 
 
 def layout_symbols(obj, folder):
@@ -86,7 +93,7 @@ def collect(area, root, view, config, requested, names=()):
     proof.remember(inputs, [p for p in folder.rglob("*") if p.is_file()])
     require(discover(root, config)[0] == seen, "receita alterada")
     binary = folder / "program"
-    origin = "hbmk2_archive_v4" if names else ORIGIN
+    origin = ARCHIVE_ORIGIN if names else ORIGIN
     payload = dict(origin=origin, format=4 if names else 3, plan=record["id"], members=[dict(m) for m in members],
                    units=units, abi=abi, product=dict(path=str(binary), **fingerprint(binary)), **facts)
     # Independent copy binds all projection fields even after SQL re-keying.
@@ -105,9 +112,7 @@ def query(db, root, namespace, members, args, native_id, answer):
     require(record and record["generation"] is None, "construção final ausente neste snapshot")
     payload, inputs = json.loads(record["payload"]), json.loads(record["inputs"])
     version = payload["format"]
-    require((payload["origin"], version) in ((ORIGIN, 3), ("hbmk2_archive_v4", 4))
-            and digest([snapshot, "native", None, payload, inputs]) == args.build,
-            "recibo de construção divergente")
+    validate_identity(snapshot, args.build, payload, inputs)
     require(payload["members"] == [dict(m) for m in project.members_of(db, snapshot)],
             "membros de outra geração")
     plan = db.execute("SELECT * FROM build_evidence WHERE snapshot=? AND kind='make' AND id=?",
